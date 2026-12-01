@@ -1,0 +1,18 @@
+{
+  "name": "dispensary-reviews",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dispensary.Reviews website",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "node server.js",
+    "dev": "node scripts/build.js && node server.js",
+    "data": "node scripts/generate-data.js"
+  },
+  "devDependencies": {
+    "cities.json": "^1.1.67",
+    "d3-geo": "^3.1.1"
+  }
+}

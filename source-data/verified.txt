@@ -1,0 +1,321 @@
+# ST|cat|name|street|city|zip|source
+AL|M|Callie's Apothecary|5232 Atlanta Highway|Montgomery|36109|amcc.alabama.gov
+AL|M|Callie's Apothecary|1263 Greenmor Drive|Bessemer|35022|amcc.alabama.gov
+AL|M|Callie's Apothecary|309 Battle Street W|Talladega|35160|amcc.alabama.gov
+AL|M|BamaBloom|541 Cahaba Park Circle|Birmingham|35242|amcc.alabama.gov
+AL|M|BamaBloom|809 U.S. Highway 72 W, Suites A&B|Athens|35611|amcc.alabama.gov
+AL|H|CBD American Shaman|8490 Highway 72 West, Suite 160|Madison||cbdamericanshaman.com
+AL|H|CBD American Shaman|2806 Memorial Parkway SW, Ste D|Huntsville||cbdamericanshaman.com
+IA|M|Bud & Mary's|7239 Apple Valley Drive|Windsor Heights|50324|hhs.iowa.gov
+IA|M|Bud & Mary's|5700 Sunnybrook Drive|Sioux City|51106|hhs.iowa.gov
+IA|M|Iowa Cannabis Company|1955 La Porte Road|Waterloo|50702|hhs.iowa.gov
+IA|M|Iowa Cannabis Company East|322 Highway 1 W|Iowa City|52245|hhs.iowa.gov
+IA|M|Iowa Cannabis Company West|3615 9th Ave|Council Bluffs|51501|hhs.iowa.gov
+IA|H|CBD American Shaman|3418 8th Street SW, Ste 3|Altoona||cbdamericanshaman.com
+IA|H|CBD American Shaman|800 S 50th St, #106|West Des Moines||cbdamericanshaman.com
+ND|M|Pure Dakota Health|1207 Memorial Highway|Bismarck||hhs.nd.gov
+ND|M|Strive Life|1809 13th Ave N|Grand Forks||hhs.nd.gov
+ND|M|Curaleaf|310 Highway 2 East|Devils Lake||hhs.nd.gov
+ND|M|Curaleaf|1513 Business Loop East|Jamestown||hhs.nd.gov
+ND|M|Curaleaf|318 24th Street East|Dickinson||hhs.nd.gov
+ND|M|Curaleaf|2301 16th St SW|Minot||hhs.nd.gov
+ND|M|Pure Dakota Health|4302 13th Ave S, #19|Fargo||hhs.nd.gov
+ND|M|Pure Dakota Health|120 26th Street East, Suite 500|Williston||hhs.nd.gov
+KY|M|Kentucky Alternative Care|2401-B Bardstown Rd|Louisville|40205|kymedcan.ky.gov
+KY|M|Speakeasy Dispensary|1849 Alysheba Way|Lexington|40509|kymedcan.ky.gov
+KY|M|NuEra Frankfort|325 Leonardwood Dr|Frankfort|40601|kymedcan.ky.gov
+KY|M|Blue Sage Cannabis Company|172 Imperial Way|Nicholasville|40356|kymedcan.ky.gov
+KY|M|The Post Dispensary|300 N Main St|Beaver Dam|42320|kymedcan.ky.gov
+KY|M|Sunnyside Prestonsburg|81 Glynview Plaza|Prestonsburg|41653|kymedcan.ky.gov
+KY|M|Speakeasy Dispensary|2708 Scottsville Rd, Ste A|Bowling Green|42104|kymedcan.ky.gov
+KY|M|Nature Med|435 Jordon Dr|Paducah|42001|kymedcan.ky.gov
+KY|M|Nature Med|635 Donaldson Hwy|Erlanger|41018|kymedcan.ky.gov
+KY|M|Speakeasy Dispensary|3508 Winchester Ave|Ashland|41101|kymedcan.ky.gov
+KY|H|CBD American Shaman|3615 Nicholasville Rd, F-604|Lexington||cbdamericanshaman.com
+FL|M|Trulieve|5138 Thomasville Road|Tallahassee|32312|knowthefactsmmj.com
+FL|M|Curaleaf|13799 Beach Boulevard, Suite 2|Jacksonville|32224|knowthefactsmmj.com
+FL|M|Sunnyside|8717 SW 24th Street|Miami|33165|knowthefactsmmj.com
+FL|M|MÜV|5555 Roosevelt Boulevard|Clearwater|33760|knowthefactsmmj.com
+FL|M|Planet 13|7400 Southland Boulevard|Orlando|32809|knowthefactsmmj.com
+FL|M|Cookies Florida|9350 S Orange Blossom Trail|Orlando|32837|knowthefactsmmj.com
+FL|M|The Flowery|5235 S Dale Mabry Highway|Tampa|33611|knowthefactsmmj.com
+FL|M|GrowHealthy|3004 US Hwy 98 N|Lakeland|33805|knowthefactsmmj.com
+FL|M|Surterra Wellness|1776 E Sunrise Boulevard|Fort Lauderdale|33304|knowthefactsmmj.com
+FL|M|Green Dragon|500 E Chase Street|Pensacola|32502|knowthefactsmmj.com
+FL|H|CBD American Shaman|4715 Gulf Blvd|St. Pete Beach||cbdamericanshaman.com
+MD|R|Trulieve|1526 York Rd|Lutherville|21093|cannabis.maryland.gov
+MD|R|Culta|215 Key Highway|Baltimore|21230|cannabis.maryland.gov
+MD|R|Health for Life Baltimore|6807 Rolling Mill Rd|Baltimore|21224|cannabis.maryland.gov
+MD|R|Gold Leaf|2029 West St|Annapolis|21401|cannabis.maryland.gov
+MD|R|Remedy Columbia|8865 Stanford Blvd, Suite 131|Columbia|21045|cannabis.maryland.gov
+MD|M|Mana Supply Company|3005 Solomons Island Rd|Edgewater|21037|cannabis.maryland.gov
+MD|M|Peninsula Alternative Health|1003 Mt. Hermon Rd|Salisbury|21804|cannabis.maryland.gov
+MD|M|Curaleaf Gaithersburg|10011 Stedwick Rd|Gaithersburg|20886|cannabis.maryland.gov
+MD|M|Sunburst Pharm|603 Meteor Dr|Cambridge|21613|cannabis.maryland.gov
+MD|M|Story of Maryland|2290 Old Washington Rd|Waldorf|20601|cannabis.maryland.gov
+UT|M|Beehive Farmacy|870 W 1150 S, Suite C|Brigham City|84302|medicalcannabis.utah.gov
+UT|M|Beehive Farmacy|1991 S 3600 W|Salt Lake City|84104|medicalcannabis.utah.gov
+UT|M|Bloc Pharmacy|10392 South Jordan Gateway|South Jordan|84095|medicalcannabis.utah.gov
+UT|M|Bloc Pharmacy|1624 S Convention Center Drive|St. George|84790|medicalcannabis.utah.gov
+UT|M|Curaleaf|3633 N Thanksgiving Way|Lehi|84043|medicalcannabis.utah.gov
+UT|M|Curaleaf|1351 Kearns Blvd, Ste 110-B|Park City|84060|medicalcannabis.utah.gov
+UT|M|Dragonfly Wellness|711 South State Street|Salt Lake City|84111|medicalcannabis.utah.gov
+UT|M|The Flower Shop|2150 N Main, Suite 1|North Logan|84341|medicalcannabis.utah.gov
+UT|M|WholesomeCo Cannabis|580 W 100 N, Suite 1|West Bountiful|84010|medicalcannabis.utah.gov
+UT|M|Zion Medicinal|301 S Main Street|Cedar City|84720|medicalcannabis.utah.gov
+UT|H|CBD American Shaman|2836 South 5600 West, #9|West Valley City||cbdamericanshaman.com
+NH|M|GraniteLeaf Cannabis|380 Daniel Webster Highway, Units A and C|Merrimack|03054|dhhs.nh.gov
+NH|M|GraniteLeaf Cannabis|349 Dover Road|Chichester|03258|dhhs.nh.gov
+NH|M|Sanctuary ATC|568 Tenney Mountain Highway|Plymouth|03264|dhhs.nh.gov
+NH|M|Sanctuary ATC|234 White Mountain Highway|Conway|03818|dhhs.nh.gov
+NH|M|Temescal Wellness|26 Crosby Road, Units 11-12|Dover|03820|dhhs.nh.gov
+NH|M|Temescal Wellness|367 Route 120, Unit E-2|Lebanon|03766|dhhs.nh.gov
+NH|M|Temescal Wellness|69 Island Street, Suite 1|Keene|03431|dhhs.nh.gov
+NH|H|CBD American Shaman|236 North Broadway, Unit E|Salem||cbdamericanshaman.com
+NH|H|CBD American Shaman|23 Plaistow Road, Suite 6|Plaistow||cbdamericanshaman.com
+NH|H|CBD American Shaman|44 Nashua Rd, #15|Londonderry||cbdamericanshaman.com
+MS|M|420 Bay St. Louis Dispensary|200 Highway 90, Apt 8|Waveland|39576|mmcp.ms.gov
+MS|M|Cream Cannabis Company|102 Metroplex Blvd|Pearl|39208|mmcp.ms.gov
+MS|M|Evergreen Dispensary|13170 Highway 6 W|Batesville|38606|mmcp.ms.gov
+MS|M|Yazoodp|1212 Jerry Clower Blvd|Yazoo City|39194|mmcp.ms.gov
+SD|M|Genesis Farms|3601 S Minnesota Ave|Sioux Falls||munchmakers listing
+SD|M|Genesis Farms|7401 E Arrowhead Pkwy|Sioux Falls||munchmakers listing
+SD|M|The Flower Shop|2211 W 49th St|Sioux Falls||munchmakers listing
+SD|M|Royzzz Premium Cannabis|2520 S Louise Ave|Sioux Falls||munchmakers listing
+SD|M|CannaCare Medical Dispensary|3215 S Carolyn Ave|Sioux Falls||munchmakers listing
+SD|M|Puffy's Dispensary|2708 SD-44|Rapid City||munchmakers listing
+SD|M|Cannabis Health|1624 Discovery Circle|Rapid City||munchmakers listing
+SD|H|Hemporium Boutique|544 Century Rd #103|Rapid City|57701|bbb.org
+AK|R|Great Northern Cannabis|541 W 4th Ave|Anchorage|99501|cannlytics/AMCO
+AK|R|Arctic Herbery|7107 Arctic Blvd|Anchorage|99518|cannlytics/AMCO
+AK|R|Pakalolo Supply Co.|1851 Fox Ave|Fairbanks|99701|cannlytics/AMCO
+AK|R|Uncle Herb's|6511 Arctic Spur Rd|Anchorage|99518|cannlytics/AMCO
+AK|R|Catalyst Cannabis Co.|317 Muldoon Rd|Anchorage|99504|cannlytics/AMCO
+AK|M|Enlighten Alaska|2600 Spenard Rd|Anchorage|99503|cannlytics/AMCO
+AK|M|Grass Station 49|1326 Cushman St|Fairbanks|99701|cannlytics/AMCO
+AK|M|Good Titrations|506 Merhar Ave, Suite B|Fairbanks|99701|cannlytics/AMCO
+CA|R|MedMen|410 Lincoln Blvd|Los Angeles|90291|cannlytics/DCC
+CA|R|Airfield Supply Co.|1190 Coleman Ave|San Jose|95110|cannlytics/DCC
+CA|R|The Pottery|5042 W Venice Blvd|Los Angeles|90019|cannlytics/DCC
+CA|R|STIIIZY|3326 Mission St|San Francisco|94110|cannlytics/DCC
+CA|M|Harborside|1840 Embarcadero|Oakland|94606|cannlytics/DCC
+CA|M|Berkeley Patients Group|2366 San Pablo Ave|Berkeley|94702|cannlytics/DCC
+CA|M|SPARC|1735 Polk St|San Francisco|94109|cannlytics/DCC
+CA|M|The Green Cross|4218 Mission St|San Francisco|94112|cannlytics/DCC
+CO|R|Native Roots|7050 Tower Rd|Denver|80249|cannlytics/MED
+CO|R|Lightshade|3950 Holly St|Denver|80207|cannlytics/MED
+CO|R|The Green Solution|810 N College Ave|Fort Collins|80524|cannlytics/MED
+CO|R|Strawberry Fields|3435 S Yosemite St|Denver|80231|cannlytics/MED
+CO|M|Colorado Harvest Company|1178 S Kalamath St|Denver|80223|cannlytics/MED
+CO|M|Medicine Man|4750 Nome St|Denver|80239|cannlytics/MED
+CO|M|L'Eagle|380 Quivas St|Denver|80223|cannlytics/MED
+CO|H|CBD American Shaman|6520 Wadsworth Blvd, Ste 160|Arvada||cbdamericanshaman.com
+IL|R|Sunnyside|3524 N Clark St|Chicago|60657|cannlytics/IDFPR
+IL|R|Zen Leaf|1516 N Naper Blvd, Spc 100|Naperville|60563|cannlytics/IDFPR
+IL|R|Mission|8554 S Commercial Ave|Chicago|60617|cannlytics/IDFPR
+IL|R|RISE|1627 Rock Creek Blvd|Joliet|60431|cannlytics/IDFPR
+IL|M|Ascend|1014 Eastport Plaza Dr|Collinsville|62234|cannlytics/IDFPR
+IL|M|Consume Cannabis|8195 Express Dr|Marion|62959|cannlytics/IDFPR
+IL|M|Windy City Cannabis|1137 W 175th St|Homewood|60430|cannlytics/IDFPR
+IL|M|Curaleaf|10000 Skokie Blvd|Skokie|60077|cannlytics/IDFPR
+MT|R|Lionheart Cannabis|6400 S Frontage Rd|Billings|59101|cannlytics/MT DOR
+MT|R|Hometree|3044 Hesper Rd|Billings|59102|cannlytics/MT DOR
+MT|R|Montana Advanced Caregivers|1101 Maggie Ln|Billings|59101|cannlytics/MT DOR
+MT|R|Top Shelf Botanicals|2502 Brooks St|Missoula|59801|cannlytics/MT DOR
+MT|M|Greenhouse Farmacy|1541 S 3rd St W|Missoula|59801|cannlytics/MT DOR
+MT|M|Lionheart Cannabis|3305 Monroe Ave|Butte|59701|cannlytics/MT DOR
+OR|R|Nectar|3350 NE Sandy Blvd|Portland|97232|cannlytics/OLCC
+OR|R|Kaleafa|5232 SE Woodstock Blvd|Portland|97206|cannlytics/OLCC
+OR|R|Chalice Farms|13315 NE Airport Way, 700A|Portland|97230|cannlytics/OLCC
+OR|R|ZION Cannabis|2331 SW 6th Ave|Portland|97201|cannlytics/OLCC
+OR|R|Electric Lettuce|2026 NE Sandy Blvd|Portland|97232|cannlytics/OLCC
+OR|M|Oregon's Finest|505 NE Grand Ave|Portland|97232|cannlytics/OLCC
+OR|M|Farma|916 SE Hawthorne Blvd|Portland|97214|cannlytics/OLCC
+OR|M|Bridge City Collective|4312 N Williams Ave|Portland|97217|cannlytics/OLCC
+OR|M|Mr. Nice Guy|504 NW 3rd St|Corvallis|97330|cannlytics/OLCC
+OR|M|Green Planet|25496 S Hwy 99E|Aurora|97002|cannlytics/OLCC
+RI|RM|Mother Earth Wellness|125 Esten Ave|Pawtucket|02860|cannlytics/RI CCC
+RI|RM|Aura of Rhode Island|1136 Lonsdale Ave|Central Falls|02863|cannlytics/RI CCC
+RI|RM|Greenleaf Compassionate Care Center|1637 W Main Rd|Portsmouth|02871|cannlytics/RI CCC
+RI|RM|Thomas C. Slater Compassion Center|1 Corliss St|Providence|02904|cannlytics/RI CCC
+RI|R|RISE|444 Quaker Ln|Warwick|02886|cannlytics/RI CCC
+WA|R|Uncle Ike's|1411 E Olive Way|Seattle|98122|cannlytics/WSLCB
+WA|R|Have a Heart|12833 Martin Luther King Jr Way S|Seattle|98178|cannlytics/WSLCB
+WA|R|Hashtag Cannabis|224 Nickerson St|Seattle|98109|cannlytics/WSLCB
+WA|R|Dockside Cannabis|1728 4th Ave S|Seattle|98134|cannlytics/WSLCB
+WA|R|Mary Mart|3002 6th Ave, Ste 100|Tacoma|98406|cannlytics/WSLCB
+WA|M|Cannabis Provisions|938 N 200th St, Ste C|Shoreline|98133|cannlytics/WSLCB
+WA|M|Green Theory|1940 124th Ave NE, Ste A-101|Bellevue|98005|cannlytics/WSLCB
+WA|M|Clear Choice Cannabis|8001 S Hosmer St|Tacoma|98408|cannlytics/WSLCB
+WA|M|Lucky Leaf Co|1111 W 1st Ave, Ste A|Spokane|99201|cannlytics/WSLCB
+NE|H|CBD American Shaman|2891 S 168th St|Omaha||cbdamericanshaman.com
+NE|H|CBD American Shaman|15514 Spaulding Plaza, Ste 105|Omaha||cbdamericanshaman.com
+NE|H|CBD American Shaman|4721 S 96th St|Omaha||cbdamericanshaman.com
+NE|H|CBD American Shaman|5115 Leavenworth St|Omaha||cbdamericanshaman.com
+NE|H|CBD American Shaman|719 N 120th Street|Omaha||cbdamericanshaman.com
+NE|H|CBD American Shaman|2611 N 240th Street, Suite 104|Omaha||cbdamericanshaman.com
+NE|H|CBD American Shaman|3909 Twin Creek Drive, Suite 104|Bellevue||cbdamericanshaman.com
+NE|H|CBD American Shaman|2662 Cornhusker Hwy|Lincoln||cbdamericanshaman.com
+NE|H|CBD American Shaman|233 N 48th St, Ste I|Lincoln||cbdamericanshaman.com
+NE|H|CBD American Shaman|1600 Normandy Ct, Ste 102|Lincoln|68512|cbdamericanshaman.com
+KS|H|CBD American Shaman|2250 N Rock Rd, #128|Wichita|67226|cbdamericanshaman.com
+KS|H|CBD American Shaman|7777 E 21st St N, Ste 120|Wichita||cbdamericanshaman.com
+KS|H|CBD American Shaman|200 N Baltimore Ave, #700|Derby|67037|cbdamericanshaman.com
+KS|H|CBD American Shaman|15165 W 119th St|Olathe||cbdamericanshaman.com
+KS|H|CBD American Shaman|16551 W 151st St|Olathe||cbdamericanshaman.com
+KS|H|CBD American Shaman|10069 W 87th St|Overland Park||cbdamericanshaman.com
+KS|H|CBD American Shaman|7703 W 151st Street|Overland Park||cbdamericanshaman.com
+KS|H|CBD American Shaman|1530 W 6th St, Ste C|Lawrence||cbdamericanshaman.com
+KS|H|CBD American Shaman|6032 SW 29th St|Topeka||cbdamericanshaman.com
+KS|H|CBD American Shaman|704 N 11th St|Manhattan||cbdamericanshaman.com
+KS|H|CBD American Shaman|608 Tulip Drive, Suite G|Bonner Springs||cbdamericanshaman.com
+KS|H|CBD American Shaman Topeka|2607 SW 21st St|Topeka|66604|cbdamericanshaman.com
+TX|H|CBD American Shaman|1241 W 11th Street|Houston||cbdamericanshaman.com
+TX|H|CBD American Shaman|10242 E Northwest Highway|Dallas||cbdamericanshaman.com
+TX|H|CBD American Shaman|8315 Burnet Rd, Ste C|Austin||cbdamericanshaman.com
+TX|H|CBD American Shaman|3408 82nd St|Lubbock||cbdamericanshaman.com
+TX|H|CBD American Shaman|3515 Sycamore School Road, #110|Fort Worth||cbdamericanshaman.com
+TX|H|CBD American Shaman|8745 Gary Burns Drive, #136|Frisco||cbdamericanshaman.com
+TX|H|CBD American Shaman|2324 Marketplace Drive, Ste 110|Waco||cbdamericanshaman.com
+TX|H|CBD American Shaman|140 E 9th St|Tyler||cbdamericanshaman.com
+TX|H|CBD American Shaman|4171 Dowlen Rd, Suite B2|Beaumont||cbdamericanshaman.com
+TX|H|CBD American Shaman|516 N Shary Rd, Ste D|Mission||cbdamericanshaman.com
+WI|H|CBD American Shaman|N56W14108 Silver Spring Dr, Suite 111|Menomonee Falls||cbdamericanshaman.com
+WI|H|CBD American Shaman|1921 Silvernail Rd, Ste 102|Waukesha||cbdamericanshaman.com
+WI|H|CBD American Shaman|933 S 17th Ave|Wausau||cbdamericanshaman.com
+WI|H|CBD American Shaman|2814 New Pinery Rd|Portage||cbdamericanshaman.com
+WI|H|CBD American Shaman|201 Helen Walton St, Suite 6|Tomah||cbdamericanshaman.com
+PA|H|CBD American Shaman|2250 Linglestown Rd|Harrisburg||cbdamericanshaman.com
+PA|H|CBD American Shaman|2480 East Market Street|York||cbdamericanshaman.com
+PA|H|CBD American Shaman|222 E Main Street, Ste 21|Collegeville||cbdamericanshaman.com
+PA|H|CBD American Shaman|40 Noble Blvd, Suite 20|Carlisle||cbdamericanshaman.com
+PA|H|CBD American Shaman|1104 Carlisle Rd|Camp Hill||cbdamericanshaman.com
+MO|H|CBD American Shaman|1005 Middlebrook Dr, Suite C|Liberty||cbdamericanshaman.com
+MO|H|CBD American Shaman|13125 State Line Rd|Kansas City||cbdamericanshaman.com
+MO|H|CBD American Shaman|8013 Wornall Rd|Kansas City||cbdamericanshaman.com
+MO|H|CBD American Shaman|19321 E US Hwy 40, Ste C-1|Independence||cbdamericanshaman.com
+MO|H|CBD American Shaman|139 N Belt, #5|St. Joseph||cbdamericanshaman.com
+OK|H|CBD American Shaman|5505 South Mingo Rd, Unit A|Tulsa||cbdamericanshaman.com
+OK|H|CBD American Shaman|11230 N Garnett Rd, Suite C|Owasso||cbdamericanshaman.com
+GA|H|CBD American Shaman|9999 Highway 92, Ste 150|Woodstock||cbdamericanshaman.com
+GA|H|CBD American Shaman|5350 United Dr SE, Suite 104|Smyrna||cbdamericanshaman.com
+GA|H|CBD American Shaman|200 Tanger Outlets Blvd, Suite 651|Pooler||cbdamericanshaman.com
+TN|H|CBD American Shaman|266 Main Street East|Oak Ridge||cbdamericanshaman.com
+IN|H|CBD American Shaman|482 E Carmel Drive|Carmel|46032|cbdamericanshaman.com
+NC|H|CBD American Shaman|4104 Surles Ct, Ste 7|Durham||cbdamericanshaman.com
+OH|H|CBD American Shaman|6629 Pearl Rd|Parma Heights||cbdamericanshaman.com
+NV|H|CBD American Shaman|1300 E Plumb Lane, Ste B2|Reno||cbdamericanshaman.com
+DE|H|CBD American Shaman|21248 Iron Throne Dr, Unit 103|Milton||cbdamericanshaman.com
+CT|H|CBD American Shaman|455 Trolley Line Blvd, Suite 990|Mashantucket||cbdamericanshaman.com
+NY|R|Housing Works Cannabis Co.|750 Broadway|New York|10003|data.ny.gov OCM
+NY|R|Smacked|144 Bleecker St|New York|10012|data.ny.gov OCM
+NY|R|Union Square Travel Agency|835 Broadway|New York|10003|data.ny.gov OCM
+NY|R|Strain Stars|1815 Broadhollow Rd|Farmingdale|11735|data.ny.gov OCM
+NY|R|FlynnStoned Cannabis Company|219 Walton St|Syracuse|13202|data.ny.gov OCM
+NJ|R|Beyond Hello|415 US-46|Little Ferry|07643|data.nj.gov CRC
+NJ|R|Breakwater Dispensary|2 Corporate Dr, Ste E|Cranbury|08512|data.nj.gov CRC
+NJ|R|Garden State Natural Green|4597 NJ-27|Kingston|08528|data.nj.gov CRC
+NJ|R|Zen Leaf|600 High St|Mount Holly|08060|data.nj.gov CRC
+NJ|R|1634 Funk|394 Communipaw Ave|Jersey City|07304|data.nj.gov CRC
+NJ|M|The Apothecarium|55 S Main St|Phillipsburg|08865|data.nj.gov CRC
+NJ|M|Ascend|174 NJ-17|Rochelle Park|07662|data.nj.gov CRC
+NJ|M|Curaleaf|640 Creek Rd|Bellmawr|08031|data.nj.gov CRC
+NJ|M|RISE|26-48 Bloomfield Ave|Bloomfield|07003|data.nj.gov CRC
+NJ|M|The Cannabist|1062 N Delsea Dr|Vineland|08360|data.nj.gov CRC
+AZ|R|Zen Leaf|2710 E Indian School Rd|Phoenix|85016|zenleafdispensaries.com
+AZ|R|Zen Leaf|520 S Price Rd|Tempe|85288|zenleafdispensaries.com
+AZ|R|Zen Leaf|550 W McKellips Rd|Mesa|85201|zenleafdispensaries.com
+AZ|R|Zen Leaf|123 E Merritt St|Prescott|86301|zenleafdispensaries.com
+AZ|M|Zen Leaf|7200 W Chandler Blvd, Ste 7|Chandler|85226|zenleafdispensaries.com
+AZ|M|Zen Leaf|12401 N Cave Creek Rd|Phoenix|85022|zenleafdispensaries.com
+AZ|M|Zen Leaf|4244 W Dunlap Ave|Phoenix|85051|zenleafdispensaries.com
+AZ|M|Zen Leaf|5409 S Power Rd|Mesa|85212|zenleafdispensaries.com
+CT|R|Zen Leaf|1387 E Main St|Meriden|06450|zenleafdispensaries.com
+CT|R|Zen Leaf|2903 Berlin Turnpike|Newington|06111|zenleafdispensaries.com
+CT|R|Zen Leaf|237 E Aurora St|Waterbury|06708|zenleafdispensaries.com
+CT|R|Zen Leaf|98 Elm St|Enfield|06082|zenleafdispensaries.com
+CT|M|Zen Leaf|606 W Main St|Norwich|06360|zenleafdispensaries.com
+CT|M|Zen Leaf|55 Nott Hwy|Ashford|06278|zenleafdispensaries.com
+CT|M|Zen Leaf|585 S Main St, Ste 7|Naugatuck|06770|zenleafdispensaries.com
+IL|R|Zen Leaf|222 S Halsted Street|Chicago|60661|zenleafdispensaries.com
+IL|M|Ascend|628 E Adams St|Springfield|62701|letsascend.com
+MA|R|Zen Leaf|11 Richard's Rd|Plymouth|02360|zenleafdispensaries.com
+MA|R|Zen Leaf|2 Merchant St, Suite 1|Sharon|02067|zenleafdispensaries.com
+MA|R|Ascend|272 Friend St|Boston|02114|letsascend.com
+MA|M|Ascend|1089 Washington St|Newton|02465|letsascend.com
+MA|M|Ascend|95 Coggeshall St|New Bedford|02746|letsascend.com
+MI|R|Ascend|24363 Grand River Ave|Detroit|48219|letsascend.com
+MI|R|Ascend|2741 28th St SE|Grand Rapids|49512|letsascend.com
+MI|R|Ascend|6010 B Dr N|Battle Creek|49014|letsascend.com
+MI|M|Ascend|503 Century Ave SW|Grand Rapids|49503|letsascend.com
+MI|M|Ascend|1096 E Main St|Morenci|49256|letsascend.com
+MI|M|Zen Leaf|259 East Front Street|Buchanan|49107|zenleafdispensaries.com
+NV|R|Zen Leaf|5940 W Flamingo Rd|Las Vegas|89103|zenleafdispensaries.com
+NV|R|Zen Leaf|5335 S Fort Apache Rd|Las Vegas|89148|zenleafdispensaries.com
+NV|R|Zen Leaf|1605 E 2nd St, #103|Reno|89502|zenleafdispensaries.com
+NV|M|Zen Leaf|4444 W Craig Road, Suite 100-104|North Las Vegas|89032|zenleafdispensaries.com
+NV|M|Zen Leaf|2765 US-50|Carson City|89701|zenleafdispensaries.com
+OH|R|Zen Leaf|8420 Vine St|Cincinnati|45216|zenleafdispensaries.com
+OH|R|Zen Leaf|3224 Cleveland Avenue NW|Canton|44709|zenleafdispensaries.com
+OH|R|Ascend|3812 E Powell Road|Lewis Center|43035|letsascend.com
+OH|R|Ascend|6019 Milan Road|Sandusky|44870|letsascend.com
+OH|R|Ascend|830 Reedy Street|Cincinnati|45202|letsascend.com
+OH|M|Zen Leaf|1155 N Main St|Bowling Green|43402|zenleafdispensaries.com
+OH|M|Zen Leaf|5604 Airway Rd|Riverside|45431|zenleafdispensaries.com
+OH|M|Zen Leaf|1250 N 21st St|Newark|43055|zenleafdispensaries.com
+OH|M|Ascend|7701 Hoke Road|Englewood|45315|letsascend.com
+OH|M|Ascend|1206-1208 Recker Road|Piqua|45356|letsascend.com
+PA|M|Zen Leaf|4778 McKnight Rd|Pittsburgh|15237|zenleafdispensaries.com
+PA|M|Zen Leaf|590 W Plank Road|Altoona|16602|zenleafdispensaries.com
+PA|M|Zen Leaf|2504 Welsh Rd|Philadelphia|19152|zenleafdispensaries.com
+PA|M|Zen Leaf|890 Loucks Road|York|17404|zenleafdispensaries.com
+PA|M|Zen Leaf|848 E Main St|Ephrata|17522|zenleafdispensaries.com
+PA|M|Ascend|605 Davis Street|Scranton|18505|letsascend.com
+PA|M|Ascend|2030 MacArthur Rd|Whitehall|18052|letsascend.com
+PA|M|Ascend|745 W Lancaster Ave|Wayne|19087|letsascend.com
+PA|M|Ascend|1451 Old Brodhead Rd|Monaca|15061|letsascend.com
+PA|M|Zen Leaf|300 Oakland Rd|West Chester|19382|zenleafdispensaries.com
+VA|M|Zen Leaf|535 N Birdneck Road|Virginia Beach|23451|zenleafdispensaries.com
+VA|M|Zen Leaf|7635 Granby Street|Norfolk|23505|zenleafdispensaries.com
+VA|M|Zen Leaf|2400 Cunningham Drive|Hampton|23666|zenleafdispensaries.com
+VA|M|Zen Leaf|409 Bypass Road|Williamsburg|23185|zenleafdispensaries.com
+VA|M|Zen Leaf|4012 Seaboard Court|Portsmouth|23701|zenleafdispensaries.com
+VA|M|Zen Leaf|1238 Holland Road|Suffolk|23434|zenleafdispensaries.com
+WV|M|Zen Leaf|117 Summers Street|Charleston|25301|zenleafdispensaries.com
+WV|M|Zen Leaf|205 Venture Dr|Morgantown|26508|zenleafdispensaries.com
+WV|M|Zen Leaf|254 Emily Dr|Clarksburg|26301|zenleafdispensaries.com
+WV|M|Zen Leaf|235 Warwood Ave|Wheeling|26003|zenleafdispensaries.com
+WV|M|Zen Leaf|120 Buckhannon Crossroads|Buckhannon|26201|zenleafdispensaries.com
+WV|M|Zen Leaf|871 Fairmont Rd|Westover|26501|zenleafdispensaries.com
+DE|R|Best Buds|516 Jefferic Blvd|Dover|19901|omc.delaware.gov
+DE|R|Field Supply Cannabis & Provisions|4555 Kirkwood Hwy|Wilmington|19808|omc.delaware.gov
+DE|R|Thrive Dispensary|12000 Old Vine Blvd, Unit 102|Lewes|19958|omc.delaware.gov
+DE|R|The Farm|240 S Dupont Hwy|New Castle|19720|omc.delaware.gov
+DE|R|Fresh Delaware|800 Ogletown Rd|Newark|19711|omc.delaware.gov
+DE|M|AYR Wellness|5608 Concord Pike|Wilmington|19803|omc.delaware.gov
+DE|M|AYR Wellness|200 S Dupont Hwy|Smyrna|19977|omc.delaware.gov
+DE|M|AYR Wellness|36725 Bayside Outlet Dr|Rehoboth Beach|19971|omc.delaware.gov
+DE|M|Fresh Delaware|22982 Sussex Hwy|Seaford|19973|omc.delaware.gov
+DE|M|Best Buds|23 Georgetown Plaza|Georgetown|19947|omc.delaware.gov
+TX|M|Texas Original|12701 Lowden Ln, Bldg 501|Manchaca|78652|texasoriginal.com
+TX|M|Texas Original|1714 Houston Ave|Houston|77007|texasoriginal.com
+TX|M|Texas Original|601 W 15th St, Ste 102|Plano|75075|texasoriginal.com
+TX|M|Texas Original|1464 Austin Hwy, Ste 104|San Antonio|78209|texasoriginal.com
+TX|M|Texas Original|2812 Horne St, Ste 200|Fort Worth|76107|texasoriginal.com
+GA|M|Botanical Sciences|3927 Buford Hwy|Chamblee|30345|botanicalsciences.com
+GA|M|Botanical Sciences|2468 Windy Hill Rd, Suite 900|Marietta|30067|botanicalsciences.com
+GA|M|Botanical Sciences|100 Zoya Ln, Suite 112|Pooler|31322|botanicalsciences.com
+GA|M|Botanical Sciences|1791 Rock Quarry Rd|Stockbridge|30281|botanicalsciences.com
+GA|M|Botanical Sciences|1532 Howell Mill Rd NW|Atlanta|30318|botanicalsciences.com
+AK|M|Alaskan Kush Company|159 S Franklin St|Juneau|99801|cannlytics/AMCO
+AK|M|Rainforest Cannabis|726 Water St|Ketchikan|99901|cannlytics/AMCO
+CA|R|March and Ash|2835 Camino Del Rio S|San Diego|92108|cannlytics/DCC
+CA|M|A Therapeutic Alternative|3015 H St|Sacramento|95816|cannlytics/DCC
+CA|M|KindPeoples|533 Ocean St|Santa Cruz|95060|cannlytics/DCC
+CO|R|Naturaleaf|1004 S Tejon St|Colorado Springs|80903|cannlytics/MED
+CO|M|Maggie's Farm|1400 Santa Fe Dr, Ste A|Pueblo|81006|cannlytics/MED
+CO|M|Marquis Cannabis|1909 Broadway|Boulder|80302|cannlytics/MED
+MT|R|Bloom|333 Baker Ave|Whitefish|59937|cannlytics/MT DOR
+MT|M|Black Eagle Elevated|3313 15th St|Great Falls|59414|cannlytics/MT DOR
+MT|M|Emerald Apothecary by OneLife|625 Barney St, Suite D|Helena|59602|cannlytics/MT DOR
+MT|M|710 Montana|712 W Main St|Bozeman|59715|cannlytics/MT DOR
