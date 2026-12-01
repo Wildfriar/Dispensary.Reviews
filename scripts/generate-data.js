@@ -43,7 +43,7 @@ const pos = {};
 for (const o of L) { if (o.x == null) continue; const k = o.x + ',' + o.y; pos[k] = (pos[k] || 0) + 1;
   if (pos[k] > 1) { const a = pos[k] * 2.4, r = 1.4 + pos[k] * .45; o.x = +(o.x + Math.cos(a) * r).toFixed(1); o.y = +(o.y + Math.sin(a) * r).toFixed(1); } }
 // Carry over IDs (keeps existing links working), Select flags and phone numbers.
-for (const o of L) { const p = prev[lkey(o)]; if (p) { o.id = p.id; o.sel = p.sel || 0; if (p.ph) o.ph = p.ph; if (p.prem) o.prem = p.prem; } }
+for (const o of L) { const p = prev[lkey(o)]; if (p) { o.id = p.id; o.sel = p.sel || 0; if (p.ph) o.ph = p.ph; if (p.prem) o.prem = p.prem; for (const k of ["desc","prod","am","pay","hrs","web","img"]) if (p[k] !== undefined) o[k] = p[k]; } }
 
 const cnt = {}; for (const s of old.states) cnt[s.c] = { rec: 0, med: 0, hemp: 0, tot: 0 };
 for (const l of L) { if (!cnt[l.s]) { console.error('Unknown state', l.s); process.exit(1); } cnt[l.s].tot++; l.cats.forEach(c => cnt[l.s][c]++); }
