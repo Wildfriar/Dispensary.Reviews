@@ -1,0 +1,19 @@
+Dispensary.Reviews - website build (December 1, 2026)
+
+site/            The full website. Open site/index.html in a browser (works offline).
+  index.html     All pages, styles and code (home, explore/map, listings, regions,
+                 quiz, state laws, FAQs, about, For Dispensaries pricing, checkout).
+  data.js        All listings (verified addresses, Select flags, Select phone numbers).
+  map.js         U.S. map shapes.
+  img/           Stock photos used on cards and pages.
+
+source-data/
+  verified.txt   The verified listing list (state|category|name|street|city|zip|source).
+  gen2.js        Script that turns verified.txt into the site's listing data.
+
+Still to do before launch (for Awais):
+  - Connect a payment processor (e.g. Stripe) to the checkout page. Today it is test mode:
+    nothing is charged or saved.
+  - Add a Google Maps API key (footer "Street View key") for live Street View images.
+  - Finish address research for remaining states; confirm Zen Leaf Arcadia's phone number.
+  - Connect the contact/claim forms to a CRM or inbox.
