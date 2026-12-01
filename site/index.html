@@ -7,14 +7,14 @@
 <meta name="description" content="Explore trusted dispensaries by state, type and amenities.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: SobrietySelect's calm, trustworthy directory voice, applied to dispensaries.
    IDEA: a faithful mirror of sobrietyselect.com (Next.js/Tailwind build) — same grid, tokens and components.
    PICTURE: real photography in rounded tiles + a map-forward results view.
-   COLOUR and TYPE: ink #333121, teal #026873, navy #023E73, gold #EDC544; Calibre→Figtree, Sora headings, Inter UI.
+   COLOUR and TYPE: ink #333121, teal #026873, navy #023E73, gold #FFBE0B; Inter (body, headings & UI).
    LAYOUT: sticky white header, centered hero search card, 4-up carousels, split teal/navy panels, mega footer. */
-:root{color-scheme:light;--ink:#333121;--teal:#026873;--teal2:#196774;--navy:#023E73;--gold:#EDC544;--gray7:#374151;--line:#e5e7eb;--cal:'Figtree',system-ui,sans-serif;--sora:'Sora',system-ui,sans-serif;--inter:'Inter',system-ui,sans-serif}
+:root{color-scheme:light;--ink:#333121;--teal:#026873;--teal2:#196774;--navy:#023E73;--gold:#FFBE0B;--gray7:#374151;--line:#e5e7eb;--cal:'Inter',system-ui,sans-serif;--sora:'Inter',system-ui,sans-serif;--inter:'Inter',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:96px}@media(max-width:760px){html{scroll-padding-top:76px}}
 body{margin:0;background:#fff;color:oklch(.145 0 0);font:16px/1.5 var(--inter);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -161,7 +161,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 0}
 .dmeta{font:600 13px var(--inter);color:var(--ink);display:flex;flex-wrap:wrap;gap:6px 10px}
 .dmeta i{font-style:normal;opacity:.5}
 .dact{display:flex;align-items:center;gap:12px;flex:none}
-.dact span{font:600 13px var(--inter);color:var(--ink);margin-right:8px}
+.dact>span{font:600 13px var(--inter);color:var(--ink);margin-right:8px}.dact .btn-tl span,.dact .btn-gd span{color:inherit}
 .btn-ot{border:1.2px solid var(--teal);color:var(--teal);border-radius:10px;padding:13px 24px;font:500 14px var(--inter);background:#fff}
 .btn-tl{background:var(--teal);color:#fff;border-radius:10px;padding:14px 24px;font:600 14px var(--inter);display:inline-flex;align-items:center;gap:8px}
 .btn-gd{background:var(--gold);color:#fff;border-radius:10px;padding:14px 26px;font:600 14px var(--inter);display:inline-flex;align-items:center;gap:8px}
@@ -294,7 +294,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 0}
 @media(max-width:700px){.rmapw{padding:12px;border-radius:16px}.rlbl text{font-size:28px;stroke-width:5px}.rinfo{margin-top:10px;padding:10px 12px}.rinfo a{margin-left:0}}
 .page.wide{max-width:1120px}.kick{font:600 13px var(--inter);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}.lede{font-size:18px;color:#444;max-width:720px}
 .bt{display:inline-flex;background:#eef1ef;border-radius:999px;padding:4px;margin:28px 0 20px}.bt button{border:0;background:none;border-radius:999px;padding:10px 18px;font:600 14px var(--inter);color:#555;cursor:pointer}.bt button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}.bt i{font-style:normal;color:var(--teal);font-size:12px;margin-left:4px}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}.plan{position:relative;border:1.5px solid var(--line);border-radius:20px;padding:28px 24px;background:#fff;display:flex;flex-direction:column}.plan.premium{border-color:var(--teal);box-shadow:0 10px 30px rgba(2,104,115,.12)}.plan.select{border-color:#FFBE0B}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}.plan{position:relative;border:1.5px solid var(--line);border-radius:20px;padding:28px 24px;background:#fff;display:flex;flex-direction:column}.plan.premium{border-color:var(--teal);box-shadow:0 10px 30px rgba(2,104,115,.12)}.plan.select{border-color:var(--gold)}
 .pbadge{position:absolute;top:-12px;left:24px;background:var(--teal);color:#fff;font:600 12px var(--inter);padding:5px 12px;border-radius:999px}
 .plan h3{font:700 24px var(--cal);margin:0;display:flex;align-items:center;gap:8px;color:var(--ink)}.plan h3 .vchk,.ckn .vchk,.sl .vchk{width:22px;height:22px}.pt2{color:#666;margin:4px 0 16px;font-size:14px}
 .pp b{font:700 40px var(--cal);color:var(--ink)}.pp span{color:#666;margin-left:4px}.ps{font-size:13px;color:var(--teal);min-height:18px;margin:4px 0 18px}
@@ -361,7 +361,7 @@ const PHI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const phMeta=l=>l.sel&&l.ph?`<div class="meta ph">${PHI}${esc(l.ph)}</div>`:'';
 const ico={pin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>',
  type:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 9.5 7.5 4 8.3l4 3.9-.9 5.6L12 15l4.9 2.8-.9-5.6 4-3.9-5.5-.8z"/></svg>',
- chk:'<svg class="vchk" viewBox="0 0 29 29" aria-label="Verified"><rect x="1.4" y="2.1" width="24.9" height="24.9" rx="4" fill="#FFBE0B" stroke="#E5A500" stroke-width=".8"/><path d="M28.5 4.3 12.7 20.3 7 14.4l2.1-2 3.6 3.8L26.5 2.2z" fill="#fff"/><path d="M27 5.8 12.7 20.3 7 14.4" fill="none" stroke="#fff" stroke-width=".6"/></svg>',
+ chk:'<svg class="vchk" viewBox="0 0 29 29" aria-label="Verified"><rect x="1.4" y="2.1" width="24.9" height="24.9" rx="4" fill="var(--gold)" stroke="#C98F00" stroke-width=".8"/><path d="M28.5 4.3 12.7 20.3 7 14.4l2.1-2 3.6 3.8L26.5 2.2z" fill="#fff"/><path d="M27 5.8 12.7 20.3 7 14.4" fill="none" stroke="#fff" stroke-width=".6"/></svg>',
  chev:'<svg viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'};
 let D,S={},MAP,byId={},UI={state:'',type:'',region:'',amen:'',q:'',page:1,sort:'rel'};
 const img=n=>'img/'+n+'.jpg';
@@ -606,7 +606,7 @@ function renderRes(){$('#app').innerHTML=results();requestAnimationFrame(()=>dra
  on('fs','state');on('fr','region');on('ft','type');const fo=$('#fo');fo.onchange=()=>{UI.sort=fo.value||'rel';renderRes()};
  [$('#freset'),$('#freset2')].forEach(b=>b&&(b.onclick=()=>{setF({});renderRes()}));const fab=$('#mapfab');fab.onclick=()=>{const on=$('#res').classList.toggle('showmap');fab.querySelector('span').textContent=on?'List':'Map';if(on){scrollTo(0,0);requestAnimationFrame(()=>drawMap($('#mapc'),scope(),UI.state?[UI.state]:UI.region?D.states.filter(s=>s.r===UI.region).map(s=>s.c):null))}};
  document.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{UI.page=+b.dataset.pg;renderRes();scrollTo(0,0)});
- document.querySelectorAll('.rcard').forEach(c=>{c.onmouseenter=()=>{const p=document.querySelector(`.mapc .pin[data-id="${c.dataset.id}"]`);if(p){p.parentNode.appendChild(p);p.querySelector('path').setAttribute('fill','#023E73')}};c.onmouseleave=()=>{const p=document.querySelector(`.mapc .pin[data-id="${c.dataset.id}"]`);if(p)p.querySelector('path').setAttribute('fill',byId[c.dataset.id].sel?'#EDC544':'#03707a')}})}
+ document.querySelectorAll('.rcard').forEach(c=>{c.onmouseenter=()=>{const p=document.querySelector(`.mapc .pin[data-id="${c.dataset.id}"]`);if(p){p.parentNode.appendChild(p);p.querySelector('path').setAttribute('fill','#023E73')}};c.onmouseleave=()=>{const p=document.querySelector(`.mapc .pin[data-id="${c.dataset.id}"]`);if(p)p.querySelector('path').setAttribute('fill',byId[c.dataset.id].sel?'#FFBE0B':'#03707a')}})}
 function bindHome(){const t=$('#hft'),s=$('#hfs'),b=$('#hfb');if(!t)return;const up=()=>b.classList.toggle('off',!(t.value||s.value));t.onchange=s.onchange=up;
  $('#hf').onsubmit=e=>{e.preventDefault();setF({state:s.value,type:t.value});UI._keep=1;if(location.hash==='#explore')renderRes();else location.hash='explore'}}
 document.addEventListener('click',e=>{const sc=e.target.closest('[data-sc]');if(sc){const r=document.getElementById(sc.dataset.sc);r.scrollBy({left:+sc.dataset.d*r.clientWidth*.75,behavior:'smooth'})}
