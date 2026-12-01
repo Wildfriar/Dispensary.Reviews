@@ -319,3 +319,10 @@ MT|R|Bloom|333 Baker Ave|Whitefish|59937|cannlytics/MT DOR
 MT|M|Black Eagle Elevated|3313 15th St|Great Falls|59414|cannlytics/MT DOR
 MT|M|Emerald Apothecary by OneLife|625 Barney St, Suite D|Helena|59602|cannlytics/MT DOR
 MT|M|710 Montana|712 W Main St|Bozeman|59715|cannlytics/MT DOR
+CT|R|Shangri-La|430 Main Avenue, Suite 102|Norwalk|06851|shangriladispensaries.com
+CT|R|Shangri-La|475 Connecticut Ave|Norwalk|06854|shangriladispensaries.com
+CT|R|Shangri-La|53 Interstate Ln|Waterbury|06705|shangriladispensaries.com
+CT|R|Shangri-La|359 New Britain Ave|Plainville|06062|shangriladispensaries.com
+MA|R|United Cultivation|601 Fitchburg State Road|Ashby|01431|masscannabiscontrol.com
+MA|R|United Cultivation|489 Main Street, Unit A|Groton|01450|masscannabiscontrol.com
+MA|R|United Cultivation|476 Main Street|Bolton|01740|masscannabiscontrol.com
