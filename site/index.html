@@ -12,9 +12,9 @@
 /* VOICE: SobrietySelect's calm, trustworthy directory voice, applied to dispensaries.
    IDEA: a faithful mirror of sobrietyselect.com (Next.js/Tailwind build) — same grid, tokens and components.
    PICTURE: real photography in rounded tiles + a map-forward results view.
-   COLOUR and TYPE: ink #333121, teal #026873, navy #023E73, gold #D5AE40; Calibre→Hanken Grotesk, Sora headings, Inter UI.
+   COLOUR and TYPE: ink #333121, teal #026873, navy #023E73, gold #EDC544; Calibre→Hanken Grotesk, Sora headings, Inter UI.
    LAYOUT: sticky white header, centered hero search card, 4-up carousels, split teal/navy panels, mega footer. */
-:root{color-scheme:light;--ink:#333121;--teal:#026873;--teal2:#196774;--navy:#023E73;--gold:#D5AE40;--gray7:#374151;--line:#e5e7eb;--cal:'Hanken Grotesk',system-ui,sans-serif;--sora:'Sora',system-ui,sans-serif;--inter:'Inter',system-ui,sans-serif}
+:root{color-scheme:light;--ink:#333121;--teal:#026873;--teal2:#196774;--navy:#023E73;--gold:#EDC544;--gray7:#374151;--line:#e5e7eb;--cal:'Hanken Grotesk',system-ui,sans-serif;--sora:'Sora',system-ui,sans-serif;--inter:'Inter',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:96px}@media(max-width:760px){html{scroll-padding-top:76px}}
 body{margin:0;background:#fff;color:oklch(.145 0 0);font:16px/1.5 var(--inter);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -604,7 +604,7 @@ function renderRes(){$('#app').innerHTML=results();requestAnimationFrame(()=>dra
  on('fs','state');on('fr','region');on('ft','type');const fo=$('#fo');fo.onchange=()=>{UI.sort=fo.value||'rel';renderRes()};
  [$('#freset'),$('#freset2')].forEach(b=>b&&(b.onclick=()=>{setF({});renderRes()}));const fab=$('#mapfab');fab.onclick=()=>{const on=$('#res').classList.toggle('showmap');fab.querySelector('span').textContent=on?'List':'Map';if(on){scrollTo(0,0);requestAnimationFrame(()=>drawMap($('#mapc'),scope(),UI.state?[UI.state]:UI.region?D.states.filter(s=>s.r===UI.region).map(s=>s.c):null))}};
  document.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{UI.page=+b.dataset.pg;renderRes();scrollTo(0,0)});
- document.querySelectorAll('.rcard').forEach(c=>{c.onmouseenter=()=>{const p=document.querySelector(`.mapc .pin[data-id="${c.dataset.id}"]`);if(p){p.parentNode.appendChild(p);p.querySelector('path').setAttribute('fill','#023E73')}};c.onmouseleave=()=>{const p=document.querySelector(`.mapc .pin[data-id="${c.dataset.id}"]`);if(p)p.querySelector('path').setAttribute('fill',byId[c.dataset.id].sel?'#D5AE40':'#03707a')}})}
+ document.querySelectorAll('.rcard').forEach(c=>{c.onmouseenter=()=>{const p=document.querySelector(`.mapc .pin[data-id="${c.dataset.id}"]`);if(p){p.parentNode.appendChild(p);p.querySelector('path').setAttribute('fill','#023E73')}};c.onmouseleave=()=>{const p=document.querySelector(`.mapc .pin[data-id="${c.dataset.id}"]`);if(p)p.querySelector('path').setAttribute('fill',byId[c.dataset.id].sel?'#EDC544':'#03707a')}})}
 function bindHome(){const t=$('#hft'),s=$('#hfs'),b=$('#hfb');if(!t)return;const up=()=>b.classList.toggle('off',!(t.value||s.value));t.onchange=s.onchange=up;
  $('#hf').onsubmit=e=>{e.preventDefault();setF({state:s.value,type:t.value});UI._keep=1;if(location.hash==='#explore')renderRes();else location.hash='explore'}}
 document.addEventListener('click',e=>{const sc=e.target.closest('[data-sc]');if(sc){const r=document.getElementById(sc.dataset.sc);r.scrollBy({left:+sc.dataset.d*r.clientWidth*.75,behavior:'smooth'})}
