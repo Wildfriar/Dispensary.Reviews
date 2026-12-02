@@ -120,6 +120,8 @@ const urls = [
   { loc: SITE + '/#faqs', prio: '0.7', freq: 'monthly' },
   { loc: SITE + '/#about', prio: '0.5', freq: 'yearly' },
   { loc: SITE + '/#for-dispensaries', prio: '0.6', freq: 'monthly' },
+  { loc: SITE + '/legal/terms/', prio: '0.3', freq: 'yearly' },
+  { loc: SITE + '/legal/privacy/', prio: '0.3', freq: 'yearly' },
   // Pretty URLs for every state — served by the pre-rendered pages
   // at dist/state/<code>/index.html. These are what Google indexes.
   ...D.states.map(s => ({ loc: SITE + '/state/' + s.c.toLowerCase() + '/', prio: '0.8', freq: 'weekly' })),
