@@ -343,6 +343,21 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 0}
 .upsell{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;display:flex;flex-direction:column;gap:4px}
 .nx{padding-left:20px;line-height:1.8}
 @media(max-width:900px){.plans,.steps3{grid-template-columns:1fr}.ck{grid-template-columns:1fr;padding-top:24px}.cksum{position:static}.ckps{grid-template-columns:1fr}.g2,.g3{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}.g3 label:first-child{grid-column:1/-1}.cks{padding:18px}}
+
+/* Age gate: full-screen overlay shown until the viewer confirms they're 21+ */
+.agew{position:fixed;inset:0;background:#023E73;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.agew.on{display:flex}
+.agebox{background:#fff;border-radius:20px;max-width:460px;width:100%;padding:36px 32px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.agebox .agelogo{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:14px;background:var(--gold);margin-bottom:18px}
+.agebox h2{font:700 26px/1.2 var(--cal);color:var(--ink);margin:0 0 10px}
+.agebox p{font:400 15px/1.5 var(--inter);color:var(--gray7);margin:0 0 24px}
+.agebox .agebtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.agebox button{padding:14px 20px;border-radius:10px;border:0;cursor:pointer;font:600 16px var(--inter)}
+.agebox .ageyes{background:var(--teal);color:#fff}
+.agebox .ageno{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.agebox .agefoot{margin:18px 0 0;font-size:12px;color:#999}
+.ageno-screen{text-align:center;padding:60px 24px;font:400 16px/1.5 var(--inter);color:var(--ink)}
+.ageno-screen h1{font:700 28px/1.2 var(--cal);color:var(--ink);margin:0 0 10px}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -362,6 +377,32 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 0}
 <script id="ldpage" type="application/ld+json"></script>
 </head>
 <body>
+<div class="agew" id="agew" role="dialog" aria-modal="true" aria-labelledby="agewh">
+<div class="agebox">
+<span class="agelogo" aria-hidden="true"><svg viewBox="0 0 64 64" width="38" height="38"><path d="M64 11.8 24.6 51.8 10.4 37.1l5.2-5 9 9.4L58.9 6.8z" fill="#fff"/></svg></span>
+<h2 id="agewh">Are you 21 or older?</h2>
+<p>Dispensary.Reviews lists licensed cannabis dispensaries. You must be 21 years of age or older to enter.</p>
+<div class="agebtns">
+<button type="button" class="ageyes" id="ageyes">Yes, I\'m 21+</button>
+<button type="button" class="ageno" id="ageno">No, I\'m not</button>
+</div>
+<p class="agefoot">By entering you confirm you are of legal age in your state to view cannabis-related content.</p>
+</div>
+</div>
+<script>
+(function(){
+ try{if(localStorage.getItem('dr_age21')==='1')return;}catch(e){}
+ var w=document.getElementById('agew');if(!w)return;w.classList.add('on');document.documentElement.style.overflow='hidden';
+ document.getElementById('ageyes').addEventListener('click',function(){
+  try{localStorage.setItem('dr_age21','1')}catch(e){}
+  w.classList.remove('on');document.documentElement.style.overflow='';
+ });
+ document.getElementById('ageno').addEventListener('click',function(){
+  document.body.innerHTML='<section class="ageno-screen"><h1>Come back when you\'re 21.</h1><p>Dispensary.Reviews is only available to adults 21 and over. Thanks for your honesty.</p></section>';
+  document.documentElement.style.overflow='';
+ });
+})();
+</script>
 <noscript>
 <section style="max-width:900px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,sans-serif;color:#333121">
 <h1 style="font-size:36px;margin:0 0 12px">Dispensary.Reviews — Licensed Cannabis Dispensaries in All 50 States</h1>
