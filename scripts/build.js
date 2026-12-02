@@ -28,6 +28,13 @@ vm.runInNewContext(fs.readFileSync(path.join(src, 'data.js'), 'utf8'), ctx);
 const D = ctx.window.__DATA;
 const TYPES = { rec: 'Recreational', med: 'Medical', hemp: 'Hemp & CBD' };
 
+// Pre-render static per-listing and per-state HTML pages at pretty URLs
+// (dist/dispensary/<slug>/index.html, dist/state/<code>/index.html) so
+// search engines and AI crawlers index real paths, not SPA hash fragments.
+const prerender = require('./prerender.js');
+const { listingN, stateN } = prerender.render(out, D);
+console.log(`Pre-rendered: ${listingN} dispensary pages, ${stateN} state pages`);
+
 // robots.txt — open to standard crawlers plus the major LLM / AI crawlers.
 fs.writeFileSync(path.join(out, 'robots.txt'),
 `# Dispensary.Reviews — robots.txt
@@ -113,8 +120,12 @@ const urls = [
   { loc: SITE + '/#faqs', prio: '0.7', freq: 'monthly' },
   { loc: SITE + '/#about', prio: '0.5', freq: 'yearly' },
   { loc: SITE + '/#for-dispensaries', prio: '0.6', freq: 'monthly' },
-  ...D.states.map(s => ({ loc: SITE + '/#explore-' + s.c.toLowerCase(), prio: '0.8', freq: 'weekly' })),
-  ...D.listings.filter(l => l.sel).map(l => ({ loc: SITE + '/#d-' + l.id, prio: l.prem ? '0.9' : '0.7', freq: 'weekly' })),
+  // Pretty URLs for every state — served by the pre-rendered pages
+  // at dist/state/<code>/index.html. These are what Google indexes.
+  ...D.states.map(s => ({ loc: SITE + '/state/' + s.c.toLowerCase() + '/', prio: '0.8', freq: 'weekly' })),
+  // Pretty URLs for every listing — served by the pre-rendered pages
+  // at dist/dispensary/<slug>/index.html.
+  ...D.listings.map(l => ({ loc: SITE + '/dispensary/' + l.id + '/', prio: l.prem ? '0.9' : l.sel ? '0.7' : '0.5', freq: 'weekly' })),
 ];
 fs.writeFileSync(path.join(out, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
@@ -144,9 +155,9 @@ Dispensary.Reviews lists only dispensaries licensed by state regulators. For eve
 - [About Dispensary.Reviews](${SITE}/#about)
 - [Plans & pricing for dispensaries](${SITE}/#for-dispensaries)
 
-## State explore pages
+## State pages
 
-${D.states.map(s => `- [${s.n} dispensaries (${s.st})](${SITE}/#explore-${s.c.toLowerCase()})`).join('\n')}
+${D.states.map(s => `- [${s.n} dispensaries (${s.st})](${SITE}/state/${s.c.toLowerCase()}/)`).join('\n')}
 
 ## Full data
 
@@ -176,7 +187,7 @@ for (const state of [...D.states].sort((a, b) => a.n.localeCompare(b.n))) {
   for (const l of stLs) {
     const star = l.prem ? ' ★★ Premium' : l.sel ? ' ★ Select' : '';
     lines.push(`### ${l.n} — ${l.c}, ${l.s}${star}`);
-    lines.push(`- URL: ${SITE}/#d-${l.id}`);
+    lines.push(`- URL: ${SITE}/dispensary/${l.id}/`);
     lines.push(`- Address: ${l.a}, ${l.c}, ${l.s}${l.z ? ' ' + l.z : ''}`);
     lines.push(`- Categories: ${l.cats.map(c => TYPES[c]).join(', ')}`);
     if (l.ph) lines.push(`- Phone: ${l.ph}`);
