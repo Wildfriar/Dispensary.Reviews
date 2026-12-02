@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviews moderation — Dispensary.Reviews</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#333121;--teal:#026873;--navy:#023E73;--gold:#FFBE0B;--gray7:#374151;--line:#e5e7eb}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f5;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.top h1{font:700 18px Inter;margin:0;color:var(--ink)}
+.top a{color:var(--gray7);text-decoration:none;font-size:14px}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px}
+.login{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;max-width:400px;margin:60px auto}
+.login h2{font:700 20px Inter;margin:0 0 6px}
+.login p{color:var(--gray7);margin:0 0 18px;font-size:14px}
+.login input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:500 15px Inter;margin-bottom:12px}
+.login button{width:100%;padding:12px;background:var(--teal);color:#fff;border:0;border-radius:10px;font:600 15px Inter;cursor:pointer}
+.err{color:#c0392b;font-size:13px;margin-top:8px;min-height:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.card .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.card .stars{font-size:16px;color:var(--gold);letter-spacing:1px}
+.card .when{color:var(--gray7);font-size:12px}
+.card .who{font-weight:600;font-size:14px;color:var(--ink);margin-bottom:4px}
+.card .email{color:var(--gray7);font-size:12px;margin-bottom:10px}
+.card .listing{color:var(--teal);font-size:13px;font-weight:600;margin-bottom:6px}
+.card .listing a{color:inherit}
+.card .txt{color:var(--ink);font-size:14px;line-height:1.6;margin:10px 0 16px;white-space:pre-wrap}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns button{padding:8px 14px;border:0;border-radius:8px;cursor:pointer;font:600 13px Inter}
+.btns .yes{background:#16a34a;color:#fff}
+.btns .no{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btns .spam{background:#c0392b;color:#fff}
+.empty{text-align:center;padding:60px 20px;color:var(--gray7)}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#fff;border-radius:999px;padding:4px 12px;font:600 12px Inter}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>🔒 Reviews moderation</h1>
+<a href="#" id="logout">Log out</a>
+</header>
+<main class="wrap" id="app">
+<div style="text-align:center;padding:60px;color:var(--gray7)">Loading…</div>
+</main>
+<script>
+(async function(){
+  const app = document.getElementById('app');
+  const logout = document.getElementById('logout');
+  logout.style.display = 'none';
+
+  async function showPending() {
+    const res = await fetch('/api/admin', { credentials: 'include' });
+    if (res.status === 401) return showLogin();
+    if (!res.ok) return app.innerHTML = '<p class="err" style="padding:24px">Server error. Try again.</p>';
+    const { pending } = await res.json();
+    logout.style.display = '';
+    if (!pending.length) {
+      app.innerHTML = '<div class="empty"><b>Inbox zero.</b>No reviews waiting. Nice.</div>';
+      return;
+    }
+    app.innerHTML = '<p style="margin:0 0 16px;color:var(--gray7)">'+pending.length+' review'+(pending.length===1?'':'s')+' waiting</p>' +
+      pending.map(renderCard).join('');
+    app.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', onModerate));
+  }
+
+  function renderCard(r) {
+    const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+    const when = new Date(r.created_at).toLocaleString();
+    const safe = s => (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    return '<div class="card" data-id="'+r.id+'">' +
+      '<div class="hd"><span class="stars">'+stars+'</span><span class="when">'+when+'</span></div>' +
+      '<div class="listing"><a href="/dispensary/'+safe(r.listing_id)+'/" target="_blank">'+safe(r.listing_id)+' ↗</a></div>' +
+      '<div class="who">'+safe(r.reviewer_name)+'</div>' +
+      '<div class="email">'+safe(r.reviewer_email)+'</div>' +
+      '<div class="txt">'+safe(r.text)+'</div>' +
+      '<div class="btns">' +
+        '<button class="yes"  data-m="approved" data-id="'+r.id+'">✓ Approve</button>' +
+        '<button class="no"   data-m="rejected" data-id="'+r.id+'">Reject</button>' +
+        '<button class="spam" data-m="spam"     data-id="'+r.id+'">Spam</button>' +
+      '</div></div>';
+  }
+
+  async function onModerate(e) {
+    const b = e.currentTarget; b.disabled = true;
+    const r = await fetch('/api/admin', {
+      method: 'PATCH', credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: b.dataset.id, status: b.dataset.m }),
+    });
+    if (r.ok) {
+      const card = b.closest('.card'); card.style.opacity = '0.4';
+      setTimeout(() => card.remove(), 300);
+    } else { b.disabled = false; alert('Failed'); }
+  }
+
+  function showLogin() {
+    logout.style.display = 'none';
+    app.innerHTML = '<div class="login"><h2>Sign in</h2><p>Reviews moderation. One password, set in Vercel env (<code>ADMIN_PASSWORD</code>).</p>' +
+      '<form id="lf"><input id="pw" type="password" placeholder="Password" autofocus>' +
+      '<button type="submit">Sign in</button><div class="err" id="er"></div></form></div>';
+    document.getElementById('lf').addEventListener('submit', async e => {
+      e.preventDefault();
+      const pw = document.getElementById('pw').value;
+      const er = document.getElementById('er'); er.textContent = '';
+      const r = await fetch('/api/admin', {
+        method: 'POST', credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pw }),
+      });
+      if (r.ok) showPending(); else er.textContent = 'Wrong password.';
+    });
+  }
+
+  logout.addEventListener('click', async e => {
+    e.preventDefault();
+    await fetch('/api/admin', { method: 'DELETE', credentials: 'include' });
+    showLogin();
+  });
+
+  showPending();
+})();
+</script>
+</body>
+</html>
