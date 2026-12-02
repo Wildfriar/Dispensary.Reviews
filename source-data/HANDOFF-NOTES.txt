@@ -17,3 +17,28 @@ Still to do before launch (for Awais):
   - Add a Google Maps API key (footer "Street View key") for live Street View images.
   - Finish address research for remaining states; confirm Zen Leaf Arcadia's phone number.
   - Connect the contact/claim forms to a CRM or inbox.
+
+----------------------------------------------------------------------------
+Payment processor wiring (added 2026-12-02)
+----------------------------------------------------------------------------
+
+Checkout now hands off to a hosted payment page. Steps:
+
+  1. Open a Stripe / Aeropay / Authorize.net / Square account for the
+     business. Apply as a SaaS / directory / advertising business, not a
+     cannabis seller. (See chat for notes on which processors tend to
+     approve.)
+  2. In the processor's dashboard, create one hosted payment link per
+     plan + billing cycle (four total):
+       Select  monthly  $15.99 / mo
+       Select  yearly   $150   / yr
+       Premium monthly  $29.99 / mo
+       Premium yearly   $250   / yr
+  3. Point the processor's success/return URL to
+       https://www.dispensary.reviews/#checkout-done
+  4. Paste the four URLs into site/payment-config.js and set `provider`.
+  5. Deploy. The in-page test card form hides automatically and the
+     checkout button becomes "Continue to <Provider> — $X".
+
+Keep site/payment-config.js in version control. It holds no secrets
+(public URLs only).

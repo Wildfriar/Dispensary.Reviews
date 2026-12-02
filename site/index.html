@@ -401,7 +401,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 0}
 <div class="chatb"><span class="lb">Click to chat with Dispensary.Reviews</span><button class="bt" id="chatbtn" aria-label="Open chat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></button></div>
 <div class="chatp" id="chatp"><div class="ch">Dispensary.Reviews</div><div class="cb" id="chatb"></div></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
-<script src="data.js"></script><script src="map.js"></script><script>
+<script src="payment-config.js"></script><script src="data.js"></script><script src="map.js"></script><script>
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -593,7 +593,7 @@ function checkout(plan,bill,lid){plan=PLANS[plan]?plan:'select';bill=bill==='m'?
  <section class="cks"><h2><i>2</i>Your dispensary</h2><div id="cklist"></div></section>
  <section class="cks"><h2><i>3</i>Your details</h2><div class="g2"><label>First name<input required autocomplete="given-name"></label><label>Last name<input required autocomplete="family-name"></label><label>Work email<input type="email" required autocomplete="email"></label><label>Mobile phone<input type="tel" autocomplete="tel"></label><label>Your role<select required><option value="">Choose…</option><option>Owner</option><option>General manager</option><option>Marketing</option><option>Other staff</option></select></label></div>
   <label class="cb"><input type="checkbox" required> I'm authorized to manage this dispensary's listing.</label></section>
- <section class="cks" id="ckpay"><h2><i>4</i>Payment</h2><div class="testn"><b>Payments aren't connected yet.</b> This card form is laid out for a payment processor such as Stripe. Until it's connected, nothing is charged, sent or saved.</div>
+ <section class="cks" id="ckpay"><h2><i>4</i>Payment</h2><div class="testn" id="cktest" style="display:none"><b>Payments aren't connected yet.</b> This card form is a placeholder until your payment processor is wired up (see <code>site/payment-config.js</code>). Nothing is charged, sent or saved.</div><div class="testn pdone" id="ckhosted" style="display:none;background:#eef6f7;color:var(--teal)"><b>Secure payment:</b> clicking <em>Continue</em> below takes you to <span id="ckprov">our payment processor</span> to complete your purchase.</div>
   <label>Name on card<input autocomplete="cc-name" data-cc></label><label>Card number<input inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" maxlength="23" data-cc id="ccnum"></label>
   <div class="g3"><label>Expiry<input inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" maxlength="7" data-cc id="ccexp"></label><label>CVC<input inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4" data-cc></label><label>Billing ZIP<input inputmode="numeric" autocomplete="postal-code" maxlength="10" data-cc></label></div>
   <p class="secure">🔒 Once connected, card details go straight to the payment processor and never touch Dispensary.Reviews servers.</p></section>
@@ -612,10 +612,10 @@ function ckSync(){const {plan,bill}=CK,P=PLANS[plan],paid=plan!=='free';
  document.querySelectorAll('[data-ckp]').forEach(x=>x.classList.toggle('on',x.dataset.ckp===plan));
  document.querySelectorAll('[data-ckpr]').forEach(x=>{const Q=PLANS[x.dataset.ckpr];if(!Q.m){x.innerHTML='<b>$0</b>';return}const yr=money(Q.y)+'/yr',mo=money(Q.m)+'/mo',sv=money(save(x.dataset.ckpr));x.innerHTML=bill==='y'?`<b>${yr}</b><s>${mo}</s><em>save ${sv}/yr</em>`:`<b>${mo}</b><span class="alt">or ${yr} · save ${sv}</span>`;});
  document.querySelectorAll('[data-ckb]').forEach(x=>x.classList.toggle('on',x.dataset.ckb===bill));
- $('.ckbill').style.display=paid?'':'none';$('#ckpay').style.display=paid?'':'none';
+ const _url=payUrl(),_prov=(window.__PAYMENT||{}).provider||'our payment processor';$('.ckbill').style.display=paid?'':'none';$('#ckpay').style.display=paid&&!_url?'':'none';const _t=$('#cktest'),_h=$('#ckhosted');if(_t)_t.style.display=paid&&!_url?'':'none';if(_h){_h.style.display=paid&&_url?'':'none';const _ps=$('#ckprov');if(_ps)_ps.textContent=_prov}
  const due=paid?(bill==='y'?P.y:P.m):0;const nx=new Date();if(bill==='y')nx.setFullYear(nx.getFullYear()+1);else nx.setMonth(nx.getMonth()+1);const nd=nx.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
  $('#ckren').textContent=paid?`, and I authorize ${money(due)} today and every ${bill==='y'?'year':'month'} until I cancel`:'';
- $('#ckgo').textContent=paid?`Pay ${money(due)} and start ${P.n}`:'Claim my free listing';
+ $('#ckgo').textContent=paid?(_url?`Continue to ${_prov} — ${money(due)}`:`Pay ${money(due)} and start ${P.n}`):'Claim my free listing';
  const l=byId[CK.lid];
  $('#cksum').innerHTML=`<div class="sl"><span>${plan==='select'?ico.chk:''}${P.n} plan</span><b>${paid?(bill==='y'?money(P.y)+'/yr':money(P.m)+'/mo'):'$0'}</b></div>
   <div class="sl sm"><span>Listing</span><span>${l?esc(l.n):CK.add?'New listing':'Not chosen yet'}</span></div>
@@ -636,12 +636,14 @@ document.addEventListener('click',e=>{const t=e.target;let x;
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='ckq')ckSearch(t.value);
  if(t.id==='ccnum')t.value=t.value.replace(/\D/g,'').slice(0,19).replace(/(\d{4})(?=\d)/g,'$1 ');
  if(t.id==='ccexp'){const v=t.value.replace(/\D/g,'').slice(0,4);t.value=v.length>2?v.slice(0,2)+' / '+v.slice(2):v}});
-document.addEventListener('submit',e=>{if(e.target.id!=='ckf')return;e.preventDefault();const f=e.target,paid=CK.plan!=='free';
+function payUrl(){try{const P=(window.__PAYMENT||{}).links||{};return P[CK.plan+'_'+CK.bill]||''}catch(e){return ''}}
+document.addEventListener('submit',e=>{if(e.target.id!=='ckf')return;e.preventDefault();const f=e.target,paid=CK.plan!=='free';const link=payUrl();
  const miss=[...f.querySelectorAll('[required]')].filter(i=>i.offsetParent&&(i.type==='checkbox'?!i.checked:!i.value.trim()));
- const ccMiss=paid&&[...f.querySelectorAll('[data-cc]')].some(i=>!i.value.trim());
+ const ccMiss=paid&&!link&&[...f.querySelectorAll('[data-cc]')].some(i=>!i.value.trim());
  if(!CK.lid&&!CK.add){$('#ckerr').textContent='Choose your dispensary in step 2, or add it.';return}
  if(miss.length||ccMiss){$('#ckerr').textContent='Please fill in the highlighted fields.';f.querySelectorAll('[required],[data-cc]').forEach(i=>i.classList.toggle('bad',i.offsetParent&&(i.type==='checkbox'?!i.checked:!i.value.trim())));return}
  f.querySelectorAll('[data-cc]').forEach(i=>i.value='');
+ if(paid&&link){location.href=link;return}
  const P=PLANS[CK.plan],l=byId[CK.lid];
  $('#app').innerHTML=`<div class="page"><p class="kick">Order ready</p><h1>${paid?'You picked '+P.n+'.':'Your free listing is ready to claim.'}</h1><p class="lede">${l?esc(l.n)+' · '+esc(fullAddr(l)):'Your new listing'}<br>${paid?(CK.bill==='y'?money(P.y)+' per year':money(P.m)+' per month'):'$0'}</p>
  <div class="testn"><b>Test mode:</b> no payment was taken, no card details were kept and no account was created. When a payment processor is connected, this step charges the card and sends the confirmation email.</div>
@@ -670,6 +672,7 @@ function route(){const h=(location.hash||'#home').slice(1);updateSeo(h);$('#mnav
   renderRes();return}
  else if(h.startsWith('d-')&&byId[h.slice(2)]){const l=byId[h.slice(2)];app.innerHTML=detail(l);requestAnimationFrame(()=>{pano(l);drawMap($('#nmap'),D.listings.filter(x=>x.s===l.s),[l.s]);const lm=$('#lmap');if(lm){drawMap(lm,[l],[l.s]);const [x,y,w,hh]=lm._vb;const f=.35;lm._vb=[l.x-w*f/2,l.y-hh*f/2,w*f,hh*f];renderMap(lm,[l])}})}
  else if(h==='quiz'){Q={i:-1,a:{}};app.innerHTML=quiz()}
+ else if(h==='checkout-done'){app.innerHTML='<div class="page" style="text-align:center;padding:80px 20px"><p class="kick">Success</p><h1>You\'re all set.</h1><p class="lede">Thanks for subscribing. Check your email for a link to open your dashboard and finish setting up your listing.</p><a class="btn-tl" href="#home">Back to Dispensary.Reviews</a></div>'}
  else if(h==='state-laws')app.innerHTML=laws();else if(h==='how-it-works')app.innerHTML=how();else if(h==='faqs')app.innerHTML=faqs();else if(h==='about')app.innerHTML=about();else if(h==='for-dispensaries')app.innerHTML=forD();else if(h.startsWith('checkout')){const q=h.split('/');app.innerHTML=checkout(q[1],q[2],q[3]);ckInit()}
  else {app.innerHTML=home();renderGeoRow()}
  scrollTo(0,0);bindHome()}
