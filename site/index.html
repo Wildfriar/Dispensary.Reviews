@@ -358,6 +358,35 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 0}
 .agebox .agefoot{margin:18px 0 0;font-size:12px;color:#999}
 .ageno-screen{text-align:center;padding:60px 24px;font:400 16px/1.5 var(--inter);color:var(--ink)}
 .ageno-screen h1{font:700 28px/1.2 var(--cal);color:var(--ink);margin:0 0 10px}
+
+/* Reviews section */
+.revsec{margin-top:40px}
+.revsec .avg{display:flex;align-items:baseline;gap:12px;margin:0 0 14px}
+.revsec .avg b{font:700 44px/1 Inter;color:var(--ink)}
+.revsec .avg .stars{font-size:22px;color:var(--gold);letter-spacing:2px}
+.revsec .avg span{color:var(--gray7);font-size:14px}
+.revsec .writebtn{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;border:0;padding:12px 20px;border-radius:10px;font:600 14px Inter;cursor:pointer;margin:0 0 20px}
+.revlist{display:flex;flex-direction:column;gap:14px}
+.revcard{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.revcard .rh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.revcard .rh b{font-size:15px;color:var(--ink)}
+.revcard .rh .rs{color:var(--gold);letter-spacing:1px;font-size:14px}
+.revcard .rw{color:var(--gray7);font-size:12px;margin-bottom:8px}
+.revcard .rt{color:var(--ink);font-size:14px;line-height:1.6;white-space:pre-wrap}
+.revcard .rf{margin-top:10px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--gray7)}
+.revcard .rf button{background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:500 12px Inter;color:var(--gray7);cursor:pointer}
+.revcard .rf button:hover:not(:disabled){border-color:var(--teal);color:var(--teal)}
+.revcard .orsp{margin-top:12px;background:#eef6f7;border-left:3px solid var(--teal);padding:10px 14px;border-radius:4px;font-size:13px;color:var(--ink)}
+.revcard .orsp b{display:block;margin-bottom:4px;color:var(--teal);font-size:12px}
+.revempty{background:#fafafa;border:1px dashed var(--line);border-radius:12px;padding:24px;text-align:center;color:var(--gray7);font-size:14px}
+.revempty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+/* Review submission modal */
+.revf label{display:block;font:600 12px Inter;color:var(--gray7);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.revf input,.revf textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font:500 14px Inter;background:#fff}
+.revf textarea{min-height:90px;resize:vertical;font-family:inherit}
+.revf .stars-pick{display:flex;gap:6px;font-size:28px;cursor:pointer;color:#ccc}
+.revf .stars-pick span:hover,.revf .stars-pick span.on{color:var(--gold)}
+.revf .hp{position:absolute;left:-9999px;top:-9999px}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -578,8 +607,29 @@ function detail(l){const s=ST(l.s);const near=D.listings.filter(x=>x.s===l.s&&x.
  <div class="dsec"><h2>Dispensary type</h2><p class="sub">The kinds of customers this dispensary is licensed to serve.</p>${box(l.cats.map(c=>TYPES[c]))}</div>
  <div class="dsec"><h2>Products &amp; menu</h2><p class="sub">Product categories this dispensary typically carries.</p>${box(P.prod)}</div>
  <div class="dsec"><h2>Special offerings &amp; amenities</h2><p class="sub">Conveniences, services and on-site features that improve your visit.</p>${box(P.am)}</div>
- <div class="dsec"><h2>Payment</h2><p class="sub">Payment Accepted</p>${box(P.pay)}</div></div>
+ <div class="dsec"><h2>Payment</h2><p class="sub">Payment Accepted</p>${box(P.pay)}</div><section class="revsec" id="revs" data-listing="${l.id}"><h2 style="margin:0 0 10px">Reviews</h2><div id="revwrap"><p class="sub">Loading reviews…</p></div></section></div>
  <aside class="side"><div class="badge"><div class="b">STATE<br>LICENSED</div><span>${esc(s.n)} licensed</span></div><h4>Dispensary type</h4><ul>${l.cats.map(c=>`<li>${TYPES[c]}</li>`).join('')}</ul><h4>Products</h4><ul>${P.prod.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Amenities</h4><ul>${P.am.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Payment</h4><ul>${P.pay.map(x=>`<li>${x}</li>`).join('')}</ul></aside></div>${nearB}</div>`}
+// --- Reviews (uses /api/reviews; gracefully hides if backend not configured) ---
+async function loadReviews(){const sec=document.getElementById('revs');if(!sec)return;const lid=sec.dataset.listing;const wrap=document.getElementById('revwrap');
+ try{const r=await fetch('/api/reviews?listing='+encodeURIComponent(lid));if(!r.ok)throw 0;const d=await r.json();if(!d.enabled){sec.style.display='none';return}renderReviews(wrap,d,lid)}catch(e){sec.style.display='none'}}
+function renderReviews(wrap,d,lid){const stars=n=>'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n));
+ const safe=s=>esc(s||'');
+ const head=`<div class="avg">${d.count?`<b>${d.avg.toFixed(1)}</b><span class="stars">${stars(d.avg)}</span><span>${d.count} review${d.count===1?'':'s'}</span>`:'<span>Be the first to review this dispensary.</span>'}</div><button class="writebtn" id="revwrite">✎ Write a review</button>`;
+ const list=d.count?`<div class="revlist">${d.reviews.map(r=>`<article class="revcard" data-id="${r.id}"><div class="rh"><b>${safe(r.reviewer_name)}</b><span class="rs">${stars(r.rating)}</span></div><div class="rw">${new Date(r.created_at).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})}</div><div class="rt">${safe(r.text)}</div>${r.owner_response?`<div class="orsp"><b>Response from the owner</b>${safe(r.owner_response)}</div>`:''}<div class="rf"><button type="button" data-helpful="${r.id}">👍 Helpful${r.helpful_count?' · '+r.helpful_count:''}</button></div></article>`).join('')}</div>`:'<div class="revempty"><b>No reviews yet.</b>Shared your experience? Help other shoppers out.</div>';
+ wrap.innerHTML=head+list;
+ document.getElementById('revwrite').onclick=()=>reviewModal(lid);
+ wrap.querySelectorAll('[data-helpful]').forEach(b=>b.onclick=()=>markHelpful(b));}
+async function markHelpful(btn){btn.disabled=true;try{const r=await fetch('/api/helpful',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({review_id:btn.dataset.helpful})});const d=await r.json();if(d.helpful_count)btn.textContent='👍 Helpful · '+d.helpful_count}catch{}}
+function reviewModal(lid){let picked=0;const l=byId[lid];
+ $('#mbox').innerHTML=`<h3>Write a review${l?' of '+esc(l.n):''}</h3><p style="font-size:13px;color:#555;margin:0 0 8px">Your review will go live after a quick check for spam.</p><form id="revf" class="revf"><label>Your rating</label><div class="stars-pick" id="rpick">${[1,2,3,4,5].map(n=>'<span data-s="'+n+'">★</span>').join('')}</div><label>Your review</label><textarea required maxlength="2000" placeholder="What was your experience like?"></textarea><label>Your name</label><input required maxlength="80" placeholder="Jamie D."><label>Email (not shown)</label><input type="email" required placeholder="you@example.com"><input class="hp" tabindex="-1" autocomplete="off" name="website" aria-hidden="true"><div style="display:flex;gap:10px;margin-top:20px"><button class="btn-tl" type="submit">Submit review</button><button class="btn-ot" type="button" id="revcancel">Cancel</button></div><div class="ok" id="revok">Thanks! Your review is pending moderation.</div></form>`;
+ $('#modal').classList.add('on');
+ const pick=document.getElementById('rpick');
+ pick.querySelectorAll('span').forEach(s=>s.onclick=()=>{picked=+s.dataset.s;pick.querySelectorAll('span').forEach(x=>x.classList.toggle('on',+x.dataset.s<=picked))});
+ document.getElementById('revcancel').onclick=()=>$('#modal').classList.remove('on');
+ document.getElementById('revf').onsubmit=async e=>{e.preventDefault();if(!picked)return alert('Pick a rating');
+  const f=e.target,ins=f.querySelectorAll('input,textarea');const [txt,nm,em,hp]=[ins[0].value,ins[1].value,ins[2].value,ins[3].value];
+  const r=await fetch('/api/reviews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({listing_id:lid,rating:picked,text:f.querySelector('textarea').value,reviewer_name:ins[1].value,reviewer_email:ins[2].value,website:hp})});
+  if(r.ok){document.getElementById('revok').style.display='block';setTimeout(()=>$('#modal').classList.remove('on'),1600)}else{alert('Could not submit. Try again later.')}}}
 // ---------- street view (interactive panorama, faces the storefront) ----------
 let mapsP;function loadMaps(){if(mapsP)return mapsP;mapsP=new Promise((res,rej)=>{window.__gmcb=res;const sc=document.createElement('script');sc.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(GKEY)+'&callback=__gmcb&v=weekly';sc.onerror=rej;document.head.appendChild(sc)});return mapsP}
 function pano(l){if(!GKEY)return;loadMaps().then(()=>{const g=google.maps;new g.Geocoder().geocode({address:fullAddr(l)},(r,st)=>{if(st!=='OK'||!r[0])return;const tgt=r[0].geometry.location;new g.StreetViewService().getPanorama({location:tgt,radius:60,source:g.StreetViewSource.OUTDOOR},(p,ok)=>{if(ok!=='OK')return;const el=$('#pano');if(!el)return;el.innerHTML='';const head=g.geometry?g.geometry.spherical.computeHeading(p.location.latLng,tgt):0;new g.StreetViewPanorama(el,{pano:p.location.pano,pov:{heading:head,pitch:4},zoom:0,addressControl:false,fullscreenControl:true,motionTracking:false})})})}).catch(()=>{})}
@@ -711,7 +761,7 @@ function route(){const h=(location.hash||'#home').slice(1);updateSeo(h);$('#mnav
  else if(h==='explore'||h==='search'||(m=h.match(/^explore-([a-z]{2})(?:-(recreational|medical|hemp))?$/))||(m=h.match(/^(type|amenity)-(.+)$/))){
   if(m&&m[1]==='type')setF({type:TFROM[m[2]]||''});else if(m&&m[1]==='amenity')setF({amen:(AMEN.find(a=>rs(a[0])===m[2])||[''])[0]});else if(m)setF({state:m[1].toUpperCase(),type:TFROM[m[2]]||''});else if(h==='explore'&&!UI._keep)setF({});UI._keep=0;
   renderRes();return}
- else if(h.startsWith('d-')&&byId[h.slice(2)]){const l=byId[h.slice(2)];app.innerHTML=detail(l);requestAnimationFrame(()=>{pano(l);drawMap($('#nmap'),D.listings.filter(x=>x.s===l.s),[l.s]);const lm=$('#lmap');if(lm){drawMap(lm,[l],[l.s]);const [x,y,w,hh]=lm._vb;const f=.35;lm._vb=[l.x-w*f/2,l.y-hh*f/2,w*f,hh*f];renderMap(lm,[l])}})}
+ else if(h.startsWith('d-')&&byId[h.slice(2)]){const l=byId[h.slice(2)];app.innerHTML=detail(l);loadReviews();requestAnimationFrame(()=>{pano(l);drawMap($('#nmap'),D.listings.filter(x=>x.s===l.s),[l.s]);const lm=$('#lmap');if(lm){drawMap(lm,[l],[l.s]);const [x,y,w,hh]=lm._vb;const f=.35;lm._vb=[l.x-w*f/2,l.y-hh*f/2,w*f,hh*f];renderMap(lm,[l])}})}
  else if(h==='quiz'){Q={i:-1,a:{}};app.innerHTML=quiz()}
  else if(h==='checkout-done'){app.innerHTML='<div class="page" style="text-align:center;padding:80px 20px"><p class="kick">Success</p><h1>You\'re all set.</h1><p class="lede">Thanks for subscribing. Check your email for a link to open your dashboard and finish setting up your listing.</p><a class="btn-tl" href="#home">Back to Dispensary.Reviews</a></div>'}
  else if(h==='state-laws')app.innerHTML=laws();else if(h==='how-it-works')app.innerHTML=how();else if(h==='faqs')app.innerHTML=faqs();else if(h==='about')app.innerHTML=about();else if(h==='for-dispensaries')app.innerHTML=forD();else if(h.startsWith('checkout')){const q=h.split('/');app.innerHTML=checkout(q[1],q[2],q[3]);ckInit()}
