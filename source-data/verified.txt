@@ -212,16 +212,6 @@ NY|R|Smacked|144 Bleecker St|New York|10012|data.ny.gov OCM
 NY|R|Union Square Travel Agency|835 Broadway|New York|10003|data.ny.gov OCM
 NY|R|Strain Stars|1815 Broadhollow Rd|Farmingdale|11735|data.ny.gov OCM
 NY|R|FlynnStoned Cannabis Company|219 Walton St|Syracuse|13202|data.ny.gov OCM
-NJ|R|Beyond Hello|415 US-46|Little Ferry|07643|data.nj.gov CRC
-NJ|R|Breakwater Dispensary|2 Corporate Dr, Ste E|Cranbury|08512|data.nj.gov CRC
-NJ|R|Garden State Natural Green|4597 NJ-27|Kingston|08528|data.nj.gov CRC
-NJ|R|Zen Leaf|600 High St|Mount Holly|08060|data.nj.gov CRC
-NJ|R|1634 Funk|394 Communipaw Ave|Jersey City|07304|data.nj.gov CRC
-NJ|M|The Apothecarium|55 S Main St|Phillipsburg|08865|data.nj.gov CRC
-NJ|M|Ascend|174 NJ-17|Rochelle Park|07662|data.nj.gov CRC
-NJ|M|Curaleaf|640 Creek Rd|Bellmawr|08031|data.nj.gov CRC
-NJ|M|RISE|26-48 Bloomfield Ave|Bloomfield|07003|data.nj.gov CRC
-NJ|M|The Cannabist|1062 N Delsea Dr|Vineland|08360|data.nj.gov CRC
 AZ|R|Zen Leaf|2710 E Indian School Rd|Phoenix|85016|zenleafdispensaries.com
 AZ|R|Zen Leaf|520 S Price Rd|Tempe|85288|zenleafdispensaries.com
 AZ|R|Zen Leaf|550 W McKellips Rd|Mesa|85201|zenleafdispensaries.com
@@ -768,3 +758,338 @@ MA|M|Green Meadows Farm|64 Mill Street|Southbridge|01550|masscannabiscontrol.com
 MA|M|Trulieve|220 William F Mcclellan Highway|Boston|02128|masscannabiscontrol.com
 MA|M|Liberty Compassion, Inc.|175 Circuit Avenue|West Springfield|01089|masscannabiscontrol.com
 MA|M|Middlesex Integrative Medicine, Inc.|76 Astor Avenue|Norwood|02062|masscannabiscontrol.com
+# New Jersey — imported from data.nj.gov
+NJ|R|1634 Funk|394 Communipaw Ave|Jersey City|07304|data.nj.gov
+NJ|R|24 Dispensary|24 Marshall Hill Rd|West Milford|07480|data.nj.gov
+NJ|R|4Twenty Somewhere|1938 Union Valley Rd|Hewitt|07421|data.nj.gov
+NJ|R|A21 Wellness|2507 US-22|Scotch Plains|07076|data.nj.gov
+NJ|R|AC Leef|470 N Albany Ave|Atlantic City|08401|data.nj.gov
+NJ|R|Altitude Cannabis|225 Atlantic City Blvd|Toms River|08757|data.nj.gov
+NJ|R|Altius NJ|60 Delsea Dr N|Glassboro|08028|data.nj.gov
+NJ|R|Andover Cannabis|144-146 Main St|Andover|07821|data.nj.gov
+NJ|R|Anja Life|225 Woodbridge Ave|Highland Park|08904|data.nj.gov
+NJ|M|Apothecarium Dispensary|55 S Main St|Phillipsburg|08865|data.nj.gov
+NJ|M|Apothecarium Dispensary|1865 Springfield Ave|Maplewood|07040|data.nj.gov
+NJ|M|Apothecarium Dispensary|200 NJ-17|Lodi|07644|data.nj.gov
+NJ|M|Ascend|325 NJ-15|Wharton|07885|data.nj.gov
+NJ|M|Ascend|461-469 West St|Fort Lee|07024|data.nj.gov
+NJ|M|Ascend|174 NJ-17|Rochelle Park|07662|data.nj.gov
+NJ|R|Atlantic Flower|118 White Horse Pike|Egg Harbor City|08215|data.nj.gov
+NJ|M|Aunt Mary's Dispensary|100 Reaville Ave|Flemington|08822|data.nj.gov
+NJ|R|Aurum Botanics|6 Fort Dix Rd|Pemberton|08068|data.nj.gov
+NJ|R|Authorized Dealer Dispensary|2600 Tonnelle Ave|North Bergen|07047|data.nj.gov
+NJ|R|Authorized Dealer Dispensary III|150 Bay St|Jersey City|07302|data.nj.gov
+NJ|R|Authorized Dealer Dispensary IV|4306 US-130|Willingboro|08046|data.nj.gov
+NJ|M|Ayr Wellness|950 US-1|Woodbridge|07095|data.nj.gov
+NJ|M|Ayr Wellness|59 NJ-35|Eatontown|07724|data.nj.gov
+NJ|M|Ayr Wellness|2536 US-22|Union|07083|data.nj.gov
+NJ|R|A-Z Supply|1283 Broad St|Bloomfield|07003|data.nj.gov
+NJ|R|B Caf Dispensary|2600 US-22|Scotch Plains|07076|data.nj.gov
+NJ|R|Baked by the River|8 Church St|Lambertville|08530|data.nj.gov
+NJ|R|Baked Goodz|484 Main St|East Orange|07018|data.nj.gov
+NJ|R|Bakin’ Bad|2834 Atlantic Ave|Atlantic City|08401|data.nj.gov
+NJ|R|Benedict's Supply|3523 John F. Kennedy Blvd|Jersey City|07307|data.nj.gov
+NJ|R|Best Budz NJ Dispensary|249 US-46|Saddle Brook|07663|data.nj.gov
+NJ|R|BestBuds|135 S Broad St|Woodbury|08096|data.nj.gov
+NJ|R|Beyond Hello Little Ferry Dispensary|415 US-46|Little Ferry|07643|data.nj.gov
+NJ|R|Blaze Green|27 E 33rd St|Paterson|07514|data.nj.gov
+NJ|R|Blaze Keyport|105 NJ-35|Keyport|07735|data.nj.gov
+NJ|R|Blazin Buddiez|991 E Commerce St|Bridgeton|08302|data.nj.gov
+NJ|R|BLKBRN Cannabis Dispensary|176 Woodbridge Ave|Highland Park|08904|data.nj.gov
+NJ|M|BLOC|1075 Easton Ave|Somerset|08873|data.nj.gov
+NJ|M|BLOC|501 US-9|Waretown|08758|data.nj.gov
+NJ|M|BLOC|1761 N Olden Ave|Ewing Township|08638|data.nj.gov
+NJ|R|Blue Oak NJ 1|1025 Broad St suite 2|Bloomfield|07003|data.nj.gov
+NJ|R|Blue Violets|628 Washington St|Hoboken|07030|data.nj.gov
+NJ|R|BluLight Cannabis|890 Mantua Pike|Woodbury Heights|08097|data.nj.gov
+NJ|R|BluLight Cannabis Dispensary - Gloucester City|401 N Broadway|Gloucester City|08030|data.nj.gov
+NJ|R|Boone Town Provisions|677 Myrtle Ave|Boonton|07005|data.nj.gov
+NJ|R|Botera Harrison|701 Frank E Rodgers Blvd N|Harrison|07029|data.nj.gov
+NJ|R|Botera Union|2290 US-22|Union|07083|data.nj.gov
+NJ|M|Breakwater|2 Corporate Dr|East Windsor|08512|data.nj.gov
+NJ|M|Breakwater|154 Westfield Ave W|Roselle Park|07204|data.nj.gov
+NJ|R|Breakwater Dispensary Cranbury|2 Corporate Dr Ste E|Cranbury|08512|data.nj.gov
+NJ|R|Bridge City Collective Dispensary|665 Hamilton St|Somerset|08873|data.nj.gov
+NJ|R|Broad Street Buds|51 Broad St #2|Phillipsburg|08865|data.nj.gov
+NJ|R|Brotherly Bud Dispensary|500 N Black Horse Pike|Mt Ephraim|08059|data.nj.gov
+NJ|M|Brute's Roots|6206 Black Horse Pike|Egg Harbor Township|08234|data.nj.gov
+NJ|M|Brute's Roots-Paulsboro|2001 S Delaware St|Paulsboro|08066|data.nj.gov
+NJ|R|Bud 2 Bloom|123 Ledgewood Ave #1a|Netcong|07857|data.nj.gov
+NJ|R|Bud City NJ|117 Water St|Newton|07860|data.nj.gov
+NJ|R|Bud It Up|34 Main St FL 2|Englishtown|07726|data.nj.gov
+NJ|R|Buddy's Dispensary|203 Main St 1st Floor|Andover|07821|data.nj.gov
+NJ|R|Budzooka Weed Dispensary|142 Broad St|Elizabeth|07201|data.nj.gov
+NJ|R|Camden Apothecary|1205 Haddon Ave|Camden|08103|data.nj.gov
+NJ|R|Candid Dispensary|3662 John F. Kennedy Blvd|Jersey City|07307|data.nj.gov
+NJ|R|Canna Bar|58 Main St|Matawan|07747|data.nj.gov
+NJ|R|Canna Remedies|2175 Spruce St|Trenton|08638|data.nj.gov
+NJ|R|Cannabis City Dispensary 137|471 W 1st Ave|Roselle|07203|data.nj.gov
+NJ|R|Cannabis Clubhouse|70-72 E Main St|Sussex|07461|data.nj.gov
+NJ|R|CannaBoy Treehouse|57 W South Orange Ave|South Orange Village|07079|data.nj.gov
+NJ|R|CannaVerde Dispensary|102a E Front St|Plainfield|07060|data.nj.gov
+NJ|R|Cannavibes|1 US-46|Elmwood Park|07407|data.nj.gov
+NJ|R|Canopy Crossroad|9 West St|Red Bank|07701|data.nj.gov
+NJ|R|Carry-On Cannabis|2379 S Black Horse Pike|Williamstown|08094|data.nj.gov
+NJ|R|Casa Verde Wellness|315 US-46|Dover|07801|data.nj.gov
+NJ|R|Castaway Cannabis|6006 US-130|Delran|08075|data.nj.gov
+NJ|R|Central Jersey Dispensary|2 John F Kennedy Blvd|Somerset|08873|data.nj.gov
+NJ|R|Citi Roots|4585 NJ-27|Kingston|08528|data.nj.gov
+NJ|R|City Leaves|2516 Fire Rd|Egg Harbor Township|08234|data.nj.gov
+NJ|R|CityLeaf Dispensary|519 Broadway|Newark|07104|data.nj.gov
+NJ|R|Clone Canabiss|638 Newark Ave|Jersey City|07306|data.nj.gov
+NJ|R|Cloud Nine Dispensary|513-27 US-22|North Plainfield|07060|data.nj.gov
+NJ|R|Collective Beleaf Dispensary|201 S Main St Bldg A|Lambertville|08530|data.nj.gov
+NJ|R|Conservatory Cannabis Company|2516 Fire Rd|Egg Harbor Township|08234|data.nj.gov
+NJ|R|Cookies Harrison|335 Angelo Cifelli Dr|Harrison|07029|data.nj.gov
+NJ|R|Cottonmouth Dispensary|10 E Clements Bridge Rd|Runnemede|08078|data.nj.gov
+NJ|R|Cre8 Balance|289 Glenwood Ave|Bloomfield|07003|data.nj.gov
+NJ|R|CREAM Cannabis Dispensary|284 1st St|Jersey City|07302|data.nj.gov
+NJ|M|Curaleaf|191 US-130|Bordentown|08505|data.nj.gov
+NJ|M|Curaleaf|4237 US-130|Edgewater Park|08010|data.nj.gov
+NJ|M|Curaleaf|640 Creek Rd|Bellmawr|08031|data.nj.gov
+NJ|R|Cuzzie's|2750 Mt Ephraim Ave|Camden|08104|data.nj.gov
+NJ|R|Dank Poet Dispensary|245 E Washington Ave|Washington|07882|data.nj.gov
+NJ|R|Daylite Cannabis|1136 NJ-73|Mt Laurel Township|08054|data.nj.gov
+NJ|R|Dazed Cannabis - Somerset|785 Somerset St|Somerset|08873|data.nj.gov
+NJ|M|Design 710|112 Park Pl|Atlantic City|08401|data.nj.gov
+NJ|R|Dispensary of Somerset|920 Hamilton St|Somerset|08873|data.nj.gov
+NJ|R|Dispensary of Union|1603 US-22|Union|07083|data.nj.gov
+NJ|R|Do-Canna Dispensary Maplewood|751 Irvington Ave|Maplewood|07040|data.nj.gov
+NJ|R|Dogwood Green|5 Central Ave|West Orange|07052|data.nj.gov
+NJ|R|Doobiez|1612 Union Valley Rd|West Milford|07480|data.nj.gov
+NJ|M|Downtown FLWR|141 Newark Ave|Jersey City|07302|data.nj.gov
+NJ|R|Earth & Ivy|355 George St|New Brunswick|08901|data.nj.gov
+NJ|R|Earth & Ivy Lakehurst|29 Union Ave|Lakehurst|08733|data.nj.gov
+NJ|M|Eastern Green|78 NJ-73|Voorhees Township|08043|data.nj.gov
+NJ|R|Elevated by TheCannaBossLady|9 Highland Pl|Maplewood|07040|data.nj.gov
+NJ|R|Elevated Herb|1846 NJ-23|West Milford|07480|data.nj.gov
+NJ|R|Emerald Tea Supply Co.|368b Broad St|Bloomfield|07003|data.nj.gov
+NJ|R|Enlighten Dispensary|781 Rte 70 W|Marlton|08053|data.nj.gov
+NJ|R|Everest Dispensary|1226 Atlantic Ave|Atlantic City|08401|data.nj.gov
+NJ|R|Evergreen Nature's Remedy|1242 NJ-23|Butler|07405|data.nj.gov
+NJ|R|Evolve Cannabis|186 US-130|Bordentown|08505|data.nj.gov
+NJ|R|Far & Dotter|348 Lakehurst Rd|Browns Mills|08015|data.nj.gov
+NJ|R|Feels of Green|474 US-206|Newton|07860|data.nj.gov
+NJ|R|Fire and Oak|5 Washington St|Mt Holly|08060|data.nj.gov
+NJ|R|Flower & Flame Dispensary|601 College Dr|Blackwood|08012|data.nj.gov
+NJ|R|Flowerbomb Dispensary|1108 Clinton Ave|Irvington|07111|data.nj.gov
+NJ|R|Fresh Dispensary Eatontown|315 NJ-35 #5|Eatontown|07724|data.nj.gov
+NJ|R|Fresh Elizabeth|460 Maple Ave|Elizabeth|07202|data.nj.gov
+NJ|R|G2 Dispensary|350 US-46|Rockaway|07866|data.nj.gov
+NJ|R|Garden Greenz|190 Newark Ave|Jersey City|07302|data.nj.gov
+NJ|R|Garden State Natural Green|4597 NJ-27|Kingston|08528|data.nj.gov
+NJ|M|Garfield Gardens Dispensary|517 River Dr|Garfield|07026|data.nj.gov
+NJ|R|Gas & Grass Cannabis Recreational Dispensary|778 NJ-15 N|Lake Hopatcong|07849|data.nj.gov
+NJ|R|Ginger Hale|814 White Horse Pike|Oaklyn|08107|data.nj.gov
+NJ|R|Good Karma Dispensary|579 US-22|North Plainfield|07060|data.nj.gov
+NJ|R|Got Your Six Dispensary of New Jersey|4437 NJ-27|Princeton|08540|data.nj.gov
+NJ|R|Green Haven Industries|402 Elizabeth Ave|Elizabeth|07206|data.nj.gov
+NJ|R|Green Knight Cannabis|831 Hamilton St|Somerset|08873|data.nj.gov
+NJ|R|Green Lightning Cannabis|1503 Taylors Ln|Cinnaminson|08077|data.nj.gov
+NJ|R|Green Oasis Dispensary|632 White Horse Pike|Atco|08004|data.nj.gov
+NJ|R|Green Wellness Haven|1110 N New Rd|Pleasantville|08232|data.nj.gov
+NJ|R|Greenlight Apothecary|15 Bowling Green Pkwy|Lake Hopatcong|07849|data.nj.gov
+NJ|R|Greenstop Dispensary|516 Tonnelle Ave|Jersey City|07307|data.nj.gov
+NJ|R|Gynsyng|14 S Center St|Merchantville|08109|data.nj.gov
+NJ|R|Hackettstown Dispensary|321 Mountain Ave|Hackettstown|07840|data.nj.gov
+NJ|R|Hamm & Chaz Cannabis Dispensary|747 West Side Ave|Jersey City|07306|data.nj.gov
+NJ|R|Happy Leaf|200 N White Horse Pike|Somerdale|08083|data.nj.gov
+NJ|R|Hashery|409 NJ-17|Hackensack|07601|data.nj.gov
+NJ|R|Hazy Harvest Dispensary|398 Pacific Ave Unit 1|Jersey City|07304|data.nj.gov
+NJ|R|Hello High|7685 Black Horse Pike|Hammonton|08037|data.nj.gov
+NJ|R|Herb Haus|300 Washington Ave|Carlstadt|07072|data.nj.gov
+NJ|R|Herbalicity|246 Raritan Ave|Highland Park|08904|data.nj.gov
+NJ|R|Herb's Premium Dispensary|757 Franklin Blvd|Somerset|08873|data.nj.gov
+NJ|R|High End Dispensary|109 Water St|South River|08882|data.nj.gov
+NJ|R|High End Gardens|25 Brookside Ave|Sussex|07461|data.nj.gov
+NJ|R|High Life Cannabis Dispensary|700 Crescent Blvd|Brooklawn|08030|data.nj.gov
+NJ|R|High Profile Lakehurst|145 NJ-70|Lakehurst|08733|data.nj.gov
+NJ|R|High Profile of Somerdale Dispensary|4 N White Horse Pike|Somerdale|08083|data.nj.gov
+NJ|R|High Rollers Dispensary|120 S Indiana Ave|Atlantic City|08401|data.nj.gov
+NJ|R|High Street Dispensary|811 High St|Hackettstown|07840|data.nj.gov
+NJ|R|Highway 90|90 Old Marlton Pike|Evesham|08053|data.nj.gov
+NJ|R|Holistic Re-Leaf|321 Mt Hope Ave|Rockaway|07866|data.nj.gov
+NJ|M|Holistic Solutions|451 White Horse Pike|Atco|08004|data.nj.gov
+NJ|R|Honey Buzz Farms|1724 Atlantic Ave|Atlantic City|08401|data.nj.gov
+NJ|M|HoneyGrove|1337 Blackwood-Clementon Rd|Clementon|08021|data.nj.gov
+NJ|R|HoneyStash Dispensary|700 Middlesex Ave|Metuchen|08840|data.nj.gov
+NJ|R|HudHaus|9001 River Rd|North Bergen|07047|data.nj.gov
+NJ|R|Hudsonica Inc.|1427 Grand St|Hoboken|07030|data.nj.gov
+NJ|R|HZY Goods|19 Prospect St|East Orange|07017|data.nj.gov
+NJ|M|Illicit Gardens Dispensary Secaucus|30 Wood Ave|Secaucus|07094|data.nj.gov
+NJ|R|Indigo|302 Crescent Blvd|Brooklawn|08030|data.nj.gov
+NJ|R|Indoor Treez|2143 Rte 4|Fort Lee|07024|data.nj.gov
+NJ|R|INSA Coastline Dispensary|1580 US-9|Cape May Court House|08210|data.nj.gov
+NJ|R|Island Vibez|18 Roosevelt Ave|Plainfield|07060|data.nj.gov
+NJ|R|J & J Cannabis Dispensary|3055 NJ-23 Unit A|Oak Ridge|07438|data.nj.gov
+NJ|R|Jane’s Joint Boutique Dispensary|142 Lakeview Dr S|Gibbsboro|08026|data.nj.gov
+NJ|R|Jersey Dispensary|638 Communipaw Ave|Jersey City|07304|data.nj.gov
+NJ|R|Jersey Leaf|554 West Side Ave|Jersey City|07304|data.nj.gov
+NJ|R|Jersey Meds|7 NJ-31|Pennington|08534|data.nj.gov
+NJ|R|Jersey Roots|1433 Union Valley Rd|West Milford|07480|data.nj.gov
+NJ|R|Jester's Joint|70 Easton Ave|New Brunswick|08901|data.nj.gov
+NJ|R|Joy Leaf|711 E 1st Ave|Roselle Park|07204|data.nj.gov
+NJ|R|Juniper Lane|2305 Atlantic Ave|Atlantic City|08401|data.nj.gov
+NJ|R|Kind Kush|279 US-46|Rockaway|07866|data.nj.gov
+NJ|R|Kine Buds Maywood|113 E Passaic St|Maywood|07607|data.nj.gov
+NJ|R|Kota Canna|206 Watchung Ave|Plainfield|07060|data.nj.gov
+NJ|R|La Vida Gardens|523 Washington Ave|Belleville|07109|data.nj.gov
+NJ|R|Lady L Cannabis|547 West Side Ave|Jersey City|07304|data.nj.gov
+NJ|R|Leaf Haus|900 Easton Ave|Somerset|08873|data.nj.gov
+NJ|R|Leaf Joint|391 Central Ave|Jersey City|07307|data.nj.gov
+NJ|R|Legacy to Lifted|490 West Side Ave|Jersey City|07304|data.nj.gov
+NJ|R|Legal Distribution|3112 Atlantic Ave|Atlantic City|08401|data.nj.gov
+NJ|R|Lemon 22|2006 US-22|Scotch Plains|07076|data.nj.gov
+NJ|R|Liberty Cannabis Dispensary North Brunswick|602 Grand Ave|North Brunswick Township|08902|data.nj.gov
+NJ|R|Lilac Dispensary|79 Halsey St|Newark|07102|data.nj.gov
+NJ|R|Loud House|112 N 3rd St|Camden|08102|data.nj.gov
+NJ|R|Mad Hatter Dispensary|845 US-1|Avenel|07001|data.nj.gov
+NJ|R|Main Street Dispensary|311 Raritan Ave|Highland Park|08904|data.nj.gov
+NJ|R|Marvins Gardens|1723 Pacific Ave|Atlantic City|08401|data.nj.gov
+NJ|R|Mass Grown|34 Mill St|Mt Holly|08060|data.nj.gov
+NJ|R|Med Leaf|201 Philadelphia Ave|Egg Harbor City|08215|data.nj.gov
+NJ|R|Memes Danckk World|1704 John F. Kennedy Blvd|Jersey City|07305|data.nj.gov
+NJ|R|Midnight Greens|5100 NJ-42|Blackwood|08012|data.nj.gov
+NJ|R|Milligrams|813 E Gate Dr|Mt Laurel Township|08054|data.nj.gov
+NJ|R|MindLift Dispensary|517 Park Ave|Plainfield|07060|data.nj.gov
+NJ|R|Mister Jones|655 US-46|Little Falls Township|07424|data.nj.gov
+NJ|R|MMD NJ|655 Newark Ave|Jersey City|07306|data.nj.gov
+NJ|R|Moja Life|28 S Warren St|Trenton|08608|data.nj.gov
+NJ|R|Molly Ann Farms|256 Belmont Ave|Haledon|07508|data.nj.gov
+NJ|M|Monteverde NJ|45 Bridge Ave|Red Bank|07701|data.nj.gov
+NJ|R|Mountain Dispensary|46 NJ-94|Vernon Township|07462|data.nj.gov
+NJ|R|Mountain View Farmacy|74 Oak Ridge Rd|Oak Ridge|07438|data.nj.gov
+NJ|M|MPX NJ|153 S New York Ave|Atlantic City|08401|data.nj.gov
+NJ|M|MPX NJ|5035 Central Hwy|Pennsauken Township|08109|data.nj.gov
+NJ|M|MPX NJ|581 Berlin - Cross Keys Rd|Sicklerville|08081|data.nj.gov
+NJ|R|NAR Cannabis|4004 Church Rd|Mt Laurel Township|08054|data.nj.gov
+NJ|R|Natural Apothecary|27 Washington Ave|Belleville|07109|data.nj.gov
+NJ|R|Nature’s Motivation|1095 Clinton Ave|Irvington|07111|data.nj.gov
+NJ|R|Nevaeh Verde Dispensary|176 Belmont Ave|Belleville|07109|data.nj.gov
+NJ|R|New Era Dispensary|80-88 Main St|South Bound Brook|08880|data.nj.gov
+NJ|R|New Frontier Solutions|473 E Broadway|Salem|08079|data.nj.gov
+NJ|R|Nightjar|549 Bloomfield Ave|Bloomfield|07003|data.nj.gov
+NJ|R|Nile of NJ|5409 Bergenline Ave|West New York|07093|data.nj.gov
+NJ|R|Nirvana|1134 NJ-73|Mt Laurel Township|08054|data.nj.gov
+NJ|R|Nirvana Dispensary Saddle Brook|225 US-46|Saddle Brook|07663|data.nj.gov
+NJ|R|NJ Leaf Aberdeen|369 NJ-35 S|Cliffwood|07721|data.nj.gov
+NJ|M|NJ Leaf Freehold|546 Park Ave|Freehold|07728|data.nj.gov
+NJ|R|NJ Leaf Keansburg|77 NJ-36|Keansburg|07734|data.nj.gov
+NJ|M|NJ Leaf North Brunswick|1345 US-1|North Brunswick Township|08902|data.nj.gov
+NJ|R|NJ Pure|A-10|4313 US-130, Edgewater Park|08010|data.nj.gov
+NJ|R|Noire Dispensary|171 Maplewood Ave|Maplewood|07040|data.nj.gov
+NJ|R|Northeast Alternatives Dispensary|780 US-130|Hamilton Township|08691|data.nj.gov
+NJ|R|Nova Farms|642 Mantua Pike|Woodbury|08096|data.nj.gov
+NJ|R|Ohm Theory|213 US-46|Elmwood Park|07407|data.nj.gov
+NJ|R|One Green Leaf|95 Lakeview Dr N|Gibbsboro|08026|data.nj.gov
+NJ|R|Organic Farms|2895 Mt Ephraim Ave|Camden|08104|data.nj.gov
+NJ|R|Organic Fusion Dispensary|1114 Springfield Ave|Irvington|07111|data.nj.gov
+NJ|R|OTC Jersey|167 New Jersey Ave|Absecon|08201|data.nj.gov
+NJ|R|Phasal|1100 N Black Horse Pike|Runnemede|08078|data.nj.gov
+NJ|R|Phula|60-62 High St|Mt Holly|08060|data.nj.gov
+NJ|R|Plant Base|148 E 2nd St|Plainfield|07060|data.nj.gov
+NJ|R|Plantabis|2077 US-1|Rahway|07065|data.nj.gov
+NJ|R|Plantopia|37 Main St|Englishtown|07726|data.nj.gov
+NJ|R|PPP Dispensary|3001 Atlantic Ave|Atlantic City|08401|data.nj.gov
+NJ|R|Premo|2 E Front St|Keyport|07735|data.nj.gov
+NJ|R|Premo Dover|330 S Salem St|Dover|07801|data.nj.gov
+NJ|R|Public Absecon|792a White Horse Pike|Absecon|08201|data.nj.gov
+NJ|R|Puffin Store|382 George St|New Brunswick|08901|data.nj.gov
+NJ|R|Pure Blossom|2554 Pennington Rd|Pennington|08534|data.nj.gov
+NJ|R|Pure Natural Vibes|470 Prospect Ave|West Orange|07052|data.nj.gov
+NJ|R|Quality Cannabliss|1610 N Black Horse Pike|Blackwood|08012|data.nj.gov
+NJ|R|Quality Roots|850 Rte 70 W|Marlton|08053|data.nj.gov
+NJ|R|Queen City Remedies|1353 South Ave|Plainfield|07062|data.nj.gov
+NJ|R|Red Oak Dispensary|401 White Horse Pike|Absecon|08201|data.nj.gov
+NJ|R|Releaf Cannabis|1024 S Black Horse Pike|Williamstown|08094|data.nj.gov
+NJ|R|Releaf Newton|78 Mill St|Newton|07860|data.nj.gov
+NJ|M|Restore NJ|300 William Dalton Dr|Glassboro|08028|data.nj.gov
+NJ|M|RIPT|220 Broadway|Jersey City|07306|data.nj.gov
+NJ|M|RISE|145 Rte 4|Paramus|07652|data.nj.gov
+NJ|M|RISE|196 3rd Ave 3 c|Paterson|07514|data.nj.gov
+NJ|M|RISE|26-48 Bloomfield Ave|Bloomfield|07003|data.nj.gov
+NJ|R|Roll Models|731 E St Georges Ave|Roselle|07203|data.nj.gov
+NJ|R|Rollin' Green|1011 Arctic Ave|Atlantic City|08401|data.nj.gov
+NJ|M|Roots Dispensary|4402 US-130|Willingboro|08046|data.nj.gov
+NJ|R|RushBudz Dispensary|77 Main St|South Bound Brook|08880|data.nj.gov
+NJ|R|Ruuted|14 Main St|Englishtown|07726|data.nj.gov
+NJ|R|Sage Dispensary|1170 NJ-73|Mt Laurel Township|08054|data.nj.gov
+NJ|R|Salt Air Botanicals|1127 Arctic Ave|Atlantic City|08401|data.nj.gov
+NJ|M|Sanctuary Cannabis|2581 US-22|Scotch Plains|07076|data.nj.gov
+NJ|R|Scarlet Reserve Room|5 Hamilton Rd|Englishtown|07726|data.nj.gov
+NJ|R|Sea & Leaf|3860 Bayshore Rd|North Cape May|08204|data.nj.gov
+NJ|R|Shipwreck'd|300 W Sylvania Ave|Neptune City|07753|data.nj.gov
+NJ|R|Shore House Canna|124 Sunset Blvd|Cape May|08204|data.nj.gov
+NJ|M|SilverLeaf Wellness|1743 NJ-27|Somerset|08873|data.nj.gov
+NJ|R|Simply Pure Trenton|1531 N Olden Ave|Ewing Township|08638|data.nj.gov
+NJ|R|Sky Cannabis|52 E Broad St unit 9|Hopewell|08525|data.nj.gov
+NJ|R|Social Dispensary|614 N Pearl St|Bridgeton|08302|data.nj.gov
+NJ|R|Somerset Green|729 Somerset St|Somerset|08873|data.nj.gov
+NJ|R|Soulflora|2713 NJ-23|Newfoundland|07435|data.nj.gov
+NJ|R|Sparkology|3231 NJ-27|Franklin Park|08823|data.nj.gov
+NJ|R|Spot 23 LLC|2915 NJ-23|Newfoundland|07435|data.nj.gov
+NJ|R|Springfield Ave Dispensary|1070 Springfield Ave|Irvington|07111|data.nj.gov
+NJ|R|Star Leaf Dispensary|401 E Main St|Wrightstown|08562|data.nj.gov
+NJ|R|Story Dispensary of Springfield|130 US-22|Springfield|07081|data.nj.gov
+NJ|R|Suburban Greens|100 Boulevard Blvd|Washington|07882|data.nj.gov
+NJ|R|SunnyTien|3004 Atlantic Ave|Atlantic City|08401|data.nj.gov
+NJ|R|Sussex Pharms|54 Main St|Sussex|07461|data.nj.gov
+NJ|R|Sweet Leaf's LLC|21 S Tennessee Ave|Atlantic City|08401|data.nj.gov
+NJ|M|Sweet Spot|903 White Horse Rd|Voorhees Township|08043|data.nj.gov
+NJ|R|Sweetspot Dispensary Hamilton|147 Sloan Ave|Hamilton Township|08619|data.nj.gov
+NJ|R|Sweetspot River Edge|75 Rte 4|River Edge|07661|data.nj.gov
+NJ|R|Taste of Earth|108 Wheat Rd|Buena|08310|data.nj.gov
+NJ|M|The Botanist|2090 N Black Horse Pike|Williamstown|08094|data.nj.gov
+NJ|M|The Botanist|35 W Crescent Blvd|Collingswood|08108|data.nj.gov
+NJ|M|The Botanist|100 Century Dr|Egg Harbor Township|08234|data.nj.gov
+NJ|R|The Cannabis Place|1544 John F. Kennedy Blvd|Jersey City|07305|data.nj.gov
+NJ|M|The Cannabist|4476 Black Horse Pike Suite 2|Mays Landing|08330|data.nj.gov
+NJ|M|The Cannabist|1062 N Delsea Dr|Vineland|08360|data.nj.gov
+NJ|M|The Cannabist|1692 Clements Bridge Rd|Deptford|08096|data.nj.gov
+NJ|R|The Frosted Nug at Red Bank|22 Bridge Ave|Red Bank|07701|data.nj.gov
+NJ|R|The G Factory - Recreational Dispensary|1848 White Horse Pike|Camden|08103|data.nj.gov
+NJ|R|The Grass Cab|949 Spring Valley Rd|Maywood|07607|data.nj.gov
+NJ|R|The Green Initiative|1062 Mantua Pike|Wenonah|08090|data.nj.gov
+NJ|R|The Happy Farmer|106 Ark Rd|Lumberton Township|08048|data.nj.gov
+NJ|R|The Healing Side|2415 Pacific Ave|Atlantic City|08401|data.nj.gov
+NJ|R|The Honorable Plant|123 Bay Ave|Highlands|07732|data.nj.gov
+NJ|R|The Jersey Joint Dispensary|7-11 State St|Glassboro|08028|data.nj.gov
+NJ|R|The Leaf and Seed Dispensary|328 White Horse Pike Unit L|Clementon|08021|data.nj.gov
+NJ|R|The Library of New Jersey|1-3 Washington St|West Orange|07052|data.nj.gov
+NJ|R|The Medicine Woman|660 Tonnelle Ave|Jersey City|07307|data.nj.gov
+NJ|R|The Next Chapter Market|1808 Brielle Ave|Ocean Township|07712|data.nj.gov
+NJ|R|The Other Side Dispensary|36 Congress St|Jersey City|07307|data.nj.gov
+NJ|R|The Retreat - Jersey City Dispensary|656 Grand St|Jersey City|07304|data.nj.gov
+NJ|R|The Social Leaf|334 Atlantic City Blvd|Toms River|08757|data.nj.gov
+NJ|M|The Station|86 River St|Hoboken|07030|data.nj.gov
+NJ|R|The Station Dispensary|201 Wright St|Newark|07114|data.nj.gov
+NJ|R|The THC Shop|1740 Atlantic Ave|Atlantic City|08401|data.nj.gov
+NJ|R|The Wildflower Market|1810 Wayside Rd suite a|Eatontown|07724|data.nj.gov
+NJ|M|Theo A. Cannabis|3059 NJ-27 unit 104|Franklin Park|08823|data.nj.gov
+NJ|M|Theory Wellness|461 New York Ave|Trenton|08638|data.nj.gov
+NJ|R|Timber 5|695 Hamilton St|Somerset|08873|data.nj.gov
+NJ|M|Toke Lane - Trenton|226 S Broad St|Trenton|08608|data.nj.gov
+NJ|R|Township Green|15-17 E Scott St|Riverside|08075|data.nj.gov
+NJ|R|Tree House Co-Op Dispensary|326 NJ-73|Voorhees Township|08043|data.nj.gov
+NJ|R|Treeotics|467 Lyons Ave|Newark|07112|data.nj.gov
+NJ|R|Twisted Hat Cannabis|515 Shell Rd|Carneys Point|08069|data.nj.gov
+NJ|R|Uforia Dispensary|138 Griffith St|Jersey City|07307|data.nj.gov
+NJ|R|Uma Flowers|100 Ridgedale Ave|Morristown|07960|data.nj.gov
+NJ|R|Uncle Beez Greeneryz|41 S Virginia Ave|Penns Grove|08069|data.nj.gov
+NJ|R|Union Chill|204 N Union St|Lambertville|08530|data.nj.gov
+NJ|R|Unity Rd. Cannabis Shop|105 Essex St|Maywood|07607|data.nj.gov
+NJ|R|Unity Rd. Cannabis Shop|441 Elizabeth Ave|Somerset|08873|data.nj.gov
+NJ|M|URB’N Dispensary|378 South St|Newark|07105|data.nj.gov
+NJ|R|Urge|941 Elizabeth Ave|Elizabeth|07201|data.nj.gov
+NJ|M|Valley Wellness|407 US-202|Raritan|08869|data.nj.gov
+NJ|R|Vigor Dispensary|1082 NJ-34|Matawan|07747|data.nj.gov
+NJ|R|Vigor Dispensary - Tinton Falls|3176 Shafto Rd Building A|Suite 7, Tinton Falls|07753|data.nj.gov
+NJ|R|Village Hoboken|516 Washington St|Hoboken|07030|data.nj.gov
+NJ|R|Voltaire NJ|47 Mill St|Mt Holly|08060|data.nj.gov
+NJ|R|West Orange Wellness|26 S Valley Rd|West Orange|07052|data.nj.gov
+NJ|R|Woodbury Wellness|818 N Broad St|Woodbury|08096|data.nj.gov
+NJ|R|Xena NJ|759a Bergen Ave|Jersey City|07305|data.nj.gov
+NJ|R|Zacate|Millside Shopping Center II|4037 US-130, Delran|08075|data.nj.gov
+NJ|M|Zen Leaf|117 Spring St|Elizabeth|07201|data.nj.gov
+NJ|M|Zen Leaf|3256 Brunswick Pike|Lawrence Township|08648|data.nj.gov
+NJ|R|Zen Leaf Mount Holly|600 High St|Mt Holly|08060|data.nj.gov
