@@ -171,7 +171,9 @@ function listingPage(l, state) {
 
   const callBtn = l.ph ? `<a class="btn btn-tl" href="tel:${l.ph.replace(/\D/g, '')}">📞 Call ${esc(l.ph)}</a>` : '';
   const webBtn = l.web ? `<a class="btn btn-ot" href="${esc(l.web.startsWith('http') ? l.web : 'https://' + l.web)}" rel="noopener" target="_blank">Visit website</a>` : '';
+  const dutchieBtn = l.dutchie ? `<a class="btn btn-gd" href="https://dutchie.com/dispensary/${esc(l.dutchie)}" rel="noopener" target="_blank">Shop menu on Dutchie</a>` : '';
   const mapBtn = `<a class="btn btn-gd" href="${SITE}/#d-${l.id}">See on the interactive map →</a>`;
+  const dealBanner = l.deal ? `<div style="background:linear-gradient(90deg,#fff8e1,#fff);border:1.5px solid #FFBE0B;border-radius:14px;padding:14px 18px;margin:0 0 24px;display:flex;align-items:center;gap:14px"><span style="background:#FFBE0B;color:#fff;font:700 11px Inter;padding:5px 11px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase">Today's deal</span><b>${esc(l.deal)}</b></div>` : '';
 
   const products = (l.prod || []).length ? `<h2>Products &amp; menu</h2><div class="grid3">${l.prod.map(x => `<div class="card">${esc(x)}</div>`).join('')}</div>` : '';
   const amenities = (l.am || []).length ? `<h2>Amenities</h2><div class="grid3">${l.am.map(x => `<div class="card">${esc(x)}</div>`).join('')}</div>` : '';
@@ -191,10 +193,11 @@ ${pillsFor(l)}
 <p class="meta"><b>${esc(l.a)}</b>, ${esc(l.c)}, ${esc(l.s)}${l.z ? ' ' + esc(l.z) : ''}</p>
 <p class="meta"><b>Dispensary type:</b> ${esc(typesLabel)}</p>
 ${hours}
-<div class="cta">${callBtn}${webBtn}${mapBtn}</div>
+<div class="cta">${callBtn}${dutchieBtn}${webBtn}${mapBtn}</div>
 <p class="meta" style="font-size:13px;margin-top:10px">Source: ${esc(l.src)}</p>
 </div>
 </section>
+${dealBanner}
 ${l.desc ? `<p class="lede">${esc(l.desc)}</p>` : `<p class="lede">${esc(descBase)}</p>`}
 ${products}
 ${amenities}
