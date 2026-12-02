@@ -239,11 +239,6 @@ CT|M|Zen Leaf|55 Nott Hwy|Ashford|06278|zenleafdispensaries.com
 CT|M|Zen Leaf|585 S Main St, Ste 7|Naugatuck|06770|zenleafdispensaries.com
 IL|R|Zen Leaf|222 S Halsted Street|Chicago|60661|zenleafdispensaries.com
 IL|M|Ascend|628 E Adams St|Springfield|62701|letsascend.com
-MA|R|Zen Leaf|11 Richard's Rd|Plymouth|02360|zenleafdispensaries.com
-MA|R|Zen Leaf|2 Merchant St, Suite 1|Sharon|02067|zenleafdispensaries.com
-MA|R|Ascend|272 Friend St|Boston|02114|letsascend.com
-MA|M|Ascend|1089 Washington St|Newton|02465|letsascend.com
-MA|M|Ascend|95 Coggeshall St|New Bedford|02746|letsascend.com
 MI|R|Ascend|24363 Grand River Ave|Detroit|48219|letsascend.com
 MI|R|Ascend|2741 28th St SE|Grand Rapids|49512|letsascend.com
 MI|R|Ascend|6010 B Dr N|Battle Creek|49014|letsascend.com
@@ -323,64 +318,61 @@ CT|R|Shangri-La|430 Main Avenue, Suite 102|Norwalk|06851|shangriladispensaries.c
 CT|R|Shangri-La|475 Connecticut Ave|Norwalk|06854|shangriladispensaries.com
 CT|R|Shangri-La|53 Interstate Ln|Waterbury|06705|shangriladispensaries.com
 CT|R|Shangri-La|359 New Britain Ave|Plainville|06062|shangriladispensaries.com
-MA|R|United Cultivation|601 Fitchburg State Road|Ashby|01431|masscannabiscontrol.com
-MA|R|United Cultivation|489 Main Street, Unit A|Groton|01450|masscannabiscontrol.com
-MA|R|United Cultivation|476 Main Street|Bolton|01740|masscannabiscontrol.com
 # Massachusetts — imported from masscannabiscontrol.com
-MA|RM|Cultivate Leicester, Inc.|1764 Main Street|Leicester|01524|masscannabiscontrol.com
-MA|R|Alternative Therapies Group Ii, Inc.|49 Macy Street|Amesbury|01913|masscannabiscontrol.com
-MA|RM|Cdxx MA Transco, LLC|118 Conz Street|Northampton|01060|masscannabiscontrol.com
-MA|R|Cdxx MA Transco, LLC|160 Washington Street|Brookline|02445|masscannabiscontrol.com
-MA|R|Pharmacannis Massachusetts Inc.|112 Main Street|Wareham|02571|masscannabiscontrol.com
-MA|R|I.N.S.A., Inc.|122 Pleasant Street|Easthampton|01027|masscannabiscontrol.com
-MA|RM|M3 Ventures, Inc.|9 Collins Avenue|Plymouth|02360|masscannabiscontrol.com
-MA|RM|Alternative Therapies Group Ii, Inc.|50 Grove Street|Salem|01970|masscannabiscontrol.com
-MA|RM|Northeast Alternatives, Inc.|999 William South Canning Boulevard|Fall River|02721|masscannabiscontrol.com
-MA|RM|Patriot Care Corp.|7 Legion Avenue|Greenfield|01301|masscannabiscontrol.com
-MA|R|Patriot Care Corp.|70 Industrial Avenue East|Lowell|01852|masscannabiscontrol.com
-MA|R|Alternative Therapies Group Ii, Inc.|107 Elm Street|Salisbury|01952|masscannabiscontrol.com
-MA|R|Temescal Wellness of Massachusetts, LLC|252 Coolidge Street|Hudson|01749|masscannabiscontrol.com
-MA|RM|Temescal Wellness of Massachusetts, LLC|10 Callahan Drive|Pittsfield|01201|masscannabiscontrol.com
+MA|RM|Cultivate|1764 Main Street|Leicester|01524|masscannabiscontrol.com
+MA|R|Alternative Therapies Group|49 Macy Street|Amesbury|01913|masscannabiscontrol.com
+MA|RM|RISE|118 Conz Street|Northampton|01060|masscannabiscontrol.com
+MA|R|RISE|160 Washington Street|Brookline|02445|masscannabiscontrol.com
+MA|R|Verilife|112 Main Street|Wareham|02571|masscannabiscontrol.com
+MA|R|INSA|122 Pleasant Street, Suite 144|Easthampton|01027|masscannabiscontrol.com
+MA|RM|Middlesex Cannabis Collective|9 Collins Avenue|Plymouth|02360|masscannabiscontrol.com
+MA|RM|Alternative Therapies Group|50 Grove Street|Salem|01970|masscannabiscontrol.com
+MA|RM|Northeast Alternatives|999 William South Canning Boulevard|Fall River|02721|masscannabiscontrol.com
+MA|RM|Patriot Care|7 Legion Avenue|Greenfield|01301|masscannabiscontrol.com
+MA|R|Patriot Care|70 Industrial Avenue East, Suite B|Lowell|01852|masscannabiscontrol.com
+MA|R|Alternative Therapies Group|107 Elm Street|Salisbury|01952|masscannabiscontrol.com
+MA|R|Temescal Wellness|252 Coolidge Street|Hudson|01749|masscannabiscontrol.com
+MA|RM|Temescal Wellness|10 Callahan Drive|Pittsfield|01201|masscannabiscontrol.com
 MA|R|Late Spring, Inc. D/b/a Gage Cannabis Company|38 Littleton Road|Ayer|01432|masscannabiscontrol.com
-MA|R|253 Organic, LLC|253 Millers Falls Road|Montague|01376|masscannabiscontrol.com
-MA|R|Theory Wellness Inc.|394 Stockbridge Road|Great Barrington|01230|masscannabiscontrol.com
-MA|R|Curaleaf Massachusetts, Inc.|425 Main Street|Oxford|01540|masscannabiscontrol.com
-MA|R|Caroline's Cannabis, LLC|640 Douglas Street|Uxbridge|01569|masscannabiscontrol.com
-MA|RM|Berkshire Roots, Inc.|501 Dalton Avenue|Pittsfield|01201|masscannabiscontrol.com
+MA|R|253 Organic, LLC|253 Millers Falls Road, P.o. Box 253|Montague|01376|masscannabiscontrol.com
+MA|R|Theory Wellness|394 Stockbridge Road|Great Barrington|01230|masscannabiscontrol.com
+MA|R|Curaleaf|425 Main Street|Oxford|01540|masscannabiscontrol.com
+MA|R|Caroline's Cannabis|640 Douglas Street|Uxbridge|01569|masscannabiscontrol.com
+MA|RM|Berkshire Roots|501 Dalton Avenue|Pittsfield|01201|masscannabiscontrol.com
 MA|R|Ashli's, Inc.|70 Frank Mossberg Drive|Attleboro|02703|masscannabiscontrol.com
-MA|RM|Sanctuary Medicinals, Inc.|16 Pearson Boulevard|Gardner|01440|masscannabiscontrol.com
+MA|RM|Sanctuary Medicinals|16 Pearson Boulevard|Gardner|01440|masscannabiscontrol.com
 MA|R|Good Chemistry of Mass|9 Harrison Street|Worcester|01604|masscannabiscontrol.com
 MA|R|The Green Lady Dispensary, Inc.|11 Amelia Drive|Nantucket|02554|masscannabiscontrol.com
 MA|R|The Verb Is Herb, LLC|74 Cottage Street|Easthampton|01027|masscannabiscontrol.com
-MA|R|Silver Therapeutics, Inc.|238 Main Street|Williamstown|01267|masscannabiscontrol.com
+MA|R|Silver Therapeutics|238 Main Street|Williamstown|01267|masscannabiscontrol.com
 MA|R|Deezle Cannabis, LLC|1351 Beacon Street|Brookline|02446|masscannabiscontrol.com
-MA|R|Mass Alternative Care, Inc.|1247 East Main Street|Chicopee|01020|masscannabiscontrol.com
-MA|RM|Garden Remedies, Inc.|697 Washington Street|Newton|02458|masscannabiscontrol.com
+MA|RM|Mass Alternative Care|1247 East Main Street|Chicopee|01020|masscannabiscontrol.com
+MA|RM|Garden Remedies|697 Washington Street|Newton|02458|masscannabiscontrol.com
 MA|R|Good Nature Wareham, Inc.|6 Thatcher Lane|Wareham|02571|masscannabiscontrol.com
-MA|RM|Garden Remedies, Inc.|423 Lakeside Avenue|Marlborough|01752|masscannabiscontrol.com
+MA|RM|Garden Remedies|423 Lakeside Avenue|Marlborough|01752|masscannabiscontrol.com
 MA|R|Nova Farms, LLC|1000 Washington Street|Attleboro|02703|masscannabiscontrol.com
 MA|R|Canna Provisions Inc.|220 Housatonic Street|Lee|01238|masscannabiscontrol.com
 MA|RM|Healthy Pharms, Inc.|401 East Main Street|Georgetown|01833|masscannabiscontrol.com
 MA|R|Slang, Inc.|2 Larch Street|Pittsfield|01201|masscannabiscontrol.com
 MA|R|Canna Provisions Inc.|380 Dwight Street|Holyoke|01040|masscannabiscontrol.com
-MA|R|Jushi Ma, Inc.|420 Middlesex Street|Tyngsborough|01879|masscannabiscontrol.com
+MA|R|Nature's Remedy|420 Middlesex Street|Tyngsborough|01879|masscannabiscontrol.com
 MA|R|Greener Leaf, Inc.|1450 Plymouth Avenue|Fall River|02721|masscannabiscontrol.com
 MA|R|Atlantic Medicinal Partners, Inc.|297 Highland Avenue|Salem|01970|masscannabiscontrol.com
 MA|R|Power Fund Operations, LLC|5 South Main Street|Orange|01364|masscannabiscontrol.com
-MA|RM|Jushi Ma, Inc.|266 North Main Street|Millbury|01527|masscannabiscontrol.com
+MA|RM|Nature's Remedy|266 North Main Street|Millbury|01527|masscannabiscontrol.com
 MA|R|Native Sun Wellness Inc.|37 Coolidge Street|Hudson|01749|masscannabiscontrol.com
 MA|R|In Good Health Inc.|1200 West Chestnut Street|Brockton|02301|masscannabiscontrol.com
-MA|R|Bud's Goods & Provisions Corp.|62-68 West Boylston Street|Worcester|01606|masscannabiscontrol.com
-MA|R|Bud's Goods & Provisions Corp.|330-350 Pleasant Street|Watertown|02472|masscannabiscontrol.com
-MA|RM|Commcan, Inc.|1525 Main Street|Millis|02054|masscannabiscontrol.com
-MA|R|Nature Medicines, Inc.|482 Globe Street|Fall River|02724|masscannabiscontrol.com
-MA|R|Nature Medicines, Inc.|1045 Quaker Highway|Uxbridge|01569|masscannabiscontrol.com
+MA|R|Bud's Goods & Provisions|62-68 West Boylston Street|Worcester|01606|masscannabiscontrol.com
+MA|R|Bud's Goods & Provisions|330-350 Pleasant Street|Watertown|02472|masscannabiscontrol.com
+MA|RM|CommCan|1525 Main Street|Millis|02054|masscannabiscontrol.com
+MA|R|Nature's Medicines|482 Globe Street|Fall River|02724|masscannabiscontrol.com
+MA|R|Nature's Medicines|1045 Quaker Highway|Uxbridge|01569|masscannabiscontrol.com
 MA|R|Solar Therapeutics|1400 Brayton Point Road|Somerset|02725|masscannabiscontrol.com
-MA|R|Mayflower Medicinals, Inc.|645 Park Avenue|Worcester|01603|masscannabiscontrol.com
-MA|RM|Mission Ma, Inc.|640 Lincoln Street|Worcester|01605|masscannabiscontrol.com
-MA|R|Insa, Inc.|462 Highland Avenue|Salem|01970|masscannabiscontrol.com
+MA|R|The Botanist|645 Park Avenue|Worcester|01603|masscannabiscontrol.com
+MA|R|Mission Ma, Inc.|640 Lincoln Street, Suite 200|Worcester|01605|masscannabiscontrol.com
+MA|R|INSA|462 Highland Avenue|Salem|01970|masscannabiscontrol.com
 MA|R|Boston Bud Factory Inc.|73 Sargeant Street|Holyoke|01040|masscannabiscontrol.com
-MA|R|Theory Wellness Inc.|672 Fuller Road|Chicopee|01020|masscannabiscontrol.com
+MA|RM|Theory Wellness|672 Fuller Road|Chicopee|01020|masscannabiscontrol.com
 MA|R|Potency LLC|1450 East Street - Ste 2|Pittsfield|01201|masscannabiscontrol.com
 MA|R|Health Circle, Inc.|21 Commerce Road|Rockland|02370|masscannabiscontrol.com
 MA|R|The Haven Center, Inc.|308-310 Commercial Street, Units A3, A4 and A5|Provincetown|02657|masscannabiscontrol.com
@@ -388,46 +380,46 @@ MA|R|The Haven Center, Inc.|4018 Main Street|Brewster|02631|masscannabiscontrol.
 MA|R|Local Roots Ne, Inc.|371 Lunenburg Street|Fitchburg|01420|masscannabiscontrol.com
 MA|R|Pure Oasis LLC|430 Blue Hill Avenue|Boston|02121|masscannabiscontrol.com
 MA|R|Ffd Enterprises MA|116 Newburyport Turnpike|Rowley|01969|masscannabiscontrol.com
-MA|R|Nature Medicines, Inc.|3119 Cranberry Highway|Wareham|02538|masscannabiscontrol.com
+MA|R|Nature's Medicines|3119 Cranberry Highway|Wareham|02538|masscannabiscontrol.com
 MA|RM|Berkshire Roots Inc.|253 Meridian Street|Boston|02128|masscannabiscontrol.com
-MA|R|Curaleaf Massachusetts Inc.|21 Milk Street|Boston|02109|masscannabiscontrol.com
-MA|R|Curaleaf Massachusetts Inc.|124 West Street|Ware|01082|masscannabiscontrol.com
-MA|RM|Hvv Massachusetts, Inc.|38 Great Republic Drive|Gloucester|01930|masscannabiscontrol.com
-MA|R|Good Chemistry of Massachusetts, Inc.|696 Western Avenue|Lynn|01902|masscannabiscontrol.com
+MA|R|Curaleaf|21 Milk Street|Boston|02109|masscannabiscontrol.com
+MA|R|Curaleaf|124 West Street, Unit D|Ware|01082|masscannabiscontrol.com
+MA|RM|Trulieve|38 Great Republic Drive|Gloucester|01930|masscannabiscontrol.com
+MA|R|Good Chemistry|696 Western Avenue|Lynn|01902|masscannabiscontrol.com
 MA|R|Tdma LLC|74 Grafton Street|Worcester|01604|masscannabiscontrol.com
 MA|R|Liberty Market|35 North Main Street|Lanesborough|01237|masscannabiscontrol.com
-MA|R|Four Daughters Compassionate Care, Inc.|2 Merchant Street Unit 1|Sharon|02067|masscannabiscontrol.com
+MA|R|Four Daughters Compassionate Care|2 Merchant Street Unit 1|Sharon|02067|masscannabiscontrol.com
 MA|R|Haverhill Stem LLC|124 Washington Street|Haverhill|01832|masscannabiscontrol.com
 MA|R|Apical, Inc.|102 Northampton Street|Easthampton|01027|masscannabiscontrol.com
-MA|RM|Rise Holdings, Inc.|200 Beacham Street|Chelsea|02150|masscannabiscontrol.com
-MA|R|Rise Holdings, Inc.|76-100 Pleasant Street|Dracut|01826|masscannabiscontrol.com
+MA|RM|RISE|200 Beacham Street|Chelsea|02150|masscannabiscontrol.com
+MA|R|RISE|76-100 Pleasant Street|Dracut|01826|masscannabiscontrol.com
 MA|R|Jolo Can LLC|80 Eastern Avenue|Chelsea|02150|masscannabiscontrol.com
 MA|R|Cannabis Connection, Inc.|40 Westfield Industrial Park|Westfield|01085|masscannabiscontrol.com
 MA|R|Ascend Mass, LLC|268-274 Friend Street|Boston|02114|masscannabiscontrol.com
 MA|RM|Bask, Inc.|2 Pequod Road|Fairhaven|02719|masscannabiscontrol.com
 MA|R|Bask, Inc.|400 Winthrop Street|Taunton|02780|masscannabiscontrol.com
-MA|R|Pharmacannis Massachusetts, Inc.|939 Boston Turnpike|Shrewsbury|01545|masscannabiscontrol.com
-MA|RM|Temescal Wellness of Massachusetts, LLC|665 Cochituate Road|Framingham|01701|masscannabiscontrol.com
-MA|R|Four Daughters Compassionate Care, Inc.|11 Richards Road|Plymouth|02360|masscannabiscontrol.com
+MA|R|Verilife|939 Boston Turnpike|Shrewsbury|01545|masscannabiscontrol.com
+MA|R|Temescal Wellness|665 Cochituate Road, Suite 1B|Framingham|01701|masscannabiscontrol.com
+MA|R|Four Daughters Compassionate Care|11 Richards Road|Plymouth|02360|masscannabiscontrol.com
 MA|R|Herbal Pathways|1317 East Street|Pittsfield|01201|masscannabiscontrol.com
-MA|RM|Garden Remedies, Inc.|732 Newburyport Turnpike|Melrose|02176|masscannabiscontrol.com
+MA|RM|Garden Remedies|732 Newburyport Turnpike|Melrose|02176|masscannabiscontrol.com
 MA|R|Berkshire Welco, LLC|1375 Main Street|Sheffield|01257|masscannabiscontrol.com
 MA|R|D2n2,LLC|307 Main Street|Great Barrington|01230|masscannabiscontrol.com
-MA|RM|Mass Alternative Care, Inc.|55 University Drive|Amherst|01002|masscannabiscontrol.com
-MA|RM|Cultivate Leicester, Inc.|250 Worcester Road|Framingham|01702|masscannabiscontrol.com
+MA|RM|Mass Alternative Care|55 University Drive|Amherst|01002|masscannabiscontrol.com
+MA|RM|Cultivate|250 Worcester Road|Framingham|01702|masscannabiscontrol.com
 MA|R|Enlite Cannabis Dispensary, LLC|371-391 Damon Road|Northampton|01060|masscannabiscontrol.com
-MA|R|Bountiful Farms, Inc.|300 Newburyport Turnpike Unit 1|Rowley|01969|masscannabiscontrol.com
+MA|R|Bountiful Farms|300 Newburyport Turnpike Unit 1|Rowley|01969|masscannabiscontrol.com
 MA|R|New Dia, LLC|118 Cambridge Street|Worcester|01603|masscannabiscontrol.com
 MA|R|Apothca, Inc.|1386 Massachusetts Avenue|Arlington|02476|masscannabiscontrol.com
 MA|R|Greenstar Herbals, Inc.|22-24 Main Street|Maynard|01754|masscannabiscontrol.com
-MA|R|M3 Ventures, Inc.|29 Echo Road|Mashpee|02649|masscannabiscontrol.com
+MA|R|Middlesex Cannabis Collective|29 Echo Road|Mashpee|02649|masscannabiscontrol.com
 MA|R|Janet Devco, LLC|121 Webster Avenue|Chelsea|02150|masscannabiscontrol.com
-MA|RM|Resinate, Inc.|1191 Millbury Street|Worcester|01607|masscannabiscontrol.com
-MA|RM|Resinate, Inc.|110 Pleasant Street|Northampton|01060|masscannabiscontrol.com
+MA|RM|Resinate|1191 Millbury Street|Worcester|01607|masscannabiscontrol.com
+MA|RM|Resinate|110 Pleasant Street|Northampton|01060|masscannabiscontrol.com
 MA|RM|The Heirloom Collective, Inc.|457 Russell Street|Hadley|01035|masscannabiscontrol.com
 MA|R|Lazy River Products, LLC|145 Broadway Road Dracut, MA 01826|Dracut|01826|masscannabiscontrol.com
 MA|R|Full Harvest Moonz, Inc.|101 Plaistow Road|Haverhill|01830|masscannabiscontrol.com
-MA|RM|Holistic Industries, Inc.|155 Northampton Street|Easthampton|01027|masscannabiscontrol.com
+MA|RM|Liberty|155 Northampton Street|Easthampton|01027|masscannabiscontrol.com
 MA|R|Ctdw LLC|3 Dodge Street|Salem|01970|masscannabiscontrol.com
 MA|R|Garden Wonders, Inc.|3 Route 146|Millville|01529|masscannabiscontrol.com
 MA|RM|Grass Appeal LLC|79 River Road|Uxbridge|01569|masscannabiscontrol.com
@@ -435,24 +427,24 @@ MA|R|Core Empowerment LLC|401A Centre Street|Boston|02130|masscannabiscontrol.co
 MA|R|Cannavana, Inc.|256 Weymouth Street|Rockland|02370|masscannabiscontrol.com
 MA|R|Evergreen Strategies, LLC|143 Southwest Cutoff|Worcester|01604|masscannabiscontrol.com
 MA|R|Evergreen Strategies, LLC|221 State Road|North Adams|01247|masscannabiscontrol.com
-MA|R|Cna Stores, Inc.|77 Macy Street|Amesbury|01913|masscannabiscontrol.com
-MA|R|Cna Stores, Inc.|558 River Street|Haverhill|01830|masscannabiscontrol.com
-MA|R|Bwell Holdings, Inc.|220 Commercial Street|Provincetown|02657|masscannabiscontrol.com
+MA|R|Patriot Care|77 Macy Street|Amesbury|01913|masscannabiscontrol.com
+MA|R|Patriot Care|558 River Street|Haverhill|01830|masscannabiscontrol.com
+MA|R|Bwell Holdings, Inc.|220 Commercial Street, Unit 2|Provincetown|02657|masscannabiscontrol.com
 MA|R|Highminded LLC|126 Main Street|Great Barrington|01230|masscannabiscontrol.com
 MA|R|Hennep, Inc.|246 Commercial Street|Provincetown|02657|masscannabiscontrol.com
 MA|R|Arl Healthcare Inc.|29 Harding Street|Middleborough|02346|masscannabiscontrol.com
-MA|R|Cultivate Leicester, Inc.|1023 Southbridge Street|Worcester|01610|masscannabiscontrol.com
+MA|R|Cultivate|1023 Southbridge Street|Worcester|01610|masscannabiscontrol.com
 MA|R|Galil Greenery LLC|235 Main Street|Northampton|01060|masscannabiscontrol.com
-MA|R|Northempton Enterprises, Inc.|2 Conz Street|Northampton|01060|masscannabiscontrol.com
+MA|R|Northempton Enterprises, Inc.|2 Conz Street, Units #6, #2c, #4, #2a|Northampton|01060|masscannabiscontrol.com
 MA|R|Hyecorp LLC|327 North Pearl Street|Brockton|02301|masscannabiscontrol.com
 MA|R|Green World LLC|897 North Montello Street|Brockton|02301|masscannabiscontrol.com
 MA|R|Gte Brockton LLC|747 Centre Street|Brockton|02302|masscannabiscontrol.com
-MA|R|Ns Ajo Holdings Inc.|20 Authority Drive|Fitchburg|01420|masscannabiscontrol.com
+MA|RM|Native Sun|20 Authority Drive|Fitchburg|01420|masscannabiscontrol.com
 MA|R|Green Stratus Corp.|255 North Pearl Street|Brockton|02301|masscannabiscontrol.com
 MA|R|The Old Bank, LLC|10 Main Street|Wellfleet|02667|masscannabiscontrol.com
 MA|R|Ganesh Wellness Inc.|65 West Boylston Street|West Boylston|01583|masscannabiscontrol.com
-MA|R|Ns Ajo Holdings Inc.|50 Clapp Street|Boston|02125|masscannabiscontrol.com
-MA|RM|Green Meadows Farm, LLC|64 Mill Street|Southbridge|01550|masscannabiscontrol.com
+MA|RM|Native Sun|50 Clapp Street|Boston|02125|masscannabiscontrol.com
+MA|R|Green Meadows Farm|64 Mill Street, 1st Floor|Southbridge|01550|masscannabiscontrol.com
 MA|R|Community Care Collective, Inc.|4 Republic Road|Billerica|01862|masscannabiscontrol.com
 MA|R|Ascend Mass, LLC|1089 Washington Street|Newton|02465|masscannabiscontrol.com
 MA|R|Legal Greens, LLC|73-75 Pleasant Street|Brockton|02301|masscannabiscontrol.com
@@ -467,70 +459,70 @@ MA|R|Ironstone Express Inc.|454 Quaker Highway|Uxbridge|01569|masscannabiscontro
 MA|R|Emerald Grove, Inc.|3 Main Street, Unit 1|Eastham|02642|masscannabiscontrol.com
 MA|R|Elevated Roots, LLC|44 William C Gould Jr Way|Kingston|02364|masscannabiscontrol.com
 MA|R|Northeast Alternatives Retail, LLC|596 Tarkiln Hill Road|New Bedford|02745|masscannabiscontrol.com
-MA|R|Uc Retail, LLC|601-603 Fitchburg State Road|Ashby|01431|masscannabiscontrol.com
+MA|R|United Cultivation|601-603 Fitchburg State Road|Ashby|01431|masscannabiscontrol.com
 MA|R|Major Bloom, LLC|76 Millbury Street|Worcester|01610|masscannabiscontrol.com
-MA|R|Toroverde (massachusetts), Inc.|26-28 North King Street|Northampton|01060|masscannabiscontrol.com
+MA|R|Toroverde (massachusetts), Inc.|26-28 North King Street, Unit 2|Northampton|01060|masscannabiscontrol.com
 MA|R|Toroverde (massachusetts) Ii, Inc.|51 Davis Street|Greenfield|01301|masscannabiscontrol.com
-MA|R|Toroverde (massachusetts) Iii, Inc.|424 State Road|Whately|01093|masscannabiscontrol.com
-MA|R|Commcan, Inc.|150 Barney Avenue|Rehoboth|02769|masscannabiscontrol.com
+MA|R|Toroverde (massachusetts) Iii, Inc.|424 State Road, Unit A1|Whately|01093|masscannabiscontrol.com
+MA|R|CommCan|150 Barney Avenue|Rehoboth|02769|masscannabiscontrol.com
 MA|R|Tigertown LLC|56 Jackson Street|Holyoke|01040|masscannabiscontrol.com
 MA|R|Union Leaf Inc.|71-72 Union Square|Somerville|02143|masscannabiscontrol.com
-MA|R|Holistic Industries, Inc.|1300 Boston Road|Springfield|01119|masscannabiscontrol.com
+MA|R|Liberty|1300 Boston Road|Springfield|01119|masscannabiscontrol.com
 MA|R|6 Bricks, LLC|1860 Main Street|Springfield|01103|masscannabiscontrol.com
 MA|R|Green Leaf Health, Inc.|91 George Leven Drive|North Attleborough|02760|masscannabiscontrol.com
 MA|R|Salty Farmers, LLC|182 Brackett Road|Eastham|02651|masscannabiscontrol.com
-MA|R|Holyoke 420 LLC|380 Dwight Street|Holyoke|01040|masscannabiscontrol.com
+MA|R|Holyoke 420 LLC|380 Dwight Street, Suite 3|Holyoke|01040|masscannabiscontrol.com
 MA|R|Eskar Arlington LLC|21 Broadway Street|Arlington|02474|masscannabiscontrol.com
 MA|R|Eskar Northbridge, LLC|Plat 28, Parcel 73 A/k/a Building 4, Commerce Drive|Northbridge|01534|masscannabiscontrol.com
 MA|R|Witch City Gardens LLC|2 Bridge Street|Salem|01970|masscannabiscontrol.com
 MA|R|Ddm Sales, Inc.|1 Lloyd Street|Blackstone|01504|masscannabiscontrol.com
-MA|R|The Botanist, Inc.|65 Pullman Street|Worcester|01606|masscannabiscontrol.com
-MA|RM|The Botanist, Inc.|235 Hartford Turnpike|Shrewsbury|01545|masscannabiscontrol.com
+MA|RM|The Botanist|65 Pullman Street|Worcester|01606|masscannabiscontrol.com
+MA|RM|The Botanist|235 Hartford Turnpike|Shrewsbury|01545|masscannabiscontrol.com
 MA|R|Northeast Alternatives Retail LLC|1903 Fall River Avenue|Seekonk|02771|masscannabiscontrol.com
-MA|R|I.N.S.A., Inc.|1200 West Columbus Avenue|Springfield|01105|masscannabiscontrol.com
+MA|R|INSA|1200 West Columbus Avenue|Springfield|01105|masscannabiscontrol.com
 MA|R|202 Trading Company, Inc.|682 Spring Street|Winchendon|01475|masscannabiscontrol.com
 MA|R|Southcoast Apothecary, LLC|95 Coggeshall Street|New Bedford|02746|masscannabiscontrol.com
 MA|R|The Holistic Concepts, Inc.|1915 Main Street|Brockton|02301|masscannabiscontrol.com
 MA|R|Ccc Wellfleet Nv LLC|1446 State Highway Route 6|Wellfleet|02667|masscannabiscontrol.com
-MA|R|Mayflower Medicinals, Inc.|450 Chelmsford Street|Lowell|01851|masscannabiscontrol.com
+MA|R|The Botanist|450 Chelmsford Street, Unit 7|Lowell|01851|masscannabiscontrol.com
 MA|R|191 Lafayette Rd Dispensary Company LLC|191 Lafayette Road|Salisbury|01952|masscannabiscontrol.com
 MA|R|Apotho Therapeutics Plainville, LLC|119 Washington Street|Plainville|02762|masscannabiscontrol.com
 MA|R|Gte Franklin LLC|1256 West Central Street|Franklin|02038|masscannabiscontrol.com
 MA|R|New Green LLC|71 Main Street|Egremont|01258|masscannabiscontrol.com
-MA|R|Ns Ajo Holdings Inc.|390 Arsenal Street|Watertown|02472|masscannabiscontrol.com
+MA|RM|Native Sun|390 Arsenal Street|Watertown|02472|masscannabiscontrol.com
 MA|R|Green River Cannabis Company Inc.|398 Deerfield Street|Greenfield|01301|masscannabiscontrol.com
 MA|R|Nova Farms LLC|1137 Worcester Road|Framingham|01701|masscannabiscontrol.com
-MA|R|Solar Therapeutics Inc.|1735 Fall River Avenue|Seekonk|02771|masscannabiscontrol.com
+MA|R|Solar Cannabis Co.|1735 Fall River Avenue|Seekonk|02771|masscannabiscontrol.com
 MA|R|Pure Lowell, Inc.|683 Rogers Street|Lowell|01852|masscannabiscontrol.com
 MA|R|Delta 420 LLC|199 Main Street|Blackstone|01504|masscannabiscontrol.com
 MA|R|Mass Wellspring LLC|4-6 Nason Street|Maynard|01754|masscannabiscontrol.com
 MA|R|Arl Healthcare, Inc.|11-23 Enon Street|Beverly|01915|masscannabiscontrol.com
-MA|R|Terpene Journey, LLC|430 Paradise Road|Swampscott|01907|masscannabiscontrol.com
-MA|R|Union Twist, Inc.|630 Worcester Road|Framingham|01702|masscannabiscontrol.com
+MA|R|Terpene Journey, LLC|430 Paradise Road, Unit B|Swampscott|01907|masscannabiscontrol.com
+MA|R|Union Twist|630 Worcester Road|Framingham|01702|masscannabiscontrol.com
 MA|R|Turning Leaf Centers Northampton, LLC|261 King Street|Northampton|01060|masscannabiscontrol.com
-MA|R|Vedi Naturals LLC|505 Boston Post Road West|Marlborough|01752|masscannabiscontrol.com
-MA|R|Bud's Goods & Provisions Corp.|1540 Bedford Street|Abington|02351|masscannabiscontrol.com
+MA|R|Vedi Naturals LLC|505 Boston Post Road West, Units F&g|Marlborough|01752|masscannabiscontrol.com
+MA|R|Bud's Goods & Provisions|1540 Bedford Street|Abington|02351|masscannabiscontrol.com
 MA|R|The Healing Center LLC|346 River Street|Fitchburg|01420|masscannabiscontrol.com
 MA|R|Releaf Alternative Inc.|321 School Street|Mansfield|02048|masscannabiscontrol.com
-MA|RM|Cdxx MA Transco, LLC|162 Grove Street|Franklin|02038|masscannabiscontrol.com
+MA|RM|RISE|162 Grove Street|Franklin|02038|masscannabiscontrol.com
 MA|R|Reverie 73 Lowell, LLC|1148 Bridge Street|Lowell|01852|masscannabiscontrol.com
 MA|R|B Leaf Wellness Centre LLC|24 West Main Street|Ware|01082|masscannabiscontrol.com
 MA|R|Green Emerald, LLC|9 Cape Road|Taunton|02780|masscannabiscontrol.com
-MA|R|Volcann LLC|15 College Highway|Southampton|01073|masscannabiscontrol.com
+MA|R|Volcann LLC|15 College Highway, Unit G2|Southampton|01073|masscannabiscontrol.com
 MA|R|Charlton Investments, LLC|144 Sturbridge Road|Charlton|01507|masscannabiscontrol.com
-MA|R|Silver Therapeutics, Inc.|717-721 American Legion Highway|Boston|02121|masscannabiscontrol.com
+MA|R|Silver Therapeutics|717-721 American Legion Highway|Boston|02121|masscannabiscontrol.com
 MA|R|New Leaf Enterprises, Inc.|360 Second Street|Fall River|02721|masscannabiscontrol.com
 MA|R|High Hopes LLC|1 Menfi Way, Unit 9|Hopedale|01747|masscannabiscontrol.com
 MA|R|New Leaf Enterprises, Inc.|2629 South Main Street|Fall River|02721|masscannabiscontrol.com
 MA|R|Local Roots NE Inc.|365 Main Street|Sturbridge|01566|masscannabiscontrol.com
 MA|RM|Krd Growers, LLC|89 Parker Street|Clinton|01510|masscannabiscontrol.com
 MA|R|Bkpn LLC|1274 Merrimack Street|Dracut|01826|masscannabiscontrol.com
-MA|R|Western Front, LLC|567-569 Massachusetts Avenue|Cambridge|02139|masscannabiscontrol.com
+MA|R|Western Front|567-569 Massachusetts Avenue|Cambridge|02139|masscannabiscontrol.com
 MA|R|Holland Brands Na, LLC|1320 South Washington Street|North Attleborough|02760|masscannabiscontrol.com
 MA|R|The Blue Jay Botanicals, Inc.|22 Chestnut Hill Avenue|Athol|01331|masscannabiscontrol.com
-MA|R|Evergreen Strategies, LLC|20 George Hannum Street|Belchertown|01007|masscannabiscontrol.com
+MA|R|Evergreen Strategies, LLC|20 George Hannum Street, Suite B|Belchertown|01007|masscannabiscontrol.com
 MA|R|Patient Centric of Martha's Vineyard, Ltd.|15 Mechanics Street|Tisbury|02568|masscannabiscontrol.com
-MA|R|Caroline's Cannabis, LLC|4 Charlesview Road|Hopedale|01747|masscannabiscontrol.com
+MA|R|Caroline's Cannabis|4 Charlesview Road|Hopedale|01747|masscannabiscontrol.com
 MA|R|Lynn City Greens, LLC|100 Ford Street|Lynn|01904|masscannabiscontrol.com
 MA|R|Cosmopolitan Dispensary, Inc.|82 Hartwell Street|Fall River|02720|masscannabiscontrol.com
 MA|R|Community Care Collective, Inc.|537 Great Road|Littleton|01460|masscannabiscontrol.com
@@ -558,8 +550,8 @@ MA|R|Solar Retail Norton, LLC|242 Mansfield Avenue|Norton|02766|masscannabiscont
 MA|R|Good Nature Central, Inc.|580 Massachusetts Avenue|Cambridge|02139|masscannabiscontrol.com
 MA|R|Great Barrington Retail, Inc.|454 Main Street|Great Barrington|01230|masscannabiscontrol.com
 MA|R|Alexsofia LLC|41 Strong Avenue|Northampton|01060|masscannabiscontrol.com
-MA|R|Thrive Cultivation & Dispensary, LLC|114 Lancaster Road|Shirley|01464|masscannabiscontrol.com
-MA|R|The Corner Emporium LLC|40 Jackson Street|Worcester|01608|masscannabiscontrol.com
+MA|R|Thrive Cultivation & Dispensary, LLC|114 Lancaster Road, (fka 130 Lancaster Road)|Shirley|01464|masscannabiscontrol.com
+MA|R|The Corner Emporium LLC|40 Jackson Street, Suite 420|Worcester|01608|masscannabiscontrol.com
 MA|R|Advesa Ma, Inc.|690 Broadway|Somerville|02144|masscannabiscontrol.com
 MA|R|East Boston Bloom, LLC|71 Maverick Square|Boston|02128|masscannabiscontrol.com
 MA|R|Nuestra, LLC|200 Monsignor Obrien Highway|Cambridge|02141|masscannabiscontrol.com
@@ -567,15 +559,15 @@ MA|R|Nuestra, LLC|518 Somerville Avenue|Somerville|02143|masscannabiscontrol.com
 MA|R|Toy Town Project, LLC|463 Maple Street|Winchendon|01475|masscannabiscontrol.com
 MA|R|Clover Partners, LLC|768 Pleasant Street|Belmont|02478|masscannabiscontrol.com
 MA|R|Good Nature Harvard, Inc.|31 Church Street|Cambridge|02138|masscannabiscontrol.com
-MA|R|Sira Naturals, Inc.|240 Elm Street|Somerville|02144|masscannabiscontrol.com
-MA|R|Comm Ave Canna, Inc.|1030 Commonwealth Avenue|Brookline|02215|masscannabiscontrol.com
+MA|R|Sira Naturals|240 Elm Street|Somerville|02144|masscannabiscontrol.com
+MA|R|Comm Ave Canna, Inc.|1030 Commonwealth Avenue, Second Floor|Brookline|02215|masscannabiscontrol.com
 MA|R|Standard Naturals, LLC|7 Linehurst Road|Malden|02148|masscannabiscontrol.com
 MA|R|Jimbuddys Rec Shop, Inc.|1269 Memorial Drive|Chicopee|01020|masscannabiscontrol.com
-MA|RM|Mayflower Medicinals, Inc.|230 Harvard Avenue|Boston|02134|masscannabiscontrol.com
-MA|R|In Good Health, Inc.|30 Mozzone Boulevard|Taunton|02780|masscannabiscontrol.com
+MA|RM|The Botanist|230 Harvard Avenue|Boston|02134|masscannabiscontrol.com
+MA|R|In Good Health|30 Mozzone Boulevard|Taunton|02780|masscannabiscontrol.com
 MA|R|Misty Mountain Shop, LLC|323 Commercial Street|Malden|02148|masscannabiscontrol.com
 MA|R|Verdant Reparative, Inc.|150 State Street|Boston|02109|masscannabiscontrol.com
-MA|R|Green River Cannabis Company Inc.|150 Hartford Avenue|Hopedale|01747|masscannabiscontrol.com
+MA|R|Green River Cannabis Company Inc.|150 Hartford Avenue, Unit C|Hopedale|01747|masscannabiscontrol.com
 MA|R|Massachusetts Green Retail, Inc.|829 Boston Street, Lynn, MA 01905|Lynn|01905|masscannabiscontrol.com
 MA|R|Flower & Soul, Inc.|894 Plymouth Street|Halifax|02338|masscannabiscontrol.com
 MA|R|Kg Collective Brockton, LLC|912 Crescent Street|Brockton|02302|masscannabiscontrol.com
@@ -607,50 +599,51 @@ MA|R|Sweetgrass Botanicals LLC|635 Laurel Street|Lee|01238|masscannabiscontrol.c
 MA|R|Elevated Roots Ii LLC|319 Monponsett Street|Halifax|02338|masscannabiscontrol.com
 MA|R|Fairway Botanicals LLC|882-886 South Street|Boston|02131|masscannabiscontrol.com
 MA|R|Releaf Alternative Natick, Inc.|291 Worcester Street|Natick|01760|masscannabiscontrol.com
-MA|RM|Green Meadows Farm, LLC|50 Whalon Street|Fitchburg|01420|masscannabiscontrol.com
+MA|R|Green Meadows Farm|50 Whalon Street, Suite C|Fitchburg|01420|masscannabiscontrol.com
 MA|R|Holistic Health Group Inc.|477 Wareham Street|Middleborough|02346|masscannabiscontrol.com
 MA|R|Dms Trinity, LLC|260 Second Street|Chelsea|02150|masscannabiscontrol.com
 MA|R|Aura Cannabis Company LLC|320 Airport Road|Fall River|02720|masscannabiscontrol.com
-MA|R|Solar Therapeutics Inc.|493 Faunce Corner Road|Dartmouth|02747|masscannabiscontrol.com
+MA|R|Solar Cannabis Co.|493 Faunce Corner Road|Dartmouth|02747|masscannabiscontrol.com
 MA|R|Budega, Inc.|1686 Massachusetts Avenue|Cambridge|02138|masscannabiscontrol.com
-MA|R|Uc Retail, LLC|489 Main Street|Groton|01450|masscannabiscontrol.com
+MA|R|United Cultivation|489 Main Street, Unit A|Groton|01450|masscannabiscontrol.com
 MA|R|Sunnydayz Inc.|105 Greenfield Road|Deerfield|01342|masscannabiscontrol.com
-MA|R|Western Front, LLC|98 Winthrop Street|Cambridge|02138|masscannabiscontrol.com
+MA|R|Western Front|98 Winthrop Street|Cambridge|02138|masscannabiscontrol.com
 MA|RM|Ocs Green Leaves, LLC|12 Latti Farm Road|Millbury|01527|masscannabiscontrol.com
 MA|R|House of Ermias, LLC|267 Broadway|Chelsea|02150|masscannabiscontrol.com
 MA|R|Enlite Cannabis Dispensary LLC|479 Main Street|Springfield|01151|masscannabiscontrol.com
 MA|R|Primus LLC|666 State Street|Springfield|01109|masscannabiscontrol.com
 MA|RM|Bewell Organic Medicine, Inc.|17 Broad Street|Merrimac|01860|masscannabiscontrol.com
 MA|R|Green Gold Group|1140 Thorndike Street|Palmer|01069|masscannabiscontrol.com
-MA|RM|Sanctuary Medicinals, Inc.|130 Commerce Way|Woburn|01801|masscannabiscontrol.com
+MA|RM|Sanctuary Medicinals|130 Commerce Way|Woburn|01801|masscannabiscontrol.com
 MA|R|Apotho Therapeutics Dartmouth Inc.|747 State Road|Dartmouth|02747|masscannabiscontrol.com
 MA|R|Jmk Gardening, LLC Dba Wonderland-cannabis Co.|11 Mccracken Road, Ste C|Millbury|01527|masscannabiscontrol.com
 MA|R|Health Circle, Inc.|120 Enterprise Drive|Marshfield|02050|masscannabiscontrol.com
-MA|RM|Holistic Industries, Inc.|304 Somerville Avenue|Somerville|02143|masscannabiscontrol.com
+MA|RM|Liberty|304 Somerville Avenue|Somerville|02143|masscannabiscontrol.com
 MA|R|Catdogg LLC|800 Falmouth Road Unit 102A|Mashpee|02649|masscannabiscontrol.com
 MA|R|Nashmac LLC|678 Adams Street|Abington|02351|masscannabiscontrol.com
+MA|M|Green Meadows Farm|50 Whalon Street|Fitchburg|01420|masscannabiscontrol.com
 MA|R|Elevation Retail LLC|2121 Phillips Road|New Bedford|02740|masscannabiscontrol.com
-MA|R|Stone's Throw Cannabis LLC D/b/a Firebrand Cannabis|727 Atlantic Avenue|Boston|02111|masscannabiscontrol.com
+MA|R|Stone's Throw Cannabis LLC D/b/a Firebrand Cannabis|727 Atlantic Avenue, Floors #1|Boston|02111|masscannabiscontrol.com
 MA|R|Cannabis Healing LLC|2a-4 Neptune Road|Boston|02128|masscannabiscontrol.com
 MA|M|Green Gold Group, Inc.|1140 Thorndike Street|Palmer|01069|masscannabiscontrol.com
 MA|R|Pluto Cannabis Co.|193-195 Oxford Street|Lynn|01901|masscannabiscontrol.com
 MA|R|Alternative Compassion Services Inc.|693 Elm Street|Bridgewater|02324|masscannabiscontrol.com
-MA|R|Jo Gardner, Inc.|320 West Broadway|Gardner|01440|masscannabiscontrol.com
+MA|R|Jo Gardner, Inc.|320 West Broadway, Unit 1|Gardner|01440|masscannabiscontrol.com
 MA|R|Underground Legacy Social Club, LLC|1379-1385 Blue Hill Avenue|Boston|02126|masscannabiscontrol.com
 MA|R|Community Growth Partners Boston, LLC|591 Albany Street|Boston|02118|masscannabiscontrol.com
 MA|R|Arl Healthcare Inc.|216 Ricciuti Drive|Quincy|02169|masscannabiscontrol.com
 MA|R|Medicine Man Solutions LLC|446 Winthrop Street|Taunton|02780|masscannabiscontrol.com
 MA|R|Pure Tewksbury, Inc.|1695 Shawsheen Street|Tewksbury|01876|masscannabiscontrol.com
 MA|R|New England Craft Cultivators, LLC|1 Forge Village Road|Groton|01450|masscannabiscontrol.com
-MA|R|Hidden Wonders, LLC|27 Robert J Way|Plymouth|02360|masscannabiscontrol.com
+MA|R|Hidden Wonders, LLC|27 Robert J Way, Unit 1|Plymouth|02360|masscannabiscontrol.com
 MA|R|Clovercraft LLC|17 East Street|Easthampton|01027|masscannabiscontrol.com
 MA|R|Sawf Estate LLC|879 Blue Hill Avenue|Boston|02124|masscannabiscontrol.com
 MA|R|Webster Cannabis Company LLC|4 Town Forest Road|Webster|01570|masscannabiscontrol.com
 MA|R|Jo Worcester, Inc.|142 Southbridge Street|Worcester|01608|masscannabiscontrol.com
 MA|R|Lazy River Products - Tewksbury, LLC|553 Main Street, Unit 2|Tewksbury|01876|masscannabiscontrol.com
-MA|R|Berkley Botanicals LLC|305 Bedford Street|Whitman|02382|masscannabiscontrol.com
+MA|R|Berkley Botanicals LLC|305 Bedford Street, Unit 1 & 2|Whitman|02382|masscannabiscontrol.com
 MA|R|Pure Framingham, Inc.|85 Worcester Road|Framingham|01702|masscannabiscontrol.com
-MA|RM|Green Meadows Farm, LLC|239 Boston Post Road West|Marlborough|01752|masscannabiscontrol.com
+MA|RM|Green Meadows Farm|239 Boston Post Road West|Marlborough|01752|masscannabiscontrol.com
 MA|R|Alternative Compassion Services, Inc.|175 George Washington Boulevard|Hull|02045|masscannabiscontrol.com
 MA|R|Pioneer Valley Trading Company Inc.|660 College Highway|Southwick|01077|masscannabiscontrol.com
 MA|R|Peak Collective LLC|325 Stockbridge Road|Great Barrington|01230|masscannabiscontrol.com
@@ -658,14 +651,14 @@ MA|R|Elevated Roots Iii LLC|1423 Bedford Street|Abington|02351|masscannabiscontr
 MA|R|Hometown Harvest LLC|243 Main Street|Athol|01331|masscannabiscontrol.com
 MA|R|Chief Cannabis LLC|10 Canal Street|Bourne|02532|masscannabiscontrol.com
 MA|R|Wachusett Cannabis Inc.|470 Main Street|Clinton|01510|masscannabiscontrol.com
-MA|R|Great Northern Wellness, LLC|180 Elm Street|Pittsfield|01201|masscannabiscontrol.com
+MA|R|Great Northern Wellness, LLC|180 Elm Street, Unit E|Pittsfield|01201|masscannabiscontrol.com
 MA|R|Legal Greens Boston, LLC|571B Washington Street|Boston|02124|masscannabiscontrol.com
 MA|R|Diem Lynn, LLC|211-217 Lewis Street|Lynn|01902|masscannabiscontrol.com
-MA|R|Hvv Massachusetts, Inc.|220 William Mcclellan Highway|Boston|02128|masscannabiscontrol.com
-MA|R|Sira Naturals, Inc.|48 North Beacon Street|Watertown|02472|masscannabiscontrol.com
-MA|R|Sira Naturals, Inc.|827-829 Boylston Street|Boston|02116|masscannabiscontrol.com
+MA|R|Trulieve|220 William Mcclellan Highway|Boston|02128|masscannabiscontrol.com
+MA|R|Sira Naturals|48 North Beacon Street|Watertown|02472|masscannabiscontrol.com
+MA|R|Sira Naturals|827-829 Boylston Street|Boston|02116|masscannabiscontrol.com
 MA|R|Advesa Ma, Inc.|966 Cambridge Street|Cambridge|02141|masscannabiscontrol.com
-MA|R|Theory Wellness Inc.|162 Mystic Avenue|Medford|02155|masscannabiscontrol.com
+MA|RM|Theory Wellness|162 Mystic Avenue|Medford|02155|masscannabiscontrol.com
 MA|R|Kg Collective Cambridge, LLC|701-703b Mt Auburn Street|Cambridge|02138|masscannabiscontrol.com
 MA|R|Kg Collective LLC|1589 Columbus Avenue|Boston|02119|masscannabiscontrol.com
 MA|R|Pluto Cannabis Co. Outlet|130 Pioneer Drive|Leominster|01453|masscannabiscontrol.com
@@ -673,53 +666,47 @@ MA|R|Xhale New England Dispensary LLC|888 Morton Street|Boston|02124|masscannabi
 MA|R|Seaside Joint Ventures Inc.|14 Lots Hollow|Orleans|02653|masscannabiscontrol.com
 MA|R|Healing Greene Massachusetts LLC|1960 Massachusetts Avenue|Cambridge|02140|masscannabiscontrol.com
 MA|R|Mass Greenwoods LLC|116 Harvard Avenue|Boston|02134|masscannabiscontrol.com
-MA|R|In Good Health|449 Route 130|Sandwich|02563|masscannabiscontrol.com
+MA|RM|In Good Health|449 Route 130|Sandwich|02563|masscannabiscontrol.com
 MA|R|Lowkey 2 LLC|5252-5270 Washington Street|Boston|02132|masscannabiscontrol.com
 MA|R|Greensoul Organics, Inc.|759 Massachusetts Avenue|Cambridge|02139|masscannabiscontrol.com
 MA|R|Ffd Enterprises Ma, Inc.|175 Memorial Avenue|West Springfield|01089|masscannabiscontrol.com
-MA|RM|Commcan, Inc.|611 West Street|Mansfield|02084|masscannabiscontrol.com
-MA|M|Pharmacannis Massachusetts Inc.|939 Boston Turnpike, Shrewsbury, MA 01545|Shrewsbury|01545|masscannabiscontrol.com
-MA|M|Good Chemistry of Massachusetts, Inc.|9 Harrison Street|Worcester|01604|masscannabiscontrol.com
-MA|M|In Good Health, Inc.|449 Route 130|Sandwich|02563|masscannabiscontrol.com
-MA|M|I.N.S.A., Inc.|20 Stockwell Drive|Avon|02322|masscannabiscontrol.com
-MA|M|Ns Ajo Holdings, Inc.|20 Authority Drive|Fitchburg|01420|masscannabiscontrol.com
+MA|RM|CommCan|611 West Street|Mansfield|02084|masscannabiscontrol.com
+MA|M|Verilife|939 Boston Turnpike, Shrewsbury, MA 01545|Shrewsbury|01545|masscannabiscontrol.com
+MA|M|Good Chemistry|9 Harrison Street|Worcester|01604|masscannabiscontrol.com
+MA|M|INSA|20 Stockwell Drive|Avon|02322|masscannabiscontrol.com
 MA|M|Alternative Therapies Group, Inc.|107 Elm Street|Salisbury|01952|masscannabiscontrol.com
 MA|M|Alternative Therapies Group, Inc.|49 Macy Street|Amesbury|01913|masscannabiscontrol.com
-MA|M|In Good Health, Inc.|1200 West Chestnut Street|Brockton|02301|masscannabiscontrol.com
+MA|M|In Good Health|1200 West Chestnut Street|Brockton|02301|masscannabiscontrol.com
 MA|M|Central Ave Compassionate Care, Inc.|31 Central Avenue|Ayer|01432|masscannabiscontrol.com
 MA|M|Arl Healthcare, Inc.|216 Ricciuti Drive|Quincy|02169|masscannabiscontrol.com
 MA|M|Arl Healthcare, Inc.|29 Harding Street|Middleborough|02346|masscannabiscontrol.com
-MA|M|Cdxx MA Transco, LLC|390 Northeast 191st Street|Miami|33179|masscannabiscontrol.com
+MA|M|RISE|390 Northeast 191st Street|Miami|33179|masscannabiscontrol.com
 MA|M|Patriot Care Corp. D/b/a Cannabist|70 Industrial Avenue East|Lowell|01852|masscannabiscontrol.com
-MA|M|Curaleaf Massachusetts, Inc.|2001 Washington Street|Hanover|02339|masscannabiscontrol.com
+MA|M|Curaleaf|2001 Washington Street|Hanover|02339|masscannabiscontrol.com
 MA|M|Curaleaf North Shore, Inc.|425 Main Street|Oxford|01540|masscannabiscontrol.com
-MA|M|Insa, Inc.|122 Pleasant Street|Easthampton|01027|masscannabiscontrol.com
-MA|M|I.N.S.A., Inc.|506 Cottage Street|Springfield|01104|masscannabiscontrol.com
-MA|M|Theory Wellness, Inc.|1050 Elm Street|Bridgewater|02324|masscannabiscontrol.com
-MA|M|Theory Wellness, Inc.|162 Mystic Avenue|Medford|02155|masscannabiscontrol.com
-MA|M|Theory Wellness, Inc.|672 Fuller Road|Chicopee|01020|masscannabiscontrol.com
-MA|M|In Good Health, Inc.|30 Mozzone Road|Taunton|02780|masscannabiscontrol.com
-MA|M|Mass Alternative Care|1247 East Main Street|Chicopee|01020|masscannabiscontrol.com
+MA|M|INSA|122 Pleasant Street|Easthampton|01027|masscannabiscontrol.com
+MA|M|INSA|506 Cottage Street|Springfield|01104|masscannabiscontrol.com
+MA|M|Theory Wellness|1050 Elm Street|Bridgewater|02324|masscannabiscontrol.com
+MA|M|In Good Health|30 Mozzone Road|Taunton|02780|masscannabiscontrol.com
 MA|M|Temescal Wellness of Massahusetts, LLC|252 Coolidge Street|Hudson|01749|masscannabiscontrol.com
+MA|M|Temescal Wellness|665 Cochituate Road|Framingham|01701|masscannabiscontrol.com
 MA|M|Commcan Inc.|150 Barney Avenue|Rehoboth|02769|masscannabiscontrol.com
 MA|M|Alternative Compassion Services, Inc.|693 Elm Street|Bridgewater|02324|masscannabiscontrol.com
 MA|M|Cresco Hhh, LLC|1 West Street|Fall River|02720|masscannabiscontrol.com
 MA|M|Mass Wellspring, LLC|18 Powdermill Road|Acton|01720|masscannabiscontrol.com
-MA|M|Sanctuary Medicinals, Inc.|2 Electronics Avenue|Danvers|01923|masscannabiscontrol.com
-MA|M|M3 Ventures, Inc.|41 Echo Road|Mashpee|02649|masscannabiscontrol.com
+MA|M|Sanctuary Medicinals|2 Electronics Avenue|Danvers|01923|masscannabiscontrol.com
+MA|M|Middlesex Cannabis Collective|41 Echo Road|Mashpee|02649|masscannabiscontrol.com
 MA|M|Ffd Enterprises Ma, Inc.|116 Newburyport Turnpike|Rowley|01969|masscannabiscontrol.com
-MA|M|Four Daughters Compassionate Care, Inc.|2 Merchant Street Ste 1|Sharon|02067|masscannabiscontrol.com
+MA|M|Four Daughters Compassionate Care|2 Merchant Street Ste 1|Sharon|02067|masscannabiscontrol.com
 MA|M|Holistic Health Group, Inc.|477 Wareham Street|Middleborough|02346|masscannabiscontrol.com
 MA|M|Md Holistics, Inc.|63 Maple Street|West Bridgewater|02379|masscannabiscontrol.com
+MA|M|Mission Ma, Inc.|640 Lincoln Street|Worcester|01605|masscannabiscontrol.com
 MA|M|Nature's Medicines, Inc.|482 Globe Street|Fall River|02724|masscannabiscontrol.com
-MA|M|Ns Ajo Holdings, Inc.|390 Arsenal Street|Watertown|02472|masscannabiscontrol.com
-MA|M|Ns Ajo Holdings, Inc.|50 Clapp Street|Boston|02125|masscannabiscontrol.com
 MA|M|The Green Harbor Dispensary, LLC|29 Abbey Lane|Middleborough|02346|masscannabiscontrol.com
-MA|M|The Botanist|65 Pullman Street|Worcester|01606|masscannabiscontrol.com
 MA|R|Lowell Cannabis Company|1201 Westford Street|Lowell|01851|masscannabiscontrol.com
-MA|R|Krishna Lenox, LLC|439 Pittsfield Road|Lenox|01240|masscannabiscontrol.com
-MA|R|New England Craft Cultivators, LLC|112-114 Main Street|Pepperell|01463|masscannabiscontrol.com
-MA|R|New England Craft Cultivators, LLC|61 Silva Lane|Dracut|01826|masscannabiscontrol.com
+MA|R|Krishna Lenox, LLC|439 Pittsfield Road, Unit C|Lenox|01240|masscannabiscontrol.com
+MA|R|New England Craft Cultivators, LLC|112-114 Main Street, Unit #1|Pepperell|01463|masscannabiscontrol.com
+MA|R|New England Craft Cultivators, LLC|61 Silva Lane, 2nd Floor|Dracut|01826|masscannabiscontrol.com
 MA|R|Jdm Sales, Inc.|103 Uxbridge Road|Mendon|01756|masscannabiscontrol.com
 MA|R|Webber Road Ops, LLC|275 Sturbridge Road|Brimfield|01010|masscannabiscontrol.com
 MA|R|208 Worcester Street, LLC|208 Worcester Street|Southbridge|01550|masscannabiscontrol.com
@@ -734,7 +721,7 @@ MA|R|Kccs, LLC|26 Strong Avenue|Northampton|01060|masscannabiscontrol.com
 MA|R|Massachusetts Citizens For Social Equity LLC|561 Dudley Street|Boston|02125|masscannabiscontrol.com
 MA|R|Erba C3 Dorchester LLC|43 Freeport Street|Boston|02122|masscannabiscontrol.com
 MA|R|Pioneer Valley Trading Company, Inc.|475 Southampton Road|Westfield|01085|masscannabiscontrol.com
-MA|R|Union Twist, Inc.|259 Cambridge Street|Boston|02134|masscannabiscontrol.com
+MA|R|Union Twist|259 Cambridge Street|Boston|02134|masscannabiscontrol.com
 MA|R|Massachusetts Citizens For Social Equity LLC|3995-3997 Washington Street|Boston|02131|masscannabiscontrol.com
 MA|R|The Green Lady Dispensary Ii, Inc.|740 Beacon Street|Newton|02459|masscannabiscontrol.com
 MA|R|Natural Agricultural Products, LLC|1437 Bedford Street|Abington|02351|masscannabiscontrol.com
@@ -755,28 +742,29 @@ MA|R|Canna Provisions, Inc.|1021 South Street|Pittsfield|01201|masscannabiscontr
 MA|R|Kur Retailers, LLC|461 Boston Road / Ss Boston Road|Springfield|01109|masscannabiscontrol.com
 MA|R|Himalayan High|2727 Jacobs Ladder Road|Becket|01223|masscannabiscontrol.com
 MA|R|Catahoula Cannabis LLC|160 Hartwell Street|Fall River|02721|masscannabiscontrol.com
-MA|R|Bountiful Farms, Inc.|315 Worcester Road|Framingham|01701|masscannabiscontrol.com
+MA|R|Bountiful Farms|315 Worcester Road|Framingham|01701|masscannabiscontrol.com
 MA|R|Green Adventure LLC|1240 Park Street|Palmer|01069|masscannabiscontrol.com
-MA|R|Holland Brands Sb, LLC|115 K Street|Boston|02127|masscannabiscontrol.com
-MA|R|Uc Retail, LLC|476 Main Street|Bolton|01740|masscannabiscontrol.com
+MA|R|Holland Brands Sb, LLC|115 K Street, 538-550 East First Street|Boston|02127|masscannabiscontrol.com
+MA|R|United Cultivation|476 Main Street|Bolton|01740|masscannabiscontrol.com
 MA|R|Hoop City Ventures, LLC|399 Boston Road West|Monson|01057|masscannabiscontrol.com
-MA|R|Cannabis Connection Ii, Inc.|1102 Riverdale Street|West Springfield|01089|masscannabiscontrol.com
+MA|R|Cannabis Connection Ii, Inc.|1102 Riverdale Street, Unit 2|West Springfield|01089|masscannabiscontrol.com
 MA|R|Yellow House Cannabis LLC|405-409 Middlesex Road|Tyngsborough|01879|masscannabiscontrol.com
 MA|R|Uma Flowers Waltham LLC|196 Bear Hill Road|Waltham|02451|masscannabiscontrol.com
 MA|R|Cloud 9 Cannabis LLC|15 Liberty Street|Quincy|02169|masscannabiscontrol.com
 MA|R|Surf's Up Cannabis Ventures LLC|770 Gallivan Boulevard|Boston|02122|masscannabiscontrol.com
 MA|R|Capeway Cannabis, LLC|120 Macarthur Boulevard|Bourne|02532|masscannabiscontrol.com
-MA|R|Altai Alternative Care, Inc.|267 Amherst Road|Sunderland|01375|masscannabiscontrol.com
+MA|R|Altai Alternative Care, Inc.|267 Amherst Road, Suite 2|Sunderland|01375|masscannabiscontrol.com
 MA|R|Core Empowerment LLC|500 Medford Street|Somerville|02145|masscannabiscontrol.com
-MA|R|Ws Coliseum, Inc.|1010 Union Street|West Springfield|01089|masscannabiscontrol.com
+MA|R|Ws Coliseum, Inc.|1010 Union Street, Unit B|West Springfield|01089|masscannabiscontrol.com
 MA|R|Chill & Bliss Ii, LLC|505 Quincy Avenue|Quincy|02169|masscannabiscontrol.com
-MA|R|Mellow Tiger LLC|69 Hook Street|Southbridge|01550|masscannabiscontrol.com
-MA|R|Sanctuary Medicinals, Inc.|181 Broadway|Saugus|01906|masscannabiscontrol.com
+MA|R|Mellow Tiger LLC|69 Hook Street, 67 Central St|Southbridge|01550|masscannabiscontrol.com
+MA|R|Sanctuary Medicinals|181 Broadway|Saugus|01906|masscannabiscontrol.com
 MA|M|Jolo Can LLC Dba Harbor House Collective|80 Eastern Avenue|Chelsea|02150|masscannabiscontrol.com
 MA|M|Native Sun Wellness, Inc.|37 Coolidge Street|Hudson|01749|masscannabiscontrol.com
 MA|M|Ack Natural, LLC|19 Spearhead Drive|Nantucket|02254|masscannabiscontrol.com
 MA|M|4bros, Inc.|630 Beaulieu Street|Holyoke|01040|masscannabiscontrol.com
-MA|M|Bountiful Farms, Inc.|13 Mercer Road|Natick|01760|masscannabiscontrol.com
-MA|M|Hvv Massachusetts, Inc.|220 William F Mcclellan Highway|Boston|02128|masscannabiscontrol.com
+MA|M|Bountiful Farms|13 Mercer Road|Natick|01760|masscannabiscontrol.com
+MA|M|Green Meadows Farm|64 Mill Street|Southbridge|01550|masscannabiscontrol.com
+MA|M|Trulieve|220 William F Mcclellan Highway|Boston|02128|masscannabiscontrol.com
 MA|M|Liberty Compassion, Inc.|175 Circuit Avenue|West Springfield|01089|masscannabiscontrol.com
 MA|M|Middlesex Integrative Medicine, Inc.|76 Astor Avenue|Norwood|02062|masscannabiscontrol.com

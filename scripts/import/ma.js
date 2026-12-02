@@ -20,6 +20,29 @@ const { execFileSync } = require('child_process');
 
 const SRC = 'https://masscannabiscontrol.com/resource/l_licenses_all_details_public.json';
 const RAW = path.join(__dirname, '..', '..', 'source-data', 'raw', 'ma', 'l_licenses_all_details_public.json');
+const BRANDS_FILE = path.join(__dirname, '..', '..', 'source-data', 'brands', 'ma.json');
+
+// LLC → DBA map. The CCC publishes the licensed legal entity (an LLC / Inc.
+// that shoppers would never recognize); the DBA is what the sign over the
+// door actually says. We only remap where the DBA is publicly confirmed;
+// everything else falls through with its legal name, and the Claim flow lets
+// owners correct their own listing.
+function loadBrandMap() {
+  try {
+    const raw = JSON.parse(fs.readFileSync(BRANDS_FILE, 'utf8'));
+    const out = {};
+    for (const [k, v] of Object.entries(raw)) {
+      if (k.startsWith('_')) continue;
+      out[k.toLowerCase()] = v;
+    }
+    return out;
+  } catch { return {}; }
+}
+const BRAND_MAP = loadBrandMap();
+function applyBrand(name) {
+  if (!name) return name;
+  return BRAND_MAP[name.toLowerCase()] || name;
+}
 
 // Downloads via curl so it picks up HTTPS_PROXY and the CA bundle like every
 // other outbound call in this environment. --refetch forces a fresh pull.
@@ -92,8 +115,12 @@ function toRow(lic) {
   if (!cat) return null;
   if (lic.LICENSE_STATUS_CATEGORY !== 'Active') return null;
   if (lic.COMMENCE_OPS !== 'Yes') return null;
-  const name   = cleanName(lic.BUSINESS_NAME);
-  const street = cleanStreet(lic.ESTABLISHMENT_ADDRESS_1);
+  const name   = applyBrand(cleanName(lic.BUSINESS_NAME));
+  // The CCC splits address line 1 from line 2 (Unit, Suite, etc). Rejoin
+  // them so "489 Main Street, Unit A" survives intact for downstream matching.
+  const a1 = lic.ESTABLISHMENT_ADDRESS_1 || '';
+  const a2 = (lic.ESTABLISHMENT_ADDRESS_2 || '').trim();
+  const street = cleanStreet(a2 ? `${a1}, ${a2}` : a1);
   const city   = cleanCity(lic.ESTABLISHMENT_CITY);
   const zip    = cleanZip(lic.ESTABLISHMENT_ZIP);
   if (!name || !street || !city) return null;
