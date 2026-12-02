@@ -1,15 +1,16 @@
-// Builds the static site: copies site/ into dist/ ready to deploy.
+// Builds the static site: copies site/ into dist/ and generates SEO files.
 const fs = require('fs');
 const path = require('path');
+const vm = require('vm');
 
 const root = path.join(__dirname, '..');
 const src = path.join(root, 'site');
 const out = path.join(root, 'dist');
+const SITE = 'https://www.dispensary.reviews';
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(src, out, { recursive: true });
 
-// Fail the build early if a required file is missing.
 for (const f of ['index.html', 'data.js', 'map.js']) {
   if (!fs.existsSync(path.join(out, f))) {
     console.error(`Build failed: missing ${f}`);
@@ -17,11 +18,181 @@ for (const f of ['index.html', 'data.js', 'map.js']) {
   }
 }
 
-// GitHub Pages: skip Jekyll processing and serve files as-is.
+// GitHub Pages: skip Jekyll processing; SPA fallback for 404s.
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
-// Single-page app: hash routing, so 404s can fall back to the home page.
 fs.copyFileSync(path.join(out, 'index.html'), path.join(out, '404.html'));
 
+// ---- SEO artifacts: robots.txt, sitemap.xml, llms.txt, llms-full.txt ----
+const ctx = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(src, 'data.js'), 'utf8'), ctx);
+const D = ctx.window.__DATA;
+const TYPES = { rec: 'Recreational', med: 'Medical', hemp: 'Hemp & CBD' };
+
+// robots.txt — open to standard crawlers plus the major LLM / AI crawlers.
+fs.writeFileSync(path.join(out, 'robots.txt'),
+`# Dispensary.Reviews — robots.txt
+User-agent: *
+Allow: /
+Disallow: /checkout
+Crawl-delay: 1
+
+# Search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# LLM / AI assistants and generative search engines
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+Sitemap: ${SITE}/sitemap.xml
+Host: www.dispensary.reviews
+`);
+
+// sitemap.xml — the root, every state explore page, every Select listing.
+const today = new Date().toISOString().slice(0, 10);
+const urls = [
+  { loc: SITE + '/', prio: '1.0', freq: 'daily' },
+  { loc: SITE + '/#explore', prio: '0.9', freq: 'daily' },
+  { loc: SITE + '/#quiz', prio: '0.7', freq: 'monthly' },
+  { loc: SITE + '/#state-laws', prio: '0.8', freq: 'weekly' },
+  { loc: SITE + '/#how-it-works', prio: '0.6', freq: 'monthly' },
+  { loc: SITE + '/#faqs', prio: '0.7', freq: 'monthly' },
+  { loc: SITE + '/#about', prio: '0.5', freq: 'yearly' },
+  { loc: SITE + '/#for-dispensaries', prio: '0.6', freq: 'monthly' },
+  ...D.states.map(s => ({ loc: SITE + '/#explore-' + s.c.toLowerCase(), prio: '0.8', freq: 'weekly' })),
+  ...D.listings.filter(l => l.sel).map(l => ({ loc: SITE + '/#d-' + l.id, prio: l.prem ? '0.9' : '0.7', freq: 'weekly' })),
+];
+fs.writeFileSync(path.join(out, 'sitemap.xml'),
+  '<?xml version="1.0" encoding="UTF-8"?>\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  urls.map(u => `<url><loc>${u.loc}</loc><lastmod>${today}</lastmod><changefreq>${u.freq}</changefreq><priority>${u.prio}</priority></url>`).join('\n') +
+  '\n</urlset>\n');
+
+// llms.txt — short AI-crawler summary. https://llmstxt.org
+fs.writeFileSync(path.join(out, 'llms.txt'),
+`# Dispensary.Reviews
+
+> Dispensary.Reviews is a national directory of **licensed** recreational, medical and hemp cannabis dispensaries across all 50 U.S. states, with a map-forward interface and verified Select profiles.
+
+## About
+
+Dispensary.Reviews lists only dispensaries licensed by state regulators. For every state we show which categories are legal — recreational (adult-use), medical, or hemp-derived CBD — plus a plain-language summary of state cannabis laws. Searching is free for shoppers; dispensaries can claim their listing for free and upgrade to Select (verified profile, phone, products, amenities) or Premium (Featured placement).
+
+## Directory
+
+- [Home — find dispensaries by state and type](${SITE}/)
+- [Explore all dispensaries on an interactive map](${SITE}/#explore)
+- [Explore by state](${SITE}/#state-laws)
+- [Dispensary Match Quiz](${SITE}/#quiz)
+- [Cannabis laws by state](${SITE}/#state-laws)
+- [How Dispensary.Reviews works](${SITE}/#how-it-works)
+- [Frequently asked questions](${SITE}/#faqs)
+- [About Dispensary.Reviews](${SITE}/#about)
+- [Plans & pricing for dispensaries](${SITE}/#for-dispensaries)
+
+## State explore pages
+
+${D.states.map(s => `- [${s.n} dispensaries (${s.st})](${SITE}/#explore-${s.c.toLowerCase()})`).join('\n')}
+
+## Full data
+
+For a complete machine-readable listing of every dispensary in the directory, see [llms-full.txt](${SITE}/llms-full.txt).
+`);
+
+// llms-full.txt — the entire directory in a dense, LLM-friendly plain-text format.
+const legalName = st => ({ rec: 'recreational (adult-use) and medical sales legal', med: 'medical only', hemp: 'hemp/CBD only' }[st] || 'status unknown');
+const lines = [
+  '# Dispensary.Reviews — Full Directory',
+  '',
+  `> Last updated: ${today}. ${D.listings.length} listings across ${D.states.length} U.S. states.`,
+  '',
+  '## How to read this file',
+  '',
+  'Each listing is one block with the dispensary name, address, categories (Recreational / Medical / Hemp), phone when known, hours when known, and the source used to verify it. A ★ marks a Select (verified) listing; a ★★ marks a Premium (Featured) listing. Blocks are grouped by state.',
+  '',
+];
+for (const state of [...D.states].sort((a, b) => a.n.localeCompare(b.n))) {
+  const stLs = D.listings.filter(l => l.s === state.c);
+  if (!stLs.length) continue;
+  lines.push(`## ${state.n} (${state.c})`);
+  lines.push('');
+  lines.push(`**Legal status:** ${legalName(state.st)}. ${state.note || ''}`.trim());
+  lines.push('');
+  stLs.sort((a, b) => (b.prem || 0) - (a.prem || 0) || (b.sel || 0) - (a.sel || 0) || a.n.localeCompare(b.n));
+  for (const l of stLs) {
+    const star = l.prem ? ' ★★ Premium' : l.sel ? ' ★ Select' : '';
+    lines.push(`### ${l.n} — ${l.c}, ${l.s}${star}`);
+    lines.push(`- URL: ${SITE}/#d-${l.id}`);
+    lines.push(`- Address: ${l.a}, ${l.c}, ${l.s}${l.z ? ' ' + l.z : ''}`);
+    lines.push(`- Categories: ${l.cats.map(c => TYPES[c]).join(', ')}`);
+    if (l.ph) lines.push(`- Phone: ${l.ph}`);
+    if (l.hrs) lines.push(`- Hours: ${l.hrs}`);
+    if (l.web) lines.push(`- Website: ${l.web}`);
+    if (l.prod && l.prod.length) lines.push(`- Products: ${l.prod.join(', ')}`);
+    if (l.am && l.am.length) lines.push(`- Amenities: ${l.am.join(', ')}`);
+    if (l.pay && l.pay.length) lines.push(`- Payment: ${l.pay.join(', ')}`);
+    if (l.desc) lines.push(`- About: ${l.desc}`);
+    lines.push(`- Source: ${l.src}`);
+    lines.push('');
+  }
+}
+fs.writeFileSync(path.join(out, 'llms-full.txt'), lines.join('\n'));
+
+// Report
 let files = 0, bytes = 0;
 (function walk(d) {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
@@ -31,3 +202,4 @@ let files = 0, bytes = 0;
   }
 })(out);
 console.log(`Built dist/ — ${files} files, ${(bytes / 1048576).toFixed(1)} MB`);
+console.log(`SEO: robots.txt, sitemap.xml (${urls.length} urls), llms.txt, llms-full.txt`);
