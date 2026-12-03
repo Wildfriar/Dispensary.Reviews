@@ -4,7 +4,7 @@ Living record of design decisions, functionality, architecture, completed work, 
 
 Operator: Mystic Ventures, LLC (Fairfield County, Connecticut). Lawyer-operator. Site domain: www.dispensary.reviews. Repo: `wildfriar/dispensary.reviews`.
 
-Last updated: 2026-12-03
+Last updated: 2026-12-03 (post-PR #44)
 
 ---
 
@@ -146,6 +146,8 @@ Sitemap auto-regenerates during build; currently ~4,000 URLs.
 | #40 | Denver color bands + photos + illustrated map |
 | #41 | Trail rebuild from PDF |
 | #42 | Live source URLs wired into Trail reference library + PDF |
+| #43 | Add PROJECT.md permanent project documentation |
+| #44 | Enlarge home hero "Dispensary.Reviews" eyebrow; retitle Denver trail eyebrow to "Travel Series — Winter 2027 · Denver" |
 
 ---
 
