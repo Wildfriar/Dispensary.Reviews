@@ -568,18 +568,24 @@ function home(){const sel=D.listings.filter(l=>l.prem);
  <div id="georow"></div>
  <div class="split"><img src="img/u_phone.jpg" alt="Man smiling at his phone" style="object-position:center 30%"><div class="pn" style="background:#026873"><h2>A Smarter Way to<br>Find Your Dispensary</h2><p><b>Finding the right dispensary shouldn't feel like guesswork.</b> Dispensary.Reviews uses a map-forward interface and smart matching tools to guide you to legal, licensed shops — recreational, medical or hemp — whether it's down the street or across the country. Our platform simplifies your search so you can focus on what matters most: a great experience.</p></div></div>
  ${rowSec('Dispensary Types',['rec','med','hemp'].map(t=>`<a class="tile sq" href="#type-${TSLUG[t]}"><div class="im"><img loading="lazy" src="${img({rec:'s1',med:'p1',hemp:'h1'}[t])}" alt="${TYPES[t]}"></div><h3>${TYPES[t]}</h3><small>${count(l=>l.cats.includes(t))}+ Dispensaries</small></a>`).join('')+`<a class="tile sq" href="#explore"><div class="im"><img loading="lazy" src="img/s7.jpg" alt="All dispensaries"></div><h3>All Dispensaries</h3><small>${D.listings.length}+ Dispensaries</small></a>`,'<a class="seeall" href="#how-it-works">See All</a>')}
- ${rowSec('Explore Our City Guidebooks',[
-  {href:'/guides/northeast/',title:'Northeast',sub:'Boston, NYC, Philly & more',cls:'rtile teal'},
-  {href:'/guides/midwest/',title:'Midwest',sub:'Chicago, Detroit & the heartland',cls:'rtile gold'},
-  {href:'/guides/south/',title:'South',sub:'Miami, Austin, Atlanta',cls:'rtile navy'},
-  {href:'/guides/west/',title:'West',sub:'Denver, LA, Seattle, Portland',cls:'rtile ink'},
-].map(c=>`<a class="tile sq ${c.cls}" href="${c.href}"><h3>${c.title}</h3><small>${c.sub}</small><span class="arr">Explore &rsaquo;</span></a>`).join(''),'<a class="seeall" href="/guides/">See All Regions</a>')}
- ${rowSec('Discover Our Cannabis Trails',[
-  {href:'/trails/northeast/',title:'Northeast',sub:'Boston, NYC, Philly & more',cls:'rtile gold'},
-  {href:'/trails/midwest/',title:'Midwest',sub:'Chicago, Detroit & the heartland',cls:'rtile navy'},
-  {href:'/trails/south/',title:'South',sub:'Miami, Austin, Atlanta',cls:'rtile ink'},
-  {href:'/trails/west/',title:'West',sub:'Denver, LA, Seattle, Portland',cls:'rtile teal'},
-].map(t=>`<a class="tile sq ${t.cls}" href="${t.href}"><h3>${t.title}</h3><small>${t.sub}</small><span class="arr">Explore &rsaquo;</span></a>`).join(''),'<a class="seeall" href="/trails/">See All Regions</a>')}
+ ${(()=>{const R=[
+  {s:'new-england',t:'New England',d:'Boston, Providence, Burlington'},
+  {s:'mid-atlantic',t:'Mid-Atlantic',d:'New York, Philadelphia, D.C.'},
+  {s:'southeast',t:'Southeast',d:'Miami, Atlanta, Nashville'},
+  {s:'southwest',t:'Southwest',d:'Austin, Dallas, Houston, N.O.'},
+  {s:'midwest',t:'Midwest',d:'Chicago, Detroit, Cleveland'},
+  {s:'great-plains',t:'Great Plains',d:'Minneapolis, Kansas City, St. Louis'},
+  {s:'mountain-west',t:'Mountain West',d:'Denver, Phoenix, Las Vegas, SLC'},
+  {s:'pacific-northwest',t:'Pacific Northwest',d:'Portland, Seattle'},
+  {s:'west-coast',t:'West Coast',d:'Los Angeles, San Francisco, San Diego'},
+  {s:'non-contiguous',t:'Non-Contiguous',d:'Alaska and Hawaiʻi'},
+];const colors=['teal','gold','navy','ink'];
+return rowSec('Explore Our City Guidebooks',
+  R.map((r,i)=>`<a class="tile sq rtile ${colors[i%4]}" href="/guides/${r.s}/"><h3>${r.t}</h3><small>${r.d}</small><span class="arr">Explore &rsaquo;</span></a>`).join(''),
+  '<a class="seeall" href="/guides/">See All Regions</a>')
++ rowSec('Discover Our Cannabis Trails',
+  R.map((r,i)=>`<a class="tile sq rtile ${colors[(i+2)%4]}" href="/trails/${r.s}/"><h3>${r.t}</h3><small>${r.d}</small><span class="arr">Explore &rsaquo;</span></a>`).join(''),
+  '<a class="seeall" href="/trails/">See All Regions</a>')})()}
  <div class="split"><img src="img/s9.jpg" alt="Two people at a dispensary counter, a budtender helping a customer"><div class="pn" style="background:#023E73;border-radius:0 24px 24px 0"><h2 style="font-size:26px">Run a dispensary?<br>It's free to be listed!</h2><p>We offer a free, comprehensive listing service for licensed dispensaries and hemp retailers, complemented by premium advertising designed to accelerate customer acquisition and store growth.</p><a class="btn-white" href="#for-dispensaries">Claim Your Listing</a></div></div></div>`}
 // ---------- results ----------
 function scope(){return D.listings.filter(l=>(!UI.state||l.s===UI.state)&&(!UI.type||l.cats.includes(UI.type))&&(!UI.amen||(l.sel&&profile(l).am.includes(UI.amen)))&&(!UI.q||(l.n+' '+l.c+' '+ST(l.s).n+' '+l.s).toLowerCase().includes(UI.q.toLowerCase())))}

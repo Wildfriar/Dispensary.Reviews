@@ -4,7 +4,9 @@
   "private": true,
   "description": "Dispensary.Reviews website",
   "license": "UNLICENSED",
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build": "node scripts/build.js",
     "start": "node server.js",
@@ -13,6 +15,8 @@
   },
   "devDependencies": {
     "cities.json": "^1.1.67",
-    "d3-geo": "^3.1.1"
+    "d3-geo": "^3.1.2",
+    "topojson-client": "^3.1.0",
+    "us-atlas": "^3.0.1"
   }
 }

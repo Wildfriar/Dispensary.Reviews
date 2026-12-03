@@ -154,7 +154,8 @@ Sitemap auto-regenerates during build; currently ~4,000 URLs.
 | #47 | Home hero top line further enlarged (56–96px, 800wt); real aerial Denver + Rocky Mountains stock photo (`denver-hero.jpg`, CC BY-SA 4.0 Justusco/Wikimedia) now in home City Guidebooks tile + Denver guide hero + guide PDF; credit footer added |
 | #48 | Move Editorial Independence callout to end of Denver guide |
 | #49 | Home brand-eyebrow further enlarged to 72–136px |
-| #50 | **Region-based Guide + Trail navigation.** Home tiles now show 4 Region tiles per row (Northeast / Midwest / South / West) linking into `/guides/<region>/` and `/trails/<region>/`. New generator `scripts/generate-region-pages.js` builds 112 hub pages: Home → Region (state grid) → State (city grid; "Coming soon" tiles for cities without a hand-crafted guide/trail). Only Denver has published Guide + Trail content today. Rotating teal/gold/navy/ink tile colors. |
+| #50 | **Region-based Guide + Trail navigation.** Home tiles → Region tiles → State grid → City grid. Generator `scripts/generate-region-pages.js`. "Coming soon" tiles where no city content yet. |
+| #51 | Adopt Sobriety Select's 10-region taxonomy (New England, Mid-Atlantic, Southeast, Southwest, Midwest, Great Plains, Mountain West, Pacific Northwest, West Coast, Non-Contiguous). State tiles now show a **white SVG outline of each state** at 25% opacity behind the text (`site/img/states/<CODE>.svg`, generated from `us-atlas` via `scripts/generate-state-svgs.js`, 51 states+DC). |
 
 ---
 

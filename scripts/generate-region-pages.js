@@ -8,27 +8,18 @@
 const fs = require('fs');
 const path = require('path');
 
+// Regions follow the Sobriety Select taxonomy.
 const REGIONS = {
-  northeast: {
-    name: 'Northeast', color: '#026873', accent: '#eef6f7',
-    states: ['CT','MA','ME','NH','NJ','NY','PA','RI','VT'],
-    tagline: 'Boston, New York, Philadelphia & the Atlantic cities.',
-  },
-  midwest: {
-    name: 'Midwest', color: '#FFBE0B', accent: '#fff8e1',
-    states: ['IL','IN','IA','KS','MI','MN','MO','NE','ND','OH','SD','WI'],
-    tagline: 'Chicago, Detroit, Minneapolis & the heartland.',
-  },
-  south: {
-    name: 'South', color: '#023E73', accent: '#eaf0fa',
-    states: ['AL','AR','DE','FL','GA','KY','LA','MD','MS','NC','OK','SC','TN','TX','VA','WV','DC'],
-    tagline: 'From Miami to Austin to the Gulf coast.',
-  },
-  west: {
-    name: 'West', color: '#333121', accent: '#f4f1e8',
-    states: ['AK','AZ','CA','CO','HI','ID','MT','NV','NM','OR','UT','WA','WY'],
-    tagline: 'Denver, Los Angeles, Seattle, Portland, Las Vegas.',
-  },
+  'new-england':       { name: 'New England',       color: '#026873', states: ['CT','ME','MA','NH','RI','VT'],                              tagline: 'Boston, Providence, Burlington & the six-state corner.' },
+  'mid-atlantic':      { name: 'Mid-Atlantic',      color: '#FFBE0B', states: ['DE','DC','MD','NJ','NY','PA','VA','WV'],                     tagline: 'New York, Philadelphia, Washington D.C. & the Atlantic cities.' },
+  'southeast':         { name: 'Southeast',         color: '#023E73', states: ['AL','FL','GA','KY','MS','NC','SC','TN'],                     tagline: 'Miami, Atlanta, Nashville & the Gulf and Atlantic South.' },
+  'southwest':         { name: 'Southwest',         color: '#333121', states: ['AR','LA','OK','TX'],                                         tagline: 'Austin, Dallas, Houston, New Orleans & the Gulf Coast.' },
+  'midwest':           { name: 'Midwest',           color: '#026873', states: ['IL','IN','MI','OH','WI'],                                    tagline: 'Chicago, Detroit, Cleveland & the Great Lakes cities.' },
+  'great-plains':      { name: 'Great Plains',      color: '#FFBE0B', states: ['IA','KS','MN','MO','NE','ND','SD'],                          tagline: 'Minneapolis, Kansas City, St. Louis & the heartland.' },
+  'mountain-west':     { name: 'Mountain West',     color: '#023E73', states: ['AZ','CO','ID','MT','NM','NV','UT','WY'],                     tagline: 'Denver, Phoenix, Las Vegas, Salt Lake & the Rockies.' },
+  'pacific-northwest': { name: 'Pacific Northwest', color: '#333121', states: ['OR','WA'],                                                   tagline: 'Portland, Seattle, the Cascades & the coast.' },
+  'west-coast':        { name: 'West Coast',        color: '#026873', states: ['CA'],                                                        tagline: 'Los Angeles, San Francisco, San Diego, Oakland & more.' },
+  'non-contiguous':    { name: 'Non-Contiguous',    color: '#FFBE0B', states: ['AK','HI'],                                                   tagline: 'Alaska and Hawaiʻi.' },
 };
 
 // Cities that have hand-crafted Guide or Trail content.
@@ -122,9 +113,11 @@ h1{font:800 clamp(36px,4.5vw,56px)/1.05 Inter;margin:0 0 14px;color:var(--ink);l
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin:0 0 60px}
 .tile{background:var(--teal);border-radius:18px;padding:28px 24px;min-height:160px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;text-decoration:none;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
 .tile:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.12)}
-.tile h3{margin:0;font:700 22px Inter;color:#fff;letter-spacing:-.01em}
-.tile small{display:block;font:500 13px Inter;color:rgba(255,255,255,.8);margin-top:4px}
-.tile .arrow{align-self:flex-end;font:600 13px Inter;color:#fff;opacity:.85}
+.tile h3{margin:0;font:700 22px Inter;color:#fff;letter-spacing:-.01em;position:relative;z-index:1}
+.tile small{display:block;font:500 13px Inter;color:rgba(255,255,255,.8);margin-top:4px;position:relative;z-index:1}
+.tile .arrow{align-self:flex-end;font:600 13px Inter;color:#fff;opacity:.85;position:relative;z-index:1}
+.tile .st{position:absolute;inset:auto 0 0 0;width:70%;max-height:70%;opacity:.25;right:12px;bottom:12px;margin-left:auto}
+.tile .st svg{width:100%;height:100%}
 .tile.gold{background:var(--gold);color:#1a1300}.tile.gold h3,.tile.gold .arrow{color:#1a1300}.tile.gold small{color:rgba(26,19,0,.7)}
 .tile.navy{background:var(--navy)}.tile.ink{background:var(--ink)}
 .tile.soon{background:#fff;color:var(--ink);border:1px dashed var(--line)}
@@ -177,7 +170,8 @@ function render(outDir, D) {
         const nCities = (CITIES_BY_STATE[code]||[]).length;
         const haveN = (have[code]||[]).length;
         const badge = haveN>0 ? `<span class="n">${haveN} ${flow==='guides'?'guide':'trail'}${haveN>1?'s':''}</span>` : '';
-        return `<a class="tile ${cls}" href="/${flow}/${rSlug}/${code.toLowerCase()}/">${badge}<div><h3>${name}</h3><small>${nCities} cit${nCities===1?'y':'ies'} covered</small></div><span class="arrow">View cities &rsaquo;</span></a>`;
+        const stPath = `/img/states/${code}.svg`;
+        return `<a class="tile ${cls}" href="/${flow}/${rSlug}/${code.toLowerCase()}/">${badge}<div><h3>${name}</h3><small>${nCities} cit${nCities===1?'y':'ies'} covered</small></div><span class="arrow">View cities &rsaquo;</span><span class="st"><img src="${stPath}" alt="" aria-hidden="true"></span></a>`;
       }).join('');
       const regionHtml = HEAD(
         `${r.name} ${flowLabel} | Dispensary.Reviews`,
