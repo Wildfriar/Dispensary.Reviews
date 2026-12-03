@@ -200,7 +200,14 @@ Want a different route? <a href="${SITE}/state/${trail.state.toLowerCase()}/">Br
 
 function render(out, data) {
   let n = 0;
+  const SRC_TRAIL = require('path').join(__dirname, '..', 'site', 'trail');
   for (const trail of TRAILS) {
+    // Skip trails that have a hand-crafted page in site/trail/<slug>/index.html
+    // (the build.js copy step already placed it into dist/).
+    if (require('fs').existsSync(require('path').join(SRC_TRAIL, trail.slug, 'index.html'))) {
+      console.log(`  Skip ${trail.slug} (hand-crafted page in site/trail/${trail.slug}/)`);
+      continue;
+    }
     const stops = pickStops(data, trail);
     if (!stops.length) { console.warn(`  Skip ${trail.slug} (no stops)`); continue; }
     const dir = path.join(out, 'trail', trail.slug);
