@@ -151,6 +151,7 @@ Sitemap auto-regenerates during build; currently ~4,000 URLs.
 | #44 | Enlarge home hero "Dispensary.Reviews" eyebrow; retitle Denver trail eyebrow to "Travel Series — Winter 2027 · Denver" |
 | #45 | Rebuild Denver Dispensary Guide from the updated 23-page PDF into the website's visual system (teal/navy/gold bands, split hero, sales bar chart, 12 retail profiles, review rubric, license-verify steps, law table, menu literacy, health section, FAQs, 40 live source URLs) + regenerated printable PDF |
 | #46 | Fill remaining PDF gaps on Denver guide (per-area ledes on retail directory, Trail companion split panel carrying both sub-headings, timeline wording); automated audit now 144/144 verbatim PDF text signals present |
+| #47 | Home hero top line further enlarged (56–96px, 800wt); real aerial Denver + Rocky Mountains stock photo (`denver-hero.jpg`, CC BY-SA 4.0 Justusco/Wikimedia) now in home City Guidebooks tile + Denver guide hero + guide PDF; credit footer added |
 
 ---
 
