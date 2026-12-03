@@ -23,7 +23,8 @@ const TRAILS = [
     slug: 'denver', city: 'Denver', state: 'CO',
     nickname: 'Mile High Trail',
     intro: "Denver is where the modern legal cannabis industry was born — adult-use retail opened on January 1, 2014, two decades after Colorado voters legalized medical. This trail routes you through the city's most storied storefronts, from the dense LoHi / Broadway corridor north and south of downtown to Federal Boulevard and Colfax.",
-    img: 's1',
+    img: 'denver-trail-map',
+    imgExt: 'svg',
     pickCity: ['Denver'],
   },
   {
@@ -67,7 +68,7 @@ function page(trail, stops) {
   const title = `${trail.city} Cannabis Trail — Dispensary.Reviews`;
   const desc = `A curated trail through ${stops.length} top-rated dispensaries in ${trail.city}, ${trail.state}. ${trail.nickname}.`;
   const canonical = `${SITE}/trail/${trail.slug}/`;
-  const ogImg = `${SITE}/img/${trail.img}.jpg`;
+  const ogImg = `${SITE}/img/${trail.img}.${trail.imgExt || 'jpg'}`;
 
   const stopCards = stops.map((l, i) => `
     <article class="stop">

@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map of Denver showing the Cannabis Trail route through downtown dispensaries">
+<defs>
+<!-- Watercolor-style paper background -->
+<pattern id="paper" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+<rect width="60" height="60" fill="#f6ebd0"/>
+<circle cx="15" cy="20" r="1" fill="#e7d9b6" opacity=".5"/>
+<circle cx="45" cy="35" r=".8" fill="#dcc89e" opacity=".4"/>
+<circle cx="28" cy="48" r=".6" fill="#e7d9b6" opacity=".6"/>
+</pattern>
+<!-- Watercolor wash gradient -->
+<radialGradient id="wash" cx="40%" cy="30%" r="80%">
+<stop offset="0" stop-color="#f6ebd0"/>
+<stop offset="60%" stop-color="#ecdbb2"/>
+<stop offset="100%" stop-color="#d4b97e"/>
+</radialGradient>
+<!-- Soft tree canopy wash -->
+<radialGradient id="park" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#9ebb6c" stop-opacity=".85"/>
+<stop offset="100%" stop-color="#6a8a3e" stop-opacity=".55"/>
+</radialGradient>
+<radialGradient id="water" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#96c0d4" stop-opacity=".9"/>
+<stop offset="100%" stop-color="#5a92ad" stop-opacity=".55"/>
+</radialGradient>
+<!-- Subtle paper noise -->
+<filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+<feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/>
+<feColorMatrix values="0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .2  0 0 0 .08 0"/>
+<feComposite in2="SourceGraphic" operator="in"/>
+</filter>
+</defs>
+
+<!-- Parchment base -->
+<rect width="800" height="800" fill="url(#wash)"/>
+<rect width="800" height="800" fill="url(#paper)" opacity=".6"/>
+
+<!-- Noise texture overlay -->
+<rect width="800" height="800" filter="url(#rough)" opacity=".7"/>
+
+<!-- Rocky Mountains in the west (left side) -->
+<g opacity=".85">
+<path d="M0 220 Q40 150 90 180 Q140 130 200 170 Q150 240 110 290 Q60 280 0 320 Z" fill="#8c9a7e"/>
+<path d="M0 300 Q60 240 120 280 Q180 220 230 270 Q180 340 130 380 Q70 370 0 410 Z" fill="#7a8869"/>
+<!-- snow caps -->
+<path d="M70 180 Q85 165 100 180 Q90 185 85 182 Q80 185 70 182 Z" fill="#f8f4ea"/>
+<path d="M165 250 Q180 235 195 250 Q185 255 180 252 Q175 255 165 252 Z" fill="#f8f4ea"/>
+<text x="50" y="140" font-family="Georgia,serif" font-style="italic" font-size="13" fill="#5f5236" letter-spacing="2">ROCKIES</text>
+</g>
+
+<!-- South Platte River — curving blue through the map -->
+<path d="M220 -20 Q260 100 240 220 Q220 320 270 400 Q330 490 300 600 Q260 720 320 820"
+      fill="none" stroke="url(#water)" stroke-width="18" stroke-linecap="round" opacity=".9"/>
+<path d="M220 -20 Q260 100 240 220 Q220 320 270 400 Q330 490 300 600 Q260 720 320 820"
+      fill="none" stroke="#5a92ad" stroke-width="2" stroke-linecap="round" opacity=".4"/>
+<text x="246" y="140" font-family="Georgia,serif" font-style="italic" font-size="11" fill="#3e617a">S. Platte</text>
+
+<!-- Cherry Creek joining from southeast -->
+<path d="M800 520 Q680 480 580 500 Q460 520 370 460 Q320 430 280 440"
+      fill="none" stroke="url(#water)" stroke-width="12" stroke-linecap="round" opacity=".85"/>
+<text x="620" y="475" font-family="Georgia,serif" font-style="italic" font-size="11" fill="#3e617a">Cherry Creek</text>
+
+<!-- Parks (watercolor blobs) -->
+<!-- City Park -->
+<path d="M560 180 Q630 170 640 230 Q630 280 560 275 Q500 260 510 210 Z" fill="url(#park)"/>
+<text x="555" y="235" font-family="Georgia,serif" font-size="10" fill="#3a4d26">CITY PARK</text>
+<!-- Washington Park -->
+<path d="M460 560 Q510 550 525 610 Q520 660 465 665 Q420 650 430 605 Z" fill="url(#park)"/>
+<text x="440" y="615" font-family="Georgia,serif" font-size="10" fill="#3a4d26">WASH PARK</text>
+<!-- Confluence Park (NW, at the river junction) -->
+<circle cx="280" cy="365" r="24" fill="url(#park)"/>
+<text x="248" y="340" font-family="Georgia,serif" font-size="9" fill="#3a4d26">CONFLUENCE</text>
+
+<!-- Street grid — hand-drawn feel, light sepia -->
+<g stroke="#9c845a" stroke-width="1" fill="none" opacity=".5">
+<!-- Horizontals (east-west streets) -->
+<path d="M160 200 Q400 196 720 204"/>
+<path d="M150 260 Q400 256 730 264"/>
+<path d="M140 320 Q400 316 740 324"/>
+<path d="M135 380 Q400 376 750 384"/>
+<path d="M135 440 Q400 436 750 444"/>
+<path d="M140 500 Q400 496 740 504"/>
+<path d="M155 560 Q400 556 720 564"/>
+<path d="M170 620 Q400 616 700 624"/>
+<!-- Verticals (N-S avenues) -->
+<path d="M340 180 Q344 400 338 650"/>
+<path d="M400 180 Q404 400 398 650"/>
+<path d="M460 180 Q464 400 458 650"/>
+<path d="M520 180 Q524 400 518 650"/>
+<path d="M580 180 Q584 400 578 650"/>
+<path d="M640 180 Q644 400 638 650"/>
+<path d="M700 180 Q704 400 698 650"/>
+</g>
+
+<!-- Colfax — labeled, major cross street -->
+<path d="M130 395 Q400 391 755 399" stroke="#8a6e3a" stroke-width="2.2" fill="none" opacity=".75" stroke-dasharray="7 5"/>
+<text x="580" y="388" font-family="Georgia,serif" font-style="italic" font-size="12" fill="#7a5c28" letter-spacing="1">E COLFAX</text>
+<!-- Broadway -->
+<path d="M400 185 Q404 400 398 660" stroke="#8a6e3a" stroke-width="2.2" fill="none" opacity=".75" stroke-dasharray="7 5"/>
+<text x="406" y="650" font-family="Georgia,serif" font-style="italic" font-size="11" fill="#7a5c28">BROADWAY</text>
+
+<!-- Freeway I-25 along the river -->
+<path d="M220 -10 Q260 100 240 220 Q220 320 270 400 Q330 490 300 600 Q260 720 320 820"
+      fill="none" stroke="#c88a3e" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 6" opacity=".8"/>
+<text x="206" y="500" font-family="Georgia,serif" font-style="italic" font-size="10" fill="#8a5a28">I-25</text>
+
+<!-- Buildings (iconic Denver landmarks, tiny isometric sketches) -->
+<!-- State Capitol dome, near Colfax/Broadway -->
+<g transform="translate(395 390)">
+<rect x="-10" y="0" width="20" height="14" fill="#c6b57a" stroke="#6b5a2e" stroke-width=".8"/>
+<path d="M-12 0 L0 -12 L12 0 Z" fill="#d4a842" stroke="#8a6e2a" stroke-width=".8"/>
+<circle cx="0" cy="-16" r="2" fill="#d4a842" stroke="#8a6e2a" stroke-width=".6"/>
+</g>
+<text x="415" y="402" font-family="Georgia,serif" font-size="9" fill="#5f4e26">Capitol</text>
+
+<!-- Union Station — downtown -->
+<g transform="translate(310 290)">
+<rect x="-14" y="0" width="28" height="12" fill="#e8d6a8" stroke="#8a6e3a" stroke-width=".8"/>
+<rect x="-5" y="-8" width="10" height="8" fill="#e8d6a8" stroke="#8a6e3a" stroke-width=".8"/>
+<path d="M-5 -8 L0 -14 L5 -8 Z" fill="#c69960" stroke="#8a6e3a" stroke-width=".6"/>
+</g>
+<text x="330" y="298" font-family="Georgia,serif" font-size="9" fill="#5f4e26">Union Sta</text>
+
+<!-- Coors Field — baseball diamond glyph -->
+<g transform="translate(340 250)">
+<path d="M0 0 L8 -5 L16 0 L8 5 Z" fill="#c69960" stroke="#6b4e2e" stroke-width=".8"/>
+<text x="20" y="4" font-family="Georgia,serif" font-size="9" fill="#5f4e26">Coors Fld</text>
+</g>
+
+<!-- Empower Field at Mile High -->
+<g transform="translate(220 400)">
+<ellipse cx="0" cy="0" rx="14" ry="9" fill="#9ebb6c" stroke="#5f6e3a" stroke-width=".8" opacity=".9"/>
+<text x="-18" y="18" font-family="Georgia,serif" font-size="9" fill="#5f4e26">Mile High</text>
+</g>
+
+<!-- DIA (airport) off to the east -->
+<g transform="translate(730 300)">
+<path d="M-18 0 L0 -8 L18 0 L10 6 L-10 6 Z" fill="#fff" stroke="#8a6e3a" stroke-width=".8"/>
+<circle cx="0" cy="-2" r="1.5" fill="#8a6e3a"/>
+<text x="-10" y="18" font-family="Georgia,serif" font-size="9" fill="#5f4e26">DIA</text>
+</g>
+
+<!-- THE TRAIL — curving dashed route through the city with gold pins -->
+<path d="M260 310 Q310 330 360 370 Q410 395 460 410 Q510 430 540 460 Q560 500 530 540 Q500 570 450 580"
+      fill="none" stroke="#c98f1a" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="4 7" opacity=".95"/>
+
+<!-- Numbered trail stops -->
+<g font-family="Inter,Georgia,serif" font-weight="700" font-size="12" fill="#fff" text-anchor="middle">
+<g><circle cx="260" cy="310" r="14" fill="#FFBE0B" stroke="#8a6020" stroke-width="2"/><text y="314" x="260">1</text></g>
+<g><circle cx="360" cy="370" r="14" fill="#FFBE0B" stroke="#8a6020" stroke-width="2"/><text y="374" x="360">2</text></g>
+<g><circle cx="460" cy="410" r="14" fill="#FFBE0B" stroke="#8a6020" stroke-width="2"/><text y="414" x="460">3</text></g>
+<g><circle cx="540" cy="460" r="14" fill="#FFBE0B" stroke="#8a6020" stroke-width="2"/><text y="464" x="540">4</text></g>
+<g><circle cx="530" cy="540" r="14" fill="#FFBE0B" stroke="#8a6020" stroke-width="2"/><text y="544" x="530">5</text></g>
+<g><circle cx="450" cy="580" r="14" fill="#FFBE0B" stroke="#8a6020" stroke-width="2"/><text y="584" x="450">6</text></g>
+</g>
+
+<!-- Compass rose, lower left -->
+<g transform="translate(80 680)" font-family="Georgia,serif" font-weight="700" font-size="11" fill="#6b4e2e">
+<circle r="22" fill="none" stroke="#8a6e3a" stroke-width="1"/>
+<path d="M0 -20 L4 0 L0 20 L-4 0 Z" fill="#c88a3e" stroke="#6b4e2e" stroke-width=".8"/>
+<path d="M-20 0 L0 4 L20 0 L0 -4 Z" fill="#e8d6a8" stroke="#6b4e2e" stroke-width=".8"/>
+<text x="0" y="-28" text-anchor="middle">N</text>
+</g>
+
+<!-- Title ribbon -->
+<g transform="translate(400 50)">
+<rect x="-180" y="0" width="360" height="56" fill="#fff" stroke="#8a6e3a" stroke-width="1.5" rx="4"/>
+<text x="0" y="24" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="20" fill="#2b2a1e" letter-spacing="2">DENVER CANNABIS TRAIL</text>
+<text x="0" y="44" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="11" fill="#6b4e2e">— MILE HIGH, 6 STOPS —</text>
+</g>
+
+<!-- Scale bar -->
+<g transform="translate(600 730)" font-family="Georgia,serif" font-size="9" fill="#6b4e2e">
+<rect x="0" y="0" width="30" height="6" fill="#6b4e2e"/>
+<rect x="30" y="0" width="30" height="6" fill="#fff" stroke="#6b4e2e" stroke-width=".8"/>
+<rect x="60" y="0" width="30" height="6" fill="#6b4e2e"/>
+<text x="0" y="22" text-anchor="start">0</text>
+<text x="90" y="22" text-anchor="middle">3 mi</text>
+</g>
+</svg>
