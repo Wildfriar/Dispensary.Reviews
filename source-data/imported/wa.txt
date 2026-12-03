@@ -1,0 +1,209 @@
+# WA — imported from data.wa.gov, 2026-12-02
+WA|R|Cathlamet Cannabis Company|295 Wa-4|Cathlamet|98612|data.wa.gov
+WA|R|Star Outlet|7157 Guide Meridian Rd #3, #3|Lynden|98264|data.wa.gov
+WA|RM|Cannabis 21|1000 E Wishkah St|Aberdeen|98520|data.wa.gov
+WA|R|Lucky Leaf|1111 W 1st Ave Ste A|Spokane|99201|data.wa.gov
+WA|RM|420 Elma on Main|306 W Main St|Elma|98541|data.wa.gov
+WA|R|Cannabis Coast Forks|362 La Push Rd|Forks|98331|data.wa.gov
+WA|RM|The Station NW Ll/trade- the Station|1514 W University Way|Ellensburg|98926|data.wa.gov
+WA|RM|T Brothers Bud Lodge|5740 Ruddell Rd SE Ste C|Lacey|98503|data.wa.gov
+WA|RM|The Lucky Leaf|3501 Rd 68 Ste 104|Pasco|99301|data.wa.gov
+WA|RM|The Joint|7233 South Tacoma Way|Tacoma|98409|data.wa.gov
+WA|RM|A Greener Today Burien|10825 Myers Way S|Seattle|98168|data.wa.gov
+WA|RM|Evergreen Market Cannabis|638 116th Ave NE|Bellevue|98004|data.wa.gov
+WA|RM|Cannabis 21|428 10th St|Hoquiam|98550|data.wa.gov
+WA|RM|The Joint|9506 19th Ave SE Ste 100|Everett|98208|data.wa.gov
+WA|RM|Whidbey Retail Group|1860 Scott Rd|Freeland|98249|data.wa.gov
+WA|RM|Northwest Cannabis|17905 State Route 536|Mount Vernon|98273|data.wa.gov
+WA|R|Cascade Kropz|19127 Smokey Point Blvd Bldg 1|Arlington|98223|data.wa.gov
+WA|R|Lucid Auburn, 21+ Cannabis, 21+ Marijuana|3310 Auburn Way N Ste C/d|Auburn|98002|data.wa.gov
+WA|RM|Goobie's Doobies|28730 Maple Valley Black, Diamond Rd SE Ste A|Maple Valley|98038|data.wa.gov
+WA|RM|Kush21 Sodo|2215 4th Avenue South|Seattle|98134|data.wa.gov
+WA|RM|Muffys Pot Shop|3142 E Highway 101|Port Angeles|98362|data.wa.gov
+WA|RM|Bloom|10707 Pacific Ave S Ste D,e,f|Tacoma|98444|data.wa.gov
+WA|RM|The Vault|2720 E 29th Ave|Spokane|99223|data.wa.gov
+WA|RM|Sweet Releaf|14637 State Route 20|Mount Vernon|98273|data.wa.gov
+WA|RM|Cannabis 21|2294 State Route 109 Ste A|Hoquiam|98550|data.wa.gov
+WA|R|Cinder|927 W 2nd Ave Ste 1|Spokane|99201|data.wa.gov
+WA|RM|Hangar 420 Clearview|18026 State Route 9 SE|Snohomish|98296|data.wa.gov
+WA|R|Budhut|70 Saltspring Dr, Unit 2A|Friday Harbor|98250|data.wa.gov
+WA|RM|The Stash Box|3108 A St SE Ste F & G|Auburn|98002|data.wa.gov
+WA|RM|Millers Marijuana|302 W Waldrip St|Elma|98541|data.wa.gov
+WA|RM|Local Amsterdam|3200 15th Ave W Unit B|Seattle|98119|data.wa.gov
+WA|R|Savage Thc|4426 Williams Valley Rd Ste B|Clayton|99110|data.wa.gov
+WA|RM|Nirvana Cannabis Company|24713 E Wellesley Ave|Otis Orchards|99027|data.wa.gov
+WA|RM|Sativa Sisters II|712 5th St|Clarkston|99403|data.wa.gov
+WA|RM|Nirvana Cannabis Company|4950 Arena Rd|Richland|99352|data.wa.gov
+WA|R|Green Dreams|8529 52nd St SE|Snohomish|98290|data.wa.gov
+WA|RM|Clear Choice Cannabis|317 S 72nd St|Tacoma|98408|data.wa.gov
+WA|RM|Hangar 420|1423 S Machias Rd|Snohomish|98290|data.wa.gov
+WA|RM|Dtc Holdings|2840 E Hwy 101|Port Angeles|98362|data.wa.gov
+WA|R|The Green Door Seattle|828 Rainier Ave S|Seattle|98144|data.wa.gov
+WA|RM|Green Lady Hawks Prairie|9323 Martin Way E Ste 101|Olympia|98516|data.wa.gov
+WA|R|It Is Lit|1611 S Smittys Blvd, Ste B|Ritzville|99169|data.wa.gov
+WA|RM|Hangar 420|15919 Hwy 99|Lynnwood|98087|data.wa.gov
+WA|RM|Dtc Holdings|8962 Beaver Valley Rd|Chimacum|98325|data.wa.gov
+WA|RM|Belfair Cannabis Company|24090 NE State Route 3 Ste I|Belfair|98528|data.wa.gov
+WA|R|Lovely Buds North|1919 E Francis Ave Ste B|Spokane|99208|data.wa.gov
+WA|R|Cannazone|45120 SE North Bend Way Ste B|North Bend|98045|data.wa.gov
+WA|RM|Zips Cannabis|5924 6th Ave|Tacoma|98406|data.wa.gov
+WA|R|2020 Solutions Soap Lake|261 State Hwy 28 West|Soap Lake|98851|data.wa.gov
+WA|RM|Tru Greenthumb|1254 Mt Saint Helens Way NE Ste C|Castle Rock|98611|data.wa.gov
+WA|RM|Fillabong|2839 NW Kitsap Pl Ste A|Silverdale|98383|data.wa.gov
+WA|RM|The Fire House|1714 Canyon Rd|Ellensburg|98926|data.wa.gov
+WA|RM|The Link|2211 46th Ave|Longview|98632|data.wa.gov
+WA|RM|Floyd's Cannabis Company|5952 Airport Rd|Pullman|99163|data.wa.gov
+WA|RM|Craft Tacoma|2128 S 37th St|Tacoma|98409|data.wa.gov
+WA|R|Molecule|206 Morgan St|Davenport|99122|data.wa.gov
+WA|RM|Cannazone|1956 1st Ave S|Seattle|98134|data.wa.gov
+WA|R|Carter's Cannabis|104 11th Street Northeast|East Wenatchee|98802|data.wa.gov
+WA|RM|Marley 420|27022 168th Pl SE|Covington|98042|data.wa.gov
+WA|R|Marijuana Club 99 LLC|36728 US 2, Smp - 2|Sultan|98294|data.wa.gov
+WA|RM|Dank???s Tacoma|2632 S 38th St Ste A|Tacoma|98409|data.wa.gov
+WA|RM|Rdi LLC|4028 196th St SW Ste 104|Lynnwood|98036|data.wa.gov
+WA|RM|Cannazone|20333 State Route 20|Burlington|98233|data.wa.gov
+WA|R|Frosted Sprague|4123 E Sprague Ave Ste A|Spokane|99202|data.wa.gov
+WA|RM|Caravan Cannabis Company|9574 Old Hwy 99 North Rd Ste B|Burlington|98233|data.wa.gov
+WA|RM|Shawn Kemp's Cannabis|3035 1st Ave Ste B|Seattle|98121|data.wa.gov
+WA|RM|Piece of Mind Cannabis|100 E Maple St Ste A|Bellingham|98225|data.wa.gov
+WA|RM|Localamster|1006 California Way|Longview|98632|data.wa.gov
+WA|R|Nirvana Cannabis Company|181 Rock Island Rd|East Wenatchee|98802|data.wa.gov
+WA|R|Tenino Cannabis Boutique|19530 Ivan St SW Bldg B|Rochester|98579|data.wa.gov
+WA|R|2020 Solutions Ephrata|1615 Basin St SW|Ephrata|98823|data.wa.gov
+WA|RM|One Hit Wonder Cannabis|2427 W Sims Way Ste F|Port Townsend|98368|data.wa.gov
+WA|RM|Mount Vernon Retail Holdings LLC|17929 State Route 536 Ste B, Ste B|Mount Vernon|98273|data.wa.gov
+WA|RM|Fillabong|3249 Perry Ave Ste B|Bremerton|98310|data.wa.gov
+WA|RM|Prc|23221 Edmonds Way Ste A, Ste A|Edmonds|98026|data.wa.gov
+WA|RM|Xhale|528 W Clark St|Pasco|99301|data.wa.gov
+WA|RM|Dtc Holdings|841 Ness Corner Rd Ste B|Port Hadlock|98339|data.wa.gov
+WA|RM|Olympia Weed Company|401 93rd Ave SE|Olympia|98501|data.wa.gov
+WA|RM|Herban Market|3965 Bethel Rd SE Ste 3|Port Orchard|98366|data.wa.gov
+WA|R|Discovery Bay Cannabis|282023 Hwy 101|Port Townsend|98368|data.wa.gov
+WA|RM|Kaleafa|25745 Pacific Hwy S|Des Moines|98198|data.wa.gov
+WA|RM|Kush21 Everett|11311 Highway 99|Everett|98204|data.wa.gov
+WA|RM|Hangar 420 Snohomish|9929 Airport Way Unit 1|Snohomish|98296|data.wa.gov
+WA|RM|Dtc Holdings|10384 Silverdale Way NW Ste 101|Silverdale|98383|data.wa.gov
+WA|RM|The Kushery|4808 Evergreen Way, Smp - 1|Everett|98203|data.wa.gov
+WA|RM|Growers Outlet|613 Montana Ave Ste 2|South Bend|98586|data.wa.gov
+WA|R|Lawrence Enterprises|322 Daniel Ln|Friday Harbor|98250|data.wa.gov
+WA|RM|Golden Dispensaries|650 Llama Ln, Smp - 2|Goldendale|98620|data.wa.gov
+WA|RM|#hashtag|224 Nickerson St|Seattle|98109|data.wa.gov
+WA|RM|The Herbery|1401 NE 78th St|Vancouver|98665|data.wa.gov
+WA|RM|The Herbery|330 NE Chkalov Dr, Ste C & D|Vancouver|98684|data.wa.gov
+WA|RM|Sweet Jane|9705 State Route 302 NW # B|Gig Harbor|98329|data.wa.gov
+WA|RM|The Reef|1107 N Callow Ave Ste C|Bremerton|98312|data.wa.gov
+WA|R|Seattle Tonics|12059 Aurora Ave N|Seattle|98133|data.wa.gov
+WA|RM|Emerald Leaves|2609 6th Ave Ste 1|Tacoma|98406|data.wa.gov
+WA|RM|Main Street Marijuana|2314 Main St|Vancouver|98660|data.wa.gov
+WA|RM|Origins Cannabis|4822 California Ave SW Ste A|Seattle|98116|data.wa.gov
+WA|R|Ganja Vita|23441 NE State Route 3|Belfair|98528|data.wa.gov
+WA|RM|Main Street Marijuana East|16219 SE 12th St Ste 104|Vancouver|98683|data.wa.gov
+WA|RM|High End Market Place|1924 Broadway St Ste A|Vancouver|98663|data.wa.gov
+WA|RM|The Green Seed|412 S Interlake Rd|Moses Lake|98837|data.wa.gov
+WA|R|Cinder|6010 N Division St|Spokane|99208|data.wa.gov
+WA|R|Ounce King Cannabis|11463 Rainier Ave S Ste A & C1|Seattle|98178|data.wa.gov
+WA|RM|420 Grand Central|19941 Old Highway 99 SW|Rochester|98579|data.wa.gov
+WA|RM|Euphorium 420|20925 Cypress Way Ste C-103|Lynnwood|98036|data.wa.gov
+WA|RM|Loving Farms|2615 Old Highway 99 S|Mount Vernon|98273|data.wa.gov
+WA|RM|Paper and Leaf|8040 NE Day Rd W Bldg 3 Ste 1|Bainbridge Island|98110|data.wa.gov
+WA|RM|A Greener Today Marijuana|16053 Aurora Ave N Ste B, Ste B|Shoreline|98133|data.wa.gov
+WA|R|The Green Nugget|322 E Francis Ave Ste A|Spokane|99208|data.wa.gov
+WA|R|Buds Garage|2712 Hewitt Ave, Smp - 2|Everett|98201|data.wa.gov
+WA|R|Fire Cannabis Co -|1401 S 1st St Ste 102|Yakima|98901|data.wa.gov
+WA|R|Fire Cannabis Co|903 Engh Rd Suite D|Omak|98841|data.wa.gov
+WA|RM|Nxnw Retail LLC / Cannabis and Glass|25101 E Appleway Ave|Liberty Lake|99019|data.wa.gov
+WA|RM|4:20 Friendly|1515 Lewis St|Spokane|99224|data.wa.gov
+WA|R|112th Street Cannabis|5809 112th St E Bldg B|Puyallup|98373|data.wa.gov
+WA|R|Puffwick & Blunt|11811 Mukilteo Speedway Ste 111|Mukilteo|98204|data.wa.gov
+WA|R|Greenworks N.w.|315 N 105th St|Seattle|98133|data.wa.gov
+WA|R|Cinder|1421 N Mullan Rd Ste B|Spokane Valley|99206|data.wa.gov
+WA|RM|Cloud 9 Cannabis Co|1845 1st St|Cheney|99004|data.wa.gov
+WA|RM|North Bay Marijuana|211 E North Bay Rd, Ste B|Allyn|98524|data.wa.gov
+WA|RM|Clutch Cannabis|11537 Rainier Ave S, Smp - 1|Seattle|98178|data.wa.gov
+WA|RM|Euphorium 420|26828 Wa-9|Arlington|98223|data.wa.gov
+WA|RM|Bud Commander|849 Trosper Rd SW Ste 207|Tumwater|98512|data.wa.gov
+WA|RM|Kitsap Cannabis Port Orchard|4255 SE Mile Hill Dr #101|Port Orchard|98366|data.wa.gov
+WA|R|The Joint|4336 Roosevelt Way NE Ste C|Seattle|98105|data.wa.gov
+WA|RM|Cannabis & Glass|605 E Francis|Spokane|99208|data.wa.gov
+WA|RM|Kahd Holding|5301 Southcenter Blvd Ste B|Tukwila|98188|data.wa.gov
+WA|RM|Nxnw Retail Llc/cannabis & Glass|9403 E Trent Ave|Millwood|99206|data.wa.gov
+WA|RM|Birch Bay Budz|8125 Birch Bay Square St #222|Blaine|98230|data.wa.gov
+WA|RM|Origins|16390 Cleveland St|Redmond|98052|data.wa.gov
+WA|R|Pot Zone of Vancouver|7701 NE Hwy 99 Ste B|Vancouver|98665|data.wa.gov
+WA|RM|Nature's Gifts|822 W Washington St|Sequim|98382|data.wa.gov
+WA|RM|Cannazone|3010 Old Hwy 99 South Rd Ste B|Mount Vernon|98273|data.wa.gov
+WA|R|Cannazen, LLC|257 Engh Rd|Omak|98841|data.wa.gov
+WA|RM|Kushklub|20019 Aurora Ave N Unit B|Shoreline|98133|data.wa.gov
+WA|RM|Trove Medical and Recreational|218 North Samish Way|Bellingham|98225|data.wa.gov
+WA|RM|Smokane|3801 E Sprague Ave|Spokane|99202|data.wa.gov
+WA|R|The Green Nugget|1340 SE Bishop Blvd Ste A|Pullman|99163|data.wa.gov
+WA|RM|Sativa Sisters|10525 E Trent Ave Ste 1|Spokane|99206|data.wa.gov
+WA|RM|Marijuana Mart|6230 197th SW Ave|Rochester|98579|data.wa.gov
+WA|RM|Cascade Herb Company|6167 Portal Way|Ferndale|98248|data.wa.gov
+WA|R|Mount Baker Retail Partners, LLC|12539 E Marginal Way S Ste C|Tukwila|98168|data.wa.gov
+WA|R|Uncle Ando's Wurld of Weed|1905 Johnson Rd Ste A|Centralia|98531|data.wa.gov
+WA|RM|Caravan Cannabis Company|1317 W Bakerview Rd Ste 105|Bellingham|98226|data.wa.gov
+WA|RM|Green Lady|3044 Pacific Ave SE Ste B|Olympia|98501|data.wa.gov
+WA|R|420 Holiday|2028 10th Ave|Longview|98632|data.wa.gov
+WA|R|The Sage Shop, LLC|33607 US Highway 97 Ste B|Oroville|98844|data.wa.gov
+WA|R|Fresh Greens|29 Horizon Flats Rd Ste 8|Winthrop|98862|data.wa.gov
+WA|RM|Cannazone|5655 Guide Meridian Ste B|Bellingham|98226|data.wa.gov
+WA|R|Trippy Hippie Cannabis Co.|794 Kentucky St|Bellingham|98225|data.wa.gov
+WA|R|The Kushery|16412 Trombley Rd|Snohomish|98290|data.wa.gov
+WA|RM|American Harvest|7550 US 97|Peshastin|98847|data.wa.gov
+WA|R|Greenlight|10309 E Trent Ave, Smp - 2|Millwood|99206|data.wa.gov
+WA|RM|420 Carpenter|422 Carpenter Rd Ste 105|Lacey|98503|data.wa.gov
+WA|RM|Zia Recreational|905 Simpson Avenue|Hoquiam|98550|data.wa.gov
+WA|R|Have A Heart|22624 Meridian Ave S Ste B|Bothell|98021|data.wa.gov
+WA|RM|Westside420 Recreational|4503 Ocean Beach Hwy Ste 103|Longview|98632|data.wa.gov
+WA|RM|Cannabis Super Store|705 East 1st St|Cle Elum|98922|data.wa.gov
+WA|RM|Greener Daze Cannabis|945 Washington Way Ste 121|Longview|98632|data.wa.gov
+WA|RM|Fweedom Cannabis|21911 64th Ave W Ste D|Mountlake Terrace|98043|data.wa.gov
+WA|R|Have A Heart|115 Blanchard St|Seattle|98121|data.wa.gov
+WA|R|Budeez|2111 E 11th St|Bremerton|98310|data.wa.gov
+WA|RM|The Root Cellar|23632 NE State Route 3|Belfair|98528|data.wa.gov
+WA|RM|Western Bud|6186 State Route 20 Ste B|Anacortes|98221|data.wa.gov
+WA|R|Evolve Cannabis|5655 Guide Meridian Ste C|Bellingham|98226|data.wa.gov
+WA|RM|Canna West Seattle|5440 California Ave SW|Seattle|98136|data.wa.gov
+WA|RM|Pot Zone|1703 SE Sedgwick Rd, Ste 113|Port Orchard|98366|data.wa.gov
+WA|RM|Cannablyss|2705 Hartford Dr Ste A|Lake Stevens|98258|data.wa.gov
+WA|R|Hypeherbally|14702 Highway 99|Lynnwood|98087|data.wa.gov
+WA|R|Cannabis Country Store|1910 W Main St Ste 101|Battle Ground|98604|data.wa.gov
+WA|RM|Pot Zone|814 72nd St E|Tacoma|98404|data.wa.gov
+WA|RM|Evergreen Market Cannabis|11438 NE 124th St|Kirkland|98034|data.wa.gov
+WA|RM|The Herbery|6018 NE St Johns Rd Ste D, Smp - 2|Vancouver|98661|data.wa.gov
+WA|R|Have A Heart Ocean Shores|668 Ocean Shores Blvd NW|Ocean Shores|98569|data.wa.gov
+WA|RM|Hashtag Cannabis|10 SE Everett Mall Way Ste C&d|Everett|98208|data.wa.gov
+WA|RM|Green Life Cannabis|3012 Gs Center Rd Ste A|Wenatchee|98801|data.wa.gov
+WA|RM|Anacortes Cannabis|7656 State Route 20 Unit A|Anacortes|98221|data.wa.gov
+WA|R|Natural Green|51 Morgan St Unit B|Davenport|99122|data.wa.gov
+WA|R|Yakima Weed Co|513 Main St SW Ste B|Mattawa|99349|data.wa.gov
+WA|RM|Longview Freedom Market|971 14th Ave Ste 110|Longview|98632|data.wa.gov
+WA|RM|Evergreen Market Cannabis|402 16th St NE Ste A-100|Auburn|98002|data.wa.gov
+WA|RM|Cloud Cannabis|11401 Rainier Ave S|Seattle|98178|data.wa.gov
+WA|RM|Euphorium 420|27623 Covington Way SE Unit 1|Covington|98042|data.wa.gov
+WA|RM|Diamond Green|4002 S 12th St|Tacoma|98405|data.wa.gov
+WA|R|The Kushery|8526 164th St SE|Snohomish|98296|data.wa.gov
+WA|RM|Smuggler Brothers|1912 State Route 20|Sedro Woolley|98284|data.wa.gov
+WA|R|Jab Renton Downtown|355 Rainier Ave N Unit D|Renton|98057|data.wa.gov
+WA|RM|Hashtag Cannabis|7829 Leary Way NE|Redmond|98052|data.wa.gov
+WA|RM|The Herbery|12001 NE Fourth Plain Blvd|Vancouver|98682|data.wa.gov
+WA|RM|Floyds|410 W State St|Sedro Woolley|98284|data.wa.gov
+WA|R|Issaquah Cannabis Company|230 NE Juniper St Ste#201, Ste#201|Issaquah|98027|data.wa.gov
+WA|RM|Dockside Cannabis|15001 Aurora Ave N, Ste 15029|Shoreline|98133|data.wa.gov
+WA|RM|Sweet Leaf Cannabis Co|100 Old Hill Rd|Aberdeen|98520|data.wa.gov
+WA|RM|Sparket|1215 E Front St|Port Angeles|98362|data.wa.gov
+WA|RM|A Greener Today Marijuana|5209 Martin Luther King Jr., Way S|Seattle|98118|data.wa.gov
+WA|R|Dave's Place|10 Maple Grove Rd|Sunnyside|98944|data.wa.gov
+WA|RM|W.c.w. Enterprises|3708 Mt Baker Hwy|Everson|98247|data.wa.gov
+WA|RM|Legal Marijuana Superstore|3610 Bethel Rd Se, Suite 100|Port Orchard|98367|data.wa.gov
+WA|RM|The Herbery|2815 St. Johns Road Ste B|Vancouver|98661|data.wa.gov
+WA|R|The Kushery|27206 88th Ave NW|Stanwood|98292|data.wa.gov
+WA|RM|The Vault Cannabis|1323 E Pioneer Hwy|Stanwood|98292|data.wa.gov
+WA|RM|Green Lady Westside, Inc.|2405 Harrison Ave NW Ste 201|Olympia|98502|data.wa.gov
+WA|RM|Euphorium|21127 State Route 9 SE|Woodinville|98072|data.wa.gov
+WA|RM|420 West|410 Ronlee Ln NW A1|Olympia|98502|data.wa.gov
+WA|RM|Cascade Herb Company|1240 E Maple St Ste 103|Bellingham|98225|data.wa.gov
+WA|R|The Kushery|5626 134th Pl SE Ste B|Everett|98208|data.wa.gov
+WA|R|Greens on Gold|1039 S Gold St|Centralia|98531|data.wa.gov
+WA|R|Sage Shop|309 N Main St|Omak|98841|data.wa.gov
