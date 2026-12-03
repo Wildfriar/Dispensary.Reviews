@@ -4,7 +4,7 @@ Living record of design decisions, functionality, architecture, completed work, 
 
 Operator: Mystic Ventures, LLC (Fairfield County, Connecticut). Lawyer-operator. Site domain: www.dispensary.reviews. Repo: `wildfriar/dispensary.reviews`.
 
-Last updated: 2026-12-03 (post-PR #44)
+Last updated: 2026-12-03 (post-PR #45)
 
 ---
 
@@ -98,9 +98,10 @@ Fonts: Inter. Colors: teal `#026873`, navy `#023E73`, gold `#FFBE0B`, ink `#3331
 - `/legal/terms/` and `/legal/privacy/` — placeholder TOS and Privacy drafted for Mystic Ventures, LLC (Fairfield County, CT). Lawyer reviews.
 
 ### Denver city guidebook (`site/city/denver/index.html`)
-- Teal split hero with aerial cityscape, alternating color bands to match home page.
-- "Download PDF" button → `/city/denver/denver-dispensary-guide-2027.pdf`.
-- Title: "Denver City Edition — 2027 Annual Guide" (not "City Edition 001").
+- Hand-crafted from the user's 23-page PDF (`b4b6cff0-Denver_Annual_Guide.pdf`) in the website's visual system — not the PDF's green/mountain look.
+- Teal split hero with aerial cityscape, alternating teal/gold/navy color bands.
+- Content: welcome + TOC, History timeline, Market Intelligence (sales bar chart + stat tiles), City Atlas (7-district cards), four district guides (Downtown/Golden Triangle, RiNo/Five Points/Highland, South Broadway/Lincoln Park, Capitol Hill/East Colfax), **12 retail profiles** across 4 areas in a navy band, 100-point Review Standards rubric, "Verify a license, not a logo" numbered steps, Law table, Menus & Price Literacy table, Health/labeling/safety, FAQ, Trail companion split panel, Reference Library (40 numbered live source URLs).
+- "Download PDF" button → `/city/denver/denver-dispensary-guide-2027.pdf` (Playwright-regenerated, internal nav rewritten to absolute `https://www.dispensary.reviews/...`).
 
 ### Denver Cannabis Trail (`site/trail/denver/index.html`)
 - Hand-crafted from the user's 20-page PDF (`fde226a9-Denver_Cannabis_Trail_2027_1.pdf`).
@@ -148,6 +149,7 @@ Sitemap auto-regenerates during build; currently ~4,000 URLs.
 | #42 | Live source URLs wired into Trail reference library + PDF |
 | #43 | Add PROJECT.md permanent project documentation |
 | #44 | Enlarge home hero "Dispensary.Reviews" eyebrow; retitle Denver trail eyebrow to "Travel Series — Winter 2027 · Denver" |
+| #45 | Rebuild Denver Dispensary Guide from the updated 23-page PDF into the website's visual system (teal/navy/gold bands, split hero, sales bar chart, 12 retail profiles, review rubric, license-verify steps, law table, menu literacy, health section, FAQs, 40 live source URLs) + regenerated printable PDF |
 
 ---
 
