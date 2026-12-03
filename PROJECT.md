@@ -152,6 +152,9 @@ Sitemap auto-regenerates during build; currently ~4,000 URLs.
 | #45 | Rebuild Denver Dispensary Guide from the updated 23-page PDF into the website's visual system (teal/navy/gold bands, split hero, sales bar chart, 12 retail profiles, review rubric, license-verify steps, law table, menu literacy, health section, FAQs, 40 live source URLs) + regenerated printable PDF |
 | #46 | Fill remaining PDF gaps on Denver guide (per-area ledes on retail directory, Trail companion split panel carrying both sub-headings, timeline wording); automated audit now 144/144 verbatim PDF text signals present |
 | #47 | Home hero top line further enlarged (56–96px, 800wt); real aerial Denver + Rocky Mountains stock photo (`denver-hero.jpg`, CC BY-SA 4.0 Justusco/Wikimedia) now in home City Guidebooks tile + Denver guide hero + guide PDF; credit footer added |
+| #48 | Move Editorial Independence callout to end of Denver guide |
+| #49 | Home brand-eyebrow further enlarged to 72–136px |
+| #50 | **Region-based Guide + Trail navigation.** Home tiles now show 4 Region tiles per row (Northeast / Midwest / South / West) linking into `/guides/<region>/` and `/trails/<region>/`. New generator `scripts/generate-region-pages.js` builds 112 hub pages: Home → Region (state grid) → State (city grid; "Coming soon" tiles for cities without a hand-crafted guide/trail). Only Denver has published Guide + Trail content today. Rotating teal/gold/navy/ink tile colors. |
 
 ---
 
