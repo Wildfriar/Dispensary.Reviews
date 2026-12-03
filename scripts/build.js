@@ -55,6 +55,11 @@ const cityIndex = require('./generate-city-index.js');
 const builtCityIndex = cityIndex.main(out, D);
 console.log(`City index hub: ${builtCityIndex.count} cities listed`);
 
+// Region hubs for City Guidebooks and Cannabis Trails (Home → Region → State → City).
+const regionPages = require('./generate-region-pages.js');
+const regionBuilt = regionPages.render(out, D);
+console.log(`Region hub pages: ${regionBuilt.count} pages across ${regionBuilt.regions} regions`);
+
 // robots.txt — open to standard crawlers plus the major LLM / AI crawlers.
 fs.writeFileSync(path.join(out, 'robots.txt'),
 `# Dispensary.Reviews — robots.txt

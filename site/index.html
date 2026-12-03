@@ -107,6 +107,17 @@ nav.main{display:flex;align-items:center;gap:2px;margin-left:10px}
 .tile h3{font:400 18px/1.4 var(--sora);color:#000;margin:12px 0 2px}
 .tile small{font:400 12px var(--inter);color:var(--gray7)}
 .tile.sq .im{aspect-ratio:1}
+.tile.rtile{aspect-ratio:1;border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#fff;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.tile.rtile:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.14)}
+.tile.rtile h3{font:800 clamp(22px,2.5vw,32px)/1.05 var(--inter);color:#fff;margin:0;letter-spacing:-.015em}
+.tile.rtile small{font:500 13px var(--inter);color:rgba(255,255,255,.85);margin-top:6px;display:block;max-width:180px}
+.tile.rtile .arr{font:600 13px var(--inter);color:#fff;opacity:.9;align-self:flex-end}
+.tile.rtile.teal{background:#026873}
+.tile.rtile.navy{background:#023E73}
+.tile.rtile.ink{background:#333121}
+.tile.rtile.gold{background:#FFBE0B;color:#1a1300}
+.tile.rtile.gold h3,.tile.rtile.gold .arr{color:#1a1300}
+.tile.rtile.gold small{color:rgba(26,19,0,.72)}
 .split{position:relative;border-radius:24px;overflow:hidden;min-height:400px;margin:20px 0 40px}
 .split>img{position:absolute;inset:0 423px 0 0;width:calc(100% - 423px);height:100%;object-fit:cover}
 .split .pn{position:absolute;top:0;right:0;width:423px;height:100%;padding:40px;display:flex;flex-direction:column;justify-content:center;color:#fff;z-index:1}
@@ -558,17 +569,17 @@ function home(){const sel=D.listings.filter(l=>l.prem);
  <div class="split"><img src="img/u_phone.jpg" alt="Man smiling at his phone" style="object-position:center 30%"><div class="pn" style="background:#026873"><h2>A Smarter Way to<br>Find Your Dispensary</h2><p><b>Finding the right dispensary shouldn't feel like guesswork.</b> Dispensary.Reviews uses a map-forward interface and smart matching tools to guide you to legal, licensed shops — recreational, medical or hemp — whether it's down the street or across the country. Our platform simplifies your search so you can focus on what matters most: a great experience.</p></div></div>
  ${rowSec('Dispensary Types',['rec','med','hemp'].map(t=>`<a class="tile sq" href="#type-${TSLUG[t]}"><div class="im"><img loading="lazy" src="${img({rec:'s1',med:'p1',hemp:'h1'}[t])}" alt="${TYPES[t]}"></div><h3>${TYPES[t]}</h3><small>${count(l=>l.cats.includes(t))}+ Dispensaries</small></a>`).join('')+`<a class="tile sq" href="#explore"><div class="im"><img loading="lazy" src="img/s7.jpg" alt="All dispensaries"></div><h3>All Dispensaries</h3><small>${D.listings.length}+ Dispensaries</small></a>`,'<a class="seeall" href="#how-it-works">See All</a>')}
  ${rowSec('Explore Our City Guidebooks',[
-  {href:'/city/denver/',title:'Denver',sub:'Mile High City Guide',img:'denver-hero'},
-  {href:'/city/illinois/chicago/',title:'Chicago',sub:'Second City Guide',img:'s6'},
-  {href:'/city/massachusetts/boston/',title:'Boston',sub:'Beantown Guide',img:'s8'},
-  {href:'/city/oregon/portland/',title:'Portland',sub:'Rose City Guide',img:'s10'},
-].map(c=>`<a class="tile sq" href="${c.href}"><div class="im"><img loading="lazy" src="img/${c.img}.jpg" alt="${c.title} dispensary guide"></div><h3>${c.title}</h3><small>${c.sub}</small></a>`).join(''),'<a class="seeall" href="/city/">See All</a>')}
+  {href:'/guides/northeast/',title:'Northeast',sub:'Boston, NYC, Philly & more',cls:'rtile teal'},
+  {href:'/guides/midwest/',title:'Midwest',sub:'Chicago, Detroit & the heartland',cls:'rtile gold'},
+  {href:'/guides/south/',title:'South',sub:'Miami, Austin, Atlanta',cls:'rtile navy'},
+  {href:'/guides/west/',title:'West',sub:'Denver, LA, Seattle, Portland',cls:'rtile ink'},
+].map(c=>`<a class="tile sq ${c.cls}" href="${c.href}"><h3>${c.title}</h3><small>${c.sub}</small><span class="arr">Explore &rsaquo;</span></a>`).join(''),'<a class="seeall" href="/guides/">See All Regions</a>')}
  ${rowSec('Discover Our Cannabis Trails',[
-  {href:'/trail/denver/',title:'Denver Trail',sub:'Mile High Trail',img:'denver-trail-map',ext:'svg'},
-  {href:'/trail/chicago/',title:'Chicago Trail',sub:'Second City Trail',img:'p3'},
-  {href:'/trail/boston/',title:'Boston Trail',sub:'Freedom Trail',img:'p4'},
-  {href:'/trail/portland/',title:'Portland Trail',sub:'Rose City Trail',img:'p5'},
-].map(t=>`<a class="tile sq" href="${t.href}"><div class="im"><img loading="lazy" src="img/${t.img}.${t.ext||"jpg"}" alt="${t.title}"></div><h3>${t.title}</h3><small>${t.sub}</small></a>`).join(''),'')}
+  {href:'/trails/northeast/',title:'Northeast',sub:'Boston, NYC, Philly & more',cls:'rtile gold'},
+  {href:'/trails/midwest/',title:'Midwest',sub:'Chicago, Detroit & the heartland',cls:'rtile navy'},
+  {href:'/trails/south/',title:'South',sub:'Miami, Austin, Atlanta',cls:'rtile ink'},
+  {href:'/trails/west/',title:'West',sub:'Denver, LA, Seattle, Portland',cls:'rtile teal'},
+].map(t=>`<a class="tile sq ${t.cls}" href="${t.href}"><h3>${t.title}</h3><small>${t.sub}</small><span class="arr">Explore &rsaquo;</span></a>`).join(''),'<a class="seeall" href="/trails/">See All Regions</a>')}
  <div class="split"><img src="img/s9.jpg" alt="Two people at a dispensary counter, a budtender helping a customer"><div class="pn" style="background:#023E73;border-radius:0 24px 24px 0"><h2 style="font-size:26px">Run a dispensary?<br>It's free to be listed!</h2><p>We offer a free, comprehensive listing service for licensed dispensaries and hemp retailers, complemented by premium advertising designed to accelerate customer acquisition and store growth.</p><a class="btn-white" href="#for-dispensaries">Claim Your Listing</a></div></div></div>`}
 // ---------- results ----------
 function scope(){return D.listings.filter(l=>(!UI.state||l.s===UI.state)&&(!UI.type||l.cats.includes(UI.type))&&(!UI.amen||(l.sel&&profile(l).am.includes(UI.amen)))&&(!UI.q||(l.n+' '+l.c+' '+ST(l.s).n+' '+l.s).toLowerCase().includes(UI.q.toLowerCase())))}
