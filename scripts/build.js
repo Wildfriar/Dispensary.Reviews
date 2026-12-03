@@ -46,6 +46,11 @@ const cityDir = require('./generate-city-directory-pages.js');
 const builtCityDirs = cityDir.main(out, D);
 console.log(`City directory pages: ${builtCityDirs.length} pages`);
 
+// Hub index at /city/ that lists every city grouped by state with filter.
+const cityIndex = require('./generate-city-index.js');
+const builtCityIndex = cityIndex.main(out, D);
+console.log(`City index hub: ${builtCityIndex.count} cities listed`);
+
 // robots.txt — open to standard crawlers plus the major LLM / AI crawlers.
 fs.writeFileSync(path.join(out, 'robots.txt'),
 `# Dispensary.Reviews — robots.txt
@@ -139,7 +144,8 @@ const urls = [
   // Pretty URLs for every listing — served by the pre-rendered pages
   // at dist/dispensary/<slug>/index.html.
   ...D.listings.map(l => ({ loc: SITE + '/dispensary/' + l.id + '/', prio: l.prem ? '0.9' : l.sel ? '0.7' : '0.5', freq: 'weekly' })),
-  // Hand-researched city guides at pretty URLs — one entry per generated page.
+  // City index hub + hand-researched city guides at pretty URLs
+  { loc: SITE + '/city/', prio: '0.9', freq: 'weekly' },
   { loc: SITE + '/city/denver/', prio: '0.8', freq: 'monthly' },
   ...builtCities.map(c => ({ loc: SITE + c.url, prio: '0.75', freq: 'monthly' })),
   // Long-tail lightweight city directory pages
