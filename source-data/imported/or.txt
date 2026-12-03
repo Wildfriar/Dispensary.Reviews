@@ -1,0 +1,748 @@
+# OR — imported from data.oregon.gov, 2026-12-02
+OR|R|Nectar|3350|NE Sandy Blvd Portland|97232|data.oregon.gov
+OR|R|Green Goddess Remedies|5435|SW Taylors Ferry Rd Portland|97219|data.oregon.gov
+OR|R|Kind Heart Collective|8217|N Denver Ave Portland|97217|data.oregon.gov
+OR|R|Amazon Organics|3443|Hilyard St Eugene|97405|data.oregon.gov
+OR|R|Budlandia|16440 SE Division St Ste B,|Portland|97236|data.oregon.gov
+OR|R|Satchel|6900|N Interstate Ave Portland|97217|data.oregon.gov
+OR|R|Jamaica Joel's|37 W 13th Ave Ste 201,|Eugene|97401|data.oregon.gov
+OR|R|West Salem Cannabis|2625 Salem Dallas Hwy NW Ste 100,|Salem|97304|data.oregon.gov
+OR|R|Nectar|10931 SW 53rd|Ave Portland|97219|data.oregon.gov
+OR|R|Diamondtree|2715 NE Highway 20|Bend|97701|data.oregon.gov
+OR|R|The Joint on Market|3270|Market St NE Salem|97301|data.oregon.gov
+OR|R|Alternative Remedies|8109|SE Flavel St Portland|97206|data.oregon.gov
+OR|R|Miracle Greens|905 SE 3rd|St Bend|97702|data.oregon.gov
+OR|R|Archive Portland|10645 SE Henry St Ste B,|Portland|97266|data.oregon.gov
+OR|R|Alternative Solutions|3901|SE Belmont St Portland|97214|data.oregon.gov
+OR|R|Mr. Nice Guy Veneta|25561 Highway 126|Veneta|97487|data.oregon.gov
+OR|R|Sweet Relief Tillamook|1906 1st|St Tillamook|97141|data.oregon.gov
+OR|R|Electric Lettuce Lloyd District|203|NE Weidler St Portland|97232|data.oregon.gov
+OR|R|Og Collective, LLC|3410|Hawthorne Ave NE Salem|97301|data.oregon.gov
+OR|R|Plantae|2115 NE Highway 20 Ste 107,|Bend|97701|data.oregon.gov
+OR|R|Oregon Coast Dispensary INC|861|A NW Beach Dr Newport|97365|data.oregon.gov
+OR|R|Thurman Street Collective|2384|NW Thurman St Portland|97210|data.oregon.gov
+OR|R|The New Amsterdam|2201|N Killingsworth St Portland|97217|data.oregon.gov
+OR|R|The Medication Station|454|SW Coast Hwy Newport|97365|data.oregon.gov
+OR|R|Cannabend|3312 N Highway 97|Bend|97703|data.oregon.gov
+OR|R|Club Sockeye|29970|Ellensburg Ave Gold Beach|97444|data.oregon.gov
+OR|R|Positive Vibrations|3682|Tremont St North Bend|97459|data.oregon.gov
+OR|R|Three Kings Organics|224|Terminal Ave the Dalles|97058|data.oregon.gov
+OR|R|Natural Wonders|3831|SE Main St Portland|97214|data.oregon.gov
+OR|R|Canyon Cannabis|415|NE Santiam Blvd Mill City|97360|data.oregon.gov
+OR|R|Portland Pot Shop|4730|N Lombard St Portland|97203|data.oregon.gov
+OR|R|Oregrown Bend|1199|NW Wall St Bend|97703|data.oregon.gov
+OR|R|Mr. Nice Guy Rockaway|656 Highway 101|S Rockaway Beach|97136|data.oregon.gov
+OR|R|Mr. Nice Guy Corvallis|687 SW 15th|St Corvallis|97333|data.oregon.gov
+OR|R|Farm Grass Table|4140|Westcliff Dr Hood River|97031|data.oregon.gov
+OR|R|Track Town Collective|3675|Franklin Blvd Eugene|97403|data.oregon.gov
+OR|R|Monmouth Cannabis|210 Pacific Ave S Ste A,|Monmouth|97361|data.oregon.gov
+OR|R|World Famous Top Shelf Cannabis|704 Chetco Ave Ste A,|Brookings|97415|data.oregon.gov
+OR|R|Cured Green|3715 N Lombard St Ste B,|Portland|97217|data.oregon.gov
+OR|R|Attis Trading Company|4920|NE Cully Blvd Portland|97218|data.oregon.gov
+OR|R|Local Herb|15935|SE Division St Portland|97236|data.oregon.gov
+OR|R|Capitol Green Leaf|1890|Capitol St NE Salem|97301|data.oregon.gov
+OR|R|Cannasource|309|Shipping St NE Salem|97301|data.oregon.gov
+OR|R|Kind Leaf Pendleton|1733|SW Court Ave Pendleton|97801|data.oregon.gov
+OR|R|Oregon Grown Cannabis Recreational Dispensary|1201|W Stewart Ave Medford|97501|data.oregon.gov
+OR|R|La Mota|4320 Highway 20|Sweet Home|97386|data.oregon.gov
+OR|R|Nectar|9127|SE Stark St Portland|97216|data.oregon.gov
+OR|R|Diamondtree|1233|NW Galveston Ave Bend|97703|data.oregon.gov
+OR|R|Attis Trading Company|1830|Goodspeed Rd N Tillamook|97141|data.oregon.gov
+OR|R|Redbarn Dispensary|1045 Gateway Loop A and B,|Springfield|97477|data.oregon.gov
+OR|R|Sativa's Place|1106|NW Van Buren Ave Corvallis|97330|data.oregon.gov
+OR|R|Gorge Greenery|13|Oak St Hood River|97031|data.oregon.gov
+OR|R|Emerald City Medicinal|1474 W 6th|Ave Eugene|97402|data.oregon.gov
+OR|R|Oregon's Green Rush|2644 River Rd Ste 5|Eugene|97404|data.oregon.gov
+OR|R|Herbal Choices|965 S 1st|St Coos Bay|97420|data.oregon.gov
+OR|R|Oregon Bud Company|1155|SW Coast Hwy Newport|97365|data.oregon.gov
+OR|R|Oregon Cannabis Co.|1977|Santiam Hwy SE Albany|97322|data.oregon.gov
+OR|R|Cannabis Nation Beaverton|15915 NW Schendel Ave Ste 104,|Beaverton|97006|data.oregon.gov
+OR|R|Kings of Canna|1465 NE Prescott St Apt C,|Portland|97211|data.oregon.gov
+OR|R|Tangent Farmacy|32990 Highway 99E|Tangent|97389|data.oregon.gov
+OR|R|Papa Buds|4020|SE Cesar E Chavez Blvd Portland|97202|data.oregon.gov
+OR|R|Bud Bros LLC|335|S Redwood Hwy Cave Junction|97523|data.oregon.gov
+OR|R|Americanna Rx|8654|NE Sandy Blvd Portland|97220|data.oregon.gov
+OR|R|Thur's Smoke Shop|502 SE 16th|St Pendleton|97801|data.oregon.gov
+OR|R|Truly Pure|1006 SE Grand Ave Ste 104,|Portland|97214|data.oregon.gov
+OR|R|La Mota|3139|Pacific Ave Forest Grove|97116|data.oregon.gov
+OR|R|Plantae|1100 SW Highway 97 Ste 103,|Madras|97741|data.oregon.gov
+OR|R|Stumptown Cannabis|10587 SE 82nd|Ave Happy Valley|97086|data.oregon.gov
+OR|R|Nectar|14195|SW Allen Blvd Beaverton|97005|data.oregon.gov
+OR|R|Urban Farmacy|420 NE 60th|Ave Portland|97213|data.oregon.gov
+OR|R|Nectar|8601|SW Terwilliger Blvd Portland|97219|data.oregon.gov
+OR|R|Floyd's Fine Cannabis|5217 SE 28th|Ave Portland|97202|data.oregon.gov
+OR|R|Og Collective|140 Pacific Ave N 140, 142, 144,|Monmouth|97361|data.oregon.gov
+OR|R|Sunray Cannabis|1347 NW Highway 101|Lincoln City|97367|data.oregon.gov
+OR|R|Treestar|1385|Industrial Ave Woodburn|97071|data.oregon.gov
+OR|R|Silver Creek Dispensary|307|E Main St Silverton|97381|data.oregon.gov
+OR|R|The Cdc Dispensary|10015|SW Hall Blvd Tigard|97223|data.oregon.gov
+OR|R|Kaleafa|1253 Siskiyou Blvd Ste C,|Ashland|97520|data.oregon.gov
+OR|R|La Mota Sweet Home LLC|1027|Main St Sweet Home|97386|data.oregon.gov
+OR|R|Going Green Grand Ronde|8675|Fort Hill Rd Willamina|97396|data.oregon.gov
+OR|R|A Prime Leaf|2974 12th|St SE Salem|97302|data.oregon.gov
+OR|R|High Quality|1435 NW 9th St Ste 110,|Corvallis|97330|data.oregon.gov
+OR|R|Western Oregon Dispensary INC|1013|N Springbrook Rd Newberg|97132|data.oregon.gov
+OR|R|Sweet Relief Gearhart|4210 Highway 101|N Gearhart|97138|data.oregon.gov
+OR|R|Mongoose Cannabis|3123|SE Belmont St Portland|97214|data.oregon.gov
+OR|R|Hippy Trip|249 S Highway 101|Depoe Bay|97341|data.oregon.gov
+OR|R|Salem Organics, LLC|4980|Commercial St SE Salem|97302|data.oregon.gov
+OR|R|Natural Remedies|8700 SW Barbur Ct Ste Z,|Portland|97219|data.oregon.gov
+OR|R|Rare Earth Dispensary LLC|2880 Elmira Rd Ste B,|Eugene|97402|data.oregon.gov
+OR|R|Somewhere|2128|NW Overton St Portland|97210|data.oregon.gov
+OR|R|Deep Roots Cannabis|2155|Olympic St Springfield|97477|data.oregon.gov
+OR|R|Canna Beach Junction|84834 Highway 101|Seaside|97138|data.oregon.gov
+OR|R|Mr. Nice Guy Bond St.|730|Bond St Ste B Astoria|97103|data.oregon.gov
+OR|R|Nectar Markets|3650|Main St Springfield|97478|data.oregon.gov
+OR|R|Herbal Choices|1891|Winchester Ave Reedsport|97467|data.oregon.gov
+OR|R|La Mota|1945|W Main St Medford|97501|data.oregon.gov
+OR|R|Club Sky High|8957|N Lombard St Portland|97203|data.oregon.gov
+OR|R|Nectar|3331|Pacific Ave Forest Grove|97116|data.oregon.gov
+OR|R|The Dispensary on 52nd|4452 SE 52nd|Ave Portland|97206|data.oregon.gov
+OR|R|One Draw Two|11711|NE Halsey St Portland|97220|data.oregon.gov
+OR|R|Nectar Markets, LLC|1624 NE 181st|Ave Portland|97230|data.oregon.gov
+OR|R|The Herbal Connection|463|River Ave Eugene|97404|data.oregon.gov
+OR|R|Herbal Remedies 2|3940|Commercial St SE Salem|97302|data.oregon.gov
+OR|R|Og Collective|1617|Liberty St NE Salem|97301|data.oregon.gov
+OR|R|Tokyo Starfish|542|NW Arizona Ave Bend|97703|data.oregon.gov
+OR|R|Herbal Choices|1845|Sherman Ave North Bend|97459|data.oregon.gov
+OR|R|Evergreen Hood River|1408 13th|St Hood River|97031|data.oregon.gov
+OR|R|Green Cross Dispensary|221|W Bishop Way Brownsville|97327|data.oregon.gov
+OR|R|Emerald Triangle Dispensary|1630 NW Garden Valley Blvd Ste 101 & 103,|Roseburg|97471|data.oregon.gov
+OR|R|The Holistic Coop LLC|1049|E Main St Cottage Grove|97424|data.oregon.gov
+OR|R|Haystack Surf and Crystal Shop|1088 S Hemlock St Ste A,|Cannon Beach|97110|data.oregon.gov
+OR|R|Livewell Cannabis|696|Hawthorne Ave NE Salem|97301|data.oregon.gov
+OR|R|Red Barn Dispensary|15|N Birch St Coquille|97423|data.oregon.gov
+OR|R|Mr. Nice Guy Waldport|220 NW Alsea Hwy # 34|Waldport|97394|data.oregon.gov
+OR|R|Cannabis & Glass|182|East Ln S Ontario|97914|data.oregon.gov
+OR|R|Green Dragon Herbal Clinic|185|N Main St Toledo|97391|data.oregon.gov
+OR|R|Southern Oregon Cannabis Connection|1950 NE 7th|St Grants Pass|97526|data.oregon.gov
+OR|R|Kush Gardens Co|215|Galice Rd Merlin|97532|data.oregon.gov
+OR|R|Nectar|4125|N Mississippi Ave Portland|97217|data.oregon.gov
+OR|R|Sweet Relief Scappoose|52515|Columbia River Hwy Scappoose|97056|data.oregon.gov
+OR|R|Diamondtree|380 N Highway 26|Madras|97741|data.oregon.gov
+OR|R|Electric Lettuce Alberta|1313|NE Alberta St Portland|97211|data.oregon.gov
+OR|R|The Canna Shoppe|6316|NE Halsey St Portland|97213|data.oregon.gov
+OR|R|W.o.d Distro|760|NW Dale Ave Portland|97229|data.oregon.gov
+OR|R|Green Knottz Chiloquin|108 W Chocktoot St Ste 3,|Chiloquin|97624|data.oregon.gov
+OR|R|Sensible Cannabis Company|3338|N Pacific Hwy Medford|97501|data.oregon.gov
+OR|R|The Green Front|6834|NE Glisan St Portland|97213|data.oregon.gov
+OR|R|Mr. Nice Guy Bend|224|SE Davis Ave Bend|97702|data.oregon.gov
+OR|R|Cookies|255 SW Madison Ave # 255-257,|Corvallis|97333|data.oregon.gov
+OR|R|Nodak Green Prairie|390 Coburg Rd Ste A2,|Eugene|97401|data.oregon.gov
+OR|R|Hyroot Organics|52410|River Pine Rd La Pine|97739|data.oregon.gov
+OR|R|Greeley Gallery|6512|N Greeley Ave Portland|97217|data.oregon.gov
+OR|R|Bloominati Cannabis Corp.|2420|Pacific Ave Forest Grove|97116|data.oregon.gov
+OR|R|Oregon Bud Company|16631 SE 82nd|Dr Clackamas|97015|data.oregon.gov
+OR|R|Western Oregon Dispensary|17750 Lower Boones Ferry Rd # 2,|Lake Oswego|97035|data.oregon.gov
+OR|R|Oregon Bud Company|3450|River Rd N Keizer|97303|data.oregon.gov
+OR|R|Hi Cascade|1628|Main St Springfield|97477|data.oregon.gov
+OR|R|Oregon's Herbal Remedies|88344|Territorial Rd Veneta|97487|data.oregon.gov
+OR|R|Mr. Nice Guy Depoe|104 N Highway 101|Depoe Bay|97341|data.oregon.gov
+OR|R|Going Green Eugene|439 W 1st|Ave Eugene|97401|data.oregon.gov
+OR|R|Good Karma|3332|Main St Ste A Springfield|97478|data.oregon.gov
+OR|R|La Mota|13828|E Burnside St Portland|97233|data.oregon.gov
+OR|R|Klamath Falls Cannabis LLC|2972 S 6th St Suite A B C D,|Klamath Falls|97603|data.oregon.gov
+OR|R|Pacific Wave|1543 NW 19th St Ste B,|Lincoln City|97367|data.oregon.gov
+OR|R|Nectar|11300|SW Bull Mountain Rd Tigard|97224|data.oregon.gov
+OR|R|The Lucky Leaf|208|Jersey St Silverton|97381|data.oregon.gov
+OR|R|Potland|1761|NE Dekum St Portland|97211|data.oregon.gov
+OR|R|Electric Lettuce Cedar Hills|1450|SW Marlow Ave Portland|97225|data.oregon.gov
+OR|R|La Mota|620|W Stewart Ave Medford|97501|data.oregon.gov
+OR|R|King Kannabis|1544|Newmark Ave Coos Bay|97420|data.oregon.gov
+OR|R|Redbarn Dispensary|634|W Umpqua St Roseburg|97471|data.oregon.gov
+OR|R|The Medication Station|1041 Highway 99|Cottage Grove|97424|data.oregon.gov
+OR|R|Livewell Dispensary|1522|Broadway St NE Salem|97301|data.oregon.gov
+OR|R|Weedagain|2410 Mission St SE Ste 010,|Salem|97302|data.oregon.gov
+OR|R|La Mota|1291 W 7th|Ave Eugene|97402|data.oregon.gov
+OR|R|Top Shelf Medicine|657|SW Coast Hwy Newport|97365|data.oregon.gov
+OR|R|The Green Remedy|12436|SE Powell Blvd Portland|97236|data.oregon.gov
+OR|R|The Green Planet|10100|SW Canyon Rd Beaverton|97005|data.oregon.gov
+OR|R|World Famous Top Shelf Cannabis|3521 Highway 101|N Gearhart|97138|data.oregon.gov
+OR|R|Silver Stem Fine Cannabis|12240|N Jantzen Dr Portland|97217|data.oregon.gov
+OR|R|Sweet Relief Natural Medicine|1444|Commercial St Astoria|97103|data.oregon.gov
+OR|R|Coastal Craft Cannabis|200|N Roosevelt Dr Seaside|97138|data.oregon.gov
+OR|R|Nectar|2123 SE Division St Ste 100,|Portland|97202|data.oregon.gov
+OR|R|Nectar|4142|Liberty Rd S Salem|97302|data.oregon.gov
+OR|R|Apothca|1205|Alder St Eugene|97401|data.oregon.gov
+OR|R|Green Ridge Apothecary|106 NE 8th|St Mcminnville|97128|data.oregon.gov
+OR|R|Emerald Triangle Dispensary|3945 N Highway 97|Klamath Falls|97601|data.oregon.gov
+OR|R|Cookies|2317 NW 11th|St Ontario|97914|data.oregon.gov
+OR|R|Oregon Farmacy|1 W 6th|St Medford|97501|data.oregon.gov
+OR|R|Canna Bros.|1210|W Main St Sheridan|97378|data.oregon.gov
+OR|R|Oregon Coast Cannabis|868|Laneda Ave Manzanita|97130|data.oregon.gov
+OR|R|Kanopy 7|1252 W Mcandrews Rd Ste 2,|Medford|97501|data.oregon.gov
+OR|R|Electric Lettuce Holgate|12131|SE Holgate Blvd Portland|97266|data.oregon.gov
+OR|R|Oregon Weedery|2327|NW Kearney St Portland|97210|data.oregon.gov
+OR|R|Electric Lettuce Denny|6950 SW 105th|Ave Beaverton|97008|data.oregon.gov
+OR|R|Western Oregon Dispensary|19665|SW Tualatin Valley Hwy Ste A Beaverton|97003|data.oregon.gov
+OR|R|Redwood Cannabis Dispensary|825|NE F St Grants Pass|97526|data.oregon.gov
+OR|R|Today's Herbal Choice Stayton, LLC|494|Wilco Rd Stayton|97383|data.oregon.gov
+OR|R|Nectar|340|River Rd Eugene|97404|data.oregon.gov
+OR|R|Truth Dispensary|1735|Lancaster Dr NE Salem|97305|data.oregon.gov
+OR|R|Green Health Eugene|607 Highway 99|N Eugene|97402|data.oregon.gov
+OR|R|Nectar Markets, LLC|13800|SE Mcloughlin Blvd Milwaukie|97222|data.oregon.gov
+OR|R|Top Hat Express|11916 SE 22nd Ave Ste B,|Milwaukie|97222|data.oregon.gov
+OR|R|Hwy 99 Cannabis, Co.|1083 Highway 99 N Ste B,|Eugene|97402|data.oregon.gov
+OR|R|La Mota|17|S Riverside Ave Medford|97501|data.oregon.gov
+OR|R|Lucky Lion|7815|NE Halsey St Portland|97213|data.oregon.gov
+OR|R|Potmates|4607|SW Beaverton Hillsdale Hwy Portland|97221|data.oregon.gov
+OR|R|Lincoln City Collective|1266 SW 50th|St Lincoln City|97367|data.oregon.gov
+OR|R|Redbarn Dispensary|1810|NE Stephens St Roseburg|97470|data.oregon.gov
+OR|R|Floyd's Fine Cannabis|1602|N Columbia Blvd Portland|97217|data.oregon.gov
+OR|R|Floyd's|2515|NW Nicolai St Portland|97210|data.oregon.gov
+OR|R|Electric Lettuce Old Town|214|NW Couch St Portland|97209|data.oregon.gov
+OR|R|Bridge City Collective|215|SE Grand Ave Portland|97214|data.oregon.gov
+OR|R|Rocky Mtn Dispensary|743|W Main St John Day|97845|data.oregon.gov
+OR|R|Pendleton Cannabis|816|Southgate Pendleton|97801|data.oregon.gov
+OR|R|Tsunami Marijuana LLC|1555|N Roosevelt Dr Seaside|97138|data.oregon.gov
+OR|R|Today's Herbal Choice Rainier, LLC|75936 Rockcrest St Unit B1|Rainier|97048|data.oregon.gov
+OR|R|Kaleafa|10920|SW Beaverton Hillsdale Hwy Beaverton|97005|data.oregon.gov
+OR|R|Solutions of the Millennium LLC|2893|Oak St Eugene|97405|data.oregon.gov
+OR|R|La Mota|257 2nd|St Drain|97435|data.oregon.gov
+OR|R|Maritime Cafe|17417|SE Mcloughlin Blvd Milwaukie|97267|data.oregon.gov
+OR|R|M Thrive Organics LLC|3226 W 2nd|St the Dalles|97058|data.oregon.gov
+OR|R|Zion Cannabis|2331 SW 5th|Ave Portland|97201|data.oregon.gov
+OR|R|Cannabis On-time|1985 W 7th|Ave Eugene|97402|data.oregon.gov
+OR|R|Swed.co|2058|NW Burnside Rd Gresham|97030|data.oregon.gov
+OR|R|Electric Lettuce- Woodlawn|909|NE Dekum St Portland|97211|data.oregon.gov
+OR|R|Ascend Dispensary|13836 NE Sandy Blvd & 13826,|Portland|97230|data.oregon.gov
+OR|R|Sensible Cannabis Company|1780|NW Marshall St Portland|97209|data.oregon.gov
+OR|R|The Green Planet|15080|SE Mcloughlin Blvd Milwaukie|97267|data.oregon.gov
+OR|R|Five Zero Trees Portland West|5336|SW Beaverton Hillsdale Hwy Portland|97221|data.oregon.gov
+OR|R|Nbeula Cannabis|539 SW 3rd|Ave Portland|97204|data.oregon.gov
+OR|R|Flowr of Lyfe|114|W Broadway Eugene|97401|data.oregon.gov
+OR|R|Electric Lettuce Kerns|2026|NE Sandy Blvd Portland|97232|data.oregon.gov
+OR|R|A&b|4565 NE 60th|Ave Portland|97218|data.oregon.gov
+OR|R|Oasis Cannabis|308 N Villa Rd Ste 115,|Newberg|97132|data.oregon.gov
+OR|R|Amberlight Cannabis House|2407 SE 49th|Ave Portland|97206|data.oregon.gov
+OR|R|Cookies|1158 High St Ste 101,|Eugene|97401|data.oregon.gov
+OR|R|Green Man Collective|675 Nehalem Blvd Ste A,|Wheeler|97147|data.oregon.gov
+OR|R|Emerald Triangle Dispensary|3480 Washburn Way Ste D,|Klamath Falls|97603|data.oregon.gov
+OR|R|Green Cross Cannabis Emporium|1234 SW Baseline St Ste A,|Hillsboro|97123|data.oregon.gov
+OR|R|Citi Zen|6305|Pacific Ave Cloverdale|97112|data.oregon.gov
+OR|R|Beaver Bowls|227 SW 6th|St Corvallis|97333|data.oregon.gov
+OR|R|Seaweed Reef|5417 N Coast Hwy Unit 3,|Newport|97365|data.oregon.gov
+OR|R|Cannabis Nation Sunriver|56789|Lunar Dr Bend|97707|data.oregon.gov
+OR|R|Herbal Choices|63247|Troller Rd Coos Bay|97420|data.oregon.gov
+OR|R|Zuni Products|3224|Demaray Dr Grants Pass|97527|data.oregon.gov
+OR|R|NW Compassion Medical Center, INC|1970 NE 238th Dr Suite A & B,|Wood Village|97060|data.oregon.gov
+OR|R|Skunkrx|8979|Rogue River Hwy Ste B Grants Pass|97527|data.oregon.gov
+OR|R|Doctor's Orders|3424 NE 82nd|Ave Portland|97220|data.oregon.gov
+OR|R|La Mota|1994|Roseburg Rd Myrtle Point|97458|data.oregon.gov
+OR|R|Sandy Retail|7420|NE Sandy Blvd Portland|97213|data.oregon.gov
+OR|R|High Tide Wellness Center Llc.|1105|Chetco Ave Brookings|97415|data.oregon.gov
+OR|R|Sr Oregon Mcminnville LLC|2533 NE Highway 99W Ste A,|Mcminnville|97128|data.oregon.gov
+OR|R|Tokyo South|61230 S Highway 97|Bend|97702|data.oregon.gov
+OR|R|Northwest Cannabis Company|17877|NW Evergreen Pl Beaverton|97006|data.oregon.gov
+OR|R|Going Green Albany, Inc.|1225|S Commercial Way SE Albany|97322|data.oregon.gov
+OR|R|Budz Cannabis Superstore|3600|Merlin Rd Grants Pass|97526|data.oregon.gov
+OR|R|The Toke Shop LLC|1853 2nd|St Springfield|97477|data.oregon.gov
+OR|R|Weedbucks|437|S Central Ave Medford|97501|data.oregon.gov
+OR|R|Good Life Collective|193|Marine Dr Astoria|97103|data.oregon.gov
+OR|R|High Quality|1435 NW 9th St Ste 120,|Corvallis|97330|data.oregon.gov
+OR|R|Electric Lettuce Oregon City|1279|Molalla Ave Oregon City|97045|data.oregon.gov
+OR|R|Oregon Cannabis Mart|85938 Highway 99|S Eugene|97405|data.oregon.gov
+OR|R|Oregon's Finest|505|NE Grand Ave Portland|97232|data.oregon.gov
+OR|R|Deanz Greenz|10415|NE Sandy Blvd Portland|97220|data.oregon.gov
+OR|R|Green Lion|1760|Virginia Ave North Bend|97459|data.oregon.gov
+OR|R|Pacific Green|710|NE Killingsworth St Portland|97211|data.oregon.gov
+OR|R|Cookies Pdx|7916|SE Division St Portland|97206|data.oregon.gov
+OR|R|Hd Botanicals|51366 Highway 97|La Pine|97739|data.oregon.gov
+OR|R|Vernonia's Natural Choice|736 Bridge St Unit 1|Vernonia|97064|data.oregon.gov
+OR|R|Cannabis on Time|1685|Lancaster Dr NE Salem|97301|data.oregon.gov
+OR|R|Green Knottz|51546 Highway 97 # 7|La Pine|97739|data.oregon.gov
+OR|R|Happy Leaf|1301|NE Broadway St Portland|97232|data.oregon.gov
+OR|R|Union Dispensary|1639|SE Flavel St Portland|97202|data.oregon.gov
+OR|R|Oregon Bud Company LLC|3270 SW Cedar Hills Blvd Blvd 104,|Beaverton|97005|data.oregon.gov
+OR|R|Pipe Dreams Dispensary|1745 SW Highway 101 Ste A B & C,|Lincoln City|97367|data.oregon.gov
+OR|R|Blue Dream Cannabis & Vintage|1436|SE Powell Blvd Portland|97202|data.oregon.gov
+OR|R|La Mota|4999 NE 99th|Ave Portland|97220|data.oregon.gov
+OR|R|Hood River Naturals|1817|Cascade Ave Hood River|97031|data.oregon.gov
+OR|R|Muncheez|4160 SW 109th|Ave Beaverton|97005|data.oregon.gov
+OR|R|La Mota|7435 SE 52nd|Ave Portland|97206|data.oregon.gov
+OR|R|La Mota|644|SE Cass Ave Roseburg|97470|data.oregon.gov
+OR|R|Nectar|2338|NE Alberta St Portland|97211|data.oregon.gov
+OR|R|Nectar|510 NW 11th|Ave Portland|97209|data.oregon.gov
+OR|R|Nectar|698 W 6th Ave Apt 2,|Eugene|97402|data.oregon.gov
+OR|R|La Mota|158 S Highway 101|Rockaway Beach|97136|data.oregon.gov
+OR|R|Mr. Nice Guy Holgate|11030|SE Holgate Blvd Portland|97266|data.oregon.gov
+OR|R|Huntington|210|W Washington St Huntington|97907|data.oregon.gov
+OR|R|Eugene Og|2045|Franklin Blvd Eugene|97403|data.oregon.gov
+OR|R|Smooth Roots Glisan|7201 NE Glisan St Ste D,|Portland|97213|data.oregon.gov
+OR|R|Kaleafa|5232|SE Woodstock Blvd Portland|97206|data.oregon.gov
+OR|R|Og Collective, LLC|3537|Commercial St SE Salem|97302|data.oregon.gov
+OR|R|Sea of Green|1466|SW Pacific Coast Hwy Waldport|97394|data.oregon.gov
+OR|R|Thur's Smoke Shop|2380|N Verde Dr Ontario|97914|data.oregon.gov
+OR|R|High Tide Wellness Center|15957 Highway 101 S Ste 4|Harbor|97415|data.oregon.gov
+OR|R|Portland Best Buds|6313 N Lombard St Ste B,|Portland|97203|data.oregon.gov
+OR|R|The Chronic on Commercial|3024|Commercial St SE Salem|97302|data.oregon.gov
+OR|R|Herbal Choices|1110 13th|St SE Salem|97302|data.oregon.gov
+OR|R|La Mota|3695|SW Elliott Pl Beaverton|97003|data.oregon.gov
+OR|R|Serra Belmont|2519|SE Belmont St Portland|97214|data.oregon.gov
+OR|R|Top Shelf Cannabis|353 SE Baker St Ste C,|Mcminnville|97128|data.oregon.gov
+OR|R|Pioneer Cannabis Co.|63049 Highway 101|Coos Bay|97420|data.oregon.gov
+OR|R|The Weeds|2175|S Santiam Hwy Lebanon|97355|data.oregon.gov
+OR|R|The Joint on State|2350|State St Salem|97301|data.oregon.gov
+OR|R|Cannabis Nation Gresham|1500|NE Division St Gresham|97030|data.oregon.gov
+OR|R|Up N Smoke|1487|Broadway St NE Salem|97301|data.oregon.gov
+OR|R|Sweet Relief St. Helens|1809|Columbia Blvd Saint Helens|97051|data.oregon.gov
+OR|R|Cannabis Nation - Seaside|550|S Roosevelt Dr Seaside|97138|data.oregon.gov
+OR|R|The Spot Cannabis Collective Ashland|800|N Main St Ashland|97520|data.oregon.gov
+OR|R|Pole Enterprises|56821|Columbia River Hwy Warren|97053|data.oregon.gov
+OR|R|Nectar|11850|N Center Ave Portland|97217|data.oregon.gov
+OR|R|The Farmacy|2911|Marine Dr Astoria|97103|data.oregon.gov
+OR|R|Northwest Cannabis Company|17937 SW Mcewan Rd # 200|Portland|97224|data.oregon.gov
+OR|R|Green Lion|7000|SE Johnson Creek Blvd Portland|97206|data.oregon.gov
+OR|R|Rogue Valley Cannabis|6388|Crater Lake Ave Central Point|97502|data.oregon.gov
+OR|R|Zion|340 SE 13th|St Ontario|97914|data.oregon.gov
+OR|R|Bahama Buds|1415|N Bayshore Dr Coos Bay|97420|data.oregon.gov
+OR|R|Modern Forrest|634|S Main St Lebanon|97355|data.oregon.gov
+OR|R|La Mota|620|S Main St Lebanon|97355|data.oregon.gov
+OR|R|Green Room|2521 NW 9th|St Corvallis|97330|data.oregon.gov
+OR|R|Top Shelf Medicine|815|NE Greenwood Ave Bend|97701|data.oregon.gov
+OR|R|Uplift Botanicals|5421 NE 33rd|Ave Portland|97211|data.oregon.gov
+OR|R|Nectar|505|NW Burnside Rd Gresham|97030|data.oregon.gov
+OR|R|Deanz Greenz|5625 SE 85th|Ave Unit B Portland|97266|data.oregon.gov
+OR|R|Og Collective, LLC|1255 Cross St SE Ste 150,|Salem|97302|data.oregon.gov
+OR|R|Canna Bros.|2316 E Portland Rd Ste C2,|Newberg|97132|data.oregon.gov
+OR|R|Budlandia|8135|SE Woodward St Portland|97206|data.oregon.gov
+OR|R|Weed Land INC|4027|N Interstate Ave Portland|97227|data.oregon.gov
+OR|R|Oregrown Eugene|211 W 6th|Ave Eugene|97401|data.oregon.gov
+OR|R|Ishen Tree|11821|NE Glisan St Portland|97220|data.oregon.gov
+OR|R|High Mountain Recreational|2722 W 2nd|St the Dalles|97058|data.oregon.gov
+OR|R|Pure Green|605|S Taylors Ferry Rd Portland|97219|data.oregon.gov
+OR|R|La Mota Lebanon 2 LLC|260|N Santiam Hwy Lebanon|97355|data.oregon.gov
+OR|R|Hotbox|5103|NE Fremont St Portland|97213|data.oregon.gov
+OR|R|Substance|1814|NE Division St Bend|97701|data.oregon.gov
+OR|R|Nectar|6335|SE Harmony Rd Milwaukie|97222|data.oregon.gov
+OR|R|Mr. Nice Guy Lebanon|700|Park St Lebanon|97355|data.oregon.gov
+OR|R|Phresh Start|710|Row River Rd Cottage Grove|97424|data.oregon.gov
+OR|R|Redbarn Cannabis|1069|N Old Pacific Hwy Myrtle Creek|97457|data.oregon.gov
+OR|R|Shango Premium Cannabis|8056|SE Harold St Portland|97206|data.oregon.gov
+OR|R|Brothers Cannabis Club|1328|SE Morrison St Portland|97214|data.oregon.gov
+OR|R|Gnome Grown Oregon|2005|Beavercreek Rd Oregon City|97045|data.oregon.gov
+OR|R|Sumpter Nugget|160 Mill St Ste 102,|Sumpter|97877|data.oregon.gov
+OR|R|Substance|2715 Row River Rd Ste A,|Cottage Grove|97424|data.oregon.gov
+OR|R|La Mota Lebanon 3 LLC|2645|S Main Rd Lebanon|97355|data.oregon.gov
+OR|R|Cougar Cannabis LLC|1989|NE Diamond Lake Blvd Roseburg|97470|data.oregon.gov
+OR|R|High Supply|482 NE 3rd|St Ontario|97914|data.oregon.gov
+OR|R|La Mota Brookings|307|Fern Ave Brookings|97415|data.oregon.gov
+OR|R|Moss Crossing|2751|Friendly St Eugene|97405|data.oregon.gov
+OR|R|Central Organics|780 SW 4th|St Madras|97741|data.oregon.gov
+OR|R|Canna Bros. Amity|108|S Trade St Amity|97101|data.oregon.gov
+OR|R|Blazen Cannabis|800 Highway 20|S Hines|97738|data.oregon.gov
+OR|R|Broadway Cannabis Market|1016|SW Clay St Portland|97201|data.oregon.gov
+OR|R|Weedbucks|204|Madrone St Rogue River|97537|data.oregon.gov
+OR|R|The Spot Cannabis Collective|2590|Crater Lake Hwy Medford|97504|data.oregon.gov
+OR|R|Green Cross Cannabis Emporium|341|SW Century Dr Bend|97702|data.oregon.gov
+OR|R|Attis Trading Company|2606 SE Gladstone St # 101|Portland|97202|data.oregon.gov
+OR|R|The Spot Cannabis Collective|1345 Center Dr Unit D,|Medford|97501|data.oregon.gov
+OR|R|Canna Bros. Stayton|2420|Martin Dr Stayton|97383|data.oregon.gov
+OR|R|Emerald Triangle Dispensary|2226|Washburn Way Klamath Falls|97603|data.oregon.gov
+OR|R|Kaleafa Gresham|1450|SE Orient Dr Gresham|97080|data.oregon.gov
+OR|R|Elevation 2150|2876 SW 4th Ave Ste 1,|Ontario|97914|data.oregon.gov
+OR|R|Green Knottz Madras|108 SW D St Ste A,|Madras|97741|data.oregon.gov
+OR|R|Cannabis Corner|5431 SE 72nd|Ave Portland|97206|data.oregon.gov
+OR|R|The Rock Dispensary|1911|Lancaster Dr NE Salem|97305|data.oregon.gov
+OR|R|Green Front|2046 NE Highway 99W|Ste A Mcminnville|97128|data.oregon.gov
+OR|R|US High Standards Dispensary #1, LLC|72217 Highway 101|Lakeside|97449|data.oregon.gov
+OR|R|Emerald Triangle Dispensary|103 N Pacific Hwy Units A, B, C,|Talent|97540|data.oregon.gov
+OR|R|Kush Cart|5100 SE Harney Dr Ste 237, 238, & 239,|Portland|97206|data.oregon.gov
+OR|R|Highly Cultivated Brands|901|Edgewater St NW Salem|97304|data.oregon.gov
+OR|R|La Mota|1258|S Riverside Ave Medford|97501|data.oregon.gov
+OR|R|Nectar|18066|NE Airport Way Gresham|97230|data.oregon.gov
+OR|R|Oasis Cannabis|221|Main St E Monmouth|97361|data.oregon.gov
+OR|R|Nectar|575|Main Ave N Tillamook|97141|data.oregon.gov
+OR|R|Today's Herbal Choice, Inc.|31568 S Highway 213|Molalla|97038|data.oregon.gov
+OR|R|Green Apple NW|24180 SE Borges Rd #|A Damascus|97089|data.oregon.gov
+OR|R|Zion Cannabis|2331 SW 6th|Ave Portland|97201|data.oregon.gov
+OR|R|Paradise Found|10735|NE Halsey St Portland|97220|data.oregon.gov
+OR|R|Mr. Nice Guy Astoria|690|Olney Ave Astoria|97103|data.oregon.gov
+OR|R|Green Room (campus)|111 NW 16th|St Corvallis|97330|data.oregon.gov
+OR|R|Jenny's Dispensary|932 NE 3rd|St Bend|97701|data.oregon.gov
+OR|R|Thc Recreation Station Salem|1295|Oxford St SE Salem|97302|data.oregon.gov
+OR|R|Substance|20365 Empire Ave Ste 140,|Bend|97703|data.oregon.gov
+OR|R|The Grass Hut II LLC|4085|Cherry Ave NE Keizer|97303|data.oregon.gov
+OR|R|Columbia River Herbals LLC|2630 W 6th|St the Dalles|97058|data.oregon.gov
+OR|R|Pur Roots|5816|NE Lombard St Portland|97218|data.oregon.gov
+OR|R|Smoke on the Mountain LLC|23860|E Arrah Wanna Blvd Welches|97067|data.oregon.gov
+OR|R|Bridge City Collective|4312|N Williams Ave Portland|97217|data.oregon.gov
+OR|R|Cannabiz Experience, LLC|333|N Riverside Ave Medford|97501|data.oregon.gov
+OR|R|Otis Collective|1257|Salmon River Hwy Otis|97368|data.oregon.gov
+OR|R|Sweet Tree Farms|4097 W 11th|Ave Eugene|97402|data.oregon.gov
+OR|R|Tree House Collective|2419|NE Sandy Blvd Portland|97232|data.oregon.gov
+OR|R|The People's Wellness Center|71 Centennial Loop Ste B,|Eugene|97401|data.oregon.gov
+OR|R|Hawthorne Cannabis|4300|SE Hawthorne Blvd Portland|97215|data.oregon.gov
+OR|R|Marijuana Paradise|9663|SW Barbur Blvd Portland|97219|data.oregon.gov
+OR|R|Grasslands Dispensary|154|Lawrence St Eugene|97401|data.oregon.gov
+OR|R|Beach Kine LLC|1803 S Roosevelt Dr Ste C,|Seaside|97138|data.oregon.gov
+OR|R|C&c Farms Rec Shop|2390 W Main St Ste D,|Medford|97501|data.oregon.gov
+OR|R|Bud Bros LLC|1240 Chetco Ave Ste E and F,|Brookings|97415|data.oregon.gov
+OR|R|Stinkin Budz|1040|Commercial St SE Salem|97302|data.oregon.gov
+OR|R|Stateline Cannabis|14377 Highway 101 S Unit B,|Brookings|97415|data.oregon.gov
+OR|R|Spacebuds|741|Lincoln St Eugene|97401|data.oregon.gov
+OR|R|Better Daze|1910|Empire Park Dr Eugene|97402|data.oregon.gov
+OR|R|Nectar|9222|SE Woodstock Blvd Portland|97266|data.oregon.gov
+OR|R|Green Mountain Fire|21951|SE Stark St Gresham|97030|data.oregon.gov
+OR|R|Hash It Out|783|S Broadway Coos Bay|97420|data.oregon.gov
+OR|R|Grateful Meds|630|S Pacific Hwy Talent|97540|data.oregon.gov
+OR|R|High 5 Cannabis|86531|College View Rd Eugene|97405|data.oregon.gov
+OR|R|Space Camp|7536|NE Martin Luther King Blvd Portland|97211|data.oregon.gov
+OR|R|Floyd's Fine Cannabis|5944|NE Sandy Blvd Portland|97213|data.oregon.gov
+OR|R|Going Green Sweet Home|2252|Main St Sweet Home|97386|data.oregon.gov
+OR|R|Green Muse LLC|5515 NE 16th|Ave Portland|97211|data.oregon.gov
+OR|R|La Mota|3226|SE Johnson Creek Blvd Portland|97222|data.oregon.gov
+OR|R|420 Club LLC|2576|NE Stephens St Roseburg|97470|data.oregon.gov
+OR|R|La Mota SW Portland|1103|SW Taylors Ferry Rd Portland|97219|data.oregon.gov
+OR|R|Mr. Nice Guy Market St|2794|Market St NE Salem|97301|data.oregon.gov
+OR|R|La Mota Sandy Blvd LLC|9046|NE Sandy Blvd Portland|97220|data.oregon.gov
+OR|R|Oasis Cannabis|1111|S Holladay Dr Seaside|97138|data.oregon.gov
+OR|R|Lemonnade Pdx|6218|NE Columbia Blvd Portland|97218|data.oregon.gov
+OR|R|Nectar|15930|SW Regatta Ln Beaverton|97006|data.oregon.gov
+OR|R|The Greener Side Detroit Lake|1407|River Rd Eugene|97404|data.oregon.gov
+OR|R|Nectar|8705|SW Hall Blvd Beaverton|97008|data.oregon.gov
+OR|R|Kaleafa|8235 SE Stark St Unit A,|Portland|97216|data.oregon.gov
+OR|R|Phresh Start LLC|1623 21st St Ste B,|Springfield|97477|data.oregon.gov
+OR|R|La Mota|1625|Sherman Ave North Bend|97459|data.oregon.gov
+OR|R|Homegrown Remedies|277 N 3rd|Ave Stayton|97383|data.oregon.gov
+OR|R|Urban Canna Apothecary|1815|Main St Ste A Springfield|97477|data.oregon.gov
+OR|R|The Green Planet|15350 SW 116th|Ave King City|97224|data.oregon.gov
+OR|R|Top Shelf Medicine 2|116 SW 4th|St Corvallis|97333|data.oregon.gov
+OR|R|Nectar|20595 SW Tualatin Valley Hwy Ste 103,|Beaverton|97003|data.oregon.gov
+OR|R|Preserve Oregon|1201|Commercial St SE Salem|97302|data.oregon.gov
+OR|R|Love Buzz|5425|NE Glisan St Portland|97213|data.oregon.gov
+OR|R|Nebula Cannabis|11605|SE Powell Blvd Portland|97266|data.oregon.gov
+OR|R|Attis Trading Company|3026 NE Highway 101 Ste 1,|Lincoln City|97367|data.oregon.gov
+OR|R|Red Barn Dispensary|161|NE Main St Winston|97496|data.oregon.gov
+OR|R|House of Hash|51456 Highway 97 # 3|La Pine|97739|data.oregon.gov
+OR|R|Premium Choice Marijuana|1770 Highway 126|Florence|97439|data.oregon.gov
+OR|R|Diamond Cannabis|300 SW 6th|St Grants Pass|97526|data.oregon.gov
+OR|R|The Arboretum|1541 Highway 101|Florence|97439|data.oregon.gov
+OR|R|Green Knottz Kfalls|2437 S 6th|St Klamath Falls|97601|data.oregon.gov
+OR|R|La Mota|29846|Ellensburg Ave Gold Beach|97444|data.oregon.gov
+OR|R|Weedagain|47670 Highway 58 Ste B,|Oakridge|97463|data.oregon.gov
+OR|R|Hash It Out|1080|W Central Blvd Coquille|97423|data.oregon.gov
+OR|R|Nectar|698 W 6th|Ave Eugene|97402|data.oregon.gov
+OR|R|Cannabis Nation Oregon City|1128|Main St Oregon City|97045|data.oregon.gov
+OR|R|The Flower Room - Bend Downtown|817|NW Hill St Bend|97703|data.oregon.gov
+OR|R|La Mota Roseburg 2 LLC|573|NE Stephens St Roseburg|97470|data.oregon.gov
+OR|R|Green Lion|365|S Columbia River Hwy Saint Helens|97051|data.oregon.gov
+OR|R|The Dime Store|3210|N Lombard St Portland|97217|data.oregon.gov
+OR|R|Lemonnade St. Johns Inc.|8105|N Fessenden St Portland|97203|data.oregon.gov
+OR|R|The Oz. House|712|Park St Lebanon|97355|data.oregon.gov
+OR|R|Fx 420 INC|161 NE Garden Valley Blvd Ste 105,|Roseburg|97470|data.oregon.gov
+OR|R|Greenery|8700 SW Barbur Ct Ste M,|Portland|97219|data.oregon.gov
+OR|R|Love Buzz|6802|NE Broadway Portland|97213|data.oregon.gov
+OR|R|Electric Lettuce Hillsboro|2795|SE Tualatin Valley Hwy Hillsboro|97123|data.oregon.gov
+OR|R|Phresh Start|4925 Barger Dr Ste A,|Eugene|97402|data.oregon.gov
+OR|R|The Canna Shoppe|925|N Anchor Way Portland|97217|data.oregon.gov
+OR|R|La Mota|48257 E 1st|St Oakridge|97463|data.oregon.gov
+OR|R|Electric Lettuce Sunnyside|16416|SE Sunnyside Rd Happy Valley|97015|data.oregon.gov
+OR|R|M Thrive Organics LLC|600|N Main St Joseph|97846|data.oregon.gov
+OR|R|Deanz Greenz|14154|SE Division St Portland|97236|data.oregon.gov
+OR|R|Sweet Leaf Illusions|8434 SE 82nd|Ave Portland|97266|data.oregon.gov
+OR|R|Cafe Verde|2455|Rogue River Hwy Grants Pass|97527|data.oregon.gov
+OR|R|Hive Cannabis Connect|2836 W 11th Ave Unit 2,|Eugene|97402|data.oregon.gov
+OR|R|Today's Herbal Choice Tillamook LLC|2180|Larson Rd Tillamook|97141|data.oregon.gov
+OR|R|Hgr2|7314 3rd|St SE Turner|97392|data.oregon.gov
+OR|R|Nectar|4709|SW Beaverton Hillsdale Hwy Portland|97221|data.oregon.gov
+OR|R|Electric Lettuce Eugene|1201 W 11th|Ave Eugene|97402|data.oregon.gov
+OR|R|Chalice Farms|2160|W Burnside St Portland|97210|data.oregon.gov
+OR|R|Nectar Markets, LLC|2422|SE Hawthorne Blvd Portland|97214|data.oregon.gov
+OR|R|High Desert Cannabis, LLC|341 SW 20th|St Pendleton|97801|data.oregon.gov
+OR|R|Sorority House By Chalice|588 E 11th|Ave Eugene|97401|data.oregon.gov
+OR|R|The Green Planet|25496 S Highway 99E|Aurora|97002|data.oregon.gov
+OR|R|Cloud 9 Wellness|2560|Crater Lake Hwy Ste C Medford|97504|data.oregon.gov
+OR|R|Top Shelf Wellness Center|7162|Crater Lake Hwy White City|97503|data.oregon.gov
+OR|R|Chalice Farms|1178 N Highway 99W|Dundee|97115|data.oregon.gov
+OR|R|Chalice Farms|823|SW Naito Pkwy Portland|97204|data.oregon.gov
+OR|R|Bigfoot Bud Co.|109|W Main St Molalla|97038|data.oregon.gov
+OR|R|Speedy Janes|733|SW Dennis Ave Hillsboro|97123|data.oregon.gov
+OR|R|Broadway Cannabis Market|427|NW Broadway Portland|97209|data.oregon.gov
+OR|R|Western Oregon Dispensary|15025|SW Tualatin Sherwood Rd Ste B Sherwood|97140|data.oregon.gov
+OR|R|High Lakes Cannabis Co|2820|Maywood Dr Klamath Falls|97603|data.oregon.gov
+OR|R|Plus Dispensary|45 NE 122nd|Ave Portland|97230|data.oregon.gov
+OR|R|Treasure Valley Cannabis Company|560 SE 12th|Ave Ontario|97914|data.oregon.gov
+OR|R|La Mota Medford 3|3460|N Pacific Hwy Medford|97501|data.oregon.gov
+OR|R|Pioneer Cannabis Co.|141 S 5th|St Madras|97741|data.oregon.gov
+OR|R|Cookies|621 SE 7th Ave Ste A,|Portland|97214|data.oregon.gov
+OR|R|Oregon Bud Company|5515 SE 122nd|Ave Portland|97236|data.oregon.gov
+OR|R|Purple Sunset|3115|S Hemlock St Cannon Beach|97110|data.oregon.gov
+OR|R|Frontier Farms - Hood River|602|Oak St Hood River|97031|data.oregon.gov
+OR|R|Good Good|100|Saint Helens St Saint Helens|97051|data.oregon.gov
+OR|R|Smooth Roots Lincoln City|325 SW Highway 101|Lincoln City|97367|data.oregon.gov
+OR|R|Phresh Start|2270 W 11th|Ave Eugene|97402|data.oregon.gov
+OR|R|Budmart|97900 Shopping Center Ave Ste 37,|Harbor|97415|data.oregon.gov
+OR|R|Cola Cove|13553|SW Pacific Hwy Tigard|97223|data.oregon.gov
+OR|R|Electric Lettuce Tigard|11642 SW Pacific Hwy Ste 100,|Tigard|97223|data.oregon.gov
+OR|R|Canna Daddy's|17020|SE Division St Portland|97236|data.oregon.gov
+OR|R|Preserve Oregon|2820|Liberty St NE Salem|97301|data.oregon.gov
+OR|R|Substance|1526|Siskiyou Blvd Ashland|97520|data.oregon.gov
+OR|R|The Green Planet|21600|SW Tualatin Valley Hwy Beaverton|97003|data.oregon.gov
+OR|R|Dr. Jolly's|415 SE 3rd|St Bend|97702|data.oregon.gov
+OR|R|Nectar Markets, LLC|1200 SE 1st|St Ontario|97914|data.oregon.gov
+OR|R|Ocean Grown Cannabis Company|1597 E Vilas Rd Ste B,|Central Point|97502|data.oregon.gov
+OR|R|Weedology|591|E Idaho Ave Ontario|97914|data.oregon.gov
+OR|R|Elevated Wellness|4450 NE Sandy Blvd & 4460 NE Sandy Blvd,|Portland|97213|data.oregon.gov
+OR|R|La Mota|18918|SW Shaw St Beaverton|97078|data.oregon.gov
+OR|R|Eugene 6th, 1|698 W 6th Ave Apt 1,|Eugene|97402|data.oregon.gov
+OR|R|Nectar|1180 SE 13th|Ave Hillsboro|97123|data.oregon.gov
+OR|R|Hall of Strains|2595|State St Salem|97301|data.oregon.gov
+OR|R|The Jointery|5926|NE Killingsworth St Portland|97218|data.oregon.gov
+OR|R|Nectar|8201 SE Powell Blvd Ste F,|Portland|97266|data.oregon.gov
+OR|R|Sweet Leaf Cannabis|3912|Main St Springfield|97478|data.oregon.gov
+OR|R|Tumbleweed Cannabis Co.|310 Highway 20|N Hines|97738|data.oregon.gov
+OR|R|Bloominati Cannabis Corp|240|SW Washington Ave Corvallis|97333|data.oregon.gov
+OR|R|Hqfarms|5821 SE Powell Blvd Ste A,|Portland|97206|data.oregon.gov
+OR|R|Broadway Cannabis Market|219|SW Broadway Portland|97205|data.oregon.gov
+OR|R|Angel Store|633 Market St Ste 100,|Medford|97504|data.oregon.gov
+OR|R|The Green Planet, Inc.|301 W 1st|St Newberg|97132|data.oregon.gov
+OR|R|Gm Dispensary|12745 SW Walker Rd Ste 100A|Beaverton|97005|data.oregon.gov
+OR|R|Twenty After Four Wellness|420 Blair Blvd Unit A,|Eugene|97402|data.oregon.gov
+OR|R|La Mota|9440|N Saint Louis Ave Portland|97203|data.oregon.gov
+OR|R|Beatnick's Finest|126 SW Avery Ave Unit 1,|Corvallis|97333|data.oregon.gov
+OR|R|Electric Lettuce Sellwood|7703 SE 13th|Ave Portland|97202|data.oregon.gov
+OR|R|Cloud 9 Cannabis|154|Manor St NE Albany|97322|data.oregon.gov
+OR|R|Broadway Cannabis Market|9952|SW Beaverton Hillsdale Hwy Beaverton|97005|data.oregon.gov
+OR|R|Gnome Grown Oregon|5012 NE 28th|Ave Portland|97211|data.oregon.gov
+OR|R|Old School Bliss|2090 Olympic St Unit D,|Springfield|97477|data.oregon.gov
+OR|R|Today's Herbal Choice Milwaukie, LLC|3087|SE Monroe St Milwaukie|97222|data.oregon.gov
+OR|R|Floyd's Fine Cannabis|801|NE Broadway St Portland|97232|data.oregon.gov
+OR|R|Lucky Lion|16148|NE Sandy Blvd Portland|97230|data.oregon.gov
+OR|R|La Mota Merlin LLC|309 17th|St Oregon City|97045|data.oregon.gov
+OR|R|Hierba Buena|3674|Pacific Hwy Hubbard|97032|data.oregon.gov
+OR|R|Hotbox Farms|325|NE Goodfellow St Ontario|97914|data.oregon.gov
+OR|R|Nectar; Nectar Markets|6714|NE Sandy Blvd Portland|97213|data.oregon.gov
+OR|R|Green Room (south)|1665 SE 3rd|St Corvallis|97333|data.oregon.gov
+OR|R|Redbarn Dispensary|902|S Main St Myrtle Creek|97457|data.oregon.gov
+OR|R|Substance|26|N E St Lakeview|97630|data.oregon.gov
+OR|R|The New Amsterdam|15|N F St Lakeview|97630|data.oregon.gov
+OR|R|Redbarn Dispensary|1107|Maryland Ave Myrtle Point|97458|data.oregon.gov
+OR|R|Kaleafa|11540|SW Pacific Hwy Tigard|97223|data.oregon.gov
+OR|R|Justice Cannabis Company|21558 Highway 99E|NE Aurora|97002|data.oregon.gov
+OR|R|Substance|61406 S Highway 97|Bend|97702|data.oregon.gov
+OR|R|Og Collective|908 Edgewater St NW Ste 100,|Salem|97304|data.oregon.gov
+OR|R|Top Shelf Wellness Center|1925|Elm Ave Medford|97501|data.oregon.gov
+OR|R|The House of Dank LLC|379 Fir Ave Ste 6-8|Reedsport|97467|data.oregon.gov
+OR|R|Farma|916|SE Hawthorne Blvd Portland|97214|data.oregon.gov
+OR|R|The Bud House|115 NE 2nd|St Ontario|97914|data.oregon.gov
+OR|R|Trees Oregon LLC|1234 NE 102nd|Ave Portland|97220|data.oregon.gov
+OR|R|Smiles|655|NE Chestnut Ave Roseburg|97470|data.oregon.gov
+OR|R|Herbal Choices|50375 Highway 101|Bandon|97411|data.oregon.gov
+OR|R|Five Zero Trees Oregon City|719|Main St Oregon City|97045|data.oregon.gov
+OR|R|Redbarn Dispensary|4360|Main St Springfield|97478|data.oregon.gov
+OR|R|Yachats Cannabis Company|430 Highway 101|N Yachats|97498|data.oregon.gov
+OR|R|Electric Lettuce Damascus|15252 SE Highway 224 Ste B,|Damascus|97089|data.oregon.gov
+OR|R|Nectar; Nectar Markets|2445 SE 3rd|St Gresham|97080|data.oregon.gov
+OR|R|Nectar|259 E Barnett Rd Ste 2,|Medford|97501|data.oregon.gov
+OR|R|Mr. Nice Guy Retail|3146|Baseline St Cornelius|97123|data.oregon.gov
+OR|R|Buzz Box|6611|SE Powell Blvd Portland|97206|data.oregon.gov
+OR|R|Wicked Flower Shop|600|E Jackson St Medford|97504|data.oregon.gov
+OR|R|Nectar|4711|SW Beaverton Hillsdale Hwy Portland|97221|data.oregon.gov
+OR|R|Tokyo Starfish 3|923 SE 3rd|St Bend|97702|data.oregon.gov
+OR|R|Sr Collective|26033|Salmon River Hwy Willamina|97396|data.oregon.gov
+OR|R|Stokes Cannabis|4570|River Rd N Keizer|97303|data.oregon.gov
+OR|R|Cannaking Marijuana Dispensaries|1449|NW Mulholland Dr Roseburg|97470|data.oregon.gov
+OR|R|Knotty Leaves|769 N Main St Ste C,|Independence|97351|data.oregon.gov
+OR|R|Broadway Project Inc.|3821 Pacific Ave Bldg A,|Forest Grove|97116|data.oregon.gov
+OR|R|Crater Cannabis|1180|Crater Lake Ave Medford|97504|data.oregon.gov
+OR|R|La Mota|12015|SE Stark St Portland|97216|data.oregon.gov
+OR|R|Burnt River Farms|1055|NW Washington Ave Ontario|97914|data.oregon.gov
+OR|R|The Herbsman|1244|S Riverside Ave Medford|97501|data.oregon.gov
+OR|R|Canna Bros.|1111|S Main St Lebanon|97355|data.oregon.gov
+OR|R|Cookies Halsey|16102 NE Halsey St Ste A & B,|Portland|97230|data.oregon.gov
+OR|R|Lifted Northwest|11121|SE Division St Portland|97266|data.oregon.gov
+OR|R|La Mota Courts LLC|1037|Court St Medford|97501|data.oregon.gov
+OR|R|Kaleafa|19197|S Molalla Ave Oregon City|97045|data.oregon.gov
+OR|R|Nectar|10201 SE 82nd|Ave Happy Valley|97086|data.oregon.gov
+OR|R|Nectar|2367 SE 122nd|Ave Portland|97233|data.oregon.gov
+OR|R|Nectar Markets|1019 NE 122nd|Ave Portland|97230|data.oregon.gov
+OR|R|High Lakes|98158 W Benham Ln Ste 24,|Brookings|97415|data.oregon.gov
+OR|R|Weedagain|2674|Broadway Ave North Bend|97459|data.oregon.gov
+OR|R|The Green Planet|17332|SE Powell Blvd Portland|97236|data.oregon.gov
+OR|R|Kaleafa|353|SW Walnut St Hillsboro|97123|data.oregon.gov
+OR|R|Xclusives Taste|4855 SE Tualatin Valley Hwy Ste A,|Hillsboro|97123|data.oregon.gov
+OR|R|Club Pitbull|1860|State St Salem|97301|data.oregon.gov
+OR|R|Oregon Bud Company|4511|SE Cesar E Chavez Blvd Portland|97202|data.oregon.gov
+OR|R|Oregrown Portland|111 NE 12th Ave Ste A,|Portland|97232|data.oregon.gov
+OR|R|Nectar|488|N Main St Ashland|97520|data.oregon.gov
+OR|R|Substance|2329|Olympic St Springfield|97477|data.oregon.gov
+OR|R|Smooth Roots Greeley|5938|N Greeley Ave Portland|97217|data.oregon.gov
+OR|R|Mr. Nice Guy Retail|609|E Jackson St Medford|97504|data.oregon.gov
+OR|R|Nectar|3514|Commercial St SE Salem|97302|data.oregon.gov
+OR|R|Nectar|259 E Barnett Rd Ste 1,|Medford|97501|data.oregon.gov
+OR|R|Canna Bros|2335|Industrial Ave Hubbard|97032|data.oregon.gov
+OR|R|Chalice Farms|5333|SE Powell Blvd Portland|97206|data.oregon.gov
+OR|R|Floyd's|10561|SE Division St Portland|97266|data.oregon.gov
+OR|R|Nectar; Nectar Markets|162|NE Beacon Dr Grants Pass|97526|data.oregon.gov
+OR|R|Next Level Wellness|2837|Willamette St Ste A Eugene|97405|data.oregon.gov
+OR|R|Homegrown Oregon|1077|Edgewater St NW Salem|97304|data.oregon.gov
+OR|R|High Desert Flower - the Dispensary|1250 S 12th|St Lakeview|97630|data.oregon.gov
+OR|R|Pops' LLC|264 6th St Unit A,|Port Orford|97465|data.oregon.gov
+OR|R|Chalice Farms|13315 NE Airport Way Ste 700a,|Portland|97230|data.oregon.gov
+OR|R|Beaver Bowls|1434|Pacific Blvd SE Albany|97321|data.oregon.gov
+OR|R|Substance|1749|E Mcandrews Rd Medford|97504|data.oregon.gov
+OR|R|Oregon's Finest|911 NW 14th|Ave Portland|97209|data.oregon.gov
+OR|R|Top Crop Cannabis|1945 NW 9th|St Corvallis|97330|data.oregon.gov
+OR|R|Western Oregon Dispensary|652|SW Baseline St Hillsboro|97123|data.oregon.gov
+OR|R|Nectar Markets, LLC|10477|SW Beaverton Hillsdale Hwy Beaverton|97005|data.oregon.gov
+OR|R|Natural Remedies|9810|E Burnside St Portland|97216|data.oregon.gov
+OR|R|Pete's Farm Dispensary|433 N Highway 101|Depoe Bay|97341|data.oregon.gov
+OR|R|Top Shelf Wellness Center|205 N Phoenix Rd Ste C,|Phoenix|97535|data.oregon.gov
+OR|R|Emerald Triangle Dispensary|5022 Table Rock Rd Ste A,|Central Point|97502|data.oregon.gov
+OR|R|Cannabis Liquidation Outlet|924 S Central Ave Ste 3,|Medford|97501|data.oregon.gov
+OR|R|Cannabis Liquidation Outlet|1355|S Main St Lebanon|97355|data.oregon.gov
+OR|R|Frontier Farms - the Dalles|609 E 2nd|St the Dalles|97058|data.oregon.gov
+OR|R|Substance|3425|Crater Lake Hwy Medford|97504|data.oregon.gov
+OR|R|Cbn Astoria|1169|Commercial St Astoria|97103|data.oregon.gov
+OR|R|Sensible Cannabis Company|1926 NE 40th|Ave Portland|97212|data.oregon.gov
+OR|R|Kingston Cannabis Company|2366|Ashland St Ashland|97520|data.oregon.gov
+OR|R|A Better Way Cannabis|3255 Washburn Way Ste 4|Klamath Falls|97603|data.oregon.gov
+OR|R|Chronix Cannabis Dispensary|933 NE 82nd|Ave Portland|97220|data.oregon.gov
+OR|R|Tj's By the Bridge|729|SE Powell Blvd Portland|97202|data.oregon.gov
+OR|R|Lemonnade|11321 SW 64th|Ave Portland|97219|data.oregon.gov
+OR|R|Chadcor Holdings 3, Co.|1675|Franklin Blvd Eugene|97403|data.oregon.gov
+OR|R|Weedagain|86784 Franklin Blvd Unit A,|Eugene|97405|data.oregon.gov
+OR|R|The Green Planet|15171 Bangy Rd Ste 125,|Lake Oswego|97035|data.oregon.gov
+OR|R|Newport Cannabis|157 NW 15th|St Newport|97365|data.oregon.gov
+OR|R|Lincoln City Collective North|4355 NW Highway 101|Lincoln City|97367|data.oregon.gov
+OR|R|Discovery Cannabis|250 SW Highway 101|Waldport|97394|data.oregon.gov
+OR|R|Green Room (albany)|820 Pacific Blvd SE Ste B,|Albany|97321|data.oregon.gov
+OR|R|Dreams Dispensary|1000 Obie St Site A,|Eugene|97402|data.oregon.gov
+OR|R|Mint Cannabis Co.|625 SW 10th|Ave Portland|97205|data.oregon.gov
+OR|R|Private Reserve Cannabis 101|85289 Highway 101|Florence|97439|data.oregon.gov
+OR|R|Rogue Valley Cannabis|505|Siskiyou Blvd Ashland|97520|data.oregon.gov
+OR|R|US High Standards Dispensary #1, LLC|1480|Rhododendron Dr Florence|97439|data.oregon.gov
+OR|R|5924 SE 42nd Ave|5924 SE 42nd|Ave Portland|97206|data.oregon.gov
+OR|R|Green Lion|6011 SE 72nd|Ave Portland|97206|data.oregon.gov
+OR|R|Happy Haze|1409|Oak St Eugene|97401|data.oregon.gov
+OR|R|Sensible Cannabis Co|10655 SE 42nd|Ave Milwaukie|97222|data.oregon.gov
+OR|R|Ripped City Greenz|15591|SE Mcloughlin Blvd Milwaukie|97267|data.oregon.gov
+OR|R|Treehouse North|5701|N Lombard St Portland|97203|data.oregon.gov
+OR|R|Lucky Lion|14800 SE Powell Blvd # 1|Portland|97236|data.oregon.gov
+OR|R|Chalice Farms|2600 Main St Ste E,|Springfield|97477|data.oregon.gov
+OR|R|Sweet Chron|18438|Redwood Hwy Selma|97538|data.oregon.gov
+OR|R|Nectar|9735|SE Washington St Portland|97216|data.oregon.gov
+OR|R|The Red Eye|833 SW 30th|St Ontario|97914|data.oregon.gov
+OR|R|Lucky Lion|2147|Main St Springfield|97477|data.oregon.gov
+OR|R|River City Retail|115 Galice Rd Ste A,|Merlin|97532|data.oregon.gov
+OR|R|Warehouse Cannabis Outlet|1035 SE Tacoma St Unit A,|Portland|97202|data.oregon.gov
+OR|R|Truth Dispensary|1025|Lancaster Dr SE Salem|97317|data.oregon.gov
+OR|R|Nectar|403 SE 162nd|Ave Gresham|97233|data.oregon.gov
+OR|R|Lemonnade Milwaukie|18819|SE Mcloughlin Blvd Milwaukie|97267|data.oregon.gov
+OR|R|Herban LLC|1034 SE 122nd|Ave Portland|97233|data.oregon.gov
+OR|R|Green Cross Cannabis Emporium|4550|Commercial St SE Salem|97302|data.oregon.gov
+OR|R|Greenfront|8138|NE Sandy Blvd Portland|97213|data.oregon.gov
+OR|R|Rogue Valley Cannabis|2060|W Main St Medford|97501|data.oregon.gov
+OR|R|Smooth Roots Veneta|25805 Highway 126 Ste 1-b,|Veneta|97487|data.oregon.gov
+OR|R|Mary Jane's Farmacy|1729 Center St NE Ste 170,|Salem|97301|data.oregon.gov
+OR|R|Green Cross Cannabis Emporium|3165|River Rd N Keizer|97303|data.oregon.gov
+OR|R|Rose Budz Pdx|2410|N Mississippi Ave Portland|97227|data.oregon.gov
+OR|R|The Flower Room|64619 Highway 20|Bend|97703|data.oregon.gov
+OR|R|Modern Forrest|160|Main St Sweet Home|97386|data.oregon.gov
+OR|R|4618 Portland Rd|4618 Portland Rd NE Ste 110,|Salem|97305|data.oregon.gov
+OR|R|Og Collective|414 NW 4th|St Corvallis|97330|data.oregon.gov
+OR|R|Emerald Triangle Dispensary|1818|E Mcandrews Rd Medford|97504|data.oregon.gov
+OR|R|Mount Hood Cannabis Company|73410 E Highway 26|Rhododendron|97049|data.oregon.gov
+OR|R|Thx|4931 NE 33rd|Ave Portland|97211|data.oregon.gov
+OR|R|The New Amsterdam|24394|Redwood Hwy Kerby|97531|data.oregon.gov
+OR|R|Truth Dispensary|2345|Center St NE Salem|97301|data.oregon.gov
+OR|R|Budz Mart|429|S Central Ave Medford|97501|data.oregon.gov
+OR|R|Smooth Roots Astoria|491|W Marine Dr Astoria|97103|data.oregon.gov
+OR|R|Cbr, Inc.|7625|SW Oleson Rd Portland|97223|data.oregon.gov
+OR|R|La Mota|924 S Central Ave Ste 2,|Medford|97501|data.oregon.gov
+OR|R|Chalice Farms|16735|SW Pacific Hwy Tigard|97224|data.oregon.gov
+OR|R|Western Oregon Dispensary|38012 Highway 26 # 2,|Seaside|97138|data.oregon.gov
+OR|R|Oregrown Cannon Beach|2127 S Highway 97 Ste 110,|Redmond|97756|data.oregon.gov
+OR|R|Top Crop Cannabis|3170 W 11th Ave Unit A,|Eugene|97402|data.oregon.gov
+OR|R|Portal 541|1936|Main St Springfield|97477|data.oregon.gov
+OR|R|Farmer Ken's|150 SW Highway 101|Waldport|97394|data.oregon.gov
+OR|R|Oregon's Best Buds|10128|E Burnside St Ste A Portland|97216|data.oregon.gov
+OR|R|Smooth Trich Inc.|34970|Brooten Rd Pacific City|97135|data.oregon.gov
+OR|R|Weedagain|2390|Fairgrounds Rd NE Salem|97301|data.oregon.gov
+OR|R|The Herb Center|921 7th|St Oregon City|97045|data.oregon.gov
+OR|R|Green Room Dispensary|5070 Commercial St SE Ste 120,|Salem|97306|data.oregon.gov
+OR|R|Weedbucks|330|Galice Rd Merlin|97532|data.oregon.gov
+OR|R|Cbr, Inc.|2205 NE Division St Ste 150|Bend|97703|data.oregon.gov
+OR|R|Nectar|407 SE 162nd|Ave Gresham|97233|data.oregon.gov
+OR|R|Green Gratitude|10322|SE Holgate Blvd Portland|97266|data.oregon.gov
+OR|R|High Lakes Cannabis Company|593 Jackson St E 597|Jackson St E Monmouth|97361|data.oregon.gov
+OR|R|La Cannaisseur|11324|NW Saint Helens Rd Portland|97231|data.oregon.gov
+OR|R|Sr Oregon Milwaukie LLC|16552|SE Mcloughlin Blvd Oak Grove|97267|data.oregon.gov
+OR|R|Homegrown Oregon|921 9th|Ave SE Albany|97322|data.oregon.gov
+OR|R|The Bakery|160 W 3rd St Ste B,|Lafayette|97127|data.oregon.gov
+OR|R|Chalice Farms|1803|Lansing Ave NE Salem|97301|data.oregon.gov
+OR|R|Broadway Cannabis Market|5035|SE Mcloughlin Blvd Portland|97202|data.oregon.gov
+OR|R|Verdaze|7501 SW Capitol Hwy Ste A,|Portland|97219|data.oregon.gov
+OR|R|Mint Cannabis Co.|1775 SE Tualatin Valley Hwy Bldg A,|Hillsboro|97123|data.oregon.gov
+OR|R|Truth Dispensary|1026|Commercial St NE Salem|97301|data.oregon.gov
+OR|R|Oasis Cannabis|6033|NE Win Sivers Dr Ste B Portland|97220|data.oregon.gov
+OR|R|Belmont Collective|2036|SE Belmont St Portland|97214|data.oregon.gov
+OR|R|Mystic Moss|119 SW 4th|St Corvallis|97333|data.oregon.gov
+OR|R|Brothers Cannabis|3609|SE Division St Portland|97202|data.oregon.gov
+OR|R|Tj's Downtown Eugene|1027|Willamette St Eugene|97401|data.oregon.gov
+OR|R|Substance|315 2nd|Ave Gold Hill|97525|data.oregon.gov
+OR|R|West Coast Organics|855|Railroad St Brookings|97415|data.oregon.gov
+OR|R|High Quality|580|SW Twin Oaks Cir Corvallis|97333|data.oregon.gov
+OR|R|?dreams Dispensary|1111|Willamette St Eugene|97401|data.oregon.gov
+OR|R|Trees Oregon, LLC|3607|S Corbett Ave Portland|97239|data.oregon.gov
+OR|R|Emerald Triangle Dispensary|235|Union Ave Grants Pass|97527|data.oregon.gov
+OR|R|Rj's Leaf|5501|NW Saint Helens Rd Portland|97210|data.oregon.gov
+OR|R|Canna Leaf Eugene Inc.|485|E Broadway Eugene|97401|data.oregon.gov
+OR|R|Oregon Cannabis Mart|10055|NE Glisan St Portland|97220|data.oregon.gov
+OR|R|Fire Creek Farmacy|568 SW 3rd|St Corvallis|97333|data.oregon.gov
+OR|R|Century Center|30 SW Century Dr Ste 160,|Bend|97702|data.oregon.gov
+OR|R|La Mota|1025|Main St Sweet Home|97386|data.oregon.gov
+OR|R|Canna Bros.|140|Detroit Ave Detroit|97342|data.oregon.gov
+OR|R|Tko Farm Direct|851|NE Columbia Blvd Portland|97211|data.oregon.gov
+OR|R|Sessions|48122 Highway 58 # A,|Oakridge|97463|data.oregon.gov
+OR|R|Phresh Cannabis|2743 19th|Ave Forest Grove|97116|data.oregon.gov
+OR|R|Red Barn Dispensary|1024 Court St Ste D,|Medford|97501|data.oregon.gov
+OR|R|Tj's Arcanna|4124 SE 60th|Ave Portland|97206|data.oregon.gov
+OR|R|Refinery Cc|2707|NE Broadway St Portland|97232|data.oregon.gov
+OR|R|The Farmers Daughters|1025 Chetco Ave # 4,|Brookings|97415|data.oregon.gov
+OR|R|Willamette Valley Cannabis Company|8265|SE Mcloughlin Blvd Portland|97202|data.oregon.gov
+OR|R|West Salem Cannabis, Edgewater|1363|Edgewater St NW Salem|97304|data.oregon.gov
+OR|R|Stone Age Farmacy|8621|SW Canyon Dr Portland|97225|data.oregon.gov
+OR|R|Cannavida|325|NE Franklin Ave Bend|97701|data.oregon.gov
+OR|R|Minions|3700 River Rd N Ste 9,|Keizer|97303|data.oregon.gov
+OR|R|The Cannabis Shop|37575|Century Dr NE Albany|97322|data.oregon.gov
+OR|R|Good Times|8124 SE 6th Ave #lw1|Portland|97202|data.oregon.gov
+OR|R|Rose Bud Incorporated|2637 NE Martin Luther King Jr Blvd Ste B,|Portland|97212|data.oregon.gov
+OR|R|Thc Barbur|9220 SW Barbur Blvd Ste 107,|Portland|97219|data.oregon.gov
+OR|R|Going Green|925 Main St Ste B,|Sweet Home|97386|data.oregon.gov
+OR|R|Smooth Roots Mcminnville|1500|SW Baker St Mcminnville|97128|data.oregon.gov
+OR|R|Local Market|1216 NE 1st St Ste 100,|Bend|97701|data.oregon.gov
+OR|R|Broadway Project Inc.|8028|SE Stark St Portland|97215|data.oregon.gov
+OR|R|Budz Barn|3528|S Pacific Hwy Medford|97501|data.oregon.gov
+OR|R|Smooth Roots Multnomah|3005|SW Multnomah Blvd Portland|97219|data.oregon.gov
+OR|R|Top Crop Cannabis|297 SE 10th|St Ontario|97914|data.oregon.gov
+OR|R|Emerald Triangle Dispensary|246 E 10th|St Medford|97501|data.oregon.gov
+OR|R|Urban Canna|1293|Lincoln St Eugene|97401|data.oregon.gov
+OR|R|Green Cross Cannabis Emporium|1695|Center St NE Salem|97301|data.oregon.gov
+OR|R|Eastwood Supply Co.|605|S Taylors Ferry Rd Portland|97219|data.oregon.gov
+OR|R|Medizen|4069 NE Martin Luther King Jr Blvd Ste A,|Portland|97212|data.oregon.gov
+OR|R|Spacebuds the Outpost|38498|Mckenzie Hwy Springfield|97478|data.oregon.gov
+OR|R|Home Grown Apothecary|1937|NE Pacific St Portland|97232|data.oregon.gov
+OR|R|Emerald Triangle Dispensary|838|Pacific Blvd SE Albany|97321|data.oregon.gov
+OR|R|Stone Age Farmacy|12550|SE Division St Portland|97236|data.oregon.gov
+OR|R|Green Lion|17030|SE Mcloughlin Blvd Portland|97267|data.oregon.gov
+OR|R|Cbr, INC|7170|SW Beaverton Hillsdale Hwy Portland|97225|data.oregon.gov
+OR|R|Very Good Plus|809|NE Harlow Rd Troutdale|97060|data.oregon.gov
+OR|R|Jayne|2145|NE Martin Luther King Jr Blvd Portland|97212|data.oregon.gov
+OR|R|Canna Bros. Mcminnville|2215|NE Evans St Mcminnville|97128|data.oregon.gov
+OR|R|Lucky Piff Eugene LLC|2164 W 7th|Ave Eugene|97402|data.oregon.gov
+OR|R|Western Oregon Dispensary Macadam|6767 S Macadam Ave Ste B,|Portland|97219|data.oregon.gov
+OR|R|Garuda Holdings LLC|15350|NE Sandy Blvd Bldg C Portland|97230|data.oregon.gov
+OR|R|Tbs Oregon, LLC|382|Lone Pine Blvd the Dalles|97058|data.oregon.gov
+OR|R|Nectar Markets, LLC|1553|Oak St Eugene|97401|data.oregon.gov
+OR|R|Innovative Ventures, LLC|5230 SE 52nd|Ave Portland|97206|data.oregon.gov
+OR|R|Budz Redwood Hwy|214|N Redwood Hwy Cave Junction|97523|data.oregon.gov
+OR|R|Bakery LLC|4075|NE Three Mile Ln Mcminnville|97128|data.oregon.gov
+OR|R|Sunkissed Cannabis Co|118 Caves Hwy Ste A,|Cave Junction|97523|data.oregon.gov
+OR|R|Dreams Dispensary|1681 W 7th|Ave Eugene|97402|data.oregon.gov
+OR|R|Emerald Triangle Dispensary|3388|Merlin Rd Grants Pass|97526|data.oregon.gov
+OR|R|Mr. Nice Guy Portland|6330|SW Beaverton Hillsdale Hwy Portland|97221|data.oregon.gov
+OR|R|Today's Herbal Choice Forest Grove, LLC|3130|Pacific Ave Forest Grove|97116|data.oregon.gov
+OR|R|Asap Buds Collective|105 NE 8th Ave Ste B,|Portland|97232|data.oregon.gov
+OR|R|Fyre|2650|NE Division St Bend|97703|data.oregon.gov

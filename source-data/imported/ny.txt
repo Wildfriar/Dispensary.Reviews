@@ -1,0 +1,660 @@
+# NY — imported from data.ny.gov, 2026-12-02
+NY|R|7 Leaf Clover|132 Metropolitan Ave|Brooklyn|11249|data.ny.gov
+NY|R|Flushing Cannabis Co|136-15 Roosevelt Ave|Flushing|11354|data.ny.gov
+NY|R|Herbology|304 Ellery St|Brooklyn|11206|data.ny.gov
+NY|R|Middletown Indoor Cannabis Co|844 Rt-211|Wallkill|10941|data.ny.gov
+NY|R|1650 Crane Street Dispensary LLC|1650 Crane St Ste 1|Schenectady|12303|data.ny.gov
+NY|R|Wilde Roots Dispensary|4179 State Route 20|Castleton|12033|data.ny.gov
+NY|R|Smiley Exotics|201 E 30th St|New York|10016|data.ny.gov
+NY|R|Stashmaster|1119 Broadway|Brooklyn|11221|data.ny.gov
+NY|R|2147 44th LLC|1720 2nd Ave|New York|10128|data.ny.gov
+NY|R|High Cloudz|3478 Walden Ave|Depew|14043|data.ny.gov
+NY|R|296 Retail Venture LLC|296 Route 59|Airmont|10901|data.ny.gov
+NY|R|Charlie Fox|719 7th Ave|New York|10036|data.ny.gov
+NY|R|The Highly Connected Dispensary|423 Franklin St|Ithaca|14850|data.ny.gov
+NY|R|Buffalo Cannabis Outlet|3807 Harlem Rd|Buffalo|14215|data.ny.gov
+NY|R|3jsumindre LLC|3219 Broadway|New York|11106|data.ny.gov
+NY|R|4081 Companies, LLC|772 Nostrand Ave|Brooklyn|11216|data.ny.gov
+NY|R|Transcend Wellness Products & Services|289 Oakwood Ave Ste D|Troy|12182|data.ny.gov
+NY|R|The Station|463 Main St|Beacon|12508|data.ny.gov
+NY|R|The Flower Pot|459 Lexington Ave|New York|10017|data.ny.gov
+NY|R|Milligrams|58 Greenpoint Ave|Brooklyn|11222|data.ny.gov
+NY|R|69 Graham Dispensary LLC|12 W 18th St|New York|10011|data.ny.gov
+NY|R|716 Cannabis|5161 Camp Rd|Hamburg|14075|data.ny.gov
+NY|R|Forever 4 20|1118 Pennsylvania Ave.|Brooklyn|11207|data.ny.gov
+NY|R|The Flynnstoned Cannabis Company|348 N Goodman St|Rochester|14607|data.ny.gov
+NY|R|Browncroft Budz|722 N Winton Rd|Rochester|14609|data.ny.gov
+NY|R|7420 Utrecht LLC|316 East State St|Herkimer|13350|data.ny.gov
+NY|R|7 Point Dispensary Inc.|332 Northern Blvd|Albany|12204|data.ny.gov
+NY|R|82-j LLC|1673 Hertle Avenue|Buffalo|14216|data.ny.gov
+NY|R|844 Route 211 LLC|1326 County Route 12|New Hampton|10958|data.ny.gov
+NY|R|960 Bloomingdale Road LLC|2059 Richmond Ave|Staten Island|10314|data.ny.gov
+NY|R|Aa 301 W 45th St Inc.|743 9th Ave|New York|10019|data.ny.gov
+NY|R|Cannabis Cowboy|110-04 Jamaica Ave|Queens|11418|data.ny.gov
+NY|R|A Cannaful Life LLC|1547 Arthur Kill Road|Staten Island|10312|data.ny.gov
+NY|R|A Classy Joint Cannabis, LLC|46 Ronald Reagan Blvd|Warwick|10990|data.ny.gov
+NY|R|Chelsea Cannabis Co.|104 7th Ave|New York|10011|data.ny.gov
+NY|R|Brooklyn Urban|148 Kingsland Ave|Brooklyn|11222|data.ny.gov
+NY|R|Afi & Associates Group LLC|2371 Central Park Ave|Yonkers|10710|data.ny.gov
+NY|R|Air City Cannabis LLC|1707 Oriskany St W|Utica|13502|data.ny.gov
+NY|R|Toke Cannabis Rockland|2 S Central Ave|Spring Valley|10977|data.ny.gov
+NY|R|A.l Broadway Grocery Corp.|3770 Broadway|New York|10032|data.ny.gov
+NY|R|Just A Little Higher Murray Hill|698 2nd Ave|New York|10016|data.ny.gov
+NY|R|Alyssa M Renko|320 South Transit Rd|South Lockport|14094|data.ny.gov
+NY|R|Amber Jane|1577 State Route 17B|White Lake|12786|data.ny.gov
+NY|R|Amsm LLC|2442 Clinton Street|Cheektowaga|14224|data.ny.gov
+NY|R|Amsterdam Cannabis, Inc.|1451 State Highway 5S|Amsterdam|12010|data.ny.gov
+NY|R|Animo Cbd LLC|2180 Clarendon Rd|Brooklyn|11226|data.ny.gov
+NY|R|A & P Dispensary Corp|8137 Lefferts Blvd|Kew Gardens|11415|data.ny.gov
+NY|R|The Flowery|2465 Broadway|New York|10025|data.ny.gov
+NY|R|Planet Nugg|2043 Wellwood Ave|Farmingdale|11735|data.ny.gov
+NY|R|Are We Good Enterprises Inc.|154 Vanderbilt Ave|Brooklyn|11205|data.ny.gov
+NY|R|Aroma Farms INC|20917 Northern Blvd|Bayside|11361|data.ny.gov
+NY|R|Hampton Premium Green|978 Montauk Hwy|Water Mill|11976|data.ny.gov
+NY|R|Flynnstoned Cannabis Company|48 E Genesee St|Auburn|13021|data.ny.gov
+NY|R|Skones Dispensary|743 Central Park Ave|Yonkers|10704|data.ny.gov
+NY|R|Yerba Buena|292 Atlantic Ave|Brooklyn|11201|data.ny.gov
+NY|R|White Atmoss|200 Lake St.|Newburgh|12550|data.ny.gov
+NY|R|Atnc INC|105 Dryden Rd|Ithaca|14850|data.ny.gov
+NY|R|At the Factory|424 Troutman St|Brooklyn|11237|data.ny.gov
+NY|R|Authentic 212 LLC|474 Fashion Ave|New York|10018|data.ny.gov
+NY|R|Higher Tolerance|121 South Pearl Street|Albany|12207|data.ny.gov
+NY|R|Grounded|3665 Albany Post Rd|Poughkeepsie|12601|data.ny.gov
+NY|R|Bashira International Corporation|133 Wyckoff Ave|Brooklyn|11237|data.ny.gov
+NY|R|Mecca Cannabis|95-31 Jamaica Ave|Woodhaven|11421|data.ny.gov
+NY|R|Silky Strain|224-15 Union Turnpike|Oakland Gardens|11364|data.ny.gov
+NY|R|Greencup|9538 Queens Blvd|Rego Park|11374|data.ny.gov
+NY|R|Highstone|1938 Clove Rd|Staten Island|10304|data.ny.gov
+NY|R|Beast Coast Group LLC|16105 29th Ave Store|Flushing|11358|data.ny.gov
+NY|R|The Grass Hole Cannabis|779 State Route 3|Plattsburgh|12901|data.ny.gov
+NY|R|Best Buds of New York, Inc.|4-10 Taft Avenue|Poughkeepsie|12603|data.ny.gov
+NY|R|Lucky Leaf|50 N Highland Ave|Ossining|10562|data.ny.gov
+NY|R|Best Budz Cannabis Co. LLC|146 Virginia St|Buffalo|14201|data.ny.gov
+NY|R|Gotham Chelsea|146 10th Ave|New York|10011|data.ny.gov
+NY|R|Flower Daddy|539 Metropolitan Ave|Brooklyn|11211|data.ny.gov
+NY|R|Beleaf Calverton|4462 Middle Country Rd|Calverton|11933|data.ny.gov
+NY|R|Green Leaf|1400 Route 300|Newburgh|12550|data.ny.gov
+NY|R|Crush New Scotland & Grove Dispensary|45 Grove Ave|Albany|12208|data.ny.gov
+NY|R|Big City Flavors|11119 Liberty Ave|South Richmond Hill|11419|data.ny.gov
+NY|R|The Ish|51 Richmond Hill Rd # C|Staten Island|10314|data.ny.gov
+NY|R|Big Gas Dispensary|98 N Chestnut St|New Paltz|12561|data.ny.gov
+NY|R|East End Arrivals|471 County Road 39 # Cr-39|Southampton|11968|data.ny.gov
+NY|R|Flor de Fred|9605 Liberty Ave|Ozone Park|11417|data.ny.gov
+NY|R|Bk Exotic|1056 Flatbush Ave|Brooklyn|11226|data.ny.gov
+NY|R|Black River Supply Company, LLC|15 Bridge Street|Carthage|13619|data.ny.gov
+NY|R|202 Cannabis Co.|81 W Ramapo Rd Unit 1|Haverstraw|10923|data.ny.gov
+NY|R|The Alchemy|302 8th Ave|New York|10001|data.ny.gov
+NY|R|Bleu Leaf Dispensary Inc.|2034 Jerome Ave|Bronx|10453|data.ny.gov
+NY|R|Bellanova|331 East 9th St.|New York|10003|data.ny.gov
+NY|R|Blissful Buds|1332 Upper Front St Ste 4|Binghamton|13901|data.ny.gov
+NY|R|Bloom Brothers|442 Broadway|Menands|12204|data.ny.gov
+NY|R|Alta Dispensary|52A Kenmare St|New York|10012|data.ny.gov
+NY|R|Blue Forest Farms Dispensary LLC|122 E 25th St|New York|10010|data.ny.gov
+NY|R|Yeti Greenery|607 W 3rd St|Jamestown|14701|data.ny.gov
+NY|R|Flynnstoned Cannabis Company|3711 Brewerton Rd Ste 8-10|North Syracuse|13212|data.ny.gov
+NY|R|Just A Little Higher Kew Gardens|14601 Union Tpke|Flushing|11367|data.ny.gov
+NY|R|Brooklyn Bourne Dispensary|2225 Church Avenue|Brooklyn|11226|data.ny.gov
+NY|R|Flynnstoned Cannabis Company|8112 5th Ave|Brooklyn|11209|data.ny.gov
+NY|R|Briar Hill Holdings LLC|1385 Abbott Rd|Lackawanna|14218|data.ny.gov
+NY|R|Bright Elephant, LLC|206 8th Ave|New York|10011|data.ny.gov
+NY|R|The Gallery at Dumbo|31 Washington St Apt 1|Brooklyn|11201|data.ny.gov
+NY|R|Brooklyn Organic Buds LLC|623 Bergen St|Brooklyn|11238|data.ny.gov
+NY|R|Brown Budda New York|1533 County Road 39|Southampton|11968|data.ny.gov
+NY|R|Brownies|1686 Central Ave|Albany|12205|data.ny.gov
+NY|R|Budbiz LLC|4445 Vernon Blvd|Long Island City|11101|data.ny.gov
+NY|R|Litmosphere|1649 Columbia Tpke|Schodack|12033|data.ny.gov
+NY|R|Bud City Cannabis LLC|3343 Fulton St|Brooklyn|11208|data.ny.gov
+NY|R|Buddeez LLC|1460 Lyell Ave Ste 200|Rochester|14606|data.ny.gov
+NY|R|Cannabis Realm of New York|475 Central Ave|White Plains|10606|data.ny.gov
+NY|R|Long Island Cannabis Club|94 East Industry Court|Deer Park|11729|data.ny.gov
+NY|R|Bud Dispensary Company, LLC|143 George St|Oswego|13126|data.ny.gov
+NY|R|Budega Nyc|321 4th Ave|Brooklyn|11215|data.ny.gov
+NY|R|Bud & Honey Dispensary Inc.|241 5th Ave|New York|10016|data.ny.gov
+NY|R|Buffalo Cannabis Connect, LLC|904 Elmwood Ave|Buffalo|14222|data.ny.gov
+NY|R|Buffalo Cannabis Store LLC|2760 Union Rd|Cheektowaga|14227|data.ny.gov
+NY|R|Buffalo Rush Fam Future, LLC|2521 Niagara Falls Blvd|Amherst|14228|data.ny.gov
+NY|R|Buzzy Ny, LLC|137 Court St|Brooklyn|11201|data.ny.gov
+NY|R|Rosie's Botanicals|3565 US Highway 9W|Highland|12528|data.ny.gov
+NY|R|Bzd Enterprises LLC|1102 Bedford Ave|Brooklyn|11216|data.ny.gov
+NY|R|Caffiend LLC|892 Wyckoff Ave|Brooklyn|11237|data.ny.gov
+NY|R|Cloud 914|807 Washington St|Peekskill|10566|data.ny.gov
+NY|R|Ether|5100 Genesee St|Buffalo|14225|data.ny.gov
+NY|R|Cannabis Company of New York LLC|76 Route 59|Spring Valley|10977|data.ny.gov
+NY|R|Cannabis Dispensary LLC|7560 Niagara Falls Blvd|Niagara Falls|14304|data.ny.gov
+NY|R|Hush|2460 Williamsbridge Rd Fl 1|Bronx|10469|data.ny.gov
+NY|R|Cannabis Group Ny, LLC|14518 14th Ave|Whitestone|11357|data.ny.gov
+NY|R|Cannabliss Recreational LLC|217 S Plank Rd|Newburgh|12550|data.ny.gov
+NY|R|Mj Dispensary|377 S Union St.|Spencerport|14559|data.ny.gov
+NY|R|Canna Buddha Corp|21546 39th Ave|Bayside|11361|data.ny.gov
+NY|R|Cannadreams Inc.|862 9th Ave|New York|10019|data.ny.gov
+NY|R|Canna Health and Wellness LLC|6075 E Henrietta Rd|Rush|14543|data.ny.gov
+NY|R|Poppin|317 10th Ave|New York|10001|data.ny.gov
+NY|R|Cannalicious LLC|435 5th Ave|Brooklyn|11215|data.ny.gov
+NY|R|Happy Goat Dispensary|1330 Mount Hope Ave|Rochester|14620|data.ny.gov
+NY|R|Hii|152 Bedford Ave|Brooklyn|11249|data.ny.gov
+NY|R|Mrs Green's Cannary|204 E Main St|Batavia|14020|data.ny.gov
+NY|R|Cannaspace Inc.|4151 Mckinley Pkwy|Buffalo|14219|data.ny.gov
+NY|R|Capital District Cannabis & Wellness Inc.|997 Central Ave Ste 200|Albany|12205|data.ny.gov
+NY|R|Cannabis Central|1520 Crescent Rd|Halfmoon|12065|data.ny.gov
+NY|R|Carry-on Cannabis Ny LLC|8529 Niagara Falls Blvd|Niagara Falls|14304|data.ny.gov
+NY|R|Case Management|3169 Coney Island Ave|Brooklyn|11235|data.ny.gov
+NY|R|Leafology Cannabis Company|244 Main St|White Plains|10601|data.ny.gov
+NY|R|Catskill Cannabis Ny LLC|170 W Bridge St|Catskill|12414|data.ny.gov
+NY|R|Misha's Flower Shop|299 Knickerbocker Ave|Brooklyn|11237|data.ny.gov
+NY|R|Caurd Wellness LLC|465 Onderdonk Ave|Ridgewood|11385|data.ny.gov
+NY|R|Cannabique|243 Wolf Rd|Colonie|12205|data.ny.gov
+NY|R|The Flowery|142 Route 17K|Newburgh|12550|data.ny.gov
+NY|R|High Tidez Ci|1019 Surf Ave|Brooklyn|11224|data.ny.gov
+NY|R|Thrive Syracuse|3065 Erie Blvd E|Syracuse|13224|data.ny.gov
+NY|R|Cebede, LLC|24 Washington St|Ellicottville|14731|data.ny.gov
+NY|R|Lucky Dog 420|974 State Route 67|Ballston Spa|12020|data.ny.gov
+NY|R|Chesterfield Cannabis Co., LLC|89 Kent St|Keeseville|12944|data.ny.gov
+NY|R|Altitude Ithaca|1429 Danby Rd|Ithaca|14850|data.ny.gov
+NY|R|Chronic Brooklyn|483 3rd Ave|Brooklyn|11215|data.ny.gov
+NY|R|Caldwell Cannabis Co|229A Beach 20th St|Far Rockaway|11691|data.ny.gov
+NY|R|Classy Canna, LLC|8 N Main St|Homer|13077|data.ny.gov
+NY|R|Cl Canna Holdings, LLC|3808 State Route 13|Pulaski|13142|data.ny.gov
+NY|R|Cloud 9 Dispensary, LLC|1380 French Rd., Suite # 1|Cheektowaga|14043|data.ny.gov
+NY|R|Cloud 9 Evolution LLC|1610 Eastern Pkwy|Schenectady|12309|data.ny.gov
+NY|R|Cloud 9 Smoke & Gift Shop Inc.|305 Saw Mill River Rd|Yonkers|10701|data.ny.gov
+NY|R|Flynnstoned Cannabis Company|6850 Main Street|Williamsville|14221|data.ny.gov
+NY|R|Vereleaf|383 8th Ave|New York|10001|data.ny.gov
+NY|R|Cannabicity Albany|489 Delaware Ave|Albany|12209|data.ny.gov
+NY|R|Comfort Care Services Inc.|172-02 Hillside Ave|Jamaica|11432|data.ny.gov
+NY|R|Command Cannabis Dispensary Inc.|3871 S Park Ave|Blasdell|14219|data.ny.gov
+NY|R|Conbud LLC|85 Delancey St|New York|10002|data.ny.gov
+NY|R|Corner House, LLC|1708 Trumansburg Rd|Ithaca|14850|data.ny.gov
+NY|R|Mary Janes- A Legacy 2 Legal Dispensary|2179 Sheridan Dr Tonawanda Ny14223|Buffalo|14223|data.ny.gov
+NY|R|Create Kindness LLC|911 N Salina St|Syracuse|13208|data.ny.gov
+NY|R|Up the River Cannabis Dispensary|34 Main St|Ossining|10562|data.ny.gov
+NY|R|Crystonio, LLC|230 W Main St|Batavia|14020|data.ny.gov
+NY|R|Cussin's Cannabis|2075 Central Ave|Schenectady|12304|data.ny.gov
+NY|R|Cannabis Corner|2227 Clifford Ave|Rochester|14609|data.ny.gov
+NY|R|Aspire|205 N Fulton St|Ithaca|14850|data.ny.gov
+NY|R|Dagga LLC|157 W 72nd St|New York|10023|data.ny.gov
+NY|R|Lighthouse Cannabis|381 Broadway|New York|10013|data.ny.gov
+NY|R|Purely Cannabis Co.|1645 State Route 104|Ontario|14519|data.ny.gov
+NY|R|Leaf Plug|29 N Cascade Dr|Springville|14141|data.ny.gov
+NY|R|Upstate Cbd|1613 Union Street|Schenectady|12309|data.ny.gov
+NY|R|Just Breathe Finger Lakes|2988 US Route 20|Seneca Falls|13148|data.ny.gov
+NY|R|Dank716 LLC (new Ein 92-3339286)|501 Main St|Buffalo|14203|data.ny.gov
+NY|R|Dankley Canna|21917 Hillside Ave|Queens Village|11427|data.ny.gov
+NY|R|Dansville Dispensary Corporation|9483 Foster Wheeler Rd|Dansville|14437|data.ny.gov
+NY|R|Dark Horse|15 Centre St|Albany|12207|data.ny.gov
+NY|R|Holy Smokes|309 S Main St|Elmira|14904|data.ny.gov
+NY|R|Soulmate|237 Dekalb Ave|Brooklyn|11205|data.ny.gov
+NY|R|Demarino's, LLC|110 Jersey Ave|Port Jervis|12771|data.ny.gov
+NY|R|Sacred Bloom|1308 Vestal Pky E, 1st Floor, Set D|Vestal|13850|data.ny.gov
+NY|R|Devil's Lettuce LLC|650 Orchard Park Rd|West Seneca|14224|data.ny.gov
+NY|R|Diamond Dispensary LLC|455 Graham Ave|Brooklyn|11222|data.ny.gov
+NY|R|Dankley Canna|85 Nassau Street|New York|10038|data.ny.gov
+NY|R|Dispo/bk LLC|588 4th Ave|Brooklyn|11215|data.ny.gov
+NY|R|The Sanctuary Garden Powered By Indoor|2610 Broadway Ave|New York|10025|data.ny.gov
+NY|R|The Garden Club|227 Smith St|Brooklyn|11231|data.ny.gov
+NY|R|The Green Door Dispensary|3748 State Highway 37|Ogdensburg|13669|data.ny.gov
+NY|R|Daisy's Dispensary|6519 Main St Unit B|Westport|12993|data.ny.gov
+NY|R|Freshly Baked Nyc|2375 Arthur Ave|Bronx|10458|data.ny.gov
+NY|R|Freshly Baked Nyc|40 W 55th St|New York|10019|data.ny.gov
+NY|R|Oz Dispensary|956 Jewett Ave|Staten Island|10314|data.ny.gov
+NY|R|Astoria Bud Boutique|3012 Astoria Blvd|Astoria|11102|data.ny.gov
+NY|R|Dosha Farms|76 Main St|Oneonta|13820|data.ny.gov
+NY|R|Down to Earth Canna INC|24815 Union Tpke|Jamaica|11426|data.ny.gov
+NY|R|Dream Daze LLC|5100 Transit Rd|Depew|14043|data.ny.gov
+NY|R|Dtv Enterprises|314 Livingston St|Brooklyn|11217|data.ny.gov
+NY|R|Dune Lilly, LLC|1011 W Genesse St.|Syracuse|13204|data.ny.gov
+NY|R|Dutchess Roots LLC|2615 South Rd|Poughkeepsie|12601|data.ny.gov
+NY|R|Paint Puff N' Peace|2119 Frederick Douglass Blvd|New York|10026|data.ny.gov
+NY|R|Clouditude Dispensary|4034 Hylan Blvd|Staten Island|10308|data.ny.gov
+NY|R|East Leaf Dispensary|203 Main St|East Aurora|14052|data.ny.gov
+NY|R|Dazed|399 Albany Shaker Rd|Loudonville|12211|data.ny.gov
+NY|R|Riverbend Dispensary|531 Warren St|Hudson|12534|data.ny.gov
+NY|R|Canterra|451 Elmwood Ave Ste 105|Buffalo|14222|data.ny.gov
+NY|R|Electric City Cannabis Co, LLC|1354 Lower Broadway|Schenectady|12306|data.ny.gov
+NY|R|Elevated|302 Kings Hwy|Brooklyn|11223|data.ny.gov
+NY|R|Elevated Dreams LLC|190 South Plank Road|Newburgh|12550|data.ny.gov
+NY|R|Flynnstoned Cannabis Company|388 West St|New York|10014|data.ny.gov
+NY|R|Elevate Cannabis|127 S Terrace Ave|Mount Vernon|10550|data.ny.gov
+NY|R|Cannaplanet Ellenville|37 N Main St|Ellenville|12428|data.ny.gov
+NY|R|Empire Plant Services Holdings LLC|900 Broadhollow Road|Farmingdale|11735|data.ny.gov
+NY|R|King of Budz|2200 Walden Ave|Cheektowaga|14225|data.ny.gov
+NY|R|Enflor LLC|3264 85th St|East Elmhurst|11370|data.ny.gov
+NY|R|Joint Venture Cannabis Dispensary|2 Munsell Road|Medford|11763|data.ny.gov
+NY|R|Say Less|3764 E Tremont Ave|Bronx|10465|data.ny.gov
+NY|R|Erie County Cannabis LLC|1727 Genesee St|Buffalo|14211|data.ny.gov
+NY|R|Diamond Tree Dispensary|2700 Erie Blvd E|Syracuse|13224|data.ny.gov
+NY|R|Erudito Cannabis Boutique|120 Union St|Brooklyn|11231|data.ny.gov
+NY|R|Legacy Dispensary|1839 Central Ave|Colonie|12205|data.ny.gov
+NY|R|Euphoria Dispensary of New York, LLC|1582 Pitkin Ave|Brooklyn|11212|data.ny.gov
+NY|R|Evergreen Retail|51 N Main St|Brockport|14420|data.ny.gov
+NY|R|Superbness|110 Broadway|Brooklyn|11249|data.ny.gov
+NY|R|Evexia Cannabis|217 Guideboard Rd|Halfmoon|12065|data.ny.gov
+NY|R|Silver Cannabis Company|10 Executive Park Dr|Albany|12203|data.ny.gov
+NY|R|Reef|2532 Route 9N|Greenfield Center|12833|data.ny.gov
+NY|R|Excite Unlimited LLC|4441 Broadway|New York|10040|data.ny.gov
+NY|R|Exotic Farms LLC|203 Main St|Brockport|14420|data.ny.gov
+NY|R|Exotic Kingdom Cannabis Dispensary, LLC|151 Hoosick Street|Troy|12180|data.ny.gov
+NY|R|Bad Maryjane|799 Lexington Ave|New York|10065|data.ny.gov
+NY|R|Fall Leaves Please LLC|144 Eastern Blvd Ste 11|Watertown|13601|data.ny.gov
+NY|R|Farmers Choice Dispensary 2 LLC|1 Old Route 299|New Paltz|12561|data.ny.gov
+NY|R|Fire Escape|103 Avenue A|New York|10009|data.ny.gov
+NY|R|Fireleaf, LLC|2102 Ralph Ave|Brooklyn|11234|data.ny.gov
+NY|R|Oc Dispensary|769 Franklin Ave|Brooklyn|11238|data.ny.gov
+NY|R|Dazed|33 Union Sq W|New York|10003|data.ny.gov
+NY|R|Flower City Dispensary Inc.|8047-8053 Pittsford-victor Road|Victor|14564|data.ny.gov
+NY|R|Weedndeed|900 Niagara Falls Blvd|Buffalo|14223|data.ny.gov
+NY|R|Flower Power Dispensers|22 W 66th St|New York|10023|data.ny.gov
+NY|R|Good Life Collective Fingerlakes|230 S Main St|Canandaigua|14424|data.ny.gov
+NY|R|Flynnstoned|219 Walton St|Syracuse|13202|data.ny.gov
+NY|R|Flynnstoned Cannabis Company|683 State Fair Blvd.|Syracuse|13209|data.ny.gov
+NY|R|Forage Dispensaries, LLC|734 Ny-32a|Palenville|12414|data.ny.gov
+NY|R|Frass Box Cannabis LLC|3633 Kingsbridge Ave|Bronx|10463|data.ny.gov
+NY|R|The Mellow Moose|2192 Saranac Ave|Lake Placid|12946|data.ny.gov
+NY|R|Free Thinkers LLC|2 Coenties Slip|New York|10004|data.ny.gov
+NY|R|Mister Greens|81 Wolf Rd|Colonie|12205|data.ny.gov
+NY|R|Fumi Dispensary LLC|217-12 Hempstead Ave|Queens Village|11429|data.ny.gov
+NY|R|Gaia Operations LLC|10412 Lefferts Blvd|South Richmond Hill|11419|data.ny.gov
+NY|R|Green Flower Wellness|8508 Pitkin Ave|Ozone Park|11417|data.ny.gov
+NY|R|Garden Bliss LLC|1031 Southern Blvd|Bronx|10459|data.ny.gov
+NY|R|Dryden Dispensary|2207 Dryden Rd|Dryden|13053|data.ny.gov
+NY|R|Georgia Heights, LLC|755 Forest Ave|Staten Island|10310|data.ny.gov
+NY|R|Canna Blooms|4535 Vestal Rd.|Vestal|13850|data.ny.gov
+NY|R|The Travel Agency Downtown Brooklyn|118 Flatbush Ave|Brooklyn|11217|data.ny.gov
+NY|R|The Village Green Dispensary|New Hartford Shopping Ctr|New Hartford|13413|data.ny.gov
+NY|R|Goldleaf Cannabis|235 Fairview Ave|Hudson|12534|data.ny.gov
+NY|R|High Tide|1829 Como Park Blvd|Lancaster|14086|data.ny.gov
+NY|R|Good Grades LLC|16203 Jamaica Ave|Jamaica|11432|data.ny.gov
+NY|R|Good Vibes Nyc, INC|418A E Sandford Blvd|Mount Vernon|10550|data.ny.gov
+NY|R|Gotham Buds LLC|248 W 125th St|New York|10027|data.ny.gov
+NY|R|Gotham Bowery|3 E 3rd St|New York|10003|data.ny.gov
+NY|R|Terp Bros|135-26 Crossbay Blvd|Ozone Park|11417|data.ny.gov
+NY|R|Good Company|2273A Broadway|New York|10024|data.ny.gov
+NY|R|Fishkill Cannabis|814 Route 52|Fishkill|12524|data.ny.gov
+NY|R|Green Apple Distribution Ltd.|572 Manhattan Ave|Brooklyn|11222|data.ny.gov
+NY|R|Casa Verde Dispensary|15 Campbell Ave # 2|Troy|12180|data.ny.gov
+NY|R|Green Comfort Inc.|999 S Clinton Ave|Rochester|14620|data.ny.gov
+NY|R|Gaslight Dispensary|465 Forest Ave|Staten Island|10301|data.ny.gov
+NY|R|Flower Power Maspeth|7110 Grand Ave|Maspeth|11378|data.ny.gov
+NY|R|Greenery Spot LLC|246 Main St|Johnson City|13790|data.ny.gov
+NY|R|Green Flower Wellness 5 LLC|270-01 Hillside Ave|Glen Oaks|11004|data.ny.gov
+NY|R|Terminal 420|247-14 South Conduit Avenue|Rosedale|11422|data.ny.gov
+NY|R|Emerald Dispensary|1190 Lexington Ave|New York|10028|data.ny.gov
+NY|R|Cannavita|30-30 Steinway St|Astoria|11103|data.ny.gov
+NY|R|Flynnstoned Cannabis Company|714 W Ridge Rd|Rochester|14615|data.ny.gov
+NY|R|Weed King|2121 Niagarafall Blvd|Amherst|14215|data.ny.gov
+NY|R|Green Leaf Wellness Co. LLC|971 Albany Shaker Road|Colonie|12110|data.ny.gov
+NY|R|Green Philosophy 716 Inc.|101 Slade Ave|West Seneca|14224|data.ny.gov
+NY|R|Quality Control Dispensary Staten Island|1172 Victory Blvd # 4|Staten Island|10301|data.ny.gov
+NY|R|Green Rise Inc.|599 10th Ave|New York|10036|data.ny.gov
+NY|R|Green Room Dispensary LLC|2257 Emmons Ave|Brooklyn|11235|data.ny.gov
+NY|R|Culture Cannabis Company|90 E Market St Unit 101|Corning|14830|data.ny.gov
+NY|R|Greens Greenery|54 State Highway 357|Unadilla|13849|data.ny.gov
+NY|R|Greensite Alternative Solutions INC|48 W Fulton St|Gloversville|12078|data.ny.gov
+NY|R|Hibernica|3220 Westchester Ave|Bronx|10461|data.ny.gov
+NY|R|The Flowery|35 Route 9W|Haverstraw|10927|data.ny.gov
+NY|R|Green Witch Dispensary LLC|1156 Route 29|Greenwich|12834|data.ny.gov
+NY|R|Jungle Kingdom Flower Co.|1055 Flushing Ave|Brooklyn|11237|data.ny.gov
+NY|R|Grow Together|2370 Coney Island Ave|Brooklyn|11223|data.ny.gov
+NY|R|House of Za|3118 Main St|Buffalo|14214|data.ny.gov
+NY|R|Guardian Wellness LLC|2500 Arthur Ave|Bronx|10458|data.ny.gov
+NY|R|Sesh Nyc|4219 Webster Ave|Bronx|10470|data.ny.gov
+NY|R|Hand in Bush LLC|834 Dekalb Ave|Brooklyn|11221|data.ny.gov
+NY|R|The Flowery|101 E 10th St|New York|10003|data.ny.gov
+NY|R|Happy Buds Brooklyn|225 Malcolm X Blvd|Brooklyn|11221|data.ny.gov
+NY|R|Happy Days Dispensary Inc.|105 Route 109|Farmingdale|11735|data.ny.gov
+NY|R|Happy Dayz Cannabis Dispensary|74 Lake Ave|Rochester|14608|data.ny.gov
+NY|R|Happy Tree LLC|99 Route 17K Ste 2|Newburgh|12550|data.ny.gov
+NY|R|Cannacabana|1164 New York Route 29|Saratoga|12871|data.ny.gov
+NY|R|Healthy Choice Seaview LLC|3858 Broadway|New York|10032|data.ny.gov
+NY|R|Easy Jay's Cannabis|279 East Main St|Port Jervis|12771|data.ny.gov
+NY|R|Herbal I.q.|6300 Transit Rd|Depew|14043|data.ny.gov
+NY|R|Herbalwai LLC|6970 Transit Rd|Amherst|14221|data.ny.gov
+NY|R|Zenzest Cannabis Dispensary|272-06 Union Turnpike|New Hyde Park|11040|data.ny.gov
+NY|R|Herb-z|109 E Taft Rd|North Syracuse|13212|data.ny.gov
+NY|R|High Frequency|96 Columbia St|Rensselaer|12144|data.ny.gov
+NY|R|High City Cannabis LLC|2235 31st St|Astoria|11105|data.ny.gov
+NY|R|High Class Convenience Corporation|2101 Mott Ave|Far Rockaway|11691|data.ny.gov
+NY|R|High End New York|545 Clinton Ave S|Rochester|14620|data.ny.gov
+NY|R|Highland Botanicals|501 Route 9W|Piermont|10968|data.ny.gov
+NY|R|Highlife Health, LLC|19 Huguenot St|New Rochelle|10801|data.ny.gov
+NY|R|High of Brooklyn LLC|64 Henry St|Brooklyn|11201|data.ny.gov
+NY|R|High Peaks Canna Inc.|137 Maple Ave|Saratoga Springs|12866|data.ny.gov
+NY|R|High Points Dispensary|811 Canandaigua Rd|Geneva|14456|data.ny.gov
+NY|R|The Hamptons Collective|257 County Road 39A|Southampton|11968|data.ny.gov
+NY|R|High Society Dispensary LLC|345 Main St Ste 2|Hudson Falls|12839|data.ny.gov
+NY|R|Hold Up Roll Up, LLC|196 Washington Ave|Albany|12210|data.ny.gov
+NY|R|Hoosick Dispensary|514 Congress St|Troy|12180|data.ny.gov
+NY|R|Hornbill Inc.|224 1st Ave|New York|10009|data.ny.gov
+NY|R|Housing Works Cannabis, LLC|750 Broadway|New York|10003|data.ny.gov
+NY|R|Hudson Park Agency LLC|14407 243rd St|Rosedale|11422|data.ny.gov
+NY|R|Hudson Strands|1839 South Rd|Wappingers Falls|12590|data.ny.gov
+NY|R|420 Bliss|740 Hoosick Rd|Troy|12180|data.ny.gov
+NY|R|The High Life|1300 Wellwood Ave|West Babylon|11704|data.ny.gov
+NY|R|I Bud You Ny, INC|898 Gerard Ave|Bronx|10452|data.ny.gov
+NY|R|Lease From Me|2668 Coney Island Ave|Brooklyn|11223|data.ny.gov
+NY|R|Indoor Treez Corp.|584 8th Ave|New York|10018|data.ny.gov
+NY|R|Inside the Park Dispo LLC|135-137 Marshall St|Syracuse|13210|data.ny.gov
+NY|R|Wee4justice 3|48 35 41 Street|Sunnyside|11104|data.ny.gov
+NY|R|House of Strains II|133-36 Whitestone Expressway|Flushing|11354|data.ny.gov
+NY|R|The Plant|2595 Central Park Ave|Yonkers|10710|data.ny.gov
+NY|R|Jfk Cannabis INC|17501 Rockaway Blvd|Jamaica|11434|data.ny.gov
+NY|R|Cannabis Huts|165 S Plank Rd|Newburgh|12550|data.ny.gov
+NY|R|Joe's Buds, LLC|4658 Onondaga Blvd|Syracuse|13219|data.ny.gov
+NY|R|Dispensary Near Me By Liberty Buds|24502 Horace Harding Expy|Little Neck|11362|data.ny.gov
+NY|R|Happy Alta|6633 Fresh Pond Rd|Ridgewood|11385|data.ny.gov
+NY|R|Jungle Kingdom Flower Company LLC|515 Nostrand Ave|Brooklyn|11216|data.ny.gov
+NY|R|Juniper Ny LLC|229 Avenue B|New York|10009|data.ny.gov
+NY|R|Jupter Cafe|172 N Union St|Olean|14760|data.ny.gov
+NY|R|Just A Little Higher LLC|59 Vandenburgh Ave|Troy|12180|data.ny.gov
+NY|R|Verdi Park Slope|360 7th Ave|Brooklyn|11215|data.ny.gov
+NY|R|Puff Theory Cannabis|221 Oriskany St E|Utica|13501|data.ny.gov
+NY|R|Kaur Consulting LLC|1871 Old Country Rd|Riverhead|11901|data.ny.gov
+NY|R|Kbat Enterprises Inc.|1077 Atlantic Ave|Brooklyn|11238|data.ny.gov
+NY|R|The Cannabis Reserve|1307 North Ave|New Rochelle|10804|data.ny.gov
+NY|R|Leaf Plug|3341 Sheridan Dr|Amherst|14226|data.ny.gov
+NY|R|Kiki Buddz Corp.|50-12 72nd Street|Woodside|11377|data.ny.gov
+NY|R|Kings House of Fire|3006 E Main St|Cortlandt Manor|10567|data.ny.gov
+NY|R|Kingston Cannabis LLC|728 Broadway|Kingston|12401|data.ny.gov
+NY|R|Cannaplanet Kingston|1221 Ulster Ave|Kingston|12401|data.ny.gov
+NY|R|Just A Little Higher Fishkill|982 Main St Ste 5|Fishkill|12524|data.ny.gov
+NY|R|Terp Bros|3610 Ditmars Blvd|Astoria|11105|data.ny.gov
+NY|R|Kushklub Ny LLC|186 Orchard St|New York|10002|data.ny.gov
+NY|R|Kushmart|1413 Kings Hwy|Brooklyn|11229|data.ny.gov
+NY|R|Ava Flower Co|1280 1st Ave|New York|10065|data.ny.gov
+NY|R|Elevation Headquarters|701 8th Ave|New York|10036|data.ny.gov
+NY|R|Stash House|53 West Fordham Rd.|Bronx|10468|data.ny.gov
+NY|R|Lake Goat LLC|41-43 Genesee St|Auburn|13021|data.ny.gov
+NY|R|Lakehouse Cannabis, LLC|156 Clinton Ave|Cortland|13045|data.ny.gov
+NY|R|Late Bloomers Nyc LLC|57-01 Myrtle Avenue|Ridgewood|11385|data.ny.gov
+NY|R|Leaffield, LLC|7101 Packard Rd|Niagara|14304|data.ny.gov
+NY|R|Leafy Nyc II LLC|245 W 14th St|New York|10011|data.ny.gov
+NY|R|Leafy Wonders|956 S 1st St|Fulton|13069|data.ny.gov
+NY|R|Legacy Lifestyle Cannabis LLC|5901 Church Ave|Brooklyn|11203|data.ny.gov
+NY|R|Nyc Bud Midtown|405 W 39th St|New York|10018|data.ny.gov
+NY|R|Liberty Ny Cannabis, LLC|187 Mill St|Liberty|12754|data.ny.gov
+NY|R|Flynnstoned Cannabis Company|125 State St|Rochester|14614|data.ny.gov
+NY|R|Haze and Harvest|6740 State Route 31 E|Newark|14513|data.ny.gov
+NY|R|Housing Works Cannabis Co.|846 Avenue of the Americas|New York|10001|data.ny.gov
+NY|R|High Road|185-24 Horace Harding Expressway|Fresh Meadows|11365|data.ny.gov
+NY|R|Loud House INC|5817 Rome Taberg Rd Ste 1|Rome|13440|data.ny.gov
+NY|R|Loudpack Exotics|6606 Kinne Rd|Syracuse|13214|data.ny.gov
+NY|R|Love Nug, LLC|3176 Niagara Falls Blvd|North Tonawanda|14120|data.ny.gov
+NY|R|High Dankery|7815 3rd Ave|Brooklyn|11209|data.ny.gov
+NY|R|Lucky Green Ladies|365 S Wall St|Kingston|12401|data.ny.gov
+NY|R|Bronx Joint|925 Hunts Point Ave|Bronx|10459|data.ny.gov
+NY|R|Flynnstoned Cannabis Company|820 2nd Ave|New York|10017|data.ny.gov
+NY|R|Renaissant Nyc|4007 Queens Blvd # A|Sunnyside|11104|data.ny.gov
+NY|R|Luxus Botanica|8234 Turin Rd Ste 1|Rome|13440|data.ny.gov
+NY|R|Good Life Collective|155 Monroe Ave|Rochester|14607|data.ny.gov
+NY|R|Tru Cannabis|256 Manhattan Ave|New York|10026|data.ny.gov
+NY|R|Mammoth Cannabis|212 Ohio St|Buffalo|14204|data.ny.gov
+NY|R|Zenzo|1900 Empire Blvd|Rochester|14580|data.ny.gov
+NY|R|Society of the Seven Sages|656 South Ave|Rochester|14620|data.ny.gov
+NY|R|Meadow Flower LLC|7621 Oswego Rd.|Liverpool|13090|data.ny.gov
+NY|R|Green Genius Nyc|214 3rd Ave|New York|10003|data.ny.gov
+NY|R|Mello Tymes LLC|1597 Saint Nicholas Ave|New York|10040|data.ny.gov
+NY|R|The Cannabis Store|1936 S Park Ave|Buffalo|14220|data.ny.gov
+NY|R|Midnight Moon Corp|1536 Amsterdam Ave|New York|10031|data.ny.gov
+NY|R|Mighty Lucky Inc.|259 Bowery|New York|10002|data.ny.gov
+NY|R|Hudson & Main Cannabis Company|3873 Main St|Warrensburg|12885|data.ny.gov
+NY|R|Mill Lane Provisions, LLC|102 State St|Schenectady|12305|data.ny.gov
+NY|R|Not Applicable at the Moment|400 Jefferson Rd, Ste 2|Rochester|14623|data.ny.gov
+NY|R|Rezidue|723 11th Ave|New York|10019|data.ny.gov
+NY|R|Mj Dispensary LLC|900 Jefferson Rd Ste 902|Rochester|14623|data.ny.gov
+NY|R|Leafy Peaks|27B Saratoga Ave|Waterford|12188|data.ny.gov
+NY|R|M & M Neighborhood Convenience Inc.|246-01 Jamaica Ave|Bellerose|11426|data.ny.gov
+NY|R|Cannaplanet Monticello|73 Pleasant St|Monticello|12701|data.ny.gov
+NY|R|High Rollers Cannabis|909 State Route 9, Suite #3|Queensbury|12804|data.ny.gov
+NY|R|Woodstock Oasis|187 Kingston Ave|Wurstboro|12790|data.ny.gov
+NY|R|Munchie's Dispensary Ny LLC|8701 Rockaway Beach Blvd|Rockaway Beach|11693|data.ny.gov
+NY|R|My Bud 420 Inc.|1798 E Tremont Ave|Bronx|10460|data.ny.gov
+NY|R|Mzdz Corp|875 Neptune Ave|Brooklyn|11224|data.ny.gov
+NY|R|Native Haze Cannabis Co. LLC|1503 Canandaigua Rd, Suite 3B & 3C|Macedon|14502|data.ny.gov
+NY|R|Natural Leaf Inc.|9848 Queens Blvd|Rego Park|11374|data.ny.gov
+NY|R|Elevate Soho Cannabis|481 Broadway|New York|10013|data.ny.gov
+NY|R|The Firehaus Ny|7479 US Highway 11|Potsdam|13676|data.ny.gov
+NY|R|Weed Mart By New Metro|22150 Horace Harding Expy|Bayside|11364|data.ny.gov
+NY|R|Nycce|24809 Jericho Tpke|Bellerose|11426|data.ny.gov
+NY|R|Tetra|2152 3rd Ave|New York|10035|data.ny.gov
+NY|R|Nextgen Endeavors, LLC|51 Main St|Canton|13617|data.ny.gov
+NY|R|Catskill Mountain High|308 Plaza Rd|Kingston|12401|data.ny.gov
+NY|R|Nickel City Green, LLC|2981 Delaware Ave|Kenmore|14217|data.ny.gov
+NY|R|Mindset Cannabis Shop|51 Main St|Tarrytown|10591|data.ny.gov
+NY|R|Nirvana Springs, LLC|17936 Hillside Ave|Jamaica|11432|data.ny.gov
+NY|R|The Vault|1151 Hylan Blvd|Staten Island|10305|data.ny.gov
+NY|R|Exit 31 Exotic|255 Genesee St|Utica|13501|data.ny.gov
+NY|R|Northern Lights Ny|90 Broadway Spc 8|Menands|12204|data.ny.gov
+NY|R|Nnc 2 LLC|496 Broadway|Newburgh|12550|data.ny.gov
+NY|R|Mj Dispensary|201 W Main St|Honeoye Falls|14472|data.ny.gov
+NY|R|No Name Cannabis Company, LLC|137 4th St|Troy|12180|data.ny.gov
+NY|R|Elevate Adk|622 Lake Flower Ave.|Saranac Lake|12983|data.ny.gov
+NY|R|The Shady Grove Dispensary|3047 W Henrietta Rd|Rochester|14623|data.ny.gov
+NY|R|Kushmart|5211 Broadway St Ste 300|Lancaster|14086|data.ny.gov
+NY|R|Mr Good Vybz|25 N Pearl St|Albany|12207|data.ny.gov
+NY|R|Ripe Cannabis (assumed Name Id #: 7224450)|245 Broadway, Suite 4|Schenectady|12305|data.ny.gov
+NY|R|Nsh LLC|2280 Flatbush Ave|Brooklyn|11234|data.ny.gov
+NY|R|Ntnr Dispensary LLC|332 Broad St|Waverly|14892|data.ny.gov
+NY|R|Nube Nyc LLC|3551 Boston Rd|Bronx|10469|data.ny.gov
+NY|R|Nucleus Dispensary Inc.|1819 2nd Ave|New York|10128|data.ny.gov
+NY|R|Nughub Ny LLC|1350 Forest Ave|Staten Island|10302|data.ny.gov
+NY|R|Nuna Harvest LLC|696 Locust St|Mount Vernon|10552|data.ny.gov
+NY|R|Cannabees|6401 Grand Ave|Maspeth|11378|data.ny.gov
+NY|R|Ny Cannabis Dispensary LLC|343 N Comrie Ave|Johnstown|12095|data.ny.gov
+NY|R|Society House|2441 Flatbush Ave|Brooklyn|11234|data.ny.gov
+NY|R|Skalz Cannabis Co.|2520 Vestal Parkway, East Suite 2|Vestal|13850|data.ny.gov
+NY|R|Ny Elite Cannabis|4215 Bell Blvd|Bayside|11361|data.ny.gov
+NY|R|Ny Flos LLC|45 Aqueduct Rd|White Plains|10606|data.ny.gov
+NY|R|Ny Flower Depot LLC|4245 Lakeville Rd|Geneseo|14454|data.ny.gov
+NY|R|Emerald Dispensary Carroll Gardens|548 Court St|Brooklyn|11231|data.ny.gov
+NY|R|Herbwell|372 E Fordham Rd|Bronx|10458|data.ny.gov
+NY|R|Ny Retail 4 Inc.|435 5th Ave|New York|10016|data.ny.gov
+NY|R|Herbwell|519 Madison Ave|New York|10022|data.ny.gov
+NY|R|Mango Cannabis|3553 West Henrietta Road|Henrietta|14623|data.ny.gov
+NY|R|Peek Buds|1719 Main St|Peekskill|10566|data.ny.gov
+NY|R|Silk Road Nyc|16630 Jamaica Ave|Jamaica|11432|data.ny.gov
+NY|R|Mills Cannabis|4790 Commercial Dr|New Hartford|13413|data.ny.gov
+NY|R|Oet Inc.|733 Flatbush Ave|Brooklyn|11226|data.ny.gov
+NY|R|Official Jjm Inc.|262 Middle Island Rd|Medford|11763|data.ny.gov
+NY|R|Otec|1155 Liberty Ave|Brooklyn|11208|data.ny.gov
+NY|R|Kushmart|147 Route 9W|Haverstraw|10927|data.ny.gov
+NY|R|Just Breathe Syracuse|185 W Seneca St|Manlius|13104|data.ny.gov
+NY|R|Island Vibes Cannabis Dispensary|201 Northline Rd|Ballston Spa|12020|data.ny.gov
+NY|R|Weedly Nyc|9 Newkirk Plz|Brooklyn|11226|data.ny.gov
+NY|R|Just Breathe|75 Court St|Binghamton|13901|data.ny.gov
+NY|R|Ganja Garden|11907 Jamaica Ave|Richmond Hill|11418|data.ny.gov
+NY|R|Orange County Cannabis Co|1308 Dolsontown Rd Suite 3 & 4|Waywayanda|10940|data.ny.gov
+NY|R|Organic Blooms LLC|2971 Route 426|Findley Lake|14736|data.ny.gov
+NY|R|G Spot Nyc|977 2nd Ave|New York|10022|data.ny.gov
+NY|R|Hii|9206 3rd Ave|Brooklyn|11209|data.ny.gov
+NY|R|Paradise Cannabis LLC|1557 Fulton St|Brooklyn|11216|data.ny.gov
+NY|R|Satisfied Mind|31 Webster St|North Tonawanda|14120|data.ny.gov
+NY|R|Lifted|320 N Main St|Jamestown|14701|data.ny.gov
+NY|R|Piffords INC|500 Highland Ave|Peekskill|10566|data.ny.gov
+NY|R|Buzz Wny|34 Scott St|Jamestown|14701|data.ny.gov
+NY|R|Nicklz|797 8th Ave|New York|10019|data.ny.gov
+NY|R|Herbal Woodstock|17 Tinker St|Woodstock|12498|data.ny.gov
+NY|R|Platinum Leaf LLC|196 Rock Hill Dr|Rock Hill|12775|data.ny.gov
+NY|R|P. Nuggs LLC|236 Meehan Rd, Suite 1|Malone|12953|data.ny.gov
+NY|R|Polanco Brothers Corp|12 E 42nd St|New York|10017|data.ny.gov
+NY|R|Mj Dispensary|649 Park Ave|Rochester|14607|data.ny.gov
+NY|R|State of Mind Dispensary|351 Southern Blvd|Albany|12209|data.ny.gov
+NY|R|Canna Blooms|16220 Northern Blvd|Flushing|11358|data.ny.gov
+NY|R|Premier Earth Corp.|1297 Hertel Ave|Buffalo|14216|data.ny.gov
+NY|R|Prime Time Cannabis|856 Knickerbocker Avenue|Brooklyn|11207|data.ny.gov
+NY|R|Psuw LLC|28 Sawgrass Dr|Bellport|11713|data.ny.gov
+NY|R|Pure Blossoms LLC|716 Amsterdam Ave|New York|10025|data.ny.gov
+NY|R|Pure Wellness Dispensary LLC|360 W Ridge Rd|Rochester|14615|data.ny.gov
+NY|R|Puro Vita Enterprises Inc.|288 Flushing Ave|Brooklyn|11205|data.ny.gov
+NY|R|Purple Buds, Inc.|7520 Roosevelt Ave|Jackson Heights|11372|data.ny.gov
+NY|R|Happy Times Cannabis Co.|1399 Hylan Blvd|Staten Island|10305|data.ny.gov
+NY|R|Quality Roots, LLC|330 Tompkins Ave|Brooklyn|11216|data.ny.gov
+NY|R|Qube|1412 Broadway|New York|10018|data.ny.gov
+NY|R|Ragtime Newstand and Lotto, Inc.|15748 Crossbay Blvd|Howard Beach|11414|data.ny.gov
+NY|R|Ramon Reyes LLC|453 Fulton St|Brooklyn|11201|data.ny.gov
+NY|R|Raven's Joint|4106 State Route 31 Ste 903|Clay|13041|data.ny.gov
+NY|R|The Haze|364 Broadway|Newburgh|12550|data.ny.gov
+NY|R|Liquid Monkey|177 Fluvanna Ave|Jamestown|14701|data.ny.gov
+NY|R|Rkws, LLC|577 Forest Ave|Buffalo|14222|data.ny.gov
+NY|R|Flynnstoned Cannabis Company|1143 Upper Front St|Binghamton|13905|data.ny.gov
+NY|R|Dagmar Cannabis|412 W Broadway|New York|10012|data.ny.gov
+NY|R|Robinson's Dispensary|106 Everett Rd|Albany|12205|data.ny.gov
+NY|R|Flower Shak|114-19 Rockaway Beach Blvd|Rockaway Park|11694|data.ny.gov
+NY|R|All Good Cannabis Dispensary|3405 Avenue H|Brooklyn|11210|data.ny.gov
+NY|R|Good Daze Dispensary|25306 Northern Blvd|Little Neck|11362|data.ny.gov
+NY|R|Esh|90-67 Sutphin Blvd.|Jamaica|11435|data.ny.gov
+NY|R|Esh|245-02 Merrick Blvd|Rosedale|11422|data.ny.gov
+NY|R|Royal Blend Dispensary LLC|2223 State Route 32|Kingston|12401|data.ny.gov
+NY|R|Royal Buds LLC|5 Washington St|Trumansburg|14886|data.ny.gov
+NY|R|R&r Cannabis LLC|12 Hudson Ave|Glens Falls|12801|data.ny.gov
+NY|R|Rssq Holding LLC|1200 Mamaroneck Ave|White Plains|10605|data.ny.gov
+NY|R|Sage Holdco, Inc.|268 Forest Hill Dr|Kingston|12401|data.ny.gov
+NY|R|Salt City Naturals, LLC|61 N 11th St|Brooklyn|11249|data.ny.gov
+NY|R|The Flowery|3022 Veterans Rd W|Staten Island|10309|data.ny.gov
+NY|R|Green Flower Wellness|214 24 73rd Ave|Oakland Garden|11364|data.ny.gov
+NY|R|Leaf & Fog|2124 Doubleday Ave # 2|Ballston Spa|12020|data.ny.gov
+NY|R|Altocanna|110 Chambers St|New York|10007|data.ny.gov
+NY|R|Green Bar|471 Mclean Ave|Yonkers|10705|data.ny.gov
+NY|R|Hold Up Roll Up Brooklyn|765 Washington Ave|Brooklyn|11238|data.ny.gov
+NY|R|Seaweed Rbny|7313 Beach Channel Dr|Arverne|11692|data.ny.gov
+NY|R|Secret Garden 716|1363 Delaware Ave|Buffalo|14209|data.ny.gov
+NY|R|Seneca Cannabis|662 Seneca Ave|Ridgewood|11385|data.ny.gov
+NY|R|Bloom Cannabis Dispensary|242 Lake Street Plz|Penn Yan|14527|data.ny.gov
+NY|R|Serenity Greens LLC|2245 South Rd|Poughkeepsie|12601|data.ny.gov
+NY|R|Sessco Corp.|115 Main St|East Rochester|14445|data.ny.gov
+NY|R|Celestial Herbs|3430 Boston Rd|Bronx|10467|data.ny.gov
+NY|R|Peace of Woodstock|406 Middle Country Rd|Coram|11727|data.ny.gov
+NY|R|Ny Cannabis Co|381 5th Ave|New York|10016|data.ny.gov
+NY|R|Sky High Club LLC|129 Avenue C|New York|10009|data.ny.gov
+NY|R|Studio57ny|570 -574 Midland Ave|Staten Island|10306|data.ny.gov
+NY|R|Pryzm|15 Avenue B|New York|10009|data.ny.gov
+NY|R|Smacked LLC|144 Bleecker St|New York|10012|data.ny.gov
+NY|R|Canna Blooms|2400 N Ocean Ave|Farmingville|11738|data.ny.gov
+NY|R|The Flowery|70 Canal St|New York|10002|data.ny.gov
+NY|R|Purple Plains|32 Westchester Ave|Pound Ridge|10576|data.ny.gov
+NY|R|Smokey Paradise LLC|574 Columbia Tpke|East Greenbush|12061|data.ny.gov
+NY|R|Smoking Scholars LLC|784 Allerton Ave|Bronx|10467|data.ny.gov
+NY|R|The Highend Dispensary|1410 Central Ave|Colonie|12205|data.ny.gov
+NY|R|The Cannabis Place|74-03 Metropolitan Avenue|Middle Village|11379|data.ny.gov
+NY|R|Forest Chills|71-19 Austin St|Forest Hills|11375|data.ny.gov
+NY|R|Solo Greenery|439 Court St|Binghamton|13904|data.ny.gov
+NY|R|Verdi|158 W 23rd St|New York|10011|data.ny.gov
+NY|R|Soulful Matter LLC|365B North Ave|New Rochelle|10801|data.ny.gov
+NY|R|Southern Tier Cannabis Inc.|30 N Main St|Alfred|14802|data.ny.gov
+NY|R|Spa City Cannabis LLC|75 Weibel Ave|Saratoga Springs|12866|data.ny.gov
+NY|R|Sparkboro INC|704 W 177th St|New York|10033|data.ny.gov
+NY|R|Third Rock Cannabis|131-135 Saratoga Avenue|South Glens Falls|12803|data.ny.gov
+NY|R|Cannafamily Dispensary|102-15 159th Road|Howard Beach|11414|data.ny.gov
+NY|R|Stage One Cannabis LLC|810C Broadway|Rensselaer|12144|data.ny.gov
+NY|R|Star Life Retail Group LLC|1 Hall Ave|White Plains|10603|data.ny.gov
+NY|R|State of Mind Dispensary, LLC|521 Troy Schenectady Rd|Latham|12110|data.ny.gov
+NY|R|Statis Ny Holdings LLC|111 Fulton St|New York|10038|data.ny.gov
+NY|R|The Chronic Dispensary|1284 Central Ave|Albany|12205|data.ny.gov
+NY|R|Nice Yield Stores|1050 Jackson Ave|Long Island City|11101|data.ny.gov
+NY|R|Bx Buddiez|2935 3rd Ave|Bronx|10455|data.ny.gov
+NY|R|Strains for Life Powered By Indoor Treez|3543 Broadway # 3547|New York|10031|data.ny.gov
+NY|R|Strain Stars|1815 Broadhollow Rd|Farmingdale|11735|data.ny.gov
+NY|R|Strong Strains|19 Technology Dr|East Setauket|11733|data.ny.gov
+NY|R|Conbud|2412 3rd Ave|Bronx|10454|data.ny.gov
+NY|R|Sunflower Dispensary|377 Metropolitan Ave|Brooklyn|11211|data.ny.gov
+NY|R|Superfly Dispensary LLC|57 W 86th St|New York|10024|data.ny.gov
+NY|R|Twenty8gramz|2201 Avenue U|Brooklyn|11229|data.ny.gov
+NY|R|Swan Lake Equity LLC|2195 Broadway|New York|10024|data.ny.gov
+NY|R|The Travel Agency Soho|598 Broadway|New York|10012|data.ny.gov
+NY|R|Erbquest|52 W 27th St|New York|10001|data.ny.gov
+NY|R|Stoops Nyc|182 5th Ave|New York|10010|data.ny.gov
+NY|R|Sofaclub Cannabis|127 E 56th St|New York|10022|data.ny.gov
+NY|R|The Emerald Dispensary|85 Suydam St|Brooklyn|11221|data.ny.gov
+NY|R|Terrapin Greens|587 5th Ave|New York|10017|data.ny.gov
+NY|R|The Bontemps Firm Retail, LLC|232 Allen St|Buffalo|14201|data.ny.gov
+NY|R|Sunset Cannabis Club|512 55th St|Brooklyn|11220|data.ny.gov
+NY|R|Maison Canal|386 Canal St|New York|10013|data.ny.gov
+NY|R|The Cannabis Vault LLC|2234 Seneca St|Buffalo|14210|data.ny.gov
+NY|R|The Canna Guy LLC|411 Us-11|Central Square|13036|data.ny.gov
+NY|R|The Chosen Pot|6669 West Main Road|Lima|14485|data.ny.gov
+NY|R|The Coughie Shop Limited Liability Company|12044 E Main Street|Wolcott|14590|data.ny.gov
+NY|R|Union Square Travel Agency: A Cannabis Store|835 Broadway|New York|10003|data.ny.gov
+NY|R|The Goodie Bag, LLC|260 Clemens Center Pkwy|Elmira|14901|data.ny.gov
+NY|R|The Green Hut, LLC|12187 State Route 9W|West Coxsackie|12192|data.ny.gov
+NY|R|The Herbal Care Thc LLC|1412 Lexington Ave|New York|10128|data.ny.gov
+NY|R|The Herb Cave, LLC|519 State Route 3|Plattsburgh|12901|data.ny.gov
+NY|R|The Hibrary 695 INC|695 5th Ave|Brooklyn|11215|data.ny.gov
+NY|R|The Higher Co.|123 E Willow St|Syracuse|13202|data.ny.gov
+NY|R|Capital District Cannabis and Wellness|1508 Us-9|Clifton Park|12065|data.ny.gov
+NY|R|The Highline|45 Main St|Hastings on Hudson|10706|data.ny.gov
+NY|R|The Hootch LLC|1662 First Avenue|New York|10028|data.ny.gov
+NY|R|The Kokoro Way, LLC|2454 Elmwood Ave|Kenmore|14217|data.ny.gov
+NY|R|Treehouse Cannabis|28 Route 59|Nyack|10960|data.ny.gov
+NY|R|The Phinest Buds LLC|576 Dick Rd, Suite 10A|Depew|14043|data.ny.gov
+NY|R|The Smoking Buffalo LLC|2540 George Urban Blvd|Depew|14043|data.ny.gov
+NY|R|The Sophisticated Stoner|1601 Avenue U|Brooklyn|11229|data.ny.gov
+NY|R|The Weed Shoppe Inc.|4906 Arthur Kill Road|Staten Island|10309|data.ny.gov
+NY|R|The Weed Spot LLC|501 State St|Schenectady|12305|data.ny.gov
+NY|R|Northern Lights Whitehall|132 Broadway|Whitehall|12887|data.ny.gov
+NY|R|Tiki Leaves LLC|1511 Neptune Avenue|Brooklyn|11224|data.ny.gov
+NY|R|Buzzwick Uptown|4930 Broadway|New York|10034|data.ny.gov
+NY|R|Tj's Cannabis Corp.|4205 Long Branch Rd Ste 5|Liverpool|13090|data.ny.gov
+NY|R|Toastree LLC|1584 York Ave|New York|10028|data.ny.gov
+NY|R|Token Retail INC|9229 Queens Blvd|Rego Park|11374|data.ny.gov
+NY|R|Serenity Now Dispensary|1150 University Ave|Rochester|14607|data.ny.gov
+NY|R|The Goat Dispensary|6308 Woodhaven Blvd|Rego Park|11374|data.ny.gov
+NY|R|Hibernica Central Park|111 Central Park North|New York|10026|data.ny.gov
+NY|R|Cannabicity|220 Harborside Dr Ste 111|Schenectady|12305|data.ny.gov
+NY|R|Tree Market Ny LLC|2470 Hamburg Tpke|Lackawanna|14218|data.ny.gov
+NY|R|Trends Dispensaries LLC|2721 44th Dr|Long Island City|11101|data.ny.gov
+NY|R|Silver Cannabis Company|1471 State Route 9|Lake George|12845|data.ny.gov
+NY|R|Twinn Leaf LLC|566 7th Ave|New York|10018|data.ny.gov
+NY|R|Twisted Cannabis Flx|501 Exchange St|Geneva|14456|data.ny.gov
+NY|R|Twisted Cannabis Flx LLC|4123 State Route 96|Manchester|14504|data.ny.gov
+NY|R|Twisted Cannabis Flx LLC|2 E Main St|Bloomfield|14469|data.ny.gov
+NY|R|Twisted Vibration LLC|301 Broadway|Brooklyn|11211|data.ny.gov
+NY|R|Two Buds Dispensary|696 East 241st St|Bronx|10470|data.ny.gov
+NY|R|Two Budz LLC|7723 S Main St|Pine Plains|12567|data.ny.gov
+NY|R|Root 9 Dispensary|1546 Route 9|Wappingers Falls|12590|data.ny.gov
+NY|R|Union Chill Cannabis Ny LLC|34 W Pulteney St|Corning|14830|data.ny.gov
+NY|R|Uplift Royal LLC|1557 Lexington Ave|New York|10029|data.ny.gov
+NY|R|Upscale Cannabis Incorporated|3042B Fenton Ave|The Bronx|10469|data.ny.gov
+NY|R|Upstate Edge, LLC|387 Van Brunt St.|Brooklyn|11231|data.ny.gov
+NY|R|Upstate Exotics|9200 Niagara Falls Blvd|Niagara Falls|14304|data.ny.gov
+NY|R|Upstateny Cannabis, LLC|626 Oriskany Blvd|Yorkville|13495|data.ny.gov
+NY|R|Upstate Pines|7345 S Broadway|Red Hook|12571|data.ny.gov
+NY|R|The Bakery|1099 New Loudon Rd|Cohoes|12047|data.ny.gov
+NY|R|Upstate State Collective LLC|66 Jane St|New York|10014|data.ny.gov
+NY|R|The Bridge A Cannabis Experience|25-15a Broadway|Astoria|11106|data.ny.gov
+NY|R|Urban Herb LLC|440 Niagara Falls Blvd|Tonawanda|14223|data.ny.gov
+NY|R|Urban Weeds LLC|31-35 Steinway St|Astoria|11103|data.ny.gov
+NY|R|Valley Greens Ltd.|939 Central Ave|Peekskill|10566|data.ny.gov
+NY|R|Vaporize, Inc.|12420 Liberty Ave|South Richmond Hill|11419|data.ny.gov
+NY|R|Kushie|10439 Queens Blvd|Forest Hills|11375|data.ny.gov
+NY|R|Vedaleaf LLC|2921 Erie Blvd E|Syracuse|13224|data.ny.gov
+NY|R|Venus Cannabis Shop, LLC|248-06 Northern Blvd|Little Neck|11362|data.ny.gov
+NY|R|The Natural Dispensary|1067 E 2nd St|Jamestown|14701|data.ny.gov
+NY|R|Victory Dispensary LLC|3653 E Tremont Ave|Bronx|10465|data.ny.gov
+NY|R|Village One Stop Smoke Shop Inc.|11 Commercial St|Angola|14006|data.ny.gov
+NY|R|Happy Munkey|151 Dyckman St|New York|10040|data.ny.gov
+NY|R|Cannaplanet Wappingers|1444 Route 9D|Wappinger|12590|data.ny.gov
+NY|R|Chrome Flwrs|2 Jewel St|Brooklyn|11222|data.ny.gov
+NY|R|Matawana|533 5th Ave|Brooklyn|11215|data.ny.gov
+NY|R|Weedish LLC|128 E 86th St|New York|10028|data.ny.gov
+NY|R|The Flowery|112 Christopher St|New York|10014|data.ny.gov
+NY|R|Weed Land Inc.|1260 Castle Hill Ave|Bronx|10462|data.ny.gov
+NY|R|Liberty Buds|1115 1st Ave|New York|10065|data.ny.gov
+NY|R|Farmers Choice Dispensary|18 Westage Dr Ste 7|Fishkill|12524|data.ny.gov
+NY|R|The Purple Owl Dispensary|405 Mamaroneck Ave|White Plains|10605|data.ny.gov
+NY|R|Flower Hill|7928 Metropolitan Ave|Middle Village|11379|data.ny.gov
+NY|R|Lenox Hill Cannabis Co.|334 E 73rd St|New York|10021|data.ny.gov
+NY|R|Williamjane|119 E State St|Ithaca|14850|data.ny.gov
+NY|R|Windy Hill Wellness|130 Broad St Ste 7 & 8|Glens Falls|12801|data.ny.gov
+NY|R|Windy Hill Wellness|106 Main St|Greenwich|12834|data.ny.gov
+NY|R|The Green House|4946 State Route 52 Unit 1|Jeffersonville|12748|data.ny.gov
+NY|R|Happy Times Cannabis Co.|9170 Transit Rd|East Amherst|14051|data.ny.gov
+NY|R|Tree Head Culture|665 N French Rd|Amherst|14228|data.ny.gov
+NY|R|Wonderland Dispensary Corp|545 W Ridge Rd|Rochester|14615|data.ny.gov
+NY|R|World Piece, LLC|3162 Lake Rd Ste 4|Horseheads|14845|data.ny.gov
+NY|R|By Any Other Name|946 Fulton Street|Brooklyn|11238|data.ny.gov
+NY|R|Cannabis Depot|23171 Murrock Circle|Watertown|13601|data.ny.gov
+NY|R|Greene Street Cannabis Co.|3448 Nostrand Ave|Brooklyn|11229|data.ny.gov
+NY|R|Stash Box|23004 S Conduit Ave|Springfield Gardens|11413|data.ny.gov
+NY|R|Yonkers Dream LLC|2245 Central Park Ave|Yonkers|10710|data.ny.gov
+NY|R|Capital Cannabis|2028 Western Ave|Albany|12203|data.ny.gov
+NY|R|Day Dream Dispensary|600 State Route 299|Highland|12528|data.ny.gov
+NY|R|Zenzest LLC|2343 Forest Ave|Staten Island|10303|data.ny.gov
+NY|R|Zootiez LLC|5440 Route 9W|Newburgh|12550|data.ny.gov
