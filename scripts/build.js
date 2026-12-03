@@ -40,6 +40,12 @@ const cityPages = require('./generate-city-pages.js');
 const builtCities = cityPages.main(out, D);
 console.log(`City guides: ${builtCities.length} pages`);
 
+// Long-tail: lightweight city directory pages for every remaining city+state
+// combo that has at least one listing and is not covered by cities.json.
+const cityDir = require('./generate-city-directory-pages.js');
+const builtCityDirs = cityDir.main(out, D);
+console.log(`City directory pages: ${builtCityDirs.length} pages`);
+
 // robots.txt — open to standard crawlers plus the major LLM / AI crawlers.
 fs.writeFileSync(path.join(out, 'robots.txt'),
 `# Dispensary.Reviews — robots.txt
@@ -136,6 +142,8 @@ const urls = [
   // Hand-researched city guides at pretty URLs — one entry per generated page.
   { loc: SITE + '/city/denver/', prio: '0.8', freq: 'monthly' },
   ...builtCities.map(c => ({ loc: SITE + c.url, prio: '0.75', freq: 'monthly' })),
+  // Long-tail lightweight city directory pages
+  ...builtCityDirs.map(c => ({ loc: SITE + c.url, prio: '0.5', freq: 'monthly' })),
 ];
 fs.writeFileSync(path.join(out, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
