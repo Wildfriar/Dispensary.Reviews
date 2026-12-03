@@ -35,6 +35,11 @@ const prerender = require('./prerender.js');
 const { listingN, stateN } = prerender.render(out, D);
 console.log(`Pre-rendered: ${listingN} dispensary pages, ${stateN} state pages`);
 
+// City guides (/city/<state>/<city>/) — one page per entry in source-data/cities.json
+const cityPages = require('./generate-city-pages.js');
+const builtCities = cityPages.main(out, D);
+console.log(`City guides: ${builtCities.length} pages`);
+
 // robots.txt — open to standard crawlers plus the major LLM / AI crawlers.
 fs.writeFileSync(path.join(out, 'robots.txt'),
 `# Dispensary.Reviews — robots.txt
@@ -128,6 +133,9 @@ const urls = [
   // Pretty URLs for every listing — served by the pre-rendered pages
   // at dist/dispensary/<slug>/index.html.
   ...D.listings.map(l => ({ loc: SITE + '/dispensary/' + l.id + '/', prio: l.prem ? '0.9' : l.sel ? '0.7' : '0.5', freq: 'weekly' })),
+  // Hand-researched city guides at pretty URLs — one entry per generated page.
+  { loc: SITE + '/city/denver/', prio: '0.8', freq: 'monthly' },
+  ...builtCities.map(c => ({ loc: SITE + c.url, prio: '0.75', freq: 'monthly' })),
 ];
 fs.writeFileSync(path.join(out, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
