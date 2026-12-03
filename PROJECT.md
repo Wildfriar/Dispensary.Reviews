@@ -4,7 +4,7 @@ Living record of design decisions, functionality, architecture, completed work, 
 
 Operator: Mystic Ventures, LLC (Fairfield County, Connecticut). Lawyer-operator. Site domain: www.dispensary.reviews. Repo: `wildfriar/dispensary.reviews`.
 
-Last updated: 2026-12-03 (post-PR #45)
+Last updated: 2026-12-03 (post-PR #46)
 
 ---
 
@@ -150,6 +150,7 @@ Sitemap auto-regenerates during build; currently ~4,000 URLs.
 | #43 | Add PROJECT.md permanent project documentation |
 | #44 | Enlarge home hero "Dispensary.Reviews" eyebrow; retitle Denver trail eyebrow to "Travel Series — Winter 2027 · Denver" |
 | #45 | Rebuild Denver Dispensary Guide from the updated 23-page PDF into the website's visual system (teal/navy/gold bands, split hero, sales bar chart, 12 retail profiles, review rubric, license-verify steps, law table, menu literacy, health section, FAQs, 40 live source URLs) + regenerated printable PDF |
+| #46 | Fill remaining PDF gaps on Denver guide (per-area ledes on retail directory, Trail companion split panel carrying both sub-headings, timeline wording); automated audit now 144/144 verbatim PDF text signals present |
 
 ---
 
