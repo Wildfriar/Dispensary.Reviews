@@ -35,6 +35,10 @@ const prerender = require('./prerender.js');
 const { listingN, stateN } = prerender.render(out, D);
 console.log(`Pre-rendered: ${listingN} dispensary pages, ${stateN} state pages`);
 
+const trails = require('./generate-trail-pages.js');
+const { count: trailN } = trails.render(out, D);
+console.log(`Generated ${trailN} Cannabis Trail pages`);
+
 // City guides (/city/<state>/<city>/) — one page per entry in source-data/cities.json
 const cityPages = require('./generate-city-pages.js');
 const builtCities = cityPages.main(out, D);
