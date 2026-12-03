@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://www.dispensary.reviews/city/denver/">
 <meta property="og:title" content="Denver City Edition — 2027 Annual Guide">
 <meta property="og:description" content="Independent city edition covering Denver's regulated cannabis retail: history, neighborhoods, licensed stores and consumer safety.">
-<meta property="og:image" content="https://www.dispensary.reviews/img/denver-skyline.svg">
+<meta property="og:image" content="https://www.dispensary.reviews/img/s4.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FFBE0B'/%3E%3Cpath d='M26 10 14 22 8 16l2-2 4 4L24 8z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@
 {
  "@context":"https://schema.org","@type":"Article","headline":"Denver City Edition — 2027 Annual Guide",
  "url":"https://www.dispensary.reviews/city/denver/",
- "image":"https://www.dispensary.reviews/img/denver-skyline.svg",
+ "image":"https://www.dispensary.reviews/img/s4.jpg",
  "publisher":{"@type":"Organization","name":"Dispensary.Reviews"},
  "about":{"@type":"City","name":"Denver","containedInPlace":{"@type":"State","name":"Colorado"}}
 }
@@ -34,11 +34,12 @@
 <style>
 :root{--ink:#333121;--teal:#026873;--navy:#023E73;--gold:#FFBE0B;--gray7:#374151;--line:#e5e7eb}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--teal)}a:hover{text-decoration:underline}
 img{max-width:100%;display:block}
 
-.top{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;z-index:10}
+/* Top nav — matches site */
+.top{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;z-index:10}
 .logo{display:flex;align-items:center;gap:10px;font:700 20px Inter;color:var(--ink);text-decoration:none}
 .logo svg{width:32px;height:32px}
 .logo small{display:block;font:500 9.5px Inter;letter-spacing:.53em;color:var(--gray7)}
@@ -46,94 +47,138 @@ img{max-width:100%;display:block}
 .nav a{color:var(--ink);text-decoration:none}
 .nav a:hover{color:var(--teal)}
 
-.wrap{max-width:900px;margin:0 auto;padding:24px 24px 40px}
-.kick{font:600 12px Inter;color:var(--teal);letter-spacing:.14em;text-transform:uppercase;margin:24px 0 4px}
-.breadcrumb{font-size:13px;color:var(--gray7);margin:0 0 12px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.narrow{max-width:900px;margin:0 auto;padding:0 24px}
+.breadcrumb{font-size:13px;color:var(--gray7);margin:28px 0 14px}
 .breadcrumb a{color:var(--gray7);text-decoration:none}
 .breadcrumb a:hover{color:var(--teal);text-decoration:underline}
+.kick{font:600 12px Inter;color:var(--teal);letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
 
-/* Hero — Denver skyline SVG as background, text overlaid */
-.hero{position:relative;border-radius:18px;overflow:hidden;margin:0 0 24px;color:#fff;background:#0f1f33 url('/img/denver-skyline.svg') center/cover no-repeat;min-height:380px;display:flex;align-items:flex-end}
-.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,31,51,.1) 0%,rgba(15,31,51,.65) 60%,rgba(15,31,51,.88) 100%);pointer-events:none}
-.hero-body{position:relative;padding:36px 32px 32px;width:100%}
-.hero .ekick{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#1a1300;font:700 10.5px Inter;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin-bottom:10px}
-.hero h1{font:800 clamp(30px,4.2vw,46px)/1.05 Inter;margin:0 0 10px;letter-spacing:-.02em;color:#fff;text-shadow:0 1px 20px rgba(0,0,0,.2)}
-.hero p.lede{font:500 clamp(15px,1.3vw,17px)/1.5 Inter;color:#eaf3f1;max-width:640px;margin:0 0 16px;text-shadow:0 1px 10px rgba(0,0,0,.3)}
-.hero .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 12.5px Inter;color:#eaf3f1;padding-top:10px;border-top:1px solid rgba(255,255,255,.2);margin:0 0 12px}
-.hero .meta b{color:#fff}
-.hero .actions{display:flex;flex-wrap:wrap;gap:10px}
-.btn-pdf{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1300;font:700 14px Inter;padding:11px 18px;border-radius:10px;text-decoration:none;transition:transform .15s}
+/* HERO — Split panel matching the home page .split pattern, teal background */
+.hero-split{display:grid;grid-template-columns:1.15fr 1fr;border-radius:24px;overflow:hidden;background:var(--teal);color:#fff;margin:0 0 56px;min-height:420px}
+.hero-split img{width:100%;height:100%;object-fit:cover;min-height:420px}
+.hero-split .copy{padding:52px 44px;display:flex;flex-direction:column;justify-content:center}
+.hero-split .ekick{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#1a1300;font:700 11px Inter;letter-spacing:.14em;text-transform:uppercase;padding:6px 13px;border-radius:999px;margin-bottom:16px;width:fit-content}
+.hero-split h1{font:800 clamp(32px,4vw,46px)/1.1 Inter;margin:0 0 14px;color:#fff;letter-spacing:-.02em}
+.hero-split p.lede{font:500 clamp(15px,1.3vw,17px)/1.55 Inter;color:#eaf3f1;margin:0 0 22px}
+.hero-split .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 13px Inter;color:#cfe3e5;padding:0 0 22px;border-bottom:1px solid rgba(255,255,255,.2);margin:0 0 20px}
+.hero-split .meta b{color:#fff}
+.hero-split .actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn-pdf{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1300;font:700 14px Inter;padding:12px 20px;border-radius:10px;text-decoration:none;transition:transform .15s}
 .btn-pdf:hover{transform:translateY(-1px);text-decoration:none}
 .btn-pdf svg{width:16px;height:16px}
-.btn-ghost{display:inline-flex;align-items:center;gap:6px;color:#fff;font:600 14px Inter;padding:11px 16px;border:1.5px solid rgba(255,255,255,.4);border-radius:10px;text-decoration:none}
+.btn-ghost{display:inline-flex;align-items:center;gap:6px;color:#fff;font:600 14px Inter;padding:12px 18px;border:1.5px solid rgba(255,255,255,.4);border-radius:10px;text-decoration:none}
 .btn-ghost:hover{background:rgba(255,255,255,.1);text-decoration:none}
+@media(max-width:860px){.hero-split{grid-template-columns:1fr}.hero-split img{min-height:260px;aspect-ratio:1.6}.hero-split .copy{padding:36px 28px}}
 
-/* Tight typography */
-h2{font:700 22px/1.25 Inter;margin:8px 0 8px;color:var(--ink);scroll-margin-top:80px}
-h3{font:600 16px/1.3 Inter;margin:12px 0 4px;color:var(--ink)}
-p{margin:0 0 10px}
-ul,ol{padding-left:22px;margin:0 0 10px}
+/* Section rhythm — airier */
+h2{font:700 28px/1.25 Inter;margin:0 0 14px;color:var(--ink);scroll-margin-top:80px}
+h3{font:600 17px/1.3 Inter;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+ul,ol{padding-left:22px;margin:0 0 14px}
 
-.cards{display:grid;gap:10px;margin:8px 0 14px}
+.sec{margin:0 0 56px}
+.sec .lede{font:500 17px/1.5 Inter;color:var(--gray7);margin:0 0 24px;max-width:720px}
+
+/* Colored section bands — full-width, alternating palette like home */
+.band{padding:48px 0;margin:0 0 56px}
+.band.teal{background:#eef6f7}
+.band.gold{background:#fff8e1}
+.band.ink{background:var(--navy);color:#fff}
+.band.ink h2,.band.ink h3,.band.ink .kick{color:#fff}
+.band.ink .kick{color:var(--gold)}
+.band.ink .lede{color:#cfe3e5}
+.band.ink a{color:var(--gold)}
+
+/* Cards */
+.cards{display:grid;gap:14px;margin:14px 0 0}
 .cards.two{grid-template-columns:repeat(2,1fr)}
 .cards.three{grid-template-columns:repeat(3,1fr)}
-@media(max-width:700px){.cards.two,.cards.three{grid-template-columns:1fr}}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px}
-.card h3{margin:0 0 4px;font-size:15px}
-.card p{margin:0;color:var(--gray7);font-size:13.5px;line-height:1.55}
+.cards.four{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.cards.two,.cards.three,.cards.four{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin:0 0 6px}
+.card p{margin:0;color:var(--gray7);font-size:14px;line-height:1.6}
+.band.ink .card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff}
+.band.ink .card h3{color:#fff}
+.band.ink .card p{color:#cfe3e5}
 
-.timeline{margin:6px 0 14px;border-left:2px solid var(--line);padding-left:16px}
-.tev{margin:0 0 12px}
-.tev .yr{display:inline-block;background:var(--teal);color:#fff;font:700 11px Inter;padding:2px 9px;border-radius:999px;margin:0 0 4px}
-.tev h3{margin:0 0 2px;font-size:15px}
-.tev p{color:var(--gray7);font-size:13.5px;margin:0;line-height:1.55}
+/* Timeline */
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin:8px 0 0}
+@media(max-width:860px){.timeline{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.timeline{grid-template-columns:1fr}}
+.tev{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;position:relative}
+.tev .yr{display:inline-block;background:var(--teal);color:#fff;font:700 11px Inter;padding:3px 10px;border-radius:999px;margin:0 0 8px}
+.tev h3{margin:0 0 6px;font-size:15px}
+.tev p{color:var(--gray7);font-size:13.5px;margin:0;line-height:1.6}
 
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 14px}
-.stat{background:#f6f7f5;border-radius:10px;padding:14px 16px}
-.stat b{display:block;font:800 22px Inter;color:var(--ink);letter-spacing:-.01em}
-.stat span{color:var(--gray7);font-size:12.5px}
-@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
-
-.chart{margin:8px 0 10px}
-.chart .bar{display:grid;grid-template-columns:52px 1fr 70px;gap:10px;align-items:center;padding:4px 0}
-.chart .bar .yr{font:600 12.5px Inter;color:var(--gray7)}
-.chart .bar .track{height:10px;background:#f0f0ea;border-radius:999px;overflow:hidden}
+/* Chart */
+.chart{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 28px;margin:14px 0 20px}
+.chart .bar{display:grid;grid-template-columns:60px 1fr 80px;gap:12px;align-items:center;padding:6px 0}
+.chart .bar .yr{font:600 13px Inter;color:var(--gray7)}
+.chart .bar .track{height:12px;background:#f0f0ea;border-radius:999px;overflow:hidden}
 .chart .bar .fill{height:100%;background:var(--teal);border-radius:999px}
 .chart .bar.hl .fill{background:var(--gold)}
-.chart .bar .v{font:600 12.5px Inter;color:var(--ink);text-align:right}
-.mnote{font-size:12px;color:var(--gray7);margin:4px 0 0}
+.chart .bar .v{font:600 13px Inter;color:var(--ink);text-align:right}
+.mnote{font-size:12px;color:var(--gray7);margin:12px 0 0}
 
-.hoodlist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0 14px}
-@media(max-width:700px){.hoodlist{grid-template-columns:1fr}}
-.hoodcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px}
-.hoodcard .pill{display:inline-block;background:#eef6f7;color:var(--teal);font:700 10px Inter;padding:2px 8px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px}
-.hoodcard h3{margin:0 0 3px;font-size:15px}
-.hoodcard p{color:var(--gray7);font-size:13px;margin:0 0 4px;line-height:1.5}
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 20px}
+.stat{background:var(--gold);border-radius:14px;padding:22px 24px;color:#1a1300}
+.stat b{display:block;font:800 30px Inter;letter-spacing:-.01em;line-height:1.1}
+.stat span{font-size:13px;color:#4a3700;margin-top:4px;display:block}
+@media(max-width:700px){.stats{grid-template-columns:1fr}}
+
+/* Neighborhood cards */
+.hoodcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.hoodcard .pill{display:inline-block;background:#eef6f7;color:var(--teal);font:700 10px Inter;padding:3px 9px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
+.hoodcard h3{margin:0 0 6px;font-size:16px}
+.hoodcard p{color:var(--gray7);font-size:13.5px;margin:0 0 8px;line-height:1.6}
 .hoodcard small{font-size:12px;color:var(--ink)}
 
-.shops{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0 14px}
-@media(max-width:700px){.shops{grid-template-columns:1fr}}
-.shop{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px}
-.shop h3{margin:0 0 3px;font:700 15px Inter}
-.shop .addr{color:var(--gray7);font-size:13px;margin:0 0 3px}
-.shop .tag{display:inline-block;background:#fff8e1;color:#664d00;font:600 10px Inter;padding:2px 7px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 3px}
-.shop .lic{color:var(--gray7);font-size:11.5px;margin:0}
+/* Shops */
+.shop{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.shop h3{margin:0 0 4px;font:700 15px Inter}
+.shop .addr{color:var(--gray7);font-size:13px;margin:0 0 4px}
+.shop .tag{display:inline-block;background:#fff8e1;color:#664d00;font:600 10px Inter;padding:3px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
+.shop .lic{color:var(--gray7);font-size:12px;margin:0}
 
-table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13.5px}
-table th,table td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
-table th{background:#f6f7f5;font-weight:600;color:var(--ink);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
-table td.pts{text-align:center;font-weight:700;color:var(--teal);width:60px}
+/* Table (rubric) */
+table{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:14px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+table th,table td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+table tbody tr:last-child td{border-bottom:0}
+table th{background:#f6f7f5;font-weight:600;color:var(--ink)}
+table td.pts{text-align:center;font-weight:700;color:var(--teal);width:70px;font-size:16px}
 
-.faqs details{border-bottom:1px solid var(--line);padding:10px 0}
-.faqs summary{cursor:pointer;font:600 14.5px Inter;color:var(--ink)}
-.faqs details p{margin:6px 0 0;color:var(--gray7);font-size:13.5px}
+/* FAQs */
+.faqs{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 24px}
+.faqs details{border-bottom:1px solid var(--line);padding:14px 0}
+.faqs details:last-child{border-bottom:0}
+.faqs summary{cursor:pointer;font:600 15px Inter;color:var(--ink)}
+.faqs details p{margin:8px 0 0;color:var(--gray7);font-size:14px}
 
-.cta{text-align:center;background:#f6f7f5;border-radius:12px;padding:20px 20px;margin:20px 0 0;color:var(--gray7);font-size:13.5px}
-.cta a{color:var(--teal);font-weight:600}
+/* Side-by-side split panel like home page's .split */
+.split{display:grid;grid-template-columns:1fr 1fr;border-radius:24px;overflow:hidden;margin:0 0 56px;min-height:360px}
+.split img{width:100%;height:100%;object-fit:cover;min-height:360px}
+.split .pn{padding:44px 40px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.split .pn h2{color:#fff;margin:0 0 12px}
+.split .pn p{color:rgba(255,255,255,.88);font-size:15px;line-height:1.65;margin:0 0 16px}
+.split.navy .pn{background:var(--navy)}
+.split.teal .pn{background:var(--teal)}
+.btn-white{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--ink);padding:11px 18px;border-radius:10px;font:600 14px Inter;text-decoration:none;width:fit-content}
+.btn-white:hover{background:rgba(255,255,255,.9);text-decoration:none}
+@media(max-width:860px){.split{grid-template-columns:1fr}.split img{min-height:200px;aspect-ratio:2}.split .pn{padding:32px 24px}}
 
-.foot{border-top:1px solid var(--line);margin-top:36px;padding:22px 24px;text-align:center;color:var(--gray7);font-size:12.5px}
-.foot a{color:var(--gray7);text-decoration:none;margin:0 7px}
-.foot p{margin:3px 0}
+/* CTA + footer */
+.cta{text-align:center;background:var(--navy);color:#fff;border-radius:16px;padding:40px 24px;margin:0 0 56px}
+.cta h3{color:#fff;font-size:22px;margin:0 0 10px}
+.cta p{color:rgba(255,255,255,.88);font-size:15px;margin:0 0 16px}
+.cta a.btn-pdf{background:var(--gold);color:#1a1300}
+.cta a.btn-ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+
+.foot{border-top:1px solid var(--line);margin-top:0;padding:30px 24px;text-align:center;color:var(--gray7);font-size:13px;background:#fafafa}
+.foot a{color:var(--gray7);text-decoration:none;margin:0 10px}
+.foot p{margin:4px 0}
 </style>
 </head>
 <body>
@@ -145,11 +190,12 @@ table td.pts{text-align:center;font-weight:700;color:var(--teal);width:60px}
 <nav class="nav"><a href="/#explore">Explore</a><a href="/#state-laws">Laws</a><a href="/#for-dispensaries">For Dispensaries</a></nav>
 </header>
 
-<main class="wrap">
+<div class="wrap">
 <p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#home">City Guidebooks</a> &rsaquo; <a href="/state/co/">Colorado</a> &rsaquo; Denver</p>
 
-<section class="hero">
-<div class="hero-body">
+<!-- HERO: split panel, teal, photo on right -->
+<section class="hero-split">
+<div class="copy">
 <span class="ekick">Denver City Edition — 2027 Annual Guide</span>
 <h1>Denver Dispensary Guide</h1>
 <p class="lede">An independent guide to the Mile High City's regulated cannabis retail landscape — history, neighborhoods, licensed stores, consumer safety and license verification.</p>
@@ -166,22 +212,30 @@ Download PDF
 <a class="btn-ghost" href="/state/co/">See all Colorado stores</a>
 </div>
 </div>
+<img src="/img/s4.jpg" alt="Denver dispensary interior">
 </section>
 
+<!-- HISTORY -->
+<section class="sec narrow">
 <p class="kick">History</p>
 <h2>The city that changed the conversation</h2>
-<p>From a 2012 ballot initiative to a regulated commercial market and a 2027 policy milestone — Colorado's path shaped the national debate.</p>
+<p class="lede">From a 2012 ballot initiative to a regulated commercial market and a 2027 policy milestone — Colorado's path shaped the national debate.</p>
 <div class="timeline">
-<div class="tev"><span class="yr">2012</span><h3>A vote changes the landscape</h3><p>Amendment 64 passes; the state begins building a regulatory structure that becomes a reference point for the national debate.</p></div>
-<div class="tev"><span class="yr">2014</span><h3>Regulated retail opens</h3><p>Adult-use retail sales begin on January 1. The first wave of cannabis tourism follows, putting Denver at the center of a new industry.</p></div>
-<div class="tev"><span class="yr">2016–17</span><h3>A new hospitality debate</h3><p>Denver voters approve a consumption pilot; the city develops implementation rules distinct from retail licensing.</p></div>
-<div class="tev"><span class="yr">2021 onward</span><h3>Social equity and hospitality</h3><p>The city revises its licensing approach to broaden access to the industry, with a dedicated social equity program.</p></div>
-<div class="tev"><span class="yr">2026–27</span><h3>A policy milestone</h3><p>Denver published its social equity program report in July 2026; the exclusive licensing period for most new license types is scheduled to end July 1, 2027.</p></div>
+<div class="tev"><span class="yr">2012</span><h3>A vote changes the landscape</h3><p>Amendment 64 passes; the state begins building the regulatory structure that becomes a national reference point.</p></div>
+<div class="tev"><span class="yr">2014</span><h3>Regulated retail opens</h3><p>Adult-use retail sales begin on January 1. The first wave of cannabis tourism follows, with Denver at its center.</p></div>
+<div class="tev"><span class="yr">2016–17</span><h3>Hospitality debate</h3><p>Denver voters approve a consumption pilot; the city develops rules distinct from retail licensing.</p></div>
+<div class="tev"><span class="yr">2021 +</span><h3>Social equity</h3><p>The city revises its licensing approach to broaden access, with a dedicated social equity program.</p></div>
+<div class="tev"><span class="yr">2026–27</span><h3>A policy milestone</h3><p>Denver's exclusive licensing period for most new license types ends July 1, 2027.</p></div>
+</div>
+</section>
 </div>
 
+<!-- MARKET INTEL — teal band -->
+<section class="band teal">
+<div class="narrow">
 <p class="kick">Market Intelligence</p>
 <h2>A maturing market</h2>
-<p>Colorado's regulated cannabis sales have fallen from their pandemic-era peak.</p>
+<p class="lede">Colorado's regulated cannabis sales have fallen from their pandemic-era peak.</p>
 <div class="chart">
 <div class="bar"><span class="yr">2014</span><div class="track"><div class="fill" style="width:30%"></div></div><span class="v">$0.68B</span></div>
 <div class="bar"><span class="yr">2019</span><div class="track"><div class="fill" style="width:78%"></div></div><span class="v">$1.75B</span></div>
@@ -191,19 +245,26 @@ Download PDF
 <div class="bar"><span class="yr">2023</span><div class="track"><div class="fill" style="width:68%"></div></div><span class="v">$1.53B</span></div>
 <div class="bar"><span class="yr">2024</span><div class="track"><div class="fill" style="width:62%"></div></div><span class="v">$1.40B</span></div>
 <div class="bar hl"><span class="yr">2025</span><div class="track"><div class="fill" style="width:59%"></div></div><span class="v">$1.32B</span></div>
+<p class="mnote">Statewide medical + adult-use retail sales, rounded. Source: Colorado Department of Revenue. 2026 YTD partial.</p>
 </div>
 <div class="stats">
 <div class="stat"><b>$236.4M</b><span>2025 tax &amp; fees</span></div>
 <div class="stat"><b>$847.0M</b><span>Jan–Aug 2026 sales</span></div>
 <div class="stat"><b>−41.0%</b><span>2021–25 sales change</span></div>
 </div>
-<p class="mnote">Statewide medical + adult-use retail sales, rounded. Source: Colorado Department of Revenue. 2026 YTD is partial and not comparable to a full year.</p>
+</div>
+</section>
 
+<div class="wrap">
+<!-- CITY ATLAS -->
+<section class="sec">
+<div class="narrow" style="padding:0">
 <p class="kick">City Atlas</p>
 <h2>The geography of the Mile High City</h2>
-<p>Seven districts worth knowing before a visit. Jurisdictional boundaries matter — a storefront's mailing address can sit in a different licensing authority than its neighbors.</p>
-<div class="hoodlist">
-<article class="hoodcard"><span class="pill">Northwest</span><h3>Highland &amp; Sunnyside</h3><p>West 32nd and West 38th Avenues are distinct commercial corridors. North and northwest mailing addresses can create jurisdiction ambiguity near the city boundary.</p><small>Simply Pure (W 32nd) · The Giving Tree (W 38th)</small></article>
+<p class="lede">Seven districts worth knowing before a visit. Jurisdictional boundaries matter — a storefront's mailing address can sit in a different licensing authority than its neighbors.</p>
+</div>
+<div class="cards two" style="margin-top:0">
+<article class="hoodcard"><span class="pill">Northwest</span><h3>Highland &amp; Sunnyside</h3><p>West 32nd and West 38th Avenues are distinct commercial corridors. North / northwest mailing addresses can create jurisdiction ambiguity near the city boundary.</p><small>Simply Pure (W 32nd) · The Giving Tree (W 38th)</small></article>
 <article class="hoodcard"><span class="pill">Downtown</span><h3>Union Station &amp; LoDo</h3><p>Historic warehouse blocks and the restored rail station define this central hub. Distinguish downtown storefronts from stores elsewhere in Denver sharing an operator name.</p><small>The Green Solution (Wewatta)</small></article>
 <article class="hoodcard"><span class="pill">Northeast</span><h3>RiNo &amp; Five Points</h3><p>Former industrial blocks and the historic Welton Street corridor show different patterns of redevelopment. Reconcile commercial addresses, operating names and license names at premises level.</p><small>See East &amp; Northeast directory</small></article>
 <article class="hoodcard"><span class="pill">Central</span><h3>Capitol Hill &amp; Golden Triangle</h3><p>The civic and arts district extends south from downtown. Small differences in street number or cross street materially change transit and pedestrian access.</p><small>Good Chemistry (E Colfax) · Herbs 4 You (E 9th)</small></article>
@@ -211,11 +272,26 @@ Download PDF
 <article class="hoodcard"><span class="pill">South</span><h3>Baker &amp; South Broadway</h3><p>South Broadway crosses several neighborhood areas. A location near Baker should not be treated as interchangeable with another branch farther south.</p><small>Good Chemistry (S Broadway) · Del Mundo (S Broadway)</small></article>
 <article class="hoodcard"><span class="pill">Northeast</span><h3>City Park &amp; East Colfax</h3><p>Colfax extends across the city and well beyond it. The eastern corridor sits considerably farther from downtown than address wording suggests.</p><small>Del Mundo (E Colfax) · Lightshade (E Evans)</small></article>
 </div>
+</section>
 
+<!-- SPLIT PANEL — like home, navy, photo left -->
+<section class="split navy">
+<img src="/img/s9.jpg" alt="Two shoppers at a dispensary counter">
+<div class="pn">
+<h2>Shop with confidence</h2>
+<p>Every listing in this guide starts with a license check. Twelve desk-researched profiles built from public records — unranked, unpaid, and labeled where the operating name differs from the license.</p>
+<a class="btn-white" href="#dispensaries">See the 12 profiles</a>
+</div>
+</section>
+
+<!-- DISPENSARIES -->
+<section class="sec" id="dispensaries">
+<div class="narrow" style="padding:0">
 <p class="kick">Retail Directory</p>
 <h2>Desk-researched retail profiles</h2>
-<p>Twelve published business profiles — unranked and unpaid. These are not firsthand reviews; see the <a href="#rubric">review standards</a> below.</p>
-<div class="shops">
+<p class="lede">Twelve published business profiles — unranked and unpaid. These are not firsthand reviews; see the <a href="#rubric">review standards</a> below.</p>
+</div>
+<div class="cards two" style="margin-top:0">
 <article class="shop"><span class="tag">Adult-use</span><h3>The Green Solution — Wewatta</h3><p class="addr">1995 Wewatta Street, Denver 80202</p><p class="lic">CTU: 402R-00700 (retail)</p></article>
 <article class="shop"><span class="tag">Adult-use</span><h3>Good Chemistry — East Colfax</h3><p class="addr">330 E Colfax Avenue, Denver 80203</p><p class="lic">CTU: 402R-00031 (retail; DBA differs)</p></article>
 <article class="shop"><span class="tag">Adult-use</span><h3>Herbs 4 You</h3><p class="addr">20 E 9th Avenue, Denver 80203</p><p class="lic">CTU: 402R-00076 (retail)</p></article>
@@ -229,11 +305,16 @@ Download PDF
 <article class="shop"><span class="tag">Northeast</span><h3>Medicine Man — Nome Street</h3><p class="addr">4750 Nome Street, Denver 80239</p><p class="lic">CTU: 402R-00034 (retail)</p></article>
 <article class="shop"><span class="tag">Medical + Adult-use</span><h3>Lightshade — Evans</h3><p class="addr">5885 E Evans Avenue, Denver 80222</p><p class="lic">CTU: 402-00240 (medical)</p></article>
 </div>
+</section>
+</div>
 
+<!-- RUBRIC — navy band for strong contrast -->
+<section class="band ink">
+<div class="narrow">
 <p class="kick" id="rubric">Review Standards</p>
 <h2>How we evaluate a dispensary</h2>
-<p>A 100-point editorial rubric with clear evidence requirements. A license check is a threshold — not evidence of exceptional service.</p>
-<table>
+<p class="lede">A 100-point editorial rubric with clear evidence requirements. A license check is a threshold — not evidence of exceptional service.</p>
+<table style="background:#fff;color:var(--ink)">
 <thead><tr><th>Dimension</th><th>Points</th><th>Evidence required</th></tr></thead>
 <tbody>
 <tr><td><b>Licensing &amp; compliance</b></td><td class="pts">25</td><td>Current state and local licenses; published enforcement or recall information where relevant.</td></tr>
@@ -244,21 +325,33 @@ Download PDF
 <tr><td><b>Community &amp; accountability</b></td><td class="pts">10</td><td>Documented practices, complaint handling and substantiated community activity.</td></tr>
 </tbody>
 </table>
+</div>
+</section>
 
+<div class="wrap">
+<!-- VERIFY -->
+<section class="sec">
+<div class="narrow" style="padding:0">
 <p class="kick">Consumer Reference</p>
 <h2>Verify a license, not a logo</h2>
-<p>Four steps between a brand name and a confirmed, currently authorized premises.</p>
-<div class="cards two">
+<p class="lede">Four steps between a brand name and a confirmed, currently authorized premises.</p>
+</div>
+<div class="cards two" style="margin-top:0">
 <article class="card"><h3>1. Find the exact premises</h3><p>Record the public-facing name and complete address. Search Denver's official license map by address — a brand may operate multiple premises through different legal entities.</p></article>
-<article class="card"><h3>2. Read license &amp; status</h3><p>The municipal dataset includes facilities in several statuses, including non-active. A map marker is not proof of current authority. Check type, status, expiration and the address it applies to.</p></article>
+<article class="card"><h3>2. Read license &amp; status</h3><p>The municipal dataset includes facilities in several statuses, including non-active. A map marker is not proof of current authority. Check type, status, expiration and the address.</p></article>
 <article class="card"><h3>3. Cross-check jurisdiction</h3><p>Denver requires appropriate local and state authorization. Outside city boundaries, use the relevant municipality. Medical, retail, cultivation and hospitality are distinct.</p></article>
 <article class="card"><h3>4. Look for notices</h3><p>Denver's public health department publishes cannabis consumer protection information. For a recall, compare the notice's identifying information with the product packaging.</p></article>
 </div>
+</section>
+</div>
 
+<!-- LAW — teal band -->
+<section class="band teal">
+<div class="narrow">
 <p class="kick">The Law</p>
 <h2>Know the rules before a visit</h2>
-<p>Colorado and Denver have distinct rules. This overview is not legal advice; check official sources before you travel.</p>
-<div class="cards two">
+<p class="lede">Colorado and Denver have distinct rules. This overview is not legal advice; check official sources before you travel.</p>
+<div class="cards two" style="margin-top:0">
 <article class="card"><h3>Adult-use access</h3><p>Retail access is restricted to people age 21 or older. Bring valid identification.</p></article>
 <article class="card"><h3>Medical access</h3><p>Medical cannabis requires appropriate registry credentials; eligibility and rules are separate from adult-use.</p></article>
 <article class="card"><h3>Public spaces</h3><p>Do not consume in streets, parks, public facilities or ordinary businesses.</p></article>
@@ -266,12 +359,17 @@ Download PDF
 <article class="card"><h3>Hotels &amp; lodging</h3><p>Check property policies. A private room or balcony is not automatically a lawful place to consume.</p></article>
 <article class="card"><h3>Transport</h3><p>Do not drive impaired or consume in an ordinary vehicle. RTD prohibits consumption and open containers on its property.</p></article>
 <article class="card"><h3>Airport &amp; borders</h3><p>Denver International Airport prohibits marijuana on its property; do not transport cannabis across state lines.</p></article>
-<article class="card"><h3>2027 note</h3><p>This edition reflects research through December 2026. Rules, codes and venue licenses can change — check current official sources.</p></article>
+<article class="card"><h3>2027 note</h3><p>This edition reflects research through December 2026. Rules and venue licenses can change — check current official sources.</p></article>
 </div>
+</div>
+</section>
 
+<div class="wrap">
+<!-- FAQ -->
+<section class="sec narrow">
 <p class="kick">Frequently Asked Questions</p>
 <h2>Questions visitors actually ask</h2>
-<div class="faqs">
+<div class="faqs" style="margin-top:14px">
 <details open><summary>Can tourists enter adult-use dispensaries?</summary><p>Yes — adult-use retail access is generally limited to adults 21 or older with valid identification. Medical access has separate rules.</p></details>
 <details><summary>Can I consume cannabis at a dispensary?</summary><p>Not on the basis of a retail license alone. A separate hospitality authorization is required for commercial consumption.</p></details>
 <details><summary>Can I take cannabis to the airport?</summary><p>No. Denver International Airport prohibits marijuana on its property. Never transport cannabis across state lines.</p></details>
@@ -279,15 +377,25 @@ Download PDF
 <details><summary>Where can I verify a dispensary's license?</summary><p>Use Denver's official marijuana license map and confirm the corresponding state license; for stores outside city limits, use the appropriate municipality.</p></details>
 <details><summary>Why are there no live menus or current prices?</summary><p>They change frequently. A static annual publication should not imply real-time accuracy — this edition covers price literacy and data standards instead.</p></details>
 </div>
+</section>
 
-<div class="cta">
-Want more? <a href="/state/co/">Browse the full Colorado directory</a> or <a href="/trail/denver/">follow the Mile High Trail</a> through six top shops.
+<!-- CTA block — navy -->
+<section class="cta">
+<h3>Take the guide with you</h3>
+<p>Download the complete 2027 Denver City Edition as a PDF to read offline, print, or share with your crew.</p>
+<div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+<a class="btn-pdf" href="/city/denver/denver-dispensary-guide-2027.pdf" download>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+Download PDF (500 KB)
+</a>
+<a class="btn-ghost" href="/trail/denver/">Walk the Mile High Trail</a>
 </div>
-</main>
+</section>
+</div>
 
 <footer class="foot">
 <p>&copy; 2026 Dispensary.Reviews &middot; <a href="/legal/terms/">Terms</a> &middot; <a href="/legal/privacy/">Privacy</a> &middot; <a href="/#faqs">FAQs</a> &middot; <a href="/">Home</a></p>
-<p style="max-width:720px;margin:10px auto 0">For adults 21+ and registered patients. Listings are compiled from public records and may change; confirm details with the dispensary before visiting. Cannabis remains federally illegal outside state-legal programs.</p>
+<p style="max-width:720px;margin:14px auto 0">For adults 21+ and registered patients. Listings are compiled from public records and may change; confirm details with the dispensary before visiting. Cannabis remains federally illegal outside state-legal programs.</p>
 </footer>
 </body>
 </html>
