@@ -290,6 +290,508 @@
         "Cannabis purchased in New Jersey may not lawfully cross state lines."
       ],
       "sourceTag": "data.nj.gov"
+    },
+
+    {
+      "slug": "pittsfield",
+      "city": "Pittsfield",
+      "state": "MA",
+      "tagline": "Western Massachusetts' largest city and Berkshires gateway.",
+      "intro": "Pittsfield, the largest city in the Berkshires and seat of Berkshire County, has been one of Western Massachusetts' most active adult-use markets since 2019. Retailers cluster along North Street in the downtown core and along Dalton Avenue leading east, serving both residents and visitors from the Berkshires tourism economy.",
+      "regulator": "Massachusetts Cannabis Control Commission",
+      "regulatorUrl": "https://masscannabiscontrol.com/",
+      "regulatorNote": "Confirm whether a listing is adult-use, medical or both on the CCC public map.",
+      "legalizedYear": "2016", "firstSaleYear": "2018", "localAdultUse": "2019",
+      "neighborhoods": [
+        {"name": "Downtown & North Street", "note": "Central commercial corridor and the city's primary retail cluster."},
+        {"name": "Dalton Avenue corridor", "note": "East-side commuter retail toward Dalton."},
+        {"name": "West Housatonic & Route 20", "note": "South-side commercial parcels."}
+      ],
+      "taxLines": ["6.25% state sales tax", "10.75% state marijuana excise", "3% local option tax"],
+      "localRules": ["Adult-use 21+ with ID.", "No public consumption on streets, parks or BRTA transit property.", "Open cannabis containers in vehicles are prohibited."],
+      "sourceTag": "masscannabiscontrol.com"
+    },
+    {
+      "slug": "somerville",
+      "city": "Somerville",
+      "state": "MA",
+      "tagline": "Davis Square to Union Square, immediately north of Boston.",
+      "intro": "Somerville, an older industrial city directly north of Boston and Cambridge, licensed its first adult-use retailers in 2020 after a prolonged municipal licensing debate. The Green Line Extension has made Union Square and its environs newly accessible, and retailers today operate across both the Union Square/Washington Street area and the Davis Square vicinity.",
+      "regulator": "Massachusetts Cannabis Control Commission",
+      "regulatorUrl": "https://masscannabiscontrol.com/",
+      "regulatorNote": "Somerville applies a host community agreement in addition to CCC licensing.",
+      "legalizedYear": "2016", "firstSaleYear": "2018", "localAdultUse": "2020",
+      "neighborhoods": [
+        {"name": "Union Square", "note": "Washington Street and Somerville Avenue, served by the Green Line Extension."},
+        {"name": "Davis Square & West Somerville", "note": "Elm Street and Highland Avenue — a walkable residential-adjacent corridor."},
+        {"name": "Winter Hill & Broadway", "note": "Broadway corridor connecting Sullivan Square to Powder House."}
+      ],
+      "taxLines": ["6.25% state sales tax", "10.75% state marijuana excise", "3% local option tax"],
+      "localRules": ["Adult-use 21+ with ID.", "No public consumption on streets, parks or MBTA property.", "Tufts University properties are federally designated drug-free regardless of state law."],
+      "sourceTag": "masscannabiscontrol.com"
+    },
+    {
+      "slug": "springfield",
+      "city": "Springfield",
+      "state": "MA",
+      "tagline": "Pioneer Valley's commercial hub and third-largest Massachusetts city.",
+      "intro": "Springfield, the third-largest city in Massachusetts and the commercial anchor of the Pioneer Valley, licensed its first adult-use dispensaries in 2019. Retail activity concentrates in the downtown core along Main Street and in the Boston Road commercial corridor on the city's east side, serving both local residents and commuters from along Interstate 91.",
+      "regulator": "Massachusetts Cannabis Control Commission",
+      "regulatorUrl": "https://masscannabiscontrol.com/",
+      "regulatorNote": "Several Springfield retailers are vertically integrated with cultivation licenses in neighboring communities.",
+      "legalizedYear": "2016", "firstSaleYear": "2018", "localAdultUse": "2019",
+      "neighborhoods": [
+        {"name": "Downtown & Main Street", "note": "Central commercial core, walking distance to Union Station."},
+        {"name": "Boston Road corridor", "note": "East-side retail strip serving commuters from I-291."},
+        {"name": "Liberty Heights & Page Boulevard", "note": "North-side commercial parcels."}
+      ],
+      "taxLines": ["6.25% state sales tax", "10.75% state marijuana excise", "3% local option tax"],
+      "localRules": ["Adult-use 21+ with ID.", "No public consumption on streets, parks or PVTA property.", "Cannabis bought in Massachusetts cannot lawfully be transported into Connecticut, even where adult-use is also legal."],
+      "sourceTag": "masscannabiscontrol.com"
+    },
+    {
+      "slug": "taunton",
+      "city": "Taunton",
+      "state": "MA",
+      "tagline": "Bristol County commuter retail along Route 44.",
+      "intro": "Taunton, a Bristol County city between Boston and Fall River, approved adult-use retail in 2019. Stores concentrate along the Broadway and Winthrop Street commercial corridors, serving commuters from Route 44 and Route 24 — including Southcoast Massachusetts and nearby Rhode Island residents who travel for retail access.",
+      "regulator": "Massachusetts Cannabis Control Commission",
+      "regulatorUrl": "https://masscannabiscontrol.com/",
+      "regulatorNote": "Cannabis bought in Taunton cannot lawfully cross into Rhode Island.",
+      "legalizedYear": "2016", "firstSaleYear": "2018", "localAdultUse": "2019",
+      "neighborhoods": [
+        {"name": "Downtown & Broadway", "note": "Central retail corridor."},
+        {"name": "Winthrop Street & Route 44", "note": "East-west commuter commercial strip."},
+        {"name": "Route 140 industrial", "note": "North-side industrial retail parcels."}
+      ],
+      "taxLines": ["6.25% state sales tax", "10.75% state marijuana excise", "3% local option tax"],
+      "localRules": ["Adult-use 21+ with ID.", "No public consumption on streets, parks or GATRA transit property.", "Do not transport cannabis into Rhode Island or any other state."],
+      "sourceTag": "masscannabiscontrol.com"
+    },
+    {
+      "slug": "framingham",
+      "city": "Framingham",
+      "state": "MA",
+      "tagline": "MetroWest's largest community, at the Route 9 and Mass Pike crossroads.",
+      "intro": "Framingham, incorporated as a city in 2018, is the largest community in Boston's MetroWest region. Its licensed cannabis retail runs along the Route 9 (Worcester Road) corridor and the Route 126 (Concord Street) commercial strip — serving a population that extends well beyond Framingham itself into Ashland, Natick and Marlborough.",
+      "regulator": "Massachusetts Cannabis Control Commission",
+      "regulatorUrl": "https://masscannabiscontrol.com/",
+      "regulatorNote": "Several MetroWest communities have not licensed adult-use retail; Framingham is the region's primary hub.",
+      "legalizedYear": "2016", "firstSaleYear": "2018", "localAdultUse": "2019",
+      "neighborhoods": [
+        {"name": "Route 9 corridor", "note": "The region's primary east-west commercial strip."},
+        {"name": "Downtown & Concord Street", "note": "Central retail core near the MBTA Framingham station."},
+        {"name": "Cochituate Road", "note": "Route 30 corridor serving southern Framingham."}
+      ],
+      "taxLines": ["6.25% state sales tax", "10.75% state marijuana excise", "3% local option tax"],
+      "localRules": ["Adult-use 21+ with ID.", "No consumption on public ways or on MBTA Commuter Rail property.", "Open cannabis in vehicles is prohibited."],
+      "sourceTag": "masscannabiscontrol.com"
+    },
+    {
+      "slug": "easthampton",
+      "city": "Easthampton",
+      "state": "MA",
+      "tagline": "A small Pioneer Valley city with outsized retail density.",
+      "intro": "Easthampton, a small Pioneer Valley city immediately south of Northampton, has approved a surprisingly dense cluster of adult-use retail for its population. Stores concentrate along Northampton Street (Route 10) and the Union Street commercial core, serving both Easthampton residents and spillover demand from Northampton's limited retail inventory.",
+      "regulator": "Massachusetts Cannabis Control Commission",
+      "regulatorUrl": "https://masscannabiscontrol.com/",
+      "regulatorNote": "Several Easthampton storefronts share mailing addresses with mill-conversion properties — verify the exact suite.",
+      "legalizedYear": "2016", "firstSaleYear": "2018", "localAdultUse": "2019",
+      "neighborhoods": [
+        {"name": "Downtown & Union Street", "note": "Central commercial core and mill district."},
+        {"name": "Northampton Street / Route 10", "note": "Main north-south retail corridor toward Northampton."}
+      ],
+      "taxLines": ["6.25% state sales tax", "10.75% state marijuana excise", "3% local option tax"],
+      "localRules": ["Adult-use 21+ with ID.", "Public consumption is prohibited on streets, parks and PVTA property.", "Open containers of cannabis in vehicles are prohibited."],
+      "sourceTag": "masscannabiscontrol.com"
+    },
+    {
+      "slug": "lowell",
+      "city": "Lowell",
+      "state": "MA",
+      "tagline": "The Merrimack Valley's industrial heritage city.",
+      "intro": "Lowell, an historic Merrimack Valley mill city, approved adult-use retail in 2019. Stores concentrate in the downtown core along Merrimack Street and in the Chelmsford Street commercial corridor, serving both Lowell residents and commuters from Chelmsford, Dracut and Tewksbury.",
+      "regulator": "Massachusetts Cannabis Control Commission",
+      "regulatorUrl": "https://masscannabiscontrol.com/",
+      "regulatorNote": "Confirm whether a Lowell address is inside the city proper versus Dracut or Chelmsford.",
+      "legalizedYear": "2016", "firstSaleYear": "2018", "localAdultUse": "2019",
+      "neighborhoods": [
+        {"name": "Downtown & Merrimack Street", "note": "Central commercial district near the National Historical Park."},
+        {"name": "Chelmsford Street corridor", "note": "South-side retail serving Route 110 commuters."},
+        {"name": "Gorham Street & Route 38", "note": "East-side commercial parcels."}
+      ],
+      "taxLines": ["6.25% state sales tax", "10.75% state marijuana excise", "3% local option tax"],
+      "localRules": ["Adult-use 21+ with ID.", "No public consumption on streets, parks or LRTA transit property.", "UMass Lowell properties are federally designated drug-free regardless of state law."],
+      "sourceTag": "masscannabiscontrol.com"
+    },
+    {
+      "slug": "fitchburg",
+      "city": "Fitchburg",
+      "state": "MA",
+      "tagline": "North Central Massachusetts' largest retail market.",
+      "intro": "Fitchburg, the largest city in North Central Massachusetts, licensed adult-use retail beginning in 2019. Stores cluster along the Main Street commercial corridor and the John Fitch Highway (Route 2A), serving commuters from Leominster, Gardner and surrounding communities along the Route 2 corridor.",
+      "regulator": "Massachusetts Cannabis Control Commission",
+      "regulatorUrl": "https://masscannabiscontrol.com/",
+      "regulatorNote": "Confirm whether an address is in Fitchburg or neighboring Leominster.",
+      "legalizedYear": "2016", "firstSaleYear": "2018", "localAdultUse": "2019",
+      "neighborhoods": [
+        {"name": "Downtown & Main Street", "note": "Central commercial core."},
+        {"name": "John Fitch Highway / Route 2A", "note": "Commuter retail strip."},
+        {"name": "Water Street", "note": "North-side industrial-adjacent commercial parcels."}
+      ],
+      "taxLines": ["6.25% state sales tax", "10.75% state marijuana excise", "3% local option tax"],
+      "localRules": ["Adult-use 21+ with ID.", "No public consumption on streets, parks or MART transit property.", "Open cannabis in vehicles is prohibited."],
+      "sourceTag": "masscannabiscontrol.com"
+    },
+    {
+      "slug": "lynn",
+      "city": "Lynn",
+      "state": "MA",
+      "tagline": "North Shore cannabis along the Lynnway and Route 1A.",
+      "intro": "Lynn, the North Shore's largest city, approved adult-use retail in 2020. Stores cluster along the Lynnway (Route 1A) commercial corridor and in the downtown Western Avenue area, serving both Lynn residents and commuters from Revere, Saugus and Peabody.",
+      "regulator": "Massachusetts Cannabis Control Commission",
+      "regulatorUrl": "https://masscannabiscontrol.com/",
+      "regulatorNote": "Several Lynn retailers share proximity to Revere city limits — verify the licensing jurisdiction.",
+      "legalizedYear": "2016", "firstSaleYear": "2018", "localAdultUse": "2020",
+      "neighborhoods": [
+        {"name": "Lynnway / Route 1A", "note": "The main commercial retail corridor along Lynn Harbor."},
+        {"name": "Downtown & Western Avenue", "note": "Central commercial district near the MBTA station."},
+        {"name": "Boston Street", "note": "Western side of the city toward Revere."}
+      ],
+      "taxLines": ["6.25% state sales tax", "10.75% state marijuana excise", "3% local option tax"],
+      "localRules": ["Adult-use 21+ with ID.", "No public consumption on streets, Lynn Beach, parks or MBTA property.", "Open cannabis in vehicles is prohibited."],
+      "sourceTag": "masscannabiscontrol.com"
+    },
+    {
+      "slug": "chelsea",
+      "city": "Chelsea",
+      "state": "MA",
+      "tagline": "A dense, compact city immediately north of Boston.",
+      "intro": "Chelsea, one of the smallest and most densely populated cities in Massachusetts, is immediately north of Boston across the Mystic River. The city approved adult-use retail in 2020, with stores distributed along the Broadway and Everett Avenue corridors — close enough to serve both Chelsea and East Boston demand.",
+      "regulator": "Massachusetts Cannabis Control Commission",
+      "regulatorUrl": "https://masscannabiscontrol.com/",
+      "regulatorNote": "Chelsea's compact area means several storefronts sit within walking distance of each other.",
+      "legalizedYear": "2016", "firstSaleYear": "2018", "localAdultUse": "2020",
+      "neighborhoods": [
+        {"name": "Broadway corridor", "note": "The city's primary north-south commercial spine."},
+        {"name": "Everett Avenue", "note": "East-side commercial retail."},
+        {"name": "Revere Beach Parkway", "note": "North-side commercial parcels toward Revere."}
+      ],
+      "taxLines": ["6.25% state sales tax", "10.75% state marijuana excise", "3% local option tax"],
+      "localRules": ["Adult-use 21+ with ID.", "No public consumption on streets, parks or MBTA property.", "Open cannabis in vehicles is prohibited."],
+      "sourceTag": "masscannabiscontrol.com"
+    },
+    {
+      "slug": "salem",
+      "city": "Salem",
+      "state": "MA",
+      "tagline": "North Shore tourism destination with select retail.",
+      "intro": "Salem, a North Shore city best known for its 1692 witch trials history and heavy Halloween tourism, approved adult-use retail in 2019. Store locations are relatively dispersed, with notable concentrations along the Highland Avenue (Route 107) commercial strip and in the downtown Washington Street vicinity.",
+      "regulator": "Massachusetts Cannabis Control Commission",
+      "regulatorUrl": "https://masscannabiscontrol.com/",
+      "regulatorNote": "Salem's historic downtown district has tight zoning overlays; confirm each premises location.",
+      "legalizedYear": "2016", "firstSaleYear": "2018", "localAdultUse": "2019",
+      "neighborhoods": [
+        {"name": "Downtown & Washington Street", "note": "Central historic commercial district."},
+        {"name": "Highland Avenue / Route 107", "note": "Primary retail strip on the city's west side."},
+        {"name": "Canal Street", "note": "South-side commercial parcels."}
+      ],
+      "taxLines": ["6.25% state sales tax", "10.75% state marijuana excise", "3% local option tax"],
+      "localRules": ["Adult-use 21+ with ID.", "No public consumption on streets, Salem Common or MBTA property — particularly relevant during Halloween-season crowds.", "Open cannabis in vehicles is prohibited."],
+      "sourceTag": "masscannabiscontrol.com"
+    },
+    {
+      "slug": "great-barrington",
+      "city": "Great Barrington",
+      "state": "MA",
+      "tagline": "Southern Berkshires gateway from Connecticut and New York.",
+      "intro": "Great Barrington, a Berkshires town in the southwest corner of Massachusetts, has become a destination retail market for nearby Connecticut and New York residents. Stores cluster along the Main Street (US-7) corridor and at the town's commercial edges, serving both locals and weekend visitors.",
+      "regulator": "Massachusetts Cannabis Control Commission",
+      "regulatorUrl": "https://masscannabiscontrol.com/",
+      "regulatorNote": "Cannabis bought in Great Barrington cannot lawfully cross into Connecticut or New York.",
+      "legalizedYear": "2016", "firstSaleYear": "2018", "localAdultUse": "2019",
+      "neighborhoods": [
+        {"name": "Downtown & Main Street (US-7)", "note": "The town's primary commercial spine."},
+        {"name": "Stockbridge Road", "note": "North-side retail toward Stockbridge."},
+        {"name": "State Road", "note": "South-side commercial parcels toward Sheffield."}
+      ],
+      "taxLines": ["6.25% state sales tax", "10.75% state marijuana excise", "3% local option tax"],
+      "localRules": ["Adult-use 21+ with ID.", "No public consumption on streets, parks or Berkshire Regional Transit property.", "Do not transport cannabis into Connecticut, New York or any neighboring state."],
+      "sourceTag": "masscannabiscontrol.com"
+    },
+    {
+      "slug": "middleborough",
+      "city": "Middleborough",
+      "state": "MA",
+      "tagline": "South Shore / Southcoast gateway along Route 44.",
+      "intro": "Middleborough, a town at the crossroads of Routes 44, 28 and 495 in southeastern Massachusetts, has approved adult-use retail distributed along the Route 44 commercial corridor and in the downtown Center Street vicinity. Its position between the South Shore and Southcoast makes it a secondary retail destination for both regions.",
+      "regulator": "Massachusetts Cannabis Control Commission",
+      "regulatorUrl": "https://masscannabiscontrol.com/",
+      "regulatorNote": "Verify whether an address is in Middleborough proper or in neighboring Lakeville, Rochester or Bridgewater.",
+      "legalizedYear": "2016", "firstSaleYear": "2018", "localAdultUse": "2019",
+      "neighborhoods": [
+        {"name": "Downtown & Center Street", "note": "Central commercial core."},
+        {"name": "Route 44 corridor", "note": "East-west commuter commercial strip."},
+        {"name": "Route 28", "note": "North-south commercial parcels toward Bridgewater."}
+      ],
+      "taxLines": ["6.25% state sales tax", "10.75% state marijuana excise", "3% local option tax"],
+      "localRules": ["Adult-use 21+ with ID.", "No public consumption on streets, parks or GATRA transit property.", "Open cannabis in vehicles is prohibited."],
+      "sourceTag": "masscannabiscontrol.com"
+    },
+    {
+      "slug": "southbridge",
+      "city": "Southbridge",
+      "state": "MA",
+      "tagline": "South-central Massachusetts near the Connecticut line.",
+      "intro": "Southbridge, a town in south-central Massachusetts near the Connecticut state line, approved a cluster of adult-use retail along Route 131 and in the Main Street downtown area. The town has been receptive to industry investment, hosting both retail and manufacturing operations.",
+      "regulator": "Massachusetts Cannabis Control Commission",
+      "regulatorUrl": "https://masscannabiscontrol.com/",
+      "regulatorNote": "Cannabis bought in Southbridge cannot lawfully cross into Connecticut.",
+      "legalizedYear": "2016", "firstSaleYear": "2018", "localAdultUse": "2019",
+      "neighborhoods": [
+        {"name": "Downtown & Main Street", "note": "Central commercial core."},
+        {"name": "Route 131 corridor", "note": "East-west commuter commercial strip."},
+        {"name": "Industrial parcels", "note": "Manufacturing and cultivation facilities on the town's outskirts."}
+      ],
+      "taxLines": ["6.25% state sales tax", "10.75% state marijuana excise", "3% local option tax"],
+      "localRules": ["Adult-use 21+ with ID.", "No public consumption on streets, parks or transit property.", "Do not transport cannabis into Connecticut."],
+      "sourceTag": "masscannabiscontrol.com"
+    },
+    {
+      "slug": "quincy",
+      "city": "Quincy",
+      "state": "MA",
+      "tagline": "South Shore retail along the Red Line corridor.",
+      "intro": "Quincy, a South Shore city on the MBTA Red Line, approved adult-use retail in 2020. Stores concentrate along the Hancock Street downtown corridor and the Southern Artery (Route 3A), serving both Quincy residents and commuters from Weymouth, Braintree and Milton.",
+      "regulator": "Massachusetts Cannabis Control Commission",
+      "regulatorUrl": "https://masscannabiscontrol.com/",
+      "regulatorNote": "Confirm whether an address is in Quincy, Braintree or Weymouth — each municipality licenses separately.",
+      "legalizedYear": "2016", "firstSaleYear": "2018", "localAdultUse": "2020",
+      "neighborhoods": [
+        {"name": "Downtown Quincy & Hancock Street", "note": "Central commercial core along the Red Line."},
+        {"name": "Quincy Center", "note": "Secondary retail around the MBTA Red Line station."},
+        {"name": "Southern Artery / Route 3A", "note": "South-side commercial strip."}
+      ],
+      "taxLines": ["6.25% state sales tax", "10.75% state marijuana excise", "3% local option tax"],
+      "localRules": ["Adult-use 21+ with ID.", "No public consumption on streets, parks or MBTA property.", "Open cannabis in vehicles is prohibited."],
+      "sourceTag": "masscannabiscontrol.com"
+    },
+
+    {
+      "slug": "newark",
+      "city": "Newark",
+      "state": "NJ",
+      "tagline": "New Jersey's largest city, next to Newark Liberty.",
+      "intro": "Newark, New Jersey's largest city and the Essex County seat, licensed its first adult-use retailers in 2022 after the state legalized in November 2020 and began regulated retail on April 21, 2022. Stores are distributed across the city's commercial corridors, including the Broad Street downtown, Ferry Street in the Ironbound and the Springfield Avenue area.",
+      "regulator": "New Jersey Cannabis Regulatory Commission",
+      "regulatorUrl": "https://www.nj.gov/cannabis/",
+      "regulatorNote": "Newark Liberty International Airport prohibits cannabis on its property — do not travel with purchases.",
+      "legalizedYear": "2020", "firstSaleYear": "2022", "localAdultUse": "2022",
+      "neighborhoods": [
+        {"name": "Downtown & Broad Street", "note": "Central commercial district near Newark Penn Station."},
+        {"name": "Ironbound / Ferry Street", "note": "East Ward commercial corridor."},
+        {"name": "Springfield Avenue & Central Ward", "note": "West Newark commercial strip."}
+      ],
+      "taxLines": ["6.625% New Jersey sales tax", "Social Equity Excise Fee (per-ounce, set annually by the CRC)", "up to 2% local transfer tax"],
+      "localRules": ["Adult-use 21+ with government ID.", "Public consumption is prohibited on streets, parks and NJ Transit property.", "Newark Liberty International Airport prohibits cannabis on its property."],
+      "sourceTag": "data.nj.gov"
+    },
+    {
+      "slug": "elizabeth",
+      "city": "Elizabeth",
+      "state": "NJ",
+      "tagline": "Union County's commercial hub, next to Newark Liberty.",
+      "intro": "Elizabeth, New Jersey's fourth-largest city and the Union County seat, licensed its first adult-use retailers in 2022–23. Stores operate along the Elizabeth Avenue and Elmora Avenue commercial corridors, serving a dense urban population that extends into Linden, Hillside and Union.",
+      "regulator": "New Jersey Cannabis Regulatory Commission",
+      "regulatorUrl": "https://www.nj.gov/cannabis/",
+      "regulatorNote": "Elizabeth shares a border with Newark Liberty International Airport — cannabis is prohibited on airport property.",
+      "legalizedYear": "2020", "firstSaleYear": "2022", "localAdultUse": "2022",
+      "neighborhoods": [
+        {"name": "Elizabeth Avenue corridor", "note": "Central commercial spine of the city."},
+        {"name": "Elmora Avenue", "note": "West-side commercial strip."},
+        {"name": "North Broad Street", "note": "North-side commercial parcels toward Hillside."}
+      ],
+      "taxLines": ["6.625% New Jersey sales tax", "Social Equity Excise Fee (per-ounce, set annually by the CRC)", "up to 2% local transfer tax"],
+      "localRules": ["Adult-use 21+ with government ID.", "Public consumption is prohibited.", "Do not transport cannabis across state lines or into Newark Liberty International Airport."],
+      "sourceTag": "data.nj.gov"
+    },
+    {
+      "slug": "camden",
+      "city": "Camden",
+      "state": "NJ",
+      "tagline": "Across the Delaware from Philadelphia.",
+      "intro": "Camden, a Camden County city directly across the Delaware River from Philadelphia, licensed its first adult-use retailers after New Jersey began regulated retail in April 2022. Pennsylvania's status as a medical-only state has made Camden a destination for New Jersey adult-use shoppers — including many from the Philadelphia metro area who cannot buy adult-use product at home.",
+      "regulator": "New Jersey Cannabis Regulatory Commission",
+      "regulatorUrl": "https://www.nj.gov/cannabis/",
+      "regulatorNote": "Cannabis purchased in Camden cannot lawfully be transported across the Delaware River into Pennsylvania.",
+      "legalizedYear": "2020", "firstSaleYear": "2022", "localAdultUse": "2022",
+      "neighborhoods": [
+        {"name": "Downtown & Admiral Wilson Boulevard", "note": "Commercial parcels near the Ben Franklin Bridge approach."},
+        {"name": "Mount Ephraim Avenue", "note": "South Camden commercial corridor."},
+        {"name": "Federal Street", "note": "East Camden commercial strip."}
+      ],
+      "taxLines": ["6.625% New Jersey sales tax", "Social Equity Excise Fee (per-ounce, set annually by the CRC)", "up to 2% local transfer tax"],
+      "localRules": ["Adult-use 21+ with government ID.", "Public consumption is prohibited.", "Do not transport cannabis across the Delaware River into Pennsylvania — a federal and state offense."],
+      "sourceTag": "data.nj.gov"
+    },
+    {
+      "slug": "bloomfield",
+      "city": "Bloomfield",
+      "state": "NJ",
+      "tagline": "Essex County retail just outside Newark.",
+      "intro": "Bloomfield, an Essex County township immediately northwest of Newark, has licensed a growing cluster of adult-use retailers since New Jersey retail opened in April 2022. Stores operate along the Bloomfield Avenue commercial corridor and on side streets near the Garden State Parkway interchange.",
+      "regulator": "New Jersey Cannabis Regulatory Commission",
+      "regulatorUrl": "https://www.nj.gov/cannabis/",
+      "regulatorNote": "Confirm whether an address is in Bloomfield or neighboring Montclair, Nutley or Belleville.",
+      "legalizedYear": "2020", "firstSaleYear": "2022", "localAdultUse": "2022",
+      "neighborhoods": [
+        {"name": "Bloomfield Avenue corridor", "note": "The township's primary east-west commercial spine."},
+        {"name": "Broad Street", "note": "North-south commercial strip toward Montclair."},
+        {"name": "Watsessing Avenue", "note": "South-side commercial parcels."}
+      ],
+      "taxLines": ["6.625% New Jersey sales tax", "Social Equity Excise Fee (per-ounce, set annually by the CRC)", "up to 2% local transfer tax"],
+      "localRules": ["Adult-use 21+ with government ID.", "Public consumption is prohibited.", "Do not transport cannabis across state lines."],
+      "sourceTag": "data.nj.gov"
+    },
+    {
+      "slug": "plainfield",
+      "city": "Plainfield",
+      "state": "NJ",
+      "tagline": "Union County retail along Front Street.",
+      "intro": "Plainfield, a Union County city, licensed adult-use retailers beginning in 2022. Stores concentrate along the Front Street and Park Avenue commercial corridors, serving residents from Plainfield and surrounding Union and Middlesex County communities.",
+      "regulator": "New Jersey Cannabis Regulatory Commission",
+      "regulatorUrl": "https://www.nj.gov/cannabis/",
+      "regulatorNote": "Confirm whether an address is in Plainfield proper or in neighboring South Plainfield or North Plainfield.",
+      "legalizedYear": "2020", "firstSaleYear": "2022", "localAdultUse": "2022",
+      "neighborhoods": [
+        {"name": "Downtown & Front Street", "note": "Central commercial core."},
+        {"name": "Park Avenue corridor", "note": "North-south commercial strip."},
+        {"name": "West 7th Street", "note": "Western commercial parcels."}
+      ],
+      "taxLines": ["6.625% New Jersey sales tax", "Social Equity Excise Fee (per-ounce, set annually by the CRC)", "up to 2% local transfer tax"],
+      "localRules": ["Adult-use 21+ with government ID.", "Public consumption is prohibited.", "Do not transport cannabis across state lines."],
+      "sourceTag": "data.nj.gov"
+    },
+    {
+      "slug": "mt-laurel-township",
+      "city": "Mt Laurel Township",
+      "state": "NJ",
+      "tagline": "Burlington County retail along Route 38 and the Turnpike.",
+      "intro": "Mount Laurel, a Burlington County township, has licensed a cluster of adult-use retailers along the Route 38 and Route 73 commercial corridors near the New Jersey Turnpike's Exit 4. Its position on major highway infrastructure makes it a commuter retail destination for South Jersey and Philadelphia-area shoppers.",
+      "regulator": "New Jersey Cannabis Regulatory Commission",
+      "regulatorUrl": "https://www.nj.gov/cannabis/",
+      "regulatorNote": "Mount Laurel addresses sometimes read 'Mt Laurel Township' or 'Mt Laurel' — both refer to the same municipality.",
+      "legalizedYear": "2020", "firstSaleYear": "2022", "localAdultUse": "2022",
+      "neighborhoods": [
+        {"name": "Route 38 corridor", "note": "Primary commercial retail strip near the Turnpike interchange."},
+        {"name": "Route 73 corridor", "note": "North-south commercial parcels."},
+        {"name": "Church Road", "note": "Western township commercial area."}
+      ],
+      "taxLines": ["6.625% New Jersey sales tax", "Social Equity Excise Fee (per-ounce, set annually by the CRC)", "up to 2% local transfer tax"],
+      "localRules": ["Adult-use 21+ with government ID.", "Public consumption is prohibited.", "Do not transport cannabis across the Delaware River into Pennsylvania."],
+      "sourceTag": "data.nj.gov"
+    },
+    {
+      "slug": "mt-holly",
+      "city": "Mt Holly",
+      "state": "NJ",
+      "tagline": "Historic Burlington County seat with select retail.",
+      "intro": "Mount Holly, a Burlington County township and the county seat, has licensed a small cluster of adult-use retailers since statewide sales began in April 2022. Stores concentrate in the historic downtown area along High Street and on the commercial Route 541 corridor.",
+      "regulator": "New Jersey Cannabis Regulatory Commission",
+      "regulatorUrl": "https://www.nj.gov/cannabis/",
+      "regulatorNote": "Confirm whether an address is in Mt Holly Township proper or in neighboring Eastampton, Westampton or Lumberton.",
+      "legalizedYear": "2020", "firstSaleYear": "2022", "localAdultUse": "2022",
+      "neighborhoods": [
+        {"name": "Downtown & High Street", "note": "Historic commercial core."},
+        {"name": "Route 541 corridor", "note": "Commercial retail strip toward Burlington."},
+        {"name": "Route 38 edge", "note": "Western commercial parcels near Route 38."}
+      ],
+      "taxLines": ["6.625% New Jersey sales tax", "Social Equity Excise Fee (per-ounce, set annually by the CRC)", "up to 2% local transfer tax"],
+      "localRules": ["Adult-use 21+ with government ID.", "Public consumption is prohibited.", "Do not transport cannabis across the Delaware River into Pennsylvania."],
+      "sourceTag": "data.nj.gov"
+    },
+
+    {
+      "slug": "portland",
+      "city": "Portland",
+      "state": "OR",
+      "tagline": "The epicenter of Oregon's mature cannabis market.",
+      "intro": "Oregon voters approved Measure 91 in November 2014, and regulated adult-use cannabis sales began in October 2015 — first through medical dispensaries authorized to sell adult-use product, then through dedicated OLCC-licensed retailers from October 2016 onward. Portland hosts Oregon's largest and most mature retail market, with licensed stores distributed across all five of the city's quadrants.",
+      "regulator": "Oregon Liquor and Cannabis Commission",
+      "regulatorUrl": "https://www.oregon.gov/olcc/",
+      "regulatorNote": "Oregon's cannabis market has consolidated significantly since 2020; store brands may change hands without a storefront moving.",
+      "legalizedYear": "2014", "firstSaleYear": "2015", "localAdultUse": "2015",
+      "neighborhoods": [
+        {"name": "Northeast Portland (Alberta, Hollywood)", "note": "Dense cluster of retailers along NE Alberta Street and Sandy Boulevard."},
+        {"name": "Southeast Portland (Division, Hawthorne)", "note": "Active retail along SE Division Street, Hawthorne Boulevard and Powell."},
+        {"name": "North Portland (Mississippi, St. Johns)", "note": "Interstate Avenue and N Lombard corridor retail."},
+        {"name": "Southwest & Downtown", "note": "Downtown core and SW Barbur Boulevard retailers."},
+        {"name": "East Portland / 82nd Avenue", "note": "The 82nd Avenue retail corridor serving outer east neighborhoods."}
+      ],
+      "taxLines": ["17% state cannabis tax on retail sales", "up to 3% local option tax (Portland applies 3%)"],
+      "localRules": ["Adult-use 21+ with ID; Oregon has no distinct medical retail — patients buy at OLCC-licensed stores.", "Public consumption of cannabis is prohibited on streets, sidewalks, parks and TriMet property.", "Driving under the influence is a criminal offense; open cannabis containers in vehicles are prohibited.", "Portland International Airport prohibits cannabis on its property; do not transport cannabis across state lines."],
+      "sourceTag": "cannlytics / OLCC"
+    },
+
+    {
+      "slug": "anchorage",
+      "city": "Anchorage",
+      "state": "AK",
+      "tagline": "Alaska's largest city and its primary cannabis retail market.",
+      "intro": "Alaska voters approved Ballot Measure 2 in November 2014, and regulated adult-use cannabis sales began in October 2016. Anchorage, which hosts roughly 40% of the state's population, is the dominant retail market. The state has no separate medical dispensary category — patients and adult-use consumers both shop at the same licensed retail stores.",
+      "regulator": "Alaska Alcohol and Marijuana Control Office (AMCO)",
+      "regulatorUrl": "https://www.commerce.alaska.gov/web/amco/",
+      "regulatorNote": "AMCO maintains a public licensee database and detailed enforcement records.",
+      "legalizedYear": "2014", "firstSaleYear": "2016", "localAdultUse": "2016",
+      "neighborhoods": [
+        {"name": "Midtown", "note": "Benson Boulevard, Fireweed Lane and Northern Lights Boulevard retail cluster."},
+        {"name": "Downtown & South Addition", "note": "4th Avenue and C Street commercial corridors."},
+        {"name": "Spenard", "note": "Spenard Road retail strip serving west Anchorage."},
+        {"name": "South Anchorage", "note": "Dimond Boulevard and Old Seward Highway retail."}
+      ],
+      "taxLines": ["$50/oz state excise on flower (lower rates for other product categories)", "5% Anchorage municipal sales tax on cannabis"],
+      "localRules": ["Adult-use 21+ with government ID.", "Public consumption is prohibited.", "Ted Stevens Anchorage International Airport prohibits cannabis on its property.", "Do not transport cannabis across any state line, and do not carry it on any flight."],
+      "sourceTag": "cannlytics / AMCO"
+    },
+
+    {
+      "slug": "sioux-falls",
+      "city": "Sioux Falls",
+      "state": "SD",
+      "tagline": "South Dakota's largest city and medical retail hub.",
+      "intro": "South Dakota voters approved Initiated Measure 26 in November 2020, creating a medical cannabis program. The state does not currently have legal adult-use retail: recreational measures were defeated in subsequent election cycles. Sioux Falls, as the state's largest city, hosts the densest cluster of licensed medical dispensaries — open only to patients registered with the South Dakota Department of Health.",
+      "regulator": "South Dakota Department of Health — Medical Cannabis Program",
+      "regulatorUrl": "https://medcannabis.sd.gov/",
+      "regulatorNote": "A valid South Dakota medical cannabis card is required to purchase at any listed dispensary.",
+      "legalizedYear": "2020", "firstSaleYear": "2022", "localAdultUse": "—",
+      "neighborhoods": [
+        {"name": "West Sioux Falls / Western Avenue", "note": "Multiple licensed dispensaries along Western Avenue and 41st Street."},
+        {"name": "Downtown & East Sioux Falls", "note": "Phillips Avenue and Minnesota Avenue commercial corridors."},
+        {"name": "North Sioux Falls", "note": "Benson Road and North Cliff Avenue commercial parcels."}
+      ],
+      "taxLines": ["4.5% state sales tax", "2% Sioux Falls municipal sales tax"],
+      "localRules": ["Medical access only; a valid South Dakota medical cannabis card is required.", "Public consumption of cannabis is prohibited anywhere in South Dakota.", "Native Nations Cannabis on Flandreau Santee Sioux land operates under tribal law and serves both tribal and state cardholders — this is a separate jurisdiction.", "Do not transport cannabis across state lines."],
+      "sourceTag": "munchmakers listing / SD DOH"
+    },
+
+    {
+      "slug": "omaha",
+      "city": "Omaha",
+      "state": "NE",
+      "tagline": "Nebraska's largest city — hemp retail only for now.",
+      "intro": "Nebraska voters approved Initiatives 437 and 438 in November 2024, authorizing a medical cannabis program and a regulatory commission. As of research date, no state-licensed medical dispensary has opened in Nebraska; the Nebraska Medical Cannabis Commission is still finalizing rules. This guide therefore covers Omaha's hemp and CBD retail — the only federally compliant cannabinoid products legally sold in the state today.",
+      "regulator": "Nebraska Medical Cannabis Commission",
+      "regulatorUrl": "https://ag.nebraska.gov/",
+      "regulatorNote": "Marijuana and marijuana products are illegal in Nebraska. Only hemp-derived products within federal limits (≤0.3% delta-9 THC) are currently sold at retail.",
+      "legalizedYear": "2024", "firstSaleYear": "pending", "localAdultUse": "not legal",
+      "neighborhoods": [
+        {"name": "West Omaha", "note": "Pacific Street, 132nd Street and West Dodge Road commercial corridors."},
+        {"name": "Midtown & Downtown", "note": "Dodge Street, Farnam Street and the central commercial district."},
+        {"name": "South Omaha & Papillion", "note": "L Street corridor and surrounding suburban retail."}
+      ],
+      "taxLines": ["5.5% state sales tax", "1.5% Omaha municipal sales tax"],
+      "localRules": ["No state-licensed cannabis dispensaries are open. Marijuana remains illegal under state law.", "Only hemp-derived products within federal limits are sold at retail.", "Federal hemp rules change on December 11, 2026 — most intoxicating hemp-THC products fall outside the legal definition of hemp. Non-intoxicating CBD remains available.", "Do not transport cannabis across any state line."],
+      "sourceTag": "cbdamericanshaman.com"
     }
   ]
 }
