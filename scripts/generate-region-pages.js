@@ -3,6 +3,53 @@
 const fs = require('fs');
 const path = require('path');
 const { REGIONS, STATE_STYLE } = require('./region-config.js');
+const CITY_COORDS = require('./city-coords.js');
+const topo = require('us-atlas/states-10m.json');
+const { feature } = require('topojson-client');
+const { geoMercator, geoPath } = require('d3-geo');
+
+const ANSI = { '01':'AL','02':'AK','04':'AZ','05':'AR','06':'CA','08':'CO','09':'CT','10':'DE','11':'DC','12':'FL','13':'GA','15':'HI','16':'ID','17':'IL','18':'IN','19':'IA','20':'KS','21':'KY','22':'LA','23':'ME','24':'MD','25':'MA','26':'MI','27':'MN','28':'MS','29':'MO','30':'MT','31':'NE','32':'NV','33':'NH','34':'NJ','35':'NM','36':'NY','37':'NC','38':'ND','39':'OH','40':'OK','41':'OR','42':'PA','44':'RI','45':'SC','46':'SD','47':'TN','48':'TX','49':'UT','50':'VT','51':'VA','53':'WA','54':'WV','55':'WI','56':'WY' };
+const STATE_FEATURES = {};
+(() => {
+  const fc = feature(topo, topo.objects.states);
+  for (const f of fc.features) {
+    const code = ANSI[String(f.id).padStart(2,'0')];
+    if (code) STATE_FEATURES[code] = f;
+  }
+})();
+const PROJ_CACHE = {};
+function stateProjection(code, W=200, H=160) {
+  const key = `${code}_${W}x${H}`;
+  if (PROJ_CACHE[key]) return PROJ_CACHE[key];
+  const f = STATE_FEATURES[code];
+  if (!f) return null;
+  const proj = geoMercator().fitSize([W-16, H-16], f);
+  const t = proj.translate();
+  proj.translate([t[0]+8, t[1]+8]);
+  PROJ_CACHE[key] = { proj, feature: f };
+  return PROJ_CACHE[key];
+}
+function cityTileSvg(stateCode, cityLatLon, inkColor) {
+  const W=200, H=160;
+  const sp = stateProjection(stateCode, W, H);
+  if (!sp) return '';
+  const pathStr = geoPath(sp.proj)(sp.feature);
+  let pin = '';
+  if (cityLatLon) {
+    const xy = sp.proj([cityLatLon[1], cityLatLon[0]]);
+    if (xy && isFinite(xy[0]) && isFinite(xy[1])) {
+      const [x,y] = xy;
+      // Teardrop pin, large enough to read at tile scale, always visible (no inherited opacity).
+      // Pin color flips so it's always high contrast on the tile (yellow on dark tiles, navy on gold tiles).
+      const dark = inkColor && inkColor.toLowerCase()==='#ffffff';
+      const pinFill = dark ? '#FFBE0B' : '#023E73';
+      const pinStroke = dark ? '#1a1300' : '#ffffff';
+      const dotFill = dark ? '#1a1300' : '#ffffff';
+      pin = `<g opacity="1" style="opacity:1"><path d="M${x} ${y-12} c-5.4 0 -9 3.6 -9 8.4 0 6.4 9 14 9 14 s9 -7.6 9 -14 c0 -4.8 -3.6 -8.4 -9 -8.4 z" fill="${pinFill}" stroke="${pinStroke}" stroke-width="1.8"/><circle cx="${x}" cy="${(y-3.6).toFixed(1)}" r="3" fill="${dotFill}"/></g>`;
+    }
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" fill="none" stroke="${inkColor}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="${pathStr}"/>${pin}</svg>`;
+}
 
 const HAVE_GUIDE = { CO: ['denver'] };
 const HAVE_TRAIL = { CO: ['denver'] };
@@ -86,7 +133,8 @@ h1{font:800 clamp(34px,4.4vw,52px)/1.05 Inter;margin:0 0 14px;color:var(--ink);l
 .st{position:relative;aspect-ratio:1000/420;border-radius:clamp(14px,2.4vw,25px);overflow:hidden;color:#fff;text-decoration:none;box-shadow:0 5px 12px #172c231c;container-type:inline-size;transition:transform .15s,box-shadow .15s;display:block}
 .st:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.18)}
 .st .bg{position:absolute;inset:0;background:linear-gradient(140deg,var(--a),var(--b))}
-.st .outline{position:absolute;inset:0;z-index:1;display:grid;place-items:center;opacity:.22;padding:4% 3% 4% 42%}
+.st .outline{position:absolute;inset:0;z-index:1;display:grid;place-items:center;opacity:.55;padding:4% 3% 4% 42%}
+.st .outline g[opacity="1"]{opacity:1!important}
 .st .outline svg{width:100%;height:100%;max-height:100%}
 .st .photo{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
 .st .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.04) 40%,rgba(0,0,0,.65) 100%);z-index:1}
@@ -210,14 +258,18 @@ function render(outDir, D) {
         const haveList = have[code] || [];
         const style = STATE_STYLE[code] || ['#026873','#005560','#ffffff'];
         const [a,b,ink] = style;
+        const cityCoords = CITY_COORDS[code] || {};
         const cityTiles = cities.map(citySlug=>{
           const has = haveList.includes(citySlug);
           const cName = titleCase(citySlug);
+          const coord = cityCoords[citySlug] || null;
+          const svg = cityTileSvg(code, coord, ink);
+          const outline = svg ? `<span class="outline" style="color:${ink}">${svg}</span>` : '';
           if (has) {
             const href = flow==='guides' ? `/city/${citySlug}/` : `/trail/${citySlug}/`;
-            return `<a class="st" href="${href}" style="--a:${a};--b:${b};--ink:${ink}"><span class="bg"></span><span class="badge">Available</span><div class="name">${cName}</div><div class="sub">${flow==='guides'?'Annual City Guidebook':'Cannabis Trail'}</div><div class="cta">Open &rsaquo;</div></a>`;
+            return `<a class="st" href="${href}" style="--a:${a};--b:${b};--ink:${ink}"><span class="bg"></span>${outline}<span class="badge">Available</span><div class="name">${cName}</div><div class="sub">${flow==='guides'?'Annual City Guidebook':'Cannabis Trail'}</div><div class="cta">Open &rsaquo;</div></a>`;
           }
-          return `<a class="st" href="#" style="--a:${a};--b:${b};--ink:${ink};opacity:.72"><span class="bg"></span><span class="badge" style="background:#fff;color:#555">Coming soon</span><div class="name">${cName}</div><div class="sub">${flow==='guides'?'Guide in development':'Trail in development'}</div><div class="cta">&nbsp;</div></a>`;
+          return `<a class="st" href="#" style="--a:${a};--b:${b};--ink:${ink};opacity:.78"><span class="bg"></span>${outline}<span class="badge" style="background:#fff;color:#555">Coming soon</span><div class="name">${cName}</div><div class="sub">${flow==='guides'?'Guide in development':'Trail in development'}</div><div class="cta">&nbsp;</div></a>`;
         }).join('') || `<p style="color:var(--gray7)">No cities tracked yet in ${name}. Check back soon.</p>`;
         const stateHtml = HEAD(`${name} ${flowLabel} | Dispensary.Reviews`,
           `${name} ${flowLabel.toLowerCase()} by city. ${haveList.length>0?`${haveList.length} available today.`:'More coming soon.'}`,
