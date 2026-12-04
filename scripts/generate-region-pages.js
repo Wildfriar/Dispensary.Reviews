@@ -117,7 +117,13 @@ h1{font:800 clamp(36px,4.5vw,56px)/1.05 Inter;margin:0 0 14px;color:var(--ink);l
 .tile small{display:block;font:500 13px Inter;color:rgba(255,255,255,.8);margin-top:4px;position:relative;z-index:1}
 .tile .arrow{align-self:flex-end;font:600 13px Inter;color:#fff;opacity:.85;position:relative;z-index:1}
 .tile .st{position:absolute;inset:auto 0 0 0;width:70%;max-height:70%;opacity:.25;right:12px;bottom:12px;margin-left:auto}
-.tile .st svg{width:100%;height:100%}
+.tile .st img,.tile .st svg{width:100%;height:100%}
+.tile.photo{background-position:center;background-size:cover;min-height:220px;padding:0;overflow:hidden}
+.tile.photo .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.72) 100%)}
+.tile.photo .inner{position:relative;z-index:2;padding:28px 24px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.tile.photo h3,.tile.photo small,.tile.photo .arrow{color:#fff}
+.tile.photo small{color:rgba(255,255,255,.9)}
+.tile.photo .n{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.95);color:var(--ink);font:700 10px Inter;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;z-index:3}
 .tile.gold{background:var(--gold);color:#1a1300}.tile.gold h3,.tile.gold .arrow{color:#1a1300}.tile.gold small{color:rgba(26,19,0,.7)}
 .tile.navy{background:var(--navy)}.tile.ink{background:var(--ink)}
 .tile.soon{background:#fff;color:var(--ink);border:1px dashed var(--line)}
@@ -170,6 +176,11 @@ function render(outDir, D) {
         const nCities = (CITIES_BY_STATE[code]||[]).length;
         const haveN = (have[code]||[]).length;
         const badge = haveN>0 ? `<span class="n">${haveN} ${flow==='guides'?'guide':'trail'}${haveN>1?'s':''}</span>` : '';
+        const photoRel = path.join('site','img','state-tiles',`${code}.jpg`);
+        const hasPhoto = fs.existsSync(path.join(__dirname,'..',photoRel));
+        if (hasPhoto) {
+          return `<a class="tile photo" href="/${flow}/${rSlug}/${code.toLowerCase()}/" style="background-image:url(/img/state-tiles/${code}.jpg)">${badge?badge.replace('class="n"','class="n"'):''}<span class="shade"></span><div class="inner"><div><h3>${name}</h3><small>${nCities} cit${nCities===1?'y':'ies'} covered</small></div><span class="arrow">View cities &rsaquo;</span></div></a>`;
+        }
         const stPath = `/img/states/${code}.svg`;
         return `<a class="tile ${cls}" href="/${flow}/${rSlug}/${code.toLowerCase()}/">${badge}<div><h3>${name}</h3><small>${nCities} cit${nCities===1?'y':'ies'} covered</small></div><span class="arrow">View cities &rsaquo;</span><span class="st"><img src="${stPath}" alt="" aria-hidden="true"></span></a>`;
       }).join('');
