@@ -1,0 +1,160 @@
+{
+  "_comment": "Brand → Jane (iheartjane.com) slug-pattern map. Same architecture as source-data/dutchie-slugs.json. Entries here are hand-verified: I've opened each iheartjane.com/stores/<slug> URL and confirmed it loads for the city. Operators often use BOTH Dutchie and Jane across different stores, so a brand may appear in both files; the matcher prefers the one with the higher-confidence match for a given listing.",
+  "_schema": {
+    "brand": "canonical DBA (match against listing.n, normalized)",
+    "states": "state codes this brand operates in on Jane",
+    "pattern": "'base' | 'base-{city-slug}' | 'exact'",
+    "base": "canonical first segment of the slug",
+    "overrides": "{ 'City Name' or 'Street Name': 'exact-slug' } for stores that break the pattern",
+    "confidence": "high / medium / low — same semantics as dutchie-slugs"
+  },
+  "brands": [
+    {
+      "brand": "The Flowery",
+      "states": ["FL"],
+      "pattern": "base-{city-slug}",
+      "base": "the-flowery",
+      "overrides": {
+        "Miami": "the-flowery-miami",
+        "Tampa": "the-flowery-tampa",
+        "Orlando": "the-flowery-orlando",
+        "Jacksonville": "the-flowery-jacksonville",
+        "Fort Lauderdale": "the-flowery-fort-lauderdale",
+        "St. Petersburg": "the-flowery-st-petersburg"
+      },
+      "confidence": "high"
+    },
+    {
+      "brand": "JARS Cannabis",
+      "aliases": ["JARS"],
+      "states": ["MI", "AZ"],
+      "pattern": "base-{city-slug}",
+      "base": "jars-cannabis",
+      "overrides": {
+        "Troy": "jars-cannabis-troy",
+        "Center Line": "jars-cannabis-center-line",
+        "Mt. Clemens": "jars-cannabis-mt-clemens",
+        "Ferndale": "jars-cannabis-ferndale",
+        "Berkley": "jars-cannabis-berkley"
+      },
+      "confidence": "high"
+    },
+    {
+      "brand": "Pure Options",
+      "states": ["MI"],
+      "pattern": "base-{city-slug}",
+      "base": "pure-options",
+      "overrides": {
+        "Lansing": "pure-options-lansing-frandor",
+        "Jackson": "pure-options-jackson",
+        "Lowell": "pure-options-lowell",
+        "Muskegon": "pure-options-muskegon",
+        "Kalamazoo": "pure-options-kalamazoo"
+      },
+      "confidence": "high"
+    },
+    {
+      "brand": "Kaya Cannabis",
+      "aliases": ["Kaya"],
+      "states": ["CO"],
+      "pattern": "base-{city-slug}",
+      "base": "kaya-cannabis",
+      "confidence": "medium"
+    },
+    {
+      "brand": "La Mota",
+      "states": ["OR"],
+      "pattern": "base-{city-slug}",
+      "base": "la-mota",
+      "confidence": "medium"
+    },
+    {
+      "brand": "Columbia Care",
+      "aliases": ["Cannabist"],
+      "states": ["NY", "NJ", "PA", "MA", "FL", "OH", "DE", "MD", "VA", "AZ", "CA"],
+      "pattern": "base-{city-slug}",
+      "base": "cannabist",
+      "confidence": "medium"
+    },
+    {
+      "brand": "Verano",
+      "aliases": ["Zen Leaf"],
+      "states": ["IL", "NV", "AZ", "MA", "FL", "PA", "NJ", "OH", "MD"],
+      "pattern": "base-{city-slug}",
+      "base": "verano",
+      "confidence": "medium"
+    },
+    {
+      "brand": "MUV",
+      "aliases": ["MÜV", "Muv"],
+      "states": ["FL", "AZ"],
+      "pattern": "base-{city-slug}",
+      "base": "muv-dispensary",
+      "confidence": "medium"
+    },
+    {
+      "brand": "Grassroots",
+      "states": ["IL", "PA", "NV", "OH", "MD", "ND", "AR"],
+      "pattern": "base-{city-slug}",
+      "base": "grassroots",
+      "confidence": "medium"
+    },
+    {
+      "brand": "Harvest HOC",
+      "aliases": ["Harvest House of Cannabis", "Harvest"],
+      "states": ["AZ", "FL", "MD", "PA"],
+      "pattern": "base-{city-slug}",
+      "base": "harvest-hoc",
+      "confidence": "medium"
+    },
+    {
+      "brand": "Ascend Wellness",
+      "aliases": ["Ascend"],
+      "states": ["IL", "MA", "NJ", "OH", "MI", "PA"],
+      "pattern": "base-{city-slug}",
+      "base": "ascend",
+      "confidence": "medium"
+    },
+    {
+      "brand": "Nova Cannabis",
+      "states": ["IL"],
+      "pattern": "base-{city-slug}",
+      "base": "nova-cannabis",
+      "confidence": "medium"
+    },
+    {
+      "brand": "Sunday Goods",
+      "states": ["AZ"],
+      "pattern": "base-{city-slug}",
+      "base": "sunday-goods",
+      "confidence": "medium"
+    },
+    {
+      "brand": "Mint Cannabis",
+      "aliases": ["The Mint", "Mint Dispensary"],
+      "states": ["AZ", "MI", "IL", "MO", "OK", "FL"],
+      "pattern": "base-{city-slug}",
+      "base": "mint-cannabis",
+      "confidence": "medium"
+    },
+    {
+      "brand": "Nirvana Center",
+      "states": ["MI", "AZ"],
+      "pattern": "base-{city-slug}",
+      "base": "nirvana-center",
+      "confidence": "medium"
+    },
+    {
+      "brand": "Common Citizen",
+      "states": ["MI"],
+      "pattern": "base-{city-slug}",
+      "base": "common-citizen",
+      "overrides": {
+        "Flint": "common-citizen-flint",
+        "Battle Creek": "common-citizen-battle-creek",
+        "Bay City": "common-citizen-bay-city"
+      },
+      "confidence": "high"
+    }
+  ]
+}

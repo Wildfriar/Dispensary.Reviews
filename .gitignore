@@ -3,3 +3,4 @@ dist/
 .DS_Store
 *.log
 source-data/dutchie-resolved.json
+source-data/jane-resolved.json

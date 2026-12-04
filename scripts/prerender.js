@@ -190,6 +190,11 @@ function listingPage(l, state) {
     : l.dutchie_hint
     ? `<a class="btn btn-ot" href="https://dutchie.com/dispensary/${esc(l.dutchie_hint)}" rel="noopener" target="_blank">Shop menu on Dutchie →</a>`
     : '';
+  const janeBtn = l.jane
+    ? `<a class="btn btn-gd" href="https://www.iheartjane.com/stores/${esc(l.jane)}" rel="noopener" target="_blank">Shop menu on Jane</a>`
+    : l.jane_hint
+    ? `<a class="btn btn-ot" href="https://www.iheartjane.com/stores/${esc(l.jane_hint)}" rel="noopener" target="_blank">Shop menu on Jane →</a>`
+    : '';
   const mapBtn = `<a class="btn btn-gd" href="${SITE}/#d-${l.id}">See on the interactive map →</a>`;
   const dealBanner = l.deal ? `<div style="background:linear-gradient(90deg,#fff8e1,#fff);border:1.5px solid #FFBE0B;border-radius:14px;padding:14px 18px;margin:0 0 24px;display:flex;align-items:center;gap:14px"><span style="background:#FFBE0B;color:#fff;font:700 11px Inter;padding:5px 11px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase">Today's deal</span><b>${esc(l.deal)}</b></div>` : '';
 
@@ -211,7 +216,7 @@ ${pillsFor(l)}
 <p class="meta"><b>${esc(l.a)}</b>, ${esc(l.c)}, ${esc(l.s)}${l.z ? ' ' + esc(l.z) : ''}</p>
 <p class="meta"><b>Dispensary type:</b> ${esc(typesLabel)}</p>
 ${hours}
-<div class="cta">${callBtn}${dutchieBtn}${webBtn}${mapBtn}</div>
+<div class="cta">${callBtn}${dutchieBtn}${janeBtn}${webBtn}${mapBtn}</div>
 <p class="meta" style="font-size:13px;margin-top:10px">Source: ${esc(l.src)}</p>
 </div>
 </section>
@@ -220,13 +225,23 @@ ${l.desc ? `<p class="lede">${esc(l.desc)}</p>` : `<p class="lede">${esc(descBas
 ${products}
 ${amenities}
 ${payment}
-${l.dutchie ? `<section style="margin-top:28px">
+${(l.dutchie || l.jane) ? (() => {
+  const d = !!l.dutchie;
+  const src = d ? 'Dutchie' : 'Jane';
+  const iframeSrc = d
+    ? `https://dutchie.com/embedded-menu/${esc(l.dutchie)}`
+    : `https://www.iheartjane.com/stores/${esc(l.jane)}?embedded=true`;
+  const openHref = d
+    ? `https://dutchie.com/dispensary/${esc(l.dutchie)}`
+    : `https://www.iheartjane.com/stores/${esc(l.jane)}`;
+  return `<section style="margin-top:28px">
 <h2 style="font:700 24px Inter;margin:0 0 6px">Live menu &amp; deals</h2>
-<p style="color:#555;font-size:14px;margin:0 0 10px">Current stock, prices and promotional offers via Dutchie.</p>
-<div style="position:relative;width:100%;aspect-ratio:3/4;max-height:900px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fafafa"><iframe src="https://dutchie.com/embedded-menu/${esc(l.dutchie)}" loading="lazy" allow="payment" title="${esc(l.n)} menu" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
-<p style="font-size:12px;color:#555;margin-top:8px"><a href="https://dutchie.com/dispensary/${esc(l.dutchie)}" target="_blank" rel="noopener">Open full menu on Dutchie →</a></p>
-<p style="font-size:11.5px;color:#777;margin-top:6px;line-height:1.5"><b>Menu &amp; promotional terms provided by the dispensary via Dutchie.</b> Dispensary.Reviews does not verify pricing, availability, discount terms, product testing or compliance with state and local law. Prices, deals and inventory change frequently; confirm all terms at the register before purchase. Not an offer or advertisement from Dispensary.Reviews.</p>
-</section>` : ''}
+<p style="color:#555;font-size:14px;margin:0 0 10px">Current stock, prices and promotional offers via ${src}.</p>
+<div style="position:relative;width:100%;aspect-ratio:3/4;max-height:900px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fafafa"><iframe src="${iframeSrc}" loading="lazy" allow="payment" title="${esc(l.n)} menu" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+<p style="font-size:12px;color:#555;margin-top:8px"><a href="${openHref}" target="_blank" rel="noopener">Open full menu on ${src} →</a></p>
+<p style="font-size:11.5px;color:#777;margin-top:6px;line-height:1.5"><b>Menu &amp; promotional terms provided by the dispensary via ${src}.</b> Dispensary.Reviews does not verify pricing, availability, discount terms, product testing or compliance with state and local law. Prices, deals and inventory change frequently; confirm all terms at the register before purchase. Not an offer or advertisement from Dispensary.Reviews.</p>
+</section>`;
+})() : ''}
 <section class="state">
 <h3>About ${esc(state.n)} cannabis law</h3>
 <p>${esc(LEGAL[state.st] || 'State cannabis law applies.')}${state.note ? ' ' + esc(state.note) : ''}</p>
