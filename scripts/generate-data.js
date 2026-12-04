@@ -45,21 +45,24 @@ for (const o of L) { if (o.x == null) continue; const k = o.x + ',' + o.y; pos[k
 // Carry over IDs (keeps existing links working), Select flags and phone numbers.
 for (const o of L) { const p = prev[lkey(o)]; if (p) { o.id = p.id; o.sel = p.sel || 0; if (p.ph) o.ph = p.ph; if (p.prem) o.prem = p.prem; for (const k of ["desc","prod","am","pay","hrs","web","img","deal","dutchie"]) if (p[k] !== undefined) o[k] = p[k]; } }
 
-// Auto-wire Dutchie embed slugs from the matcher (source-data/dutchie-resolved.json).
-// HIGH-confidence matches populate listing.dutchie (triggers full embed).
-// MEDIUM matches populate listing.dutchie_hint (triggers outbound 'Shop menu on Dutchie →' button).
-// Any pre-existing hand-verified listing.dutchie wins — the matcher never overwrites.
-try {
-  const slugify = s => (s || '').toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').trim();
-  const dutchie = require('../source-data/dutchie-resolved.json');
-  let wiredHigh = 0, wiredMed = 0;
-  for (const o of L) {
-    const key = (o.s + '-' + slugify(o.n) + '-' + slugify(o.c) + '-' + (o.z || '')).toLowerCase();
-    if (!o.dutchie && dutchie.high[key]) { o.dutchie = dutchie.high[key]; wiredHigh++; }
-    else if (!o.dutchie && !o.dutchie_hint && dutchie.med[key]) { o.dutchie_hint = dutchie.med[key]; wiredMed++; }
-  }
-  console.log(`dutchie wired: ${wiredHigh} HIGH (embed) + ${wiredMed} MED (outbound link)`);
-} catch (e) { /* matcher output missing — build still works */ }
+// Auto-wire POS platform menu slugs from the matchers.
+// HIGH matches populate listing.<platform> (triggers full embed).
+// MEDIUM matches populate listing.<platform>_hint (outbound button only).
+// Any pre-existing hand-verified listing.<platform> wins.
+const _slugify = s => (s || '').toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').trim();
+for (const [platform, file] of [['dutchie', '../source-data/dutchie-resolved.json'], ['jane', '../source-data/jane-resolved.json']]) {
+  try {
+    const m = require(file);
+    const hintKey = platform + '_hint';
+    let wiredHigh = 0, wiredMed = 0;
+    for (const o of L) {
+      const key = (o.s + '-' + _slugify(o.n) + '-' + _slugify(o.c) + '-' + (o.z || '')).toLowerCase();
+      if (!o[platform] && m.high[key]) { o[platform] = m.high[key]; wiredHigh++; }
+      else if (!o[platform] && !o[hintKey] && m.med[key]) { o[hintKey] = m.med[key]; wiredMed++; }
+    }
+    console.log(`${platform} wired: ${wiredHigh} HIGH (embed) + ${wiredMed} MED (outbound link)`);
+  } catch (e) { /* matcher output missing — build still works */ }
+}
 
 const cnt = {}; for (const s of old.states) cnt[s.c] = { rec: 0, med: 0, hemp: 0, tot: 0 };
 for (const l of L) { if (!cnt[l.s]) { console.error('Unknown state', l.s); process.exit(1); } cnt[l.s].tot++; l.cats.forEach(c => cnt[l.s][c]++); }

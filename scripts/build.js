@@ -8,9 +8,10 @@ const src = path.join(root, 'site');
 const out = path.join(root, 'dist');
 const SITE = 'https://www.dispensary.reviews';
 
-// Before cloning the site into dist, re-run the Dutchie menu-slug matcher so
-// source-data/dutchie-resolved.json is current for generate-data.js to pick up.
+// Before cloning the site into dist, re-run the POS menu-slug matchers so
+// source-data/{dutchie,jane}-resolved.json are current for generate-data.js to pick up.
 try { require('./match-dutchie.js').run(); } catch (e) { console.warn('dutchie matcher skipped:', e.message); }
+try { require('./match-jane.js').run(); } catch (e) { console.warn('jane matcher skipped:', e.message); }
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(src, out, { recursive: true });
