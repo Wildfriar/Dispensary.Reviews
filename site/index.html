@@ -884,37 +884,45 @@ function chat(){$('#chatb').innerHTML=`Hi! 👋 Looking for a dispensary? Pick a
 $('#chatbtn').onclick=()=>{$('#chatp').classList.toggle('on');chat()};
 $('#chatx').onclick=(e)=>{e.stopPropagation();$('#chatp').classList.remove('on')};
 
-// Auto-scroll horizontal carousels in a continuous loop. Pauses on hover,
+// Continuous-loop auto-scroll on horizontal carousels. Pauses on hover,
 // touch, click or user-initiated scroll; resumes after a short cool-down.
+// Defers the clone+loop setup until the row is actually overflowing (images
+// loaded, layout settled). Idempotent — safe to call repeatedly on SPA
+// route changes.
 function startAutoScroll(){
   const prefersReduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(prefersReduced)return;
   for(const r of document.querySelectorAll('.row')){
-    if(r.__as)continue; r.__as=1;
-    // Only loop rows that actually overflow (no point on a short row)
-    if(r.scrollWidth<=r.clientWidth+4) continue;
-    // Clone the children once so [A B C] → [A B C A B C] — the loop-reset
-    // becomes an invisible jump at the halfway point instead of a smooth
-    // snap back to zero.
-    const orig=[...r.children];
-    for(const c of orig){const d=c.cloneNode(true);d.setAttribute('aria-hidden','true');d.setAttribute('tabindex','-1');r.appendChild(d);}
-    r.__halfW=r.scrollWidth/2;
+    if(r.__asInit)continue; r.__asInit=1;
     const pause=d=>{r.__pz=1;clearTimeout(r.__pzT);r.__pzT=setTimeout(()=>r.__pz=0,d||3500)};
     r.addEventListener('mouseenter',()=>r.__pz=1);
     r.addEventListener('mouseleave',()=>r.__pz=0);
     r.addEventListener('touchstart',()=>pause(5000),{passive:true});
     r.addEventListener('pointerdown',()=>pause(5000));
     r.addEventListener('scroll',()=>{if(r.__self)return;pause(3500)});
+    const trySetup=()=>{
+      if(r.__asReady)return true;
+      if(r.scrollWidth<=r.clientWidth+4)return false;
+      // Clone children once so [A B C] → [A B C A B C] for seamless wrap
+      const orig=[...r.children];
+      for(const c of orig){const d=c.cloneNode(true);d.setAttribute('aria-hidden','true');d.setAttribute('tabindex','-1');r.appendChild(d);}
+      r.__halfW=r.scrollWidth/2;
+      r.__asReady=1;
+      return true;
+    };
     const tick=()=>{
       if(r.__pz||document.hidden)return;
+      if(!trySetup())return; // keep polling until row overflows
       r.__self=1;
-      if(r.scrollLeft>=r.__halfW) r.scrollLeft-=r.__halfW; // silent wrap
+      if(r.scrollLeft>=r.__halfW)r.scrollLeft-=r.__halfW;
       else r.scrollLeft+=1;
       requestAnimationFrame(()=>{r.__self=0});
     };
     r.__asInt=setInterval(tick,90);
-    // If the viewport width changes (orientation flip), recompute halfW
-    window.addEventListener('resize',()=>{r.__halfW=r.scrollWidth/2},{passive:true});
+    // Recompute halfW on viewport changes (orientation, font-load, late images)
+    const recompute=()=>{if(r.__asReady)r.__halfW=r.scrollWidth/2};
+    window.addEventListener('resize',recompute,{passive:true});
+    if(window.ResizeObserver){new ResizeObserver(recompute).observe(r);}
   }
 }
 if(document.readyState!=='loading')setTimeout(startAutoScroll,600);else document.addEventListener('DOMContentLoaded',()=>setTimeout(startAutoScroll,600));
