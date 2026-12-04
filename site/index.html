@@ -916,7 +916,7 @@ function route(){const h=(location.hash||'#home').slice(1);updateSeo(h);$('#mnav
  if(h==='home'||h===''){app.innerHTML=home();renderGeoRow()}
  else if(h==='explore'||h==='search'||(m=h.match(/^explore-([a-z]{2})(?:-(recreational|medical|hemp))?$/))||(m=h.match(/^(type|amenity)-(.+)$/))){
   if(m&&m[1]==='type')setF({type:TFROM[m[2]]||''});else if(m&&m[1]==='amenity')setF({amen:(AMEN.find(a=>rs(a[0])===m[2])||[''])[0]});else if(m)setF({state:m[1].toUpperCase(),type:TFROM[m[2]]||''});else if(h==='explore'&&!UI._keep)setF({});UI._keep=0;
-  renderRes();return}
+  renderRes();scrollTo({top:0,behavior:'smooth'});return}
  else if(h.startsWith('d-')&&byId[h.slice(2)]){const l=byId[h.slice(2)];app.innerHTML=detail(l);loadReviews();requestAnimationFrame(()=>{pano(l);drawMap($('#nmap'),D.listings.filter(x=>x.s===l.s),[l.s]);const lm=$('#lmap');if(lm){drawMap(lm,[l],[l.s]);const [x,y,w,hh]=lm._vb;const f=.35;lm._vb=[l.x-w*f/2,l.y-hh*f/2,w*f,hh*f];renderMap(lm,[l])}})}
  else if(h==='quiz'){Q={i:-1,a:{}};app.innerHTML=quiz()}
  else if(h==='custom-quote'){app.innerHTML=customQuote()}
