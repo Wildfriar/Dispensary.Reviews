@@ -865,7 +865,7 @@ function startAutoScroll(){
         setTimeout(()=>r.__self=0,0);
       }
     };
-    r.__asInt=setInterval(tick,35);
+    r.__asInt=setInterval(tick,110);
   }
 }
 if(document.readyState!=='loading')setTimeout(startAutoScroll,600);else document.addEventListener('DOMContentLoaded',()=>setTimeout(startAutoScroll,600));
