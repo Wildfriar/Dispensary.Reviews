@@ -221,10 +221,11 @@ ${products}
 ${amenities}
 ${payment}
 ${l.dutchie ? `<section style="margin-top:28px">
-<h2 style="font:700 24px Inter;margin:0 0 6px">Live menu</h2>
-<p style="color:#555;font-size:14px;margin:0 0 10px">Current stock and prices via Dutchie.</p>
+<h2 style="font:700 24px Inter;margin:0 0 6px">Live menu &amp; deals</h2>
+<p style="color:#555;font-size:14px;margin:0 0 10px">Current stock, prices and promotional offers via Dutchie.</p>
 <div style="position:relative;width:100%;aspect-ratio:3/4;max-height:900px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fafafa"><iframe src="https://dutchie.com/embedded-menu/${esc(l.dutchie)}" loading="lazy" allow="payment" title="${esc(l.n)} menu" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
 <p style="font-size:12px;color:#555;margin-top:8px"><a href="https://dutchie.com/dispensary/${esc(l.dutchie)}" target="_blank" rel="noopener">Open full menu on Dutchie →</a></p>
+<p style="font-size:11.5px;color:#777;margin-top:6px;line-height:1.5"><b>Menu &amp; promotional terms provided by the dispensary via Dutchie.</b> Dispensary.Reviews does not verify pricing, availability, discount terms, product testing or compliance with state and local law. Prices, deals and inventory change frequently; confirm all terms at the register before purchase. Not an offer or advertisement from Dispensary.Reviews.</p>
 </section>` : ''}
 <section class="state">
 <h3>About ${esc(state.n)} cannabis law</h3>
