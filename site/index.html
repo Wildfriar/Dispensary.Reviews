@@ -920,7 +920,7 @@ function startAutoScroll(){
       else r.scrollLeft+=1;
       requestAnimationFrame(()=>{r.__self=0});
     };
-    r.__asInt=setInterval(tick,90);
+    r.__asInt=setInterval(tick,45);
     // Recompute halfW on viewport changes (orientation, font-load, late images)
     const recompute=()=>{if(r.__asReady)r.__halfW=r.scrollWidth/2};
     window.addEventListener('resize',recompute,{passive:true});
