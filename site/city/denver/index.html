@@ -132,6 +132,7 @@ ul,ol{padding-left:22px;margin:0 0 14px}
 /* Profile cards (dispensary listings) */
 .profs{display:grid;gap:14px;margin:14px 0 0;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
 @media(max-width:700px){.profs{grid-template-columns:1fr}}
+.band.ink .chip{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);padding:5px 11px;border-radius:999px;cursor:pointer;font:600 12px Inter;transition:background .15s}.band.ink .chip.on{background:var(--gold);color:#1a1300;border-color:var(--gold)}.band.ink .chip:hover{background:rgba(255,255,255,.18)}.band.ink .chip.on:hover{background:var(--gold)}
 .prof{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
 .prof h3{margin:0 0 4px;font-size:18px;color:var(--navy)}
 .prof .addr{font:600 13px Inter;color:var(--teal);margin:0 0 10px}
@@ -211,6 +212,7 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
  .foot{padding:22px 16px;font-size:12px}
 }
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Dispensaries profiled in the Denver Dispensary Guide","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Store","name":"The Green Solution \u2014 Wewatta","address":{"@type":"PostalAddress","streetAddress":"1995 Wewatta Street","addressLocality":"Denver","addressRegion":"CO","postalCode":"80202","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":39.7554,"longitude":-105.0012}}},{"@type":"ListItem","position":2,"item":{"@type":"Store","name":"Good Chemistry \u2014 East Colfax","address":{"@type":"PostalAddress","streetAddress":"330 E Colfax Avenue","addressLocality":"Denver","addressRegion":"CO","postalCode":"80203","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":39.7404,"longitude":-104.983}}},{"@type":"ListItem","position":3,"item":{"@type":"Store","name":"Herbs 4 You","address":{"@type":"PostalAddress","streetAddress":"20 E 9th Avenue","addressLocality":"Denver","addressRegion":"CO","postalCode":"80203","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":39.7278,"longitude":-104.9829}}},{"@type":"ListItem","position":4,"item":{"@type":"Store","name":"Simply Pure","address":{"@type":"PostalAddress","streetAddress":"2000 W 32nd Avenue","addressLocality":"Denver","addressRegion":"CO","postalCode":"80211","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":39.7629,"longitude":-105.016}}},{"@type":"ListItem","position":5,"item":{"@type":"Store","name":"The Giving Tree of Denver","address":{"@type":"PostalAddress","streetAddress":"2707 W 38th Avenue","addressLocality":"Denver","addressRegion":"CO","postalCode":"80211","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":39.7729,"longitude":-105.0252}}},{"@type":"ListItem","position":6,"item":{"@type":"Store","name":"Snaxland \u2014 Federal","address":{"@type":"PostalAddress","streetAddress":"6299 Federal Boulevard","addressLocality":"Denver","addressRegion":"CO","postalCode":"80221","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":39.7956,"longitude":-105.0239}}},{"@type":"ListItem","position":7,"item":{"@type":"Store","name":"Good Chemistry \u2014 South Broadway","address":{"@type":"PostalAddress","streetAddress":"1724 S Broadway","addressLocality":"Denver","addressRegion":"CO","postalCode":"80210","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":39.6923,"longitude":-104.9871}}},{"@type":"ListItem","position":8,"item":{"@type":"Store","name":"Del Mundo \u2014 South Broadway","address":{"@type":"PostalAddress","streetAddress":"2394 S Broadway","addressLocality":"Denver","addressRegion":"CO","postalCode":"80210","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":39.6826,"longitude":-104.9871}}},{"@type":"ListItem","position":9,"item":{"@type":"Store","name":"Gardens \u2014 Lincoln Park","address":{"@type":"PostalAddress","streetAddress":"1136 Yuma Court","addressLocality":"Denver","addressRegion":"CO","postalCode":"80204","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":39.7303,"longitude":-105.0113}}},{"@type":"ListItem","position":10,"item":{"@type":"Store","name":"Del Mundo \u2014 East Colfax","address":{"@type":"PostalAddress","streetAddress":"6302 E Colfax Avenue","addressLocality":"Denver","addressRegion":"CO","postalCode":"80220","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":39.7404,"longitude":-104.9165}}},{"@type":"ListItem","position":11,"item":{"@type":"Store","name":"Medicine Man \u2014 Nome Street","address":{"@type":"PostalAddress","streetAddress":"4750 Nome Street","addressLocality":"Denver","addressRegion":"CO","postalCode":"80239","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":39.7824,"longitude":-104.8594}}},{"@type":"ListItem","position":12,"item":{"@type":"Store","name":"Lightshade \u2014 Evans","address":{"@type":"PostalAddress","streetAddress":"5885 E Evans Avenue","addressLocality":"Denver","addressRegion":"CO","postalCode":"80222","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":39.6769,"longitude":-104.9332}}}]}</script>
 </head>
 <body>
 <header class="top">
@@ -294,14 +296,22 @@ Download PDF
 <h2>A maturing market</h2>
 <p class="lede">Colorado's regulated cannabis sales have fallen from their pandemic-era peak.</p>
 <div class="chart" role="img" aria-label="Statewide annual medical and adult-use retail sales 2014 through 2025">
-<div class="row"><span class="yr">2014</span><span class="bar"><span style="width:30%"></span></span><span class="amt">$0.68B</span></div>
-<div class="row"><span class="yr">2019</span><span class="bar"><span style="width:78%"></span></span><span class="amt">$1.75B</span></div>
-<div class="row"><span class="yr">2020</span><span class="bar"><span style="width:98%"></span></span><span class="amt">$2.19B</span></div>
-<div class="row"><span class="yr">2021</span><span class="bar"><span style="width:100%"></span></span><span class="amt">$2.23B</span></div>
-<div class="row"><span class="yr">2022</span><span class="bar"><span style="width:79%"></span></span><span class="amt">$1.77B</span></div>
-<div class="row"><span class="yr">2023</span><span class="bar"><span style="width:69%"></span></span><span class="amt">$1.53B</span></div>
-<div class="row"><span class="yr">2024</span><span class="bar"><span style="width:63%"></span></span><span class="amt">$1.40B</span></div>
-<div class="row lt"><span class="yr">2025</span><span class="bar"><span style="width:59%"></span></span><span class="amt">$1.32B</span></div>
+<div class="row" title="2014: launch year" style="cursor:help">
+  <span class="yr">2014</span><span class="bar"><span style="width:30%"></span></span><span class="amt">$0.68B</span></div>
+<div class="row" title="2019: +15% YoY" style="cursor:help">
+  <span class="yr">2019</span><span class="bar"><span style="width:78%"></span></span><span class="amt">$1.75B</span></div>
+<div class="row" title="2020: +25% YoY" style="cursor:help">
+  <span class="yr">2020</span><span class="bar"><span style="width:98%"></span></span><span class="amt">$2.19B</span></div>
+<div class="row" title="2021: last pandemic peak" style="cursor:help">
+  <span class="yr">2021</span><span class="bar"><span style="width:100%"></span></span><span class="amt">$2.23B</span></div>
+<div class="row" title="2022: -20.6% YoY" style="cursor:help">
+  <span class="yr">2022</span><span class="bar"><span style="width:79%"></span></span><span class="amt">$1.77B</span></div>
+<div class="row" title="2023: -13.6% YoY" style="cursor:help">
+  <span class="yr">2023</span><span class="bar"><span style="width:69%"></span></span><span class="amt">$1.53B</span></div>
+<div class="row" title="2024: -8.5% YoY" style="cursor:help">
+  <span class="yr">2024</span><span class="bar"><span style="width:63%"></span></span><span class="amt">$1.40B</span></div>
+<div class="row lt" title="2025: -5.7% YoY" style="cursor:help">
+  <span class="yr">2025</span><span class="bar"><span style="width:59%"></span></span><span class="amt">$1.32B</span></div>
 <p class="chart-note">Statewide annual medical and adult-use retail sales; rounded. Source: Colorado Department of Revenue [3]. 2026 is excluded from the full-year series.</p>
 </div>
 <div class="stats">
@@ -450,31 +460,71 @@ map.fitBounds([[39.66,-105.04],[39.80,-104.84]],{padding:[20,20]});
 <p class="kick">Retail Directory</p>
 <h2>Twelve desk-researched retail profiles</h2>
 <p class="lede">Unranked, published-information records across four local areas. No customer experience was observed and no stars or scores were assigned.</p>
-<div style="margin-top:22px"><h3 style="color:var(--gold);letter-spacing:.06em;font-size:14px;text-transform:uppercase">Central Denver</h3><p style="color:#cfe3e5;font-size:14.5px;margin:4px 0 0;max-width:720px">Three published business profiles in the downtown and civic-center area.</p></div>
+<div class="prof-filters" style="margin:18px 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:#cfe3e5">
+<b style="color:var(--gold);font:700 11px Inter;letter-spacing:.14em;text-transform:uppercase;margin-right:4px">Filter</b>
+<span data-flt="dist" data-v="" class="chip on">All districts</span>
+<span data-flt="dist" data-v="downtown" class="chip">Downtown</span>
+<span data-flt="dist" data-v="capitol" class="chip">Capitol Hill</span>
+<span data-flt="dist" data-v="highland" class="chip">Highland / NW</span>
+<span data-flt="dist" data-v="sobo" class="chip">South Broadway</span>
+<span data-flt="dist" data-v="santafe" class="chip">Santa Fe</span>
+<span data-flt="dist" data-v="colfax" class="chip">E Colfax (far)</span>
+<span data-flt="dist" data-v="northeast" class="chip">Northeast</span>
+<span data-flt="dist" data-v="southeast" class="chip">Southeast</span>
+<span style="opacity:.6;padding:0 6px">·</span>
+<span data-flt="lic" data-v="" class="chip on">All licenses</span>
+<span data-flt="lic" data-v="adult-use" class="chip">Adult-use</span>
+<span data-flt="lic" data-v="med" class="chip">Medical</span>
+</div>
+<script>
+(function(){var F={dist:'',lic:''};function apply(){document.querySelectorAll('.prof').forEach(function(p){var ok=true;if(F.dist&&p.dataset.dist!==F.dist)ok=false;if(F.lic&&!(' '+p.dataset.lic+' ').includes(' '+F.lic+' '))ok=false;p.style.display=ok?'':'none';});}
+document.addEventListener('click',function(e){var c=e.target.closest('[data-flt]');if(!c)return;F[c.dataset.flt]=c.dataset.v;document.querySelectorAll('[data-flt="'+c.dataset.flt+'"]').forEach(function(x){x.classList.toggle('on',x===c)});apply();});
+})();
+</script><div style="margin-top:22px"><h3 style="color:var(--gold);letter-spacing:.06em;font-size:14px;text-transform:uppercase">Central Denver</h3><p style="color:#cfe3e5;font-size:14.5px;margin:4px 0 0;max-width:720px">Three published business profiles in the downtown and civic-center area.</p></div>
 <div class="profs">
-<article class="prof"><img class="thumb" loading="lazy" src="/img/thumbs/tgs-wewatta.svg" alt=""/><h3>The Green Solution | Wewatta</h3><p class="addr">1995 Wewatta Street &bull; Denver 80202</p><p>The Green Solution anchors the Wewatta corridor between Union Station and Coors Field. Its downtown flagship sits on a second floor with elevator access and dedicated parking, which makes it one of the easiest first stops for anyone staying in LoDo or arriving by rail.</p></article>
-<article class="prof"><img class="thumb" loading="lazy" src="/img/thumbs/goodchem-colfax.svg" alt=""/><h3>Good Chemistry | East Colfax</h3><p class="addr">330 E Colfax Avenue &bull; Denver 80203</p><p>Good Chemistry's East Colfax store sits a short walk from the State Capitol and the Golden Triangle museums, putting it in the civic-center cluster rather than the nightlife side of downtown. The Colfax location contrasts with the brand's South Broadway branch and tends to draw Capitol Hill locals alongside visitors in town for business.</p></article>
-<article class="prof"><img class="thumb" loading="lazy" src="/img/thumbs/herbs4you.svg" alt=""/><h3>Herbs 4 You</h3><p class="addr">20 E 9th Avenue &bull; Denver 80203</p><p>Herbs 4 You tucks into the edge of the Golden Triangle at 9th and Lincoln, a block off Broadway. It's a compact, long-running shop that fits neatly into a day already built around the Denver Art Museum, the History Colorado Center or a Capitol Hill walk.</p></article>
+<article class="prof" data-dist="downtown" data-lic="adult-use"><img class="thumb" loading="lazy" src="/img/thumbs/tgs-wewatta.svg" alt=""/><h3>The Green Solution | Wewatta</h3><p class="addr">1995 Wewatta Street &bull; Denver 80202</p><p>The Green Solution anchors the Wewatta corridor between Union Station and Coors Field. Its downtown flagship sits on a second floor with elevator access and dedicated parking, which makes it one of the easiest first stops for anyone staying in LoDo or arriving by rail.</p></article>
+<article class="prof" data-dist="capitol" data-lic="adult-use"><img class="thumb" loading="lazy" src="/img/thumbs/goodchem-colfax.svg" alt=""/><h3>Good Chemistry | East Colfax</h3><p class="addr">330 E Colfax Avenue &bull; Denver 80203</p><p>Good Chemistry's East Colfax store sits a short walk from the State Capitol and the Golden Triangle museums, putting it in the civic-center cluster rather than the nightlife side of downtown. The Colfax location contrasts with the brand's South Broadway branch and tends to draw Capitol Hill locals alongside visitors in town for business.</p></article>
+<article class="prof" data-dist="downtown" data-lic="adult-use"><img class="thumb" loading="lazy" src="/img/thumbs/herbs4you.svg" alt=""/><h3>Herbs 4 You</h3><p class="addr">20 E 9th Avenue &bull; Denver 80203</p><p>Herbs 4 You tucks into the edge of the Golden Triangle at 9th and Lincoln, a block off Broadway. It's a compact, long-running shop that fits neatly into a day already built around the Denver Art Museum, the History Colorado Center or a Capitol Hill walk.</p></article>
 </div>
 <div style="margin-top:28px"><h3 style="color:var(--gold);letter-spacing:.06em;font-size:14px;text-transform:uppercase">Northwest &amp; North</h3><p style="color:#cfe3e5;font-size:14.5px;margin:4px 0 0;max-width:720px">Three examples of the city and metro-area neighborhood retail landscape.</p></div>
 <div class="profs">
-<article class="prof"><img class="thumb" loading="lazy" src="/img/thumbs/simply-pure.svg" alt=""/><h3>Simply Pure</h3><p class="addr">2000 W 32nd Avenue &bull; Denver 80211</p><p>Simply Pure is a Highland fixture on West 32nd Avenue, a few blocks from LoHi's restaurant row. One of the earliest Black-owned adult-use dispensaries in the country, it's known for patient, education-first service that suits first-time Denver buyers as much as regulars.</p></article>
-<article class="prof"><img class="thumb" loading="lazy" src="/img/thumbs/giving-tree.svg" alt=""/><h3>The Giving Tree of Denver</h3><p class="addr">2707 W 38th Avenue &bull; Denver 80211</p><p>The Giving Tree has operated as a family-owned neighborhood shop in Highlands/Sunnyside since 2009. The West 38th Avenue location fits the surrounding mix of indie restaurants and boutiques — this is a neighborhood store, not a stadium-crowd store.</p></article>
-<article class="prof"><img class="thumb" loading="lazy" src="/img/thumbs/snaxland.svg" alt=""/><h3>Snaxland | Federal</h3><p class="addr">6299 Federal Boulevard &bull; Denver 80221</p><p>Snaxland on Federal Boulevard sits near the city's outer edge, closer to Regis University and the northwest arterial strip than to downtown. It's a convenient stop for anyone already working the 76 corridor or heading north toward Westminster.</p></article>
+<article class="prof" data-dist="highland" data-lic="adult-use"><img class="thumb" loading="lazy" src="/img/thumbs/simply-pure.svg" alt=""/><h3>Simply Pure</h3><p class="addr">2000 W 32nd Avenue &bull; Denver 80211</p><p>Simply Pure is a Highland fixture on West 32nd Avenue, a few blocks from LoHi's restaurant row. One of the earliest Black-owned adult-use dispensaries in the country, it's known for patient, education-first service that suits first-time Denver buyers as much as regulars.</p></article>
+<article class="prof" data-dist="highland" data-lic="adult-use"><img class="thumb" loading="lazy" src="/img/thumbs/giving-tree.svg" alt=""/><h3>The Giving Tree of Denver</h3><p class="addr">2707 W 38th Avenue &bull; Denver 80211</p><p>The Giving Tree has operated as a family-owned neighborhood shop in Highlands/Sunnyside since 2009. The West 38th Avenue location fits the surrounding mix of indie restaurants and boutiques — this is a neighborhood store, not a stadium-crowd store.</p></article>
+<article class="prof" data-dist="highland" data-lic="adult-use"><img class="thumb" loading="lazy" src="/img/thumbs/snaxland.svg" alt=""/><h3>Snaxland | Federal</h3><p class="addr">6299 Federal Boulevard &bull; Denver 80221</p><p>Snaxland on Federal Boulevard sits near the city's outer edge, closer to Regis University and the northwest arterial strip than to downtown. It's a convenient stop for anyone already working the 76 corridor or heading north toward Westminster.</p></article>
 </div>
 <div style="margin-top:28px"><h3 style="color:var(--gold);letter-spacing:.06em;font-size:14px;text-transform:uppercase">South Broadway &amp; Lincoln Park</h3><p style="color:#cfe3e5;font-size:14.5px;margin:4px 0 0;max-width:720px">Three location profiles along the southern and western commercial corridors.</p></div>
 <div class="profs">
-<article class="prof"><img class="thumb" loading="lazy" src="/img/thumbs/goodchem-sobo.svg" alt=""/><h3>Good Chemistry | South Broadway</h3><p class="addr">1724 S Broadway &bull; Denver 80210</p><p>The South Broadway branch of Good Chemistry anchors the Platt Park stretch of SoBo — the independent-shopping and music-venue strip south of I-25. Expect a different mix from the East Colfax location: more locals, more weekend foot traffic from nearby restaurants.</p></article>
-<article class="prof"><img class="thumb" loading="lazy" src="/img/thumbs/delmundo-sobo.svg" alt=""/><h3>Del Mundo | South Broadway</h3><p class="addr">2394 S Broadway &bull; Denver 80210</p><p>Del Mundo's South Broadway store is the original location of its two-shop Denver footprint. Set along the SoBo corridor at 2394, it's a small-format neighborhood store that benefits from the walkable blocks around it.</p></article>
-<article class="prof"><img class="thumb" loading="lazy" src="/img/thumbs/gardens.svg" alt=""/><h3>Gardens | Lincoln Park</h3><p class="addr">1136 Yuma Court &bull; Denver 80204</p><p>Gardens sits just off the Santa Fe arts district in Lincoln Park, on Yuma Court. It's a short walk to the Art District galleries on First Friday and an easy pre- or post-show stop before anything on Santa Fe Drive.</p></article>
+<article class="prof" data-dist="sobo" data-lic="adult-use"><img class="thumb" loading="lazy" src="/img/thumbs/goodchem-sobo.svg" alt=""/><h3>Good Chemistry | South Broadway</h3><p class="addr">1724 S Broadway &bull; Denver 80210</p><p>The South Broadway branch of Good Chemistry anchors the Platt Park stretch of SoBo — the independent-shopping and music-venue strip south of I-25. Expect a different mix from the East Colfax location: more locals, more weekend foot traffic from nearby restaurants.</p></article>
+<article class="prof" data-dist="sobo" data-lic="adult-use"><img class="thumb" loading="lazy" src="/img/thumbs/delmundo-sobo.svg" alt=""/><h3>Del Mundo | South Broadway</h3><p class="addr">2394 S Broadway &bull; Denver 80210</p><p>Del Mundo's South Broadway store is the original location of its two-shop Denver footprint. Set along the SoBo corridor at 2394, it's a small-format neighborhood store that benefits from the walkable blocks around it.</p></article>
+<article class="prof" data-dist="santafe" data-lic="adult-use"><img class="thumb" loading="lazy" src="/img/thumbs/gardens.svg" alt=""/><h3>Gardens | Lincoln Park</h3><p class="addr">1136 Yuma Court &bull; Denver 80204</p><p>Gardens sits just off the Santa Fe arts district in Lincoln Park, on Yuma Court. It's a short walk to the Art District galleries on First Friday and an easy pre- or post-show stop before anything on Santa Fe Drive.</p></article>
 </div>
 <div style="margin-top:28px"><h3 style="color:var(--gold);letter-spacing:.06em;font-size:14px;text-transform:uppercase">East &amp; Northeast Denver</h3><p style="color:#cfe3e5;font-size:14.5px;margin:4px 0 0;max-width:720px">Three examples from the eastern corridors and northeast Denver.</p></div>
 <div class="profs">
-<article class="prof"><img class="thumb" loading="lazy" src="/img/thumbs/delmundo-colfax.svg" alt=""/><h3>Del Mundo | East Colfax</h3><p class="addr">6302 E Colfax Avenue &bull; Denver 80220</p><p>Del Mundo's East Colfax branch is the eastern bookend of the Colfax corridor, well past the downtown stretch. The 63rd-block address puts it near the City Park East and Montclair neighborhoods — a practical stop for anyone staying on the east side.</p></article>
-<article class="prof"><img class="thumb" loading="lazy" src="/img/thumbs/medicine-man.svg" alt=""/><h3>Medicine Man | Nome Street</h3><p class="addr">4750 Nome Street &bull; Denver 80239</p><p>Medicine Man opened as a family cannabis business in 2009 and has grown into one of Denver's longest-running brands. The Nome Street store sits in northeast Denver near the DIA inbound corridor, which makes it a practical stop for travelers heading in or out of town.</p></article>
-<article class="prof"><img class="thumb" loading="lazy" src="/img/thumbs/lightshade.svg" alt=""/><h3>Lightshade | Evans</h3><p class="addr">5885 E Evans Avenue &bull; Denver 80222</p><p>Lightshade's Evans Avenue store serves both medical and adult-use customers — not every Denver address does. A few minutes south of the city core, the Evans location rewards the extra drive with easier parking and shorter lines than downtown shops.</p></article>
+<article class="prof" data-dist="colfax" data-lic="adult-use"><img class="thumb" loading="lazy" src="/img/thumbs/delmundo-colfax.svg" alt=""/><h3>Del Mundo | East Colfax</h3><p class="addr">6302 E Colfax Avenue &bull; Denver 80220</p><p>Del Mundo's East Colfax branch is the eastern bookend of the Colfax corridor, well past the downtown stretch. The 63rd-block address puts it near the City Park East and Montclair neighborhoods — a practical stop for anyone staying on the east side.</p></article>
+<article class="prof" data-dist="northeast" data-lic="adult-use"><img class="thumb" loading="lazy" src="/img/thumbs/medicine-man.svg" alt=""/><h3>Medicine Man | Nome Street</h3><p class="addr">4750 Nome Street &bull; Denver 80239</p><p>Medicine Man opened as a family cannabis business in 2009 and has grown into one of Denver's longest-running brands. The Nome Street store sits in northeast Denver near the DIA inbound corridor, which makes it a practical stop for travelers heading in or out of town.</p></article>
+<article class="prof" data-dist="southeast" data-lic="adult-use med"><img class="thumb" loading="lazy" src="/img/thumbs/lightshade.svg" alt=""/><h3>Lightshade | Evans</h3><p class="addr">5885 E Evans Avenue &bull; Denver 80222</p><p>Lightshade's Evans Avenue store serves both medical and adult-use customers — not every Denver address does. A few minutes south of the city core, the Evans location rewards the extra drive with easier parking and shorter lines than downtown shops.</p></article>
 </div>
 <p class="sources" style="color:var(--gold)"><b style="color:var(--gold)">Sources</b>[25]–[34], [40] &nbsp;|&nbsp; <a href="#refs" style="color:var(--gold)">See reference library</a></p>
+<div style="margin-top:36px;background:rgba(255,255,255,.06);border-radius:14px;padding:22px;overflow-x:auto">
+<h3 style="color:var(--gold);letter-spacing:.06em;font-size:14px;text-transform:uppercase;margin:0 0 12px">At a glance</h3>
+<table style="width:100%;background:transparent;box-shadow:none;border-radius:0;color:#fff;font-size:13.5px">
+<thead><tr><th style="background:transparent;color:var(--gold);border-bottom:1px solid rgba(255,255,255,.3)">Brand</th><th style="background:transparent;color:var(--gold);border-bottom:1px solid rgba(255,255,255,.3)">District</th><th style="background:transparent;color:var(--gold);border-bottom:1px solid rgba(255,255,255,.3)">Address</th><th style="background:transparent;color:var(--gold);border-bottom:1px solid rgba(255,255,255,.3)">License</th></tr></thead>
+<tbody style="color:#eaf3f1">
+<tr><td>The Green Solution</td><td>LoDo / Wewatta</td><td>1995 Wewatta St</td><td>Adult-use</td></tr>
+<tr><td>Good Chemistry</td><td>East Colfax (central)</td><td>330 E Colfax Ave</td><td>Adult-use</td></tr>
+<tr><td>Herbs 4 You</td><td>Golden Triangle</td><td>20 E 9th Ave</td><td>Adult-use</td></tr>
+<tr><td>Simply Pure</td><td>Highland</td><td>2000 W 32nd Ave</td><td>Adult-use</td></tr>
+<tr><td>The Giving Tree</td><td>Sunnyside</td><td>2707 W 38th Ave</td><td>Adult-use</td></tr>
+<tr><td>Snaxland</td><td>Northwest / Federal</td><td>6299 Federal Blvd</td><td>Adult-use</td></tr>
+<tr><td>Good Chemistry</td><td>South Broadway</td><td>1724 S Broadway</td><td>Adult-use</td></tr>
+<tr><td>Del Mundo</td><td>South Broadway</td><td>2394 S Broadway</td><td>Adult-use</td></tr>
+<tr><td>Gardens</td><td>Lincoln Park</td><td>1136 Yuma Ct</td><td>Adult-use</td></tr>
+<tr><td>Del Mundo</td><td>East Colfax (far)</td><td>6302 E Colfax Ave</td><td>Adult-use</td></tr>
+<tr><td>Medicine Man</td><td>Northeast Denver</td><td>4750 Nome St</td><td>Adult-use</td></tr>
+<tr><td>Lightshade</td><td>Evans Ave / southeast</td><td>5885 E Evans Ave</td><td>Adult-use + Medical</td></tr>
+</tbody></table>
+<p style="font-size:12px;color:#cfe3e5;margin:10px 0 0">Adult-use access is 21+. Medical access requires a valid Colorado medical registry card. Hours, product availability and acceptance of specific payment methods vary by location.</p>
+</div>
 </div>
 </section>
 
@@ -554,6 +604,18 @@ map.fitBounds([[39.66,-105.04],[39.80,-104.84]],{padding:[20,20]});
 <tr><td><b>Batch information</b></td><td>A product name does not identify a specific batch or establish testing status.</td></tr>
 </tbody>
 </table>
+<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0 0">
+<p style="font:700 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 10px">Worked example</p>
+<p style="margin:0 0 8px">An eighth (3.5 g) listed online at <b>$40.00</b> at a Denver adult-use store:</p>
+<table style="margin:0;font-size:13.5px"><tbody>
+<tr><td>Shelf price</td><td style="text-align:right">$40.00</td></tr>
+<tr><td>Denver retail marijuana tax (10.65%)</td><td style="text-align:right">+ $4.26</td></tr>
+<tr><td>Colorado state retail marijuana tax (15%)</td><td style="text-align:right">+ $6.00</td></tr>
+<tr><td>City sales tax (4.81%)</td><td style="text-align:right">+ $1.92</td></tr>
+<tr><td><b>At the register</b></td><td style="text-align:right"><b>$52.18</b></td></tr>
+</tbody></table>
+<p style="font-size:12px;color:var(--gray7);margin:10px 0 0">State and local rates verified against the current Colorado DOR and City &amp; County of Denver schedules; combined rates can change and may differ for medical purchases.</p>
+</div>
 <h3 style="margin-top:22px">Tax context</h3>
 <p>Denver's published business tax schedule lists a city retail marijuana tax of 10.65%. This is not the combined tax burden; Colorado state taxes and other applicable rules must also be considered. The state and city publish current tax schedules separately.</p>
 <p class="sources"><b>Sources</b>[3], [18], [38] &nbsp;|&nbsp; <a href="#refs">See reference library</a></p>
