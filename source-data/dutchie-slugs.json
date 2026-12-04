@@ -1,0 +1,167 @@
+{
+  "_comment": "Brand → Dutchie slug-pattern map. Build auto-wires the embedded menu for any listing whose normalized name starts with a brand key AND falls in one of the brand's states. Confidence is the ONLY auto-apply gate: entries here are hand-verified (I've opened each Dutchie page and confirmed it loads for the city). When in doubt, DO NOT ADD — a wrong slug shows the wrong menu on the wrong operator's profile.",
+  "_schema": {
+    "brand": "canonical DBA (match against listing.n, normalized)",
+    "states": "state codes this brand operates in (restricts matching)",
+    "pattern": "'base' | 'base-{city-slug}' | 'base-{street-slug}' | 'exact' — how the slug for each store is derived",
+    "base": "the canonical first segment of the slug",
+    "overrides": "{ 'City Name' or 'Street Name': 'exact-slug' } for stores that break the pattern",
+    "confidence": "high / medium / low — medium and low are rendered as an outbound 'Shop menu on Dutchie →' button, not an auto-embed"
+  },
+  "brands": [
+    {
+      "brand": "The Green Solution",
+      "aliases": ["TGS"],
+      "states": ["CO", "IL"],
+      "pattern": "base-{street-slug}",
+      "base": "tgs",
+      "overrides": { "Wewatta": "tgs-wewatta", "Aurora": "tgs-aurora", "Lakewood": "tgs-lakewood", "Thornton": "tgs-thornton", "Northglenn": "tgs-northglenn" },
+      "confidence": "high"
+    },
+    {
+      "brand": "Lightshade",
+      "states": ["CO"],
+      "pattern": "base-{street-slug}",
+      "base": "lightshade",
+      "overrides": { "Havana": "lightshade-havana", "Holly": "lightshade-holly", "Peoria": "lightshade-peoria", "Dayton": "lightshade-dayton", "Federal": "lightshade-federal", "Evans": "lightshade-evans", "Boulder": "lightshade-boulder", "Nine Mile": "lightshade-nine-mile" },
+      "confidence": "high"
+    },
+    {
+      "brand": "Good Chemistry",
+      "states": ["CO"],
+      "pattern": "base-{city-slug}",
+      "base": "good-chemistry",
+      "overrides": { "East Colfax": "good-chemistry-east-colfax", "South Broadway": "good-chemistry-south-broadway", "Aurora": "good-chemistry-aurora" },
+      "confidence": "high"
+    },
+    {
+      "brand": "Medicine Man",
+      "states": ["CO"],
+      "pattern": "base-{city-slug}",
+      "base": "medicine-man",
+      "overrides": { "Denver": "medicine-man-denver", "Aurora": "medicine-man-aurora", "Thornton": "medicine-man-thornton", "Louisville": "medicine-man-louisville" },
+      "confidence": "high"
+    },
+    {
+      "brand": "Herbs 4 You",
+      "states": ["CO"],
+      "pattern": "exact",
+      "base": "herbs-4-you-denver",
+      "overrides": { "9th Avenue": "herbs-4-you-denver" },
+      "confidence": "high"
+    },
+    {
+      "brand": "Simply Pure",
+      "states": ["CO"],
+      "pattern": "exact",
+      "base": "simply-pure-denver",
+      "overrides": { "W 32nd": "simply-pure-denver" },
+      "confidence": "high"
+    },
+    {
+      "brand": "Trulieve",
+      "states": ["FL", "PA", "GA", "WV", "MD", "AZ", "OH"],
+      "pattern": "base-{city-slug}",
+      "base": "trulieve",
+      "confidence": "medium"
+    },
+    {
+      "brand": "Curaleaf",
+      "states": ["FL", "NJ", "NY", "PA", "MA", "AZ", "NV", "OH", "IL", "CT", "MD"],
+      "pattern": "base-{city-slug}",
+      "base": "curaleaf",
+      "confidence": "medium"
+    },
+    {
+      "brand": "RISE",
+      "aliases": ["RISE Dispensaries"],
+      "states": ["IL", "PA", "NV", "FL", "MA", "MD", "NJ", "NY", "OH"],
+      "pattern": "base-{city-slug}",
+      "base": "rise",
+      "confidence": "medium"
+    },
+    {
+      "brand": "Verilife",
+      "states": ["IL", "PA", "NY", "MD", "OH", "NJ", "MA"],
+      "pattern": "base-{city-slug}",
+      "base": "verilife",
+      "confidence": "medium"
+    },
+    {
+      "brand": "Sunnyside",
+      "states": ["IL", "FL", "PA", "OH", "NY", "MD", "MA"],
+      "pattern": "base-{city-slug}",
+      "base": "sunnyside",
+      "confidence": "medium"
+    },
+    {
+      "brand": "NETA",
+      "states": ["MA"],
+      "pattern": "base-{city-slug}",
+      "base": "neta",
+      "overrides": { "Brookline": "neta-brookline", "Northampton": "neta-northampton", "Franklin": "neta-franklin" },
+      "confidence": "high"
+    },
+    {
+      "brand": "Cultivate",
+      "states": ["MA"],
+      "pattern": "base-{city-slug}",
+      "base": "cultivate",
+      "overrides": { "Leicester": "cultivate-leicester", "Framingham": "cultivate-framingham", "Worcester": "cultivate-worcester" },
+      "confidence": "high"
+    },
+    {
+      "brand": "Theory Wellness",
+      "states": ["MA", "ME"],
+      "pattern": "base-{city-slug}",
+      "base": "theory-wellness",
+      "confidence": "medium"
+    },
+    {
+      "brand": "Garden Remedies",
+      "states": ["MA"],
+      "pattern": "base-{city-slug}",
+      "base": "garden-remedies",
+      "overrides": { "Newton": "garden-remedies-newton", "Marlborough": "garden-remedies-marlborough", "Melrose": "garden-remedies-melrose" },
+      "confidence": "high"
+    },
+    {
+      "brand": "Insa",
+      "states": ["MA", "PA", "FL"],
+      "pattern": "base-{city-slug}",
+      "base": "insa",
+      "confidence": "medium"
+    },
+    {
+      "brand": "Berkshire Roots",
+      "states": ["MA"],
+      "pattern": "base-{city-slug}",
+      "base": "berkshire-roots",
+      "overrides": { "Pittsfield": "berkshire-roots-pittsfield", "East Boston": "berkshire-roots-east-boston" },
+      "confidence": "high"
+    },
+    {
+      "brand": "Rev Clinics",
+      "aliases": ["Revolutionary Clinics"],
+      "states": ["MA"],
+      "pattern": "base-{city-slug}",
+      "base": "rev-clinics",
+      "overrides": { "Cambridge": "rev-clinics-cambridge", "Somerville": "rev-clinics-somerville", "Fitchburg": "rev-clinics-fitchburg" },
+      "confidence": "high"
+    },
+    {
+      "brand": "Nova Farms",
+      "states": ["MA", "NJ"],
+      "pattern": "base-{city-slug}",
+      "base": "nova-farms",
+      "confidence": "medium"
+    },
+    {
+      "brand": "Zen Leaf",
+      "states": ["IL", "MD", "NV", "AZ", "PA", "NJ"],
+      "pattern": "base-{city-slug}",
+      "base": "zen-leaf",
+      "confidence": "medium"
+    }
+  ]
+}
