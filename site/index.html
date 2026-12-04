@@ -107,7 +107,12 @@ nav.main{display:flex;align-items:center;gap:2px;margin-left:10px}
 .tile h3{font:400 18px/1.4 var(--sora);color:#000;margin:12px 0 2px}
 .tile small{font:400 12px var(--inter);color:var(--gray7)}
 .tile.sq .im{aspect-ratio:1}
-.tile.rtile{aspect-ratio:1;border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#fff;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.tile.rtile{aspect-ratio:1;border-radius:14px;display:block;text-decoration:none;color:#fff;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.tile.rtile.photo{background-size:cover;background-position:center}
+.tile.rtile.photo .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08) 40%,rgba(0,0,0,.72) 100%);z-index:1}
+.tile.rtile .rc{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:22px 20px;color:#fff}
+.tile.rtile .shade{display:none}
+.tile.rtile.photo .shade{display:block}
 .tile.rtile:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.14)}
 .tile.rtile h3{font:800 clamp(22px,2.5vw,32px)/1.05 var(--inter);color:#fff;margin:0;letter-spacing:-.015em}
 .tile.rtile small{font:500 13px var(--inter);color:rgba(255,255,255,.85);margin-top:6px;display:block;max-width:180px}
@@ -570,21 +575,24 @@ function home(){const sel=D.listings.filter(l=>l.prem);
  ${rowSec('Dispensary Types',['rec','med','hemp'].map(t=>`<a class="tile sq" href="#type-${TSLUG[t]}"><div class="im"><img loading="lazy" src="${img({rec:'s1',med:'p1',hemp:'h1'}[t])}" alt="${TYPES[t]}"></div><h3>${TYPES[t]}</h3><small>${count(l=>l.cats.includes(t))}+ Dispensaries</small></a>`).join('')+`<a class="tile sq" href="#explore"><div class="im"><img loading="lazy" src="img/s7.jpg" alt="All dispensaries"></div><h3>All Dispensaries</h3><small>${D.listings.length}+ Dispensaries</small></a>`,'<a class="seeall" href="#how-it-works">See All</a>')}
  ${(()=>{const R=[
   {s:'new-england',t:'New England',d:'Boston, Providence, Burlington'},
-  {s:'mid-atlantic',t:'Mid-Atlantic',d:'New York, Philadelphia, D.C.'},
-  {s:'southeast',t:'Southeast',d:'Miami, Atlanta, Nashville'},
-  {s:'southwest',t:'Southwest',d:'Austin, Dallas, Houston, N.O.'},
-  {s:'midwest',t:'Midwest',d:'Chicago, Detroit, Cleveland'},
-  {s:'great-plains',t:'Great Plains',d:'Minneapolis, Kansas City, St. Louis'},
-  {s:'mountain-west',t:'Mountain West',d:'Denver, Phoenix, Las Vegas, SLC'},
+  {s:'mid-atlantic',t:'Mid-Atlantic',d:'New York, Philadelphia, Baltimore'},
+  {s:'southeast',t:'Southeast',d:'Atlanta, Nashville, Charleston'},
+  {s:'florida-gulf-coast',t:'Florida & Gulf Coast',d:'Miami, Austin, Houston, N.O.'},
+  {s:'midwest-great-lakes',t:'Midwest & Great Lakes',d:'Chicago, Detroit, Cleveland'},
+  {s:'great-plains',t:'Great Plains',d:'Kansas City, Omaha, Fargo'},
+  {s:'southwest',t:'Southwest',d:'Phoenix, Las Vegas, SLC'},
+  {s:'rocky-mountains',t:'Rocky Mountains',d:'Denver, Boise, Bozeman'},
   {s:'pacific-northwest',t:'Pacific Northwest',d:'Portland, Seattle'},
-  {s:'west-coast',t:'West Coast',d:'Los Angeles, San Francisco, San Diego'},
-  {s:'non-contiguous',t:'Non-Contiguous',d:'Alaska and Hawaiʻi'},
+  {s:'california-coast',t:'California Coast',d:'LA, San Francisco, San Diego'},
+  {s:'alaska-hawaii',t:'Alaska & Hawaiʻi',d:'Anchorage, Honolulu'},
 ];const colors=['teal','gold','navy','ink'];
+const IMGS={'new-england':'webp','mid-atlantic':'webp','southeast':'webp','florida-gulf-coast':null,'midwest-great-lakes':'png','great-plains':'webp','southwest':'webp','rocky-mountains':'webp','pacific-northwest':'png','california-coast':'png','alaska-hawaii':null};
+const tileHtml=(href,r,fallback)=>{const ext=IMGS[r.s];const bg=ext?`style="background-image:url(/img/regions/${r.s}.${ext})"`:'';const cls=ext?'rtile photo':`rtile ${fallback}`;return `<a class="tile sq ${cls}" href="${href}" ${bg}><span class="shade"></span><span class="rc"><h3>${r.t}</h3><small>${r.d}</small><span class="arr">Explore &rsaquo;</span></span></a>`};
 return rowSec('Explore Our City Guidebooks',
-  R.map((r,i)=>`<a class="tile sq rtile ${colors[i%4]}" href="/guides/${r.s}/"><h3>${r.t}</h3><small>${r.d}</small><span class="arr">Explore &rsaquo;</span></a>`).join(''),
+  R.map((r,i)=>tileHtml(`/guides/${r.s}/`,r,colors[i%4])).join(''),
   '<a class="seeall" href="/guides/">See All Regions</a>')
 + rowSec('Discover Our Cannabis Trails',
-  R.map((r,i)=>`<a class="tile sq rtile ${colors[(i+2)%4]}" href="/trails/${r.s}/"><h3>${r.t}</h3><small>${r.d}</small><span class="arr">Explore &rsaquo;</span></a>`).join(''),
+  R.map((r,i)=>tileHtml(`/trails/${r.s}/`,r,colors[(i+2)%4])).join(''),
   '<a class="seeall" href="/trails/">See All Regions</a>')})()}
  <div class="split"><img src="img/s9.jpg" alt="Two people at a dispensary counter, a budtender helping a customer"><div class="pn" style="background:#023E73;border-radius:0 24px 24px 0"><h2 style="font-size:26px">Run a dispensary?<br>It's free to be listed!</h2><p>We offer a free, comprehensive listing service for licensed dispensaries and hemp retailers, complemented by premium advertising designed to accelerate customer acquisition and store growth.</p><a class="btn-white" href="#for-dispensaries">Claim Your Listing</a></div></div></div>`}
 // ---------- results ----------
