@@ -45,3 +45,32 @@ create or replace view reviews_pending as
   from reviews
   where status = 'pending'
   order by created_at;
+
+-- 4) Deals table (/deals board — operator-submitted weekly offers)
+create table if not exists deals (
+  id uuid primary key default gen_random_uuid(),
+  biz text not null check (length(biz) between 2 and 120),
+  loc text not null check (length(loc) between 3 and 80),
+  title text not null check (length(title) between 3 and 140),
+  pct int,
+  cat text not null check (cat in ('first','daily','bogo','bulk','senior')),
+  details text,
+  expires date,
+  contact text,
+  email text not null,
+  status text not null default 'pending' check (status in ('pending','approved','rejected','spam','expired')),
+  ip_hash text,
+  created_at timestamptz not null default now(),
+  approved_at timestamptz
+);
+
+create index if not exists deals_approved_idx
+  on deals (created_at desc)
+  where status = 'approved';
+
+create index if not exists deals_pending_idx
+  on deals (status, created_at desc)
+  where status = 'pending';
+
+alter table deals enable row level security;
+-- (no policies = service-role-only, same pattern as reviews)

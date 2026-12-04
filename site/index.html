@@ -411,8 +411,18 @@ html,body{overflow-x:hidden}
 .revf label{display:block;font:600 12px Inter;color:var(--gray7);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em}
 .revf input,.revf textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font:500 14px Inter;background:#fff}
 .revf textarea{min-height:90px;resize:vertical;font-family:inherit}
-.revf .stars-pick{display:flex;gap:6px;font-size:28px;cursor:pointer;color:#ccc}
-.revf .stars-pick span:hover,.revf .stars-pick span.on{color:var(--gold)}
+.revf .stars-pick{display:inline-flex;gap:4px;font-size:34px;cursor:pointer;color:#dcdcd4;user-select:none;padding:4px 0}
+.revf .stars-pick span{transition:transform .08s,color .1s;line-height:1}
+.revf .stars-pick span:hover{transform:scale(1.15)}
+.revf .stars-pick span.on,.revf .stars-pick:hover span.hv{color:var(--gold);text-shadow:0 1px 0 rgba(0,0,0,.08)}
+.revf .ratingLabel{display:inline-block;margin-left:12px;font:600 13px Inter;color:var(--teal);vertical-align:middle;opacity:0;transition:opacity .15s}
+.revf .ratingLabel.on{opacity:1}
+.revsec .avg .v{display:inline-flex;align-items:baseline;gap:6px}
+.revsec .rbars{display:grid;grid-template-columns:48px 1fr 40px;gap:6px 10px;margin:4px 0 16px;font:500 12px Inter;max-width:360px;color:var(--gray7)}
+.revsec .rbars .b{background:#f1f3f0;border-radius:4px;height:8px;align-self:center;overflow:hidden}
+.revsec .rbars .b span{display:block;height:100%;background:var(--gold);border-radius:4px}
+.revsec .rbars .n{text-align:right}
+.revcard .vb{display:inline-flex;align-items:center;gap:3px;font:700 10px Inter;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;background:#eef6f7;padding:2px 7px;border-radius:999px;margin-left:8px}
 .revf .hp{position:absolute;left:-9999px;top:-9999px}
 .cktos{font-size:12px;color:var(--gray7);text-align:center;margin:10px 0 0;line-height:1.5}.cktos a{color:var(--teal);font-weight:600}.revf .revagree{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.5;color:var(--gray7);margin:16px 0 0;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400}.revagree input{width:auto;margin:3px 0 0;cursor:pointer}.revagree a{color:var(--teal);font-weight:600}
 /* Deals and Dutchie menu embed */
@@ -674,17 +684,27 @@ async function loadReviews(){const sec=document.getElementById('revs');if(!sec)r
  try{const r=await fetch('/api/reviews?listing='+encodeURIComponent(lid));if(!r.ok)throw 0;const d=await r.json();if(!d.enabled){sec.style.display='none';return}renderReviews(wrap,d,lid)}catch(e){sec.style.display='none'}}
 function renderReviews(wrap,d,lid){const stars=n=>'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n));
  const safe=s=>esc(s||'');
- const head=`<div class="avg">${d.count?`<b>${d.avg.toFixed(1)}</b><span class="stars">${stars(d.avg)}</span><span>${d.count} review${d.count===1?'':'s'}</span>`:'<span>Be the first to review this dispensary.</span>'}</div><button class="writebtn" id="revwrite">✎ Write a review</button>`;
- const list=d.count?`<div class="revlist">${d.reviews.map(r=>`<article class="revcard" data-id="${r.id}"><div class="rh"><b>${safe(r.reviewer_name)}</b><span class="rs">${stars(r.rating)}</span></div><div class="rw">${new Date(r.created_at).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})}</div><div class="rt">${safe(r.text)}</div>${r.owner_response?`<div class="orsp"><b>Response from the owner</b>${safe(r.owner_response)}</div>`:''}<div class="rf"><button type="button" data-helpful="${r.id}">👍 Helpful${r.helpful_count?' · '+r.helpful_count:''}</button></div></article>`).join('')}</div>`:'<div class="revempty"><b>No reviews yet.</b>Shared your experience? Help other shoppers out.</div>';
+ // Build rating-distribution bars (5 → 1)
+ const buckets=[5,4,3,2,1].map(v=>({v,n:d.reviews?d.reviews.filter(r=>Math.round(r.rating)===v).length:0}));
+ const max=Math.max(1,...buckets.map(b=>b.n));
+ const bars=d.count?`<div class="rbars">${buckets.map(b=>`<span>${b.v} ★</span><span class="b"><span style="width:${(b.n/max*100).toFixed(0)}%"></span></span><span class="n">${b.n}</span>`).join('')}</div>`:'';
+ const head=`<div class="avg">${d.count?`<b>${d.avg.toFixed(1)}</b><span class="stars">${stars(d.avg)}</span><span>${d.count} review${d.count===1?'':'s'}</span>`:'<span>Be the first to review this dispensary.</span>'}</div>${bars}<button class="writebtn" id="revwrite">✎ Write a review</button>`;
+ const list=d.count?`<div class="revlist">${d.reviews.map(r=>`<article class="revcard" data-id="${r.id}"><div class="rh"><b>${safe(r.reviewer_name)}${r.verified?'<span class="vb">✓ Verified</span>':''}</b><span class="rs">${stars(r.rating)}</span></div><div class="rw">${new Date(r.created_at).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})}</div><div class="rt">${safe(r.text)}</div>${r.owner_response?`<div class="orsp"><b>Response from the owner</b>${safe(r.owner_response)}</div>`:''}<div class="rf"><button type="button" data-helpful="${r.id}">👍 Helpful${r.helpful_count?' · '+r.helpful_count:''}</button></div></article>`).join('')}</div>`:'<div class="revempty"><b>No reviews yet.</b>Shared your experience? Help other shoppers out.</div>';
  wrap.innerHTML=head+list;
  document.getElementById('revwrite').onclick=()=>reviewModal(lid);
  wrap.querySelectorAll('[data-helpful]').forEach(b=>b.onclick=()=>markHelpful(b));}
 async function markHelpful(btn){btn.disabled=true;try{const r=await fetch('/api/helpful',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({review_id:btn.dataset.helpful})});const d=await r.json();if(d.helpful_count)btn.textContent='👍 Helpful · '+d.helpful_count}catch{}}
 function reviewModal(lid){let picked=0;const l=byId[lid];
- $('#mbox').innerHTML=`<h3>Write a review${l?' of '+esc(l.n):''}</h3><p style="font-size:13px;color:#555;margin:0 0 8px">Your review will go live after a quick check for spam.</p><form id="revf" class="revf"><label>Your rating</label><div class="stars-pick" id="rpick">${[1,2,3,4,5].map(n=>'<span data-s="'+n+'">★</span>').join('')}</div><label>Your review</label><textarea required maxlength="2000" placeholder="What was your experience like?"></textarea><label>Your name</label><input required maxlength="80" placeholder="Jamie D."><label>Email (not shown)</label><input type="email" required placeholder="you@example.com"><input class="hp" tabindex="-1" autocomplete="off" name="website" aria-hidden="true"><label class="revagree"><input type="checkbox" id="revtos" required> I agree to the <a href="/legal/terms/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/legal/privacy/" target="_blank" rel="noopener">Privacy Policy</a>, and confirm this review is based on my own experience.</label><div style="display:flex;gap:10px;margin-top:20px"><button class="btn-tl" type="submit">Submit review</button><button class="btn-ot" type="button" id="revcancel">Cancel</button></div><div class="ok" id="revok">Thanks! Your review is pending moderation.</div></form>`;
+ const LABELS={1:'Poor',2:'Fair',3:'Good',4:'Very good',5:'Excellent'};
+ $('#mbox').innerHTML=`<h3>Write a review${l?' of '+esc(l.n):''}</h3><p style="font-size:13px;color:#555;margin:0 0 8px">Your review will go live after a quick check for spam.</p><form id="revf" class="revf"><label>Your rating</label><div style="display:flex;align-items:center;gap:4px"><div class="stars-pick" id="rpick">${[1,2,3,4,5].map(n=>'<span data-s="'+n+'" role="button" aria-label="'+n+' star'+(n>1?'s':'')+'">★</span>').join('')}</div><span class="ratingLabel" id="rlabel"></span></div><label>Your review</label><textarea required minlength="20" maxlength="2000" placeholder="What was your experience like? (at least 20 characters)"></textarea><label>Your name</label><input required maxlength="80" placeholder="Jamie D."><label>Email (not shown)</label><input type="email" required placeholder="you@example.com"><input class="hp" tabindex="-1" autocomplete="off" name="website" aria-hidden="true"><label class="revagree"><input type="checkbox" id="revtos" required> I agree to the <a href="/legal/terms/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/legal/privacy/" target="_blank" rel="noopener">Privacy Policy</a>, and confirm this review is based on my own experience.</label><div style="display:flex;gap:10px;margin-top:20px"><button class="btn-tl" type="submit">Submit review</button><button class="btn-ot" type="button" id="revcancel">Cancel</button></div><div class="ok" id="revok">Thanks! Your review is pending moderation.</div></form>`;
  $('#modal').classList.add('on');
- const pick=document.getElementById('rpick');
- pick.querySelectorAll('span').forEach(s=>s.onclick=()=>{picked=+s.dataset.s;pick.querySelectorAll('span').forEach(x=>x.classList.toggle('on',+x.dataset.s<=picked))});
+ const pick=document.getElementById('rpick');const lbl=document.getElementById('rlabel');
+ const spans=[...pick.querySelectorAll('span')];
+ spans.forEach(s=>{
+  s.onmouseover=()=>{const n=+s.dataset.s;spans.forEach(x=>x.classList.toggle('hv',+x.dataset.s<=n));lbl.textContent=LABELS[n];lbl.classList.add('on')};
+  s.onmouseleave=()=>{spans.forEach(x=>x.classList.remove('hv'));if(!picked){lbl.classList.remove('on')}else{lbl.textContent=LABELS[picked]}};
+  s.onclick=()=>{picked=+s.dataset.s;spans.forEach(x=>x.classList.toggle('on',+x.dataset.s<=picked));lbl.textContent=LABELS[picked];lbl.classList.add('on')};
+ });
  document.getElementById('revcancel').onclick=()=>$('#modal').classList.remove('on');
  document.getElementById('revf').onsubmit=async e=>{e.preventDefault();if(!picked)return alert('Pick a rating');
   const f=e.target,ins=f.querySelectorAll('input,textarea');const [txt,nm,em,hp]=[ins[0].value,ins[1].value,ins[2].value,ins[3].value];
