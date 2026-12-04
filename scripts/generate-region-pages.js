@@ -107,6 +107,19 @@ h1{font:800 clamp(34px,4.4vw,52px)/1.05 Inter;margin:0 0 14px;color:var(--ink);l
 .rt .pill{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.9);color:var(--ink);font:700 10px Inter;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;z-index:3}
 .foot{border-top:1px solid var(--line);padding:30px 24px;text-align:center;color:var(--gray7);font-size:13px;background:#fafafa;margin-top:60px}
 .foot a{color:var(--gray7);text-decoration:none;margin:0 10px}
+@media(max-width:760px){
+ .top{padding:12px 16px}.logo{font:700 16px Inter}.logo svg{width:26px;height:26px}.logo small{font-size:8.5px;letter-spacing:.42em}
+ .nav{gap:14px;font-size:12.5px}
+ .wrap{padding:0 16px}
+ .breadcrumb{margin:18px 0 10px;font-size:12px}
+ h1{font-size:30px;line-height:1.1}
+ .lede{font-size:15px;margin:0 0 24px}
+ .grid{grid-template-columns:1fr;gap:12px;margin:0 0 40px}
+ .st{aspect-ratio:1000/520}
+ .rt{aspect-ratio:1000/680}
+ .rt .inner{padding:16px 18px}
+ .foot{padding:22px 16px;margin-top:40px;font-size:12px}
+}
 </style></head><body>
 <header class="top"><a href="/" class="logo"><svg viewBox="0 0 64 64"><rect y="6" width="58" height="58" rx="9.5" fill="#FFBE0B" stroke="#C98F00"/><path d="M64 11.8 24.6 51.8 10.4 37.1l5.2-5 9 9.4L58.9 6.8z" fill="#fff"/></svg><span><small>DISPENSARY</small>REVIEWS</span></a>
 <nav class="nav"><a href="/#explore">Explore</a><a href="/#state-laws">Laws</a><a href="/#for-dispensaries">For Dispensaries</a></nav></header>`;
