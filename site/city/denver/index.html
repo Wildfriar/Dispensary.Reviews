@@ -317,6 +317,60 @@ Download PDF
 </section>
 </div>
 
+<!-- INTERACTIVE MAP -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+<section class="sec" style="margin-bottom:0">
+<div class="wrap">
+<p class="kick">Explore the Map</p>
+<h2>Denver dispensaries by district</h2>
+<p class="lede">Tap a teal district pin to see every profiled dispensary in that neighborhood. Gold pins mark the individual stores.</p>
+<div id="dvmap" style="width:100%;height:520px;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:#eef6f7"></div>
+<p style="font-size:13px;color:var(--gray7);margin-top:10px">Base map tiles &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a> / <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
+</div>
+</section>
+<script>
+window.addEventListener('load',function(){if(typeof L==='undefined')return;
+var map=L.map('dvmap',{scrollWheelZoom:false,zoomControl:true}).setView([39.742,-104.983],12);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+// 12 profiled dispensaries → gold pins
+var shops=[
+ ['The Green Solution — Wewatta','1995 Wewatta St',39.7554,-105.0012,'downtown'],
+ ['Good Chemistry — East Colfax','330 E Colfax Ave',39.7404,-104.9830,'capitol'],
+ ['Herbs 4 You','20 E 9th Ave',39.7278,-104.9829,'downtown'],
+ ['Simply Pure','2000 W 32nd Ave',39.7629,-105.0160,'highland'],
+ ['The Giving Tree of Denver','2707 W 38th Ave',39.7729,-105.0252,'highland'],
+ ['Snaxland — Federal','6299 Federal Blvd',39.7956,-105.0239,'highland'],
+ ['Good Chemistry — South Broadway','1724 S Broadway',39.6923,-104.9871,'broadway'],
+ ['Del Mundo — South Broadway','2394 S Broadway',39.6826,-104.9871,'broadway'],
+ ['Gardens — Lincoln Park','1136 Yuma Ct',39.7303,-105.0113,'santafe'],
+ ['Del Mundo — East Colfax','6302 E Colfax Ave',39.7404,-104.9165,'colfax'],
+ ['Medicine Man — Nome St','4750 Nome St',39.7824,-104.8594,'colfax'],
+ ['Lightshade — Evans','5885 E Evans Ave',39.6769,-104.9332,'broadway'],
+];
+// District teal pins
+var districts=[
+ ['Highland / Sunnyside',39.7700,-105.0200,'highland'],
+ ['Union Station & LoDo',39.7540,-105.0000,'downtown'],
+ ['RiNo / Five Points',39.7690,-104.9850,'rino'],
+ ['Capitol Hill / E. Colfax (central)',39.7400,-104.9760,'capitol'],
+ ['Santa Fe / Lincoln Park',39.7300,-105.0050,'santafe'],
+ ['Baker / South Broadway',39.7000,-104.9880,'broadway'],
+ ['City Park / East Colfax (east)',39.7430,-104.9380,'colfax'],
+];
+var goldIcon=L.divIcon({className:'dvpin',html:'<div style="width:22px;height:30px;position:relative"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M11 1 c-5 0 -9 3.6 -9 8.4 0 7 9 19.6 9 19.6 s9 -12.6 9 -19.6 c0 -4.8 -4 -8.4 -9 -8.4z" fill="#FFBE0B" stroke="#1a1300" stroke-width="1.6"/><circle cx="11" cy="10" r="3.2" fill="#1a1300"/></svg></div>',iconSize:[22,30],iconAnchor:[11,29],popupAnchor:[0,-26]});
+var tealIcon=L.divIcon({className:'dvpin',html:'<div style="width:30px;height:40px;position:relative"><svg viewBox="0 0 30 40" width="30" height="40"><path d="M15 1 c-7 0 -12 4.8 -12 11 0 9.4 12 27 12 27 s12 -17.6 12 -27 c0 -6.2 -5 -11 -12 -11z" fill="#026873" stroke="#fff" stroke-width="2.2"/><circle cx="15" cy="13" r="4.8" fill="#fff"/></svg></div>',iconSize:[30,40],iconAnchor:[15,39],popupAnchor:[0,-34]});
+shops.forEach(function(s){L.marker([s[2],s[3]],{icon:goldIcon}).addTo(map).bindPopup('<b>'+s[0]+'</b><br><span style="font-size:12px;color:#555">'+s[1]+'</span>')});
+districts.forEach(function(d){
+  var list=shops.filter(function(s){return s[4]===d[3]});
+  var items=list.length?list.map(function(s){return '<li style="margin:4px 0"><b>'+s[0]+'</b><br><span style="font-size:11.5px;color:#666">'+s[1]+'</span></li>'}).join(''):'<li style="color:#777">No profiled dispensaries in this district.</li>';
+  var html='<div style="min-width:220px"><div style="font:700 13px Inter;color:#026873;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px">'+d[0]+'</div><ul style="list-style:none;padding:0;margin:0">'+items+'</ul></div>';
+  L.marker([d[1],d[2]],{icon:tealIcon}).addTo(map).bindPopup(html);
+});
+map.fitBounds([[39.66,-105.04],[39.80,-104.84]],{padding:[20,20]});
+});
+</script>
+
 <!-- CITY ATLAS — gold band -->
 <section class="band gold">
 <div class="narrow">
