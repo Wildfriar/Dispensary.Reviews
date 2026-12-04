@@ -903,6 +903,8 @@ function startAutoScroll(){
     const trySetup=()=>{
       if(r.__asReady)return true;
       if(r.scrollWidth<=r.clientWidth+4)return false;
+      // Disable scroll-snap — it fights the 1px-per-tick increments
+      r.style.scrollSnapType='none';
       // Clone children once so [A B C] → [A B C A B C] for seamless wrap
       const orig=[...r.children];
       for(const c of orig){const d=c.cloneNode(true);d.setAttribute('aria-hidden','true');d.setAttribute('tabindex','-1');r.appendChild(d);}
