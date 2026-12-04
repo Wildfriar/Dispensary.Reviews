@@ -132,7 +132,18 @@ ${JSON.stringify({
   description: `${count} licensed ${city}, ${state.n} dispensary ${count === 1 ? 'listing' : 'listings'}.`,
   url: canonical,
   publisher: { '@type': 'Organization', name: 'Dispensary.Reviews' },
-  mainEntity: { '@type': 'ItemList', numberOfItems: count, itemListElement: listings.map((l, i) => ({ '@type': 'ListItem', position: i + 1, name: l.n })) },
+  about: { '@type': 'City', name: city, containedInPlace: { '@type': 'State', name: state.n } },
+  mainEntity: { '@type': 'ItemList', numberOfItems: count, itemListElement: listings.map((l, i) => ({ '@type': 'ListItem', position: i + 1, name: l.n, url: `https://www.dispensary.reviews/dispensary/${l.slug || l.id}/` })) },
+})}
+</script>
+<script type="application/ld+json">
+${JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.dispensary.reviews/' },
+    { '@type': 'ListItem', position: 2, name: state.n, item: `https://www.dispensary.reviews/state/${state.c.toLowerCase()}/` },
+    { '@type': 'ListItem', position: 3, name: city, item: canonical },
+  ],
 })}
 </script>
 </head>

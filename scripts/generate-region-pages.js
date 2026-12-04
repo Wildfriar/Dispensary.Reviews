@@ -149,10 +149,11 @@ const PLANNED_GUIDE = new Set([
 
 const titleCase = s => s.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
 
-const HEAD = (title, desc, canonical) => `<!DOCTYPE html>
+const HEAD = (title, desc, canonical, breadcrumbs) => `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${desc}">
 <meta name="theme-color" content="#026873"><link rel="canonical" href="${canonical}">
+${breadcrumbs ? `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':breadcrumbs.map((b,i)=>({'@type':'ListItem','position':i+1,name:b.name,item:b.url}))})}</script>` : ''}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FFBE0B'/%3E%3Cpath d='M26 10 14 22 8 16l2-2 4 4L24 8z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -252,7 +253,8 @@ function render(outDir, D) {
     }).join('');
     const hubHtml = HEAD(`${flowLabel} by Region | Dispensary.Reviews`,
       `Browse ${flowLabel.toLowerCase()} by U.S. region, then by state, then by city.`,
-      `https://www.dispensary.reviews/${flow}/`) +
+      `https://www.dispensary.reviews/${flow}/`,
+      [{name:'Home',url:'https://www.dispensary.reviews/'},{name:flowLabel,url:`https://www.dispensary.reviews/${flow}/`}]) +
       `<div class="wrap"><p class="breadcrumb"><a href="/">Home</a> &rsaquo; ${flowLabel}</p>
       <p class="kick">Explore by Region</p><h1>${flowLabel}</h1>
       <p class="lede">Choose a U.S. region, then drill into a state and a city.</p>
@@ -281,7 +283,8 @@ function render(outDir, D) {
       }).join('');
       const regionHtml = HEAD(`${r.name} ${flowLabel} | Dispensary.Reviews`,
         `${r.name} ${flowLabel.toLowerCase()} by state. ${r.tagline}`,
-        `https://www.dispensary.reviews/${flow}/${rSlug}/`) +
+        `https://www.dispensary.reviews/${flow}/${rSlug}/`,
+        [{name:'Home',url:'https://www.dispensary.reviews/'},{name:flowLabel,url:`https://www.dispensary.reviews/${flow}/`},{name:r.name,url:`https://www.dispensary.reviews/${flow}/${rSlug}/`}]) +
         `<div class="wrap"><p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/${flow}/">${flowLabel}</a> &rsaquo; ${r.name}</p>
         <p class="kick">Choose a State</p><h1>${r.name} &mdash; ${flowLabel}</h1>
         <p class="lede">${r.tagline}</p>
@@ -320,7 +323,8 @@ function render(outDir, D) {
         }).join('') || `<p style="color:var(--gray7)">No cities tracked yet in ${name}. Check back soon.</p>`;
         const stateHtml = HEAD(`${name} ${flowLabel} | Dispensary.Reviews`,
           `${name} ${flowLabel.toLowerCase()} by city. ${haveList.length>0?`${haveList.length} available today.`:'More coming soon.'}`,
-          `https://www.dispensary.reviews/${flow}/${rSlug}/${code.toLowerCase()}/`) +
+          `https://www.dispensary.reviews/${flow}/${rSlug}/${code.toLowerCase()}/`,
+          [{name:'Home',url:'https://www.dispensary.reviews/'},{name:flowLabel,url:`https://www.dispensary.reviews/${flow}/`},{name:r.name,url:`https://www.dispensary.reviews/${flow}/${rSlug}/`},{name:name,url:`https://www.dispensary.reviews/${flow}/${rSlug}/${code.toLowerCase()}/`}]) +
           `<div class="wrap"><p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/${flow}/">${flowLabel}</a> &rsaquo; <a href="/${flow}/${rSlug}/">${r.name}</a> &rsaquo; ${name}</p>
           <p class="kick">${name}</p><h1>${name} ${flow==='guides'?'City Guidebooks':'Cannabis Trails'}</h1>
           <p class="lede">${haveList.length>0?`${haveList.length} published ${flow==='guides'?'guide':'trail'}${haveList.length>1?'s':''}, plus upcoming editions.`:'Upcoming editions in development.'}</p>
