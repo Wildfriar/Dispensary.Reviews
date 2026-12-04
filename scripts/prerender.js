@@ -131,14 +131,15 @@ function pillsFor(l) {
 }
 
 function listingLdFor(l, state) {
-  const ld = {
+  const slug = slugOf(l);
+  const store = {
     '@context': 'https://schema.org',
     '@type': 'Store',
     additionalType: 'https://schema.org/LocalBusiness',
-    '@id': `${SITE}/dispensary/${slugOf(l)}/`,
+    '@id': `${SITE}/dispensary/${slug}/`,
     name: `${l.n} — ${l.c}, ${l.s}`,
     description: l.desc || `${l.n} is a licensed ${l.cats.map(c => TYPES[c]).join(' / ')} retailer in ${l.c}, ${state.n}.`,
-    url: `${SITE}/dispensary/${slugOf(l)}/`,
+    url: `${SITE}/dispensary/${slug}/`,
     image: `${SITE}/${stockImg(l)}`,
     address: {
       '@type': 'PostalAddress',
@@ -148,15 +149,28 @@ function listingLdFor(l, state) {
       addressCountry: 'US',
       ...(l.z ? { postalCode: l.z } : {}),
     },
-    areaServed: state.n,
+    areaServed: { '@type': 'State', name: state.n },
     knowsAbout: l.cats.map(c => TYPES[c]),
     keywords: `${l.cats.map(c => TYPES[c]).join(', ')}, cannabis dispensary, ${state.n} dispensary`,
+    priceRange: '$$',
+    isAccessibleForFree: false,
+    smokingAllowed: false,
   };
-  if (l.ph) ld.telephone = l.ph;
-  if (l.hrs) ld.openingHours = l.hrs;
-  if (l.pay) ld.paymentAccepted = l.pay.join(', ');
-  if (l.web) ld.sameAs = [l.web.startsWith('http') ? l.web : 'https://' + l.web];
-  return `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
+  if (l.ph) store.telephone = l.ph;
+  if (l.hrs) store.openingHours = l.hrs;
+  if (l.pay) store.paymentAccepted = l.pay.join(', ');
+  if (l.web) store.sameAs = [l.web.startsWith('http') ? l.web : 'https://' + l.web];
+  if (l.x != null && l.y != null) store.geo = { '@type': 'GeoCoordinates', latitude: l.y, longitude: l.x };
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: state.n, item: `${SITE}/state/${l.s.toLowerCase()}/` },
+      { '@type': 'ListItem', position: 3, name: l.n, item: `${SITE}/dispensary/${slug}/` },
+    ],
+  };
+  return `<script type="application/ld+json">${JSON.stringify(store)}</script><script type="application/ld+json">${JSON.stringify(breadcrumb)}</script>`;
 }
 
 function listingPage(l, state) {
@@ -225,6 +239,7 @@ function statePage(state, listings) {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: `Licensed cannabis dispensaries in ${state.n}`,
+    numberOfItems: stateLs.length,
     itemListElement: stateLs.map((l, i) => ({
       '@type': 'ListItem',
       position: i + 1,
@@ -232,7 +247,25 @@ function statePage(state, listings) {
       name: `${l.n} — ${l.c}, ${l.s}`,
     })),
   };
-  const jsonLd = `<script type="application/ld+json">${JSON.stringify(itemList)}</script>`;
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: state.n, item: `${SITE}/state/${state.c.toLowerCase()}/` },
+    ],
+  };
+  const webpage = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${SITE}/state/${state.c.toLowerCase()}/#page`,
+    name: `${state.n} Cannabis Dispensaries`,
+    description: `Directory of ${stateLs.length} licensed cannabis dispensaries in ${state.n}.`,
+    url: `${SITE}/state/${state.c.toLowerCase()}/`,
+    isPartOf: { '@type': 'WebSite', name: 'Dispensary.Reviews', url: SITE },
+    about: { '@type': 'State', name: state.n },
+  };
+  const jsonLd = `<script type="application/ld+json">${JSON.stringify(itemList)}</script><script type="application/ld+json">${JSON.stringify(breadcrumb)}</script><script type="application/ld+json">${JSON.stringify(webpage)}</script>`;
 
   return head({ title, desc, canonical, jsonLd }) + `
 <body>

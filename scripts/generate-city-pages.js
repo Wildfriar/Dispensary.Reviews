@@ -115,6 +115,18 @@ ${JSON.stringify({
   publisher: { '@type': 'Organization', name: 'Dispensary.Reviews', logo: { '@type': 'ImageObject', url: 'https://www.dispensary.reviews/img/u_owner.jpg' } },
   mainEntityOfPage: canonical,
   image: heroImage(city.state),
+  about: { '@type': 'City', name: city.city, containedInPlace: { '@type': 'State', name: stateMeta.n } },
+})}
+</script>
+<script type="application/ld+json">
+${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.dispensary.reviews/' },
+    { '@type': 'ListItem', position: 2, name: stateMeta.n, item: `https://www.dispensary.reviews/state/${city.state.toLowerCase()}/` },
+    { '@type': 'ListItem', position: 3, name: city.city, item: canonical },
+  ],
 })}
 </script>
 </head>

@@ -60,6 +60,11 @@ const regionPages = require('./generate-region-pages.js');
 const regionBuilt = regionPages.render(out, D);
 console.log(`Region hub pages: ${regionBuilt.count} pages across ${regionBuilt.regions} regions`);
 
+// Per-state Cannabis Law pages with FAQPage schema (LLM-citation bait).
+const lawPages = require('./generate-law-pages.js');
+const lawBuilt = lawPages.render(out, D);
+console.log(`Law pages: ${lawBuilt.count} (1 index + per-state)`);
+
 // robots.txt — open to standard crawlers plus the major LLM / AI crawlers.
 fs.writeFileSync(path.join(out, 'robots.txt'),
 `# Dispensary.Reviews — robots.txt
