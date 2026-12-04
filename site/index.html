@@ -931,7 +931,7 @@ $('#burger').onclick=()=>$('#mnav').classList.toggle('on');
 // ---------- router ----------
 function setF(o){Object.assign(UI,{state:'',type:'',amen:'',q:'',page:1},o)}
 function route(){const h=(location.hash||'#home').slice(1);updateSeo(h);$('#mnav').classList.remove('on');$('#chatp').classList.remove('on');$('#sbar').classList.remove('on');$('#sbar').className='sbar';const app=$('#app');let m;
- if(h==='home'||h===''){app.innerHTML=home();renderGeoRow()}
+ if(h==='home'||h===''){app.innerHTML=home();renderGeoRow();setTimeout(startAutoScroll,100)}
  else if(h==='explore'||h==='search'||(m=h.match(/^explore-([a-z]{2})(?:-(recreational|medical|hemp))?$/))||(m=h.match(/^(type|amenity)-(.+)$/))){
   if(m&&m[1]==='type')setF({type:TFROM[m[2]]||''});else if(m&&m[1]==='amenity')setF({amen:(AMEN.find(a=>rs(a[0])===m[2])||[''])[0]});else if(m)setF({state:m[1].toUpperCase(),type:TFROM[m[2]]||''});else if(h==='explore'&&!UI._keep)setF({});UI._keep=0;
   renderRes();scrollTo({top:0,behavior:'smooth'});return}
@@ -941,7 +941,7 @@ function route(){const h=(location.hash||'#home').slice(1);updateSeo(h);$('#mnav
  else if(h==='custom-quote-sent'){app.innerHTML='<div class="page" style="text-align:center;padding:80px 20px;max-width:720px"><p class="kick">Request received</p><h1>Thanks — we\'ll be in touch.</h1><p class="lede">We received your custom pricing request. A member of our team will reply within one business day with a tailored quote.</p><a class="btn-tl" href="#for-dispensaries">Back to Plans &amp; Pricing</a></div>'}
  else if(h==='checkout-done'){app.innerHTML='<div class="page" style="text-align:center;padding:80px 20px"><p class="kick">Success</p><h1>You\'re all set.</h1><p class="lede">Thanks for subscribing. Check your email for a link to open your dashboard and finish setting up your listing.</p><a class="btn-tl" href="#home">Back to Dispensary.Reviews</a></div>'}
  else if(h==='state-laws')app.innerHTML=laws();else if(h==='how-it-works')app.innerHTML=how();else if(h==='faqs')app.innerHTML=faqs();else if(h==='about')app.innerHTML=about();else if(h==='for-dispensaries')app.innerHTML=forD();else if(h.startsWith('checkout')){const q=h.split('/');app.innerHTML=checkout(q[1],q[2],q[3]);ckInit()}
- else {app.innerHTML=home();renderGeoRow()}
+ else {app.innerHTML=home();renderGeoRow();setTimeout(startAutoScroll,100)}
  scrollTo(0,0);bindHome()}
 function renderRes(){$('#app').innerHTML=results();requestAnimationFrame(()=>drawMap($('#mapc'),scope(),UI.state?[UI.state]:null));
  const on=(id,k)=>{const el=$('#'+id);if(el)el.onchange=()=>{UI[k]=el.value;UI.page=1;renderRes()}};
