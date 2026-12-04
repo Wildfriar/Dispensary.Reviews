@@ -57,15 +57,16 @@ const HAVE_TRAIL = { CO: ['denver'] };
 const CITIES_BY_STATE = {
   AL:['birmingham','montgomery','mobile','huntsville'],
   AK:['anchorage','fairbanks','juneau'],
-  AZ:['phoenix','tucson','mesa','scottsdale','flagstaff'],
+  AZ:['phoenix','tucson','sedona','mesa','scottsdale','flagstaff'],
   AR:['little-rock','fayetteville'],
-  CA:['los-angeles','san-francisco','san-diego','oakland','sacramento','san-jose'],
-  CO:['denver','boulder','colorado-springs','fort-collins','aspen'],
-  CT:['hartford','stamford','new-haven','bridgeport','waterbury'],
+  CA:['los-angeles','san-francisco','san-diego','oakland','sacramento','palm-springs','santa-barbara','napa','monterey','lake-tahoe','san-jose'],
+  CO:['denver','boulder','colorado-springs','fort-collins','aspen','vail','breckenridge','estes-park'],
+  CT:['hartford','stamford','mystic','new-haven','bridgeport','waterbury'],
+  DC:['washington'],
   DE:['wilmington','dover'],
-  FL:['miami','orlando','tampa','jacksonville','tallahassee'],
+  FL:['miami','key-west','orlando','tampa','jacksonville','tallahassee'],
   GA:['atlanta','savannah','augusta'],
-  HI:['honolulu','hilo'],
+  HI:['honolulu','lahaina','hilo'],
   ID:['boise','coeur-dalene'],
   IL:['chicago','springfield','peoria','rockford'],
   IN:['indianapolis','fort-wayne','bloomington'],
@@ -73,10 +74,10 @@ const CITIES_BY_STATE = {
   KS:['wichita','kansas-city','topeka'],
   KY:['louisville','lexington'],
   LA:['new-orleans','baton-rouge','shreveport'],
-  ME:['portland','bangor','augusta'],
+  ME:['portland','bar-harbor','bangor','augusta'],
   MD:['baltimore','annapolis'],
-  MA:['boston','cambridge','worcester','springfield'],
-  MI:['detroit','grand-rapids','ann-arbor','lansing'],
+  MA:['boston','cambridge','worcester','provincetown','lenox','salem','springfield'],
+  MI:['detroit','grand-rapids','ann-arbor','traverse-city','lansing'],
   MN:['minneapolis','saint-paul','duluth'],
   MS:['jackson','biloxi'],
   MO:['saint-louis','kansas-city','springfield'],
@@ -84,28 +85,67 @@ const CITIES_BY_STATE = {
   NE:['omaha','lincoln'],
   NV:['las-vegas','reno','henderson'],
   NH:['manchester','concord','portsmouth'],
-  NJ:['newark','jersey-city','atlantic-city','trenton'],
+  NJ:['newark','jersey-city','atlantic-city','cape-may','trenton'],
   NM:['albuquerque','santa-fe','las-cruces'],
-  NY:['new-york','buffalo','rochester','albany','syracuse'],
+  NY:['new-york','buffalo','rochester','albany','niagara-falls','lake-placid','woodstock','syracuse'],
   NC:['charlotte','raleigh','asheville','durham'],
   ND:['fargo','bismarck'],
   OH:['columbus','cleveland','cincinnati','toledo'],
   OK:['oklahoma-city','tulsa'],
-  OR:['portland','eugene','salem','bend'],
-  PA:['philadelphia','pittsburgh','harrisburg'],
+  OR:['portland','eugene','bend','hood-river','astoria','salem'],
+  PA:['philadelphia','pittsburgh','lancaster','harrisburg'],
   RI:['providence','newport'],
-  SC:['charleston','columbia','greenville'],
+  SC:['charleston','myrtle-beach','columbia','greenville'],
   SD:['sioux-falls','rapid-city'],
   TN:['nashville','memphis','knoxville','chattanooga'],
   TX:['austin','houston','dallas','san-antonio','el-paso'],
-  UT:['salt-lake-city','park-city'],
-  VT:['burlington','montpelier'],
-  VA:['richmond','virginia-beach','norfolk','arlington'],
-  WA:['seattle','spokane','tacoma','olympia'],
+  UT:['salt-lake-city','park-city','moab'],
+  VT:['burlington','stowe','montpelier'],
+  VA:['richmond','williamsburg','virginia-beach','norfolk','arlington'],
+  WA:['seattle','spokane','tacoma','leavenworth','olympia'],
   WV:['charleston','huntington'],
   WI:['milwaukee','madison','green-bay'],
   WY:['cheyenne','jackson','casper'],
 };
+
+// The 108 Annual Guide cities planned for the publication series.
+// Cities in this set render as "Planned — launching 2027" (not generic "Coming soon").
+// When a Guide actually ships, its slug moves into HAVE_GUIDE above.
+// State-scoped so overlapping slugs (portland OR vs ME, springfield IL vs MA vs MO) resolve cleanly.
+const PLANNED_GUIDE = new Set([
+  // Top-market multi-cities (37)
+  'CO:denver','CO:boulder','CO:colorado-springs','CO:fort-collins','CO:aspen',
+  'CA:los-angeles','CA:san-francisco','CA:san-diego','CA:oakland','CA:sacramento',
+  'MA:boston','MA:cambridge','MA:worcester',
+  'MI:detroit','MI:grand-rapids','MI:ann-arbor',
+  'NY:new-york','NY:buffalo','NY:rochester','NY:albany',
+  'NJ:newark','NJ:jersey-city','NJ:atlantic-city',
+  'IL:chicago','IL:springfield',
+  'WA:seattle','WA:spokane','WA:tacoma',
+  'OR:portland','OR:eugene','OR:bend',
+  'NV:las-vegas','NV:reno',
+  'AZ:phoenix','AZ:tucson',
+  'MO:saint-louis','MO:kansas-city',
+  // State anchors (39)
+  'AL:birmingham','AK:anchorage','AR:little-rock','CT:hartford','DE:wilmington','DC:washington',
+  'FL:miami','GA:atlanta','HI:honolulu','ID:boise','IN:indianapolis','IA:des-moines',
+  'KS:wichita','KY:louisville','LA:new-orleans','ME:portland','MD:baltimore','MN:minneapolis','MS:jackson',
+  'MT:billings','NE:omaha','NH:manchester','NM:albuquerque','NC:charlotte','ND:fargo',
+  'OH:columbus','OK:oklahoma-city','PA:philadelphia','RI:providence','SC:charleston',
+  'SD:sioux-falls','TN:nashville','TX:austin','UT:salt-lake-city','VT:burlington','VA:richmond',
+  'WV:charleston','WI:milwaukee','WY:cheyenne',
+  // Tourist round 1 (27)
+  'CO:vail','CO:breckenridge','CO:estes-park',
+  'CA:palm-springs','CA:santa-barbara','CA:napa','CA:monterey','CA:lake-tahoe',
+  'UT:park-city','UT:moab',
+  'MA:provincetown','MA:lenox','MA:salem',
+  'NY:niagara-falls','NY:lake-placid','NY:woodstock',
+  'OR:astoria','OR:hood-river',
+  'NJ:cape-may','CT:mystic','RI:newport','VT:stowe','ME:bar-harbor','HI:lahaina',
+  'AZ:sedona','WA:leavenworth','MI:traverse-city',
+  // Tourist round 2 (5)
+  'GA:savannah','FL:key-west','VA:williamsburg','PA:lancaster','SC:myrtle-beach',
+]);
 
 const titleCase = s => s.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
 
@@ -261,6 +301,7 @@ function render(outDir, D) {
         const cityCoords = CITY_COORDS[code] || {};
         const cityTiles = cities.map(citySlug=>{
           const has = haveList.includes(citySlug);
+          const planned = flow==='guides' && PLANNED_GUIDE.has(`${code}:${citySlug}`);
           const cName = titleCase(citySlug);
           const coord = cityCoords[citySlug] || null;
           const svg = cityTileSvg(code, coord, ink);
@@ -269,7 +310,13 @@ function render(outDir, D) {
             const href = flow==='guides' ? `/city/${citySlug}/` : `/trail/${citySlug}/`;
             return `<a class="st" href="${href}" style="--a:${a};--b:${b};--ink:${ink}"><span class="bg"></span>${outline}<span class="badge">Available</span><div class="name">${cName}</div><div class="sub">${flow==='guides'?'Annual City Guidebook':'Cannabis Trail'}</div><div class="cta">Open &rsaquo;</div></a>`;
           }
-          return `<a class="st" href="#" style="--a:${a};--b:${b};--ink:${ink};opacity:.78"><span class="bg"></span>${outline}<span class="badge" style="background:#fff;color:#555">Coming soon</span><div class="name">${cName}</div><div class="sub">${flow==='guides'?'Guide in development':'Trail in development'}</div><div class="cta">&nbsp;</div></a>`;
+          const badge = planned
+            ? `<span class="badge" style="background:#FFBE0B;color:#1a1300">Planned · 2027</span>`
+            : `<span class="badge" style="background:#fff;color:#555">Coming soon</span>`;
+          const sub = planned
+            ? `In the Annual Guide Series lineup`
+            : (flow==='guides'?'Guide in development':'Trail in development');
+          return `<a class="st" href="#" style="--a:${a};--b:${b};--ink:${ink};opacity:${planned?'.9':'.78'}"><span class="bg"></span>${outline}${badge}<div class="name">${cName}</div><div class="sub">${sub}</div><div class="cta">&nbsp;</div></a>`;
         }).join('') || `<p style="color:var(--gray7)">No cities tracked yet in ${name}. Check back soon.</p>`;
         const stateHtml = HEAD(`${name} ${flowLabel} | Dispensary.Reviews`,
           `${name} ${flowLabel.toLowerCase()} by city. ${haveList.length>0?`${haveList.length} available today.`:'More coming soon.'}`,

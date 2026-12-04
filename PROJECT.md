@@ -159,6 +159,18 @@ Sitemap auto-regenerates during build; currently ~4,000 URLs.
 
 ---
 
+## 8a. Annual Guide Series — 108 city plan
+
+Planned catalog (strategic decision, logged 2026-12-04):
+- **108 cities** across all 50 states + DC
+- 37 top-market multi-city coverage (CO 8, CA 10, MA 6, MI 4, NY 7, NJ 4, IL 2, WA 4, OR 5, NV 2, AZ 3, MO 2)
+- 39 one-per-state anchors
+- 27 round-1 tourist destinations (ski/mountain, beach/coast, desert, wine/culture, classic)
+- 5 round-2 tourist (Savannah, Key West, Williamsburg, Lancaster, Myrtle Beach)
+- Cities in `PLANNED_GUIDE` set (`scripts/generate-region-pages.js`) render as gold "Planned · 2027" tiles on state pages. When a Guide ships, slug moves to `HAVE_GUIDE`.
+- Trails: only in top-6 cities (Denver already; LA, NYC, Boston, SF, Seattle planned). Trails stay premium editorial.
+- **Positioning:** 108 is a publication decision, not a scraping decision; every other city has an auto-generated City Directory page.
+
 ## 9. Open tasks / backlog
 
 - **Reviews go-live**: wire `SUPABASE_URL` in Vercel env, then flip reviews feature flag.

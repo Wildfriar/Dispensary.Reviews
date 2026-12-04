@@ -3,7 +3,7 @@
 
 const REGIONS = {
   'new-england':         { name: 'New England',         states: ['CT','ME','MA','NH','RI','VT'],                       tagline: 'Boston, Providence, Burlington & the six-state corner.' },
-  'mid-atlantic':        { name: 'Mid-Atlantic',        states: ['DE','MD','NJ','NY','PA'],                            tagline: 'New York, Philadelphia, Baltimore & the Atlantic cities.' },
+  'mid-atlantic':        { name: 'Mid-Atlantic',        states: ['DC','DE','MD','NJ','NY','PA'],                       tagline: 'New York, Philadelphia, Baltimore, D.C. & the Atlantic cities.' },
   'southeast':           { name: 'Southeast',           states: ['AR','GA','KY','NC','SC','TN','VA','WV'],             tagline: 'Atlanta, Nashville, Charleston & the Appalachian South.' },
   'florida-gulf-coast':  { name: 'Florida & Gulf Coast',states: ['AL','FL','LA','MS','TX'],                            tagline: 'Miami, Austin, Houston, New Orleans & the Gulf Coast.' },
   'midwest-great-lakes': { name: 'Midwest & Great Lakes', states: ['IL','IN','IA','MI','MN','MO','OH','WI'],           tagline: 'Chicago, Detroit, Cleveland, Minneapolis & the Lakes.' },
