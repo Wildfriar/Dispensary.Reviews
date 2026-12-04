@@ -65,6 +65,11 @@ const lawPages = require('./generate-law-pages.js');
 const lawBuilt = lawPages.render(out, D);
 console.log(`Law pages: ${lawBuilt.count} (1 index + per-state)`);
 
+// Strain glossary with DefinedTerm + Article schema.
+const strainPages = require('./generate-strain-pages.js');
+const strainBuilt = strainPages.render(out);
+console.log(`Strain pages: ${strainBuilt.count} (1 index + ${strainBuilt.strains} strains)`);
+
 // robots.txt — open to standard crawlers plus the major LLM / AI crawlers.
 fs.writeFileSync(path.join(out, 'robots.txt'),
 `# Dispensary.Reviews — robots.txt
