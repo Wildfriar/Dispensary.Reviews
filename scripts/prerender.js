@@ -216,6 +216,12 @@ ${l.desc ? `<p class="lede">${esc(l.desc)}</p>` : `<p class="lede">${esc(descBas
 ${products}
 ${amenities}
 ${payment}
+${l.dutchie ? `<section style="margin-top:28px">
+<h2 style="font:700 24px Inter;margin:0 0 6px">Live menu</h2>
+<p style="color:#555;font-size:14px;margin:0 0 10px">Current stock and prices via Dutchie.</p>
+<div style="position:relative;width:100%;aspect-ratio:3/4;max-height:900px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fafafa"><iframe src="https://dutchie.com/embedded-menu/${esc(l.dutchie)}" loading="lazy" allow="payment" title="${esc(l.n)} menu" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+<p style="font-size:12px;color:#555;margin-top:8px"><a href="https://dutchie.com/dispensary/${esc(l.dutchie)}" target="_blank" rel="noopener">Open full menu on Dutchie →</a></p>
+</section>` : ''}
 <section class="state">
 <h3>About ${esc(state.n)} cannabis law</h3>
 <p>${esc(LEGAL[state.st] || 'State cannabis law applies.')}${state.note ? ' ' + esc(state.note) : ''}</p>

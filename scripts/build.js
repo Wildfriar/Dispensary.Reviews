@@ -70,6 +70,12 @@ const strainPages = require('./generate-strain-pages.js');
 const strainBuilt = strainPages.render(out);
 console.log(`Strain pages: ${strainBuilt.count} (1 index + ${strainBuilt.strains} strains)`);
 
+// Deals board (operator-submitted weekly offers). Backend is Supabase-backed;
+// dark until SUPABASE_URL is set. Form + loader are static and ready to fire.
+const dealsPage = require('./generate-deals-page.js');
+dealsPage.render(out);
+console.log('Deals board: /deals/ built');
+
 // robots.txt — open to standard crawlers plus the major LLM / AI crawlers.
 fs.writeFileSync(path.join(out, 'robots.txt'),
 `# Dispensary.Reviews — robots.txt
