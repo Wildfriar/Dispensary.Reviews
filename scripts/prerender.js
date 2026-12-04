@@ -34,8 +34,9 @@ const money = n => '$' + n.toFixed(2).replace(/\.00$/, '');
 function slugOf(l) { return l.id; }
 
 // Shared head: brand meta + fonts + the one tiny stylesheet below.
-function head({ title, desc, canonical, ogImg, jsonLd }) {
+function head({ title, desc, canonical, ogImg, jsonLd, robots }) {
   const img = ogImg || (SITE + '/img/u_phone.jpg');
+  const robotsMeta = robots || 'index, follow, max-image-preview:large, max-snippet:-1';
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,7 +44,7 @@ function head({ title, desc, canonical, ogImg, jsonLd }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="robots" content="${robotsMeta}">
 <meta name="theme-color" content="#026873">
 <link rel="canonical" href="${esc(canonical)}">
 <meta property="og:type" content="article">
@@ -173,6 +174,11 @@ function listingLdFor(l, state) {
   return `<script type="application/ld+json">${JSON.stringify(store)}</script><script type="application/ld+json">${JSON.stringify(breadcrumb)}</script>`;
 }
 
+const { enrichmentBlocks, shouldIndex } = require('./listing-enrichment.js');
+
+// Set by render(); lets listingPage access full dataset for nearest-neighbor
+let _allListings = [];
+
 function listingPage(l, state) {
   const img = stockImg(l);
   const typesLabel = l.cats.map(c => TYPES[c]).join(' · ');
@@ -203,7 +209,10 @@ function listingPage(l, state) {
   const payment = (l.pay || []).length ? `<h2>Payment accepted</h2><div class="grid3">${l.pay.map(x => `<div class="card">${esc(x)}</div>`).join('')}</div>` : '';
   const hours = l.hrs ? `<p class="meta"><b>Hours:</b> ${esc(l.hrs)}</p>` : '';
 
-  return head({ title, desc, canonical, ogImg, jsonLd: listingLdFor(l, state) }) + `
+  const robots = shouldIndex(l)
+    ? 'index, follow, max-image-preview:large, max-snippet:-1'
+    : 'noindex, follow';
+  return head({ title, desc, canonical, ogImg, jsonLd: listingLdFor(l, state), robots }) + `
 <body>
 ${topNav()}
 <main class="wrap">
@@ -225,6 +234,7 @@ ${l.desc ? `<p class="lede">${esc(l.desc)}</p>` : `<p class="lede">${esc(descBas
 ${products}
 ${amenities}
 ${payment}
+${enrichmentBlocks(l, state, _allListings, TYPES, LEGAL)}
 ${(l.dutchie || l.jane) ? (() => {
   const d = !!l.dutchie;
   const src = d ? 'Dutchie' : 'Jane';
@@ -316,6 +326,7 @@ ${footer()}
 }
 
 function render(out, data) {
+  _allListings = data.listings;
   let listingN = 0, stateN = 0;
   for (const state of data.states) {
     const sl = statePage(state, data.listings);
