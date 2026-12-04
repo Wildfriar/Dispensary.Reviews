@@ -185,7 +185,11 @@ function listingPage(l, state) {
 
   const callBtn = l.ph ? `<a class="btn btn-tl" href="tel:${l.ph.replace(/\D/g, '')}">📞 Call ${esc(l.ph)}</a>` : '';
   const webBtn = l.web ? `<a class="btn btn-ot" href="${esc(l.web.startsWith('http') ? l.web : 'https://' + l.web)}" rel="noopener" target="_blank">Visit website</a>` : '';
-  const dutchieBtn = l.dutchie ? `<a class="btn btn-gd" href="https://dutchie.com/dispensary/${esc(l.dutchie)}" rel="noopener" target="_blank">Shop menu on Dutchie</a>` : '';
+  const dutchieBtn = l.dutchie
+    ? `<a class="btn btn-gd" href="https://dutchie.com/dispensary/${esc(l.dutchie)}" rel="noopener" target="_blank">Shop menu on Dutchie</a>`
+    : l.dutchie_hint
+    ? `<a class="btn btn-ot" href="https://dutchie.com/dispensary/${esc(l.dutchie_hint)}" rel="noopener" target="_blank">Shop menu on Dutchie →</a>`
+    : '';
   const mapBtn = `<a class="btn btn-gd" href="${SITE}/#d-${l.id}">See on the interactive map →</a>`;
   const dealBanner = l.deal ? `<div style="background:linear-gradient(90deg,#fff8e1,#fff);border:1.5px solid #FFBE0B;border-radius:14px;padding:14px 18px;margin:0 0 24px;display:flex;align-items:center;gap:14px"><span style="background:#FFBE0B;color:#fff;font:700 11px Inter;padding:5px 11px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase">Today's deal</span><b>${esc(l.deal)}</b></div>` : '';
 
