@@ -902,7 +902,7 @@ if(A&&B){
  const opts=s=>SHOPS.map(x=>`<option value="${x.k}"${x.k===s?' selected':''}>${x.n}</option>`).join('');
  A.innerHTML=opts('tgs');B.innerHTML=opts('sp');
  const render=()=>{const a=SHOPS.find(x=>x.k===A.value),b=SHOPS.find(x=>x.k===B.value);if(!a||!b)return;
-  R.innerHTML=`<table style="width:100%;font-size:14px;margin-top:4px"><thead><tr><th style="background:#eef6f7;color:var(--teal)">Field</th><th>${a.n}</th><th>${b.n}</th></tr></thead><tbody>
+  R.innerHTML=`<table style="width:100%;font-size:14px;margin-top:4px"><thead><tr><th style="background:#eef6f7"></th><th>${a.n}</th><th>${b.n}</th></tr></thead><tbody>
   <tr><td><b>District</b></td><td>${a.d}</td><td>${b.d}</td></tr>
   <tr><td><b>Address</b></td><td>${a.a}</td><td>${b.a}</td></tr>
   <tr><td><b>License</b></td><td>${a.l}</td><td>${b.l}</td></tr>
