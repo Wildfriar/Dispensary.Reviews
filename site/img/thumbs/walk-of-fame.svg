@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hollywood Walk of Fame">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#023E73"/><stop offset="1" stop-color="#011C37"/></linearGradient></defs>
+<rect width="400" height="260" fill="url(#g)"/>
+<g transform="translate(130,55)" fill="#fff" opacity=".9"><rect x="0" y="40" width="200" height="60" fill="#b02a30" opacity=".85"/><g fill="#FFBE0B"><path d="M30 55 L35 48 L43 48 L37 55 L39 63 L30 58 L21 63 L23 55 L17 48 L25 48 Z"/><path d="M80 70 L85 63 L93 63 L87 70 L89 78 L80 73 L71 78 L73 70 L67 63 L75 63 Z"/><path d="M130 55 L135 48 L143 48 L137 55 L139 63 L130 58 L121 63 L123 55 L117 48 L125 48 Z"/><path d="M180 70 L185 63 L193 63 L187 70 L189 78 L180 73 L171 78 L173 70 L167 63 L175 63 Z"/></g></g>
+<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.35)"/>
+<text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Hollywood Walk of Fame</text>
+<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">1960 · 2700+ stars</text>
+<rect x="340" y="18" width="42" height="18" rx="4" fill="rgba(255,255,255,.22)"/>
+<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">LA</text>
+</svg>
