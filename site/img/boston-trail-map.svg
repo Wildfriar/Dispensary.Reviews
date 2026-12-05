@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Boston Cannabis Trail — twelve stops across heritage, arts and neighborhoods">
+<defs>
+<radialGradient id="dwash" cx="35%" cy="25%" r="90%"><stop offset="0" stop-color="#f3ece0"/><stop offset=".55" stop-color="#dcc9a8"/><stop offset="1" stop-color="#b59e76"/></radialGradient>
+<filter id="pinShadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" in="SourceAlpha"/><feOffset dy="2"/><feComponentTransfer><feFuncA type="linear" slope=".4"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1000" height="780" fill="url(#dwash)"/>
+
+<!-- Boston Harbor east -->
+<path d="M820 120 Q 870 300, 890 450 Q 910 600, 860 760 L1000 760 L1000 120 Z" fill="#4f8db3" opacity=".42"/>
+<path d="M820 120 Q 870 300, 890 450 Q 910 600, 860 760" fill="none" stroke="#2d7093" stroke-width="2" opacity=".55"/>
+<text x="890" y="430" font-family="Georgia,serif" font-size="14" font-style="italic" fill="#1a3a4a" transform="rotate(82 890 430)">Boston Harbor</text>
+
+<!-- Charles River north -->
+<path d="M0 230 Q 150 240, 320 230 Q 500 220, 700 240 Q 820 250, 1000 230" fill="none" stroke="#5aa3b0" stroke-width="18" opacity=".45"/>
+<path d="M0 230 Q 150 240, 320 230 Q 500 220, 700 240 Q 820 250, 1000 230" fill="none" stroke="#2d7a93" stroke-width="2.5" opacity=".6"/>
+<text x="400" y="215" font-family="Georgia,serif" font-size="14" font-style="italic" fill="#1a3a4a">Charles River</text>
+
+<!-- Boston Common silhouette (central green space) -->
+<ellipse cx="420" cy="430" rx="80" ry="50" fill="#8fc48a" opacity=".35"/>
+<text x="420" y="434" font-family="Georgia,serif" font-size="11" font-style="italic" fill="#1a4a22" text-anchor="middle">Boston Common</text>
+
+<!-- Freedom Trail (red line) — key Boston heritage feature -->
+<path d="M420 430 Q 450 400, 490 390 Q 540 380, 580 400 Q 620 420, 640 400 Q 680 380, 700 340" fill="none" stroke="#b02a30" stroke-width="3.5" opacity=".75" stroke-linecap="round"/>
+<text x="580" y="370" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#b02a30" opacity=".85" letter-spacing="2">FREEDOM TRAIL</text>
+
+<!-- Streets -->
+<g stroke="#5a4a1a" stroke-width="1.4" opacity=".24" stroke-dasharray="5 7" fill="none">
+<line x1="50" y1="360" x2="950" y2="360"/><line x1="50" y1="520" x2="950" y2="520"/><line x1="50" y1="640" x2="950" y2="640"/>
+<line x1="280" y1="40" x2="280" y2="740"/><line x1="500" y1="40" x2="500" y2="740"/><line x1="680" y1="40" x2="680" y2="740"/>
+</g>
+<text x="944" y="365" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#3a2e05" opacity=".7" text-anchor="end" letter-spacing="1.5">BEACON ST</text>
+<text x="944" y="525" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#3a2e05" opacity=".7" text-anchor="end" letter-spacing="1.5">BOYLSTON · HUNTINGTON</text>
+<text x="284" y="730" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#3a2e05" opacity=".7" letter-spacing="1.5">MASS AVE</text>
+
+<!-- Neighborhood labels -->
+<text x="180" y="170" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".82" text-anchor="middle" letter-spacing="3">CAMBRIDGE · HARVARD</text>
+<text x="510" y="300" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".82" text-anchor="middle" letter-spacing="3">BEACON HILL · NORTH END</text>
+<text x="700" y="300" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".82" text-anchor="middle" letter-spacing="3">NORTH END · WATERFRONT</text>
+<text x="300" y="490" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".82" text-anchor="middle" letter-spacing="3">BACK BAY · NEWBURY</text>
+<text x="250" y="590" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".82" text-anchor="middle" letter-spacing="3">FENWAY · MFA</text>
+<text x="620" y="640" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".82" text-anchor="middle" letter-spacing="3">SOUTH END · SoWa</text>
+<text x="400" y="705" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".82" text-anchor="middle" letter-spacing="3">JP · DORCHESTER</text>
+
+<!-- Title -->
+<text x="500" y="56" font-family="Georgia,serif" font-size="28" font-weight="700" fill="#1a2d4a" text-anchor="middle" letter-spacing="6">THE BOSTON CANNABIS TRAIL</text>
+<text x="500" y="80" font-family="Inter,sans-serif" font-size="12" fill="#5a3f0a" text-anchor="middle" letter-spacing="4" opacity=".82">12 STOPS · HERITAGE · ARTS · NEIGHBORHOODS · SCHEMATIC</text>
+
+<!-- Walking line through Heritage Day: Common/State House (1→2) → Faneuil Hall (3) → Old State House (4) → Paul Revere (5) -->
+<path d="M420 430 Q 465 405, 510 390 Q 580 390, 630 400 Q 660 395, 680 370 Q 700 340, 700 300" fill="none" stroke="#026873" stroke-width="3.5" stroke-dasharray="10 8" opacity=".85" stroke-linecap="round"/>
+
+<!-- Compass -->
+<g transform="translate(920,700)">
+<circle r="36" fill="#faf5e8" stroke="#1a2d4a" stroke-width="2"/>
+<path d="M0 -28 L7 0 L0 28 L-7 0 Z" fill="#1a2d4a"/>
+<path d="M0 -28 L7 0 L0 0 Z" fill="#c9a24d"/>
+<text y="-40" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a2d4a" text-anchor="middle">N</text>
+</g>
+
+<!-- BOS pointer -->
+<g transform="translate(140,710)">
+<path d="M0 0 L-30 -14 L-22 0 L-30 14 Z" fill="#c9a24d"/>
+<text x="10" y="-6" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Logan Airport</text>
+<text x="10" y="12" font-family="Inter,sans-serif" font-size="11" fill="#5a3f0a">~3 mi NE · Silver Line</text>
+</g>
+
+<!-- Scale -->
+<g transform="translate(140,752)">
+<rect width="60" height="6" fill="#1a2d4a" opacity=".75"/>
+<rect x="60" width="60" height="6" fill="#faf5e8" stroke="#1a2d4a" stroke-width=".8"/>
+<text x="0" y="-5" font-family="Inter,sans-serif" font-size="10" fill="#1a2d4a">0</text>
+<text x="60" y="-5" font-family="Inter,sans-serif" font-size="10" fill="#1a2d4a" text-anchor="middle">1 mi</text>
+<text x="120" y="-5" font-family="Inter,sans-serif" font-size="10" fill="#1a2d4a" text-anchor="middle">2 mi</text>
+</g>
+
+<!-- Legend -->
+<g transform="translate(300,748)">
+<rect x="-14" y="-18" width="580" height="44" rx="10" fill="#faf5e8" stroke="#1a2d4a" stroke-width="1"/>
+<circle cx="8" cy="4" r="9" fill="#1e5aa8" stroke="#fff" stroke-width="2"/>
+<text x="24" y="8" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1a2d4a">Civic · Heritage</text>
+<circle cx="190" cy="4" r="9" fill="#1aa39b" stroke="#fff" stroke-width="2"/>
+<text x="206" y="8" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1a2d4a">Arts · Legacy</text>
+<circle cx="360" cy="4" r="9" fill="#f2c94c" stroke="#fff" stroke-width="2"/>
+<text x="376" y="8" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1a2d4a">Neighborhoods</text>
+<path d="M480 4 L516 4" stroke="#b02a30" stroke-width="3" stroke-linecap="round"/>
+<text x="522" y="8" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1a2d4a">Freedom Trail</text>
+</g>
+
+<!-- STOPS -->
+
+<!-- 9. Cambridge / Harvard (teal) -->
+<g transform="translate(180,215)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">9</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="180" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Harvard Square</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Cambridge</text></g></g>
+
+<!-- 5. Paul Revere House / North End (navy) -->
+<g transform="translate(700,290)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">5</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="194" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Paul Revere House</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">1680 · North End</text></g></g>
+
+<!-- 11. North End heritage (gold) -->
+<g transform="translate(560,330)"><circle r="22" fill="#f2c94c" stroke="#1a2d4a" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1a2d4a" text-anchor="middle">11</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="180" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">North End</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Little Italy</text></g></g>
+
+<!-- 3. Faneuil Hall (navy) -->
+<g transform="translate(630,395)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">3</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="176" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Faneuil Hall</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Cradle of Liberty</text></g></g>
+
+<!-- 4. Old State House (navy) -->
+<g transform="translate(560,400)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">4</text><g transform="translate(-220,-10)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Old State House</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">1713 · Mass. Hist.</text></g></g>
+
+<!-- 2. State House (navy) -->
+<g transform="translate(470,370)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">2</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="180" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">State House</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Gold dome · 1798</text></g></g>
+
+<!-- 1. Boston Common (navy) -->
+<g transform="translate(420,430)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">1</text><g transform="translate(28,24)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Boston Common</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">1634 · oldest US park</text></g></g>
+
+<!-- 10. Back Bay / Newbury (gold) -->
+<g transform="translate(300,520)"><circle r="22" fill="#f2c94c" stroke="#1a2d4a" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1a2d4a" text-anchor="middle">10</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="194" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Newbury St</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Back Bay shops</text></g></g>
+
+<!-- 6. Museum of Fine Arts (teal) -->
+<g transform="translate(200,590)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">6</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="184" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">MFA Boston</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Huntington Ave</text></g></g>
+
+<!-- 7. Isabella Stewart Gardner (teal) -->
+<g transform="translate(360,600)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">7</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Isabella Stewart Gardner</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Venetian palace</text></g></g>
+
+<!-- 8. SoWa Art + Design District (teal) -->
+<g transform="translate(610,635)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">8</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">SoWa Art + Design</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">South End · First Fri</text></g></g>
+
+<!-- 12. Jamaica Plain (gold) -->
+<g transform="translate(360,710)"><circle r="22" fill="#f2c94c" stroke="#1a2d4a" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1a2d4a" text-anchor="middle">12</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="180" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Jamaica Plain</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Centre St · indie</text></g></g>
+
+</svg>
