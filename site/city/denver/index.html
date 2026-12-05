@@ -314,6 +314,11 @@ Download PDF
   <span class="yr">2025</span><span class="bar"><span style="width:59%"></span></span><span class="amt">$1.32B</span></div>
 <p class="chart-note">Statewide annual medical and adult-use retail sales; rounded. Source: Colorado Department of Revenue [3]. 2026 is excluded from the full-year series.</p>
 </div>
+<div id="chart-story" style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0 0;font-size:14px;line-height:1.6;display:none"></div><p style="font-size:12px;color:var(--gray7);margin:6px 0 0"><i>Click any year to read what happened.</i></p>
+<script>
+const CHART_STORIES={"2014": "Adult-use retail opened Jan 1, 2014. Colorado was first in the nation to permit non-medical cannabis sales. First-year sales reflected the standup period and limited license count.", "2019": "Pre-pandemic growth year. Market was maturing and multi-state operators were beginning to consolidate smaller independents.", "2020": "Cannabis was declared an essential business during pandemic lockdowns. Shoppers consolidated purchases and spent more per visit. State sales surged.", "2021": "The pandemic-era peak. $2.23B in combined medical + adult-use sales. Operators invested heavily on the expectation this was the new baseline.", "2022": "Reality check. Discretionary spending retracted as pandemic conditions eased, inflation bit, and consumers shifted to cheaper products.", "2023": "Price compression accelerated. Oversupply of licensed cultivation pushed wholesale flower prices down, which many operators could not offset.", "2024": "Market consolidation. Several multi-state operators exited Colorado or sold stores. Independents gained share in neighborhood corridors.", "2025": "$1.32B \u2014 the latest complete calendar year on record. Market is clearly stabilized at roughly 60% of its 2021 peak; tax revenue remains a meaningful state contribution."};
+document.addEventListener("click",e=>{const r=e.target.closest(".chart .row");if(!r)return;const y=r.querySelector(".yr")?.textContent?.trim();if(!y||!CHART_STORIES[y])return;const el=document.getElementById("chart-story");el.innerHTML="<b style=\"color:var(--teal)\">"+y+":</b> "+CHART_STORIES[y];el.style.display="block";el.scrollIntoView({behavior:"smooth",block:"nearest"})});
+</script>
 <div class="stats">
 <div class="stat"><p class="lbl">2025 Tax &amp; Fees</p><p class="v">$236.4M</p></div>
 <div class="stat"><p class="lbl">Jan–Aug 2026 Sales</p><p class="v">$847.0M</p></div>
@@ -333,6 +338,7 @@ Download PDF
 <p class="kick">Explore the Map</p>
 <h2>Denver dispensaries by district</h2>
 <p class="lede">Tap a teal district pin to see every profiled dispensary in that neighborhood. Gold pins mark the individual stores.</p>
+<div style="margin:0 0 10px"><button type="button" id="find-nearest" style="background:var(--teal);color:#fff;border:0;padding:10px 16px;border-radius:8px;font:600 13px Inter;cursor:pointer">📍 Find my nearest profiled dispensary</button><span id="find-nearest-status" style="margin-left:12px;font-size:13px;color:var(--gray7)"></span></div>
 <div id="dvmap" style="width:100%;height:520px;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:#eef6f7"></div>
 <p style="font-size:13px;color:var(--gray7);margin-top:10px">Base map tiles &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a> / <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
 </div>
@@ -411,7 +417,7 @@ map.fitBounds([[39.66,-105.04],[39.80,-104.84]],{padding:[20,20]});
 <p>The civic and arts district extends south from downtown. Broadway and Lincoln Street are useful address references. In this area, small differences in street number or cross street can materially change transit and pedestrian access.</p>
 <h3>Consumer information to verify</h3>
 <p>A central location can have complex parking, building access or elevator arrangements. Published accessibility claims should be dated and attributed. An adult-use retail license does not authorize consumption on the premises.</p>
-<p class="sources"><b>Sources</b>[7], [8], [10], [11], [40] &nbsp;|&nbsp; <a href="#refs">See reference library</a></p>
+<p><b>Parking &amp; access.</b> Downtown parking is predominantly paid garage; expect $12-25 for a half-day. LoDo street parking has meters (2-hour max in most zones). The Market Street Station and Union Station transit hubs mean most downtown dispensaries are within a 10-minute walk of a light rail stop. Weekend game days (Rockies, Nuggets, Avalanche) materially change parking availability.</p><p><b>Who shops here.</b> Downtown and Golden Triangle see the highest proportion of out-of-state visitors in Denver — convention attendees, hotel guests, museum-district tourists. Local shoppers tend to be condo residents in the LoDo and Union Station blocks. Staff tend to spend more time on first-time-visitor guidance than in neighborhood-shopping districts.</p><p class="sources"><b>Sources</b>[7], [8], [10], [11], [40] &nbsp;|&nbsp; <a href="#refs">See reference library</a></p>
 </section>
 
 <section class="sec">
@@ -424,7 +430,7 @@ map.fitBounds([[39.66,-105.04],[39.80,-104.84]],{padding:[20,20]});
 <p>West 32nd Avenue and West 38th Avenue are distinct commercial corridors. North and northwest Denver mailing addresses may also create jurisdiction ambiguity near city boundaries. The appropriate regulator depends on the actual premises.</p>
 <h3>Ownership and social equity</h3>
 <p>An operator's public description as local, independent or family-owned is not proof of its legal ownership structure. Denver publishes information on social equity and licensing. Attribute ownership statements and verify eligibility claims against appropriate documentation.</p>
-<p class="sources"><b>Sources</b>[6], [7], [10], [11], [40], [42] &nbsp;|&nbsp; <a href="#refs">See reference library</a></p>
+<p><b>Parking &amp; access.</b> RiNo is paid lots or street meters; Highland is a mix of free side streets and meters on W 32nd/W 38th. Both corridors are walkable along the main spine but less so between them. The 15 and 44 bus lines serve Highland along 32nd/38th; the 48 serves the Welton corridor through Five Points.</p><p><b>Local character.</b> Highland and Sunnyside skew neighborhood-residential — regulars, slower service, and a higher share of medical patients using converted scripts. RiNo attracts creative-professional and younger buyers drawn by the galleries and bar scene. Five Points dispensaries sit at the intersection of historic Black Denver and new development, and the clientele reflects that mix.</p><p class="sources"><b>Sources</b>[6], [7], [10], [11], [40], [42] &nbsp;|&nbsp; <a href="#refs">See reference library</a></p>
 </section>
 
 <section class="sec">
@@ -437,7 +443,7 @@ map.fitBounds([[39.66,-105.04],[39.80,-104.84]],{padding:[20,20]});
 <p>The Art District on Santa Fe and nearby Lincoln Park provide distinct local context. Industrial and commercial parcels can have similar branding or street addresses; confirm the specific building or suite when matching official records.</p>
 <h3>Branch-level accuracy</h3>
 <p>When the same company has multiple locations, keep hours, accessibility statements and license identifiers separate. A parent company website does not establish that all branches offer identical services or have the same permissions.</p>
-<p class="sources"><b>Sources</b>[7], [10], [11], [40], [43], [44] &nbsp;|&nbsp; <a href="#refs">See reference library</a></p>
+<p><b>Parking &amp; access.</b> South Broadway (SoBo) is mostly free street parking along side streets; the main drag between Alameda and Mississippi is metered with short time limits. The 0 bus runs the full length of Broadway. Santa Fe Dr parking is street + a few small lots; First Friday nights are heavily congested.</p><p><b>Local character.</b> SoBo customers split between neighborhood regulars from Baker and Platt Park, and destination shoppers drawn by independent record stores, Sushi Den and the music venues. Santa Fe and Lincoln Park dispensaries have a strong cultural-events footfall — Museo de las Americas, Chicano Humanities &amp; Arts Council (CHAC), and the First Friday galleries pull creative-sector buyers.</p><p class="sources"><b>Sources</b>[7], [10], [11], [40], [43], [44] &nbsp;|&nbsp; <a href="#refs">See reference library</a></p>
 </section>
 
 <section class="sec">
@@ -450,7 +456,7 @@ map.fitBounds([[39.66,-105.04],[39.80,-104.84]],{padding:[20,20]});
 <p>Colfax extends across the city and beyond it. Businesses on the eastern corridor can be considerably farther from downtown than their address wording suggests. The distinction matters for license jurisdiction and local directory geography.</p>
 <h3>Retail and medical status</h3>
 <p>Do not infer the scope of a store's authorization from its name or general website language. Adult-use and medical authorization are distinct, and medical access has separate eligibility requirements.</p>
-<p class="sources"><b>Sources</b>[7], [9], [10], [11], [40] &nbsp;|&nbsp; <a href="#refs">See reference library</a></p>
+<p><b>Parking &amp; access.</b> Central Colfax and Capitol Hill are mostly street parking with permit zones on residential side streets (watch signage). The 15 bus runs the length of Colfax from downtown to Aurora. The far-east end of Colfax (past Monaco) is car-dependent and can feel suburban despite the Denver mailing address.</p><p><b>Local character.</b> Capitol Hill clientele is apartment-dwelling young-adult and LGBTQ+ with a strong medical-patient tradition dating to the pre-adult-use era. East Colfax buyers are a wider mix — neighborhood residents, hospital workers, and travelers arriving from the airport corridor. Lightshade on Evans serves both medical and adult-use, which is unusual enough to mark it as a destination for medical patients from across the metro.</p><p class="sources"><b>Sources</b>[7], [9], [10], [11], [40] &nbsp;|&nbsp; <a href="#refs">See reference library</a></p>
 </section>
 </div>
 
@@ -731,6 +737,110 @@ document.addEventListener('click',function(e){var c=e.target.closest('[data-flt]
 <p>&copy; 2027 Mystic Ventures, LLC &bull; Independent editorial publication &bull; For adult readers 21+</p>
 <p style="font-size:11.5px;opacity:.75">Hero photo: Mount Blue Sky with Denver Skyline &mdash; <a href="https://commons.wikimedia.org/wiki/File:Mount_Blue_Sky_with_Denver_Skyline,_Colorado_(US).jpg" target="_blank" rel="noopener">Justusco / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
 </footer>
+
+
+<section class="sec" style="max-width:1140px;margin:0 auto 60px;padding:0 24px">
+<p class="kick">Interactive Tools</p>
+<h2>Compare two dispensaries</h2>
+<p class="lede">Pick any two of the 12 profiled shops for a side-by-side look.</p>
+<div id="compare-tool" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 12px">
+ <select id="cmpA" style="padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:500 14px Inter"></select>
+ <select id="cmpB" style="padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:500 14px Inter"></select>
+</div>
+<div id="cmpResult"></div>
+</div>
+</section>
+
+<section class="sec" style="max-width:1140px;margin:0 auto 60px;padding:0 24px">
+<p class="kick">Save, Listen, Print</p>
+<h2>Take this Guide with you</h2>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">
+ <a class="btn-tl" href="/city/denver/denver-dispensary-guide-2027.pdf" download style="text-decoration:none">📄 Full Guide PDF</a>
+ <a class="btn-ot" href="/city/denver/denver-dispensary-guide-walker.pdf" download style="text-decoration:none">🗺️ Walker PDF (1-page)</a>
+ <button type="button" id="print-section" class="btn-ot" style="cursor:pointer">💾 Save current section as PDF</button>
+ <button type="button" id="listen-page" class="btn-ot" style="cursor:pointer">🔊 Listen to the Retail Directory</button>
+</div>
+<p style="font-size:12.5px;color:var(--gray7);margin-top:10px">Save-as-PDF prints the active section. Listen uses your browser's built-in text-to-speech — no account or installation needed.</p>
+</section>
+
+<script>
+(function(){
+// Compare two shops
+const SHOPS=[
+ {k:'tgs',n:'The Green Solution — Wewatta',a:'1995 Wewatta St',d:'LoDo / Wewatta',l:'Adult-use',menu:'Dutchie embed'},
+ {k:'gcc',n:'Good Chemistry — East Colfax',a:'330 E Colfax Ave',d:'Capitol Hill',l:'Adult-use'},
+ {k:'h4y',n:'Herbs 4 You',a:'20 E 9th Ave',d:'Golden Triangle',l:'Adult-use'},
+ {k:'sp',n:'Simply Pure',a:'2000 W 32nd Ave',d:'Highland',l:'Adult-use',note:'Black-owned pioneer (Wanda James)'},
+ {k:'gt',n:'The Giving Tree of Denver',a:'2707 W 38th Ave',d:'Sunnyside',l:'Adult-use',note:'Family-owned since 2009'},
+ {k:'sx',n:'Snaxland — Federal',a:'6299 Federal Blvd',d:'Northwest / Federal',l:'Adult-use'},
+ {k:'gcs',n:'Good Chemistry — South Broadway',a:'1724 S Broadway',d:'South Broadway',l:'Adult-use'},
+ {k:'dms',n:'Del Mundo — South Broadway',a:'2394 S Broadway',d:'South Broadway',l:'Adult-use'},
+ {k:'gd',n:'Gardens — Lincoln Park',a:'1136 Yuma Ct',d:'Lincoln Park',l:'Adult-use'},
+ {k:'dme',n:'Del Mundo — East Colfax',a:'6302 E Colfax Ave',d:'East Colfax (far)',l:'Adult-use'},
+ {k:'mm',n:'Medicine Man — Nome St',a:'4750 Nome St',d:'Northeast Denver',l:'Adult-use',note:'DIA corridor; 2009 pioneer'},
+ {k:'ls',n:'Lightshade — Evans',a:'5885 E Evans Ave',d:'Evans Ave / southeast',l:'Adult-use + Medical',note:'Both license categories'},
+];
+const A=document.getElementById('cmpA'),B=document.getElementById('cmpB'),R=document.getElementById('cmpResult');
+if(A&&B){
+ const opts=s=>SHOPS.map(x=>`<option value="${x.k}"${x.k===s?' selected':''}>${x.n}</option>`).join('');
+ A.innerHTML=opts('tgs');B.innerHTML=opts('sp');
+ const render=()=>{const a=SHOPS.find(x=>x.k===A.value),b=SHOPS.find(x=>x.k===B.value);if(!a||!b)return;
+  R.innerHTML=`<table style="width:100%;font-size:14px;margin-top:4px"><thead><tr><th style="background:#eef6f7;color:var(--teal)">Field</th><th>${a.n}</th><th>${b.n}</th></tr></thead><tbody>
+  <tr><td><b>District</b></td><td>${a.d}</td><td>${b.d}</td></tr>
+  <tr><td><b>Address</b></td><td>${a.a}</td><td>${b.a}</td></tr>
+  <tr><td><b>License</b></td><td>${a.l}</td><td>${b.l}</td></tr>
+  <tr><td><b>Distinction</b></td><td>${a.note||'—'}</td><td>${b.note||'—'}</td></tr>
+  <tr><td><b>Live menu</b></td><td>${a.menu||'—'}</td><td>${b.menu||'—'}</td></tr>
+  </tbody></table>`;
+ };A.onchange=render;B.onchange=render;render();
+}
+
+// Audio narration — reads the Retail Directory section aloud
+document.getElementById('listen-page')?.addEventListener('click',function(){
+ if(!('speechSynthesis' in window)){alert('Your browser does not support text-to-speech.');return}
+ const s=window.speechSynthesis;const btn=this;
+ if(btn.classList.contains('on')){s.cancel();btn.classList.remove('on');btn.textContent='🔊 Listen to the Retail Directory';return}
+ const band=document.querySelector('.band.ink');if(!band)return;
+ const text=band.innerText.replace(/\s+/g,' ').slice(0,4500);
+ const u=new SpeechSynthesisUtterance(text);u.rate=.95;
+ u.onend=()=>{btn.classList.remove('on');btn.textContent='🔊 Listen to the Retail Directory'};
+ u.onerror=u.onend;s.cancel();s.speak(u);btn.classList.add('on');btn.textContent='⏸ Stop listening';
+});
+
+// Save-as-PDF current section (identifies nearest section by scroll)
+document.getElementById('print-section')?.addEventListener('click',function(){
+ const sections=[...document.querySelectorAll('section.sec, section.band')];
+ const y=window.scrollY+window.innerHeight/3;
+ let active=sections[0];for(const s of sections){if(s.offsetTop<=y)active=s}
+ document.body.classList.add('print-section-only');
+ sections.forEach(s=>s.classList.toggle('print-keep',s===active));
+ setTimeout(()=>{window.print();document.body.classList.remove('print-section-only');sections.forEach(s=>s.classList.remove('print-keep'));},150);
+});
+
+// GPS: find nearest profiled dispensary (from the 12 on the Leaflet map)
+document.getElementById('find-nearest')?.addEventListener('click',function(){
+ const status=document.getElementById('find-nearest-status');
+ if(!navigator.geolocation){status.textContent='Geolocation unavailable';return}
+ status.textContent='Requesting your location…';
+ const PTS=[['The Green Solution — Wewatta',39.7554,-105.0012],['Good Chemistry — East Colfax',39.7404,-104.9830],['Herbs 4 You',39.7278,-104.9829],['Simply Pure',39.7629,-105.0160],['The Giving Tree',39.7729,-105.0252],['Snaxland — Federal',39.7956,-105.0239],['Good Chemistry — South Broadway',39.6923,-104.9871],['Del Mundo — South Broadway',39.6826,-104.9871],['Gardens — Lincoln Park',39.7303,-105.0113],['Del Mundo — East Colfax',39.7404,-104.9165],['Medicine Man — Nome St',39.7824,-104.8594],['Lightshade — Evans',39.6769,-104.9332]];
+ function hv(a,b,c,d){const R=3958.8,r=x=>x*Math.PI/180;const dL=r(c-a),dO=r(d-b);const x=Math.sin(dL/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dO/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+ navigator.geolocation.getCurrentPosition(p=>{
+  const ranked=PTS.map(x=>({n:x[0],mi:hv(p.coords.latitude,p.coords.longitude,x[1],x[2])})).sort((a,b)=>a.mi-b.mi);
+  status.innerHTML='<b style="color:var(--teal)">Nearest:</b> '+ranked[0].n+' ('+ranked[0].mi.toFixed(1)+' mi) · <b>Next:</b> '+ranked[1].n+' ('+ranked[1].mi.toFixed(1)+' mi) · <b>Third:</b> '+ranked[2].n+' ('+ranked[2].mi.toFixed(1)+' mi).';
+  if(window.__denverMap){try{window.__denverMap.setView([p.coords.latitude,p.coords.longitude],13)}catch(e){}}
+ },err=>{status.textContent='Could not get location: '+err.message},{timeout:10000});
+});
+})();
+</script>
+
+<style>
+@media print{
+ body.print-section-only > *:not(.print-keep){display:none !important}
+ body.print-section-only .print-keep{display:block !important;background:#fff !important;color:#000 !important}
+ body.print-section-only .print-keep *{color:#000 !important}
+}
+</style>
 
 </body>
 </html>
