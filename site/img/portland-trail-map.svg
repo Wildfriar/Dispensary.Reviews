@@ -5,107 +5,101 @@
 <filter id="pinShadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" in="SourceAlpha"/><feOffset dy="2"/><feComponentTransfer><feFuncA type="linear" slope=".4"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <rect width="1000" height="780" fill="url(#dwash)"/>
+
 <!-- West Hills (Tualatin Mountains) -->
-<path d="M0 320 L45 240 L110 290 L160 220 L220 280 L270 215 L330 275 L380 220 L440 280 L490 260 L540 310 L580 340 L580 780 L0 780 Z" fill="url(#mtnL)" opacity=".48"/>
-<path d="M0 360 L75 310 L165 350 L260 300 L350 345 L440 310 L530 345 L580 360 L580 780 L0 780 Z" fill="#6b8a74" opacity=".4"/>
-<text x="40" y="230" font-family="Georgia,serif" font-size="14" font-style="italic" fill="#1a3a22" opacity=".7" letter-spacing="3">WEST HILLS</text>
-<!-- Willamette River (south to north, east side of downtown) -->
-<path d="M500 760 C 480 650, 460 550, 465 450 C 470 350, 475 250, 480 50" fill="none" stroke="#4f9db3" stroke-width="22" opacity=".55"/>
-<path d="M500 760 C 480 650, 460 550, 465 450 C 470 350, 475 250, 480 50" fill="none" stroke="#2d7a93" stroke-width="2.5" opacity=".6"/>
-<text x="445" y="620" font-family="Georgia,serif" font-size="14" font-style="italic" fill="#124550" transform="rotate(-82 445 620)">Willamette River</text>
-<!-- Burnside Bridge -->
-<line x1="420" y1="470" x2="560" y2="470" stroke="#3a3a3a" stroke-width="3" opacity=".55"/>
-<text x="480" y="463" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#3a3a3a" opacity=".6" text-anchor="middle">BURNSIDE BRIDGE</text>
-<!-- Street grid -->
-<g stroke="#5a4a1a" stroke-width="1.4" opacity=".24" stroke-dasharray="5 7" fill="none">
-<line x1="50" y1="180" x2="990" y2="180"/><line x1="50" y1="330" x2="990" y2="330"/><line x1="50" y1="470" x2="990" y2="470"/><line x1="50" y1="610" x2="990" y2="610"/>
-<line x1="230" y1="40" x2="230" y2="740"/><line x1="380" y1="40" x2="380" y2="740"/><line x1="580" y1="40" x2="580" y2="740"/><line x1="770" y1="40" x2="770" y2="740"/>
-</g>
-<text x="984" y="335" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#3a2e05" opacity=".7" text-anchor="end" letter-spacing="1.5">NE ALBERTA ST</text>
-<text x="984" y="475" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#3a2e05" opacity=".7" text-anchor="end" letter-spacing="1.5">W/E BURNSIDE</text>
-<text x="984" y="615" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#3a2e05" opacity=".7" text-anchor="end" letter-spacing="1.5">SE HAWTHORNE</text>
-<text x="584" y="730" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#3a2e05" opacity=".7" letter-spacing="1.5">SE 20TH</text>
+<path d="M0 320 L45 240 L85 290 L125 230 L50 820 L0 820 Z" fill="url(#mtnL)" opacity=".48"/>
+<path d="M0 360 L55 310 L95 350 L60 820 L0 820 Z" fill="#6b8a74" opacity=".4"/>
+<text x="20" y="220" font-family="Georgia,serif" font-size="13" font-style="italic" fill="#1a3a22" opacity=".7" letter-spacing="2">WEST HILLS</text>
+
+<!-- Willamette River -->
+<path d="M560 760 C 555 650, 555 550, 570 450 C 585 350, 595 250, 605 50" fill="none" stroke="#4f9db3" stroke-width="22" opacity=".55"/>
+<path d="M560 760 C 555 650, 555 550, 570 450 C 585 350, 595 250, 605 50" fill="none" stroke="#2d7a93" stroke-width="2.5" opacity=".6"/>
+<text x="545" y="635" font-family="Georgia,serif" font-size="14" font-style="italic" fill="#124550" transform="rotate(-82 545 635)">Willamette River</text>
+
+<!-- Burnside line -->
+<line x1="80" y1="430" x2="920" y2="430" stroke="#3a3a3a" stroke-width="2.5" opacity=".4" stroke-dasharray="2 4"/>
+<text x="920" y="422" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#3a3a3a" opacity=".65" text-anchor="end" letter-spacing="2">W / E BURNSIDE</text>
+
 <!-- Neighborhood labels -->
-<text x="400" y="200" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a3a22" opacity=".82" text-anchor="middle" letter-spacing="3">MISSISSIPPI · N</text>
-<text x="620" y="155" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a3a22" opacity=".82" text-anchor="middle" letter-spacing="3">ALBERTA ARTS</text>
-<text x="360" y="410" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a3a22" opacity=".82" text-anchor="middle" letter-spacing="3">PEARL · NOB HILL</text>
-<text x="380" y="530" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a3a22" opacity=".82" text-anchor="middle" letter-spacing="3">DOWNTOWN</text>
-<text x="700" y="590" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a3a22" opacity=".82" text-anchor="middle" letter-spacing="3">HAWTHORNE · DIVISION</text>
+<text x="380" y="115" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a3a22" opacity=".8" text-anchor="middle" letter-spacing="3">MISSISSIPPI · N</text>
+<text x="625" y="115" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a3a22" opacity=".8" text-anchor="middle" letter-spacing="3">ALBERTA ARTS</text>
+<text x="310" y="280" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a3a22" opacity=".8" text-anchor="middle" letter-spacing="3">PEARL · NOB HILL</text>
+<text x="420" y="410" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a3a22" opacity=".8" text-anchor="middle" letter-spacing="3">DOWNTOWN &amp; PARK BLOCKS</text>
+<text x="770" y="540" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a3a22" opacity=".8" text-anchor="middle" letter-spacing="3">HAWTHORNE · DIVISION</text>
+
 <!-- Title -->
-<text x="500" y="56" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#1a2d4a" text-anchor="middle" letter-spacing="7">THE PORTLAND CANNABIS TRAIL</text>
-<text x="500" y="80" font-family="Inter,sans-serif" font-size="13" fill="#2d4a1a" text-anchor="middle" letter-spacing="4" opacity=".85">12 STOPS · HERITAGE · ARTS · NEIGHBORHOODS</text>
-<!-- Walking line through Heritage Day route: Pioneer Sq → OHS → PAM → Powell's → Saturday Market -->
-<path d="M374 512 Q 365 520, 355 529 Q 350 536, 349 538 Q 358 500, 368 476 Q 400 480, 443 485" fill="none" stroke="#026873" stroke-width="4" stroke-dasharray="10 8" opacity=".9" stroke-linecap="round"/>
+<text x="500" y="56" font-family="Georgia,serif" font-size="28" font-weight="700" fill="#1a2d4a" text-anchor="middle" letter-spacing="6">THE PORTLAND CANNABIS TRAIL</text>
+<text x="500" y="80" font-family="Inter,sans-serif" font-size="12" fill="#2d4a1a" text-anchor="middle" letter-spacing="4" opacity=".82">12 STOPS · HERITAGE · ARTS · NEIGHBORHOODS · SCHEMATIC</text>
+
+<!-- Walking line through Heritage Day route: Pioneer Sq (1) → OHS (2) → PAM (3) → Powell's (4) → Saturday Market (9) -->
+<path d="M420 560 Q 330 590, 220 620 Q 320 650, 440 650 Q 400 540, 340 460 Q 450 470, 560 480" fill="none" stroke="#026873" stroke-width="3.5" stroke-dasharray="10 8" opacity=".9" stroke-linecap="round"/>
+
 <!-- Compass -->
-<g transform="translate(920,680)">
-<circle r="40" fill="#f6fcf3" stroke="#1a2d4a" stroke-width="2"/>
-<path d="M0 -32 L8 0 L0 32 L-8 0 Z" fill="#1a2d4a"/>
-<path d="M0 -32 L8 0 L0 0 Z" fill="#c9a24d"/>
-<text y="-46" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a" text-anchor="middle">N</text>
-<text y="56" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#5a3f0a" text-anchor="middle">S</text>
+<g transform="translate(920,700)">
+<circle r="36" fill="#f6fcf3" stroke="#1a2d4a" stroke-width="2"/>
+<path d="M0 -28 L7 0 L0 28 L-7 0 Z" fill="#1a2d4a"/>
+<path d="M0 -28 L7 0 L0 0 Z" fill="#c9a24d"/>
+<text y="-40" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a2d4a" text-anchor="middle">N</text>
 </g>
-<!-- PDX pointer -->
-<g transform="translate(60,640)">
-<path d="M0 0 L-30 -14 L-22 0 L-30 14 Z" fill="#c9a24d"/>
-<text x="10" y="-6" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">PDX Airport</text>
-<text x="10" y="12" font-family="Inter,sans-serif" font-size="11" fill="#5a3f0a">~10 mi NE · MAX Red Line</text>
-</g>
+
 <!-- Scale -->
-<g transform="translate(60,730)">
-<rect width="70" height="7" fill="#1a2d4a" opacity=".75"/>
-<rect x="70" width="70" height="7" fill="#f6fcf3" stroke="#1a2d4a" stroke-width=".8"/>
-<text x="0" y="-5" font-family="Inter,sans-serif" font-size="11" fill="#1a2d4a">0</text>
-<text x="70" y="-5" font-family="Inter,sans-serif" font-size="11" fill="#1a2d4a" text-anchor="middle">1 mi</text>
-<text x="140" y="-5" font-family="Inter,sans-serif" font-size="11" fill="#1a2d4a" text-anchor="middle">2 mi</text>
+<g transform="translate(60,750)">
+<rect width="60" height="6" fill="#1a2d4a" opacity=".75"/>
+<rect x="60" width="60" height="6" fill="#f6fcf3" stroke="#1a2d4a" stroke-width=".8"/>
+<text x="0" y="-5" font-family="Inter,sans-serif" font-size="10" fill="#1a2d4a">0</text>
+<text x="60" y="-5" font-family="Inter,sans-serif" font-size="10" fill="#1a2d4a" text-anchor="middle">1 mi</text>
+<text x="120" y="-5" font-family="Inter,sans-serif" font-size="10" fill="#1a2d4a" text-anchor="middle">2 mi</text>
 </g>
+
 <!-- Legend -->
-<g transform="translate(250,700)">
-<rect x="-14" y="-18" width="620" height="54" rx="12" fill="#f6fcf3" stroke="#1a2d4a" stroke-width="1.2"/>
-<circle cx="8" cy="8" r="11" fill="#1e5aa8" stroke="#fff" stroke-width="2"/>
-<text x="26" y="12" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#1a2d4a">Civic · Heritage</text>
-<circle cx="210" cy="8" r="11" fill="#1aa39b" stroke="#fff" stroke-width="2"/>
-<text x="228" y="12" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#1a2d4a">Arts · Legacy</text>
-<circle cx="400" cy="8" r="11" fill="#f2c94c" stroke="#fff" stroke-width="2"/>
-<text x="418" y="12" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#1a2d4a">Neighborhoods</text>
-<path d="M530 8 L570 8" stroke="#026873" stroke-width="3.5" stroke-dasharray="8 6" stroke-linecap="round"/>
-<text x="576" y="12" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#1a2d4a">Walking</text>
+<g transform="translate(260,735)">
+<rect x="-14" y="-18" width="580" height="44" rx="10" fill="#f6fcf3" stroke="#1a2d4a" stroke-width="1"/>
+<circle cx="8" cy="4" r="9" fill="#1e5aa8" stroke="#fff" stroke-width="2"/>
+<text x="24" y="8" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1a2d4a">Civic · Heritage</text>
+<circle cx="190" cy="4" r="9" fill="#1aa39b" stroke="#fff" stroke-width="2"/>
+<text x="206" y="8" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1a2d4a">Arts · Legacy</text>
+<circle cx="360" cy="4" r="9" fill="#f2c94c" stroke="#fff" stroke-width="2"/>
+<text x="376" y="8" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1a2d4a">Neighborhoods</text>
+<path d="M480 4 L516 4" stroke="#026873" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+<text x="522" y="8" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1a2d4a">Walking</text>
 </g>
 
-<!-- STOPS -->
+<!-- ============ 12 STOPS ============ -->
+
+<!-- 6. Alberta Arts (teal) — top right -->
+<g transform="translate(625,160)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">6</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="168" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Alberta Arts</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">First Fri · Last Thu</text></g></g>
+
+<!-- 7. Mississippi Ave (teal) — top left -->
+<g transform="translate(380,160)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">7</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="168" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Mississippi Ave</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Music · food carts</text></g></g>
+
 <!-- 10. Nob Hill (gold) -->
-<g transform="translate(255,397)"><circle r="22" fill="#f2c94c" stroke="#1a2d4a" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1a2d4a" text-anchor="middle">10</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="128" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Nob Hill</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">NW 23rd Ave</text></g></g>
-
-<!-- 7. Mississippi Ave (teal) -->
-<g transform="translate(400,237)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">7</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="152" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Mississippi Ave</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Music · food carts</text></g></g>
-
-<!-- 6. Alberta Arts (teal) -->
-<g transform="translate(575,166)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">6</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="152" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Alberta Arts</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">First Fri · Last Thu</text></g></g>
+<g transform="translate(190,310)"><circle r="22" fill="#f2c94c" stroke="#1a2d4a" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1a2d4a" text-anchor="middle">10</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="146" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Nob Hill</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">NW 23rd Ave</text></g></g>
 
 <!-- 8. Pearl Galleries (teal) -->
-<g transform="translate(362,441)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">8</text><g transform="translate(-180,-10)"><rect x="-4" y="-16" width="158" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Pearl Galleries</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">First Thursday</text></g></g>
+<g transform="translate(400,310)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">8</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="168" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Pearl Galleries</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">First Thursday</text></g></g>
 
 <!-- 5. Washington Park Rose Garden (navy) -->
-<g transform="translate(148,512)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">5</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="170" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Rose Test Garden</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Washington Park</text></g></g>
+<g transform="translate(130,470)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">5</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="180" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Rose Test Garden</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Washington Park</text></g></g>
 
-<!-- 4. Powell's Books (navy) — but also arts; keep as navy civic -->
-<g transform="translate(368,477)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">4</text><g transform="translate(28,24)"><rect x="-4" y="-16" width="178" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Powell's Books</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">City of Books</text></g></g>
+<!-- 4. Powell's Books (navy) -->
+<g transform="translate(340,470)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">4</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="164" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Powell's Books</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">City of Books</text></g></g>
 
-<!-- 1. Pioneer Courthouse Square (navy) -->
-<g transform="translate(374,512)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">1</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Pioneer Courthouse Sq</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">"Portland's Living Room"</text></g></g>
+<!-- 9. Saturday Market (teal) — east of river -->
+<g transform="translate(680,470)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">9</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="186" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Saturday Market</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Since 1974 · weekends</text></g></g>
 
-<!-- 2. Oregon Historical Society (navy) -->
-<g transform="translate(355,529)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">2</text><g transform="translate(-220,10)"><rect x="-4" y="-16" width="212" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Oregon Historical Society</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Statewide policy context</text></g></g>
-
-<!-- 3. Portland Art Museum (navy) -->
-<g transform="translate(349,538)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">3</text><g transform="translate(-220,30)"><rect x="-4" y="-16" width="194" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Portland Art Museum</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Oldest PNW museum</text></g></g>
-
-<!-- 9. Saturday Market (teal — civic + market hybrid) -->
-<g transform="translate(443,485)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">9</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="186" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Saturday Market</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Since 1974 · weekends</text></g></g>
+<!-- 1. Pioneer Courthouse Sq (navy) -->
+<g transform="translate(420,570)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">1</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="202" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Pioneer Courthouse Sq</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">"Portland's Living Room"</text></g></g>
 
 <!-- 11. Hawthorne Blvd (gold) -->
-<g transform="translate(695,574)"><circle r="22" fill="#f2c94c" stroke="#1a2d4a" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1a2d4a" text-anchor="middle">11</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="168" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Hawthorne Blvd</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Vintage · Bagdad</text></g></g>
+<g transform="translate(760,610)"><circle r="22" fill="#f2c94c" stroke="#1a2d4a" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1a2d4a" text-anchor="middle">11</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="170" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Hawthorne Blvd</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Vintage · Bagdad</text></g></g>
+
+<!-- 2. Oregon Historical Society (navy) -->
+<g transform="translate(220,650)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">2</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="226" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Oregon Historical Society</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Statewide policy context</text></g></g>
+
+<!-- 3. Portland Art Museum (navy) -->
+<g transform="translate(520,660)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">3</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="202" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Portland Art Museum</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Oldest PNW museum</text></g></g>
 
 <!-- 12. Division St (gold) -->
-<g transform="translate(695,646)"><circle r="22" fill="#f2c94c" stroke="#1a2d4a" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1a2d4a" text-anchor="middle">12</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="152" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">SE Division</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Restaurant row</text></g></g>
+<g transform="translate(760,680)"><circle r="22" fill="#f2c94c" stroke="#1a2d4a" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1a2d4a" text-anchor="middle">12</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="160" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">SE Division</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Restaurant row</text></g></g>
 
 </svg>
