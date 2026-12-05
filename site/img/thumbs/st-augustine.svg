@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="St. Augustine Church">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#026873"/><stop offset="1" stop-color="#01535c"/></linearGradient></defs>
+<rect width="400" height="260" fill="url(#g)"/>
+<g transform="translate(135,15)" fill="#fff" opacity=".9"><path d="M60 5 L60 20 L55 20 L55 30 L65 30 L65 20 L60 20 Z"/><path d="M40 50 L60 30 L80 50 Z"/><rect x="30" y="50" width="60" height="70" rx="2"/><g fill="#1a1300" opacity=".3"><path d="M40 75 Q45 70 50 75 L50 90 L40 90 Z"/><path d="M55 75 Q60 70 65 75 L65 90 L55 90 Z"/><path d="M70 75 Q75 70 80 75 L80 90 L70 90 Z"/><rect x="50" y="100" width="20" height="20"/></g></g>
+<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.35)"/>
+<text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">St. Augustine Church</text>
+<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">Oldest Black Catholic parish</text>
+<rect x="340" y="18" width="42" height="18" rx="4" fill="rgba(255,255,255,.22)"/>
+<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">NOLA</text>
+</svg>

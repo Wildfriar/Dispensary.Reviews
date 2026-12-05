@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Jackson Square">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#023E73"/><stop offset="1" stop-color="#011C37"/></linearGradient></defs>
+<rect width="400" height="260" fill="url(#g)"/>
+<g transform="translate(130,20)" fill="#fff" opacity=".9"><path d="M60 15 L68 5 L76 15 L70 15 L70 30 L60 30 Z"/><path d="M90 15 L98 5 L106 15 L100 15 L100 30 L90 30 Z"/><path d="M40 55 L60 30 L80 30 L82 55 Z"/><path d="M100 55 L82 30 L80 30 L80 55 Z"/><rect x="35" y="55" width="80" height="55" rx="2"/><g fill="#1a1300" opacity=".3"><path d="M55 70 Q60 65 65 70 L65 85 L55 85 Z"/><path d="M75 70 Q80 65 85 70 L85 85 L75 85 Z"/><path d="M95 70 Q100 65 105 70 L105 85 L95 85 Z"/><rect x="65" y="90" width="20" height="20"/></g></g>
+<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.35)"/>
+<text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Jackson Square</text>
+<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">St. Louis Cathedral</text>
+<rect x="340" y="18" width="42" height="18" rx="4" fill="rgba(255,255,255,.22)"/>
+<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">NOLA</text>
+</svg>

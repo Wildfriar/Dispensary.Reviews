@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" preserveAspectRatio="xMidYMid meet" role="img" aria-label="New Orleans Cannabis Trail — twelve stops across heritage, arts and neighborhoods">
+<defs>
+<radialGradient id="dwash" cx="35%" cy="25%" r="90%"><stop offset="0" stop-color="#f5e6cd"/><stop offset=".55" stop-color="#e2c48a"/><stop offset="1" stop-color="#b5905a"/></radialGradient>
+<filter id="pinShadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" in="SourceAlpha"/><feOffset dy="2"/><feComponentTransfer><feFuncA type="linear" slope=".4"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1000" height="780" fill="url(#dwash)"/>
+
+<!-- Mississippi River (curving crescent — New Orleans is the Crescent City) -->
+<path d="M30 180 Q 200 250, 400 320 Q 620 400, 820 420 Q 920 430, 980 460" fill="none" stroke="#5aa3b0" stroke-width="22" opacity=".55"/>
+<path d="M30 180 Q 200 250, 400 320 Q 620 400, 820 420 Q 920 430, 980 460" fill="none" stroke="#2d7a88" stroke-width="2.5" opacity=".6"/>
+<text x="300" y="300" font-family="Georgia,serif" font-size="14" font-style="italic" fill="#1a4b56">Mississippi River</text>
+
+<!-- Lake Pontchartrain north -->
+<path d="M0 0 L1000 0 L1000 110 Q 500 140, 0 110 Z" fill="#4f8db3" opacity=".42"/>
+<text x="500" y="70" font-family="Georgia,serif" font-size="15" font-style="italic" fill="#1a3a4a" text-anchor="middle">Lake Pontchartrain</text>
+
+<!-- Canal Street diagonal -->
+<path d="M620 120 Q 540 280, 460 420" stroke="#5a4a1a" stroke-width="2.5" fill="none" opacity=".4" stroke-dasharray="5 6"/>
+<text x="500" y="320" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#5a3f0a" opacity=".65" transform="rotate(-60 500 320)" letter-spacing="1.5">CANAL ST</text>
+
+<!-- Neighborhood labels -->
+<text x="250" y="200" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".82" text-anchor="middle" letter-spacing="3">MID-CITY · BAYOU ST. JOHN</text>
+<text x="700" y="260" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".82" text-anchor="middle" letter-spacing="3">TREME · ESPLANADE RIDGE</text>
+<text x="500" y="440" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".82" text-anchor="middle" letter-spacing="3">FRENCH QUARTER · CBD · WAREHOUSE</text>
+<text x="720" y="550" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".82" text-anchor="middle" letter-spacing="3">MARIGNY · BYWATER</text>
+<text x="290" y="580" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".82" text-anchor="middle" letter-spacing="3">UPTOWN · GARDEN DISTRICT</text>
+<text x="500" y="700" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".82" text-anchor="middle" letter-spacing="3">ALGIERS · WEST BANK (across river)</text>
+
+<!-- Title -->
+<text x="500" y="56" font-family="Georgia,serif" font-size="26" font-weight="700" fill="#1a2d4a" text-anchor="middle" letter-spacing="6">THE NEW ORLEANS CANNABIS TRAIL</text>
+<text x="500" y="80" font-family="Inter,sans-serif" font-size="12" fill="#5a3f0a" text-anchor="middle" letter-spacing="4" opacity=".82">12 STOPS · MEDICAL · HERITAGE · CULTURAL · SCHEMATIC</text>
+
+<!-- Compass -->
+<g transform="translate(920,700)">
+<circle r="36" fill="#f5e6cd" stroke="#1a2d4a" stroke-width="2"/>
+<path d="M0 -28 L7 0 L0 28 L-7 0 Z" fill="#1a2d4a"/>
+<path d="M0 -28 L7 0 L0 0 Z" fill="#c9a24d"/>
+<text y="-40" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a2d4a" text-anchor="middle">N</text>
+</g>
+
+<!-- MSY pointer -->
+<g transform="translate(140,710)">
+<path d="M0 0 L-30 -14 L-22 0 L-30 14 Z" fill="#c9a24d"/>
+<text x="10" y="-6" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">MSY Airport</text>
+<text x="10" y="12" font-family="Inter,sans-serif" font-size="11" fill="#5a3f0a">~14 mi W · bus 202</text>
+</g>
+
+<!-- Scale -->
+<g transform="translate(140,752)">
+<rect width="60" height="6" fill="#1a2d4a" opacity=".75"/>
+<rect x="60" width="60" height="6" fill="#f5e6cd" stroke="#1a2d4a" stroke-width=".8"/>
+<text x="0" y="-5" font-family="Inter,sans-serif" font-size="10" fill="#1a2d4a">0</text>
+<text x="60" y="-5" font-family="Inter,sans-serif" font-size="10" fill="#1a2d4a" text-anchor="middle">1 mi</text>
+<text x="120" y="-5" font-family="Inter,sans-serif" font-size="10" fill="#1a2d4a" text-anchor="middle">2 mi</text>
+</g>
+
+<!-- Legend -->
+<g transform="translate(300,748)">
+<rect x="-14" y="-18" width="580" height="44" rx="10" fill="#f5e6cd" stroke="#1a2d4a" stroke-width="1"/>
+<circle cx="8" cy="4" r="9" fill="#1e5aa8" stroke="#fff" stroke-width="2"/>
+<text x="24" y="8" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1a2d4a">Civic · Heritage</text>
+<circle cx="190" cy="4" r="9" fill="#1aa39b" stroke="#fff" stroke-width="2"/>
+<text x="206" y="8" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1a2d4a">Arts · Legacy</text>
+<circle cx="360" cy="4" r="9" fill="#f2c94c" stroke="#fff" stroke-width="2"/>
+<text x="376" y="8" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1a2d4a">Neighborhoods</text>
+<path d="M480 4 L516 4" stroke="#026873" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+<text x="522" y="8" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1a2d4a">Walking</text>
+</g>
+
+<!-- STOPS -->
+<!-- 11. Mid-City / City Park (gold) -->
+<g transform="translate(220,240)"><circle r="22" fill="#f2c94c" stroke="#1a2d4a" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1a2d4a" text-anchor="middle">11</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Mid-City · City Park</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">NOMA · Besthoff</text></g></g>
+
+<!-- 7. Treme / Backstreet Cultural Museum (teal) -->
+<g transform="translate(560,280)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">7</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Treme &amp; Backstreet</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Oldest Black US nbhd</text></g></g>
+
+<!-- 6. NOMA (teal) -->
+<g transform="translate(300,330)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">6</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="170" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">NOMA</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">City Park · 1911</text></g></g>
+
+<!-- 2. The Cabildo / LA State Museum (navy) -->
+<g transform="translate(540,410)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">2</text><g transform="translate(-230,-10)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">The Cabildo</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">LA State Museum · 1799</text></g></g>
+
+<!-- 1. Jackson Square / St. Louis Cathedral (navy — French Quarter heart) -->
+<g transform="translate(610,440)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">1</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="194" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Jackson Square</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">St. Louis Cathedral</text></g></g>
+
+<!-- 4. NO City Hall (navy) -->
+<g transform="translate(410,470)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">4</text><g transform="translate(-230,-10)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">NO City Hall</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Perdido · 1957</text></g></g>
+
+<!-- 8. Ogden Museum (teal) -->
+<g transform="translate(360,530)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">8</text><g transform="translate(-220,-10)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Ogden Museum</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Southern Art · 2003</text></g></g>
+
+<!-- 5. Preservation Hall (navy — jazz heritage) -->
+<g transform="translate(680,470)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">5</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Preservation Hall</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">726 St. Peter · 1961</text></g></g>
+
+<!-- 3. H&W Pharmacy (navy — LA medical) -->
+<g transform="translate(260,440)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">3</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">H&amp;W Pharmacy</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Medical · Region 1</text></g></g>
+
+<!-- 10. Marigny / Frenchmen St (gold) -->
+<g transform="translate(720,490)"><circle r="22" fill="#f2c94c" stroke="#1a2d4a" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1a2d4a" text-anchor="middle">10</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="194" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Frenchmen St</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Marigny jazz corridor</text></g></g>
+
+<!-- 9. Studio BE / Bywater (teal) -->
+<g transform="translate(820,540)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">9</text><g transform="translate(-220,-10)"><rect x="-4" y="-16" width="194" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Studio BE</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Bywater · BMike</text></g></g>
+
+<!-- 12. Garden District / Magazine St (gold) -->
+<g transform="translate(250,580)"><circle r="22" fill="#f2c94c" stroke="#1a2d4a" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1a2d4a" text-anchor="middle">12</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Garden District</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Magazine St shops</text></g></g>
+
+</svg>
