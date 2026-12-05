@@ -593,6 +593,20 @@ document.addEventListener('click',function(e){var c=e.target.closest('[data-flt]
 </section>
 </div>
 
+<!-- COMPARE TOOL (moved from bottom) -->
+<section class="sec" style="max-width:1140px;margin:0 auto 60px;padding:0 24px">
+<p class="kick">Interactive Tools</p>
+<h2>Compare two dispensaries</h2>
+<p class="lede">Pick any two of the 12 profiled shops for a side-by-side look.</p>
+<div id="compare-tool" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 12px">
+ <select id="cmpA" style="padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:500 14px Inter"></select>
+ <select id="cmpB" style="padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:500 14px Inter"></select>
+</div>
+<div id="cmpResult"></div>
+</div>
+</section>
+
 <!-- LICENSE VERIFY — teal band -->
 <section class="band teal">
 <div class="narrow">
@@ -853,20 +867,6 @@ document.addEventListener('click',function(e){var c=e.target.closest('[data-flt]
 <p>&copy; 2027 Mystic Ventures, LLC &bull; Independent editorial publication &bull; For adult readers 21+</p>
 <p style="font-size:11.5px;opacity:.75">Hero photo: Mount Blue Sky with Denver Skyline &mdash; <a href="https://commons.wikimedia.org/wiki/File:Mount_Blue_Sky_with_Denver_Skyline,_Colorado_(US).jpg" target="_blank" rel="noopener">Justusco / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
 </footer>
-
-
-<section class="sec" style="max-width:1140px;margin:0 auto 60px;padding:0 24px">
-<p class="kick">Interactive Tools</p>
-<h2>Compare two dispensaries</h2>
-<p class="lede">Pick any two of the 12 profiled shops for a side-by-side look.</p>
-<div id="compare-tool" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px">
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 12px">
- <select id="cmpA" style="padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:500 14px Inter"></select>
- <select id="cmpB" style="padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:500 14px Inter"></select>
-</div>
-<div id="cmpResult"></div>
-</div>
-</section>
 
 <section class="sec" style="max-width:1140px;margin:0 auto 60px;padding:0 24px">
 <p class="kick">Save, Listen, Print</p>
