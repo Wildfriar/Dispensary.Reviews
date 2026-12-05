@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Alcatraz Island">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#023E73"/><stop offset="1" stop-color="#011C37"/></linearGradient></defs>
+<rect width="400" height="260" fill="url(#g)"/>
+<g transform="translate(130,55)" fill="#fff" opacity=".9"><path d="M0 85 Q40 65 80 85 Q120 65 160 85 L160 105 L0 105 Z" opacity=".5"/><ellipse cx="80" cy="65" rx="55" ry="15" fill="#fff" opacity=".85"/><rect x="50" y="40" width="60" height="30" rx="2" fill="#fff"/><g fill="#1a1300" opacity=".3"><rect x="58" y="48" width="5" height="18"/><rect x="68" y="48" width="5" height="18"/><rect x="78" y="48" width="5" height="18"/><rect x="88" y="48" width="5" height="18"/><rect x="98" y="48" width="5" height="18"/></g><rect x="75" y="25" width="10" height="20"/><circle cx="80" cy="22" r="3" fill="#FFBE0B"/></g>
+<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.35)"/>
+<text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Alcatraz Island</text>
+<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">Pier 33 ferry</text>
+<rect x="340" y="18" width="42" height="18" rx="4" fill="rgba(255,255,255,.22)"/>
+<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">SF</text>
+</svg>
