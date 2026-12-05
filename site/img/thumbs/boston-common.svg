@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Boston Common">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#023E73"/><stop offset="1" stop-color="#011C37"/></linearGradient></defs>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#026873"/><stop offset="1" stop-color="#01535c"/></linearGradient></defs>
 <rect width="400" height="260" fill="url(#g)"/>
-<g transform="translate(160,80)" fill="#fff" opacity=".8"><circle r="26"/><circle r="12" fill="#1a1300" opacity=".25"/></g>
+<g transform="translate(130,65)" fill="#fff" opacity=".85"><path d="M0 85 Q70 60 140 85 L140 95 L0 95 Z"/><g transform="translate(30,30)"><path d="M10 55 L10 30 Q10 10 25 10 Q40 10 40 30 L40 55 Z"/></g><g transform="translate(75,25)"><path d="M10 60 L10 25 Q10 5 25 5 Q40 5 40 25 L40 60 Z"/></g><g transform="translate(110,35)"><path d="M8 50 L8 20 Q8 5 20 5 Q32 5 32 20 L32 50 Z"/></g></g>
 <rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.35)"/>
 <text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Boston Common</text>
 <text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">1634 · oldest US park</text>
