@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Lotus of Siam">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#023E73"/><stop offset="1" stop-color="#011C37"/></linearGradient></defs>
+<rect width="400" height="260" fill="url(#g)"/>
+<g transform="translate(140,40)" fill="#fff" opacity=".9"><rect x="20" y="45" width="100" height="60" rx="2"/><g transform="translate(55,12)" fill="#FFBE0B"><path d="M20 10 Q10 25 20 40 Q30 25 20 10 Z"/><path d="M15 25 Q5 35 15 45 Q25 35 15 25 Z" opacity=".7"/><path d="M25 25 Q35 35 25 45 Q15 35 25 25 Z" opacity=".7"/></g><g fill="#1a1300" opacity=".3"><rect x="30" y="60" width="18" height="35"/><rect x="53" y="60" width="18" height="35"/><rect x="76" y="60" width="18" height="35"/><rect x="99" y="60" width="16" height="35"/></g></g>
+<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.35)"/>
+<text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Lotus of Siam</text>
+<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">1999 · best Thai US</text>
+<rect x="340" y="18" width="42" height="18" rx="4" fill="rgba(255,255,255,.22)"/>
+<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">LAS</text>
+</svg>

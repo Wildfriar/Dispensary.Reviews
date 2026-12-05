@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Lakefront Trail">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#023E73"/><stop offset="1" stop-color="#011C37"/></linearGradient></defs>
+<rect width="400" height="260" fill="url(#g)"/>
+<g transform="translate(130,55)" fill="#fff" opacity=".9"><path d="M0 65 Q40 55 80 65 Q120 55 160 65 L160 95 L0 95 Z" fill="#4f8db3" opacity=".55"/><path d="M0 65 Q40 55 80 65 Q120 55 160 65" stroke="#fff" stroke-width="2" fill="none"/><g transform="translate(25,15)" fill="#fff"><path d="M0 30 L15 10 L30 30 L45 15 L60 25 L75 10 L90 20 L105 30 L120 15 L135 25" stroke="#fff" stroke-width="2.5" fill="none"/></g></g>
+<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.35)"/>
+<text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Lakefront Trail</text>
+<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">18 mi · Lake Michigan</text>
+<rect x="340" y="18" width="42" height="18" rx="4" fill="rgba(255,255,255,.22)"/>
+<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">CHI</text>
+</svg>
