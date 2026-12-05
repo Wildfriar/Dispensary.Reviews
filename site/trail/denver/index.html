@@ -174,6 +174,28 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 .foot{border-top:1px solid var(--line);padding:30px 24px;text-align:center;color:var(--gray7);font-size:13px;background:#fafafa}
 .foot a{color:var(--gray7);text-decoration:none;margin:0 10px}
 .foot p{margin:4px 0}
+/* Quick-reference card at the top of each variant */
+.qref{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0 18px;font-size:13px}
+.qref span{display:flex;flex-direction:column;gap:2px}
+.qref span b{font:700 10px Inter;color:var(--teal);letter-spacing:.1em;text-transform:uppercase}
+.band.ink .qref,.band.teal .qref{background:rgba(255,255,255,.95);color:var(--ink)}
+.qref-actions{grid-column:1/-1;display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:10px}
+.qref-btn{background:var(--teal);color:#fff;border:0;padding:8px 14px;border-radius:8px;font:600 12.5px Inter;cursor:pointer}
+.qref-btn:hover{background:#015561}
+.qref-btn.listen{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.qref-btn.listen.on{background:var(--teal);color:#fff}
+.gps-status{background:#eef6f7;border:1px solid var(--teal);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13px;color:var(--ink)}
+.gps-status b{color:var(--teal)}
+.itin .row.nearest{outline:3px solid var(--gold);outline-offset:4px;border-radius:14px}
+.listen-wrap{margin-top:8px}
+.listen-wrap .qref-btn{font-size:12px;padding:5px 10px}
+@media(max-width:700px){.qref{grid-template-columns:1fr 1fr;gap:8px}}
+@media print{
+ body{background:#fff}.top,.chatb,.foot,.qref-actions,.gps-status,.listen-wrap,.hero-split .actions{display:none !important}
+ .sec,.band{break-inside:avoid;page-break-inside:avoid;padding:0;margin:0 0 18px;background:#fff !important;color:#000 !important}
+ .band *{color:#000 !important}.itin .row{box-shadow:none;border:1px solid #ccc}
+ body.print-variant .sec:not(.print-keep),body.print-variant .band:not(.print-keep){display:none !important}
+}
 @media(max-width:760px){
  .top{padding:12px 16px}.logo{font:700 16px Inter}.logo svg{width:26px;height:26px}.logo small{font-size:8.5px;letter-spacing:.42em}
  .nav{gap:14px;font-size:12.5px}
@@ -386,7 +408,7 @@ Download PDF
 <section class="sec narrow" id="heritage-day">
 <p class="kick">The Trail</p>
 <h2>Heritage day: the city's story</h2>
-<p class="lede">A cultural itinerary through central Denver.</p>
+<p class="lede">A cultural itinerary through central Denver.</p><div class="qref" data-variant="heritage-day"><span><b>Duration</b>½-day</span><span><b>Distance</b>1.5 mi</span><span><b>Transit</b>Walk + Free Mall Ride</span><span><b>Cost</b>$14–34 (museum adm.)</span><span><b>Season</b>Any season</span><div class="qref-actions"><button type="button" class="qref-btn save-trail" data-save="heritage-day">💾 Save as PDF</button><button type="button" class="qref-btn use-gps" data-gps="heritage-day">📍 Find nearest stop</button></div></div>
 <div class="itin">
 <div class="row"><span class="when">Morning</span><img class="ithumb" loading="lazy" src="/img/thumbs/union-station.svg" alt=""/><div><h3>Union Station</h3><p>Begin at 1701 Wynkoop Street, the address of Denver Union Station. The restored terminal and surrounding historic blocks offer a physical introduction to Denver's growth and urban redevelopment.</p><p style="margin-top:6px;color:var(--teal);font-size:13px"><b>Nearby from the Guide:</b> <a href="/city/denver/#refs">The Green Solution — Wewatta</a>, three blocks south at 1995 Wewatta St.</p><p style="margin-top:6px;color:var(--gray7);font-size:12.5px;line-height:1.55"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:4px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><b>Plan your visit:</b> <b>Denver Union Station</b> · 1701 Wynkoop St · Hours: Great Hall 24/7; shops & restaurants 7 am–11 pm · Admission: Free</p></div></div><div style="margin:6px 164px 0;padding:8px 12px;background:#eef6f7;border-radius:8px;font:500 12.5px Inter;color:var(--teal);display:flex;align-items:center;gap:10px;flex-wrap:wrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-7 7c0 5.5 7 13 7 13s7-7.5 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><b>Morning → Late morning</b> · ≈ 0.7 mi · 15 min walk · Free Mall Ride bus available · <a href="https://maps.apple.com/?daddr=16th+Wewatta/Civic+Center" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:underline">Apple Maps</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=16th+Wewatta/Civic+Center" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:underline">Google Maps</a></div>
 <div class="row"><span class="when">Late morning</span><img class="ithumb" loading="lazy" src="/img/thumbs/civic-center.svg" alt=""/><div><h3>Civic Center &amp; Capitol</h3><p>Continue to the civic core to consider where local and state policy intersect. Exterior public spaces are an opportunity for architectural observation, not cannabis consumption.</p><p style="margin-top:6px;color:var(--teal);font-size:13px"><b>Nearby from the Guide:</b> <a href="/city/denver/#refs">Good Chemistry — East Colfax</a>, a block from the Capitol at 330 E Colfax Ave.</p><p style="margin-top:6px;color:var(--gray7);font-size:12.5px;line-height:1.55"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:4px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><b>Plan your visit:</b> <b>Colorado State Capitol</b> · 200 E Colfax Ave · Hours: Public tours Mon–Fri 10 am–3 pm · Admission: Free · (303) 866-2604</p></div></div><div style="margin:6px 164px 0;padding:8px 12px;background:#eef6f7;border-radius:8px;font:500 12.5px Inter;color:var(--teal);display:flex;align-items:center;gap:10px;flex-wrap:wrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-7 7c0 5.5 7 13 7 13s7-7.5 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><b>Late morning → Afternoon</b> · ≈ 0.5 mi · 10 min walk south along Broadway · <a href="https://maps.apple.com/?daddr=Colfax+Capitol/13th+Broadway" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:underline">Apple Maps</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Colfax+Capitol/13th+Broadway" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:underline">Google Maps</a></div>
@@ -397,11 +419,11 @@ Download PDF
 </div>
 
 <!-- ARTS / EQUITY — teal band -->
-<section class="band teal">
+<section class="band teal" id="arts-equity">
 <div class="narrow">
 <p class="kick">The Trail</p>
 <h2>Arts, equity &amp; neighborhood culture</h2>
-
+<div class="qref" data-variant="arts-equity"><span><b>Duration</b>Full day</span><span><b>Distance</b>8+ mi</span><span><b>Transit</b>Bus + walking</span><span><b>Cost</b>$20–40</span><span><b>Season</b>Spring–Fall preferred</span><div class="qref-actions"><button type="button" class="qref-btn save-trail" data-save="arts-equity">💾 Save as PDF</button><button type="button" class="qref-btn use-gps" data-gps="arts-equity">📍 Find nearest stop</button></div></div>
 <div class="itin">
 <div class="row"><span class="when">Five Points</span><img class="ithumb" loading="lazy" src="/img/thumbs/five-points.svg" alt=""/><div><h3>Heritage walk</h3><p>Explore the history of the Welton Street area and its association with Denver's Black cultural and jazz heritage. The Black American West Museum and the former Rossonian jazz venue provide specific historical reference points.</p><p style="margin-top:6px;color:var(--gold);font-size:13px"><b>Nearby from the Guide:</b> <a href="/city/denver/#refs" style="color:var(--gold)">Simply Pure</a> on West 32nd Ave — one of the earliest Black-owned adult-use dispensaries in the country, a natural extension of a Five Points heritage day.</p><p style="margin-top:6px;color:var(--gray7);font-size:12.5px;line-height:1.55"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:4px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><b>Plan your visit:</b> <b>Black American West Museum</b> · 3091 California St · Hours: Fri–Sat 10 am–2 pm (check current schedule) · Admission: $12 adult · $8 senior/student · $6 children · (720) 242-7428</p></div></div><div style="margin:6px 164px 0;padding:8px 12px;background:rgba(255,190,11,.14);border-radius:8px;font:500 12.5px Inter;color:#d99900;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-7 7c0 5.5 7 13 7 13s7-7.5 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><b>Five Points → Highland</b> · ≈ 2.4 mi · 50 min walk or 15 min via the 15 bus down Welton · <a href="https://maps.apple.com/?daddr=27th+Welton/32nd+Lowell" target="_blank" rel="noopener" style="color:#d99900;text-decoration:underline">Apple Maps</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=27th+Welton/32nd+Lowell" target="_blank" rel="noopener" style="color:#d99900;text-decoration:underline">Google Maps</a></div>
 <div class="row"><span class="when">Highland</span><img class="ithumb" loading="lazy" src="/img/thumbs/highland.svg" alt=""/><div><h3>Neighborhood fabric</h3><p>Continue northwest into Highland and Sunnyside — walkable commercial corridors that show Denver's pre-legalization retail culture alongside newer shops. West 32nd and West 38th Avenues are the main spines.</p><p style="margin-top:6px;color:var(--gold);font-size:13px"><b>Nearby from the Guide:</b> <a href="/city/denver/#refs" style="color:var(--gold)">The Giving Tree of Denver</a> at 2707 W 38th Ave — a family-owned neighborhood shop operating since 2009.</p><p style="margin-top:6px;color:var(--gray7);font-size:12.5px;line-height:1.55"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:4px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><b>Plan your visit:</b> <b>Highland / Sunnyside commercial corridors</b> · W 32nd Ave & W 38th Ave · Hours: Shops & restaurants vary; most open 10 am–9 pm · Admission: Public streets — free to walk</p></div></div><div style="margin:6px 164px 0;padding:8px 12px;background:rgba(255,190,11,.14);border-radius:8px;font:500 12.5px Inter;color:#d99900;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-7 7c0 5.5 7 13 7 13s7-7.5 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><b>Highland → RiNo</b> · ≈ 2.0 mi · 40 min walk back across the Platte, or 10 min by car · <a href="https://maps.apple.com/?daddr=32nd+Lowell/Walnut+28th" target="_blank" rel="noopener" style="color:#d99900;text-decoration:underline">Apple Maps</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=32nd+Lowell/Walnut+28th" target="_blank" rel="noopener" style="color:#d99900;text-decoration:underline">Google Maps</a></div>
@@ -484,7 +506,7 @@ Download PDF
 <section class="sec narrow" id="half-day">
 <p class="kick">The Trail · Variant</p>
 <h2>Half-day: for business travelers &amp; layovers</h2>
-<p class="lede">Three stops, about three hours, all walkable from Union Station. Built for the traveler with a free morning before a meeting or a connection.</p>
+<p class="lede">Three stops, about three hours, all walkable from Union Station. Built for the traveler with a free morning before a meeting or a connection.</p><div class="qref" data-variant="half-day"><span><b>Duration</b>3 hours</span><span><b>Distance</b>0.8 mi</span><span><b>Transit</b>All walking</span><span><b>Cost</b>$14 (museum)</span><span><b>Season</b>Any season</span><div class="qref-actions"><button type="button" class="qref-btn save-trail" data-save="half-day">💾 Save as PDF</button><button type="button" class="qref-btn use-gps" data-gps="half-day">📍 Find nearest stop</button></div></div>
 <div class="itin">
 <div class="row"><span class="when">0:00 · Arrive</span><img class="ithumb" loading="lazy" src="/img/thumbs/union-station.svg" alt=""/><div><h3>Union Station</h3><p>Walk the restored Great Hall, pick up coffee at Pigtrain or Milkbox Ice Creamery, and get oriented. The historic terminal is a 90-second introduction to how Denver thinks about preservation.</p><p style="margin-top:6px;color:var(--gray7);font-size:12.5px"><b>Plan your visit:</b> Great Hall open 24/7 · Free · Shops &amp; cafes 7 am–11 pm</p></div></div>
 <div class="row"><span class="when">0:45 · Walk 10 min</span><img class="ithumb" loading="lazy" src="/img/thumbs/history-colorado.svg" alt=""/><div><h3>History Colorado Center</h3><p>60-minute visit — focus on the <em>Denver A to Z</em> and <em>Zoom In: Colorado's Legalization Story</em> if on display. The museum's online legalization collection is a free companion to anything missed.</p><p style="margin-top:6px;color:var(--gray7);font-size:12.5px"><b>Plan your visit:</b> 1200 Broadway · Tue–Sun 10 am–5 pm · $14 adult · (303) 447-8679</p></div></div>
@@ -496,7 +518,7 @@ Download PDF
 <section class="sec narrow" id="weekend-trail">
 <p class="kick">The Trail · Variant</p>
 <h2>Weekend trail: three days in Denver</h2>
-<p class="lede">The full flagship — Heritage Day + Arts &amp; Equity Day plus a Mountain Gateway Day that uses Denver as the launchpad for the Front Range foothills.</p>
+<p class="lede">The full flagship — Heritage Day + Arts &amp; Equity Day plus a Mountain Gateway Day that uses Denver as the launchpad for the Front Range foothills.</p><div class="qref" data-variant="weekend-trail"><span><b>Duration</b>3 days</span><span><b>Distance</b>12+ mi</span><span><b>Transit</b>Car needed Day 3</span><span><b>Cost</b>$60–120</span><span><b>Season</b>Spring–Fall</span><div class="qref-actions"><button type="button" class="qref-btn save-trail" data-save="weekend-trail">💾 Save as PDF</button><button type="button" class="qref-btn use-gps" data-gps="weekend-trail">📍 Find nearest stop</button></div></div>
 <div class="itin">
 <div class="row"><span class="when">Day 1 · Heritage</span><img class="ithumb" loading="lazy" src="/img/thumbs/history-colorado.svg" alt=""/><div><h3>Heritage Day</h3><p>The civic-core walk: Union Station → Capitol → History Colorado → Golden Triangle. Covered in detail in the <a href="#heritage-day" style="color:var(--teal);font-weight:600">Heritage Day itinerary</a> above.</p></div></div>
 <div class="row"><span class="when">Day 2 · Culture</span><img class="ithumb" loading="lazy" src="/img/thumbs/five-points.svg" alt=""/><div><h3>Arts, Equity &amp; Neighborhood Culture</h3><p>Five Points → Highland → RiNo → Santa Fe → South Broadway. See the <a href="#arts-equity" style="color:var(--teal);font-weight:600">Arts &amp; Equity itinerary</a> above.</p></div></div>
@@ -506,11 +528,11 @@ Download PDF
 </section>
 
 <!-- SOCIAL EQUITY DEEP-DIVE -->
-<section class="band teal">
+<section class="band teal" id="social-equity">
 <div class="narrow">
 <p class="kick">The Trail · Variant</p>
 <h2>Social Equity deep-dive</h2>
-<p class="lede">A focused half-to-full day on the people and policy chapters that shaped — and still shape — who owns and operates Denver's regulated cannabis industry.</p>
+<p class="lede">A focused half-to-full day on the people and policy chapters that shaped — and still shape — who owns and operates Denver's regulated cannabis industry.</p><div class="qref" data-variant="social-equity"><span><b>Duration</b>½-day</span><span><b>Distance</b>6 mi</span><span><b>Transit</b>Bus + walking</span><span><b>Cost</b>$20</span><span><b>Season</b>Any season</span><div class="qref-actions"><button type="button" class="qref-btn save-trail" data-save="social-equity">💾 Save as PDF</button><button type="button" class="qref-btn use-gps" data-gps="social-equity">📍 Find nearest stop</button></div></div>
 <div class="itin">
 <div class="row"><span class="when">Chapter 1</span><img class="ithumb" loading="lazy" src="/img/thumbs/five-points.svg" alt=""/><div><h3>Five Points &amp; the Rossonian</h3><p>Start on Welton Street. The Rossonian Hotel marquee and the surrounding Welton corridor are the physical anchors of Denver's Black cultural and jazz heritage — context that pre-dates cannabis legalization by a century and shapes the equity conversation today.</p><p style="margin-top:6px;color:var(--gray7);font-size:12.5px"><b>Plan your visit:</b> Walk Welton from 25th to 28th · Free · Black American West Museum at 3091 California St, Fri–Sat 10 am–2 pm, $12</p></div></div>
 <div class="row"><span class="when">Chapter 2</span><img class="ithumb" loading="lazy" src="/img/thumbs/highland.svg" alt=""/><div><h3>Simply Pure — Highland</h3><p>One of the earliest Black-owned adult-use dispensaries in the country. Wanda James's story is the most-cited single reference point in national cannabis-equity journalism; the storefront on W 32nd Ave is the physical chapter header.</p><p style="margin-top:6px;color:var(--gold);font-size:13px"><b>Highlighted operator:</b> <a href="/city/denver/#refs" style="color:var(--gold)">Simply Pure</a>, 2000 W 32nd Ave.</p></div></div>
@@ -527,7 +549,7 @@ Download PDF
 <section class="sec narrow" id="food-trail">
 <p class="kick">The Trail · Variant</p>
 <h2>Food &amp; cannabis culture trail</h2>
-<p class="lede">Each neighborhood on the main trail pairs with a specific restaurant or food hall. Built for the visitor who wants dinner to be part of the trail, not an afterthought.</p>
+<p class="lede">Each neighborhood on the main trail pairs with a specific restaurant or food hall. Built for the visitor who wants dinner to be part of the trail, not an afterthought.</p><div class="qref" data-variant="food-trail"><span><b>Duration</b>Evening or multi-day</span><span><b>Distance</b>10+ mi</span><span><b>Transit</b>Rideshare between</span><span><b>Cost</b>$75–200 dining</span><span><b>Season</b>Any season</span><div class="qref-actions"><button type="button" class="qref-btn save-trail" data-save="food-trail">💾 Save as PDF</button><button type="button" class="qref-btn use-gps" data-gps="food-trail">📍 Find nearest stop</button></div></div>
 <div class="itin">
 <div class="row"><span class="when">LoDo</span><img class="ithumb" loading="lazy" src="/img/thumbs/union-station.svg" alt=""/><div><h3>Mercantile Dining &amp; Provision</h3><p>Chef Alex Seidel's farm-to-table dining room inside Union Station — a direct companion to the Heritage Day morning stop. The attached market is a quicker option.</p><p style="margin-top:6px;color:var(--gray7);font-size:12.5px"><b>Plan your visit:</b> 1701 Wynkoop St (inside Union Station) · Lunch &amp; dinner daily</p></div></div>
 <div class="row"><span class="when">Capitol Hill</span><img class="ithumb" loading="lazy" src="/img/thumbs/civic-center.svg" alt=""/><div><h3>City, O' City</h3><p>Longest-running vegan institution in Denver. Casual, late hours, three blocks from the Capitol and the Golden Triangle museums.</p><p style="margin-top:6px;color:var(--gray7);font-size:12.5px"><b>Plan your visit:</b> 206 E 13th Ave · Daily 7 am–11 pm</p></div></div>
@@ -541,7 +563,7 @@ Download PDF
 <section class="sec narrow" id="summer-trail">
 <p class="kick">The Trail · Seasonal</p>
 <h2>Summer trail: outdoors &amp; late light</h2>
-<p class="lede">Red Rocks, patios, mountain gateways. Built for mid-May through early October.</p>
+<p class="lede">Red Rocks, patios, mountain gateways. Built for mid-May through early October.</p><div class="qref" data-variant="summer-trail"><span><b>Duration</b>Full day</span><span><b>Distance</b>20+ mi (Red Rocks 15 mi W)</span><span><b>Transit</b>Car required</span><span><b>Cost</b>$15+</span><span><b>Season</b>May–Oct</span><div class="qref-actions"><button type="button" class="qref-btn save-trail" data-save="summer-trail">💾 Save as PDF</button><button type="button" class="qref-btn use-gps" data-gps="summer-trail">📍 Find nearest stop</button></div></div>
 <div class="itin">
 <div class="row"><span class="when">Sunrise</span><img class="ithumb" loading="lazy" src="/img/thumbs/highland.svg" alt=""/><div><h3>Red Rocks Yoga on the Rocks</h3><p>Summer-season sunrise yoga at Red Rocks Amphitheatre — iconic Colorado experience, free with ticketed sessions. Check schedule before planning.</p><p style="margin-top:6px;color:var(--gray7);font-size:12.5px"><b>Plan your visit:</b> 18300 W Alameda Pkwy, Morrison · Summer only · ticketed · redrocksonline.com</p></div></div>
 <div class="row"><span class="when">Late morning</span><img class="ithumb" loading="lazy" src="/img/thumbs/santa-fe.svg" alt=""/><div><h3>Denver Botanic Gardens</h3><p>23 acres of designed landscape in Cheesman Park. Summer concert series and bloom exhibits are the seasonal draw.</p><p style="margin-top:6px;color:var(--gray7);font-size:12.5px"><b>Plan your visit:</b> 1007 York St · Daily 9 am–8 pm (summer) · $15 adult</p></div></div>
@@ -554,7 +576,7 @@ Download PDF
 <section class="sec narrow" id="winter-trail">
 <p class="kick">The Trail · Seasonal</p>
 <h2>Winter trail: museums, mountain weekend</h2>
-<p class="lede">Indoor-heavy in the city, then an optional two-day extension to a ski town. Built for December through early April.</p>
+<p class="lede">Indoor-heavy in the city, then an optional two-day extension to a ski town. Built for December through early April.</p><div class="qref" data-variant="winter-trail"><span><b>Duration</b>1–3 days</span><span><b>Distance</b>Varies (ski ext. 100 mi W)</span><span><b>Transit</b>Car for ski ext.</span><span><b>Cost</b>$32–200</span><span><b>Season</b>Dec–Apr</span><div class="qref-actions"><button type="button" class="qref-btn save-trail" data-save="winter-trail">💾 Save as PDF</button><button type="button" class="qref-btn use-gps" data-gps="winter-trail">📍 Find nearest stop</button></div></div>
 <div class="itin">
 <div class="row"><span class="when">Morning</span><img class="ithumb" loading="lazy" src="/img/thumbs/golden-triangle.svg" alt=""/><div><h3>Denver Art Museum (half day)</h3><p>The Hamilton Building's Indigenous art and Modern &amp; Contemporary wings earn a full morning. Pair with lunch at the museum's Ponti restaurant or walk to the Golden Triangle.</p><p style="margin-top:6px;color:var(--gray7);font-size:12.5px"><b>Plan your visit:</b> 100 W 14th Ave Pkwy · $20 adult · Closed Tue</p></div></div>
 <div class="row"><span class="when">Afternoon</span><img class="ithumb" loading="lazy" src="/img/thumbs/golden-triangle.svg" alt=""/><div><h3>Clyfford Still Museum</h3><p>Single-artist museum devoted to the Abstract Expressionist whose estate dictated the terms: 94% of his life's work in one small, perfectly curated building next to the DAM.</p><p style="margin-top:6px;color:var(--gray7);font-size:12.5px"><b>Plan your visit:</b> 1250 Bannock St · Tue–Sun 10 am–5 pm · $12 adult · (720) 354-4880</p></div></div>
@@ -672,6 +694,77 @@ Download PDF (20 pages)
 </section>
 <div class="callout" style="margin-top:28px"><p class="lbl">Editorial Note</p><p><b>By the Dispensary.Reviews Editorial Team.</b> Research cutoff December 1, 2026. The facts in this publication have not been independently verified. Confirm current licenses, hours, policies and event details directly with each organization before visiting.</p></div>
 </div>
+
+<script>
+// Trail enhancements: GPS nearest-stop, audio narration, save-as-PDF
+(function(){
+const STOPS = [
+ {sel:'#heritage-day', pts:[['Union Station',39.753,-105.001],['CO Capitol',39.739,-104.984],['History Colorado',39.733,-104.986],['Golden Triangle',39.735,-104.991]]},
+ {sel:'#arts-equity', pts:[['Five Points',39.760,-104.972],['Highland',39.763,-105.016],['RiNo',39.769,-104.985],['Santa Fe Arts',39.728,-105.005],['South Broadway',39.700,-104.988]]},
+ {sel:'#half-day', pts:[['Union Station',39.753,-105.001],['History Colorado',39.733,-104.986],['Golden Triangle',39.735,-104.991]]},
+ {sel:'#social-equity', pts:[['Five Points',39.760,-104.972],['Simply Pure',39.763,-105.016],['Civic Center',39.739,-104.984],['Santa Fe Arts',39.728,-105.005],['History Colorado',39.733,-104.986]]},
+ {sel:'#food-trail', pts:[['Mercantile LoDo',39.753,-105.001],["City O' City",39.737,-104.983],['Denver Central Mkt',39.761,-104.981],['Sushi Den',39.683,-104.984],['Linger',39.761,-105.013]]},
+ {sel:'#weekend-trail', pts:[['Union Station',39.753,-105.001],['Arts districts',39.760,-104.972],['Red Rocks',39.665,-105.205]]},
+ {sel:'#summer-trail', pts:[['Red Rocks',39.665,-105.205],['Botanic Gardens',39.731,-104.961],['Confluence Park',39.754,-105.008],['Larimer Square',39.747,-104.998]]},
+ {sel:'#winter-trail', pts:[['DAM',39.737,-104.990],['Clyfford Still',39.737,-104.993],['LoDo historic',39.750,-104.998]]},
+];
+function hav(a,b,c,d){const R=3958.8,r=x=>x*Math.PI/180;const dL=r(c-a),dO=r(d-b);const x=Math.sin(dL/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dO/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+
+// GPS: find nearest stop in a variant
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-gps]');if(!g)return;
+ const vid=g.dataset.gps;const sec=document.getElementById(vid);if(!sec)return;
+ let host=sec.querySelector('.gps-status');if(!host){host=document.createElement('div');host.className='gps-status';sec.querySelector('.qref').insertAdjacentElement('afterend',host)}
+ host.innerHTML='Requesting your location…';
+ if(!navigator.geolocation){host.innerHTML='Geolocation not available in this browser.';return}
+ navigator.geolocation.getCurrentPosition(pos=>{
+  const v=STOPS.find(s=>s.sel==='#'+vid);if(!v){host.innerHTML='No stops registered for this variant.';return}
+  const my=[pos.coords.latitude,pos.coords.longitude];
+  const ranked=v.pts.map(p=>({name:p[0],mi:hav(my[0],my[1],p[1],p[2])})).sort((a,b)=>a.mi-b.mi);
+  const n=ranked[0];
+  host.innerHTML=`<b>Nearest stop:</b> ${n.name} — ${n.mi.toFixed(1)} mi away. ${ranked.length>1?`Next: ${ranked[1].name} (${ranked[1].mi.toFixed(1)} mi).`:''}`;
+  // Highlight the corresponding .itin .row
+  sec.querySelectorAll('.itin .row').forEach(r=>r.classList.remove('nearest'));
+  for(const r of sec.querySelectorAll('.itin .row')){if(r.textContent.toLowerCase().includes(n.name.toLowerCase().split(' ')[0])){r.classList.add('nearest');r.scrollIntoView({behavior:'smooth',block:'center'});break}}
+ },err=>{host.innerHTML='Could not get your location: '+err.message},{timeout:10000});
+});
+
+// Audio narration via Web Speech API — add Listen button to every .itin .row
+function addListenButtons(){
+ if(!('speechSynthesis' in window))return;
+ document.querySelectorAll('.itin .row').forEach(r=>{
+  if(r.querySelector('.listen-wrap'))return;
+  const text=(r.querySelector('h3')?.textContent||'')+'. '+(r.querySelector('p')?.textContent||'');
+  if(!text.trim())return;
+  const wrap=document.createElement('div');wrap.className='listen-wrap';
+  const btn=document.createElement('button');btn.type='button';btn.className='qref-btn listen';btn.textContent='🔊 Listen';
+  let utter=null;
+  btn.onclick=()=>{
+   const s=window.speechSynthesis;
+   if(btn.classList.contains('on')){s.cancel();btn.classList.remove('on');btn.textContent='🔊 Listen';return}
+   s.cancel();utter=new SpeechSynthesisUtterance(text);utter.rate=.95;utter.pitch=1;
+   utter.onend=()=>{btn.classList.remove('on');btn.textContent='🔊 Listen'};
+   utter.onerror=utter.onend;s.speak(utter);btn.classList.add('on');btn.textContent='⏸ Stop';
+  };
+  wrap.appendChild(btn);r.querySelector('div:last-child').appendChild(wrap);
+ });
+}
+addListenButtons();
+
+// Save-as-PDF — scope print to one variant
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-save]');if(!s)return;
+ const vid=s.dataset.save;const sec=document.getElementById(vid);if(!sec)return;
+ document.body.classList.add('print-variant');
+ document.querySelectorAll('.sec,.band').forEach(x=>x.classList.remove('print-keep'));
+ sec.classList.add('print-keep');
+ // Also keep the hero + the reference library at the bottom
+ const hero=document.querySelector('.hero-split');if(hero)hero.closest('.sec,.band')?.classList.add('print-keep');
+ const refs=document.getElementById('refs');if(refs)refs.classList.add('print-keep');
+ setTimeout(()=>{window.print();document.body.classList.remove('print-variant');},150);
+});
+})();
+</script>
 
 <footer class="foot">
 <p>&copy; 2026 Dispensary.Reviews &middot; <a href="/legal/terms/">Terms</a> &middot; <a href="/legal/privacy/">Privacy</a> &middot; <a href="/#faqs">FAQs</a> &middot; <a href="/">Home</a></p>
