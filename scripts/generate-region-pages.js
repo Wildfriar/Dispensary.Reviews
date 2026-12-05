@@ -52,7 +52,7 @@ function cityTileSvg(stateCode, cityLatLon, inkColor) {
 }
 
 const HAVE_GUIDE = { CO: ['denver'] };
-const HAVE_TRAIL = { CO: ['denver'], OR: ['portland'] };
+const HAVE_TRAIL = { CO: ['denver'], OR: ['portland'], WA: ['seattle'] };
 
 const CITIES_BY_STATE = {
   AL:['birmingham','montgomery','mobile','huntsville'],

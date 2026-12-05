@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Seattle Cannabis Trail — twelve stops across heritage, arts and neighborhoods">
+<defs>
+<radialGradient id="dwash" cx="35%" cy="25%" r="90%"><stop offset="0" stop-color="#e4f0f5"/><stop offset=".55" stop-color="#bfd9e4"/><stop offset="1" stop-color="#8aaebe"/></radialGradient>
+<linearGradient id="mtnL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a6075"/><stop offset="1" stop-color="#2d4057"/></linearGradient>
+<filter id="pinShadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" in="SourceAlpha"/><feOffset dy="2"/><feComponentTransfer><feFuncA type="linear" slope=".4"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1000" height="780" fill="url(#dwash)"/>
+
+<!-- Elliott Bay (Puget Sound) to the west -->
+<path d="M0 100 Q 60 220, 95 340 Q 125 460, 90 580 Q 70 680, 0 760 L0 100 Z" fill="#4f8db3" opacity=".45"/>
+<path d="M0 100 Q 60 220, 95 340 Q 125 460, 90 580 Q 70 680, 0 760" fill="none" stroke="#2d7093" stroke-width="2" opacity=".55"/>
+<text x="30" y="420" font-family="Georgia,serif" font-size="15" font-style="italic" fill="#1a3a4a" transform="rotate(-82 30 420)">Elliott Bay · Puget Sound</text>
+
+<!-- Mount Rainier silhouette to southeast -->
+<path d="M820 780 L870 620 L910 680 L945 610 L980 660 L980 780 Z" fill="url(#mtnL)" opacity=".45"/>
+<text x="870" y="610" font-family="Georgia,serif" font-size="12" font-style="italic" fill="#1a2d3a" opacity=".7" letter-spacing="2">MT. RAINIER</text>
+
+<!-- Lake Union -->
+<ellipse cx="550" cy="260" rx="80" ry="40" fill="#4f8db3" opacity=".35"/>
+<text x="550" y="265" font-family="Georgia,serif" font-size="11" font-style="italic" fill="#1a3a4a" text-anchor="middle">Lake Union</text>
+
+<!-- Elliott Bay / Pike St east-west + Capitol Hill ridge -->
+<line x1="80" y1="470" x2="920" y2="470" stroke="#3a3a3a" stroke-width="2.5" opacity=".4" stroke-dasharray="2 4"/>
+<text x="920" y="462" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#3a3a3a" opacity=".65" text-anchor="end" letter-spacing="2">PIKE / PINE</text>
+
+<!-- Neighborhood labels -->
+<text x="300" y="115" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a2d3a" opacity=".82" text-anchor="middle" letter-spacing="3">FREMONT · BALLARD</text>
+<text x="640" y="155" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a2d3a" opacity=".82" text-anchor="middle" letter-spacing="3">VOLUNTEER PK · CAP HILL N</text>
+<text x="510" y="330" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a2d3a" opacity=".82" text-anchor="middle" letter-spacing="3">SLU · BELLTOWN</text>
+<text x="500" y="440" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a2d3a" opacity=".82" text-anchor="middle" letter-spacing="3">DOWNTOWN · PIKE PLACE</text>
+<text x="700" y="500" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a2d3a" opacity=".82" text-anchor="middle" letter-spacing="3">CAPITOL HILL</text>
+<text x="400" y="615" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a2d3a" opacity=".82" text-anchor="middle" letter-spacing="3">PIONEER SQ · INT’L DIST</text>
+<text x="640" y="690" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a2d3a" opacity=".82" text-anchor="middle" letter-spacing="3">COLUMBIA CITY · GEORGETOWN</text>
+
+<!-- Title -->
+<text x="500" y="56" font-family="Georgia,serif" font-size="28" font-weight="700" fill="#1a2d4a" text-anchor="middle" letter-spacing="6">THE SEATTLE CANNABIS TRAIL</text>
+<text x="500" y="80" font-family="Inter,sans-serif" font-size="12" fill="#1a3a4a" text-anchor="middle" letter-spacing="4" opacity=".82">12 STOPS · HERITAGE · ARTS · NEIGHBORHOODS · SCHEMATIC</text>
+
+<!-- Walking line through Heritage Day route: Pioneer Sq (1) → SAM (2) → Library (3) → Pike Place (4) → Waterfront (5) -->
+<path d="M320 580 Q 380 520, 430 460 Q 480 450, 520 440 Q 440 410, 380 390 Q 320 380, 260 410" fill="none" stroke="#026873" stroke-width="3.5" stroke-dasharray="10 8" opacity=".9" stroke-linecap="round"/>
+
+<!-- Compass -->
+<g transform="translate(920,700)">
+<circle r="36" fill="#f4faff" stroke="#1a2d4a" stroke-width="2"/>
+<path d="M0 -28 L7 0 L0 28 L-7 0 Z" fill="#1a2d4a"/>
+<path d="M0 -28 L7 0 L0 0 Z" fill="#c9a24d"/>
+<text y="-40" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a2d4a" text-anchor="middle">N</text>
+</g>
+
+<!-- SEA-TAC pointer -->
+<g transform="translate(140,710)">
+<path d="M0 0 L-30 -14 L-22 0 L-30 14 Z" fill="#c9a24d"/>
+<text x="10" y="-6" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">SEA-TAC</text>
+<text x="10" y="12" font-family="Inter,sans-serif" font-size="11" fill="#2d4057">~13 mi south · Link Rail</text>
+</g>
+
+<!-- Scale -->
+<g transform="translate(140,752)">
+<rect width="60" height="6" fill="#1a2d4a" opacity=".75"/>
+<rect x="60" width="60" height="6" fill="#f4faff" stroke="#1a2d4a" stroke-width=".8"/>
+<text x="0" y="-5" font-family="Inter,sans-serif" font-size="10" fill="#1a2d4a">0</text>
+<text x="60" y="-5" font-family="Inter,sans-serif" font-size="10" fill="#1a2d4a" text-anchor="middle">1 mi</text>
+<text x="120" y="-5" font-family="Inter,sans-serif" font-size="10" fill="#1a2d4a" text-anchor="middle">2 mi</text>
+</g>
+
+<!-- Legend -->
+<g transform="translate(300,748)">
+<rect x="-14" y="-18" width="580" height="44" rx="10" fill="#f4faff" stroke="#1a2d4a" stroke-width="1"/>
+<circle cx="8" cy="4" r="9" fill="#1e5aa8" stroke="#fff" stroke-width="2"/>
+<text x="24" y="8" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1a2d4a">Civic · Heritage</text>
+<circle cx="190" cy="4" r="9" fill="#1aa39b" stroke="#fff" stroke-width="2"/>
+<text x="206" y="8" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1a2d4a">Arts · Legacy</text>
+<circle cx="360" cy="4" r="9" fill="#f2c94c" stroke="#fff" stroke-width="2"/>
+<text x="376" y="8" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1a2d4a">Neighborhoods</text>
+<path d="M480 4 L516 4" stroke="#026873" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+<text x="522" y="8" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1a2d4a">Walking</text>
+</g>
+
+<!-- STOPS -->
+
+<!-- 10. Ballard (gold) — far NW -->
+<g transform="translate(180,160)"><circle r="22" fill="#f2c94c" stroke="#1a2d4a" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1a2d4a" text-anchor="middle">10</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="146" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Ballard</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Locks · maritime</text></g></g>
+
+<!-- 8. Fremont (teal) -->
+<g transform="translate(360,180)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">8</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="164" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Fremont</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">"Center of Universe"</text></g></g>
+
+<!-- 7. Seattle Asian Art Museum / Volunteer Park (teal) -->
+<g transform="translate(650,200)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">7</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Seattle Asian Art Museum</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Volunteer Park</text></g></g>
+
+<!-- 6. Capitol Hill / Pike-Pine (teal) -->
+<g transform="translate(680,500)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">6</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="196" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Capitol Hill · Pike-Pine</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Music &amp; LGBTQ+ core</text></g></g>
+
+<!-- 4. Pike Place Market (navy) -->
+<g transform="translate(260,410)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">4</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="184" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Pike Place Market</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Since 1907</text></g></g>
+
+<!-- 2. Seattle Art Museum (navy) -->
+<g transform="translate(380,390)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">2</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="184" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Seattle Art Museum</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">SAM downtown</text></g></g>
+
+<!-- 3. Seattle Central Library (navy) -->
+<g transform="translate(520,440)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">3</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Seattle Central Library</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Koolhaas · 2004</text></g></g>
+
+<!-- 5. Waterfront / Seattle Aquarium area (navy) -->
+<g transform="translate(140,500)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">5</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Seattle Waterfront</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Alaskan Way · Pier 55</text></g></g>
+
+<!-- 1. Pioneer Square (navy) -->
+<g transform="translate(320,580)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">1</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Pioneer Square</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Seattle's founding core</text></g></g>
+
+<!-- 11. International District (gold) -->
+<g transform="translate(490,620)"><circle r="22" fill="#f2c94c" stroke="#1a2d4a" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1a2d4a" text-anchor="middle">11</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="194" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">International District</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Chinatown · Japantown</text></g></g>
+
+<!-- 9. Columbia City (teal) -->
+<g transform="translate(740,660)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">9</text><g transform="translate(-200,-10)"><rect x="-4" y="-16" width="180" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Columbia City</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Historic district</text></g></g>
+
+<!-- 12. Georgetown (gold) -->
+<g transform="translate(340,720)"><circle r="22" fill="#f2c94c" stroke="#1a2d4a" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1a2d4a" text-anchor="middle">12</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="194" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Georgetown</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Industrial arts</text></g></g>
+
+</svg>
