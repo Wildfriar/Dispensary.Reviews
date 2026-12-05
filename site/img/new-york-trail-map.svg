@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" preserveAspectRatio="xMidYMid meet" role="img" aria-label="New York City Cannabis Trail — twelve stops across heritage, arts and neighborhoods">
+<defs>
+<radialGradient id="dwash" cx="35%" cy="25%" r="90%"><stop offset="0" stop-color="#f0e8d5"/><stop offset=".55" stop-color="#d9c99f"/><stop offset="1" stop-color="#a68d5e"/></radialGradient>
+<filter id="pinShadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" in="SourceAlpha"/><feOffset dy="2"/><feComponentTransfer><feFuncA type="linear" slope=".4"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1000" height="780" fill="url(#dwash)"/>
+
+<!-- Hudson River (west) -->
+<path d="M0 100 Q 40 300, 60 500 Q 80 700, 50 760 L0 760 Z" fill="#4f8db3" opacity=".45"/>
+<text x="35" y="430" font-family="Georgia,serif" font-size="14" font-style="italic" fill="#1a3a4a" transform="rotate(-82 35 430)">Hudson River</text>
+
+<!-- East River (east) -->
+<path d="M820 50 Q 870 250, 850 450 Q 830 650, 870 760 L1000 760 L1000 50 Z" fill="#4f8db3" opacity=".45"/>
+<text x="890" y="430" font-family="Georgia,serif" font-size="14" font-style="italic" fill="#1a3a4a" transform="rotate(82 890 430)">East River</text>
+
+<!-- Central Park -->
+<rect x="420" y="130" width="100" height="180" rx="12" fill="#8fc48a" opacity=".45"/>
+<text x="470" y="225" font-family="Georgia,serif" font-size="11" font-style="italic" fill="#1a4a22" text-anchor="middle">Central Park</text>
+
+<!-- Street grid (Manhattan north-south avenues) -->
+<g stroke="#5a4a1a" stroke-width="1.2" opacity=".22" stroke-dasharray="3 6" fill="none">
+<line x1="100" y1="40" x2="100" y2="760"/><line x1="200" y1="40" x2="200" y2="760"/><line x1="340" y1="40" x2="340" y2="760"/><line x1="500" y1="40" x2="500" y2="760"/><line x1="620" y1="40" x2="620" y2="760"/><line x1="740" y1="40" x2="740" y2="760"/>
+<line x1="80" y1="130" x2="800" y2="130"/><line x1="80" y1="250" x2="800" y2="250"/><line x1="80" y1="370" x2="800" y2="370"/><line x1="80" y1="490" x2="800" y2="490"/><line x1="80" y1="610" x2="800" y2="610"/>
+</g>
+
+<!-- Broadway diagonal (Manhattan's one non-grid street) -->
+<path d="M620 120 Q 540 300, 420 480 Q 320 640, 220 740" stroke="#5a4a1a" stroke-width="2.5" fill="none" opacity=".4" stroke-dasharray="6 4"/>
+<text x="500" y="420" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#5a3f0a" opacity=".65" transform="rotate(-62 500 420)" letter-spacing="1.5">BROADWAY</text>
+
+<!-- Neighborhood labels -->
+<text x="500" y="100" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".82" text-anchor="middle" letter-spacing="3">HARLEM</text>
+<text x="300" y="195" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".82" text-anchor="middle" letter-spacing="3">UPPER WEST SIDE · MUSEUM MILE W</text>
+<text x="700" y="195" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".82" text-anchor="middle" letter-spacing="3">MUSEUM MILE · UES</text>
+<text x="420" y="340" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".82" text-anchor="middle" letter-spacing="3">MIDTOWN · MoMA · THE HIGH LINE</text>
+<text x="420" y="470" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".82" text-anchor="middle" letter-spacing="3">UNION SQ · VILLAGE · NoHo</text>
+<text x="400" y="590" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".82" text-anchor="middle" letter-spacing="3">LOWER EAST SIDE · SOHO</text>
+<text x="420" y="690" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".82" text-anchor="middle" letter-spacing="3">FINANCIAL · CITY HALL</text>
+
+<!-- Title -->
+<text x="500" y="56" font-family="Georgia,serif" font-size="26" font-weight="700" fill="#1a2d4a" text-anchor="middle" letter-spacing="6">THE NEW YORK CANNABIS TRAIL</text>
+<text x="500" y="80" font-family="Inter,sans-serif" font-size="12" fill="#5a3f0a" text-anchor="middle" letter-spacing="4" opacity=".82">12 STOPS · MRTA · CAURD · HERITAGE · ARTS · NEIGHBORHOODS · SCHEMATIC</text>
+
+<!-- Compass -->
+<g transform="translate(920,700)">
+<circle r="36" fill="#f0e8d5" stroke="#1a2d4a" stroke-width="2"/>
+<path d="M0 -28 L7 0 L0 28 L-7 0 Z" fill="#1a2d4a"/>
+<path d="M0 -28 L7 0 L0 0 Z" fill="#c9a24d"/>
+<text y="-40" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#1a2d4a" text-anchor="middle">N</text>
+</g>
+
+<!-- JFK pointer -->
+<g transform="translate(140,710)">
+<path d="M0 0 L-30 -14 L-22 0 L-30 14 Z" fill="#c9a24d"/>
+<text x="10" y="-6" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">JFK / LGA</text>
+<text x="10" y="12" font-family="Inter,sans-serif" font-size="11" fill="#5a3f0a">AirTrain / Q70</text>
+</g>
+
+<!-- Scale -->
+<g transform="translate(140,752)">
+<rect width="60" height="6" fill="#1a2d4a" opacity=".75"/>
+<rect x="60" width="60" height="6" fill="#f0e8d5" stroke="#1a2d4a" stroke-width=".8"/>
+<text x="0" y="-5" font-family="Inter,sans-serif" font-size="10" fill="#1a2d4a">0</text>
+<text x="60" y="-5" font-family="Inter,sans-serif" font-size="10" fill="#1a2d4a" text-anchor="middle">1 mi</text>
+<text x="120" y="-5" font-family="Inter,sans-serif" font-size="10" fill="#1a2d4a" text-anchor="middle">2 mi</text>
+</g>
+
+<!-- Legend -->
+<g transform="translate(300,748)">
+<rect x="-14" y="-18" width="580" height="44" rx="10" fill="#f0e8d5" stroke="#1a2d4a" stroke-width="1"/>
+<circle cx="8" cy="4" r="9" fill="#1e5aa8" stroke="#fff" stroke-width="2"/>
+<text x="24" y="8" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1a2d4a">Civic · Heritage</text>
+<circle cx="190" cy="4" r="9" fill="#1aa39b" stroke="#fff" stroke-width="2"/>
+<text x="206" y="8" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1a2d4a">Arts · Legacy</text>
+<circle cx="360" cy="4" r="9" fill="#f2c94c" stroke="#fff" stroke-width="2"/>
+<text x="376" y="8" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1a2d4a">Neighborhoods</text>
+<path d="M480 4 L516 4" stroke="#026873" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round"/>
+<text x="522" y="8" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1a2d4a">Walking</text>
+</g>
+
+<!-- STOPS -->
+<!-- 8. Harlem / Apollo (teal) -->
+<g transform="translate(560,130)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">8</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Harlem · Apollo</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">125th · Studio Museum</text></g></g>
+
+<!-- 7. Metropolitan Museum (teal) -->
+<g transform="translate(650,230)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">7</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">The Met</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">1000 5th Ave</text></g></g>
+
+<!-- 6. MoMA (teal) -->
+<g transform="translate(400,270)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">6</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="194" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">MoMA</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">11 W 53rd St</text></g></g>
+
+<!-- 12. High Line / Chelsea (gold) -->
+<g transform="translate(220,320)"><circle r="22" fill="#f2c94c" stroke="#1a2d4a" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1a2d4a" text-anchor="middle">12</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="194" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">The High Line</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Chelsea · opened 2009</text></g></g>
+
+<!-- 2. Union Square (navy) -->
+<g transform="translate(420,450)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">2</text><g transform="translate(-200,-10)"><rect x="-4" y="-16" width="194" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Union Square</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">14th &amp; Broadway</text></g></g>
+
+<!-- 1. Housing Works Cannabis Co / NoHo (navy — first legal shop) -->
+<g transform="translate(540,470)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">1</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Housing Works Cannabis</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">First legal CAURD · 2022</text></g></g>
+
+<!-- 3. Washington Square Park (navy) -->
+<g transform="translate(380,520)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">3</text><g transform="translate(-230,24)"><rect x="-4" y="-16" width="226" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Washington Square Park</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Village · arch 1892</text></g></g>
+
+<!-- 5. Stonewall Inn (navy) -->
+<g transform="translate(300,550)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">5</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="194" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Stonewall Inn</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">1969 · Nat’l Monument</text></g></g>
+
+<!-- 11. Lower East Side (gold) -->
+<g transform="translate(560,580)"><circle r="22" fill="#f2c94c" stroke="#1a2d4a" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1a2d4a" text-anchor="middle">11</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="194" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Lower East Side</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Tenement Museum</text></g></g>
+
+<!-- 10. Williamsburg (gold — Brooklyn) -->
+<g transform="translate(760,540)"><circle r="22" fill="#f2c94c" stroke="#1a2d4a" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1a2d4a" text-anchor="middle">10</text><g transform="translate(-220,-10)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Williamsburg</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Brooklyn · L train</text></g></g>
+
+<!-- 9. Brooklyn Museum (teal) -->
+<g transform="translate(820,650)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">9</text><g transform="translate(-220,-10)"><rect x="-4" y="-16" width="200" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Brooklyn Museum</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">200 Eastern Pkwy</text></g></g>
+
+<!-- 4. NYC City Hall (navy — Lower Manhattan) -->
+<g transform="translate(400,680)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">4</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="194" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">NYC City Hall</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">1812 · oldest in use</text></g></g>
+
+</svg>
