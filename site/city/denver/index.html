@@ -55,7 +55,7 @@ img{max-width:100%;display:block}
 
 /* HERO */
 .hero-split{display:grid;grid-template-columns:1.1fr 1fr;border-radius:24px;overflow:hidden;background:var(--teal);color:#fff;margin:0 0 56px;min-height:460px}
-.hero-split img{width:100%;height:100%;object-fit:cover;min-height:460px}
+.hero-split > img,.hero-split > svg{width:100%;height:100%;object-fit:cover;min-height:460px;background:#eef2f7}
 .hero-split .copy{padding:52px 44px;display:flex;flex-direction:column;justify-content:center}
 .hero-split .ekick{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#1a1300;font:700 11px Inter;letter-spacing:.14em;text-transform:uppercase;padding:6px 13px;border-radius:999px;margin-bottom:16px;width:fit-content}
 .hero-split h1{font:800 clamp(32px,4vw,46px)/1.1 Inter;margin:0 0 14px;color:#fff;letter-spacing:-.02em}
@@ -70,7 +70,7 @@ img{max-width:100%;display:block}
 .btn-pdf svg{width:16px;height:16px}
 .btn-ghost{display:inline-flex;align-items:center;gap:6px;color:#fff;font:600 14px Inter;padding:12px 18px;border:1.5px solid rgba(255,255,255,.4);border-radius:10px;text-decoration:none}
 .btn-ghost:hover{background:rgba(255,255,255,.1);text-decoration:none}
-@media(max-width:860px){.hero-split{grid-template-columns:1fr}.hero-split img{min-height:260px;aspect-ratio:1.4}.hero-split .copy{padding:36px 28px}}
+@media(max-width:860px){.hero-split{grid-template-columns:1fr}.hero-split > img,.hero-split > svg{min-height:260px;aspect-ratio:1.4}.hero-split .copy{padding:36px 28px}}
 
 h2{font:700 28px/1.25 Inter;margin:0 0 14px;color:var(--ink);scroll-margin-top:80px}
 h3{font:600 17px/1.3 Inter;margin:18px 0 6px;color:var(--ink)}
@@ -250,7 +250,98 @@ Download PDF
 <a class="btn-ghost" href="/trail/denver/">Open the Denver Cannabis Trail</a>
 </div>
 </div>
-<img src="/img/denver-hero.jpg" alt="Aerial view of downtown Denver with the Rocky Mountains behind, at golden hour">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Denver cannabis geography — a hand-drawn schematic" style="width:100%;height:100%;min-height:460px;display:block;background:#f1e1b4">
+<defs>
+<radialGradient id="dwash" cx="35%" cy="25%" r="90%"><stop offset="0" stop-color="#fbf4de"/><stop offset=".55" stop-color="#f1e1b4"/><stop offset="1" stop-color="#d8bf85"/></radialGradient>
+<linearGradient id="mtnL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f9684"/><stop offset="1" stop-color="#5a7566"/></linearGradient>
+<filter id="pinShadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" in="SourceAlpha"/><feOffset dy="2"/><feComponentTransfer><feFuncA type="linear" slope=".4"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1000" height="780" fill="url(#dwash)"/>
+<path d="M0 420 L40 340 L95 390 L150 310 L210 370 L260 300 L320 360 L380 320 L440 380 L480 355 L520 405 L540 430 L540 780 L0 780 Z" fill="url(#mtnL)" opacity=".55"/>
+<path d="M0 460 L70 410 L160 450 L250 400 L340 445 L440 410 L520 440 L540 450 L540 780 L0 780 Z" fill="#8ea496" opacity=".45"/>
+<text x="50" y="320" font-family="Georgia,serif" font-size="14" font-style="italic" fill="#3a2e05" opacity=".7" letter-spacing="3">FRONT RANGE</text>
+<path d="M140 50 C 220 180, 340 300, 370 390 C 400 480, 500 560, 620 620 C 720 670, 820 700, 940 730" fill="none" stroke="#5aa3b0" stroke-width="12" opacity=".55"/>
+<path d="M140 50 C 220 180, 340 300, 370 390 C 400 480, 500 560, 620 620 C 720 670, 820 700, 940 730" fill="none" stroke="#2d7a88" stroke-width="2.5" opacity=".6"/>
+<text x="150" y="110" font-family="Georgia,serif" font-size="14" font-style="italic" fill="#1a4b56">S. Platte River</text>
+<path d="M980 260 Q 800 290, 650 360 Q 550 395, 490 470" fill="none" stroke="#5aa3b0" stroke-width="7" opacity=".5"/>
+<text x="820" y="285" font-family="Georgia,serif" font-size="13" font-style="italic" fill="#1a4b56">Cherry Creek</text>
+<g stroke="#7a5a1a" stroke-width="1.4" opacity=".28" stroke-dasharray="5 7" fill="none">
+<line x1="50" y1="180" x2="990" y2="180"/><line x1="50" y1="300" x2="990" y2="300"/><line x1="50" y1="440" x2="990" y2="440"/><line x1="50" y1="580" x2="990" y2="580"/>
+<line x1="230" y1="40" x2="230" y2="740"/><line x1="420" y1="40" x2="420" y2="740"/><line x1="620" y1="40" x2="620" y2="740"/><line x1="820" y1="40" x2="820" y2="740"/>
+</g>
+<text x="984" y="305" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#5a3f0a" opacity=".65" text-anchor="end" letter-spacing="1.5">W. 32ND AVE</text>
+<text x="984" y="445" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#5a3f0a" opacity=".65" text-anchor="end" letter-spacing="1.5">E. COLFAX AVE</text>
+<text x="984" y="585" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#5a3f0a" opacity=".65" text-anchor="end" letter-spacing="1.5">1ST AVE</text>
+<text x="625" y="730" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#5a3f0a" opacity=".65" letter-spacing="1.5">BROADWAY</text>
+<text x="230" y="140" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".75" text-anchor="middle" letter-spacing="3">HIGHLAND</text>
+<text x="620" y="100" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".75" text-anchor="middle" letter-spacing="3">RiNo · FIVE POINTS</text>
+<text x="620" y="280" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".75" text-anchor="middle" letter-spacing="3">CAPITOL HILL · LoDo</text>
+<text x="400" y="460" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#3a2e05" opacity=".75" text-anchor="middle" letter-spacing="3">SANTA FE ARTS</text>
+<text x="500" y="56" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#1a2d4a" text-anchor="middle" letter-spacing="7">THE DENVER CANNABIS TRAIL</text>
+<text x="500" y="80" font-family="Inter,sans-serif" font-size="13" fill="#5a3f0a" text-anchor="middle" letter-spacing="4" opacity=".8">12 STOPS · HERITAGE · ARTS · NEIGHBORHOODS</text>
+<path d="M230 190 Q 310 220, 390 245 Q 470 262, 530 278 Q 580 322, 625 360 Q 640 395, 660 405" fill="none" stroke="#026873" stroke-width="4" stroke-dasharray="10 8" opacity=".9" stroke-linecap="round"/>
+<g transform="translate(920,680)">
+<circle r="40" fill="#fbf4de" stroke="#1a2d4a" stroke-width="2"/>
+<path d="M0 -32 L8 0 L0 32 L-8 0 Z" fill="#1a2d4a"/>
+<path d="M0 -32 L8 0 L0 0 Z" fill="#c9a24d"/>
+<text y="-46" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a" text-anchor="middle">N</text>
+<text y="56" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#5a3f0a" text-anchor="middle">S</text>
+</g>
+<g transform="translate(60,640)">
+<path d="M0 0 L-30 -14 L-22 0 L-30 14 Z" fill="#c9a24d"/>
+<text x="10" y="-6" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Red Rocks</text>
+<text x="10" y="12" font-family="Inter,sans-serif" font-size="11" fill="#5a3f0a">~15 mi west</text>
+</g>
+<g transform="translate(60,730)">
+<rect width="70" height="7" fill="#1a2d4a" opacity=".75"/>
+<rect x="70" width="70" height="7" fill="#fbf4de" stroke="#1a2d4a" stroke-width=".8"/>
+<text x="0" y="-5" font-family="Inter,sans-serif" font-size="11" fill="#1a2d4a">0</text>
+<text x="70" y="-5" font-family="Inter,sans-serif" font-size="11" fill="#1a2d4a" text-anchor="middle">1 mi</text>
+<text x="140" y="-5" font-family="Inter,sans-serif" font-size="11" fill="#1a2d4a" text-anchor="middle">2 mi</text>
+</g>
+<g transform="translate(250,700)">
+<rect x="-14" y="-18" width="620" height="54" rx="12" fill="#fbf4de" stroke="#1a2d4a" stroke-width="1.2"/>
+<circle cx="8" cy="8" r="11" fill="#1e5aa8" stroke="#fff" stroke-width="2"/>
+<text x="26" y="12" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#1a2d4a">Civic · Heritage</text>
+<circle cx="210" cy="8" r="11" fill="#1aa39b" stroke="#fff" stroke-width="2"/>
+<text x="228" y="12" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#1a2d4a">Arts · Legacy</text>
+<circle cx="400" cy="8" r="11" fill="#f2c94c" stroke="#fff" stroke-width="2"/>
+<text x="418" y="12" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#1a2d4a">Neighborhoods</text>
+<path d="M530 8 L570 8" stroke="#026873" stroke-width="3.5" stroke-dasharray="8 6" stroke-linecap="round"/>
+<text x="576" y="12" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#1a2d4a">Walking</text>
+</g>
+<g transform="translate(230,190)"><circle r="22" fill="#f2c94c" stroke="#1a2d4a" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1a2d4a" text-anchor="middle">10</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="124" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Highland</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Neighborhood</text></g></g>
+<g transform="translate(390,245)"><circle r="22" fill="#f2c94c" stroke="#1a2d4a" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1a2d4a" text-anchor="middle">12</text><g transform="translate(28,-30)"><rect x="-4" y="-16" width="152" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Confluence Park</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Rivers meet</text></g></g>
+<g transform="translate(390,490)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">9</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="152" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Santa Fe Arts</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Galleries · First Fri</text></g></g>
+<g transform="translate(470,262)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">1</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="144" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Union Station</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Civic anchor</text></g></g>
+<g transform="translate(530,320)"><circle r="22" fill="#f2c94c" stroke="#1a2d4a" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#1a2d4a" text-anchor="middle">11</text><g transform="translate(-178,-10)"><rect x="-4" y="-16" width="152" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Larimer Square</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Oldest block</text></g></g>
+<g transform="translate(600,395)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">4</text><g transform="translate(-204,-30)"><rect x="-4" y="-16" width="176" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Denver Art Museum</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Hamilton Building</text></g></g>
+<g transform="translate(625,420)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">3</text><g transform="translate(28,20)"><rect x="-4" y="-16" width="144" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Civic Center</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Park · fountain</text></g></g>
+<g transform="translate(660,445)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">5</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="176" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">History Colorado</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Statewide context</text></g></g>
+<g transform="translate(700,370)"><circle r="22" fill="#1e5aa8" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">2</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="168" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">State Capitol</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Mile-high step</text></g></g>
+<g transform="translate(680,155)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">8</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="160" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">RiNo Art District</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Murals · food halls</text></g></g>
+<g transform="translate(760,210)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">6</text><g transform="translate(28,-10)"><rect x="-4" y="-16" width="184" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Five Points · Rossonian</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Jazz heritage</text></g></g>
+<g transform="translate(800,255)"><circle r="22" fill="#1aa39b" stroke="#fff" stroke-width="2.8" filter="url(#pinShadow)"/><text y="7" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">7</text><g transform="translate(28,24)"><rect x="-4" y="-16" width="222" height="38" rx="7" fill="rgba(255,255,255,.95)" stroke="#1a2d4a" stroke-width=".8"/><text x="4" y="0" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#1a2d4a">Black American West Museum</text><text x="4" y="16" font-family="Inter,sans-serif" font-size="11" fill="#555">Cultural history</text></g></g>
+
+<g transform="translate(940,80)" opacity=".55">
+<circle r="22" fill="none" stroke="#5a3f0a" stroke-width="1.4"/>
+<path d="M0 -20 L5 0 L0 20 L-5 0 Z" fill="#7a2d2d"/>
+<path d="M-20 0 L0 -5 L20 0 L0 5 Z" fill="#5a3f0a" opacity=".55"/>
+<text x="0" y="-26" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="800" fill="#5a3f0a">N</text>
+<text x="0" y="33" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#5a3f0a">S</text>
+<text x="26" y="3" text-anchor="start" font-family="Inter,sans-serif" font-size="9" fill="#5a3f0a">E</text>
+<text x="-26" y="3" text-anchor="end" font-family="Inter,sans-serif" font-size="9" fill="#5a3f0a">W</text>
+</g>
+<g transform="translate(40,730)" opacity=".7">
+<rect x="0" y="0" width="60" height="4" fill="#5a3f0a"/>
+<rect x="60" y="0" width="60" height="4" fill="#ffffff" stroke="#5a3f0a" stroke-width=".8"/>
+<text x="0" y="-5" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#5a3f0a">0</text>
+<text x="60" y="-5" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#5a3f0a">0.5 mi</text>
+<text x="120" y="-5" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#5a3f0a">1 mi</text>
+</g>
+<text x="500" y="18" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-style="italic" fill="#5a3f0a" opacity=".65" letter-spacing="3">THE CANNABIS TRAIL · WINTER 2027</text>
+</svg>
+
 </section>
 
 <!-- WELCOME -->
@@ -286,6 +377,57 @@ Download PDF
 <div class="tev"><span class="yr">2026–27</span><h3>A policy milestone</h3><p>Denver publishes its social equity program report in July 2026; the exclusive licensing period for most new license types is scheduled to end July 1, 2027.</p></div>
 </div>
 <p class="sources"><b>Sources</b>[1], [2], [5], [6], [20] &nbsp;|&nbsp; <a href="#refs">See reference library</a></p>
+</div>
+
+<!-- DEEP DIVE — the specific grain of Denver -->
+<section class="band teal">
+<div class="narrow">
+<p class="kick">Deep Dive</p>
+<h2>The specific grain of Denver cannabis civic life</h2>
+<p class="lede">Six close readings — the mile-high altitude, the 2012 Amendment 64 civic axis, and the specific traditions that make Colorado's first adult-use market still recognizable only here.</p>
+<div class="cards three" style="margin-top:14px">
+<article class="card"><h3>The Amendment 64 civic origin</h3><p>November 6, 2012. Colorado and Washington passed the first adult-use cannabis laws in the world. Amendment 64 (55.3%) in Colorado; Initiative 502 (55.7%) in Washington. The specific civic consequence: Denver became the Washington, D.C. of adult-use cannabis policy. Every subsequent US adult-use state has studied Colorado's Marijuana Enforcement Division model.</p></article>
+<article class="card"><h3>The mile-high altitude effect</h3><p>Denver sits at 5,280 ft (one-mile elevation, hence the "Mile High" branding). Lower air pressure means lower oxygen partial pressure — a specific physiological consequence for both tourism and cannabis consumption. Visitors underestimate dehydration; experienced consumers report lower-dose responses because of combined altitude and alcohol/cannabis interaction.</p></article>
+<article class="card"><h3>Social equity as policy</h3><p>Colorado's 2020 HB 20-1424 established the Social Equity Program, with dedicated license tracks for applicants from census tracts of disproportionate cannabis enforcement. Denver's Marijuana Licensing program adds a city-level social-equity reserve. The specific civic framework that preceded nearly every other state's equity approach.</p></article>
+<article class="card"><h3>The RiNo arts district model</h3><p>RiNo (River North Art District, 2005 founding) is the specific civic experiment in arts-led adaptive reuse. Walls at 27 industrial buildings host CRUSH Walls festival murals annually. The model has been copied by Nashville's WeHo, Pittsburgh's Strip District, and Detroit's Eastern Market.</p></article>
+<article class="card"><h3>The dispensary density question</h3><p>Denver had 525 licensed cannabis dispensaries at one 2016 peak — more than McDonald's locations (156) and Starbucks (134) combined. The specific civic consequence: Denver's commercial-corridor land-use patterns and the Marijuana Code's 1,000-ft school buffer have shaped neighborhood commercial zoning everywhere cannabis is legal.</p></article>
+<article class="card"><h3>The ski-town economic axis</h3><p>Denver International Airport feeds the I-70 ski-town economy — Vail, Aspen, Breckenridge, Steamboat. The specific civic consequence: Denver cannabis tourism is only half about Denver; dispensaries at the Eagle County line serve the ski-town tourist stream. Understanding this is essential to understanding Denver's cannabis economy.</p></article>
+</div>
+</div>
+</section>
+
+<!-- CULTURE -->
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">Culture &amp; Heritage</p>
+<h2>A museum-led look at Denver</h2>
+<p class="lede">Six civic landmarks that map the city's cannabis context to its broader civic and cultural heritage.</p>
+<div class="cards three" style="margin-top:10px">
+<article class="card"><h3>Denver Art Museum</h3><p>100 W 14th Ave Pkwy. The Gio Ponti North Building (1971, the first US major art museum designed by Ponti) and Daniel Libeskind Hamilton Building (2006, deconstructivist addition). Native American art collection is a specific civic strength.</p></article>
+<article class="card"><h3>History Colorado Center</h3><p>1200 Broadway. Colorado's state history museum. The "Written on the Land" permanent exhibit traces the state from 13,000 BCE to the present; essential context for cannabis policy.</p></article>
+<article class="card"><h3>Molly Brown House Museum</h3><p>1340 Pennsylvania St. The 1889 Queen Anne home of Margaret "Molly" Brown (Titanic survivor, 1912). Maintained by Historic Denver since 1970.</p></article>
+<article class="card"><h3>Byers-Evans House Museum</h3><p>1310 Bannock St. The 1883 home of William N. Byers (founder of the Rocky Mountain News) and later the Evans family.</p></article>
+<article class="card"><h3>Buffalo Bill Museum</h3><p>987 1/2 Lookout Mountain Rd, Golden. The grave and museum of William F. "Buffalo Bill" Cody (1846–1917). The specific civic landmark of Western frontier mythology just west of Denver.</p></article>
+<article class="card"><h3>Kirkland Museum of Fine &amp; Decorative Art</h3><p>1201 Bannock St. The specific civic landmark of mid-century modern design in Denver; 30,000+ works across decorative arts and design.</p></article>
+</div>
+</section>
+</div>
+
+<!-- LOCAL FLAVOR -->
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">Local Flavor</p>
+<h2>Food, music and the small civic details of Denver</h2>
+<p class="lede">The city beyond its dispensary rooms — the small civic signals that make Denver recognizably Denver.</p>
+<div class="cards three" style="margin-top:10px">
+<article class="card"><h3>Green chile</h3><p>New Mexico claims it, Colorado claims it; Denver's version uses pork, roasted Pueblo chiles, and is served over burritos ("smothered"). La Fiesta on E Colfax and Jack-n-Grill's La Casita are specific civic landmarks.</p></article>
+<article class="card"><h3>Rocky Mountain oysters</h3><p>Bull calf testicles, breaded and deep-fried. The Buckhorn Exchange (Denver's oldest restaurant, 1893) serves them. Specific civic food heritage.</p></article>
+<article class="card"><h3>Rockmount Ranch Wear</h3><p>1626 Wazee St. Jack A. Weil invented the snap-button cowboy shirt here in 1946. The specific civic landmark of Denver Western wear.</p></article>
+<article class="card"><h3>Casa Bonita</h3><p>6715 W Colfax Ave, Lakewood. The pink castle Mexican restaurant (1974) was bought and reopened by South Park creators Trey Parker and Matt Stone in 2023 — a specific civic cultural moment.</p></article>
+<article class="card"><h3>Red Rocks Amphitheatre</h3><p>18300 W Alameda Pkwy, Morrison. The 1941 natural amphitheatre carved from 70M-year-old red sandstone. The Beatles (August 26, 1964), U2 (1983, "Under a Blood Red Sky"), every major touring artist. Specific civic venue of American concert culture.</p></article>
+<article class="card"><h3>The Mile High Flea Market</h3><p>7007 E 88th Ave, Henderson. 80 acres, 1,500 vendors on weekends. Specific civic landmark of outer-ring Denver commerce.</p></article>
+</div>
+</section>
 </div>
 </section>
 
