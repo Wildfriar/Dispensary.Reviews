@@ -52,7 +52,7 @@ function cityTileSvg(stateCode, cityLatLon, inkColor) {
 }
 
 const HAVE_GUIDE = { CO: ['denver'] };
-const HAVE_TRAIL = { CO: ['denver'], OR: ['portland'], WA: ['seattle'], MA: ['boston'], CA: ['san-francisco','los-angeles'], NY: ['new-york'], LA: ['new-orleans'], IL: ['chicago'], NV: ['las-vegas'], MI: ['detroit'], AZ: ['phoenix'], DC: ['washington'], MD: ['baltimore'], PA: ['philadelphia'], MN: ['minneapolis'], MO: ['st-louis'], FL: ['miami']};
+const HAVE_TRAIL = { CO: ['denver'], OR: ['portland'], WA: ['seattle'], MA: ['boston'], CA: ['san-francisco','los-angeles'], NY: ['new-york'], LA: ['new-orleans'], IL: ['chicago'], NV: ['las-vegas'], MI: ['detroit'], AZ: ['phoenix'], DC: ['washington'], MD: ['baltimore'], PA: ['philadelphia'], MN: ['minneapolis'], MO: ['st-louis'], FL: ['miami'], OH: ['columbus'], NM: ['albuquerque'], GA: ['atlanta']};
 
 const CITIES_BY_STATE = {
   AL:['birmingham','montgomery','mobile','huntsville'],
