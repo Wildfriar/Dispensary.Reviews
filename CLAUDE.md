@@ -10,19 +10,24 @@ Dispensary.Reviews — a national cannabis dispensary directory for Mystic Ventu
 
 ### Resume-after-cap (MANDATORY)
 
-When an assigned task is in progress and the user's 5-hour usage cap hits:
+The user hits multiple 5-hour usage caps per day, and the resume behavior must fire on **EVERY cap hit** during an assigned task — not just the end-of-day one. The rule is not time-specific and does not depend on a particular reset hour.
 
-1. **Read the cap-reset time** from the tool error response (it includes a "resets HH:MM UTC" phrase).
-2. **Immediately schedule a one-shot trigger** via `mcp__claude-code-remote__create_trigger` or `mcp__claude-code-remote__send_later`, set to fire **1 minute after the cap reset**.
+When an assigned task is in progress and ANY usage cap hits:
+
+1. **Read the cap-reset time** from the tool-error response (it includes a "resets HH:MM UTC" phrase or similar). Use whatever reset time the server reports for this specific cap, not a stored or assumed one.
+2. **Immediately schedule a one-shot trigger** via `mcp__claude-code-remote__create_trigger` (preferred) or `mcp__claude-code-remote__send_later`, set to fire **1 minute after the reported cap reset**.
 3. **Build the trigger prompt from the live task context** — it must include:
    - What the task is
-   - What has been completed (list of commits/PRs merged so far)
+   - What has been completed (list of commits/PRs merged so far, or in-progress edits)
    - Where the task resumes (next city, next section, next step)
    - The verification/discipline rules that apply
    - The same attribution lines in use this session
+   - An instruction that if the fresh session also hits a cap mid-task, it must apply this same rule and schedule its own resume trigger — the pattern is recursive across cap cycles.
 4. **When the trigger fires**, resume the work exactly where it stopped. If the cap hits again during the resumed work, repeat this cycle. Continue through as many cap cycles as needed until the task completes or the user intervenes.
-5. **Do not wait for user permission** to schedule the resume trigger — the user has pre-authorized this behavior.
-6. **If the trigger service itself is refused** (e.g., its rate limit also exceeded), leave a status note in the conversation describing where work stopped and what the next step is, so a later session can pick up manually.
+5. **This applies multiple times per day.** Every cap cycle during the same assigned task gets its own resume trigger. There is no quota on how many times this rule fires — it fires once per cap hit, for as long as the task is in progress.
+6. **Do not wait for user permission** to schedule the resume trigger — the user has pre-authorized this behavior as a standing rule.
+7. **If the trigger service itself is refused** (e.g., the MCP tool is also rate-limited), leave a status note in the conversation describing where work stopped and what the next step is, so a later session or the next trigger that does land can pick up manually.
+8. **If the user explicitly says "stop"** or marks the task completed/cancelled, cancel any pending resume trigger via `delete_trigger` and do not schedule new ones.
 
 ### Verification discipline (MANDATORY)
 
