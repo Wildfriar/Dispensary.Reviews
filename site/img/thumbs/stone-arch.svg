@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Stone Arch Bridge">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a3a5a"/><stop offset="1" stop-color="#4a6a8a"/></linearGradient></defs>
+<rect width="400" height="260" fill="url(#g)"/>
+<g><rect x="0" y="130" width="400" height="55" fill="#2a5a7a" opacity=".55"/>
+<g fill="#ffffff" opacity=".9"><rect x="40" y="110" width="320" height="20"/>
+<path d="M60 130 Q 85 158 110 130 Z" fill="url(#g)"/>
+<path d="M110 130 Q 135 158 160 130 Z" fill="url(#g)"/>
+<path d="M160 130 Q 185 158 210 130 Z" fill="url(#g)"/>
+<path d="M210 130 Q 235 158 260 130 Z" fill="url(#g)"/>
+<path d="M260 130 Q 285 158 310 130 Z" fill="url(#g)"/>
+<path d="M310 130 Q 335 158 360 130 Z" fill="url(#g)"/></g></g>
+<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.42)"/>
+<text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Stone Arch Bridge</text>
+<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">James J. Hill · 1883</text>
+<rect x="340" y="18" width="42" height="18" rx="4" fill="rgba(255,255,255,.22)"/>
+<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">DR</text>
+</svg>
