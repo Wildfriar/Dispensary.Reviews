@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Uptown · Lake of the Isles">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a3a5a"/><stop offset="1" stop-color="#4a6a8a"/></linearGradient></defs>
+<rect width="400" height="260" fill="url(#g)"/>
+<g><rect x="0" y="140" width="400" height="55" fill="#2a5a7a" opacity=".55"/>
+<ellipse cx="200" cy="140" rx="130" ry="18" fill="#2a5a7a" opacity=".7"/>
+<g fill="#ffffff" opacity=".88"><rect x="80" y="90" width="40" height="50"/><rect x="130" y="80" width="40" height="60"/><rect x="180" y="85" width="40" height="55"/><rect x="230" y="75" width="40" height="65"/><rect x="280" y="90" width="40" height="50"/></g></g>
+<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.42)"/>
+<text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Uptown · Lake of the Isles</text>
+<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">W Lake St &amp; Hennepin</text>
+<rect x="340" y="18" width="42" height="18" rx="4" fill="rgba(255,255,255,.22)"/>
+<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">DR</text>
+</svg>

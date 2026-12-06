@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Independence Hall">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a3a2a"/><stop offset="1" stop-color="#2a5a4a"/></linearGradient></defs>
+<rect width="400" height="260" fill="url(#g)"/>
+<g fill="#ffffff" opacity=".9"><rect x="80" y="95" width="240" height="85"/>
+<rect x="190" y="30" width="20" height="65"/><polygon points="185,30 215,30 200,15"/>
+<polygon points="78,95 322,95 200,65"/>
+<g fill="rgba(0,0,0,.3)"><rect x="105" y="115" width="18" height="30"/><rect x="135" y="115" width="18" height="30"/><rect x="165" y="115" width="18" height="30"/><rect x="195" y="115" width="18" height="30"/><rect x="217" y="115" width="18" height="30"/><rect x="247" y="115" width="18" height="30"/><rect x="277" y="115" width="18" height="30"/></g></g>
+<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.42)"/>
+<text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Independence Hall</text>
+<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">520 Chestnut St · 1753</text>
+<rect x="340" y="18" width="42" height="18" rx="4" fill="rgba(255,255,255,.22)"/>
+<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">DR</text>
+</svg>

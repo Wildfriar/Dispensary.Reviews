@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Design District">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b2a7a"/><stop offset="1" stop-color="#c93a9a"/></linearGradient></defs>
+<rect width="400" height="260" fill="url(#g)"/>
+<g fill="#ffffff" opacity=".88">
+<rect x="60" y="100" width="60" height="80"/><rect x="130" y="80" width="60" height="100"/>
+<rect x="200" y="90" width="60" height="90"/><rect x="270" y="105" width="60" height="75"/>
+<g fill="rgba(0,0,0,.3)"><rect x="70" y="115" width="18" height="30"/><rect x="92" y="115" width="18" height="30"/><rect x="140" y="95" width="18" height="30"/><rect x="162" y="95" width="18" height="30"/><rect x="210" y="105" width="18" height="30"/><rect x="232" y="105" width="18" height="30"/><rect x="280" y="120" width="18" height="30"/><rect x="302" y="120" width="18" height="30"/></g>
+<g fill="#c62828" opacity=".85"><rect x="140" y="130" width="40" height="8"/><rect x="210" y="140" width="40" height="8"/></g></g>
+<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.42)"/>
+<text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Design District</text>
+<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">40th &amp; NE 2nd Ave</text>
+<rect x="340" y="18" width="42" height="18" rx="4" fill="rgba(255,255,255,.22)"/>
+<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">DR</text>
+</svg>
