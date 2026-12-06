@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Taliesin West">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#026873"/><stop offset="1" stop-color="#01535c"/></linearGradient></defs>
+<rect width="400" height="260" fill="url(#g)"/>
+<g transform="translate(135,55)" fill="#fff" opacity=".9"><path d="M15 70 L25 55 L140 55 L150 70 L150 100 L15 100 Z"/><rect x="20" y="40" width="130" height="20" fill="#fff" opacity=".65"/><g fill="#1a1300" opacity=".3"><rect x="30" y="70" width="15" height="25"/><rect x="55" y="70" width="15" height="25"/><rect x="80" y="70" width="15" height="25"/><rect x="105" y="70" width="15" height="25"/><rect x="130" y="70" width="15" height="25"/></g></g>
+<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.35)"/>
+<text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Taliesin West</text>
+<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">FLLW 1937 · UNESCO 2019</text>
+<rect x="340" y="18" width="42" height="18" rx="4" fill="rgba(255,255,255,.22)"/>
+<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">PHX</text>
+</svg>
