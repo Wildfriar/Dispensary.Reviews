@@ -29,6 +29,47 @@ When an assigned task is in progress and ANY usage cap hits:
 7. **If the trigger service itself is refused** (e.g., the MCP tool is also rate-limited), leave a status note in the conversation describing where work stopped and what the next step is, so a later session or the next trigger that does land can pick up manually.
 8. **If the user explicitly says "stop"** or marks the task completed/cancelled, cancel any pending resume trigger via `delete_trigger` and do not schedule new ones.
 
+### Denver-parity hard rule (MANDATORY — NO EXCEPTIONS)
+
+**Do NOT commit, push, open a PR for, or merge any annual city guidebook unless it meets full Denver depth.** This is a HARD rule. No shortcuts. No "we'll uplift later." No "mid-depth 9.0 batch pace." No "we can ship a framework and fill in later." If a guide does not meet the checklist below, it does not ship.
+
+Denver (site/city/denver/index.html) is the reference. Every annual guidebook must include:
+
+1. Full head with meta, Inter font, inline CSS, JSON-LD schema (including ItemList for dispensaries).
+2. Hero split with inline SVG map, copy, pills, meta row, PDF download + Trail link.
+3. Welcome + TOC.
+4. History teal band with 5+ event timeline.
+5. Deep Dive teal band — 6 retail-landscape cards.
+6. Industry Heritage — 6 institution cards.
+7. Dispensary Experience — 6 visit cards.
+8. At a Glance stat panel (6 metrics minimum).
+9. Market Intelligence — **a specific statewide sales chart with year-by-year data**, not a relative placeholder bar graph.
+10. **Interactive Map or district-filter chips** section — with working JavaScript filter behavior.
+11. City Atlas gold band with **4 named district subsections, 3–4 paragraphs each of neighborhood retail context** — not 4 brief cards.
+12. Some of Our Favorites — **exactly 8 cards** (directory slug or Coming Soon placeholder, dashed-border formatting matches).
+13. **Historical License Timeline** — specific brand-first-license dates per state, named operators.
+14. Review Standards — 8-step rubric.
+15. **Compare Two Dispensaries tool** — functional JavaScript side-by-side compare.
+16. License Verify teal band with "How to verify" callout.
+17. The Law — 6 cards (possession, home grow, daily purchase, public consumption, driving, interstate).
+18. Menus &amp; Price gold band with 3+ tax cards.
+19. Health &amp; Safety — 6 cards.
+20. Common Beginner Mistakes — 6 cards.
+21. Dispensary Rhythm — 6 cards.
+22. Pre-Trip Checklist — 6 cards.
+23. Out-of-State Visitor — 4 cards.
+24. Gift &amp; Souvenir Options — 6 cards.
+25. FAQ — 6+ Q/A pairs.
+26. Trail companion split (navy, linking to /trail/{slug}/).
+27. Reference library — 15+ sources with working URLs.
+28. Footer.
+
+Target file size at Denver parity is **100 KB+**. A guide under 100 KB is not Denver depth.
+
+Before any commit of a guide file, run a size check and section-count check. If either falls short, do NOT commit — continue building the missing sections.
+
+Deploying a sub-Denver guide violates this rule. Every past violation of this rule is on record; do not repeat.
+
 ### Verification discipline (MANDATORY)
 
 Any specific fact written to a published page — bill numbers, ordinance numbers, rule numbers, addresses, dates, tax percentages, license counts, buffer distances, regulatory URLs, program names, governor names, dispensary names and locations — **must be verified against a primary source via WebSearch before being written**.
