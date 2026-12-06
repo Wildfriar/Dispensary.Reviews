@@ -1,10 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Pueblo Grande Ruins">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#026873"/><stop offset="1" stop-color="#01535c"/></linearGradient></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Pueblo Grande">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b4a1a"/><stop offset="1" stop-color="#c57b3a"/></linearGradient></defs>
 <rect width="400" height="260" fill="url(#g)"/>
-<g transform="translate(135,55)" fill="#fff" opacity=".9"><path d="M15 100 L30 55 L60 85 L80 50 L105 75 L130 55 L145 100 Z" fill="#a87a3c"/><g fill="#1a1300" opacity=".3"><rect x="40" y="70" width="12" height="25"/><rect x="65" y="60" width="12" height="35"/><rect x="90" y="65" width="12" height="30"/></g><path d="M0 100 L160 100 L160 115 L0 115 Z" opacity=".4"/></g>
-<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.35)"/>
-<text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Pueblo Grande Ruins</text>
-<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">Hohokam · 450–1450 AD</text>
+<g fill="#c57b3a" opacity=".88">
+<rect x="80" y="130" width="90" height="50"/>
+<rect x="150" y="100" width="90" height="80"/>
+<rect x="220" y="115" width="80" height="65"/>
+<rect x="290" y="140" width="40" height="40"/>
+<g fill="rgba(0,0,0,.35)">
+<rect x="100" y="150" width="12" height="20"/>
+<rect x="170" y="130" width="14" height="24"/>
+<rect x="200" y="130" width="14" height="24"/>
+<rect x="240" y="140" width="14" height="24"/>
+</g>
+<g stroke="#6a3a1a" stroke-width="3" opacity=".6"><line x1="100" y1="130" x2="100" y2="115"/><line x1="130" y1="130" x2="130" y2="115"/><line x1="170" y1="100" x2="170" y2="85"/><line x1="210" y1="100" x2="210" y2="85"/><line x1="240" y1="115" x2="240" y2="100"/><line x1="280" y1="115" x2="280" y2="100"/></g>
+</g>
+<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.42)"/>
+<text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Pueblo Grande</text>
+<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">Hohokam ruins · 4619 E Washington</text>
 <rect x="340" y="18" width="42" height="18" rx="4" fill="rgba(255,255,255,.22)"/>
-<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">PHX</text>
+<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">DR</text>
 </svg>

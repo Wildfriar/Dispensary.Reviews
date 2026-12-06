@@ -1,14 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Phillips Collection — Renoir painting">
-<rect width="400" height="260" fill="#f0ece4"/>
-<g fill="#8b4a5c" opacity=".85">
-<rect x="40" y="80" width="320" height="160" opacity=".12"/>
-<circle cx="200" cy="130" r="48" opacity=".22"/>
-<rect x="150" y="150" width="100" height="60" opacity=".3"/>
-<path d="M60 220 L120 160 L180 200 L240 140 L300 190 L340 220 Z" opacity=".2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Phillips Collection">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a2b3d"/><stop offset="1" stop-color="#2a4a6a"/></linearGradient></defs>
+<rect width="400" height="260" fill="url(#g)"/>
+<g>
+<rect x="90" y="110" width="220" height="70" fill="#ffffff" opacity=".9"/>
+<polygon points="80,110 320,110 200,65" fill="#4a3a7a" opacity=".85"/>
+<g fill="#ffffff" opacity=".7">
+<rect x="130" y="80" width="8" height="30"/><rect x="170" y="70" width="8" height="40"/><rect x="214" y="70" width="8" height="40"/><rect x="258" y="80" width="8" height="30"/>
 </g>
-<g font-family="Inter, system-ui, sans-serif" fill="#8b4a5c">
-<text x="200" y="36" text-anchor="middle" font-size="13" font-weight="600" opacity=".85">Phillips Collection — Renoir painting</text>
+<g fill="rgba(0,0,0,.25)">
+<rect x="108" y="128" width="16" height="36"/>
+<rect x="138" y="128" width="16" height="36"/>
+<rect x="190" y="128" width="20" height="46"/>
+<rect x="244" y="128" width="16" height="36"/>
+<rect x="274" y="128" width="16" height="36"/>
 </g>
-<rect x="340" y="12" width="42" height="18" fill="#8b4a5c" opacity=".92" rx="2"/>
-<text x="361" y="25" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#f0ece4">DC</text>
+</g>
+<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.42)"/>
+<text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Phillips Collection</text>
+<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">1600 21st St NW · first modern art</text>
+<rect x="340" y="18" width="42" height="18" rx="4" fill="rgba(255,255,255,.22)"/>
+<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">DR</text>
 </svg>

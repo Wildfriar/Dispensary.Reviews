@@ -1,10 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Encanto · Melrose">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#026873"/><stop offset="1" stop-color="#01535c"/></linearGradient></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Encanto Park">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b4a1a"/><stop offset="1" stop-color="#c57b3a"/></linearGradient></defs>
 <rect width="400" height="260" fill="url(#g)"/>
-<g transform="translate(135,55)" fill="#fff" opacity=".9"><rect x="15" y="40" width="30" height="55"/><rect x="50" y="35" width="30" height="60"/><rect x="85" y="40" width="30" height="55"/><rect x="120" y="35" width="30" height="60"/><path d="M15 40 L30 25 L45 40 Z" fill="#b02a30"/><path d="M50 35 L65 20 L80 35 Z" fill="#b02a30"/><path d="M85 40 L100 25 L115 40 Z" fill="#b02a30"/><path d="M120 35 L135 20 L150 35 Z" fill="#b02a30"/><g fill="#1a1300" opacity=".3"><rect x="22" y="55" width="10" height="20"/><rect x="58" y="50" width="10" height="20"/><rect x="92" y="55" width="10" height="20"/><rect x="128" y="50" width="10" height="20"/></g></g>
-<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.35)"/>
-<text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Encanto · Melrose</text>
-<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">Historic residential</text>
+<g>
+<rect x="0" y="130" width="400" height="55" fill="#2a5a7a" opacity=".55"/>
+<ellipse cx="200" cy="130" rx="100" ry="12" fill="#5a8a3a" opacity=".85"/>
+<g fill="#2a5a2a" opacity=".75"><circle cx="140" cy="118" r="10"/><circle cx="170" cy="115" r="12"/><circle cx="210" cy="120" r="11"/><circle cx="250" cy="115" r="10"/></g>
+<circle cx="330" cy="65" r="18" fill="#ffd060" opacity=".82"/>
+</g>
+<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.42)"/>
+<text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Encanto Park</text>
+<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">N 15th Ave · 1935</text>
 <rect x="340" y="18" width="42" height="18" rx="4" fill="rgba(255,255,255,.22)"/>
-<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">PHX</text>
+<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">DR</text>
 </svg>
