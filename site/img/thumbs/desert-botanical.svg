@@ -1,10 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Desert Botanical Garden">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#023E73"/><stop offset="1" stop-color="#011C37"/></linearGradient></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Desert Botanical">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b4a1a"/><stop offset="1" stop-color="#c57b3a"/></linearGradient></defs>
 <rect width="400" height="260" fill="url(#g)"/>
-<g transform="translate(135,40)" fill="#fff" opacity=".9"><g transform="translate(40,20)" fill="#8fc48a"><path d="M5 60 L5 20 M-5 30 L5 20 L15 30 M-10 45 L5 35 L20 45 M-15 60 L5 50 L25 60" stroke="#8fc48a" stroke-width="4" fill="none"/></g><g transform="translate(90,25)" fill="#8fc48a"><path d="M10 60 L10 15 M0 25 L10 15 L20 25" stroke="#8fc48a" stroke-width="4" fill="none"/></g><path d="M0 95 L160 95 L160 115 L0 115 Z" fill="#a87a3c" opacity=".55"/></g>
-<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.35)"/>
-<text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Desert Botanical Garden</text>
-<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">1201 N Galvin · 1939</text>
+<g>
+<path d="M0 180 L400 180 L400 200 L0 200 Z" fill="#c67a3a" opacity=".5"/>
+<path d="M100 180 L100 100 Q 85 100 85 120 L85 140 L92 140 L92 110 Q 95 95 95 180 Z M105 180 L105 115 Q 118 115 118 135 L118 155 L111 155 L111 125 Q 108 110 108 180 Z" fill="#2a5a2a" opacity=".85"/><path d="M200 180 L200 100 Q 185 100 185 120 L185 140 L192 140 L192 110 Q 195 95 195 180 Z M205 180 L205 115 Q 218 115 218 135 L218 155 L211 155 L211 125 Q 208 110 208 180 Z" fill="#2a5a2a" opacity=".85"/><path d="M300 180 L300 100 Q 285 100 285 120 L285 140 L292 140 L292 110 Q 295 95 295 180 Z M305 180 L305 115 Q 318 115 318 135 L318 155 L311 155 L311 125 Q 308 110 308 180 Z" fill="#2a5a2a" opacity=".85"/>
+<circle cx="340" cy="60" r="22" fill="#ffd060" opacity=".82"/>
+</g>
+<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.42)"/>
+<text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Desert Botanical</text>
+<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">1201 N Galvin Pkwy</text>
 <rect x="340" y="18" width="42" height="18" rx="4" fill="rgba(255,255,255,.22)"/>
-<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">PHX</text>
+<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">DR</text>
 </svg>

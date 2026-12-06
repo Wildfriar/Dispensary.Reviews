@@ -1,10 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Guardian Building">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#026873"/><stop offset="1" stop-color="#01535c"/></linearGradient></defs>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#023E73"/><stop offset="1" stop-color="#0a4a7a"/></linearGradient></defs>
 <rect width="400" height="260" fill="url(#g)"/>
-<g transform="translate(135,15)" fill="#fff" opacity=".9"><rect x="55" y="5" width="30" height="110" rx="2"/><rect x="40" y="25" width="60" height="90"/><rect x="30" y="50" width="80" height="65"/><rect x="20" y="80" width="100" height="35"/><g fill="#FFBE0B" opacity=".8"><rect x="35" y="65" width="60" height="4"/><rect x="25" y="95" width="80" height="4"/></g><g fill="#1a1300" opacity=".3"><rect x="43" y="33" width="8" height="12"/><rect x="60" y="30" width="8" height="15"/><rect x="77" y="33" width="8" height="12"/></g></g>
-<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.35)"/>
+<g fill="#ffffff" opacity=".88">
+<rect x="150" y="50" width="100" height="140"/>
+<g fill="rgba(0,0,0,.35)">
+<rect x="160" y="60" width="12" height="18"/><rect x="178" y="60" width="12" height="18"/><rect x="196" y="60" width="12" height="18"/><rect x="214" y="60" width="12" height="18"/><rect x="232" y="60" width="12" height="18"/>
+<rect x="160" y="86" width="12" height="18"/><rect x="178" y="86" width="12" height="18"/><rect x="196" y="86" width="12" height="18"/><rect x="214" y="86" width="12" height="18"/><rect x="232" y="86" width="12" height="18"/>
+<rect x="160" y="112" width="12" height="18"/><rect x="178" y="112" width="12" height="18"/><rect x="196" y="112" width="12" height="18"/><rect x="214" y="112" width="12" height="18"/><rect x="232" y="112" width="12" height="18"/>
+<rect x="160" y="138" width="12" height="18"/><rect x="178" y="138" width="12" height="18"/><rect x="196" y="138" width="12" height="18"/><rect x="214" y="138" width="12" height="18"/><rect x="232" y="138" width="12" height="18"/>
+</g>
+<rect x="190" y="35" width="20" height="15"/>
+<polygon points="188,35 212,35 200,20"/>
+</g>
+<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.42)"/>
 <text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Guardian Building</text>
-<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">500 Griswold · 1929</text>
+<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">500 Griswold · Art Deco</text>
 <rect x="340" y="18" width="42" height="18" rx="4" fill="rgba(255,255,255,.22)"/>
-<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">DET</text>
+<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">DR</text>
 </svg>

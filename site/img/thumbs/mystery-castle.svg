@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mystery Castle">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b4a1a"/><stop offset="1" stop-color="#c57b3a"/></linearGradient></defs>
+<rect width="400" height="260" fill="url(#g)"/>
+<g fill="#8b4a1a" opacity=".85">
+<rect x="130" y="100" width="140" height="80"/>
+<rect x="100" y="120" width="40" height="60"/>
+<rect x="260" y="130" width="35" height="50"/>
+<rect x="180" y="70" width="40" height="40"/>
+<polygon points="128,100 202,65 272,100"/>
+<g fill="rgba(0,0,0,.4)">
+<rect x="145" y="120" width="14" height="20"/>
+<rect x="175" y="120" width="14" height="20"/>
+<rect x="215" y="120" width="14" height="20"/>
+<rect x="245" y="120" width="14" height="20"/>
+<rect x="188" y="145" width="24" height="35"/>
+</g>
+</g>
+<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.42)"/>
+<text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Mystery Castle</text>
+<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">800 E Mineral · Boyce Gulley</text>
+<rect x="340" y="18" width="42" height="18" rx="4" fill="rgba(255,255,255,.22)"/>
+<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">DR</text>
+</svg>
