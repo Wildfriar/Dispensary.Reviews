@@ -44,6 +44,10 @@
 :root{color-scheme:light;--ink:#333121;--teal:#026873;--teal2:#196774;--navy:#023E73;--gold:#FFBE0B;--gray7:#374151;--line:#e5e7eb;--font-sans:'Inter',system-ui,sans-serif;--cal:'Inter',system-ui,sans-serif;--sora:'Inter',system-ui,sans-serif;--inter:'Inter',system-ui,sans-serif;--radius-sm:6px;--radius-md:10px;--radius-lg:16px;--radius-xl:22px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--shadow-1:0 1px 2px rgba(0,0,0,.06);--shadow-2:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--shadow-3:0 10px 30px rgba(0,0,0,.12);--dur-fast:.15s;--dur-md:.2s;--dur-slow:.4s;--ease-out:cubic-bezier(.16,1,.3,1);--focus-ring:2px solid #FFBE0B;--focus-offset:2px}
 :focus:not(:focus-visible){outline:none}
 :focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset);border-radius:4px}
+/* Brand eyebrow: single knob set — change these to restyle the "Dispensary.Reviews" lockup above the hero H1. */
+:root{--eyebrow-size:200px;--eyebrow-weight:800;--eyebrow-family:var(--font-sans);--eyebrow-color:var(--ink);--eyebrow-tracking:-.02em;--eyebrow-case:none;--eyebrow-mb:20px;--eyebrow-lh:1.05}
+@media(max-width:760px){:root{--eyebrow-size:40px;--eyebrow-mb:14px}}
+@media(max-width:420px){:root{--eyebrow-size:32px;--eyebrow-mb:10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:96px}@media(max-width:760px){html{scroll-padding-top:76px}}
@@ -75,7 +79,8 @@ nav.main{display:flex;align-items:center;gap:2px;margin-left:10px}
 .burger{display:none;margin-left:auto;width:44px;height:44px;align-items:center;justify-content:center}
 /* hero */
 .hero{padding:62px 0 56px;text-align:center}
-.brand-eyebrow{font:900 clamp(40px,14vw,360px)/.95 var(--font-sans);color:var(--ink);margin:0 auto 36px;max-width:100%;letter-spacing:-.035em;text-shadow:0 3px 0 rgba(0,0,0,.05);word-break:break-word;overflow-wrap:anywhere}.hero h1{font:600 clamp(46px,5.6vw,80px)/1 var(--cal);color:var(--ink);margin:0 auto 24px;max-width:1010px;text-wrap:balance}
+.brand-eyebrow{font-family:var(--eyebrow-family);font-size:var(--eyebrow-size);font-weight:var(--eyebrow-weight);line-height:var(--eyebrow-lh);letter-spacing:var(--eyebrow-tracking);text-transform:var(--eyebrow-case);color:var(--eyebrow-color);margin:0 auto var(--eyebrow-mb);max-width:100%;text-align:center;word-break:break-word;overflow-wrap:anywhere}
+.hero h1{font:600 clamp(46px,5.6vw,80px)/1 var(--cal);color:var(--ink);margin:0 auto 24px;max-width:1010px;text-wrap:balance}
 .hero p{font:500 clamp(16px,1.4vw,19px)/1.5 var(--ink);color:#4a4a3e;margin:0 auto 30px;max-width:720px;text-wrap:balance}
 .fbox{max-width:1100px;margin:0 auto;background:#fff;border-radius:22px;box-shadow:1.1px 6.6px 16.5px rgba(186,186,186,.5);padding:40px 44px;display:flex;gap:12px;justify-content:center}
 .sel{position:relative;flex:1;max-width:362px}
@@ -300,9 +305,9 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 0}
  /* Featured row keeps horizontal single-row scroll, one tile per screen */
  .row[data-ft]{grid-auto-columns:100%;gap:12px;padding:0}
  .carr{display:none}
- .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dtop{flex-direction:column;align-items:flex-start}.dhero{aspect-ratio:1.6}.chatb .lb{display:none}.shead h2{font-size:22px;line-height:30px}.dtop h1{font-size:26px}.qopts{grid-template-columns:1fr}.sbar .dact span{display:none}.brand-eyebrow{font-size:clamp(40px,12vw,96px);font-weight:900;letter-spacing:-.025em;margin-bottom:18px;line-height:.95}.hero h1{font-size:38px;line-height:1.08}.hero p{font-size:15px}.tile.rtile{aspect-ratio:1.2}.tile.rtile .rc{padding:12px 12px}.tile.rtile h3{font-size:15px;line-height:1.1}.tile.rtile small{font-size:11px;max-width:none}.tile.rtile .arr{font-size:11px}.tile h3{font-size:14px;margin-top:8px}.tile small{font-size:11px}
+ .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dtop{flex-direction:column;align-items:flex-start}.dhero{aspect-ratio:1.6}.chatb .lb{display:none}.shead h2{font-size:22px;line-height:30px}.dtop h1{font-size:26px}.qopts{grid-template-columns:1fr}.sbar .dact span{display:none}.hero h1{font-size:38px;line-height:1.08}.hero p{font-size:15px}.tile.rtile{aspect-ratio:1.2}.tile.rtile .rc{padding:12px 12px}.tile.rtile h3{font-size:15px;line-height:1.1}.tile.rtile small{font-size:11px;max-width:none}.tile.rtile .arr{font-size:11px}.tile h3{font-size:14px;margin-top:8px}.tile small{font-size:11px}
 }
-@media(max-width:420px){.brand-eyebrow{font-size:clamp(34px,11vw,56px);font-weight:900;line-height:.95;letter-spacing:-.02em;margin-bottom:14px}.hero h1{font-size:30px}.hero{padding:28px 0 32px}.fbox{padding:16px}.wrap{padding:0 14px}}
+@media(max-width:420px){.hero h1{font-size:30px}.hero{padding:28px 0 32px}.fbox{padding:16px}.wrap{padding:0 14px}}
 html,body{overflow-x:hidden}
 .mnav{display:none;position:fixed;inset:82px 0 0;background:#fff;z-index:49;padding:20px;overflow:auto}
 .mnav.on{display:block}
@@ -603,7 +608,7 @@ function updateSeo(h){const m=h.match(/^d-(.+)$/);if(m&&byId[m[1]]){const l=byId
 function home(){let sel=D.listings.filter(l=>l.prem);
  if(sel.length<3){const ids=new Set(sel.map(l=>l.id));const fillers=D.listings.filter(l=>!ids.has(l.id)&&(l.sel||l.img||l.n));fillers.sort((a,b)=>(b.sel|0)-(a.sel|0)||(b.img?1:0)-(a.img?1:0));sel=sel.concat(fillers.slice(0,3-sel.length));}
  const stateOpts=D.states.map(s=>`<option value="${s.c}">${esc(s.n)}</option>`).join('');
- return `<div class="wrap"><section class="hero"><p class="brand-eyebrow">Dispensary.Reviews</p><h1>Your Map to the Best Dispensaries.</h1><p>Discover dispensaries near you or wherever you travel. Read reviews, compare menus and prices, find local deals, and explore exclusive city guides and curated cannabis trails.</p>
+ return `<div class="wrap"><section class="hero"><h1>Your Map to the Best Dispensaries.</h1><p>Discover dispensaries near you or wherever you travel. Read reviews, compare menus and prices, find local deals, and explore exclusive city guides and curated cannabis trails.</p>
  <form class="fbox" id="hf"><label class="sel"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h7"/></svg><select id="hft" aria-label="Dispensary type"><option value="" disabled selected>Select Dispensary Type</option><option value="rec">Recreational</option><option value="med">Medical</option><option value="hemp">Hemp &amp; CBD</option><option value="all">All</option></select><svg class="ch" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></label>
  <label class="sel"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><select id="hfs" aria-label="Location"><option value="">Select Desired Location</option>${stateOpts}</select><svg class="ch" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></label>
  <button class="btn-gold off" id="hfb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Browse</button></form></section>
