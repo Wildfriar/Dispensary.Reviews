@@ -93,7 +93,7 @@ function render(city, state, listings, totalInState) {
   const catCounts = Object.fromEntries(cats.map(c => [c, listings.filter(l => l.cats.includes(c)).length]));
   const stateLegal = state.st;
   const reg = REGULATORS[state.c] || { n: `${state.n} state cannabis agency`, u: '/' };
-  const canonical = `https://www.dispensary.reviews/city/${slug(state.n)}/${slug(city)}/`;
+  const canonical = `https://dispensary.reviews/city/${slug(state.n)}/${slug(city)}/`;
 
   const shopsJson = JSON.stringify(listings.map(l => ({
     id: l.id,
@@ -133,15 +133,15 @@ ${JSON.stringify({
   url: canonical,
   publisher: { '@type': 'Organization', name: 'Dispensary.Reviews' },
   about: { '@type': 'City', name: city, containedInPlace: { '@type': 'State', name: state.n } },
-  mainEntity: { '@type': 'ItemList', numberOfItems: count, itemListElement: listings.map((l, i) => ({ '@type': 'ListItem', position: i + 1, name: l.n, url: `https://www.dispensary.reviews/dispensary/${l.slug || l.id}/` })) },
+  mainEntity: { '@type': 'ItemList', numberOfItems: count, itemListElement: listings.map((l, i) => ({ '@type': 'ListItem', position: i + 1, name: l.n, url: `https://dispensary.reviews/dispensary/${l.slug || l.id}/` })) },
 })}
 </script>
 <script type="application/ld+json">
 ${JSON.stringify({
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.dispensary.reviews/' },
-    { '@type': 'ListItem', position: 2, name: state.n, item: `https://www.dispensary.reviews/state/${state.c.toLowerCase()}/` },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://dispensary.reviews/' },
+    { '@type': 'ListItem', position: 2, name: state.n, item: `https://dispensary.reviews/state/${state.c.toLowerCase()}/` },
     { '@type': 'ListItem', position: 3, name: city, item: canonical },
   ],
 })}

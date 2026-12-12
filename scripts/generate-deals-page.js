@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SITE = 'https://www.dispensary.reviews';
+const SITE = 'https://dispensary.reviews';
 
 const CSS = `:root{--ink:#333121;--teal:#026873;--navy:#023E73;--gold:#FFBE0B;--gray7:#374151;--line:#e5e7eb}*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}a{color:var(--teal)}.top{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;z-index:10}.logo{display:flex;align-items:center;gap:10px;font:700 20px Inter;color:var(--ink);text-decoration:none}.logo svg{width:32px;height:32px}.logo small{display:block;font:500 9.5px Inter;letter-spacing:.53em;color:var(--gray7)}.nav{display:flex;gap:22px;font:500 14px Inter}.nav a{color:var(--ink);text-decoration:none}.wrap{max-width:1140px;margin:0 auto;padding:0 24px}.breadcrumb{font-size:13px;color:var(--gray7);margin:28px 0 14px}.kick{font:600 12px Inter;color:var(--teal);letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}h1{font:800 clamp(34px,4.4vw,52px)/1.05 Inter;margin:0 0 10px;letter-spacing:-.02em}.lede{font:500 17px/1.55 Inter;color:var(--gray7);margin:0 0 32px;max-width:720px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.chip{background:#fff;border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font:600 12px Inter}.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}

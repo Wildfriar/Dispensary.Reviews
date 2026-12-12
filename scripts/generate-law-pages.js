@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SITE = 'https://www.dispensary.reviews';
+const SITE = 'https://dispensary.reviews';
 
 // Per-state possession + consumption + tourist facts, where state law is reasonably stable.
 // Rec: adult-use legal; Med: medical only; Hemp: hemp/CBD only.

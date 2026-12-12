@@ -15,7 +15,7 @@
 //        Premium monthly  $29.99 / mo
 //        Premium yearly   $250   / yr
 //   2. In your processor's dashboard, set the success/return URL to:
-//        https://www.dispensary.reviews/#checkout-done
+//        https://dispensary.reviews/#checkout-done
 //   3. Paste the four URLs into `links` below.
 //   4. Set `provider` to the name you want shown to the buyer on the
 //      handoff screen (e.g. 'Stripe', 'Aeropay').

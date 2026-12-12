@@ -6,7 +6,7 @@ const vm = require('vm');
 const root = path.join(__dirname, '..');
 const src = path.join(root, 'site');
 const out = path.join(root, 'dist');
-const SITE = 'https://www.dispensary.reviews';
+const SITE = 'https://dispensary.reviews';
 
 // Before cloning the site into dist, re-run the POS menu-slug matchers so
 // source-data/{dutchie,jane}-resolved.json are current for generate-data.js to pick up.
@@ -87,7 +87,6 @@ fs.writeFileSync(path.join(out, 'robots.txt'),
 User-agent: *
 Allow: /
 Disallow: /checkout
-Crawl-delay: 1
 
 # Search engines
 User-agent: Googlebot
@@ -113,6 +112,9 @@ User-agent: ClaudeBot
 Allow: /
 
 User-agent: Claude-Web
+Allow: /
+
+User-agent: Claude-SearchBot
 Allow: /
 
 User-agent: anthropic-ai
@@ -152,20 +154,12 @@ User-agent: YouBot
 Allow: /
 
 Sitemap: ${SITE}/sitemap.xml
-Host: www.dispensary.reviews
 `);
 
 // sitemap.xml — the root, every state explore page, every Select listing.
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
   { loc: SITE + '/', prio: '1.0', freq: 'daily' },
-  { loc: SITE + '/#explore', prio: '0.9', freq: 'daily' },
-  { loc: SITE + '/#quiz', prio: '0.7', freq: 'monthly' },
-  { loc: SITE + '/#state-laws', prio: '0.8', freq: 'weekly' },
-  { loc: SITE + '/#how-it-works', prio: '0.6', freq: 'monthly' },
-  { loc: SITE + '/#faqs', prio: '0.7', freq: 'monthly' },
-  { loc: SITE + '/#about', prio: '0.5', freq: 'yearly' },
-  { loc: SITE + '/#for-dispensaries', prio: '0.6', freq: 'monthly' },
   { loc: SITE + '/legal/terms/', prio: '0.3', freq: 'yearly' },
   { loc: SITE + '/legal/privacy/', prio: '0.3', freq: 'yearly' },
   // Pretty URLs for every state — served by the pre-rendered pages
@@ -200,14 +194,8 @@ Dispensary.Reviews lists only dispensaries licensed by state regulators. For eve
 ## Directory
 
 - [Home — find dispensaries by state and type](${SITE}/)
-- [Explore all dispensaries on an interactive map](${SITE}/#explore)
-- [Explore by state](${SITE}/#state-laws)
-- [Dispensary Match Quiz](${SITE}/#quiz)
-- [Cannabis laws by state](${SITE}/#state-laws)
-- [How Dispensary.Reviews works](${SITE}/#how-it-works)
-- [Frequently asked questions](${SITE}/#faqs)
-- [About Dispensary.Reviews](${SITE}/#about)
-- [Plans & pricing for dispensaries](${SITE}/#for-dispensaries)
+- [Browse dispensaries by city](${SITE}/city/)
+- [Cannabis laws by state](${SITE}/laws/)
 
 ## State pages
 

@@ -8,7 +8,7 @@ const vm = require('vm');
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-const SITE = 'https://www.dispensary.reviews';
+const SITE = 'https://dispensary.reviews';
 const TYPES = { rec: 'Recreational', med: 'Medical', hemp: 'Hemp & CBD' };
 const STATE_SLUG = {
   CO: 'colorado', MA: 'massachusetts', IL: 'illinois', OR: 'oregon',
