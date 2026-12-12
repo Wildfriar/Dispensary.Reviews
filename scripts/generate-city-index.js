@@ -81,11 +81,11 @@ function render(states, totalCities, totalResearched) {
 <title>All Cities — Dispensary.Reviews</title>
 <meta name="description" content="Every U.S. city with a licensed dispensary listing in the Dispensary.Reviews directory — ${totalCities} cities across all 50 states, with ${totalResearched} hand-researched City Edition guides.">
 <meta name="theme-color" content="#026873">
-<link rel="canonical" href="https://www.dispensary.reviews/city/">
+<link rel="canonical" href="https://dispensary.reviews/city/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="All Cities — Dispensary.Reviews">
 <meta property="og:description" content="Every U.S. city with a licensed dispensary listing — ${totalCities} cities, ${totalResearched} full City Edition guides.">
-<meta property="og:url" content="https://www.dispensary.reviews/city/">
+<meta property="og:url" content="https://dispensary.reviews/city/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23026873'/%3E%3Cpath d='M16 7l2.4 4.9 5.4.8-3.9 3.8.9 5.4L16 19.4l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z' fill='%23FFBE0B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">

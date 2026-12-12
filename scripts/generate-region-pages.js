@@ -253,8 +253,8 @@ function render(outDir, D) {
     }).join('');
     const hubHtml = HEAD(`${flowLabel} by Region | Dispensary.Reviews`,
       `Browse ${flowLabel.toLowerCase()} by U.S. region, then by state, then by city.`,
-      `https://www.dispensary.reviews/${flow}/`,
-      [{name:'Home',url:'https://www.dispensary.reviews/'},{name:flowLabel,url:`https://www.dispensary.reviews/${flow}/`}]) +
+      `https://dispensary.reviews/${flow}/`,
+      [{name:'Home',url:'https://dispensary.reviews/'},{name:flowLabel,url:`https://dispensary.reviews/${flow}/`}]) +
       `<div class="wrap"><p class="breadcrumb"><a href="/">Home</a> &rsaquo; ${flowLabel}</p>
       <p class="kick">Explore by Region</p><h1>${flowLabel}</h1>
       <p class="lede">Choose a U.S. region, then drill into a state and a city.</p>
@@ -283,8 +283,8 @@ function render(outDir, D) {
       }).join('');
       const regionHtml = HEAD(`${r.name} ${flowLabel} | Dispensary.Reviews`,
         `${r.name} ${flowLabel.toLowerCase()} by state. ${r.tagline}`,
-        `https://www.dispensary.reviews/${flow}/${rSlug}/`,
-        [{name:'Home',url:'https://www.dispensary.reviews/'},{name:flowLabel,url:`https://www.dispensary.reviews/${flow}/`},{name:r.name,url:`https://www.dispensary.reviews/${flow}/${rSlug}/`}]) +
+        `https://dispensary.reviews/${flow}/${rSlug}/`,
+        [{name:'Home',url:'https://dispensary.reviews/'},{name:flowLabel,url:`https://dispensary.reviews/${flow}/`},{name:r.name,url:`https://dispensary.reviews/${flow}/${rSlug}/`}]) +
         `<div class="wrap"><p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/${flow}/">${flowLabel}</a> &rsaquo; ${r.name}</p>
         <p class="kick">Choose a State</p><h1>${r.name} &mdash; ${flowLabel}</h1>
         <p class="lede">${r.tagline}</p>
@@ -323,8 +323,8 @@ function render(outDir, D) {
         }).join('') || `<p style="color:var(--gray7)">No cities tracked yet in ${name}. Check back soon.</p>`;
         const stateHtml = HEAD(`${name} ${flowLabel} | Dispensary.Reviews`,
           `${name} ${flowLabel.toLowerCase()} by city. ${haveList.length>0?`${haveList.length} available today.`:'More coming soon.'}`,
-          `https://www.dispensary.reviews/${flow}/${rSlug}/${code.toLowerCase()}/`,
-          [{name:'Home',url:'https://www.dispensary.reviews/'},{name:flowLabel,url:`https://www.dispensary.reviews/${flow}/`},{name:r.name,url:`https://www.dispensary.reviews/${flow}/${rSlug}/`},{name:name,url:`https://www.dispensary.reviews/${flow}/${rSlug}/${code.toLowerCase()}/`}]) +
+          `https://dispensary.reviews/${flow}/${rSlug}/${code.toLowerCase()}/`,
+          [{name:'Home',url:'https://dispensary.reviews/'},{name:flowLabel,url:`https://dispensary.reviews/${flow}/`},{name:r.name,url:`https://dispensary.reviews/${flow}/${rSlug}/`},{name:name,url:`https://dispensary.reviews/${flow}/${rSlug}/${code.toLowerCase()}/`}]) +
           `<div class="wrap"><p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/${flow}/">${flowLabel}</a> &rsaquo; <a href="/${flow}/${rSlug}/">${r.name}</a> &rsaquo; ${name}</p>
           <p class="kick">${name}</p><h1>${name} ${flow==='guides'?'City Guidebooks':'Cannabis Trails'}</h1>
           <p class="lede">${haveList.length>0?`${haveList.length} published ${flow==='guides'?'guide':'trail'}${haveList.length>1?'s':''}, plus upcoming editions.`:'Upcoming editions in development.'}</p>

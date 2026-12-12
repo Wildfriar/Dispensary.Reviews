@@ -2,7 +2,7 @@
 // listings don't trigger Google's Helpful Content System sitewide penalty.
 // Imported by scripts/prerender.js and called once per listing.
 
-const SITE = 'https://www.dispensary.reviews';
+const SITE = 'https://dispensary.reviews';
 
 // Per-state cannabis tax rates (combined state excise + sales, rounded, 2026/2027).
 // Where a state has no adult-use market, we quote the hemp/CBD sales-tax rate instead.

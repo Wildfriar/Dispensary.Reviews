@@ -35,7 +35,7 @@ Checkout now hands off to a hosted payment page. Steps:
        Premium monthly  $29.99 / mo
        Premium yearly   $250   / yr
   3. Point the processor's success/return URL to
-       https://www.dispensary.reviews/#checkout-done
+       https://dispensary.reviews/#checkout-done
   4. Paste the four URLs into site/payment-config.js and set `provider`.
   5. Deploy. The in-page test card form hides automatically and the
      checkout button becomes "Continue to <Provider> — $X".

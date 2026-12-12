@@ -9,7 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SITE = 'https://www.dispensary.reviews';
+const SITE = 'https://dispensary.reviews';
 const TYPES = { rec: 'Recreational', med: 'Medical', hemp: 'Hemp & CBD' };
 const LEGAL = {
   rec: 'Recreational (adult-use) and medical sales legal',

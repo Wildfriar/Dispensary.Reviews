@@ -79,7 +79,7 @@ function render(city, listings, stateMeta) {
     hood: '', // populated client-side by address keyword matching
   })));
 
-  const canonical = `https://www.dispensary.reviews/city/${slug(stateMeta.n)}/${city.slug}/`;
+  const canonical = `https://dispensary.reviews/city/${slug(stateMeta.n)}/${city.slug}/`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -112,7 +112,7 @@ ${JSON.stringify({
   datePublished: '2026-12-03',
   dateModified: '2026-12-03',
   author: { '@type': 'Organization', name: 'Dispensary.Reviews' },
-  publisher: { '@type': 'Organization', name: 'Dispensary.Reviews', logo: { '@type': 'ImageObject', url: 'https://www.dispensary.reviews/img/u_owner.jpg' } },
+  publisher: { '@type': 'Organization', name: 'Dispensary.Reviews', logo: { '@type': 'ImageObject', url: 'https://dispensary.reviews/img/u_owner.jpg' } },
   mainEntityOfPage: canonical,
   image: heroImage(city.state),
   about: { '@type': 'City', name: city.city, containedInPlace: { '@type': 'State', name: stateMeta.n } },
@@ -123,8 +123,8 @@ ${JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.dispensary.reviews/' },
-    { '@type': 'ListItem', position: 2, name: stateMeta.n, item: `https://www.dispensary.reviews/state/${city.state.toLowerCase()}/` },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://dispensary.reviews/' },
+    { '@type': 'ListItem', position: 2, name: stateMeta.n, item: `https://dispensary.reviews/state/${city.state.toLowerCase()}/` },
     { '@type': 'ListItem', position: 3, name: city.city, item: canonical },
   ],
 })}

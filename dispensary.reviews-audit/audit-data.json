@@ -1,0 +1,155 @@
+{
+  "summary": {
+    "health_score": 40,
+    "business_type": "National cannabis dispensary directory (YMYL, US)",
+    "top_findings": [
+      "www.dispensary.reviews TLS certificate SAN does not cover www; every canonical, og:url, hreflang, sitemap loc and robots Sitemap/Host line points at the broken host.",
+      "Trailing-slash conflict: vercel.json trailingSlash:false but all 4,000 sitemap URLs use trailing slashes, so every one 308-redirects before it can be indexed.",
+      "Hash-routed SPA shell: raw HTML has 124 words plus a Loading placeholder; Perplexity/OAI-SearchBot/Bytespider see nothing.",
+      "YMYL trust gap: no named editor, no publisher entity, no sources on legal statements including an uncited 'federal hemp rules change on December 11, 2026'.",
+      "Per-listing JSON-LD uses fragment @id/url (#d-id) tied to hash routes; Google ignores fragments."
+    ],
+    "quick_wins": [
+      "Add www to the Vercel cert or 301 www to apex and rewrite canonical/sitemap/hreflang (1h).",
+      "Align trailingSlash setting with sitemap format (30m).",
+      "Drop hash-fragment URLs from the sitemap (15m).",
+      "Fix llms.txt empty H2 at line 5 (1h).",
+      "Fix invalid SearchAction target (#search?q=) to a real /search?q= URL or remove it (15m)."
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 38,
+      "what_works": [
+        "Apex serves over HTTPS with HSTS; http redirects with 308.",
+        "Sitemap is valid XML; llms.txt returns 200.",
+        "Viewport meta present; mobile burger nav.",
+        "Meta robots index,follow; sample state and dispensary pages have unique titles and self-canonicals."
+      ],
+      "findings": [
+        {"title": "Broken www TLS certificate", "severity": "Critical", "description": "www.dispensary.reviews fails CERTIFICATE_VERIFY_FAILED (hostname mismatch); the SAN covers only the apex. All canonicals, og:url, hreflang, sitemap <loc> and robots Sitemap/Host point at www.", "recommendation": "Add www to the Vercel cert, or redirect www to apex with a valid cert and rewrite every host reference."},
+        {"title": "Trailing-slash conflict with sitemap", "severity": "Critical", "description": "vercel.json sets trailingSlash:false but the 4,000 sitemap URLs and canonicals use trailing slashes.", "recommendation": "Align one side: either flip vercel.json to trailingSlash:true, or rewrite the sitemap."},
+        {"title": "Hash URLs in the sitemap", "severity": "High", "description": "Sitemap lists 8 fragment URLs (#explore, #quiz, #state-laws, etc).", "recommendation": "Remove fragments; replace with their static URLs."},
+        {"title": "SPA shell for primary routes", "severity": "High", "description": "Homepage ships 137KB of shell + hash router; primary content hydrates client-side.", "recommendation": "Prerender or SSR state, city and dispensary routes."},
+        {"title": "Soft-404 risk", "severity": "High", "description": "Unknown URLs return a 404 status but render the full homepage body.", "recommendation": "Serve a bare noindex 404 body."},
+        {"title": "Security headers missing", "severity": "High", "description": "Only HSTS present (no includeSubDomains/preload). No CSP, XFO, XCTO, Referrer-Policy, Permissions-Policy. HTML served with Access-Control-Allow-Origin: *.", "recommendation": "Add a nonce-based CSP for inline scripts plus XCTO, Referrer-Policy, Permissions-Policy; upgrade HSTS; drop the wildcard CORS header on HTML."},
+        {"title": "robots.txt carries non-standard directives", "severity": "Medium", "description": "Crawl-delay is ignored by Google; Host: line is non-standard.", "recommendation": "Remove both; keep the AI allow-list."},
+        {"title": "Render-blocking fonts and runtime geolocation", "severity": "Medium", "description": "Google Fonts render-blocking; ipapi.co geolocation on load; HTML Cache-Control: max-age=0.", "recommendation": "Preconnect + font-display:swap; defer the ipapi call; raise HTML max-age with s-maxage + stale-while-revalidate behind the Vercel edge."}
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 42,
+      "what_works": [
+        "Readability grade 7-9.",
+        "Clear information architecture (states, cities, dispensaries, legal, how-it-works, FAQs).",
+        "robots.txt broadly welcomes AI citation crawlers."
+      ],
+      "findings": [
+        {"title": "YMYL trust gap", "severity": "High", "description": "No named author or editor, no credentials, no publisher entity, no corrections policy, no sources on legal claims.", "recommendation": "Publish an editorial-policy page, name the editor with credentials, add Organization address and ImageObject logo."},
+        {"title": "Uncited federal claim", "severity": "High", "description": "State-laws page asserts 'federal hemp rules change on December 11, 2026' without a source.", "recommendation": "Cite or remove; add datePublished/dateModified."},
+        {"title": "Thin About, FAQ, How-It-Works", "severity": "High", "description": "About ~70 words, FAQs ~120, How-It-Works ~230; state-laws table has no narrative.", "recommendation": "Rewrite with publisher identity, methodology, licensing sources."},
+        {"title": "Formulaic listing descriptions at scale", "severity": "Medium", "description": "listingLd() emits a fixed-shape description for every dispensary; 2,681 near-duplicates.", "recommendation": "Replace premium listings with hand-written copy; keep the template only as a fallback for unclaimed listings."},
+        {"title": "Promised content missing", "severity": "Medium", "description": "Hero promises 'exclusive city guides and curated cannabis trails' with no corresponding pages.", "recommendation": "Build the guides and trails, or remove the promise."}
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 45,
+      "what_works": [
+        "Homepage @graph has Organization, WebSite with SearchAction, WebPage, FAQPage.",
+        "JS injects ItemList (#ldfeat) and Store per listing (#ldpage).",
+        "URLs are absolute, @context uses https, no deprecated types."
+      ],
+      "findings": [
+        {"title": "Fragment @id and url on per-listing schema", "severity": "Critical", "description": "Store @id/url use hash routes (#d-id, #explore-xx); Google ignores fragment identifiers.", "recommendation": "Use absolute static URLs once /dispensary/{slug}/ is prerendered."},
+        {"title": "Invalid SearchAction target", "severity": "High", "description": "Target is #search?q=, a fragment.", "recommendation": "Point to a real /search?q= URL or remove the action."},
+        {"title": "Listing lacks address, geo, hours, priceRange", "severity": "High", "description": "Store blocks have no geo coordinates, no openingHoursSpecification, no priceRange.", "recommendation": "Emit full LocalBusiness fields."},
+        {"title": "Organization logo is a bare string pointing at a photo", "severity": "High", "description": "logo: u_owner.jpg (a user photo, not a brand mark).", "recommendation": "Replace with ImageObject referencing a real 1200x630-ready logo."},
+        {"title": "No BreadcrumbList, no CollectionPage/ItemList on state and city pages", "severity": "Medium", "description": "Only the homepage has ItemList.", "recommendation": "Add CollectionPage + ItemList + BreadcrumbList per state and city route."},
+        {"title": "FAQPage retired by Google in May 2026", "severity": "Info", "description": "No SERP benefit; harmless to retain.", "recommendation": "Keep for AI citation; do not add new FAQPage markup expecting rich results."}
+      ]
+    },
+    {
+      "name": "Performance (CWV)",
+      "score": 0,
+      "what_works": [],
+      "findings": [
+        {"title": "No field or lab measurement obtained", "severity": "High", "description": "PSI returned 429 on both hosts (no GOOGLE_API_KEY); www TLS blocks headless Chromium.", "recommendation": "Set GOOGLE_API_KEY and re-run; fix the www cert so Playwright can render."},
+        {"title": "Likely LCP risks", "severity": "Medium", "description": "Age-gate modal painted after JS; render-blocking Google Fonts; large inline CSS/JS; no hero image preload.", "recommendation": "Inline critical CSS only; preload fonts; defer non-critical JS."},
+        {"title": "Likely INP risks", "severity": "Medium", "description": "Age-gate click handler rewrites document.body.innerHTML in a single synchronous task.", "recommendation": "Replace with CSS-driven hide/show."}
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 42,
+      "what_works": [
+        "robots.txt explicitly allows OAI-SearchBot, ChatGPT-User, GPTBot, ClaudeBot, Claude-Web, PerplexityBot, Google-Extended, Applebot-Extended, CCBot, Bytespider, Amazonbot, Meta-ExternalAgent, cohere-ai, YouBot.",
+        "/llms.txt returns 200 (5,248 bytes); /llms-full.txt returns 200.",
+        "Agent-UX heuristic on apex: 96/100 (1103 a11y nodes, 0 unnamed interactive elements).",
+        "404 returns a real 404 status."
+      ],
+      "findings": [
+        {"title": "Lighthouse Agentic Browsing score unavailable", "severity": "High", "description": "PSI quota exceeded; score cannot be reported.", "recommendation": "Configure GOOGLE_API_KEY and re-run."},
+        {"title": "SPA hides content from non-JS AI crawlers", "severity": "High", "description": "Raw HTML has ~124 words; Perplexity and OAI-SearchBot do not reliably execute JS.", "recommendation": "Prerender or SSR primary content."},
+        {"title": "llms.txt has an empty H2 at line 5", "severity": "Medium", "description": "Empty section header.", "recommendation": "Remove or populate."},
+        {"title": "No Content-Signal headers, no Markdown delivery, no WebMCP, no ai-catalog.json", "severity": "Low", "description": "All are draft / opportunity signals.", "recommendation": "Ship once prerendering is done."}
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 60,
+      "what_works": [
+        "Images carry width attributes.",
+        "No layout-shift blockers obvious in markup."
+      ],
+      "findings": [
+        {"title": "Low lazy-load coverage", "severity": "Medium", "description": "Only 5 of 47 width-attributed images use loading=lazy.", "recommendation": "Add loading=lazy to all below-the-fold images."},
+        {"title": "No branded og:image", "severity": "Low", "description": "og:image points to u_owner.jpg (a user photo), not a branded 1200x630 asset.", "recommendation": "Produce and reference a branded social card."},
+        {"title": "Favicon is a bare data-URI SVG", "severity": "Low", "description": "No apple-touch-icon.", "recommendation": "Add an apple-touch-icon and a PNG favicon fallback."}
+      ]
+    }
+  ],
+  "action_plan": {
+    "phases": [
+      {"name": "Phase 1: Critical Fixes", "timeframe": "Week 1", "items": [
+        "Add www to the TLS cert or 301 www to apex and rewrite canonicals/sitemap/hreflang/robots.",
+        "Align trailingSlash in vercel.json with the sitemap format.",
+        "Remove hash-fragment URLs from the sitemap.",
+        "Confirm 404 responses carry noindex.",
+        "Name an editor, add publisher entity, add datePublished/dateModified on state-law pages.",
+        "Cite or remove the 'federal hemp rules change on December 11, 2026' claim."
+      ]},
+      {"name": "Phase 2: High-Impact Improvements", "timeframe": "Weeks 2-3", "items": [
+        "Prerender or SSR /state/, /city/, /dispensary/ routes.",
+        "Emit per-dispensary Store JSON-LD with address, geo, hours, priceRange and absolute @id/url.",
+        "Add BreadcrumbList on every non-home route and CollectionPage+ItemList on state and city pages.",
+        "Fix the SearchAction target.",
+        "Replace Organization logo with an ImageObject.",
+        "Add CSP, XCTO, Referrer-Policy, Permissions-Policy; upgrade HSTS.",
+        "Drop wildcard CORS on HTML.",
+        "Defer ipapi.co geolocation; preconnect + font-display:swap for Google Fonts.",
+        "Fix llms.txt empty H2 at line 5."
+      ]},
+      {"name": "Phase 3: Content & Authority", "timeframe": "Month 2", "items": [
+        "Rewrite About, How-It-Works, FAQs with real copy.",
+        "Replace listingLd() formula with hand-written per-dispensary descriptions.",
+        "Add a 130-170-word server-rendered answer block per state.",
+        "Build the promised city guides and cannabis trails, or remove the promise.",
+        "Add Review/AggregateRating only from real first-party reviews.",
+        "Publish /.well-known and ai-catalog.json after prerendering."
+      ]},
+      {"name": "Phase 4: Monitoring & Iteration", "timeframe": "Ongoing", "items": [
+        "Connect Google Search Console to the canonical host.",
+        "Configure GOOGLE_API_KEY for PSI/CrUX.",
+        "Set up IndexNow for Bing/Yandex.",
+        "Re-run /seo-audit monthly."
+      ]}
+    ]
+  },
+  "artifacts": {
+    "findings_dir": "findings/",
+    "screenshots_dir": "screenshots/"
+  }
+}

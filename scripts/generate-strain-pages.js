@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SITE = 'https://www.dispensary.reviews';
+const SITE = 'https://dispensary.reviews';
 
 // Curated top-50 commercial strains with the editorial-safe facts.
 // Keep it factual: no THC% (varies by phenotype, grower, batch).
