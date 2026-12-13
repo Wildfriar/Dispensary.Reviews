@@ -7,19 +7,29 @@ module.exports = async (req, res) => {
   if (req.method !== 'GET') { res.statusCode = 405; return res.end(); }
   const d = await db();
 
-  const [listingsTotal, claimsPending, editsPending, usersTotal, ownersTotal] = await Promise.all([
+  const [listingsTotal, claimsPending, editsPending, usersTotal, ownersTotal,
+         premiumCount, selectCount, claimedListingIds] = await Promise.all([
     d.collection('listings').countDocuments(),
     d.collection('listing_claims').countDocuments({ status: 'pending' }),
     d.collection('listing_edits').countDocuments({ status: 'pending' }),
     d.collection('user').countDocuments(),
     d.collection('profiles').countDocuments({ role: 'owner' }),
+    d.collection('listings').countDocuments({ featureTier: 'premium' }),
+    d.collection('listings').countDocuments({ featureTier: 'select' }),
+    d.collection('listing_ownership').distinct('listingId'),
   ]);
+  const claimedTotal = claimedListingIds.length;
+  // Free-claimed = ownership rows minus the paying ones; approximate by pulling tiers for owned ids
+  const paidOwnedIds = await d.collection('listings')
+    .find({ slug: { $in: claimedListingIds }, featureTier: { $in: ['select', 'premium'] } })
+    .project({ slug: 1 }).toArray();
+  const freeClaimed = Math.max(0, claimedTotal - paidOwnedIds.length);
+  const freeUnclaimed = Math.max(0, listingsTotal - claimedTotal - premiumCount - selectCount);
 
   return json(res, 200, {
     listings: listingsTotal,
-    claimsPending,
-    editsPending,
-    users: usersTotal,
-    owners: ownersTotal,
+    claimsPending, editsPending,
+    users: usersTotal, owners: ownersTotal,
+    tiers: { freeUnclaimed, freeClaimed, select: selectCount, premium: premiumCount },
   });
 };
