@@ -69,6 +69,8 @@ function catsFromListing(l) {
       cats,
       x: xy ? +xy[0].toFixed(1) : null,
       y: xy ? +xy[1].toFixed(1) : null,
+      lt: (l.lat != null) ? +Number(l.lat).toFixed(4) : null,
+      ln: (l.lon != null) ? +Number(l.lon).toFixed(4) : null,
       sel: l.featureTier && ['basic', 'standard', 'pro', 'premium'].includes(l.featureTier) ? 1 : 0,
     };
     if (l.featureTier === 'premium' || l.featureTier === 'pro') o.prem = 1;

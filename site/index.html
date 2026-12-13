@@ -36,7 +36,6 @@
 <link rel="dns-prefetch" href="https://res.cloudinary.com">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
 <link rel="preload" as="script" href="/data.js" fetchpriority="high">
-<link rel="preload" as="script" href="/map.js">
 <link rel="preload" as="script" href="/payment-config.js">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"></noscript>
@@ -190,11 +189,17 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 0}
 .rcard .nm{display:flex;align-items:center;gap:6px;margin:12px 0 6px}
 .rcard h3{font:600 15px/22px var(--sora);color:#000;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mapc{position:sticky;top:150px;align-self:start;height:calc(100vh - 150px);background:#eceae6;overflow:hidden}
-.mapc svg{width:100%;height:100%;display:block}
-.mapc .st{fill:#f6f5f2;stroke:#d4d1ca;stroke-width:.7;vector-effect:non-scaling-stroke}
-.mapc .st.hl{fill:#fff}
-.mapc .pin{cursor:pointer}
-.mapc .pin:hover path{filter:brightness(1.2)}
+.mapc,.locmap,.nearby .mapc{z-index:0}
+.drmk{background:transparent;border:none}
+.leaflet-popup-content-wrapper{border-radius:10px;padding:0;overflow:hidden}
+.leaflet-popup-content{margin:0;width:260px!important}
+.drpop{display:block;text-decoration:none;color:var(--ink);font:500 12px/1.3 var(--inter)}
+.drpop img{display:block;width:100%;height:150px;object-fit:cover}
+.drpop b{display:block;padding:10px 12px 2px;font:700 13px/1.25 var(--inter);color:var(--ink)}
+.drpop b .chk{color:#026873;margin-left:4px}
+.drpop .pa,.drpop .pc,.drpop .pt{padding:0 12px;color:var(--gray7);margin-top:2px}
+.drpop .pt{padding-bottom:10px;color:#026873;font-weight:600}
+.drpop .pph{padding:6px 12px 10px;color:#026873;font-weight:600;border-top:1px solid #eee;margin-top:6px}
 .mz{position:absolute;right:14px;bottom:20px;display:flex;flex-direction:column;background:#fff;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .mz button{width:40px;height:40px;font-size:22px;color:#666}
 .mz button+button{border-top:1px solid #e5e5e5}
@@ -537,7 +542,7 @@ html,body{overflow-x:hidden}
 <main id="app"><p style="padding:80px;text-align:center;color:#666">Loading dispensaries…</p></main>
 <footer><div class="fin" id="foot"></div></footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
-<script src="payment-config.js" defer></script><script src="data.js" defer></script><script src="map.js" defer></script><script>
+<script src="payment-config.js" defer></script><script src="data.js" defer></script><script>
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -553,7 +558,7 @@ const ico={pin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 
  type:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 9.5 7.5 4 8.3l4 3.9-.9 5.6L12 15l4.9 2.8-.9-5.6 4-3.9-5.5-.8z"/></svg>',
  chk:'<svg class="vchk" viewBox="0 0 29 29" aria-label="Verified"><rect x="1.4" y="2.1" width="24.9" height="24.9" rx="4" fill="var(--gold)" stroke="#C98F00" stroke-width=".8"/><path d="M28.5 4.3 12.7 20.3 7 14.4l2.1-2 3.6 3.8L26.5 2.2z" fill="#fff"/><path d="M27 5.8 12.7 20.3 7 14.4" fill="none" stroke="#fff" stroke-width=".6"/></svg>', chkG:'<svg class="vchk" viewBox="0 0 29 29" aria-label="Claimed"><rect x="1.4" y="2.1" width="24.9" height="24.9" rx="4" fill="#16a34a" stroke="#15803d" stroke-width=".8"/><path d="M28.5 4.3 12.7 20.3 7 14.4l2.1-2 3.6 3.8L26.5 2.2z" fill="#fff"/><path d="M27 5.8 12.7 20.3 7 14.4" fill="none" stroke="#fff" stroke-width=".6"/></svg>',
  chev:'<svg viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'};
-let D,S={},MAP,byId={},UI={state:'',type:'',amen:'',q:'',page:1,sort:'rel'};
+let D,S={},byId={},UI={state:'',type:'',amen:'',q:'',page:1,sort:'rel'};
 const img=n=>'img/'+n+'.jpg';
 let GKEY=(()=>{try{return localStorage.getItem('dr_gkey')||''}catch(e){return ''}})()||window.GMAPS_KEY||'';
 const fullAddr=l=>`${l.a}, ${l.c}, ${l.s}${l.z?' '+l.z:''}`;
@@ -662,31 +667,45 @@ function results(){const L=sorted(scope());const per=15,pages=Math.max(1,Math.ce
  ${L.length?`<div class="rgrid">${pg.map(rcard).join('')}</div>`:`<p class="empty">No dispensaries match these filters. <button class="seeall" id="freset2">Reset filters</button></p>`}
  ${pages>1?`<div class="pag"><button data-pg="${UI.page-1}" ${UI.page<2?'disabled':''} aria-label="Previous page">‹</button>${Array.from({length:pages},(_,i)=>i+1).filter(i=>i<3||i>pages-2||Math.abs(i-UI.page)<2).map((i,k,a)=>(k&&i-a[k-1]>1?'<span style="align-self:center">…</span>':'')+`<button data-pg="${i}" class="${i===UI.page?'on':''}">${i}</button>`).join('')}<button data-pg="${UI.page+1}" ${UI.page>=pages?'disabled':''} aria-label="Next page">›</button></div>`:''}
  </div><div class="mapc" id="mapc"></div></div><button class="mapfab" id="mapfab"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>Map</span></button>`}
-// ---------- map ----------
-const PIN='M0 0C-1-4.6-7-7.8-7-13.5A7 7 0 0 1 7-13.5C7-7.8 1-4.6 0 0Z';
-function drawMap(el,L,focus){if(!el||!MAP)return;const W=975,H=610;let pts=L.filter(l=>l.x!=null);let b;
- if(focus&&focus.length){const xs=focus.map(c=>MAP[c].b).filter(Boolean);b=[[Math.min(...xs.map(v=>v[0][0])),Math.min(...xs.map(v=>v[0][1]))],[Math.max(...xs.map(v=>v[1][0])),Math.max(...xs.map(v=>v[1][1]))]]}
- else if(pts.length&&pts.length<760&&(UI.state||UI.q||pts.length<=60)){b=[[Math.min(...pts.map(p=>p.x)),Math.min(...pts.map(p=>p.y))],[Math.max(...pts.map(p=>p.x)),Math.max(...pts.map(p=>p.y))]]}
- else b=[[0,0],[W,H]];
- const ew=el.clientWidth||600,eh=el.clientHeight||500,ar=ew/eh;let bw=Math.max(b[1][0]-b[0][0],60),bh=Math.max(b[1][1]-b[0][1],40);bw*=1.25;bh*=1.25;if(bw/bh>ar)bh=bw/ar;else bw=bh*ar;const cx=(b[0][0]+b[1][0])/2,cy=(b[0][1]+b[1][1])/2;
- el._vb=[cx-bw/2,cy-bh/2,bw,bh];renderMap(el,pts)}
-function renderMap(el,pts){const [x,y,w,h]=el._vb;const k=w/(el.clientWidth||600);const hl=new Set(pts.map(p=>p.s));
- const paths=Object.entries(MAP).map(([c,m])=>`<path class="st ${hl.has(c)?'hl':''}" d="${m.d}"/>`).join('');
- const lbl=Object.entries(MAP).filter(([c])=>hl.has(c)&&w<500).map(([c,m])=>`<text x="${(m.b[0][0]+m.b[1][0])/2}" y="${(m.b[0][1]+m.b[1][1])/2}" font-size="${11*k}" fill="#8b877c" text-anchor="middle" font-family="Inter" font-weight="600">${esc(ST(c).n.toUpperCase())}</text>`).join('');
- const pins=[...pts].sort((a,b)=>a.sel-b.sel||a.y-b.y).map(p=>`<g class="pin" data-id="${p.id}" transform="translate(${p.x} ${p.y}) scale(${k*(matchMedia('(hover:none)').matches?2:1.45)})"><path d="${PIN}" fill="${p.sel?'#FFBE0B':'#03707a'}" stroke="${p.sel?'#C98F00':'#024a52'}" stroke-width="1"/>${p.sel?'<path d="M0-18l1.5 3 3.3.5-2.4 2.3.6 3.3L0-10.5l-3 1.6.6-3.3-2.4-2.3 3.3-.5z" fill="#fff"/>':'<circle cy="-13.5" r="2.6" fill="#014a52"/>'}</g>`).join('');
- el.innerHTML=`<svg viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of dispensaries">${paths}${lbl}${pins}</svg><div class="mz"><button data-z="0.6" aria-label="Zoom in">+</button><button data-z="1.6" aria-label="Zoom out">−</button></div><div class="mpop"></div>`;el._pts=pts}
-document.addEventListener('click',e=>{const z=e.target.closest('[data-z]');if(z){const el=z.closest('.mapc,.locmap');const f=+z.dataset.z;const [x,y,w,h]=el._vb;el._vb=[x+w*(1-f)/2,y+h*(1-f)/2,w*f,h*f];renderMap(el,el._pts);return}
- const p=e.target.closest('.pin');if(p){if(matchMedia('(hover:none)').matches&&!p.classList.contains('on')){openPop(p);return}location.hash='d-'+p.dataset.id;return}
- if(!e.target.closest('.mpop'))closePops();
- document.querySelectorAll('.mpop').forEach(x=>x.style.display='none')});
-
-// ---------- pin hover cards: open on hover, close on leave, one at a time ----------
-function closePops(){document.querySelectorAll('.mpop').forEach(x=>{x.style.display='none';x.innerHTML=''});document.querySelectorAll('.pin.on').forEach(x=>x.classList.remove('on'))}
-function openPop(p){const el=p.closest('.mapc,.locmap');const l=byId[p.dataset.id];if(!el||!l)return;closePops();p.classList.add('on');p.parentNode.appendChild(p);const pp=el.querySelector('.mpop');
- pp.innerHTML=`<a href="#d-${l.id}">${pimg(l,440,275)}<b>${esc(l.n)}</b><div class="pa">${esc(l.a)}</div><div class="pc">${esc(l.c)}, ${esc(ST(l.s).n)}${l.z?' '+esc(l.z):''}</div><div class="pt">${l.cats.map(c=>TYPES[c]).join(' · ')}</div>${l.sel&&l.ph?`<div class="pph">${PHI}${esc(l.ph)}</div>`:''}</a>`;
- pp.style.display='block';const r=p.getBoundingClientRect(),er=el.getBoundingClientRect(),w=236,h=pp.offsetHeight||250;
- let x=r.left-er.left+r.width/2-w/2,y=r.top-er.top-h-10;if(y<8)y=r.bottom-er.top+10;pp.style.left=Math.min(Math.max(x,8),er.width-w-8)+'px';pp.style.top=Math.min(Math.max(y,8),er.height-h-8)+'px'}
-document.addEventListener('mouseover',e=>{if(matchMedia('(hover:none)').matches)return;const p=e.target.closest&&e.target.closest('.pin');if(p&&!p.classList.contains('on'))openPop(p)});
+// ---------- map (Leaflet + OpenStreetMap) ----------
+let _leaflet;
+function loadLeaflet(){
+ if(_leaflet)return _leaflet;
+ _leaflet=new Promise((res,rej)=>{
+  const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';css.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';css.crossOrigin='';document.head.appendChild(css);
+  const s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';s.crossOrigin='';s.async=true;s.onload=()=>res(window.L);s.onerror=rej;document.head.appendChild(s);
+ });
+ return _leaflet;
+}
+function pinIcon(L,sel){
+ const fill=sel?'#FFBE0B':'#03707a',stroke=sel?'#C98F00':'#024a52',star=sel?'<path d="M0 -22l1.8 3.6 4 .6-2.9 2.8.7 4L0 -12.9l-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#fff"/>':'<circle cy="-16" r="3" fill="#014a52"/>';
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -32 24 32" width="30" height="40"><path d="M0 0C-1.5-6-11-10-11-20A11 11 0 0 1 11-20C11-10 1.5-6 0 0Z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>${star}</svg>`;
+ return L.divIcon({html:svg,className:'drmk',iconSize:[30,40],iconAnchor:[15,40],popupAnchor:[0,-38]});
+}
+function popupHtml(l){return `<a class="drpop" href="#d-${l.id}">${pimg(l,320,200)}<b>${esc(l.n)} ${l.sel?'<span class="chk">✓</span>':''}</b><div class="pa">${esc(l.a)}</div><div class="pc">${esc(l.c)}, ${esc(ST(l.s).n)}${l.z?' '+esc(l.z):''}</div><div class="pt">${l.cats.map(c=>TYPES[c]).join(' · ')}</div>${l.sel&&l.ph?`<div class="pph">${PHI}${esc(l.ph)}</div>`:''}</a>`}
+async function drawMap(el,listings,focus){
+ if(!el)return;
+ const L=await loadLeaflet();
+ const pts=(listings||[]).filter(l=>l.lt!=null&&l.ln!=null);
+ if(el._lmap){el._lmap.remove();el._lmap=null}
+ el.innerHTML='';
+ const m=L.map(el,{scrollWheelZoom:false,zoomControl:true,attributionControl:true,worldCopyJump:true}).setView([39.5,-98.35],4);
+ el._lmap=m;
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
+ if(!pts.length)return;
+ const sorted=[...pts].sort((a,b)=>(a.sel|0)-(b.sel|0));
+ const markers=sorted.map(l=>{
+  const mk=L.marker([l.lt,l.ln],{icon:pinIcon(L,l.sel),riseOnHover:true,title:l.n});
+  mk.bindPopup(()=>popupHtml(l),{maxWidth:280,className:'drpopw'});
+  mk.on('click',()=>mk.openPopup());
+  return mk;
+ });
+ const grp=L.layerGroup(markers).addTo(m);
+ el._lgrp=grp;
+ if(pts.length===1){m.setView([pts[0].lt,pts[0].ln],13)}
+ else{const b=L.latLngBounds(pts.map(p=>[p.lt,p.ln]));m.fitBounds(b,{padding:[28,28],maxZoom:14})}
+ requestAnimationFrame(()=>m.invalidateSize());
+}
 document.addEventListener('mouseout',e=>{if(matchMedia('(hover:none)').matches)return;const p=e.target.closest&&e.target.closest('.pin');if(p&&!(e.relatedTarget&&p.contains(e.relatedTarget)))closePops()});
 // ---------- detail ----------
 function detail(l){const s=ST(l.s);const near=D.listings.filter(x=>x.s===l.s&&x.id!==l.id).sort((a,b)=>((a.x-l.x)**2+(a.y-l.y)**2)-((b.x-l.x)**2+(b.y-l.y)**2)).slice(0,6);
@@ -954,7 +973,7 @@ function route(){const h=(location.hash||'#home').slice(1);updateSeo(h);$('#mnav
  else if(h==='explore'||h==='search'||(m=h.match(/^explore-([a-z]{2})(?:-(recreational|medical|hemp))?$/))||(m=h.match(/^(type|amenity)-(.+)$/))){
   if(m&&m[1]==='type')setF({type:TFROM[m[2]]||''});else if(m&&m[1]==='amenity')setF({amen:(AMEN.find(a=>rs(a[0])===m[2])||[''])[0]});else if(m)setF({state:m[1].toUpperCase(),type:TFROM[m[2]]||''});else if(h==='explore'&&!UI._keep)setF({});UI._keep=0;
   renderRes();scrollTo({top:0,behavior:'smooth'});return}
- else if(h.startsWith('d-')&&byId[h.slice(2)]){const l=byId[h.slice(2)];app.innerHTML=detail(l);loadReviews();requestAnimationFrame(()=>{pano(l);drawMap($('#nmap'),D.listings.filter(x=>x.s===l.s),[l.s]);const lm=$('#lmap');if(lm){drawMap(lm,[l],[l.s]);const [x,y,w,hh]=lm._vb;const f=.35;lm._vb=[l.x-w*f/2,l.y-hh*f/2,w*f,hh*f];renderMap(lm,[l])}})}
+ else if(h.startsWith('d-')&&byId[h.slice(2)]){const l=byId[h.slice(2)];app.innerHTML=detail(l);loadReviews();requestAnimationFrame(()=>{pano(l);drawMap($('#nmap'),D.listings.filter(x=>x.s===l.s));const lm=$('#lmap');if(lm)drawMap(lm,[l])})}
  else if(h==='quiz'){Q={i:-1,a:{}};app.innerHTML=quiz()}
  else if(h==='custom-quote'){app.innerHTML=customQuote()}
  else if(h==='custom-quote-sent'){app.innerHTML='<div class="page" style="text-align:center;padding:80px 20px;max-width:720px"><p class="kick">Request received</p><h1>Thanks — we\'ll be in touch.</h1><p class="lede">We received your custom pricing request. A member of our team will reply within one business day with a tailored quote.</p><a class="btn-tl" href="#for-dispensaries">Back to Plans &amp; Pricing</a></div>'}
@@ -979,8 +998,8 @@ const doSearch=v=>{setF({q:v.trim()});UI._keep=1;if(location.hash==='#search')re
 $('#hs').onsubmit=e=>{e.preventDefault();doSearch($('#hsq').value)};$('#ms').onsubmit=e=>{e.preventDefault();doSearch($('#msq').value)};
 addEventListener('hashchange',()=>{if(location.hash==='#search'||(location.hash==='#explore'&&UI._keep)){renderRes();scrollTo(0,0);return}route()});
 addEventListener('scroll',()=>{const d=$('#dtop');if(d)$('#sbar').classList.toggle('on',d.getBoundingClientRect().bottom<(innerWidth<=760?64:82))},{passive:true});
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>document.querySelectorAll('.mapc').forEach(el=>el._vb&&renderMap(el,el._pts)),150)});
-addEventListener('DOMContentLoaded',()=>Promise.resolve([window.__DATA,window.__MAP]).then(([d,m])=>{D=d;MAP=m;try{document.getElementById('ldfeat').textContent=JSON.stringify({'@context':'https://schema.org','@type':'ItemList','name':'Featured licensed dispensaries on Dispensary.Reviews','itemListElement':D.listings.filter(l=>l.sel).slice(0,30).map((l,i)=>({'@type':'ListItem','position':i+1,'url':'https://dispensary.reviews/#d-'+l.id,'name':l.n+' — '+l.c+', '+l.s}))})}catch(e){}D.states.forEach(s=>S[s.c]=s);D.listings.forEach(l=>byId[l.id]=l);$('#foot').innerHTML=foot();route()}).catch(()=>{$('#app').innerHTML='<p style="padding:80px;text-align:center">Could not load listings. Please refresh.</p>'}));
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>document.querySelectorAll('.mapc,.locmap').forEach(el=>el._lmap&&el._lmap.invalidateSize()),150)});
+addEventListener('DOMContentLoaded',()=>Promise.resolve(window.__DATA).then((d)=>{D=d;try{document.getElementById('ldfeat').textContent=JSON.stringify({'@context':'https://schema.org','@type':'ItemList','name':'Featured licensed dispensaries on Dispensary.Reviews','itemListElement':D.listings.filter(l=>l.sel).slice(0,30).map((l,i)=>({'@type':'ListItem','position':i+1,'url':'https://dispensary.reviews/#d-'+l.id,'name':l.n+' — '+l.c+', '+l.s}))})}catch(e){}D.states.forEach(s=>S[s.c]=s);D.listings.forEach(l=>byId[l.id]=l);$('#foot').innerHTML=foot();route()}).catch(()=>{$('#app').innerHTML='<p style="padding:80px;text-align:center">Could not load listings. Please refresh.</p>'}));
 }
 </script>
 <script src="/js/spa-auth.js" defer></script>
