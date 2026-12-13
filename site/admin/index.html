@@ -273,7 +273,7 @@ let _me = '';
     const p = await api('/api/profile');
     if (p.profile.role !== 'admin') { showGate(); return; }
     _me = p.profile.userId;
-    $('whoami').textContent = p.user.email;
+    $('whoami').textContent = (p.profile && p.profile.email) || (p.user && p.user.email) || '';
     showApp();
     const tab = (location.hash.replace('#/','')||'dashboard');
     document.querySelector(`nav.side a[data-tab="${tab}"]`)?.click();
