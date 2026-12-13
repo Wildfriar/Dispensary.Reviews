@@ -1,6 +1,6 @@
 // GET   /api/admin/users?q=&page=&limit=
 // PATCH /api/admin/users { userId, role?, suspended? }
-const { requireAdmin, json } = require('../_session.js');
+const { requireAdmin, requireFreshSession, json } = require('../_session.js');
 const { db } = require('../_db.js');
 
 async function readJson(req) {
@@ -67,6 +67,9 @@ module.exports = async (req, res) => {
     if (patch.role === 'admin' && before?.role !== 'admin' && body.confirm !== true) {
       return json(res, 400, { error: 'admin promotion requires confirm:true' });
     }
+    // Step-up auth: role changes AND suspending users require a fresh session.
+    // Stolen cookies can read admin data but not escalate privileges.
+    if (!(await requireFreshSession(req, res, ctx, 10))) return;
     await d.collection('profiles').updateOne(
       { userId },
       { $set: patch, $setOnInsert: { userId, createdAt: new Date() } },

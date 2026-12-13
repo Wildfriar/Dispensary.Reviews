@@ -117,6 +117,22 @@ async function requireOwnership(req, res, ctx, listingSlug) {
   return true;
 }
 
+// Step-up authentication. Destructive admin ops (promote-to-admin, revoke
+// ownership, tier changes) require a session fresher than maxAgeMinutes.
+// A stolen session cookie can read admin data but cannot escalate privileges
+// or move money-adjacent state without the attacker re-authenticating via
+// email magic link within the window.
+async function requireFreshSession(req, res, ctx, maxAgeMinutes = 10) {
+  const createdAt = ctx?.session?.createdAt;
+  if (!createdAt) { json(res, 403, { error: 'session_stale', message: 'Re-authenticate to perform this action.' }); return false; }
+  const ageMs = Date.now() - new Date(createdAt).getTime();
+  if (ageMs > maxAgeMinutes * 60 * 1000) {
+    json(res, 403, { error: 'session_stale', message: `Re-authenticate (sign in again) to perform this action. Session must be fresher than ${maxAgeMinutes} minutes.` });
+    return false;
+  }
+  return true;
+}
+
 // Keep profile.role in sync with ownership state. Call after creating or
 // deleting a listing_ownership row.
 async function syncOwnerRole(userId) {
@@ -133,6 +149,6 @@ async function syncOwnerRole(userId) {
 module.exports = {
   getSession, getProfile,
   requireUser, requireAdmin, requireOwner, requireOwnership,
-  syncOwnerRole,
+  requireFreshSession, syncOwnerRole,
   json, ObjectId,
 };

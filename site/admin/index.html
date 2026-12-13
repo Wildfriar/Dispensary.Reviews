@@ -160,7 +160,16 @@ function renderEvidence(raw){
 }
 async function api(path, opts={}){
   const r = await fetch(path, { credentials:'same-origin', headers:{'content-type':'application/json'}, ...opts });
-  if (r.status === 401 || r.status === 403) { showGate(); throw new Error('auth'); }
+  if (r.status === 403) {
+    const b = await r.clone().json().catch(()=>({}));
+    if (b.error === 'session_stale') {
+      alert(b.message || 'Re-authenticate (sign in again) to perform this destructive action. You will be redirected to sign in.');
+      location.href = '/sign-in.html?next=' + encodeURIComponent(location.pathname);
+      throw new Error('session_stale');
+    }
+    showGate(); throw new Error('auth');
+  }
+  if (r.status === 401) { showGate(); throw new Error('auth'); }
   if (!r.ok) throw new Error('http '+r.status);
   return r.json();
 }

@@ -3,7 +3,7 @@
 //
 // When admin removes a claim, profile.role is reset to 'user' if the user
 // has no other owned listings. Admins are never demoted.
-const { requireAdmin, json, syncOwnerRole } = require('../_session.js');
+const { requireAdmin, requireFreshSession, json, syncOwnerRole } = require('../_session.js');
 const { db } = require('../_db.js');
 
 async function readJson(req) {
@@ -24,6 +24,7 @@ module.exports = async (req, res) => {
   }
 
   if (req.method === 'DELETE') {
+    if (!(await requireFreshSession(req, res, ctx, 10))) return;
     let body; try { body = await readJson(req); } catch { return json(res, 400, { error: 'bad json' }); }
     const listingId = String(body.listingId || '').trim();
     if (!listingId) return json(res, 400, { error: 'listingId required' });
