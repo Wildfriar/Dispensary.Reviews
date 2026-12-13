@@ -106,7 +106,7 @@ ul,ol{padding-left:22px;margin:0 0 14px}
 .toc .lbl{padding:14px 0;border-bottom:1px solid var(--line);font:600 15px Inter;color:var(--ink)}
 .toc .row:last-child .num,.toc .row:last-child .lbl{border-bottom:0}
 
-.timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin:8px 0 0}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:8px 0 0}
 @media(max-width:860px){.timeline{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.timeline{grid-template-columns:1fr}}
 .tev{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
@@ -204,6 +204,16 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
  .steps li{padding:16px 18px 16px 54px}.steps li::before{width:26px;height:26px;left:14px;top:16px;font-size:12px}
  .foot{padding:22px 16px;font-size:12px}
 }
+
+.btn-tl{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1300;font:700 14px Inter;padding:11px 18px;border-radius:10px;text-decoration:none;border:0;transition:transform .15s}
+.btn-tl:hover{transform:translateY(-1px);text-decoration:none}
+.btn-ot{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);font:600 14px Inter;padding:11px 18px;border-radius:10px;text-decoration:none;border:1.5px solid var(--line);transition:background .15s;cursor:pointer}
+.btn-ot:hover{background:#f6f7f9;text-decoration:none}
+@media print{
+ body.print-section-only > *:not(.print-keep){display:none !important}
+ body.print-section-only .print-keep{display:block !important;background:#fff !important;color:#000 !important}
+ body.print-section-only .print-keep *{color:#000 !important}
+}
 </style>
 </head>
 <body>
@@ -235,14 +245,14 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 <span><b>Patients 18+ with card</b></span>
 </div>
 <div class="actions">
-<a class="btn-pdf" href="/state/ga/" >
+<a class="btn-pdf" href="/city/atlanta/atlanta-dispensary-guide-2027.pdf" download>
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-Georgia Directory
+Download PDF
 </a>
 <a class="btn-ghost" href="/trail/atlanta/">Open the Atlanta Cannabis Trail</a>
 </div>
 </div>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Atlanta cannabis geography — a hand-drawn schematic" style="width:100%;height:100%;min-height:460px;display:block;background:#f1e1b4">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Atlanta cannabis geography — a hand-drawn schematic" style="width:100%;height:100%;min-height:460px;display:block;background:#f1e1b4;object-fit:contain">
 <defs>
 <radialGradient id="awash" cx="35%" cy="25%" r="90%"><stop offset="0" stop-color="#fbf4de"/><stop offset=".55" stop-color="#f1e1b4"/><stop offset="1" stop-color="#d8bf85"/></radialGradient>
 <linearGradient id="greenL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b9a6a"/><stop offset="1" stop-color="#4f7244"/></linearGradient>
@@ -518,7 +528,7 @@ window.__atlantaMap=map;
 <p>For patients on the north and west sides of the Perimeter, Marietta's two dispensaries are the primary retail choice. Both locations draw from Cobb, Paulding, Bartow and north-Fulton registries, as well as patients commuting from the city. North Cobb Parkway is also the retail-spine for pre-existing non-cannabis commerce; the dispensary fits the corridor's general shape.</p>
 <h3>Consumer information to verify</h3>
 <p>Operating hours are the single most important variable in the Marietta pair — the two stores observe different Sunday and evening windows. A caregiver purchasing on behalf of a patient must be the caregiver linked to that patient's registry entry; a spouse or adult child without that linkage cannot complete the purchase. Confirm specific hours and caregiver status directly with each dispensary.</p>
-<p><b>Parking &amp; access.</b> Both Marietta locations have dedicated store parking; Windy Hill and North Cobb Parkway are both car-dependent corridors. There is no useful MARTA access to either store; Cobb Community Transit covers portions of the corridor but is not a practical dispensary-access service. Plan for a vehicle visit.</p><p><b>Local character.</b> Marietta clientele is heavily north-metro residential — Cobb and north-Fulton patients, often older adults who were enrolled before the 2026 format expansion. Expect staff conversations to lean clinical rather than enthusiast. The surrounding retail blocks are suburban commercial, with no cannabis-adjacent cultural venues nearby.</p>
+<p><b>Parking &amp; access.</b> Both Marietta locations have dedicated store parking. Cobb County never joined MARTA; CobbLinq (CCT until 2022 rebrand) runs Route 10 (South Cobb Drive) and the Marietta Transfer Center near the Square, but service doesn't reach Windy Hill at useful dispensary frequencies. From Atlanta, the Xpress 480 commuter bus from the H.E. Holmes MARTA station is the only one-seat transit option, and it only runs commute windows. Plan for a vehicle visit. Cobb County's local option sales tax combined with the state 4% and MARTA-adjacent SPLOST lands the combined retail rate around 6% — meaningfully lower than the 8.9% City of Atlanta rate.</p><p><b>Local character.</b> Marietta clientele is heavily north-metro residential — Cobb and north-Fulton patients, often older adults who were enrolled before the 2026 format expansion. Expect staff conversations to lean clinical rather than enthusiast. The surrounding retail blocks are suburban commercial, with no cannabis-adjacent cultural venues nearby. Patients stacking an errand often combine the dispensary with Costco (Barrett Parkway, two miles east) or a Marietta Square lunch.</p>
 <p class="sources"><b>Sources</b>[11], [12], [15], [16] &nbsp;|&nbsp; <a href="#refs">See reference library</a></p>
 </section>
 
@@ -532,7 +542,7 @@ window.__atlantaMap=map;
 <p>Trulieve's Dunwoody dispensary sits at 4675 North Shallowford Road, Suite 100, in a commercial strip north of I-285. The site opened September 10, 2026 — among the most recent GAMCC-licensed openings in the metro, and the first full-service Trulieve location on the northeast side of the Perimeter.</p>
 <h3>Patient routing between the two</h3>
 <p>Chamblee and Dunwoody are roughly six to eight miles apart along I-285. A patient's choice between the two usually comes down to brand familiarity (Trulieve has a national footprint and a different product catalog than Botanical) and format needs. For vape cartridges and flower-for-vaporization products the dispensary is the required channel; a pharmacy cannot substitute.</p>
-<p><b>Parking &amp; access.</b> Chamblee has lot parking off Buford Highway. Dunwoody has lot parking off North Shallowford. Both sites are a short drive from the I-285 Perimeter but neither is practical to reach by MARTA rail; the Chamblee MARTA station is nearby but requires a connecting bus or taxi for the final mile.</p><p><b>Local character.</b> Chamblee patients skew first-generation, Latino and Asian-American — the Buford Highway corridor's demographic footprint. Staff carry Spanish-speaking patient-care consultants. Dunwoody draws north-DeKalb and north-Fulton patients; the surrounding retail is suburban office and medical. Expect shorter waits midweek and heavier Saturday traffic.</p>
+<p><b>Parking &amp; access.</b> Chamblee has lot parking off Buford Highway. Dunwoody has lot parking off North Shallowford. The Chamblee Gold Line MARTA station is ~1.5 miles south of the Botanical Sciences site along Buford Highway — walkable in good weather, or MARTA Route 19 (Chamblee-to-Clairmont) and Route 47 serve the corridor; both operate at low frequency. Dunwoody station (also Gold Line) is three miles west of Trulieve's Shallowford Road site; Route 150 covers the connecting leg. Patients coming from Buckhead or Midtown without a car typically ride the Gold Line to Chamblee and Uber the last mile.</p><p><b>Local character.</b> Chamblee patients skew first-generation, Latino and Asian-American — the Buford Highway corridor's demographic footprint, which includes the Plaza Fiesta mall and the dense independent Asian restaurant cluster around Shallowford Road. Staff carry Spanish-speaking patient-care consultants. Dunwoody draws north-DeKalb and north-Fulton patients; the surrounding retail is suburban office and medical (Perimeter Mall is two miles northwest). Expect shorter waits midweek and heavier Saturday traffic. Both sites fall under DeKalb County's combined ~8% sales tax rate — slightly below Atlanta city proper.</p>
 <p class="sources"><b>Sources</b>[11], [12], [16], [17] &nbsp;|&nbsp; <a href="#refs">See reference library</a></p>
 </section>
 
@@ -546,7 +556,7 @@ window.__atlantaMap=map;
 <p>Stockbridge sits along the I-75 south spine between Atlanta and Macon, inside the growing Henry County commercial band. Henry's zoning framework proved more hospitable than several neighboring counties' when dispensary siting was first debated. The ribbon-cut price was a daily operational pattern of patients driving 20–45 miles each way from the Clayton and south-Fulton service areas.</p>
 <h3>Patient routing and timing</h3>
 <p>Weekday mornings are quietest. Saturday afternoons produce lines; same-day online pickup is the usual solution. Patients in middle Georgia closer to Macon may prefer the Trulieve Macon location (outside metro Atlanta); for the south-metro quadrant Stockbridge is almost always the closer option.</p>
-<p><b>Parking &amp; access.</b> On-site lot. I-75 Exit 224 (Eagle's Landing Parkway) is the usual access; Rock Quarry Road branches east. No practical transit access from Atlanta — plan a vehicle visit.</p><p><b>Local character.</b> South-metro, mixed-income and demographically diverse. Patient traffic draws from a wider economic range than the north-metro locations; staff spend more time on insurance-adjacent questions (Georgia Medicaid does not cover medical cannabis, but patients ask) and cost-management conversations. The pharmacy channel is a meaningful supplement here because of the geographic gap between dispensaries south of Stockbridge.</p>
+<p><b>Parking &amp; access.</b> On-site lot off a suburban retail arterial. I-75 Exit 224 (Eagle's Landing Parkway) is the usual access; Rock Quarry Road branches east. MARTA does not serve Henry County — the south-metro transit gap is complete. GRTA's Xpress 426 commuter bus from Stockbridge Park & Ride runs weekday mornings/evenings only. From Hartsfield-Jackson, Henry County is a 25-minute drive via I-75 south; it's the nearest GAMCC dispensary for travelers connecting through ATL (though registered Georgia patients only).</p><p><b>Local character.</b> South-metro, mixed-income and demographically diverse. Patient traffic draws from a wider economic range than the north-metro locations; staff spend more time on insurance-adjacent questions (Georgia Medicaid does not cover medical cannabis, but patients ask) and cost-management conversations. The pharmacy channel is a meaningful supplement here because of the geographic gap between dispensaries south of Stockbridge — the next licensed dispensary south is Trulieve Macon (85 miles) or the Independent pharmacy footprint in Macon, Warner Robins and south. Henry County's combined retail sales tax is ~8% (4% state + 4% local).</p>
 <p class="sources"><b>Sources</b>[11], [16], [18] &nbsp;|&nbsp; <a href="#refs">See reference library</a></p>
 </section>
 
@@ -560,7 +570,7 @@ window.__atlantaMap=map;
 <p>Alabama runs its own medical cannabis program, but Georgia's registry does not honor Alabama's card, and Alabama's does not honor Georgia's. Georgia medical cannabis purchased in Newnan may not be carried into Alabama (or any other state) by any means, including by car. This is a federal prohibition on interstate cannabis transport; it applies to medical product the same as any other.</p>
 <h3>Why this store exists where it does</h3>
 <p>Newnan's location fills an obvious geographic gap — southwest-metro residents would otherwise drive more than an hour to Marietta, Stockbridge or Macon. The site also serves patients traveling along I-85 between Atlanta and the Alabama line.</p>
-<p><b>Parking &amp; access.</b> Lot parking at a suburban commercial site. No practical MARTA or regional transit access; a vehicle visit is the only option. Plan for highway drive time, especially on Fridays when I-85 congestion extends well south of the Perimeter.</p><p><b>Local character.</b> Coweta patient profile is suburban-rural blended with a meaningful out-of-county share. Staff conversations tend toward patient onboarding (newer registrations than in the north-metro stores) and conservative dosing. Expect Saturday peaks and weekday-morning calm.</p>
+<p><b>Parking &amp; access.</b> Lot parking at a suburban commercial site along the Bullsboro Drive retail corridor off I-85 Exit 47. No practical MARTA or regional transit access; GRTA Xpress commuter service stops in McDonough and Stockbridge to the east but does not reach the I-85 south corridor, and a vehicle visit is the only option. Plan for highway drive time, especially on Fridays when I-85 congestion extends well south of the Perimeter. Morning patient visits typically clear the city in under 45 minutes from Midtown Atlanta; afternoon runs 60–75. Coweta County's combined retail tax is ~7% (4% state + 3% local).</p><p><b>Local character.</b> Coweta patient profile is suburban-rural blended with a meaningful out-of-county share — Troup, Meriwether and Heard County patients drive here rather than making the longer trip to Trulieve Macon (~70 miles southeast). Staff conversations tend toward patient onboarding (newer registrations than in the north-metro stores) and conservative dosing. Piedmont Newnan Hospital on Poplar Road is the regional referral point for patients seeking a certifying physician close to home. Expect Saturday peaks and weekday-morning calm.</p>
 <p class="sources"><b>Sources</b>[12], [16], [19] &nbsp;|&nbsp; <a href="#refs">See reference library</a></p>
 </section>
 </div>
@@ -871,6 +881,19 @@ window.__atlantaMap=map;
 </section>
 </div>
 
+
+<section class="sec" style="max-width:1140px;margin:0 auto 60px;padding:0 24px">
+<p class="kick">Save, Listen, Print</p>
+<h2>Take this Guide with you</h2>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">
+ <a class="btn-tl" href="/city/atlanta/atlanta-dispensary-guide-2027.pdf" download>📄 Full Guide PDF</a>
+ <a class="btn-ot" href="/city/atlanta/atlanta-dispensary-guide-walker.pdf" download>🗺️ Walker PDF (1-page)</a>
+ <button type="button" id="print-section" class="btn-ot">💾 Save current section as PDF</button>
+ <button type="button" id="listen-page" class="btn-ot">🔊 Listen to the Favorites</button>
+</div>
+<p style="font-size:12.5px;color:var(--gray7);margin-top:10px">Save-as-PDF prints the active section. Listen uses your browser's built-in text-to-speech — no account or installation needed.</p>
+</section>
+
 <footer class="foot">
 <p><a href="/">Dispensary.Reviews</a> &bull; <a href="/legal/terms/">Terms</a> &bull; <a href="/legal/privacy/">Privacy</a></p>
 <p>&copy; 2027 Mystic Ventures, LLC &bull; Independent editorial publication &bull; For adult readers 18+ · Registered patients only</p>
@@ -912,6 +935,42 @@ document.getElementById('find-nearest')?.addEventListener('click',function(){
   status.innerHTML='<b style="color:var(--teal)">Nearest:</b> '+ranked[0].n+' ('+ranked[0].mi.toFixed(1)+' mi) · <b>Next:</b> '+ranked[1].n+' ('+ranked[1].mi.toFixed(1)+' mi) · <b>Third:</b> '+ranked[2].n+' ('+ranked[2].mi.toFixed(1)+' mi).';
  },err=>{status.textContent='Could not get location: '+err.message},{timeout:10000});
 });
+})();
+</script>
+
+
+<script>
+(function(){
+ // Text-to-speech on the Favorites section
+ var listenBtn=document.getElementById('listen-page');
+ if(listenBtn){
+  listenBtn.addEventListener('click',function(){
+   if(!('speechSynthesis' in window)){alert('Your browser does not support text-to-speech.');return}
+   var s=window.speechSynthesis;var btn=this;
+   if(btn.classList.contains('on')){s.cancel();btn.classList.remove('on');btn.textContent='🔊 Listen to the Favorites';return}
+   // Find the Favorites section by the kick text
+   var kicks=document.querySelectorAll('.kick');var target=null;
+   for(var i=0;i<kicks.length;i++){if(/favorite/i.test(kicks[i].textContent)){target=kicks[i].closest('section');break}}
+   if(!target){target=document.querySelector('.band.ink')||document.querySelector('section.sec')}
+   if(!target)return;
+   var text=target.innerText.replace(/\s+/g,' ').slice(0,4500);
+   var u=new SpeechSynthesisUtterance(text);u.rate=.95;
+   u.onend=function(){btn.classList.remove('on');btn.textContent='🔊 Listen to the Favorites'};
+   u.onerror=u.onend;s.cancel();s.speak(u);btn.classList.add('on');btn.textContent='⏸ Stop listening';
+  });
+ }
+ // Save current section as PDF
+ var printBtn=document.getElementById('print-section');
+ if(printBtn){
+  printBtn.addEventListener('click',function(){
+   var sections=[].slice.call(document.querySelectorAll('section.sec, section.band'));
+   var y=window.scrollY+window.innerHeight/3;
+   var active=sections[0];for(var i=0;i<sections.length;i++){if(sections[i].offsetTop<=y)active=sections[i]}
+   document.body.classList.add('print-section-only');
+   sections.forEach(function(s){s.classList.toggle('print-keep',s===active)});
+   setTimeout(function(){window.print();document.body.classList.remove('print-section-only');sections.forEach(function(s){s.classList.remove('print-keep')})},150);
+  });
+ }
 })();
 </script>
 

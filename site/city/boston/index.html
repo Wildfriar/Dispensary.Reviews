@@ -137,7 +137,17 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 .foot{border-top:1px solid var(--line);padding:30px 24px;text-align:center;color:var(--gray7);font-size:13px;background:#fafafa}
 .foot a{color:var(--gray7);text-decoration:none;margin:0 10px}
 .foot p{margin:4px 0}
-@media(max-width:760px){.top{padding:12px 16px}.wrap,.narrow{padding:0 16px}.hero-split .copy{padding:28px 20px}.hero-split h1{font-size:28px}.band{padding:30px 0;margin:0 0 36px}.sec{margin:0 0 36px}}</style>
+@media(max-width:760px){.top{padding:12px 16px}.wrap,.narrow{padding:0 16px}.hero-split .copy{padding:28px 20px}.hero-split h1{font-size:28px}.band{padding:30px 0;margin:0 0 36px}.sec{margin:0 0 36px}}
+.btn-tl{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1300;font:700 14px Inter;padding:11px 18px;border-radius:10px;text-decoration:none;border:0;transition:transform .15s}
+.btn-tl:hover{transform:translateY(-1px);text-decoration:none}
+.btn-ot{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);font:600 14px Inter;padding:11px 18px;border-radius:10px;text-decoration:none;border:1.5px solid var(--line);transition:background .15s;cursor:pointer}
+.btn-ot:hover{background:#f6f7f9;text-decoration:none}
+@media print{
+ body.print-section-only > *:not(.print-keep){display:none !important}
+ body.print-section-only .print-keep{display:block !important;background:#fff !important;color:#000 !important}
+ body.print-section-only .print-keep *{color:#000 !important}
+}
+</style>
 </head>
 <body>
 <header class="top">
@@ -159,7 +169,7 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 <a class="btn-ghost" href="/trail/boston/">Open the Boston Cannabis Trail</a>
 </div>
 </div>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Boston cannabis retail geography" style="width:100%;height:100%;min-height:460px;display:block;background:#dfe8dc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Boston cannabis retail geography" style="width:100%;height:100%;min-height:460px;display:block;background:#dfe8dc;object-fit:contain">
 <defs>
 <radialGradient id="dwash" cx="35%" cy="25%" r="90%"><stop offset="0" stop-color="#f3ece0"/><stop offset=".55" stop-color="#dcc9a8"/><stop offset="1" stop-color="#b59e76"/></radialGradient>
 <filter id="pinShadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" in="SourceAlpha"/><feOffset dy="2"/><feComponentTransfer><feFuncA type="linear" slope=".4"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -782,10 +792,59 @@ render('.cmp-sel-b','.cmp-out-b');
 </section>
 </div>
 
+
+<section class="sec" style="max-width:1140px;margin:0 auto 60px;padding:0 24px">
+<p class="kick">Save, Listen, Print</p>
+<h2>Take this Guide with you</h2>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">
+ <a class="btn-tl" href="/city/boston/boston-dispensary-guide-2027.pdf" download>📄 Full Guide PDF</a>
+ <a class="btn-ot" href="/city/boston/boston-dispensary-guide-walker.pdf" download>🗺️ Walker PDF (1-page)</a>
+ <button type="button" id="print-section" class="btn-ot">💾 Save current section as PDF</button>
+ <button type="button" id="listen-page" class="btn-ot">🔊 Listen to the Favorites</button>
+</div>
+<p style="font-size:12.5px;color:var(--gray7);margin-top:10px">Save-as-PDF prints the active section. Listen uses your browser's built-in text-to-speech — no account or installation needed.</p>
+</section>
+
 <footer class="foot">
 <p>© 2027 Dispensary.Reviews · Published by Mystic Ventures, LLC</p>
 <p><a href="/">Home</a> · <a href="/#explore">Explore cities</a> · <a href="/#state-laws">State laws</a> · <a href="/trail/boston/">Boston Cannabis Trail</a></p>
 <p style="font-size:11.5px;color:#9aa3ad;max-width:720px;margin:12px auto 0">Dispensary.Reviews is an independent editorial publication. For adults 21+ only. Nothing here constitutes legal, medical or financial advice. Cannabis is federally illegal in the United States.</p>
 </footer>
+
+<script>
+(function(){
+ // Text-to-speech on the Favorites section
+ var listenBtn=document.getElementById('listen-page');
+ if(listenBtn){
+  listenBtn.addEventListener('click',function(){
+   if(!('speechSynthesis' in window)){alert('Your browser does not support text-to-speech.');return}
+   var s=window.speechSynthesis;var btn=this;
+   if(btn.classList.contains('on')){s.cancel();btn.classList.remove('on');btn.textContent='🔊 Listen to the Favorites';return}
+   // Find the Favorites section by the kick text
+   var kicks=document.querySelectorAll('.kick');var target=null;
+   for(var i=0;i<kicks.length;i++){if(/favorite/i.test(kicks[i].textContent)){target=kicks[i].closest('section');break}}
+   if(!target){target=document.querySelector('.band.ink')||document.querySelector('section.sec')}
+   if(!target)return;
+   var text=target.innerText.replace(/\s+/g,' ').slice(0,4500);
+   var u=new SpeechSynthesisUtterance(text);u.rate=.95;
+   u.onend=function(){btn.classList.remove('on');btn.textContent='🔊 Listen to the Favorites'};
+   u.onerror=u.onend;s.cancel();s.speak(u);btn.classList.add('on');btn.textContent='⏸ Stop listening';
+  });
+ }
+ // Save current section as PDF
+ var printBtn=document.getElementById('print-section');
+ if(printBtn){
+  printBtn.addEventListener('click',function(){
+   var sections=[].slice.call(document.querySelectorAll('section.sec, section.band'));
+   var y=window.scrollY+window.innerHeight/3;
+   var active=sections[0];for(var i=0;i<sections.length;i++){if(sections[i].offsetTop<=y)active=sections[i]}
+   document.body.classList.add('print-section-only');
+   sections.forEach(function(s){s.classList.toggle('print-keep',s===active)});
+   setTimeout(function(){window.print();document.body.classList.remove('print-section-only');sections.forEach(function(s){s.classList.remove('print-keep')})},150);
+  });
+ }
+})();
+</script>
+
 </body>
 </html>
