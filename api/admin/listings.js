@@ -2,13 +2,9 @@
 // PATCH /api/admin/listings { id, changes:{...} }     → admin direct edit
 // DELETE /api/admin/listings { id }                   → remove listing
 const { requireAdmin, requireFreshSession, json } = require('../_session.js');
-const { db } = require('../_db.js');
+const { db, escapeRegex } = require('../_db.js');
 const { ObjectId } = require('mongodb');
-
-async function readJson(req) {
-  let s = ''; for await (const c of req) s += c;
-  return s ? JSON.parse(s) : {};
-}
+const { readJson } = require('../_body.js');
 
 const ALLOWED_FIELDS = new Set([
   'name', 'phone', 'email', 'website', 'description', 'address1', 'address2',
@@ -37,29 +33,46 @@ module.exports = async (req, res) => {
 
     const filter = {};
     if (state) filter.state = state;
-    if (q) filter.$or = [
-      { name: new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') },
-      { slug: new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') },
-      { city: new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') },
-    ];
-    // tier filter values: 'premium' | 'select' | 'free-claimed' | 'free-unclaimed'
-    // The paid filters key off featureTier directly. Free-claimed/-unclaimed
-    // require an ownership join we apply below after fetching the page.
+    if (q) {
+      const rx = new RegExp(escapeRegex(q), 'i');
+      filter.$or = [{ name: rx }, { slug: rx }, { city: rx }];
+    }
     if (tier === 'premium' || tier === 'select') filter.featureTier = tier;
     else if (tier === 'free-unclaimed' || tier === 'free-claimed') {
       filter.featureTier = { $nin: ['select', 'premium'] };
     }
 
-    const total = await col.countDocuments(filter);
-    let listings = await col.find(filter)
-      .project({ slug: 1, name: 1, city: 1, state: 1, featureTier: 1, suspended: 1, rating: 1, reviewCount: 1, featuredImage: 1 })
-      .sort({ name: 1 }).skip(skip).limit(limit).toArray();
+    // For free-claimed/-unclaimed we need the ownership join in-DB so the
+    // total count and pagination are correct. Otherwise a plain find() is
+    // cheaper and paginates straight off the listings index.
+    let total, listings;
+    if (tier === 'free-claimed' || tier === 'free-unclaimed') {
+      const match = tier === 'free-claimed' ? { 'owns.0': { $exists: true } } : { 'owns.0': { $exists: false } };
+      const pipeline = [
+        { $match: filter },
+        { $lookup: { from: 'listing_ownership', localField: 'slug', foreignField: 'listingId', as: 'owns' } },
+        { $match: match },
+      ];
+      const counted = await col.aggregate([...pipeline, { $count: 'n' }]).toArray();
+      total = counted[0]?.n || 0;
+      listings = await col.aggregate([
+        ...pipeline,
+        { $sort: { name: 1 } },
+        { $skip: skip },
+        { $limit: limit },
+        { $project: { slug: 1, name: 1, city: 1, state: 1, featureTier: 1, suspended: 1, rating: 1, reviewCount: 1, featuredImage: 1, owns: 1 } },
+      ]).toArray();
+    } else {
+      total = await col.countDocuments(filter);
+      listings = await col.find(filter)
+        .project({ slug: 1, name: 1, city: 1, state: 1, featureTier: 1, suspended: 1, rating: 1, reviewCount: 1, featuredImage: 1 })
+        .sort({ name: 1 }).skip(skip).limit(limit).toArray();
+    }
 
-    // Join ownership + owner email per returned page
+    // Join owner email per returned page
     const slugs = listings.map(l => l.slug);
     const owns = await d.collection('listing_ownership').find({ listingId: { $in: slugs } }).toArray();
     const ownerIds = owns.map(o => o.userId);
-    const { ObjectId } = require('mongodb');
     const oids = ownerIds.map(id => { try { return new ObjectId(id); } catch { return null; } }).filter(Boolean);
     const users = oids.length ? await d.collection('user').find({ _id: { $in: oids } })
       .project({ _id: 1, email: 1, name: 1 }).toArray() : [];
@@ -69,11 +82,7 @@ module.exports = async (req, res) => {
       const u = umap[o.userId];
       ownBySlug[o.listingId] = { userId: o.userId, email: u?.email || null, name: u?.name || null };
     }
-    listings = listings.map(l => ({ ...l, owner: ownBySlug[l.slug] || null }));
-
-    // Free-claimed / -unclaimed filter: apply after join, within the page
-    if (tier === 'free-claimed') listings = listings.filter(l => l.owner);
-    else if (tier === 'free-unclaimed') listings = listings.filter(l => !l.owner);
+    listings = listings.map(l => { const { owns: _, ...rest } = l; return { ...rest, owner: ownBySlug[l.slug] || null }; });
 
     return json(res, 200, { total, page, limit, listings });
   }

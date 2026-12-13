@@ -34,4 +34,9 @@ async function db() {
   return client.db(DB_NAME);
 }
 
-module.exports = { db, getClient, DB_NAME };
+// Escape user-supplied input for safe use in a `new RegExp(...)`. The hand-
+// rolled version was copy-pasted into admin/listings.js (3×) and admin/users.js
+// (2×); drift is a ReDoS footgun.
+function escapeRegex(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+module.exports = { db, getClient, DB_NAME, escapeRegex };

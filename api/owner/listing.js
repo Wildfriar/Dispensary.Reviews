@@ -2,12 +2,7 @@
 // PATCH /api/owner/listing { changes } → submit an edit (admin approves)
 const { requireOwner, json } = require('../_session.js');
 const { db } = require('../_db.js');
-const { ObjectId } = require('mongodb');
-
-async function readJson(req) {
-  let s = ''; for await (const c of req) s += c;
-  return s ? JSON.parse(s) : {};
-}
+const { readJson } = require('../_body.js');
 
 // Owner-editable fields. Identity-sensitive fields (name/address/license) are intentionally excluded —
 // those require admin.
@@ -25,8 +20,8 @@ module.exports = async (req, res) => {
   const own = await d.collection('listing_ownership').findOne({ userId: ctx.user.id });
   if (!own) return json(res, 404, { error: 'no listing claimed' });
 
-  let _id; try { _id = new ObjectId(own.listingId); } catch { return json(res, 500, { error: 'bad listingId' }); }
-  const listing = await d.collection('listings').findOne({ _id });
+  // listingId is the slug — all writers store it that way.
+  const listing = await d.collection('listings').findOne({ slug: own.listingId });
   if (!listing) return json(res, 404, { error: 'listing missing' });
 
   if (req.method === 'GET') {

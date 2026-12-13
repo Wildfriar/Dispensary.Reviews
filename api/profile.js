@@ -2,11 +2,7 @@
 // PATCH /api/profile → update phone, name
 const { requireUser, json } = require('./_session.js');
 const { db } = require('./_db.js');
-
-async function readJson(req) {
-  let data = ''; for await (const c of req) data += c;
-  return data ? JSON.parse(data) : {};
-}
+const { readJson } = require('./_body.js');
 
 module.exports = async (req, res) => {
   const ctx = await requireUser(req, res); if (!ctx) return;

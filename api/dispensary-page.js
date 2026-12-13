@@ -212,8 +212,9 @@ module.exports = async (req, res) => {
     const listing = await d.collection('listings').findOne({ slug });
     if (!listing) return notFound(res, slug);
 
-    // Apply approved edits overlay
-    const edit = await d.collection('listing_edits').findOne({ listingId: listing._id.toString(), status: 'approved' });
+    // Apply approved edits overlay. listingId is the slug everywhere; the
+    // previous _id.toString() lookup never matched any writer.
+    const edit = await d.collection('listing_edits').findOne({ listingId: slug, status: 'approved' });
     const merged = edit ? { ...listing, ...edit.changes } : listing;
     merged._id = listing._id.toString();
 
