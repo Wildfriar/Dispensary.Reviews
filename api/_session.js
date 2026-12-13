@@ -69,7 +69,7 @@ async function requireAdmin(req, res) {
 async function requireOwner(req, res) {
   const ctx = await requireUser(req, res);
   if (!ctx) return null;
-  if (!['owner', 'admin'].includes(ctx.profile.role)) {
+  if (ctx.profile.role !== 'owner') {
     json(res, 403, { error: 'owner only' });
     return null;
   }

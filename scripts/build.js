@@ -94,6 +94,10 @@ fs.writeFileSync(path.join(out, 'robots.txt'),
 User-agent: *
 Allow: /
 Disallow: /checkout
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /auth/
+Disallow: /api/
 
 # Search engines
 User-agent: Googlebot
