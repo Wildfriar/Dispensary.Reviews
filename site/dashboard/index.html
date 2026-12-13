@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner Dashboard — Dispensary.Reviews</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#333121;--teal:#026873;--navy:#023E73;--gold:#FFBE0B;--gray7:#374151;--line:#e5e7eb;--bg:#f6f7f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.top h1{font:700 17px Inter;margin:0}
+.top .right{color:var(--gray7);font-size:13px;display:flex;gap:16px;align-items:center}
+.top a{color:var(--gray7);text-decoration:none}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px}
+h2{font:700 22px Inter;margin:0 0 6px}
+.sub{color:var(--gray7);margin:0 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px}
+.card h3{font:700 16px Inter;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid .full{grid-column:1/-1}
+label{display:block;font-size:12px;color:var(--gray7);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+input[type=text],input[type=email],input[type=url],input[type=tel],textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;font:500 14px Inter;background:#fff}
+textarea{min-height:110px;resize:vertical;font-family:inherit}
+.row-flags{display:flex;flex-wrap:wrap;gap:16px;margin-top:6px}
+.row-flags label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:500;cursor:pointer;margin:0}
+.row-flags input{width:auto}
+.btn{padding:11px 20px;background:var(--teal);color:#fff;border:0;border-radius:8px;font:600 14px Inter;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.hero-preview{display:flex;gap:16px;align-items:center;background:#fafaf9;border:1px solid var(--line);border-radius:10px;padding:12px}
+.hero-preview img{width:100px;height:100px;object-fit:cover;border-radius:8px;background:#eee}
+.hero-preview .meta{flex:1}
+.hero-preview .name{font-weight:700;font-size:16px;margin-bottom:4px}
+.hero-preview .where{color:var(--gray7);font-size:13px}
+.pending{background:#fff8e1;border:1px solid var(--gold);border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:13px}
+.ok{color:#026873;font-weight:600;margin-top:8px}
+.err{color:#c0392b;font-weight:600;margin-top:8px}
+.gate{max-width:420px;margin:80px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px;text-align:center}
+.gate h3{margin:0 0 10px;font:700 20px Inter}
+.gate p{color:var(--gray7);margin:0 0 20px}
+.gate a{color:var(--teal);text-decoration:none;font-weight:600}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="gate" class="gate" style="display:none">
+  <h3>No claimed listing</h3>
+  <p id="gate-msg">You need to claim a listing before you can see this dashboard.</p>
+  <p><a href="/auth/login/">Sign in</a> · <a href="/">Browse listings to claim</a></p>
+</div>
+
+<div id="app" style="display:none">
+  <div class="top">
+    <h1>Dispensary.Reviews · Owner</h1>
+    <div class="right">
+      <span id="whoami"></span>
+      <a href="/">Site</a>
+      <a href="/auth/logout/">Sign out</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <h2 id="listing-name">—</h2>
+    <p class="sub" id="listing-sub">—</p>
+
+    <div class="card">
+      <div class="hero-preview">
+        <img id="hero-img" src="" alt="">
+        <div class="meta">
+          <div class="name" id="hero-name"></div>
+          <div class="where" id="hero-where"></div>
+          <div class="where" id="hero-rating" style="margin-top:4px"></div>
+        </div>
+        <a class="btn ghost" id="view-public" href="#" target="_blank" rel="noopener">View public page</a>
+      </div>
+    </div>
+
+    <div id="pending-notice"></div>
+
+    <form id="edit-form">
+      <div class="card">
+        <h3>Contact</h3>
+        <div class="grid">
+          <div><label>Phone</label><input type="tel" name="phone"></div>
+          <div><label>Email</label><input type="email" name="email"></div>
+          <div class="full"><label>Website</label><input type="url" name="website" placeholder="https://..."></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>About your dispensary</h3>
+        <div><label>Description</label><textarea name="description" placeholder="Tell customers what makes your store different."></textarea></div>
+      </div>
+
+      <div class="card">
+        <h3>Featured image</h3>
+        <div><label>Image URL</label><input type="url" name="featuredImage" placeholder="https://..."></div>
+        <p class="sub" style="font-size:12px;margin-top:8px">Paste a direct image URL. Recommended: 1200×675, under 400 KB.</p>
+      </div>
+
+      <div class="card">
+        <h3>Services</h3>
+        <div class="row-flags">
+          <label><input type="checkbox" name="deliveryEnabled"> Delivery</label>
+          <label><input type="checkbox" name="pickupEnabled"> Pickup</label>
+          <label><input type="checkbox" name="hasReservations"> Reservations</label>
+          <label><input type="checkbox" name="isAdaAccessible"> ADA accessible</label>
+          <label><input type="checkbox" name="hasVeteranDiscount"> Veteran discount</label>
+          <label><input type="checkbox" name="hasAtm"> ATM</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Payments</h3>
+        <div class="row-flags">
+          <label><input type="checkbox" name="acceptsCash"> Cash</label>
+          <label><input type="checkbox" name="acceptsCredit"> Credit</label>
+          <label><input type="checkbox" name="acceptsDebit"> Debit</label>
+        </div>
+      </div>
+
+      <div style="margin-top:4px">
+        <button class="btn" type="submit">Submit changes for review</button>
+        <span id="form-status"></span>
+      </div>
+      <p class="sub" style="font-size:12px;margin-top:10px">Your edits go to a review queue. An admin approves them before they appear on your public page.</p>
+    </form>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function api(path, opts={}){
+  const r = await fetch(path, { credentials:'same-origin', headers:{'content-type':'application/json'}, ...opts });
+  if (r.status === 401) { location.href = '/auth/login/?next=/dashboard/'; throw new Error('auth'); }
+  if (r.status === 403) { $('gate').style.display='block'; $('app').style.display='none'; throw new Error('forbidden'); }
+  if (r.status === 404) { $('gate').style.display='block'; $('app').style.display='none'; throw new Error('no listing'); }
+  if (!r.ok) throw new Error('http '+r.status);
+  return r.json();
+}
+
+function fill(l, pending){
+  $('listing-name').textContent = l.name || '—';
+  $('listing-sub').textContent = `${l.address1||''} · ${l.city||''}, ${l.state||''}`;
+  $('hero-img').src = l.featuredImage || '';
+  $('hero-name').textContent = l.name || '';
+  $('hero-where').textContent = `${l.city||''}, ${l.state||''}`;
+  $('hero-rating').textContent = `${l.rating||0} ★ · ${l.reviewCount||0} reviews`;
+  $('view-public').href = `/dispensary/${l.slug}/`;
+
+  // Apply pending edit values on top (what the owner last submitted, still unapproved)
+  const src = pending ? { ...l, ...pending.changes } : l;
+  const f = $('edit-form');
+  for (const el of f.elements) {
+    if (!el.name) continue;
+    if (el.type === 'checkbox') el.checked = !!src[el.name] || !!(src.flags && src.flags[el.name]);
+    else el.value = src[el.name] || '';
+  }
+
+  if (pending){
+    $('pending-notice').innerHTML = `<div class="pending">⏳ You have a pending edit awaiting admin approval (submitted ${esc(new Date(pending.createdAt).toLocaleDateString())}). You can keep editing — the latest version replaces the pending one.</div>`;
+  } else {
+    $('pending-notice').innerHTML = '';
+  }
+}
+
+$('edit-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const changes = {};
+  for (const el of e.target.elements) {
+    if (!el.name) continue;
+    if (el.type === 'checkbox') changes[el.name] = el.checked;
+    else if (el.value) changes[el.name] = el.value.trim();
+  }
+  $('form-status').innerHTML = '';
+  try {
+    await api('/api/owner/listing', { method:'PATCH', body: JSON.stringify({ changes }) });
+    $('form-status').innerHTML = '<span class="ok">✓ Submitted for review</span>';
+    load();
+  } catch (err) {
+    $('form-status').innerHTML = '<span class="err">Save failed. Try again.</span>';
+  }
+});
+
+async function load(){
+  try {
+    const me = await api('/api/profile');
+    $('whoami').textContent = me.user.email;
+    const d = await api('/api/owner/listing');
+    $('gate').style.display='none';
+    $('app').style.display='block';
+    fill(d.listing, d.pendingEdit);
+  } catch {}
+}
+load();
+</script>
+</body>
+</html>

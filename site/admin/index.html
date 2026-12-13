@@ -3,129 +3,288 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reviews moderation — Dispensary.Reviews</title>
+<title>Admin — Dispensary.Reviews</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#333121;--teal:#026873;--navy:#023E73;--gold:#FFBE0B;--gray7:#374151;--line:#e5e7eb}
+:root{--ink:#333121;--teal:#026873;--navy:#023E73;--gold:#FFBE0B;--gray6:#4b5563;--gray7:#374151;--line:#e5e7eb;--bg:#f6f7f5}
 *{box-sizing:border-box}
-body{margin:0;background:#f6f7f5;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
-.top{background:#fff;border-bottom:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
-.top h1{font:700 18px Inter;margin:0;color:var(--ink)}
-.top a{color:var(--gray7);text-decoration:none;font-size:14px}
-.wrap{max-width:900px;margin:0 auto;padding:28px 20px}
-.login{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;max-width:400px;margin:60px auto}
-.login h2{font:700 20px Inter;margin:0 0 6px}
-.login p{color:var(--gray7);margin:0 0 18px;font-size:14px}
-.login input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:500 15px Inter;margin-bottom:12px}
-.login button{width:100%;padding:12px;background:var(--teal);color:#fff;border:0;border-radius:10px;font:600 15px Inter;cursor:pointer}
-.err{color:#c0392b;font-size:13px;margin-top:8px;min-height:18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
-.card .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
-.card .stars{font-size:16px;color:var(--gold);letter-spacing:1px}
-.card .when{color:var(--gray7);font-size:12px}
-.card .who{font-weight:600;font-size:14px;color:var(--ink);margin-bottom:4px}
-.card .email{color:var(--gray7);font-size:12px;margin-bottom:10px}
-.card .listing{color:var(--teal);font-size:13px;font-weight:600;margin-bottom:6px}
-.card .listing a{color:inherit}
-.card .txt{color:var(--ink);font-size:14px;line-height:1.6;margin:10px 0 16px;white-space:pre-wrap}
-.btns{display:flex;gap:8px;flex-wrap:wrap}
-.btns button{padding:8px 14px;border:0;border-radius:8px;cursor:pointer;font:600 13px Inter}
-.btns .yes{background:#16a34a;color:#fff}
-.btns .no{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-.btns .spam{background:#c0392b;color:#fff}
-.empty{text-align:center;padding:60px 20px;color:var(--gray7)}
-.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
-.badge{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#fff;border-radius:999px;padding:4px 12px;font:600 12px Inter}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.top h1{font:700 17px Inter;margin:0}
+.top .right{display:flex;gap:16px;align-items:center;color:var(--gray7);font-size:13px}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 56px)}
+nav.side{background:#fff;border-right:1px solid var(--line);padding:16px 10px}
+nav.side a{display:block;padding:9px 12px;color:var(--gray7);text-decoration:none;border-radius:8px;font-weight:500;margin-bottom:2px}
+nav.side a.active{background:var(--teal);color:#fff}
+nav.side a:hover:not(.active){background:#eef2f1}
+nav.side .badge{float:right;background:var(--gold);color:#111;font-size:11px;padding:1px 6px;border-radius:9px;font-weight:700}
+main{padding:24px 28px;max-width:1200px}
+h2{font:700 22px Inter;margin:0 0 16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:24px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kpi .n{font:700 28px Inter;color:var(--ink);line-height:1}
+.kpi .l{font-size:12px;color:var(--gray7);margin-top:6px;text-transform:uppercase;letter-spacing:.5px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}
+th{background:#fafaf9;font-weight:600;color:var(--gray7)}
+tr:last-child td{border-bottom:0}
+.btn{display:inline-block;padding:7px 12px;background:var(--teal);color:#fff;border:0;border-radius:7px;font:600 12.5px Inter;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.btn.red{background:#c0392b}
+.btn.gray{background:#6b7280}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+input[type=text],input[type=email],input[type=search],input[type=url],select,textarea{padding:8px 11px;border:1px solid var(--line);border-radius:8px;font:500 13px Inter;background:#fff;width:100%;max-width:280px}
+.toolbar{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap}
+.toolbar input{max-width:320px}
+.pager{display:flex;gap:6px;justify-content:center;margin-top:16px}
+.pager button{padding:6px 11px;border:1px solid var(--line);background:#fff;border-radius:7px;cursor:pointer;font:500 12px Inter}
+.pager button:disabled{opacity:.4;cursor:not-allowed}
+.empty{padding:40px;text-align:center;color:var(--gray7);background:#fff;border:1px dashed var(--line);border-radius:12px}
+.pill{display:inline-block;padding:2px 8px;border-radius:9px;font-size:11px;font-weight:600;background:#eef2f1;color:var(--gray7)}
+.pill.admin{background:var(--navy);color:#fff}
+.pill.owner{background:var(--teal);color:#fff}
+.pill.user{background:#eef2f1;color:var(--gray7)}
+.pill.sus{background:#c0392b;color:#fff}
+.gate{max-width:420px;margin:80px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px;text-align:center}
+.gate h3{margin:0 0 10px;font:700 20px Inter}
+.gate p{color:var(--gray7);margin:0 0 20px}
+.gate a{color:var(--teal);text-decoration:none;font-weight:600}
+.panel{display:none}
+.panel.on{display:block}
+.err{color:#c0392b;font-size:13px;margin:8px 0}
+.ok{color:#026873;font-size:13px;margin:8px 0;font-weight:600}
+.thumb{width:40px;height:40px;object-fit:cover;border-radius:6px;background:#eee;display:block}
+@media (max-width:760px){.layout{grid-template-columns:1fr}nav.side{display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}nav.side a{white-space:nowrap}main{padding:16px}}
 </style>
 </head>
 <body>
-<header class="top">
-<h1>🔒 Reviews moderation</h1>
-<a href="#" id="logout">Log out</a>
-</header>
-<main class="wrap" id="app">
-<div style="text-align:center;padding:60px;color:var(--gray7)">Loading…</div>
-</main>
+
+<div id="gate" class="gate" style="display:none">
+  <h3>Admin only</h3>
+  <p>You need to be signed in as an admin to view this page.</p>
+  <p><a href="/auth/login/">Sign in</a> or <a href="/">return home</a></p>
+</div>
+
+<div id="app" style="display:none">
+  <div class="top">
+    <h1>Dispensary.Reviews · Admin</h1>
+    <div class="right">
+      <span id="whoami"></span>
+      <a href="/auth/logout/" style="color:var(--gray7)">Sign out</a>
+    </div>
+  </div>
+  <div class="layout">
+    <nav class="side">
+      <a href="#/dashboard" class="active" data-tab="dashboard">Dashboard</a>
+      <a href="#/claims" data-tab="claims">Claims <span class="badge" id="b-claims" style="display:none"></span></a>
+      <a href="#/edits" data-tab="edits">Edits <span class="badge" id="b-edits" style="display:none"></span></a>
+      <a href="#/listings" data-tab="listings">Listings</a>
+      <a href="#/users" data-tab="users">Users</a>
+    </nav>
+    <main>
+
+      <section class="panel on" id="p-dashboard">
+        <h2>Overview</h2>
+        <div class="kpis" id="kpis"></div>
+      </section>
+
+      <section class="panel" id="p-claims">
+        <h2>Pending claims</h2>
+        <div id="claims-list"></div>
+      </section>
+
+      <section class="panel" id="p-edits">
+        <h2>Pending listing edits</h2>
+        <div id="edits-list"></div>
+      </section>
+
+      <section class="panel" id="p-listings">
+        <h2>Listings</h2>
+        <div class="toolbar">
+          <input type="search" id="l-q" placeholder="Search by name, city, slug…">
+          <input type="text" id="l-state" placeholder="State (CA, CO…)" style="max-width:120px">
+          <button class="btn" id="l-go">Search</button>
+        </div>
+        <div id="listings-list"></div>
+      </section>
+
+      <section class="panel" id="p-users">
+        <h2>Users</h2>
+        <div class="toolbar">
+          <input type="search" id="u-q" placeholder="Search by email or name…">
+          <button class="btn" id="u-go">Search</button>
+        </div>
+        <div id="users-list"></div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
 <script>
-(async function(){
-  const app = document.getElementById('app');
-  const logout = document.getElementById('logout');
-  logout.style.display = 'none';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path, opts={}){
+  const r = await fetch(path, { credentials:'same-origin', headers:{'content-type':'application/json'}, ...opts });
+  if (r.status === 401 || r.status === 403) { showGate(); throw new Error('auth'); }
+  if (!r.ok) throw new Error('http '+r.status);
+  return r.json();
+}
+function showGate(){ $('gate').style.display='block'; $('app').style.display='none'; }
+function showApp(){ $('gate').style.display='none'; $('app').style.display='block'; }
 
-  async function showPending() {
-    const res = await fetch('/api/admin', { credentials: 'include' });
-    if (res.status === 401) return showLogin();
-    if (!res.ok) return app.innerHTML = '<p class="err" style="padding:24px">Server error. Try again.</p>';
-    const { pending } = await res.json();
-    logout.style.display = '';
-    if (!pending.length) {
-      app.innerHTML = '<div class="empty"><b>Inbox zero.</b>No reviews waiting. Nice.</div>';
-      return;
-    }
-    app.innerHTML = '<p style="margin:0 0 16px;color:var(--gray7)">'+pending.length+' review'+(pending.length===1?'':'s')+' waiting</p>' +
-      pending.map(renderCard).join('');
-    app.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', onModerate));
-  }
-
-  function renderCard(r) {
-    const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
-    const when = new Date(r.created_at).toLocaleString();
-    const safe = s => (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-    return '<div class="card" data-id="'+r.id+'">' +
-      '<div class="hd"><span class="stars">'+stars+'</span><span class="when">'+when+'</span></div>' +
-      '<div class="listing"><a href="/dispensary/'+safe(r.listing_id)+'/" target="_blank">'+safe(r.listing_id)+' ↗</a></div>' +
-      '<div class="who">'+safe(r.reviewer_name)+'</div>' +
-      '<div class="email">'+safe(r.reviewer_email)+'</div>' +
-      '<div class="txt">'+safe(r.text)+'</div>' +
-      '<div class="btns">' +
-        '<button class="yes"  data-m="approved" data-id="'+r.id+'">✓ Approve</button>' +
-        '<button class="no"   data-m="rejected" data-id="'+r.id+'">Reject</button>' +
-        '<button class="spam" data-m="spam"     data-id="'+r.id+'">Spam</button>' +
-      '</div></div>';
-  }
-
-  async function onModerate(e) {
-    const b = e.currentTarget; b.disabled = true;
-    const r = await fetch('/api/admin', {
-      method: 'PATCH', credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: b.dataset.id, status: b.dataset.m }),
-    });
-    if (r.ok) {
-      const card = b.closest('.card'); card.style.opacity = '0.4';
-      setTimeout(() => card.remove(), 300);
-    } else { b.disabled = false; alert('Failed'); }
-  }
-
-  function showLogin() {
-    logout.style.display = 'none';
-    app.innerHTML = '<div class="login"><h2>Sign in</h2><p>Reviews moderation. One password, set in Vercel env (<code>ADMIN_PASSWORD</code>).</p>' +
-      '<form id="lf"><input id="pw" type="password" placeholder="Password" autofocus>' +
-      '<button type="submit">Sign in</button><div class="err" id="er"></div></form></div>';
-    document.getElementById('lf').addEventListener('submit', async e => {
-      e.preventDefault();
-      const pw = document.getElementById('pw').value;
-      const er = document.getElementById('er'); er.textContent = '';
-      const r = await fetch('/api/admin', {
-        method: 'POST', credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: pw }),
-      });
-      if (r.ok) showPending(); else er.textContent = 'Wrong password.';
-    });
-  }
-
-  logout.addEventListener('click', async e => {
+// Tabs
+document.querySelectorAll('nav.side a').forEach(a => {
+  a.addEventListener('click', e => {
     e.preventDefault();
-    await fetch('/api/admin', { method: 'DELETE', credentials: 'include' });
-    showLogin();
+    document.querySelectorAll('nav.side a').forEach(x => x.classList.remove('active'));
+    a.classList.add('active');
+    const tab = a.dataset.tab;
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+    $('p-'+tab).classList.add('on');
+    loadTab(tab);
+    history.replaceState(null, '', '#/'+tab);
   });
+});
 
-  showPending();
+async function loadDashboard(){
+  const s = await api('/api/admin/stats');
+  $('kpis').innerHTML = [
+    ['Listings', s.listings],['Users', s.users],['Owners', s.owners],
+    ['Pending claims', s.claimsPending],['Pending edits', s.editsPending],
+  ].map(([l,n])=>`<div class="kpi"><div class="n">${n.toLocaleString()}</div><div class="l">${l}</div></div>`).join('');
+  if (s.claimsPending>0){ $('b-claims').textContent=s.claimsPending; $('b-claims').style.display='inline-block'; }
+  if (s.editsPending>0){ $('b-edits').textContent=s.editsPending; $('b-edits').style.display='inline-block'; }
+}
+
+async function loadClaims(){
+  const { claims } = await api('/api/admin/claims?status=pending');
+  if (!claims.length){ $('claims-list').innerHTML='<div class="empty">No pending claims.</div>'; return; }
+  $('claims-list').innerHTML = '<table><thead><tr><th>Listing</th><th>User</th><th>Evidence</th><th>Submitted</th><th></th></tr></thead><tbody>' +
+    claims.map(c=>`<tr>
+      <td><code>${esc(c.listingId)}</code></td>
+      <td>${esc(c.userId)}</td>
+      <td>${c.evidenceUrl?`<a href="${esc(c.evidenceUrl)}" target="_blank" rel="noopener">${esc(c.evidenceUrl)}</a>`:'<em>none</em>'}</td>
+      <td>${esc(new Date(c.createdAt).toLocaleDateString())}</td>
+      <td class="row-actions">
+        <button class="btn" data-approve="${c._id}">Approve</button>
+        <button class="btn red" data-reject="${c._id}">Reject</button>
+      </td>
+    </tr>`).join('') + '</tbody></table>';
+  $('claims-list').querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>decideClaim(b.dataset.approve,'verified'));
+  $('claims-list').querySelectorAll('[data-reject]').forEach(b=>b.onclick=()=>decideClaim(b.dataset.reject,'rejected'));
+}
+async function decideClaim(id, status){
+  const reason = status==='rejected' ? (prompt('Reason for rejection?')||'') : '';
+  await api('/api/admin/claims', { method:'PATCH', body: JSON.stringify({ id, status, reason }) });
+  loadClaims(); loadDashboard();
+}
+
+async function loadEdits(){
+  const { edits } = await api('/api/admin/edits?status=pending');
+  if (!edits.length){ $('edits-list').innerHTML='<div class="empty">No pending edits.</div>'; return; }
+  $('edits-list').innerHTML = '<table><thead><tr><th>Listing</th><th>Changes</th><th>Submitted</th><th></th></tr></thead><tbody>' +
+    edits.map(e=>`<tr>
+      <td><code>${esc(e.listingId)}</code></td>
+      <td><pre style="margin:0;font:12px/1.5 monospace;white-space:pre-wrap">${esc(JSON.stringify(e.changes,null,1))}</pre></td>
+      <td>${esc(new Date(e.createdAt).toLocaleDateString())}</td>
+      <td class="row-actions">
+        <button class="btn" data-approve="${e._id}">Approve</button>
+        <button class="btn red" data-reject="${e._id}">Reject</button>
+      </td>
+    </tr>`).join('') + '</tbody></table>';
+  $('edits-list').querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>decideEdit(b.dataset.approve,'approved'));
+  $('edits-list').querySelectorAll('[data-reject]').forEach(b=>b.onclick=()=>decideEdit(b.dataset.reject,'rejected'));
+}
+async function decideEdit(id, status){
+  const reason = status==='rejected' ? (prompt('Reason?')||'') : '';
+  await api('/api/admin/edits', { method:'PATCH', body: JSON.stringify({ id, status, reason }) });
+  loadEdits(); loadDashboard();
+}
+
+async function loadListings(page=1){
+  const q = encodeURIComponent($('l-q').value||'');
+  const state = encodeURIComponent($('l-state').value||'');
+  const { listings, total } = await api(`/api/admin/listings?q=${q}&state=${state}&page=${page}&limit=50`);
+  if (!listings.length){ $('listings-list').innerHTML='<div class="empty">No matches.</div>'; return; }
+  $('listings-list').innerHTML = `<p style="color:var(--gray7);font-size:13px;margin:0 0 10px">${total.toLocaleString()} results</p>` +
+    '<table><thead><tr><th></th><th>Name</th><th>City</th><th>Tier</th><th>Rating</th><th>Status</th><th></th></tr></thead><tbody>' +
+    listings.map(l=>`<tr>
+      <td><img class="thumb" src="${esc(l.featuredImage||'')}" loading="lazy" onerror="this.style.visibility='hidden'"></td>
+      <td><strong>${esc(l.name)}</strong><br><code style="font-size:11px;color:#999">${esc(l.slug)}</code></td>
+      <td>${esc(l.city)}, ${esc(l.state)}</td>
+      <td>${esc(l.featureTier)}</td>
+      <td>${l.rating||'—'} <span style="color:#999">(${l.reviewCount||0})</span></td>
+      <td>${l.suspended?'<span class="pill sus">suspended</span>':'<span class="pill">active</span>'}</td>
+      <td class="row-actions">
+        <a class="btn ghost" href="/dispensary/${esc(l.slug)}/" target="_blank">View</a>
+        <button class="btn gray" data-sus="${l._id}" data-cur="${l.suspended?1:0}">${l.suspended?'Unsuspend':'Suspend'}</button>
+      </td>
+    </tr>`).join('') + '</tbody></table>';
+  $('listings-list').querySelectorAll('[data-sus]').forEach(b=>b.onclick=async()=>{
+    await api('/api/admin/listings',{method:'PATCH',body:JSON.stringify({id:b.dataset.sus,changes:{suspended:b.dataset.cur==='0'}})});
+    loadListings(page);
+  });
+}
+
+async function loadUsers(page=1){
+  const q = encodeURIComponent($('u-q').value||'');
+  const { users, total } = await api(`/api/admin/users?q=${q}&page=${page}&limit=50`);
+  if (!users.length){ $('users-list').innerHTML='<div class="empty">No matches.</div>'; return; }
+  $('users-list').innerHTML = `<p style="color:var(--gray7);font-size:13px;margin:0 0 10px">${total.toLocaleString()} users</p>` +
+    '<table><thead><tr><th>Email</th><th>Name</th><th>Role</th><th>Owned</th><th>Joined</th><th></th></tr></thead><tbody>' +
+    users.map(u=>`<tr>
+      <td>${esc(u.email)}</td>
+      <td>${esc(u.name||'—')}</td>
+      <td><span class="pill ${u.role}">${u.role}</span>${u.suspended?' <span class="pill sus">suspended</span>':''}</td>
+      <td>${u.ownedListingIds.length}</td>
+      <td>${esc(u.createdAt?new Date(u.createdAt).toLocaleDateString():'—')}</td>
+      <td class="row-actions">
+        <select data-role="${u.id}" ${u.id===_me?'disabled':''}>
+          ${['user','owner','admin'].map(r=>`<option value="${r}" ${r===u.role?'selected':''}>${r}</option>`).join('')}
+        </select>
+        <button class="btn gray" data-sus="${u.id}" data-cur="${u.suspended?1:0}">${u.suspended?'Unsuspend':'Suspend'}</button>
+      </td>
+    </tr>`).join('') + '</tbody></table>';
+  $('users-list').querySelectorAll('[data-role]').forEach(s=>s.onchange=async()=>{
+    await api('/api/admin/users',{method:'PATCH',body:JSON.stringify({userId:s.dataset.role,role:s.value})});
+    loadUsers(page);
+  });
+  $('users-list').querySelectorAll('[data-sus]').forEach(b=>b.onclick=async()=>{
+    await api('/api/admin/users',{method:'PATCH',body:JSON.stringify({userId:b.dataset.sus,suspended:b.dataset.cur==='0'})});
+    loadUsers(page);
+  });
+}
+
+function loadTab(tab){
+  if (tab==='dashboard') loadDashboard();
+  else if (tab==='claims') loadClaims();
+  else if (tab==='edits') loadEdits();
+  else if (tab==='listings') loadListings();
+  else if (tab==='users') loadUsers();
+}
+
+let _me = '';
+(async () => {
+  try {
+    const p = await api('/api/profile');
+    if (p.profile.role !== 'admin') { showGate(); return; }
+    _me = p.profile.userId;
+    $('whoami').textContent = p.user.email;
+    showApp();
+    const tab = (location.hash.replace('#/','')||'dashboard');
+    document.querySelector(`nav.side a[data-tab="${tab}"]`)?.click();
+    loadDashboard();
+  } catch { showGate(); }
 })();
+
+$('l-go').onclick = () => loadListings(1);
+$('u-go').onclick = () => loadUsers(1);
+$('l-q').addEventListener('keypress', e => { if (e.key==='Enter') loadListings(1); });
+$('u-q').addEventListener('keypress', e => { if (e.key==='Enter') loadUsers(1); });
 </script>
 </body>
 </html>

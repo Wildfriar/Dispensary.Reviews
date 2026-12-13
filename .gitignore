@@ -4,3 +4,12 @@ dist/
 *.log
 source-data/dutchie-resolved.json
 source-data/jane-resolved.json
+.env
+.env.*
+!.env.example
+atlas-credentials.env
+
+# Large input data + scratch caches (10+ MB, regenerable)
+leafly-dispensaries-us-*.csv
+leafly-dispensaries-us-*.csv.*
+*.progress.log

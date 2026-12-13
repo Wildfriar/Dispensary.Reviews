@@ -1,5 +1,10 @@
-// Minimal zero-dependency Node.js server for the built site (dist/).
+// Dev server for the built site (dist/) with API route support.
 // Usage: npm run build && npm start   (PORT env var, default 3000)
+//
+// Routes:
+//   /api/auth/*  → Better Auth (sign up, sign in, magic link, session, sign out)
+//   everything else → static file from dist/ (or site/ if dist/ doesn't exist)
+require('dotenv').config();
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -13,10 +18,61 @@ const types = {
   '.webp': 'image/webp', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8',
 };
 
-http.createServer((req, res) => {
-  let rel;
-  try { rel = decodeURIComponent(new URL(req.url, 'http://x').pathname); }
-  catch { res.writeHead(400); return res.end('Bad request'); }
+// Lazy-loaded Vercel-style API handlers keyed by their mount path.
+// Order matters: more-specific prefixes first.
+const apiRoutes = [
+  { prefix: '/api/auth/', module: './api/auth/[...all].js' },
+  { exact: '/api/listings', module: './api/listings.js' },
+  { exact: '/api/dispensary', module: './api/dispensary.js' },
+  { exact: '/api/profile', module: './api/profile.js' },
+  { exact: '/api/claims', module: './api/claims.js' },
+  { exact: '/api/admin/stats', module: './api/admin/stats.js' },
+  { exact: '/api/admin/claims', module: './api/admin/claims.js' },
+  { exact: '/api/admin/listings', module: './api/admin/listings.js' },
+  { exact: '/api/admin/users', module: './api/admin/users.js' },
+  { exact: '/api/admin/edits', module: './api/admin/edits.js' },
+  { exact: '/api/owner/listing', module: './api/owner/listing.js' },
+];
+const handlerCache = new Map();
+function loadHandler(mod) {
+  if (!handlerCache.has(mod)) handlerCache.set(mod, require(mod));
+  return handlerCache.get(mod);
+}
+
+// Adapt a Node res so Vercel-style `res.status().setHeader().end()` chains work.
+function enrichRes(res) {
+  res.status = function (code) { this.statusCode = code; return this; };
+  return res;
+}
+
+http.createServer(async (req, res) => {
+  const pathname = (() => {
+    try { return decodeURIComponent(new URL(req.url, 'http://x').pathname); }
+    catch { return '/'; }
+  })();
+
+  // API routes
+  const route = apiRoutes.find(r =>
+    (r.prefix && pathname.startsWith(r.prefix)) ||
+    (r.exact && (pathname === r.exact || pathname === r.exact + '/'))
+  );
+  if (route) {
+    try {
+      const handler = loadHandler(path.resolve(__dirname, route.module));
+      enrichRes(res);
+      await handler(req, res);
+    } catch (e) {
+      console.error('[api]', e);
+      if (!res.headersSent) {
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'server error', detail: e.message }));
+      }
+    }
+    return;
+  }
+
+  // Static files
+  let rel = pathname;
   if (rel.endsWith('/')) rel += 'index.html';
   const file = path.join(root, path.normalize(rel));
   if (!file.startsWith(root + path.sep)) { res.writeHead(403); return res.end('Forbidden'); }
@@ -33,4 +89,4 @@ http.createServer((req, res) => {
     });
     fs.createReadStream(target).pipe(res);
   });
-}).listen(port, () => console.log(`Dispensary.Reviews running at http://localhost:${port} (serving ${path.basename(root)}/)`));
+}).listen(port, () => console.log(`Dispensary.Reviews running at http://localhost:${port} (serving ${path.basename(root)}/, /api/auth/* → Better Auth)`));

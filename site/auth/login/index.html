@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Dispensary.Reviews</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://dispensary.reviews/auth/login/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--ink:#333121;--teal:#026873;--gold:#FFBE0B;--line:#e5e7eb;--gray7:#374151}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f3;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}
+.card{background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:32px;width:100%;max-width:420px}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.logo b{font:800 20px Inter;letter-spacing:-.01em}
+.logo svg{width:28px;height:28px}
+h1{font:700 24px/1.2 Inter;margin:12px 0 4px}
+.sub{color:var(--gray7);font-size:14px;margin:0 0 20px}
+label{display:block;font:600 12px Inter;color:var(--gray7);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+input{width:100%;height:48px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font:500 16px Inter;outline:none}
+input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(2,104,115,.15)}
+.btn{display:block;width:100%;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:14px;font:600 15px Inter;cursor:pointer;margin-top:20px}
+.btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--teal);margin-top:10px}
+.btn:disabled{opacity:.6;cursor:wait}
+.alt{text-align:center;color:var(--gray7);font-size:14px;margin:18px 0 0}
+.alt a{color:var(--teal);font-weight:600;text-decoration:none}
+.msg{margin-top:14px;padding:12px 14px;border-radius:8px;font-size:14px;display:none}
+.msg.err{background:#fef2f2;color:#991b1b;display:block}
+.msg.ok{background:#ecfdf5;color:#065f46;display:block}
+.tabs{display:flex;gap:6px;background:#f3f4f2;padding:4px;border-radius:10px;margin:4px 0 8px}
+.tabs button{flex:1;background:transparent;border:0;padding:10px;font:600 13px Inter;color:var(--gray7);border-radius:7px;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.foot{color:#9ca3af;font-size:12px;text-align:center;margin-top:22px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<form class="card" id="f" novalidate>
+ <div class="logo"><svg viewBox="0 0 64 64"><rect width="58" height="58" x="3" y="3" rx="10" fill="#FFBE0B"/><path d="M60 15 25 48 13 36l5-5 7 7L55 10z" fill="#fff"/></svg><b>Dispensary.Reviews</b></div>
+ <h1>Sign in</h1>
+ <p class="sub">Manage your listing and respond to reviews.</p>
+ <div class="tabs" role="tablist">
+  <button type="button" class="on" data-tab="pw">Password</button>
+  <button type="button" data-tab="ml">Magic link</button>
+ </div>
+ <label for="email">Email</label>
+ <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+ <div id="pw-block">
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password">
+ </div>
+ <button class="btn" type="submit" id="submit">Sign in</button>
+ <p class="msg" id="msg"></p>
+ <p class="alt">New here? <a href="/auth/signup/">Create an account</a></p>
+ <p class="foot">Trouble signing in? <a href="mailto:support@dispensary.reviews">Contact support</a></p>
+</form>
+<script>
+let mode = 'pw';
+const pwBlock = document.getElementById('pw-block');
+const submit = document.getElementById('submit');
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on', x===b));
+ mode = b.dataset.tab;
+ pwBlock.classList.toggle('hide', mode==='ml');
+ submit.textContent = mode==='ml' ? 'Email me a magic link' : 'Sign in';
+}));
+document.getElementById('f').addEventListener('submit', async e => {
+ e.preventDefault();
+ const f = e.target, msg = document.getElementById('msg'), btn = submit;
+ msg.className = 'msg'; btn.disabled = true;
+ btn.textContent = mode==='ml' ? 'Sending…' : 'Signing in…';
+ try {
+  if (mode === 'ml') {
+   const r = await fetch('/api/auth/sign-in/magic-link', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ email: f.email.value, callbackURL: '/dashboard/' }),
+   });
+   const data = await r.json().catch(()=>({}));
+   if (!r.ok) throw new Error(data.message || data.error || 'Failed to send link');
+   msg.className = 'msg ok'; msg.textContent = 'Check your email for a one-click sign-in link.';
+   btn.disabled = false; btn.textContent = 'Email me a magic link';
+  } else {
+   const r = await fetch('/api/auth/sign-in/email', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ email: f.email.value, password: f.password.value }),
+   });
+   const data = await r.json().catch(()=>({}));
+   if (!r.ok) throw new Error(data.message || data.error || 'Invalid credentials');
+   msg.className = 'msg ok'; msg.textContent = 'Signed in. Redirecting…';
+   setTimeout(()=>location.href='/dashboard/', 400);
+  }
+ } catch (err) {
+  msg.className = 'msg err'; msg.textContent = err.message;
+  btn.disabled = false; btn.textContent = mode==='ml' ? 'Email me a magic link' : 'Sign in';
+ }
+});
+</script>
+</body>
+</html>

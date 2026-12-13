@@ -77,6 +77,11 @@ nav.main{display:flex;align-items:center;gap:2px;margin-left:10px}
 .hsearch input::placeholder{color:var(--ink)}
 .hsearch button{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:22px;height:22px;padding:0}.hsearch button svg{width:22px;height:22px;display:block}
 .burger{display:none;margin-left:auto;width:44px;height:44px;align-items:center;justify-content:center}
+.authbar{display:flex;gap:10px;align-items:center;margin-left:12px}
+.authbar .authlink{padding:7px 14px;border-radius:7px;text-decoration:none;font:600 13px Inter,system-ui,sans-serif;color:#026873;border:1px solid #026873}
+.authbar .authlink.muted{color:#374151;border-color:#e5e7eb}
+.authbar .authlink.primary{background:#026873;color:#fff;border-color:#026873}
+@media (max-width:980px){.authbar{display:none}}
 /* hero */
 .hero{padding:62px 0 56px;text-align:center}
 .brand-eyebrow{font-family:var(--eyebrow-family);font-size:var(--eyebrow-size);font-weight:var(--eyebrow-weight);line-height:var(--eyebrow-lh);letter-spacing:var(--eyebrow-tracking);text-transform:var(--eyebrow-case);color:var(--eyebrow-color);margin:0 auto var(--eyebrow-mb);max-width:100%;text-align:center;word-break:break-word;overflow-wrap:anywhere}
@@ -521,6 +526,7 @@ html,body{overflow-x:hidden}
    <div class="nv"><a href="#" data-modal="contact">Contact</a></div>
   </nav>
   <form class="hsearch" id="hs" role="search"><input id="hsq" placeholder="Search dispensaries..." aria-label="Search dispensaries"><button aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="#333121" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
+  <div id="authbar" class="authbar"></div>
   <button class="burger" id="burger" aria-label="Menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#333121" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  </div>
 </header>
@@ -979,5 +985,6 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>documen
 Promise.resolve([window.__DATA,window.__MAP]).then(([d,m])=>{D=d;MAP=m;try{document.getElementById('ldfeat').textContent=JSON.stringify({'@context':'https://schema.org','@type':'ItemList','name':'Featured licensed dispensaries on Dispensary.Reviews','itemListElement':D.listings.filter(l=>l.sel).slice(0,30).map((l,i)=>({'@type':'ListItem','position':i+1,'url':'https://dispensary.reviews/#d-'+l.id,'name':l.n+' — '+l.c+', '+l.s}))})}catch(e){}D.states.forEach(s=>S[s.c]=s);D.listings.forEach(l=>byId[l.id]=l);$('#foot').innerHTML=foot();route()}).catch(()=>{$('#app').innerHTML='<p style="padding:80px;text-align:center">Could not load listings. Please refresh.</p>'});
 }
 </script>
+<script src="/js/spa-auth.js" defer></script>
 </body>
 </html>
