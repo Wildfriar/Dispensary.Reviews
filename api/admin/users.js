@@ -1,12 +1,8 @@
 // GET   /api/admin/users?q=&page=&limit=
 // PATCH /api/admin/users { userId, role?, suspended? }
 const { requireAdmin, requireFreshSession, json } = require('../_session.js');
-const { db } = require('../_db.js');
-
-async function readJson(req) {
-  let s = ''; for await (const c of req) s += c;
-  return s ? JSON.parse(s) : {};
-}
+const { db, escapeRegex } = require('../_db.js');
+const { readJson } = require('../_body.js');
 function toInt(v, d) { const n = parseInt(v, 10); return Number.isFinite(n) ? n : d; }
 
 module.exports = async (req, res) => {
@@ -20,10 +16,7 @@ module.exports = async (req, res) => {
     const limit = Math.min(200, Math.max(1, toInt(url.searchParams.get('limit'), 50)));
     const skip = (page - 1) * limit;
 
-    const filter = q ? { $or: [
-      { email: new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') },
-      { name: new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') },
-    ] } : {};
+    const filter = q ? (() => { const rx = new RegExp(escapeRegex(q), 'i'); return { $or: [{ email: rx }, { name: rx }] }; })() : {};
 
     const total = await d.collection('user').countDocuments(filter);
     const users = await d.collection('user').find(filter)

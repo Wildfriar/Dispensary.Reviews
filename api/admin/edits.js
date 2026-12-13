@@ -5,11 +5,7 @@
 const { requireAdmin, json } = require('../_session.js');
 const { db } = require('../_db.js');
 const { ObjectId } = require('mongodb');
-
-async function readJson(req) {
-  let s = ''; for await (const c of req) s += c;
-  return s ? JSON.parse(s) : {};
-}
+const { readJson } = require('../_body.js');
 
 module.exports = async (req, res) => {
   const ctx = await requireAdmin(req, res); if (!ctx) return;

@@ -5,11 +5,7 @@
 // has no other owned listings. Admins are never demoted.
 const { requireAdmin, requireFreshSession, json, syncOwnerRole } = require('../_session.js');
 const { db } = require('../_db.js');
-
-async function readJson(req) {
-  let s = ''; for await (const c of req) s += c;
-  return s ? JSON.parse(s) : {};
-}
+const { readJson } = require('../_body.js');
 
 module.exports = async (req, res) => {
   const ctx = await requireAdmin(req, res); if (!ctx) return;
