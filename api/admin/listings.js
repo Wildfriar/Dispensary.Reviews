@@ -26,8 +26,9 @@ module.exports = async (req, res) => {
 
   if (req.method === 'GET') {
     const url = new URL(req.url, 'http://x');
-    const q = (url.searchParams.get('q') || '').trim();
-    const state = (url.searchParams.get('state') || '').trim().toUpperCase();
+    // Cap search length so a malicious regex can't scan every doc in Mongo.
+    const q = (url.searchParams.get('q') || '').trim().slice(0, 80);
+    const state = (url.searchParams.get('state') || '').trim().toUpperCase().slice(0, 2);
     const page = Math.max(1, toInt(url.searchParams.get('page'), 1));
     const limit = Math.min(200, Math.max(1, toInt(url.searchParams.get('limit'), 50)));
     const skip = (page - 1) * limit;

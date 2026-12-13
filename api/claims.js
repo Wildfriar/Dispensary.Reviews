@@ -2,6 +2,7 @@
 // GET  /api/claims                                     → current user's claims
 const { requireUser, json } = require('./_session.js');
 const { db } = require('./_db.js');
+const rl = require('./_ratelimit.js');
 
 async function readJson(req) {
   let data = ''; for await (const c of req) data += c;
@@ -22,6 +23,7 @@ module.exports = async (req, res) => {
   }
 
   if (req.method === 'POST') {
+    if (!rl.limit(req, res, { bucket: 'claims.post', limit: 10, windowMs: 3600 * 1000 })) return;
     let body; try { body = await readJson(req); } catch { return json(res, 400, { error: 'bad json' }); }
     const listingId   = String(body.listingId || '').trim();
     const evidenceUrl = String(body.evidenceUrl || '').trim();
