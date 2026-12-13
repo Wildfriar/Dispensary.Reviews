@@ -35,6 +35,12 @@ tr:last-child td{border-bottom:0}
 .btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--teal)}
 .btn.red{background:#c0392b}
 .btn.gray{background:#6b7280}
+.pager{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:16px}
+.pager .pg{padding:7px 12px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:7px;font:600 12.5px Inter;cursor:pointer}
+.pager .pg:hover:not(:disabled){border-color:var(--teal);color:var(--teal)}
+.pager .pg.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.pager .pg:disabled{opacity:.4;cursor:not-allowed}
+.pager .pg-meta{color:var(--gray7);font-size:12px;margin-left:auto}
 .row-actions{display:flex;gap:6px;flex-wrap:wrap}
 input[type=text],input[type=email],input[type=search],input[type=url],select,textarea{padding:8px 11px;border:1px solid var(--line);border-radius:8px;font:500 13px Inter;background:#fff;width:100%;max-width:280px}
 .toolbar{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap}
@@ -210,10 +216,28 @@ async function decideEdit(id, status){
   loadEdits(); loadDashboard();
 }
 
+function renderPager(page, total, limit){
+  const pages = Math.max(1, Math.ceil(total / limit));
+  if (pages <= 1) return '';
+  const first = Math.max(1, Math.min(page - 2, pages - 4));
+  const last = Math.min(pages, first + 4);
+  const nums = [];
+  for (let i = first; i <= last; i++){
+    nums.push(`<button class="pg${i===page?' on':''}" data-pg="${i}">${i}</button>`);
+  }
+  return `<div class="pager">
+    <button class="pg" data-pg="${Math.max(1,page-1)}" ${page===1?'disabled':''}>‹ Prev</button>
+    ${nums.join('')}
+    <button class="pg" data-pg="${Math.min(pages,page+1)}" ${page===pages?'disabled':''}>Next ›</button>
+    <span class="pg-meta">Page ${page} of ${pages} · ${total.toLocaleString()} total</span>
+  </div>`;
+}
+
 async function loadListings(page=1){
   const q = encodeURIComponent($('l-q').value||'');
   const state = encodeURIComponent($('l-state').value||'');
-  const { listings, total } = await api(`/api/admin/listings?q=${q}&state=${state}&page=${page}&limit=50`);
+  const limit = 50;
+  const { listings, total } = await api(`/api/admin/listings?q=${q}&state=${state}&page=${page}&limit=${limit}`);
   if (!listings.length){ $('listings-list').innerHTML='<div class="empty">No matches.</div>'; return; }
   $('listings-list').innerHTML = `<p style="color:var(--gray7);font-size:13px;margin:0 0 10px">${total.toLocaleString()} results</p>` +
     '<table><thead><tr><th></th><th>Name</th><th>City</th><th>Tier</th><th>Rating</th><th>Status</th><th></th></tr></thead><tbody>' +
@@ -228,16 +252,20 @@ async function loadListings(page=1){
         <a class="btn ghost" href="/dispensary/${esc(l.slug)}/" target="_blank">View</a>
         <button class="btn gray" data-sus="${l._id}" data-cur="${l.suspended?1:0}">${l.suspended?'Unsuspend':'Suspend'}</button>
       </td>
-    </tr>`).join('') + '</tbody></table>';
+    </tr>`).join('') + '</tbody></table>' + renderPager(page, total, limit);
   $('listings-list').querySelectorAll('[data-sus]').forEach(b=>b.onclick=async()=>{
     await api('/api/admin/listings',{method:'PATCH',body:JSON.stringify({id:b.dataset.sus,changes:{suspended:b.dataset.cur==='0'}})});
     loadListings(page);
+  });
+  $('listings-list').querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{
+    const n = parseInt(b.dataset.pg,10); if (n && n !== page) { loadListings(n); window.scrollTo({top:0,behavior:'smooth'}); }
   });
 }
 
 async function loadUsers(page=1){
   const q = encodeURIComponent($('u-q').value||'');
-  const { users, total } = await api(`/api/admin/users?q=${q}&page=${page}&limit=50`);
+  const limit = 50;
+  const { users, total } = await api(`/api/admin/users?q=${q}&page=${page}&limit=${limit}`);
   if (!users.length){ $('users-list').innerHTML='<div class="empty">No matches.</div>'; return; }
   $('users-list').innerHTML = `<p style="color:var(--gray7);font-size:13px;margin:0 0 10px">${total.toLocaleString()} users</p>` +
     '<table><thead><tr><th>Email</th><th>Name</th><th>Role</th><th>Owned</th><th>Joined</th><th></th></tr></thead><tbody>' +
@@ -253,7 +281,10 @@ async function loadUsers(page=1){
         </select>
         <button class="btn gray" data-sus="${u.id}" data-cur="${u.suspended?1:0}">${u.suspended?'Unsuspend':'Suspend'}</button>
       </td>
-    </tr>`).join('') + '</tbody></table>';
+    </tr>`).join('') + '</tbody></table>' + renderPager(page, total, limit);
+  $('users-list').querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{
+    const n = parseInt(b.dataset.pg,10); if (n && n !== page) { loadUsers(n); window.scrollTo({top:0,behavior:'smooth'}); }
+  });
   $('users-list').querySelectorAll('[data-role]').forEach(s=>s.onchange=async()=>{
     await api('/api/admin/users',{method:'PATCH',body:JSON.stringify({userId:s.dataset.role,role:s.value})});
     loadUsers(page);
