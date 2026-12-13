@@ -49,4 +49,4 @@ function limit(req, res, { bucket, limit: max, windowMs }) {
   return true;
 }
 
-module.exports = { limit, check, clientIp };
+module.exports = { limit };
