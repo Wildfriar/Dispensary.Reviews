@@ -258,6 +258,14 @@ function render(outDir, D) {
   const stateName = {}; for (const s of D.states) stateName[s.c] = s.n;
   let count = 0;
 
+  // Also emit per-region outline SVGs as static files so the homepage SPA
+  // and anything else can <img>-reference them without inlining markup.
+  const outlineDir = path.join(outDir, 'img', 'region-outlines');
+  fs.mkdirSync(outlineDir, { recursive: true });
+  for (const [slug, r] of Object.entries(REGIONS)) {
+    fs.writeFileSync(path.join(outlineDir, `${slug}.svg`), regionOutlineSvg(r.states, '#ffffff'));
+  }
+
   for (const flow of ['guides','trails']) {
     const flowLabel = flow==='guides' ? 'City Guidebooks' : 'Cannabis Trails';
     const have = flow==='guides' ? HAVE_GUIDE : HAVE_TRAIL;

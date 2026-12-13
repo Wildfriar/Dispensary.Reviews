@@ -145,6 +145,8 @@ nav.main{display:flex;align-items:center;gap:2px;margin-left:10px}
 .tile.rtile.gold{background:#FFBE0B;color:#1a1300}
 .tile.rtile.gold h3,.tile.rtile.gold .arr{color:#1a1300}
 .tile.rtile.gold small{color:rgba(26,19,0,.72)}
+.tile.rtile .routline{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:right center;padding:14% 6% 14% 36%;opacity:.5;pointer-events:none;z-index:1}
+.tile.rtile.gold .routline{filter:invert(1)}
 .split{position:relative;border-radius:24px;overflow:hidden;min-height:400px;margin:20px 0 40px}
 .split>img{position:absolute;inset:0 423px 0 0;width:calc(100% - 423px);height:100%;object-fit:cover}
 .split .pn{position:absolute;top:0;right:0;width:423px;height:100%;padding:40px;display:flex;flex-direction:column;justify-content:center;color:#fff;z-index:1}
@@ -635,8 +637,7 @@ function home(){let sel=D.listings.filter(l=>l.prem);
   {s:'california-coast',t:'California Coast',d:'LA, San Francisco, San Diego'},
   {s:'alaska-hawaii',t:'Alaska & Hawaiʻi',d:'Anchorage, Honolulu'},
 ];const colors=['teal','gold','navy','ink'];
-const IMGS={'new-england':'webp','mid-atlantic':'webp','southeast':'webp','florida-gulf-coast':null,'midwest-great-lakes':'png','great-plains':'webp','southwest':'webp','rocky-mountains':'webp','pacific-northwest':'png','california-coast':'png','alaska-hawaii':null};
-const tileHtml=(href,r,fallback)=>{const ext=IMGS[r.s];const bg=ext?`style="background-image:url(/img/regions/${r.s}.${ext})"`:'';const cls=ext?'rtile photo':`rtile ${fallback}`;return `<a class="tile sq ${cls}" href="${href}" ${bg}><span class="shade"></span><span class="rc"><h3>${r.t}</h3><small>${r.d}</small><span class="arr">Explore &rsaquo;</span></span></a>`};
+const tileHtml=(href,r,fallback)=>`<a class="tile sq rtile ${fallback}" href="${href}"><img class="routline" src="/img/region-outlines/${r.s}.svg" alt="" aria-hidden="true" loading="lazy"><span class="rc"><h3>${r.t}</h3><small>${r.d}</small><span class="arr">Explore &rsaquo;</span></span></a>`;
 return rowSec('Explore Our City Guidebooks',
   R.map((r,i)=>tileHtml(`/guides/${r.s}/`,r,colors[i%4])).join(''),
   '<a class="seeall" href="/guides/">See All Regions</a>')
