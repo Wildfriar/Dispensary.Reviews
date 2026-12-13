@@ -72,8 +72,13 @@ function catsFromListing(l) {
       sel: l.featureTier && ['basic', 'standard', 'pro', 'premium'].includes(l.featureTier) ? 1 : 0,
     };
     if (l.featureTier === 'premium' || l.featureTier === 'pro') o.prem = 1;
-    // Lightweight payload only — detail fields (desc, img, phone, website) are
-    // fetched from /api/dispensary?slug= on demand to keep data.js under 2 MB.
+    // Detail fields (desc, phone, website) stay out of the SPA payload; a
+    // Cloudinary image suffix is included so list/card renders can show the
+    // real storefront. Placeholders are omitted (SPA falls back to local stock).
+    if (l.featuredImage && !l.featuredImageIsPlaceholder) {
+      const m = String(l.featuredImage).split('/image/upload/');
+      if (m[1] && !m[1].includes('/placeholders/')) o.img = m[1];
+    }
     if (l.rating) o.r = +Number(l.rating).toFixed(1);
     if (l.reviewCount) o.rc = l.reviewCount;
 
