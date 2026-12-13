@@ -1,7 +1,7 @@
 // GET   /api/admin/listings?q=&state=&page=&limit=    → list with search
 // PATCH /api/admin/listings { id, changes:{...} }     → admin direct edit
 // DELETE /api/admin/listings { id }                   → remove listing
-const { requireAdmin, json } = require('../_session.js');
+const { requireAdmin, requireFreshSession, json } = require('../_session.js');
 const { db } = require('../_db.js');
 const { ObjectId } = require('mongodb');
 
@@ -87,6 +87,11 @@ module.exports = async (req, res) => {
     const clean = {};
     for (const [k, v] of Object.entries(changes)) if (ALLOWED_FIELDS.has(k)) clean[k] = v;
     if (!Object.keys(clean).length) return json(res, 400, { error: 'no allowed fields' });
+    // Step-up auth for tier changes + suspension — money-adjacent and
+    // takeover-relevant. Stale admin sessions can read but can't act.
+    if (('featureTier' in clean) || ('suspended' in clean)) {
+      if (!(await requireFreshSession(req, res, ctx, 10))) return;
+    }
     // Capture before-state for high-value fields so the audit log carries
     // real forensic value (what changed from what to what), not just a
     // list of field names.
@@ -110,6 +115,7 @@ module.exports = async (req, res) => {
   }
 
   if (req.method === 'DELETE') {
+    if (!(await requireFreshSession(req, res, ctx, 10))) return;
     let body; try { body = await readJson(req); } catch { return json(res, 400, { error: 'bad json' }); }
     const id = String(body.id || '');
     if (!id) return json(res, 400, { error: 'id required' });
