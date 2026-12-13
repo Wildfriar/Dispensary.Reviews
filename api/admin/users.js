@@ -1,0 +1,72 @@
+// GET   /api/admin/users?q=&page=&limit=
+// PATCH /api/admin/users { userId, role?, suspended? }
+const { requireAdmin, json } = require('../_session.js');
+const { db } = require('../_db.js');
+
+async function readJson(req) {
+  let s = ''; for await (const c of req) s += c;
+  return s ? JSON.parse(s) : {};
+}
+function toInt(v, d) { const n = parseInt(v, 10); return Number.isFinite(n) ? n : d; }
+
+module.exports = async (req, res) => {
+  const ctx = await requireAdmin(req, res); if (!ctx) return;
+  const d = await db();
+
+  if (req.method === 'GET') {
+    const url = new URL(req.url, 'http://x');
+    const q = (url.searchParams.get('q') || '').trim();
+    const page = Math.max(1, toInt(url.searchParams.get('page'), 1));
+    const limit = Math.min(200, Math.max(1, toInt(url.searchParams.get('limit'), 50)));
+    const skip = (page - 1) * limit;
+
+    const filter = q ? { $or: [
+      { email: new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') },
+      { name: new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') },
+    ] } : {};
+
+    const total = await d.collection('user').countDocuments(filter);
+    const users = await d.collection('user').find(filter)
+      .project({ _id: 1, email: 1, name: 1, createdAt: 1, emailVerified: 1 })
+      .sort({ createdAt: -1 }).skip(skip).limit(limit).toArray();
+
+    // Attach profile + ownership
+    const ids = users.map(u => String(u._id));
+    const profiles = await d.collection('profiles').find({ userId: { $in: ids } }).toArray();
+    const pmap = Object.fromEntries(profiles.map(p => [p.userId, p]));
+    const ownerships = await d.collection('listing_ownership').find({ userId: { $in: ids } }).toArray();
+    const omap = {}; for (const o of ownerships) (omap[o.userId] ||= []).push(o.listingId);
+
+    const out = users.map(u => ({
+      id: String(u._id),
+      email: u.email, name: u.name, emailVerified: u.emailVerified, createdAt: u.createdAt,
+      role: pmap[String(u._id)]?.role || 'user',
+      suspended: pmap[String(u._id)]?.suspended || false,
+      ownedListingIds: omap[String(u._id)] || [],
+    }));
+    return json(res, 200, { total, page, limit, users: out });
+  }
+
+  if (req.method === 'PATCH') {
+    let body; try { body = await readJson(req); } catch { return json(res, 400, { error: 'bad json' }); }
+    const userId = String(body.userId || '');
+    if (!userId) return json(res, 400, { error: 'userId required' });
+    const patch = { updatedAt: new Date() };
+    if (body.role && ['user', 'owner', 'admin'].includes(body.role)) patch.role = body.role;
+    if (typeof body.suspended === 'boolean') patch.suspended = body.suspended;
+    if (Object.keys(patch).length === 1) return json(res, 400, { error: 'no changes' });
+    // Prevent self-demotion from admin
+    if (userId === ctx.user.id && patch.role && patch.role !== 'admin') {
+      return json(res, 400, { error: 'cannot demote yourself' });
+    }
+    await d.collection('profiles').updateOne(
+      { userId },
+      { $set: patch, $setOnInsert: { userId, createdAt: new Date() } },
+      { upsert: true },
+    );
+    await d.collection('audit_log').insertOne({ actor: ctx.user.id, action: 'user.update', target: { userId, patch }, at: new Date() });
+    return json(res, 200, { ok: true });
+  }
+
+  res.statusCode = 405; res.end();
+};

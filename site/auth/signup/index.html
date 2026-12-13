@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up · Dispensary.Reviews</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://dispensary.reviews/auth/signup/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--ink:#333121;--teal:#026873;--gold:#FFBE0B;--line:#e5e7eb;--gray7:#374151}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f3;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}
+.card{background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:32px;width:100%;max-width:420px}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.logo b{font:800 20px Inter;letter-spacing:-.01em}
+.logo svg{width:28px;height:28px}
+h1{font:700 24px/1.2 Inter;margin:12px 0 4px}
+.sub{color:var(--gray7);font-size:14px;margin:0 0 20px}
+label{display:block;font:600 12px Inter;color:var(--gray7);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+input{width:100%;height:48px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font:500 16px Inter;outline:none}
+input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(2,104,115,.15)}
+.btn{display:block;width:100%;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:14px;font:600 15px Inter;cursor:pointer;margin-top:20px}
+.btn:disabled{opacity:.6;cursor:wait}
+.alt{text-align:center;color:var(--gray7);font-size:14px;margin:18px 0 0}
+.alt a{color:var(--teal);font-weight:600;text-decoration:none}
+.msg{margin-top:14px;padding:12px 14px;border-radius:8px;font-size:14px;display:none}
+.msg.err{background:#fef2f2;color:#991b1b;display:block}
+.msg.ok{background:#ecfdf5;color:#065f46;display:block}
+.foot{color:#9ca3af;font-size:12px;text-align:center;margin-top:22px}
+.foot a{color:var(--gray7)}
+</style>
+</head>
+<body>
+<form class="card" id="f" novalidate>
+ <div class="logo"><svg viewBox="0 0 64 64"><rect width="58" height="58" x="3" y="3" rx="10" fill="#FFBE0B"/><path d="M60 15 25 48 13 36l5-5 7 7L55 10z" fill="#fff"/></svg><b>Dispensary.Reviews</b></div>
+ <h1>Create your account</h1>
+ <p class="sub">Claim a listing, respond to reviews, keep your info current.</p>
+ <label for="name">Name</label>
+ <input id="name" name="name" required autocomplete="name" placeholder="Jane Owner">
+ <label for="email">Email</label>
+ <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+ <label for="password">Password (8+ chars)</label>
+ <input id="password" name="password" type="password" required minlength="8" autocomplete="new-password">
+ <button class="btn" type="submit">Create account</button>
+ <p class="msg" id="msg"></p>
+ <p class="alt">Already have one? <a href="/auth/login/">Sign in</a></p>
+ <p class="foot">By continuing you agree to our <a href="/legal/terms/">Terms</a> and <a href="/legal/privacy/">Privacy</a>.</p>
+</form>
+<script>
+document.getElementById('f').addEventListener('submit', async e => {
+ e.preventDefault();
+ const f = e.target, msg = document.getElementById('msg'), btn = f.querySelector('button');
+ msg.className = 'msg'; btn.disabled = true; btn.textContent = 'Creating account…';
+ try {
+  const r = await fetch('/api/auth/sign-up/email', {
+   method: 'POST', headers: {'Content-Type':'application/json'},
+   body: JSON.stringify({ name: f.name.value, email: f.email.value, password: f.password.value }),
+  });
+  const data = await r.json().catch(()=>({}));
+  if (!r.ok) throw new Error(data.message || data.error || ('Signup failed ('+r.status+')'));
+  msg.className = 'msg ok'; msg.textContent = 'Account created. Redirecting…';
+  setTimeout(()=>location.href='/dashboard/', 600);
+ } catch (err) {
+  msg.className = 'msg err'; msg.textContent = err.message;
+  btn.disabled = false; btn.textContent = 'Create account';
+ }
+});
+</script>
+</body>
+</html>

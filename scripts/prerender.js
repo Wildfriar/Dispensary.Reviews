@@ -337,7 +337,15 @@ function render(out, data) {
     stateN++;
   }
   const stateMap = Object.fromEntries(data.states.map(s => [s.c, s]));
+  // Only pre-render listings that need their own SEO page: claimed/upgraded
+  // tiers (l.sel) and the top-rated free listings. All others are reachable
+  // through the SPA's #d-<slug> hash route and /api/dispensary — no static
+  // page needed and it keeps dist/ under Vercel Hobby's deployment limit.
+  const SEO_RATING_MIN = 4.5;
+  const SEO_REVIEW_MIN = 25;
+  const needsPage = (l) => l.sel || (Number(l.r || 0) >= SEO_RATING_MIN && Number(l.rc || 0) >= SEO_REVIEW_MIN);
   for (const l of data.listings) {
+    if (!needsPage(l)) continue;
     const state = stateMap[l.s];
     if (!state) continue;
     const dir = path.join(out, 'dispensary', slugOf(l));

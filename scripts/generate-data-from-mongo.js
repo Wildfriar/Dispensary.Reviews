@@ -1,0 +1,109 @@
+// Regenerates site/data.js from the MongoDB `listings` collection.
+// Replaces the current ~500 hand-verified entries with all ~11,485 imported rows.
+// Uses the same compact SPA shape (id, n, c, s, a, z, cats, x, y, ...) and the
+// same d3-geo Albers USA projection as scripts/generate-data.js so the map pins
+// render at the correct spots.
+//
+// Usage: node scripts/generate-data-from-mongo.js
+require('dotenv').config();
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const d3 = require('d3-geo');
+const { MongoClient } = require('mongodb');
+
+const root = path.join(__dirname, '..');
+const dataFile = path.join(root, 'site', 'data.js');
+
+// Preserve the states array (SPA still needs it for the state picker and legal flags)
+const ctx = { window: {} };
+vm.runInNewContext(fs.readFileSync(dataFile, 'utf8'), ctx);
+const oldData = ctx.window.__DATA;
+const states = oldData.states;
+
+// Carry over hand-authored premium/sel/img flags from existing listings by slug+name key.
+const prevById = Object.fromEntries((oldData.listings || []).map(l => [l.id, l]));
+
+const proj = d3.geoAlbersUsa().scale(1300).translate([487.5, 305]);
+
+function catsFromListing(l) {
+  const out = [];
+  if (l.isRecreational) out.push('rec');
+  if (l.isMedical) out.push('med');
+  if (!out.length) {
+    // Fall back to mainTag parsing
+    const t = (l.mainTag || '').toUpperCase();
+    if (t.includes('REC')) out.push('rec');
+    if (t.includes('MED')) out.push('med');
+    if (!out.length) out.push('rec'); // default
+  }
+  return out;
+}
+
+(async () => {
+  const client = new MongoClient(process.env.MONGODB_URI);
+  await client.connect();
+  const db = client.db(process.env.MONGODB_DB || 'dispensary_reviews');
+
+  const listings = await db.collection('listings').find(
+    {},
+    { projection: { slug: 1, name: 1, city: 1, state: 1, address1: 1, zip: 1,
+      lat: 1, lon: 1, phone: 1, website: 1, featuredImage: 1, isMedical: 1,
+      isRecreational: 1, mainTag: 1, featureTier: 1, rating: 1, reviewCount: 1,
+      description: 1 } },
+  ).toArray();
+
+  console.log(`[gen] read ${listings.length} listings from Mongo`);
+
+  const pixelPositions = {};
+  const out = listings.map(l => {
+    const xy = (l.lat != null && l.lon != null) ? proj([l.lon, l.lat]) : null;
+    const cats = catsFromListing(l);
+    const o = {
+      id: l.slug,
+      n: l.name,
+      c: l.city || '',
+      s: (l.state || '').toUpperCase(),
+      a: l.address1 || '',
+      z: l.zip || '',
+      cats,
+      x: xy ? +xy[0].toFixed(1) : null,
+      y: xy ? +xy[1].toFixed(1) : null,
+      sel: l.featureTier && ['basic', 'standard', 'pro', 'premium'].includes(l.featureTier) ? 1 : 0,
+    };
+    if (l.featureTier === 'premium' || l.featureTier === 'pro') o.prem = 1;
+    // Lightweight payload only — detail fields (desc, img, phone, website) are
+    // fetched from /api/dispensary?slug= on demand to keep data.js under 2 MB.
+    if (l.rating) o.r = +Number(l.rating).toFixed(1);
+    if (l.reviewCount) o.rc = l.reviewCount;
+
+    // Carry over hand-authored premium/sel flags from the previous data.js
+    const prev = prevById[o.id];
+    if (prev) {
+      for (const k of ['prem', 'sel']) if (prev[k] !== undefined && o[k] === undefined) o[k] = prev[k];
+    }
+    return o;
+  }).filter(o => o.n && o.s);
+
+  // Spread out pins that share a position so they don't overlap on the map.
+  for (const o of out) {
+    if (o.x == null) continue;
+    const k = o.x + ',' + o.y;
+    pixelPositions[k] = (pixelPositions[k] || 0) + 1;
+    if (pixelPositions[k] > 1) {
+      const a = pixelPositions[k] * 2.4;
+      const r = 1.4 + pixelPositions[k] * 0.45;
+      o.x = +(o.x + Math.cos(a) * r).toFixed(1);
+      o.y = +(o.y + Math.sin(a) * r).toFixed(1);
+    }
+  }
+
+  const final = { states, listings: out };
+  const js = 'window.__DATA=' + JSON.stringify(final) + ';\n';
+  fs.writeFileSync(dataFile, js);
+  const sizeMb = (js.length / 1024 / 1024).toFixed(2);
+  console.log(`[gen] wrote site/data.js: ${out.length} listings, ${sizeMb} MB`);
+  console.log(`[gen] listings without lat/lon (no map pin):`, out.filter(o => o.x == null).length);
+
+  await client.close();
+})().catch(e => { console.error(e); process.exit(1); });
