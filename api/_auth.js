@@ -4,7 +4,7 @@
 const { betterAuth } = require('better-auth');
 const { mongodbAdapter } = require('better-auth/adapters/mongodb');
 const { magicLink } = require('better-auth/plugins');
-const { getClient, DB_NAME } = require('../api/_db.js');
+const { getClient, DB_NAME } = require('./_db.js');
 
 // Better Auth needs the Mongo Db object synchronously at construction.
 // We lazily resolve one, memoised, and build the auth instance once.

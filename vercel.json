@@ -3,6 +3,7 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "rewrites": [
+    { "source": "/api/auth/:path*", "destination": "/api/auth/[...all]" },
     { "source": "/dispensary/:slug/", "destination": "/index.html" },
     { "source": "/dispensary/:slug", "destination": "/index.html" }
   ],

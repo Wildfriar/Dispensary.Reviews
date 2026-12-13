@@ -1,7 +1,7 @@
 // Catch-all Better Auth handler for Vercel + the local dev server.
 // Converts a Node IncomingMessage into a Fetch-API Request, passes it to
 // Better Auth, and streams the Response back.
-const { getAuth } = require('../../lib/auth.js');
+const { getAuth } = require('../_auth.js');
 
 module.exports = async (req, res) => {
   try {
