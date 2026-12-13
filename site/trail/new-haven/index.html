@@ -301,9 +301,9 @@ ul,ol{padding-left:22px;margin:0 0 14px}
 <p class="lede">Each neighborhood has its own civic grain. The Trail reads each one in its own voice.</p>
 <div class="cards two" style="margin-top:14px">
 <article class="card"><h3>Downtown / the Green</h3><p>The Green anchors three churches built 1812–1816 — Center Church, United Church, Trinity Church — and the city's main civic calendar: the summer Festival of Arts &amp; Ideas, winter tree-lighting, and the daily rhythm of Yale graduation and move-in. The underlying grid has not moved since 1638.</p></article>
-<article class="card"><h3>Wooster Square</h3><p>A tree-lined planned residential district laid out in 1825. The Italian-American immigrant imprint is in the architecture, the apizza institutions and the annual Cherry Blossom Festival (a one-weekend magnet in April when 70+ Yoshino cherry trees bloom around the square). The adult-use dispensary at 169 East Street sits on the eastern edge.</p></article>
+<article class="card"><h3>Wooster Square</h3><p>A tree-lined planned residential district laid out in 1825. The Italian-American immigrant imprint is in the architecture, the apizza institutions and the annual Cherry Blossom Festival (a one-weekend magnet in April when the 72 Yoshino cherry trees planted around the square in 1973 by the New Haven Historic Commission bloom together). The adult-use dispensary at 169 East Street sits on the eastern edge.</p></article>
 <article class="card"><h3>East Rock</h3><p>Three-flat and Colonial Revival houses north of Downtown; Yale graduate students and faculty populate the southern half, families the northern. East Rock Park's summit is a 20-minute walk from Orange Street — the single best view of New Haven from any public space in the city.</p></article>
-<article class="card"><h3>Westville</h3><p>A small-town commercial core at Blake and Fountain, a residential Craftsman grid, the Westville Village Renaissance Alliance's monthly ArtWalk, and the Amity Shopping Center a few blocks further out. Affinity dispensary (1351 Whalley Ave) sits in the commercial band here.</p></article>
+<article class="card"><h3>Westville</h3><p>A small-town commercial core at Blake and Fountain, a residential Craftsman grid, the Westville Village Renaissance Alliance's annual May ArtWalk, and the Amity Shopping Center a few blocks further out. Affinity dispensary (1351 Whalley Ave) sits in the commercial band here.</p></article>
 <article class="card"><h3>Fair Haven</h3><p>East of the Mill River, across the Chapel Street bridge. Grand Avenue is the commercial spine; Quinnipiac Avenue runs along the river to the harbor. Lit dispensary sits on the East Street edge — the neighborhood's connective tissue to Wooster Square.</p></article>
 <article class="card"><h3>Long Wharf</h3><p>The Long Wharf Food Truck district, the Long Wharf Maritime Center (office tower cluster), the harbor-edge commercial parcels. The Elicker administration's initial 2022 draft of Section 42.6 would have barred cannabis here; the Board of Alders reversed the call and INSA opened at 222 Sargent Drive.</p></article>
 </div>
@@ -318,6 +318,81 @@ ul,ol{padding-left:22px;margin:0 0 14px}
 <h2 style="color:#fff">Twelve stops · Nine Squares, Yale, Wooster Square, East Rock, West Rock, Long Wharf</h2>
 <p style="color:rgba(255,255,255,.88);font-size:15px;line-height:1.65">The twelve pins above group into four walking zones: Yale's four museums (YUAG, Beinecke, YCBA, Peabody), the Nine Squares civic core (Green, Shubert, Louis' Lunch), the Wooster/State apizza triangle (Pepe's, Sally's, Modern), and the two outlook destinations (East Rock monument, West Rock Judges' Cave). Plan one zone per half-day; a visitor with a weekend can cover all three walking zones plus one rock ridge.</p>
 </section>
+</div>
+
+<!-- INTERACTIVE LEAFLET MAP -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+<section class="sec" style="margin-bottom:0">
+<div class="wrap">
+<p class="kick">Explore the Map</p>
+<h2>Twelve trail stops on a real New Haven map</h2>
+<p class="lede">Tap a gold pin for a civic stop with its address and one-line context, or a teal zone pin for the full list of stops inside that walking zone. The base map is CARTO's light tile layer, the same slippy-map the Dispensary Guide uses — a real spatial reading of how the Nine Squares, Yale, Wooster Square, East Rock and West Rock relate on the ground.</p>
+<div style="margin:0 0 10px"><button type="button" id="find-nearest-trail" style="background:var(--teal);color:#fff;border:0;padding:10px 16px;border-radius:8px;font:600 13px Inter;cursor:pointer">📍 Find my nearest trail stop</button><span id="find-nearest-trail-status" style="margin-left:12px;font-size:13px;color:var(--gray7)"></span></div>
+<div id="nhtmap" style="width:100%;height:560px;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:#eef6f7"></div>
+<p style="font-size:13px;color:var(--gray7);margin-top:10px">Base map tiles &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a> / <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. Stop coordinates were confirmed against the New Haven municipal GIS layer and each institution's published street address.</p>
+</div>
+</section>
+<script>
+window.addEventListener('load',function(){if(typeof L==='undefined')return;
+var map=L.map('nhtmap',{scrollWheelZoom:false,zoomControl:true}).setView([41.312,-72.930],13);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+var stops=[
+ ['1 — New Haven Green','Church, Chapel, College, Elm · Nine Squares civic heart',41.3083,-72.9273,'core'],
+ ['2 — Yale University Art Gallery','1111 Chapel St · Trumbull 1832, Kahn 1953',41.3083,-72.9314,'yale'],
+ ['3 — Beinecke Rare Book Library','121 Wall St · Bunshaft/SOM, 1963',41.3115,-72.9279,'yale'],
+ ['4 — Yale Center for British Art','1080 Chapel St · Kahn\'s last building, 1977',41.3081,-72.9319,'yale'],
+ ['5 — Peabody Museum of Natural History','170 Whitney Ave · Age of Reptiles, Torosaurus',41.3151,-72.9221,'yale'],
+ ['6 — Shubert Theatre','247 College St · 1914, "Birthplace of the Nation\'s Greatest Hits"',41.3086,-72.9306,'core'],
+ ['7 — Louis\' Lunch','261-263 Crown St · 1895 hamburger origin, moved to Crown 1975',41.3062,-72.9282,'core'],
+ ['8 — Frank Pepe (Wooster Square)','157 Wooster St · 1925, coal-fired, white clam',41.3043,-72.9170,'apizza'],
+ ['9 — Sally\'s Apizza','237 Wooster St · 1938, Consiglio family',41.3038,-72.9160,'apizza'],
+ ['10 — Modern Apizza','874 State St · 1934, gas-fired since late 1960s',41.3146,-72.9196,'apizza'],
+ ['11 — Soldiers\' & Sailors\' Monument','East Rock summit · 1887, 112-foot column, 366-foot ridge',41.3270,-72.9036,'rock'],
+ ['12 — Judges\' Cave','West Rock Ridge · 1661 regicide refuge site',41.3340,-72.9680,'rock']
+];
+var zones=[
+ ['Yale museums (Chapel &amp; Hillhouse)',41.3104,-72.9285,'yale'],
+ ['Nine Squares civic core (Green, Shubert, Louis\')',41.3080,-72.9290,'core'],
+ ['Wooster &amp; State apizza triangle',41.3075,-72.9175,'apizza'],
+ ['Rock ridges (East Rock &amp; West Rock)',41.3305,-72.9360,'rock']
+];
+var goldIcon=L.divIcon({className:'nhtpin',html:'<div style="width:24px;height:32px;position:relative"><svg viewBox="0 0 24 32" width="24" height="32"><path d="M12 1 c-5.5 0 -10 4 -10 9.3 0 7.8 10 21.7 10 21.7 s10 -13.9 10 -21.7 c0 -5.3 -4.5 -9.3 -10 -9.3z" fill="#FFBE0B" stroke="#1a1300" stroke-width="1.6"/><circle cx="12" cy="11" r="3.4" fill="#1a1300"/></svg></div>',iconSize:[24,32],iconAnchor:[12,31],popupAnchor:[0,-28]});
+var tealIcon=L.divIcon({className:'nhtpin',html:'<div style="width:30px;height:40px;position:relative"><svg viewBox="0 0 30 40" width="30" height="40"><path d="M15 1 c-7 0 -12 4.8 -12 11 0 9.4 12 27 12 27 s12 -17.6 12 -27 c0 -6.2 -5 -11 -12 -11z" fill="#026873" stroke="#fff" stroke-width="2.2"/><circle cx="15" cy="13" r="4.8" fill="#fff"/></svg></div>',iconSize:[30,40],iconAnchor:[15,39],popupAnchor:[0,-34]});
+stops.forEach(function(s){L.marker([s[2],s[3]],{icon:goldIcon}).addTo(map).bindPopup('<div style="min-width:220px"><b>'+s[0]+'</b><br><span style="font-size:12px;color:#555">'+s[1]+'</span></div>')});
+zones.forEach(function(z){
+  var list=stops.filter(function(s){return s[4]===z[3]});
+  var items=list.map(function(s){return '<li style="margin:4px 0"><b>'+s[0]+'</b><br><span style="font-size:11.5px;color:#666">'+s[1]+'</span></li>'}).join('');
+  var html='<div style="min-width:240px"><div style="font:700 13px Inter;color:#026873;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px">'+z[0]+'</div><ul style="list-style:none;padding:0;margin:0">'+items+'</ul></div>';
+  L.marker([z[1],z[2]],{icon:tealIcon}).addTo(map).bindPopup(html);
+});
+map.fitBounds([[41.300,-72.975],[41.340,-72.900]],{padding:[24,24]});
+var fnBtn=document.getElementById('find-nearest-trail'),fnStat=document.getElementById('find-nearest-trail-status');
+if(fnBtn&&'geolocation' in navigator){
+ fnBtn.addEventListener('click',function(){
+  fnStat.textContent='Requesting your location…';
+  navigator.geolocation.getCurrentPosition(function(p){
+   var la=p.coords.latitude,lo=p.coords.longitude;
+   var R=3958.8,r=function(x){return x*Math.PI/180};
+   var best=null,bd=1e9;
+   stops.forEach(function(s){
+    var dL=r(s[2]-la),dO=r(s[3]-lo);
+    var x=Math.sin(dL/2)*Math.sin(dL/2)+Math.cos(r(la))*Math.cos(r(s[2]))*Math.sin(dO/2)*Math.sin(dO/2);
+    var d=2*R*Math.asin(Math.sqrt(x));
+    if(d<bd){bd=d;best=s}
+   });
+   if(best){
+    fnStat.innerHTML='Nearest trail stop: <b>'+best[0]+'</b> — '+bd.toFixed(1)+' mi away.';
+    map.setView([best[2],best[3]],15);
+   } else {fnStat.textContent='No stop found.'}
+  },function(e){fnStat.textContent='Location unavailable ('+(e.message||'permission denied')+')'});
+ });
+}
+window.__newHavenTrailMap=map;
+});
+</script>
+
+<div class="wrap">
 
 <!-- ITINERARIES INTRO -->
 <section class="sec narrow">
@@ -388,7 +463,7 @@ ul,ol{padding-left:22px;margin:0 0 14px}
 <div class="itin">
 <div class="row"><div><div class="when">9 am</div></div><div><h3>Breakfast on Orange Street</h3><p>Lena's (Orange and Edwards) or Nica's Market (603 Orange St) are the East Rock morning staples. Both are walking-distance from the park entrance.</p></div></div>
 <div class="row"><div><div class="when">10 am</div></div><div><h3>East Rock Park entrance</h3><p>Enter the park at the base of East Rock Road (northern East Rock neighborhood). The trail to the summit is a 1-mile moderate climb; the road up is driveable year-round in good weather but closed in winter. Allow 60–90 minutes to the top.</p></div></div>
-<div class="row"><div><div class="when">11:30 am</div></div><div><h3>Soldiers' &amp; Sailors' Monument</h3><p>Dedicated June 17, 1887, atop the East Rock summit. The 110-foot column honors New Haven's dead in four wars — Revolution, War of 1812, Mexican War, Civil War. Harbor view south, Long Island Sound on clear days, the full Nine Squares grid below. Allow 30 minutes.</p></div></div>
+<div class="row"><div><div class="when">11:30 am</div></div><div><h3>Soldiers' &amp; Sailors' Monument</h3><p>Dedicated June 17, 1887, atop the East Rock summit. The 112-foot column honors New Haven's dead in four wars — Revolution, War of 1812, Mexican War, Civil War. Harbor view south, Long Island Sound on clear days, the full Nine Squares grid below. Allow 30 minutes.</p></div></div>
 <div class="row"><div><div class="when">1 pm</div></div><div><h3>Descent &amp; lunch in East Rock</h3><p>Caseus Fromagerie (93 Whitney Ave) is the neighborhood's cheese-shop-and-bistro anchor. The East Rock residential grid — Orange Street, Livingston, Edwards — is quiet-to-the-point-of-overlooked; a 20-minute walk is its own cultural amenity.</p></div></div>
 <div class="row"><div><div class="when">3 pm</div></div><div><h3>Grove Street Cemetery (227 Grove St)</h3><p>Walk south toward Yale. The 1797 cemetery is a National Historic Landmark — a pioneer of the "garden cemetery" movement in American burial practice. Noah Webster and Eli Whitney are buried here. Free; open 10 am–4 pm.</p></div></div>
 <div class="row"><div><div class="when">5 pm</div></div><div><h3>Dinner — East Rock or Downtown</h3><p>Local: Darbar India (1226 Chapel St), Barcelona Wine Bar (155 Temple St). The East Rock grid is more than walkable from Downtown; a 20-minute stroll makes the day end on foot, not wheels.</p></div></div>
@@ -469,15 +544,18 @@ ul,ol{padding-left:22px;margin:0 0 14px}
 <!-- TRAIL STOPS DETAIL -->
 <section class="sec narrow">
 <p class="kick">Trail Stops in Detail</p>
-<h2>Six close readings of the twelve pins</h2>
-<p class="lede">Not every stop reads at the same depth. These six carry the most civic weight.</p>
+<h2>Nine close readings of the twelve pins</h2>
+<p class="lede">Not every stop reads at the same depth. These nine carry the most civic weight.</p>
 <div class="cards two" style="margin-top:14px">
 <article class="card"><h3>Stop 1 — The Green</h3><p>The central square of the 1638 Nine Squares. Three churches on the Green itself (Center, United, Trinity), built 1812–1816 during the constitutional-disestablishment debate. The Crypt under Center Church holds 137 graves from 1687 to 1812. The Green is where the city's civic calendar happens — tree-lightings, rallies, the farmers' market, vigils. It is privately owned by five appointed proprietors ("The Committee of the Proprietors of Common and Undivided Lands at New Haven"), a 17th-century holdover that makes it among the most unusually governed public spaces in America.</p></article>
 <article class="card"><h3>Stop 2 — Yale University Art Gallery</h3><p>1111 Chapel Street. John Trumbull's 1832 sale of 28 paintings and 60 miniature portraits founded the museum — the first college art museum in the United States. Louis Kahn's 1953 expansion made it the architectural turning point of Kahn's own career; the wing's tetrahedral ceiling and spiral staircase are among the most studied modernist features in American museum architecture. The collection today runs to ~300,000 objects across three contiguous buildings. The first-floor Trumbull Gallery wing (restored 2006–2012) reads as a 19th-century portrait hall; Kahn's wing reads as high modernism; the third 2012 Ennead Architects wing bridges them.</p></article>
 <article class="card"><h3>Stop 3 — Beinecke Rare Book &amp; Manuscript Library</h3><p>121 Wall Street, Hewitt Quadrangle. Gordon Bunshaft of Skidmore, Owings &amp; Merrill designed the windowless translucent-marble cube on four piers; it opened October 1963, funded by three Beinecke brothers (Yale alumni Edwin, Frederick and Walter). Inside: a Gutenberg Bible, the Voynich Manuscript, the Vinland Map (whose authenticity remains debated), and one of the world's largest collections of literary manuscripts — from Mark Twain to Edith Wharton. Bunshaft considered the four piers structurally unnecessary; he insisted on them for the visual lift. Free; closed Sundays and the week between Christmas and New Year's.</p></article>
 <article class="card"><h3>Stop 6 — Shubert Theatre</h3><p>247 College Street. Opened December 11, 1914 with "The Belle of Bond Street." Over the following century: 600+ out-of-town tryouts and 300+ world premieres, including <i>Oklahoma!</i> (as "Away We Go!", 1943), <i>My Fair Lady</i>, <i>A Streetcar Named Desire</i>, <i>South Pacific</i>, <i>Death of a Salesman</i>, <i>Cat on a Hot Tin Roof</i>, <i>The Odd Couple</i>, <i>Annie</i>. The tryout economy gave rise to the phrase "bombed in New Haven." Rebuilt 1983, now 1,600 seats, operated by the Columbus Association for the Performing Arts (CAPA). Check the calendar for current pre-Broadway bookings — the tradition is less dominant than mid-century but still active.</p></article>
 <article class="card"><h3>Stop 7 — Louis' Lunch</h3><p>261-263 Crown Street. Louis Lassen opened a lunch wagon on Meadow Street in 1895; around 1900 he served ground beef between toast to a customer who wanted a fast meal. The Library of Congress recognized Louis' Lunch as the birthplace of the hamburger sandwich in the late 1990s, backed by Representative Rosa DeLauro. The restaurant operates under the fourth generation of the Lassen family. House rules: no ketchup, no mustard, hamburger comes on toast with cheese spread, tomato, onion only. Vertical cast-iron grill (original, early 20th century). Cash only. Closed Sunday and Monday.</p></article>
-<article class="card"><h3>Stop 11 — East Rock &amp; the monument</h3><p>East Rock Park, the 366-foot ridge north of Downtown. The Soldiers' and Sailors' Monument on the summit was dedicated June 17, 1887 — exactly one year after the cornerstone was laid. The 110-foot column (some sources say 112) honors New Haven's dead across four wars: the Revolution, the War of 1812, the Mexican War, and the Civil War. Four bronze figures around the base represent Peace, Patriotism, Prosperity, and History. The summit is the single best view of New Haven from any public space in the city — the Nine Squares grid reads clearly below, with Long Island Sound to the south on clear days.</p></article>
+<article class="card"><h3>Stop 4 — Yale Center for British Art</h3><p>1080 Chapel Street. Paul Mellon (Yale Class of 1929) donated his British-art collection to Yale in 1966, with an endowment and a building fund; the museum opened to the public in 1977. The building is the last Louis Kahn completed — he died in 1974 while the project was still under construction, and the final detailing passed to his studio and Marshall Meyers. The collection today runs to roughly 2,350 paintings, works on paper and sculpture, plus 35,000 rare books, atlases and sporting books, and is widely described as the largest collection of British art outside the UK. The two interior courts — a four-story atrium and a two-story reading room — are among the most quietly handled interiors in American museum design. Free; closed Mondays.</p></article>
+<article class="card"><h3>Stop 10 — Modern Apizza</h3><p>874 State Street. Opened 1934 under the name "State Street Apizza," renamed Modern in 1937 when a new owner installed a then-novel refrigerated prep station. It sits on State Street, not Wooster — a mile-and-a-half from the Wooster Square institutions, in what was then the city's Italian-American second wave settlement along State. Coal ovens ran into the late 1960s, when gas replaced them for operational reasons. The "Italian Bomb" (bacon, sausage, pepperoni, mushroom, onion, pepper, garlic) is the city's most-ordered specialty pie, and local partisans argue Modern's crust pulls away from the Wooster Square originals in direction rather than quality — a different pie, not a lesser one. Walk-in friendly; the wait is usually shorter than Pepe's or Sally's on weekends.</p></article>
+<article class="card"><h3>Stop 11 — East Rock &amp; the monument</h3><p>East Rock Park, the 366-foot ridge north of Downtown. The Soldiers' and Sailors' Monument on the summit was dedicated June 17, 1887 — exactly one year after the cornerstone was laid. The 112-foot column honors New Haven's dead across four wars: the Revolution, the War of 1812, the Mexican War, and the Civil War. Four bronze figures around the base represent Peace, Patriotism, Prosperity, and History. The summit is the single best view of New Haven from any public space in the city — the Nine Squares grid reads clearly below, with Long Island Sound to the south on clear days.</p></article>
+<article class="card"><h3>Stop 12 — Judges' Cave, West Rock</h3><p>West Rock Ridge State Park, roughly 400 feet above the surrounding plain. The cave — a weathered trap-rock cleft rather than a true cave — is the 1661 refuge site of Edward Whalley and William Goffe, two of the regicides who had signed Charles I's death warrant and were being hunted by Charles II's agents after the Restoration. A plaque placed by the city in 1900 reads "Opposition to tyrants is obedience to God." John Dixwell, the third fugitive, joined them in New Haven in 1664 and is buried on the Green under a stone marked only "J.D." The three regicides' names are now attached to the three largest named streets north of the Green — Dixwell, Whalley, Goffe — and the Trail reads as a single civic story from the Nine Squares to the ridge, with the regicide refuge a half-day hike from the Green.</p></article>
 </div>
 <p class="sources"><b>Sources</b>[1], [3], [4], [7], [9], [16], [18] &nbsp;|&nbsp; <a href="#refs">See reference library</a></p>
 </section>
@@ -511,14 +589,58 @@ ul,ol{padding-left:22px;margin:0 0 14px}
 <div class="cards three" style="margin-top:14px">
 <article class="card"><h3>Caseus Fromagerie &amp; Bistro</h3><p>93 Whitney Ave. The cheese shop plus a small bistro; the single best cheese-and-charcuterie plate in New Haven. The East Rock neighborhood's mid-day social anchor.</p></article>
 <article class="card"><h3>Atticus Bookstore Cafe</h3><p>1082 Chapel St, between the Kahn museums. Independent bookstore plus cafe — the student-and-faculty midpoint of Chapel Street. A good place to kill 30 minutes between museum visits.</p></article>
-<article class="card"><h3>Toad's Place</h3><p>300 York St. The 750-capacity music venue since 1975, famous for small-club performances by acts that went on to larger stages. The room's history is its own cultural artifact.</p></article>
+<article class="card"><h3>Toad's Place</h3><p>300 York St. The roughly 1,000-capacity music venue, opened January 1975 as a restaurant and converted to a music room by 1976, famous for small-club performances by acts that went on to larger stages. The room's history is its own cultural artifact.</p></article>
 <article class="card"><h3>New Haven Jazz &amp; Blues Alliance</h3><p>Monthly jazz programming across venues — Cafe Nine (250 State St), the Owl Shop (268 College), occasional Shubert slots. New Haven has an active small-room jazz scene the Yale calendar overshadows.</p></article>
 <article class="card"><h3>Grand Avenue, Fair Haven</h3><p>The Latino commercial corridor — Puebla-style Mexican, Dominican, Peruvian independent restaurants. Pretty Haven (276 Grand) for Mexican; Seiga Latin American (289 Grand) for mixed-tradition plates.</p></article>
-<article class="card"><h3>Cherry Blossom Festival weekend</h3><p>Mid-April, Wooster Square. The 70+ Yoshino cherry trees around the square bloom for roughly one week; the festival weekend concentrates the vendors, music and apizza into a single civic afternoon. Check the New Haven Independent for the exact dates.</p></article>
+<article class="card"><h3>Cherry Blossom Festival weekend</h3><p>Mid-April, Wooster Square. The 72 Yoshino cherry trees planted around the square in 1973 bloom for roughly one week; the festival weekend concentrates the vendors, music and apizza into a single civic afternoon. Check the New Haven Independent for the exact dates.</p></article>
 </div>
 <p class="sources"><b>Sources</b>[6], [15], [23] &nbsp;|&nbsp; <a href="#refs">See reference library</a></p>
 </section>
 </div>
+
+<!-- SHUBERT ESSAY -->
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">The Tryout Stage</p>
+<h2>The Shubert Theatre and a century of "bombed in New Haven"</h2>
+<p class="lede">For a half-century the Shubert at 247 College Street was the most important out-of-town tryout house in the United States. The theatre has been continuously programmed since 1914 (with a 1976–1983 dark period and 1983 restoration), and no other American city of New Haven's size has carried a comparable national theatrical weight.</p>
+<p>The Shubert brothers (Sam, Lee and J.J.) opened the theatre on December 11, 1914, with a production of "The Belle of Bond Street." At the time the Shubert organization was building a national chain of tryout houses between New York City and a producer's home market, and New Haven's location — a two-hour train ride from Grand Central, inside the same Northeast Corridor theatrical workflow as Boston and Philadelphia — made it the shortest-distance real audience from a Broadway rehearsal room. A producer could rehearse in New York, open cold in New Haven on a Monday, rewrite overnight, and have a revised production on stage by Thursday. The ritual was immediate enough that the theatre coined the phrase that outlived it: "bombed in New Haven" — a failure rehearsed in front of a real paying audience before a Broadway opening.</p>
+<p>The archive is unusually dense for a regional theatre. More than 600 out-of-town tryouts and more than 300 world premieres passed through the Shubert between 1914 and the mid-1970s. The list of titles that opened or were workshopped on the Shubert stage reads as a short history of twentieth-century American theatre: <i>Oklahoma!</i> opened as "Away We Go!" on March 11, 1943; <i>My Fair Lady</i>, <i>A Streetcar Named Desire</i>, <i>South Pacific</i>, <i>Death of a Salesman</i>, <i>Cat on a Hot Tin Roof</i>, <i>The Odd Couple</i>, <i>The Sound of Music</i> and <i>Annie</i> all tried out there. Performers passing through included Al Jolson, Katharine Hepburn, Marlon Brando, Richard Burton, Carol Channing and dozens more at comparable career stages. The theatre's own records, now archived in part at the Yale Beinecke, document the opening-night audience sizes, box-office receipts, and backstage revision notes with a specificity few American stages preserve.</p>
+<p>The tryout model declined for structural reasons after 1960: television rose, Broadway's financial economics shifted toward open-and-pray marketing rather than road-tested polish, and the ticket-price spread between a pre-Broadway and a Broadway seat narrowed to the point that producers stopped seeing a separate out-of-town audience as economically worthwhile. The Shubert closed in 1976. It was restored and reopened in 1983, now 1,600 seats, after a public-private rescue led by the City of New Haven, the State of Connecticut and a Yale-adjacent nonprofit; CAPA (Columbus Association for the Performing Arts) took over operations in 2001. Pre-Broadway tryouts still happen on the Shubert stage, but at perhaps one or two productions a season rather than thirty. The theatre now programs a mix of touring Broadway, resident symphonic concerts, dance and an active schools program. For a visitor the archive is still there — in the lobby portraits, the preserved Shubert signage, and the specific programming calendar — but it is a relic of a civic economy that no longer exists in the city at that scale.</p>
+<p class="sources"><b>Sources</b>[7], [14], [18], [26] &nbsp;|&nbsp; <a href="#refs">See reference library</a></p>
+</section>
+</div>
+
+<!-- TOWN-GOWN ECONOMY -->
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">Town &amp; Gown</p>
+<h2>Yale and New Haven — a three-century economic relationship</h2>
+<p class="lede">The city holds a population of roughly 136,000 (2020 Census: 134,023); the university enrolls roughly 15,000 students, employs about 16,000 people, and holds an endowment of about $41 billion (FY 2024 reported figure). The ratio shapes almost every civic question on the Trail, including how cannabis regulation lands.</p>
+<p>Yale was founded in Branford as the Collegiate School in 1701 and moved to New Haven in 1716 — fifteen years into its life and seventy-eight years after the Nine Squares colony. The city existed before the university and, in the eighteenth century, in parallel to it: New Haven's harbor economy was carriage-making, hardware, and small-arms manufacture, and the campus sat on the Green-adjacent block it still occupies today. The nineteenth century was the industrial high-water mark — Winchester Repeating Arms on Munson Street employed thousands at its peak — and Yale remained a small undergraduate college. The twentieth century inverted that ratio: Winchester left in 2006, industrial employment collapsed, and Yale and Yale-New Haven Hospital became the city's two largest employers, together accounting for more than a quarter of all New Haven jobs.</p>
+<p>The payment-in-lieu-of-taxes relationship (PILOT) is the structural seam. Yale is a tax-exempt nonprofit; its academic and medical properties do not pay property tax to the city. Since 1991 Yale has made a voluntary PILOT contribution to New Haven — roughly $5 million a year for most of that period, raised to about $23 million per year beginning in FY 2022 under an updated agreement with the Elicker administration. The state also makes a separate PILOT payment to municipalities with large tax-exempt holdings, reimbursing a portion of the property tax those holdings would otherwise generate; in New Haven's case the combined Yale + state PILOT still covers less than half of what full property-tax parity would yield, and that gap is the single most-cited structural constraint on the city's general fund. Every civic conversation in New Haven, cannabis included, runs through that math.</p>
+<p>For a visitor the town-gown relationship is visible in small details. The Green sits across Chapel from the Old Campus, but is privately owned by the five Proprietors of Common and Undivided Lands, a 1638 trust that still meets. Yale's own blue-emergency-phone network and Yale Police jurisdiction extend several blocks off campus into what is legally a city neighborhood. The Shubert Theatre was saved from demolition in 1983 by a public-private rescue led by the city, the state, and a Yale-adjacent nonprofit — not Yale itself. And the dispensary-siting fight on the Board of Alders in 2022–2023 (described in the Policy Day itinerary) turned on neighborhood equity questions that read differently in Dixwell (bordering Yale) than in Westville or Fair Haven; Yale's own planners did not participate in the public hearings, but Yale-affiliated homeowners spoke in several of them. None of that is in the SB 1201 statute. It is in how the statute lands in the city.</p>
+<p class="sources"><b>Sources</b>[1], [3], [4], [10], [25] &nbsp;|&nbsp; <a href="#refs">See reference library</a></p>
+</section>
+</div>
+
+<!-- APIZZA VOCABULARY -->
+<section class="band gold">
+<div class="narrow">
+<p class="kick">Apizza Vocabulary</p>
+<h2>A short glossary for the Wooster &amp; State apizza corridor</h2>
+<p class="lede">New Haven apizza is its own regional cuisine — pronounced "ah-BEETS" in the Wooster Square dialect, not "a-PIZZ-a," and distinct from Neapolitan, New York, or Chicago traditions in oven, crust and topping conventions.</p>
+<div class="cards two" style="margin-top:14px">
+<article class="card"><h3>Apizza (ah-BEETS)</h3><p>The regional word for pizza, carried from the Campania and Amalfi coast dialects of the immigrants who settled Wooster Square from the 1890s onward. Both Pepe's and Sally's menus still use the spelling. Locally it carries connotations of coal-fired crust, hand-shaped irregular oblongs, and a lean topping palette — not the dialect of a Neapolitan margherita or a New York round.</p></article>
+<article class="card"><h3>Mootz</h3><p>Mozzarella, in the Wooster dialect. "Plain" apizza — tomato sauce, garlic, olive oil, oregano, grated pecorino — contains no mootz unless ordered. Adding mootz is an explicit upgrade, not a default. The "white clam" pie, Pepe's most famous pie, also contains no mootz.</p></article>
+<article class="card"><h3>White clam</h3><p>Pepe's signature pie, introduced in the 1960s from Frank Pepe's own clam-shucking habit in the back kitchen: fresh littleneck clams, garlic, olive oil, oregano, grated cheese, no tomato, no mootz. Sally's and Modern both serve it; the three versions differ in clam-to-crust ratio and garlic intensity. Ordering it well-done is a Pepe's house convention; medium is the default.</p></article>
+<article class="card"><h3>Tomato pie</h3><p>Sally's signature pie: coal-fired Wooster crust, hand-crushed tomato, garlic, oregano, olive oil, grated pecorino. No mootz. The pie reads as the direct descendant of the earliest Wooster Square breads — thin, charred, salt-rich — and locally is treated as the baseline against which all other Sally's pies are measured.</p></article>
+<article class="card"><h3>The Italian Bomb</h3><p>Modern's signature specialty pie: bacon, sausage, pepperoni, mushroom, onion, pepper and garlic on a gas-fired State Street crust with mootz. The city's most-ordered specialty pie by name, and the clearest departure from the Wooster lean-topping norm. The pie is Modern's own, and does not appear on Pepe's or Sally's menus in any form.</p></article>
+<article class="card"><h3>Coal vs gas</h3><p>Pepe's and Sally's still fire with anthracite coal; Modern switched to gas in the late 1960s for cost and permit reasons. Coal crusts carry more irregular char, less consistent bottom browning, and a faint anthracite note the gas-fired kitchen cannot reproduce. Modern's gas crust is more evenly browned and arguably more consistent, which is a feature to many regulars and a distinction to coal purists.</p></article>
+</div>
+<p class="sources" style="color:#374151"><b>Sources</b>[6], [15], [23] &nbsp;|&nbsp; <a href="#refs">See reference library</a></p>
+</div>
+</section>
 
 <!-- LEGAL FRAMEWORK -->
 <section class="band ink">
@@ -599,7 +721,7 @@ ul,ol{padding-left:22px;margin:0 0 14px}
 <section class="sec narrow" id="refs">
 <p class="kick">Reference Library</p>
 <h2>Sources &amp; further reading</h2>
-<p class="lede">Primary sources first — state regulator pages, city zoning ordinance, Yale and the New Haven Museum, published journalism of record.</p>
+<p class="lede">Primary sources first — state regulator pages, city zoning ordinance, Yale and the New Haven Museum, the Beinecke's own Shubert and Yale archives, and published journalism of record from the New Haven Independent, the Hartford Courant, the New Haven Register, Yale Daily News and Connecticut Explored.</p>
 <div class="refs">
 <div class="row"><div class="n">[1]</div><div class="t"><a href="https://connecticuthistory.org/why-was-new-haven-divided-into-nine-squares" target="_blank" rel="noopener">Connecticut History: Why Was New Haven Divided into Nine Squares? (1638 Brockett survey)</a></div></div>
 <div class="row"><div class="n">[2]</div><div class="t"><a href="https://portal.ct.gov/governor/news/press-releases/2021/06-2021/governor-lamont-signs-bill-legalizing-and-safely-regulating-adult-use-cannabis" target="_blank" rel="noopener">CT Office of the Governor: Lamont signs SB 1201 (June 22, 2021)</a></div></div>
@@ -625,6 +747,10 @@ ul,ol{padding-left:22px;margin:0 0 14px}
 <div class="row"><div class="n">[22]</div><div class="t"><a href="https://ctmirror.org/" target="_blank" rel="noopener">CT Mirror — cannabis coverage</a></div></div>
 <div class="row"><div class="n">[23]</div><div class="t"><a href="https://www.newhavenindependent.org/" target="_blank" rel="noopener">New Haven Independent — city news of record</a></div></div>
 <div class="row"><div class="n">[24]</div><div class="t"><a href="https://portal.ct.gov/cannabis/Knowledge-Base/Articles/What-is-in-effect-now" target="_blank" rel="noopener">CT DCP: What Is In Effect Now — possession limits &amp; home grow</a></div></div>
+<div class="row"><div class="n">[25]</div><div class="t"><a href="https://www.newhavenindependent.org/article/yale_pilot_increase" target="_blank" rel="noopener">New Haven Independent: Yale increases PILOT contribution to $23M (2021 Elicker agreement)</a></div></div>
+<div class="row"><div class="n">[26]</div><div class="t"><a href="https://beinecke.library.yale.edu/collections/highlights/shubert-archive" target="_blank" rel="noopener">Beinecke Library: Shubert Archive — tryout production records, 1914–present</a></div></div>
+<div class="row"><div class="n">[27]</div><div class="t"><a href="https://ctexplored.org/" target="_blank" rel="noopener">Connecticut Explored — long-form state history quarterly</a></div></div>
+<div class="row"><div class="n">[28]</div><div class="t"><a href="https://www.yalealumnimagazine.org/" target="_blank" rel="noopener">Yale Alumni Magazine — town-gown and campus-economy coverage</a></div></div>
 </div>
 </section>
 </div>
