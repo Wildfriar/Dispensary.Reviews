@@ -38,7 +38,17 @@ module.exports = async (req, res) => {
     diag.step = 'call auth.handler';
     const response = await auth.handler(request);
     res.statusCode = response.status;
-    response.headers.forEach((v, k) => res.setHeader(k, v));
+    // Set-Cookie can appear multiple times; forEach() collapses them into one
+    // comma-joined value which Node then serializes as a single malformed
+    // cookie. Pull them out as an array first, then copy the rest.
+    const setCookies = typeof response.headers.getSetCookie === 'function'
+      ? response.headers.getSetCookie()
+      : [];
+    if (setCookies.length) res.setHeader('Set-Cookie', setCookies);
+    response.headers.forEach((v, k) => {
+      if (k.toLowerCase() === 'set-cookie') return;
+      res.setHeader(k, v);
+    });
     const buf = Buffer.from(await response.arrayBuffer());
     res.end(buf);
   } catch (e) {
