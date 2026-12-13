@@ -3,6 +3,10 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": true,
+  "rewrites": [
+    { "source": "/dispensary/:slug/", "destination": "/index.html" },
+    { "source": "/dispensary/:slug", "destination": "/index.html" }
+  ],
   "redirects": [
     {
       "source": "/(.*)",

@@ -49,11 +49,18 @@ const cityPages = require('./generate-city-pages.js');
 const builtCities = cityPages.main(out, D);
 console.log(`City guides: ${builtCities.length} pages`);
 
-// Long-tail: lightweight city directory pages for every remaining city+state
-// combo that has at least one listing and is not covered by cities.json.
-const cityDir = require('./generate-city-directory-pages.js');
-const builtCityDirs = cityDir.main(out, D);
-console.log(`City directory pages: ${builtCityDirs.length} pages`);
+// Long-tail: lightweight city directory pages were previously pre-rendered
+// for every city+state combo (~3,300 pages). To keep dist/ under Vercel
+// Hobby's deployment limit they're now served through the SPA at /city/
+// and the API; set BUILD_CITY_DIR=1 to opt back in for a larger host.
+let builtCityDirs = [];
+if (process.env.BUILD_CITY_DIR) {
+  const cityDir = require('./generate-city-directory-pages.js');
+  builtCityDirs = cityDir.main(out, D);
+  console.log(`City directory pages: ${builtCityDirs.length} pages`);
+} else {
+  console.log('City directory pages: skipped (set BUILD_CITY_DIR=1 to generate)');
+}
 
 // Hub index at /city/ that lists every city grouped by state with filter.
 const cityIndex = require('./generate-city-index.js');
@@ -165,11 +172,10 @@ const urls = [
   // Pretty URLs for every state — served by the pre-rendered pages
   // at dist/state/<code>/index.html. These are what Google indexes.
   ...D.states.map(s => ({ loc: SITE + '/state/' + s.c.toLowerCase() + '/', prio: '0.8', freq: 'weekly' })),
-  // Pretty URLs only for listings that actually have a pre-rendered page
-  // (paid tiers + top-rated free listings). Free listings without a static
-  // page are still reachable through the SPA hash router.
-  ...D.listings.filter(l => l.sel || (Number(l.r || 0) >= 4.5 && Number(l.rc || 0) >= 25))
-    .map(l => ({ loc: SITE + '/dispensary/' + l.id + '/', prio: l.prem ? '0.9' : l.sel ? '0.7' : '0.6', freq: 'weekly' })),
+  // Every listing gets a pretty URL in the sitemap; Vercel rewrites
+  // /dispensary/<slug>/ to /index.html for the ones without a pre-rendered
+  // static page, and the SPA + /api/dispensary render the detail view.
+  ...D.listings.map(l => ({ loc: SITE + '/dispensary/' + l.id + '/', prio: l.prem ? '0.9' : l.sel ? '0.7' : '0.5', freq: 'weekly' })),
   // City index hub + hand-researched city guides at pretty URLs
   { loc: SITE + '/city/', prio: '0.9', freq: 'weekly' },
   { loc: SITE + '/city/denver/', prio: '0.8', freq: 'monthly' },
