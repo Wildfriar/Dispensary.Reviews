@@ -32,7 +32,11 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+<link rel="dns-prefetch" href="https://res.cloudinary.com">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<link rel="preload" as="script" href="/data.js" fetchpriority="high">
+<link rel="preload" as="script" href="/map.js">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"></noscript>
 <style>
@@ -530,7 +534,7 @@ html,body{overflow-x:hidden}
 <main id="app"><p style="padding:80px;text-align:center;color:#666">Loading dispensaries…</p></main>
 <footer><div class="fin" id="foot"></div></footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
-<script src="payment-config.js"></script><script src="data.js"></script><script src="map.js"></script><script>
+<script src="payment-config.js" defer></script><script src="data.js" defer></script><script src="map.js" defer></script><script>
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -972,7 +976,7 @@ $('#hs').onsubmit=e=>{e.preventDefault();doSearch($('#hsq').value)};$('#ms').ons
 addEventListener('hashchange',()=>{if(location.hash==='#search'||(location.hash==='#explore'&&UI._keep)){renderRes();scrollTo(0,0);return}route()});
 addEventListener('scroll',()=>{const d=$('#dtop');if(d)$('#sbar').classList.toggle('on',d.getBoundingClientRect().bottom<(innerWidth<=760?64:82))},{passive:true});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>document.querySelectorAll('.mapc').forEach(el=>el._vb&&renderMap(el,el._pts)),150)});
-Promise.resolve([window.__DATA,window.__MAP]).then(([d,m])=>{D=d;MAP=m;try{document.getElementById('ldfeat').textContent=JSON.stringify({'@context':'https://schema.org','@type':'ItemList','name':'Featured licensed dispensaries on Dispensary.Reviews','itemListElement':D.listings.filter(l=>l.sel).slice(0,30).map((l,i)=>({'@type':'ListItem','position':i+1,'url':'https://dispensary.reviews/#d-'+l.id,'name':l.n+' — '+l.c+', '+l.s}))})}catch(e){}D.states.forEach(s=>S[s.c]=s);D.listings.forEach(l=>byId[l.id]=l);$('#foot').innerHTML=foot();route()}).catch(()=>{$('#app').innerHTML='<p style="padding:80px;text-align:center">Could not load listings. Please refresh.</p>'});
+addEventListener('DOMContentLoaded',()=>Promise.resolve([window.__DATA,window.__MAP]).then(([d,m])=>{D=d;MAP=m;try{document.getElementById('ldfeat').textContent=JSON.stringify({'@context':'https://schema.org','@type':'ItemList','name':'Featured licensed dispensaries on Dispensary.Reviews','itemListElement':D.listings.filter(l=>l.sel).slice(0,30).map((l,i)=>({'@type':'ListItem','position':i+1,'url':'https://dispensary.reviews/#d-'+l.id,'name':l.n+' — '+l.c+', '+l.s}))})}catch(e){}D.states.forEach(s=>S[s.c]=s);D.listings.forEach(l=>byId[l.id]=l);$('#foot').innerHTML=foot();route()}).catch(()=>{$('#app').innerHTML='<p style="padding:80px;text-align:center">Could not load listings. Please refresh.</p>'}));
 }
 </script>
 <script src="/js/spa-auth.js" defer></script>
