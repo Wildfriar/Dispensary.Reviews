@@ -93,6 +93,17 @@ function uploadBuffer(buf, publicId) {
   });
 }
 
+const PLACEHOLDER_BASE = 'https://res.cloudinary.com/' + (process.env.CLOUDINARY_CLOUD_NAME || '') + '/image/upload/dispensary/placeholders/';
+const PLACEHOLDERS = ['s1','s2','s3','s4','s5','s6','s7','s8'];
+const USE_FALLBACK = !!flag('fallback', false);
+
+function placeholderFor(slug) {
+  let h = 0;
+  for (let i = 0; i < slug.length; i++) h = ((h << 5) - h + slug.charCodeAt(i)) | 0;
+  const pick = PLACEHOLDERS[Math.abs(h) % PLACEHOLDERS.length];
+  return PLACEHOLDER_BASE + pick + '.webp';
+}
+
 async function migrateOne(doc, col) {
   const url = doc.featuredImage;
   try {
@@ -106,6 +117,21 @@ async function migrateOne(doc, col) {
     }
     return { ok: true, bytes: buf.length, url: result.secure_url };
   } catch (e) {
+    if (USE_FALLBACK && !DRY_RUN) {
+      const ph = placeholderFor(doc.slug);
+      await col.updateOne(
+        { _id: doc._id },
+        { $set: {
+            featuredImage: ph,
+            featuredImageOriginal: url,
+            featuredImageMigratedAt: new Date(),
+            featuredImageIsPlaceholder: true,
+            featuredImageError: e.message,
+            featuredImageRetryCount: (doc.featuredImageRetryCount || 0) + 1,
+        } },
+      );
+      return { ok: false, error: e.message, fallback: true };
+    }
     return { ok: false, error: e.message };
   }
 }
@@ -136,7 +162,7 @@ async function main() {
   const workTotal = docs.length;
   log(`loaded ${workTotal.toLocaleString()} listings, starting workers`);
 
-  let done = 0, ok = 0, fail = 0, bytes = 0, idx = 0;
+  let done = 0, ok = 0, fail = 0, fb = 0, bytes = 0, idx = 0;
   const failures = [];
   const t0 = Date.now();
 
@@ -146,12 +172,12 @@ async function main() {
       const r = await migrateOne(doc, col);
       done++;
       if (r.ok) { ok++; bytes += r.bytes; }
-      else { fail++; failures.push({ slug: doc.slug, state: doc.state, url: doc.featuredImage, error: r.error }); }
+      else { fail++; if (r.fallback) fb++; failures.push({ slug: doc.slug, state: doc.state, url: doc.featuredImage, error: r.error, fallback: !!r.fallback }); }
       if (done % 25 === 0 || done === workTotal) {
         const sec = (Date.now() - t0) / 1000;
         const rate = done / sec;
         const eta = workTotal > done ? Math.round((workTotal - done) / rate) : 0;
-        log(`progress ${done}/${workTotal} ok=${ok} fail=${fail} ${(bytes/1024/1024).toFixed(1)}MB ${rate.toFixed(1)}/s eta=${eta}s`);
+        log(`progress ${done}/${workTotal} ok=${ok} fail=${fail} fallback=${fb} ${(bytes/1024/1024).toFixed(1)}MB ${rate.toFixed(1)}/s eta=${eta}s`);
       }
     }
   }
@@ -159,7 +185,7 @@ async function main() {
   await Promise.all(Array.from({ length: CONCURRENCY }, worker));
 
   const sec = (Date.now() - t0) / 1000;
-  log(`DONE in ${sec.toFixed(0)}s · ok=${ok} fail=${fail} total=${done} · ${(bytes/1024/1024).toFixed(1)}MB uploaded`);
+  log(`DONE in ${sec.toFixed(0)}s · ok=${ok} fail=${fail} fallback=${fb} total=${done} · ${(bytes/1024/1024).toFixed(1)}MB uploaded`);
   if (failures.length) {
     const failPath = path.join(__dirname, '..', 'migrate-images.failures.json');
     fs.writeFileSync(failPath, JSON.stringify(failures, null, 2));
