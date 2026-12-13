@@ -53,7 +53,36 @@ function json(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
+// Allow-list of trusted origins for state-changing requests. The production
+// origin comes from BETTER_AUTH_URL; localhost is only allowed when the env
+// is unset, so a deployed instance never trusts localhost.
+function trustedOrigins() {
+  const base = process.env.BETTER_AUTH_URL;
+  if (base) return [base.replace(/\/+$/, '')];
+  return ['http://localhost:3000', 'http://localhost:3361', 'http://127.0.0.1:3000'];
+}
+
+// Reject non-GET requests whose Origin (or Referer, when Origin is missing)
+// does not match a trusted origin. This is a CSRF guard: a malicious page
+// at evil.com can set cookies on dispensary.reviews requests (SameSite=Lax
+// allows top-level nav), but it cannot set Origin to dispensary.reviews.
+function csrfCheck(req) {
+  const method = (req.method || 'GET').toUpperCase();
+  if (method === 'GET' || method === 'HEAD' || method === 'OPTIONS') return true;
+  const origin = req.headers.origin;
+  const referer = req.headers.referer;
+  const allowed = trustedOrigins();
+  const check = (u) => {
+    try { return allowed.some(a => new URL(u).origin === new URL(a).origin); }
+    catch { return false; }
+  };
+  if (origin) return check(origin);
+  if (referer) return check(referer);
+  return false; // non-GET with neither header: refuse
+}
+
 async function requireUser(req, res) {
+  if (!csrfCheck(req)) { json(res, 403, { error: 'origin check failed' }); return null; }
   const ctx = await getProfile(req);
   if (!ctx) { json(res, 401, { error: 'auth required' }); return null; }
   return ctx;
