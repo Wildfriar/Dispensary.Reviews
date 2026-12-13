@@ -336,22 +336,20 @@ function render(out, data) {
     fs.writeFileSync(path.join(dir, 'index.html'), sl);
     stateN++;
   }
-  const stateMap = Object.fromEntries(data.states.map(s => [s.c, s]));
-  // Only pre-render listings that need their own SEO page: claimed/upgraded
-  // tiers (l.sel) and the top-rated free listings. All others are reachable
-  // through the SPA's #d-<slug> hash route and /api/dispensary — no static
-  // page needed and it keeps dist/ under Vercel Hobby's deployment limit.
-  const SEO_RATING_MIN = 4.5;
-  const SEO_REVIEW_MIN = 25;
-  const needsPage = (l) => l.sel || (Number(l.r || 0) >= SEO_RATING_MIN && Number(l.rc || 0) >= SEO_REVIEW_MIN);
-  for (const l of data.listings) {
-    if (!needsPage(l)) continue;
-    const state = stateMap[l.s];
-    if (!state) continue;
-    const dir = path.join(out, 'dispensary', slugOf(l));
-    fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'index.html'), listingPage(l, state));
-    listingN++;
+  // Dispensary detail pages are no longer pre-rendered — they're served
+  // through the SPA at /dispensary/<slug>/ (Vercel rewrite in vercel.json
+  // falls back to /index.html) and hydrate from /api/dispensary at runtime.
+  // Keeps deployment under Vercel Hobby's size cap for all 11,485 listings.
+  // Set BUILD_DISPENSARY_PAGES=1 to opt back in for a larger host.
+  if (process.env.BUILD_DISPENSARY_PAGES) {
+    for (const l of data.listings) {
+      const state = stateMap[l.s];
+      if (!state) continue;
+      const dir = path.join(out, 'dispensary', slugOf(l));
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, 'index.html'), listingPage(l, state));
+      listingN++;
+    }
   }
   return { listingN, stateN };
 }

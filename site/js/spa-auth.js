@@ -134,8 +134,15 @@
     if (h.startsWith('d-')) hydrateDetail(h.slice(2));
   }
 
+  // Translate pretty /dispensary/<slug>/ URLs into the SPA's #d-<slug> route.
+  function pathToHash() {
+    const m = location.pathname.match(/^\/dispensary\/([a-z0-9-]+)\/?$/i);
+    if (m && !location.hash.startsWith('#d-')) location.hash = 'd-' + m[1];
+  }
+
   window.addEventListener('hashchange', () => setTimeout(onRoute, 30));
   window.addEventListener('DOMContentLoaded', async () => {
+    pathToHash();
     await loadSession();
     renderAuthBar();
     setTimeout(onRoute, 50); // after SPA has rendered
