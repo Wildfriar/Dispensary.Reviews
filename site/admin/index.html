@@ -24,7 +24,10 @@ nav.side .badge{float:right;background:var(--gold);color:#111;font-size:11px;pad
 main{padding:24px 28px;max-width:1200px}
 h2{font:700 22px Inter;margin:0 0 16px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:24px}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:inherit;display:block}
+.tier-kpi{cursor:pointer;transition:transform .08s}.tier-kpi:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.tier-kpi.gold{border-left:4px solid var(--gold)}.tier-kpi.teal{border-left:4px solid var(--teal)}
+.tier-kpi.navy{border-left:4px solid var(--navy)}.tier-kpi.gray{border-left:4px solid #94a3b8}
 .kpi .n{font:700 28px Inter;color:var(--ink);line-height:1}
 .kpi .l{font-size:12px;color:var(--gray7);margin-top:6px;text-transform:uppercase;letter-spacing:.5px}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -117,6 +120,13 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
         <div class="toolbar">
           <input type="search" id="l-q" placeholder="Search by name, city, slug…">
           <input type="text" id="l-state" placeholder="State (CA, CO…)" style="max-width:120px">
+          <select id="l-tier" style="max-width:200px">
+            <option value="">All tiers</option>
+            <option value="premium">Verified Pro</option>
+            <option value="select">Select</option>
+            <option value="free-claimed">Free — claimed</option>
+            <option value="free-unclaimed">Free — unclaimed</option>
+          </select>
           <button class="btn" id="l-go">Search</button>
         </div>
         <div id="listings-list"></div>
@@ -163,12 +173,20 @@ document.querySelectorAll('nav.side a').forEach(a => {
 
 async function loadDashboard(){
   const s = await api('/api/admin/stats');
+  const t = s.tiers || {};
+  const tierKpi = (label, val, cls, filter) => `<a class="kpi tier-kpi ${cls}" href="#/listings" data-tier="${filter}"><div class="n">${(val||0).toLocaleString()}</div><div class="l">${label}</div></a>`;
   $('kpis').innerHTML = [
     ['Listings', s.listings],['Users', s.users],['Owners', s.owners],
     ['Pending claims', s.claimsPending],['Pending edits', s.editsPending],
-  ].map(([l,n])=>`<div class="kpi"><div class="n">${n.toLocaleString()}</div><div class="l">${l}</div></div>`).join('');
+  ].map(([l,n])=>`<div class="kpi"><div class="n">${(n||0).toLocaleString()}</div><div class="l">${l}</div></div>`).join('')
+  + '<div style="grid-column:1/-1;height:4px"></div>'
+  + tierKpi('Verified Pro', t.premium, 'gold', 'premium')
+  + tierKpi('Select', t.select, 'teal', 'select')
+  + tierKpi('Free — claimed', t.freeClaimed, 'navy', 'free-claimed')
+  + tierKpi('Free — unclaimed', t.freeUnclaimed, 'gray', 'free-unclaimed');
   if (s.claimsPending>0){ $('b-claims').textContent=s.claimsPending; $('b-claims').style.display='inline-block'; }
   if (s.editsPending>0){ $('b-edits').textContent=s.editsPending; $('b-edits').style.display='inline-block'; }
+  document.querySelectorAll('.tier-kpi').forEach(a=>a.onclick=e=>{ e.preventDefault(); document.querySelector('nav.side a[data-tab="listings"]').click(); $('l-tier').value=a.dataset.tier; loadListings(1); });
 }
 
 async function loadClaims(){
@@ -233,19 +251,35 @@ function renderPager(page, total, limit){
   </div>`;
 }
 
+const TIER_OPTS = [['','Free — unclaimed'],['claimed','Free — claimed'],['select','Select'],['premium','Verified Pro']];
+function tierLabel(l){
+  if (l.featureTier === 'premium') return '<span class="pill" style="background:var(--gold);color:#1a1300">Verified Pro</span>';
+  if (l.featureTier === 'select') return '<span class="pill owner">Select</span>';
+  if (l.owner) return '<span class="pill" style="background:#023E73;color:#fff">Free — claimed</span>';
+  return '<span class="pill">Free — unclaimed</span>';
+}
 async function loadListings(page=1){
   const q = encodeURIComponent($('l-q').value||'');
   const state = encodeURIComponent($('l-state').value||'');
+  const tier = encodeURIComponent($('l-tier').value||'');
   const limit = 50;
-  const { listings, total } = await api(`/api/admin/listings?q=${q}&state=${state}&page=${page}&limit=${limit}`);
+  const { listings, total } = await api(`/api/admin/listings?q=${q}&state=${state}&tier=${tier}&page=${page}&limit=${limit}`);
   if (!listings.length){ $('listings-list').innerHTML='<div class="empty">No matches.</div>'; return; }
   $('listings-list').innerHTML = `<p style="color:var(--gray7);font-size:13px;margin:0 0 10px">${total.toLocaleString()} results</p>` +
-    '<table><thead><tr><th></th><th>Name</th><th>City</th><th>Tier</th><th>Rating</th><th>Status</th><th></th></tr></thead><tbody>' +
+    '<table><thead><tr><th></th><th>Name</th><th>City</th><th>Tier</th><th>Owner</th><th>Plan control</th><th>Rating</th><th>Status</th><th></th></tr></thead><tbody>' +
     listings.map(l=>`<tr>
       <td><img class="thumb" src="${esc(l.featuredImage||'')}" loading="lazy" onerror="this.style.visibility='hidden'"></td>
       <td><strong>${esc(l.name)}</strong><br><code style="font-size:11px;color:#999">${esc(l.slug)}</code></td>
       <td>${esc(l.city)}, ${esc(l.state)}</td>
-      <td>${esc(l.featureTier)}</td>
+      <td>${tierLabel(l)}</td>
+      <td>${l.owner?`<span title="${esc(l.owner.userId)}">${esc(l.owner.email||'—')}</span>`:'<em style="color:#999">—</em>'}</td>
+      <td>
+        <select data-tier="${l._id}" title="Change plan">
+          <option value="" ${!l.featureTier||!['select','premium'].includes(l.featureTier)?'selected':''}>Free</option>
+          <option value="select" ${l.featureTier==='select'?'selected':''}>Select</option>
+          <option value="premium" ${l.featureTier==='premium'?'selected':''}>Verified Pro</option>
+        </select>
+      </td>
       <td>${l.rating||'—'} <span style="color:#999">(${l.reviewCount||0})</span></td>
       <td>${l.suspended?'<span class="pill sus">suspended</span>':'<span class="pill">active</span>'}</td>
       <td class="row-actions">
@@ -255,6 +289,10 @@ async function loadListings(page=1){
     </tr>`).join('') + '</tbody></table>' + renderPager(page, total, limit);
   $('listings-list').querySelectorAll('[data-sus]').forEach(b=>b.onclick=async()=>{
     await api('/api/admin/listings',{method:'PATCH',body:JSON.stringify({id:b.dataset.sus,changes:{suspended:b.dataset.cur==='0'}})});
+    loadListings(page);
+  });
+  $('listings-list').querySelectorAll('[data-tier]').forEach(s=>s.onchange=async()=>{
+    await api('/api/admin/listings',{method:'PATCH',body:JSON.stringify({id:s.dataset.tier,changes:{featureTier:s.value||'basic'}})});
     loadListings(page);
   });
   $('listings-list').querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{
@@ -320,6 +358,8 @@ let _me = '';
 $('l-go').onclick = () => loadListings(1);
 $('u-go').onclick = () => loadUsers(1);
 $('l-q').addEventListener('keypress', e => { if (e.key==='Enter') loadListings(1); });
+$('l-state').addEventListener('keypress', e => { if (e.key==='Enter') loadListings(1); });
+$('l-tier').addEventListener('change', () => loadListings(1));
 $('u-q').addEventListener('keypress', e => { if (e.key==='Enter') loadUsers(1); });
 </script>
 </body>
