@@ -62,6 +62,11 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
 </head>
 <body>
 
+<div id="loading" class="gate">
+  <h3>Loading…</h3>
+  <p>Checking your session.</p>
+</div>
+
 <div id="gate" class="gate" style="display:none">
   <h3>Admin only</h3>
   <p>You need to be signed in as an admin to view this page.</p>
@@ -133,8 +138,8 @@ async function api(path, opts={}){
   if (!r.ok) throw new Error('http '+r.status);
   return r.json();
 }
-function showGate(){ $('gate').style.display='block'; $('app').style.display='none'; }
-function showApp(){ $('gate').style.display='none'; $('app').style.display='block'; }
+function showGate(){ $('loading').style.display='none'; $('gate').style.display='block'; $('app').style.display='none'; }
+function showApp(){ $('loading').style.display='none'; $('gate').style.display='none'; $('app').style.display='block'; }
 
 // Tabs
 document.querySelectorAll('nav.side a').forEach(a => {
@@ -278,7 +283,7 @@ let _me = '';
     const tab = (location.hash.replace('#/','')||'dashboard');
     document.querySelector(`nav.side a[data-tab="${tab}"]`)?.click();
     loadDashboard();
-  } catch { showGate(); }
+  } catch (err) { console.error('[admin]', err); showGate(); }
 })();
 
 $('l-go').onclick = () => loadListings(1);
