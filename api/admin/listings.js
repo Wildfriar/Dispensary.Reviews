@@ -87,10 +87,25 @@ module.exports = async (req, res) => {
     const clean = {};
     for (const [k, v] of Object.entries(changes)) if (ALLOWED_FIELDS.has(k)) clean[k] = v;
     if (!Object.keys(clean).length) return json(res, 400, { error: 'no allowed fields' });
+    // Capture before-state for high-value fields so the audit log carries
+    // real forensic value (what changed from what to what), not just a
+    // list of field names.
+    const highValue = ['featureTier', 'rating', 'suspended', 'website', 'email', 'name'];
+    const beforeFields = highValue.filter(f => f in clean);
+    const before = beforeFields.length
+      ? await col.findOne({ _id }, { projection: Object.fromEntries(beforeFields.map(f => [f, 1])) })
+      : null;
     clean.updatedAt = new Date();
     clean.updatedBy = ctx.user.id;
     const r = await col.updateOne({ _id }, { $set: clean });
-    await d.collection('audit_log').insertOne({ actor: ctx.user.id, action: 'listing.update', target: { listingId: id, fields: Object.keys(clean) }, at: new Date() });
+    await d.collection('audit_log').insertOne({
+      actor: ctx.user.id,
+      action: 'listing.update',
+      target: { listingId: id, fields: Object.keys(clean) },
+      before: before ? Object.fromEntries(beforeFields.map(f => [f, before[f] ?? null])) : null,
+      after:  beforeFields.length ? Object.fromEntries(beforeFields.map(f => [f, clean[f]])) : null,
+      at: new Date(),
+    });
     return json(res, 200, { ok: true, matched: r.matchedCount, modified: r.modifiedCount });
   }
 

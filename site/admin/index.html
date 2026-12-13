@@ -334,7 +334,18 @@ async function loadUsers(page=1){
     const n = parseInt(b.dataset.pg,10); if (n && n !== page) { loadUsers(n); window.scrollTo({top:0,behavior:'smooth'}); }
   });
   $('users-list').querySelectorAll('[data-role]').forEach(s=>s.onchange=async()=>{
-    await api('/api/admin/users',{method:'PATCH',body:JSON.stringify({userId:s.dataset.role,role:s.value})});
+    const uid = s.dataset.role, newRole = s.value;
+    // Promoting to admin requires an explicit typed confirmation so a stray
+    // click can't mint a persistent admin. The server also enforces this.
+    let confirmFlag = false;
+    if (newRole === 'admin') {
+      const ok = prompt('Type PROMOTE to confirm giving this user ADMIN access.');
+      if (ok !== 'PROMOTE') { loadUsers(page); return; }
+      confirmFlag = true;
+    }
+    try {
+      await api('/api/admin/users',{method:'PATCH',body:JSON.stringify({userId:uid,role:newRole,confirm:confirmFlag})});
+    } catch(e){ alert('Could not change role: '+e.message); }
     loadUsers(page);
   });
   $('users-list').querySelectorAll('[data-sus]').forEach(b=>b.onclick=async()=>{
