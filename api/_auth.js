@@ -67,11 +67,16 @@ async function buildAuth() {
     database: mongodbAdapter(db),
     secret: process.env.BETTER_AUTH_SECRET,
     baseURL: process.env.BETTER_AUTH_URL || 'http://localhost:3000',
-    trustedOrigins: [
-      'http://localhost:3000',
-      'https://dispensary.reviews',
-      'https://www.dispensary.reviews',
-    ],
+    trustedOrigins: (() => {
+      const base = process.env.BETTER_AUTH_URL;
+      if (base) {
+        // Production/preview: only the deployed origin (+ bare apex / www).
+        const o = base.replace(/\/+$/, '');
+        const host = new URL(o).host.replace(/^www\./, '');
+        return [o, `https://${host}`, `https://www.${host}`];
+      }
+      return ['http://localhost:3000', 'http://localhost:3361', 'http://127.0.0.1:3000'];
+    })(),
     emailAndPassword: {
       enabled: true,
       requireEmailVerification: false, // flip on once email provider is wired
@@ -85,9 +90,19 @@ async function buildAuth() {
       }),
     ],
     session: {
-      expiresIn: 60 * 60 * 24 * 30, // 30 days
+      expiresIn: 60 * 60 * 24 * 14, // 14 days (was 30 — tighter TTL per security audit)
       updateAge: 60 * 60 * 24,      // refresh daily
       cookieCache: { enabled: true, maxAge: 60 * 5 },
+    },
+    rateLimit: {
+      enabled: true,
+      window: 60,          // 1 minute window
+      max: 100,            // 100 requests per window per IP overall
+      customRules: {
+        '/sign-in/magic-link': { window: 60, max: 5 },     // 5 magic-link requests / min / IP
+        '/sign-in/email':      { window: 60, max: 10 },    // email+password login attempts
+        '/sign-up/email':      { window: 60 * 60, max: 10 }, // sign-ups
+      },
     },
     user: {
       additionalFields: {

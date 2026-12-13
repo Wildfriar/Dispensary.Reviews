@@ -15,7 +15,7 @@ module.exports = async (req, res) => {
 
   if (req.method === 'GET') {
     const url = new URL(req.url, 'http://x');
-    const q = (url.searchParams.get('q') || '').trim();
+    const q = (url.searchParams.get('q') || '').trim().slice(0, 80);
     const page = Math.max(1, toInt(url.searchParams.get('page'), 1));
     const limit = Math.min(200, Math.max(1, toInt(url.searchParams.get('limit'), 50)));
     const skip = (page - 1) * limit;
