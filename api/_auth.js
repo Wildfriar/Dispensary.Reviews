@@ -1,16 +1,18 @@
 // Better Auth wired to MongoDB.
 // Owns: /api/auth/*  (sign up / sign in / sign out / verify / magic link / sessions)
 // Collections created automatically in Mongo: user, session, account, verification.
-const { betterAuth } = require('better-auth');
-const { mongodbAdapter } = require('better-auth/adapters/mongodb');
-const { magicLink } = require('better-auth/plugins');
+// better-auth ships as ESM only — use dynamic import() from this CJS file
+// so it loads on Vercel's Node 26 runtime without ERR_REQUIRE_ESM.
 const { getClient, DB_NAME } = require('./_db.js');
 
-// Better Auth needs the Mongo Db object synchronously at construction.
-// We lazily resolve one, memoised, and build the auth instance once.
 let authPromise = null;
 
 async function buildAuth() {
+  const [{ betterAuth }, { mongodbAdapter }, { magicLink }] = await Promise.all([
+    import('better-auth'),
+    import('better-auth/adapters/mongodb'),
+    import('better-auth/plugins'),
+  ]);
   const client = await getClient();
   const db = client.db(DB_NAME);
 
