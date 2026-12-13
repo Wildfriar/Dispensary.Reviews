@@ -114,4 +114,4 @@ https://claude.ai/code/session_01SyZ2NwfAHxBRSVragrnLgG
 
 ## 22-city canon
 
-denver, portland, seattle, boston, san-francisco, los-angeles, new-york, new-orleans, chicago, las-vegas, detroit, phoenix, washington, baltimore, philadelphia, minneapolis, st-louis, miami, columbus, albuquerque, atlanta — 21 trails complete at 9.6+, 1 annual guide complete at 9.3 (Denver).
+denver, portland, seattle, boston, san-francisco, los-angeles, new-york, new-orleans, chicago, las-vegas, detroit, phoenix, washington, baltimore, philadelphia, minneapolis, st-louis, miami, columbus, albuquerque, atlanta — 21 trails complete at 9.6+, 21 annual guides shipped at Denver parity (PR #131); Atlanta rebuilt post-SB 220 with verified 2026 facts.

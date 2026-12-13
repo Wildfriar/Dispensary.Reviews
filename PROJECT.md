@@ -4,7 +4,7 @@ Living record of design decisions, functionality, architecture, completed work, 
 
 Operator: Mystic Ventures, LLC (Fairfield County, Connecticut). Lawyer-operator. Site domain: www.dispensary.reviews. Repo: `wildfriar/dispensary.reviews`.
 
-Last updated: 2026-12-03 (post-PR #46)
+Last updated: 2026-12-13 (post-PR #52)
 
 ---
 
@@ -156,6 +156,8 @@ Sitemap auto-regenerates during build; currently ~4,000 URLs.
 | #49 | Home brand-eyebrow further enlarged to 72–136px |
 | #50 | **Region-based Guide + Trail navigation.** Home tiles → Region tiles → State grid → City grid. Generator `scripts/generate-region-pages.js`. "Coming soon" tiles where no city content yet. |
 | #51 | Adopt Sobriety Select's 10-region taxonomy (New England, Mid-Atlantic, Southeast, Southwest, Midwest, Great Plains, Mountain West, Pacific Northwest, West Coast, Non-Contiguous). State tiles now show a **white SVG outline of each state** at 25% opacity behind the text (`site/img/states/<CODE>.svg`, generated from `us-atlas` via `scripts/generate-state-svgs.js`, 51 states+DC). |
+| #131 | 21 city annual dispensary guidebooks — all at full Denver parity (100 KB+ each). |
+| #145 | **Atlanta annual guidebook rebuilt at Denver parity with current 2026 facts.** Replaces PR #131's generic Atlanta (pre-SB 220) with a 113 KB, 919-line hand-crafted guide in the website's teal/navy/gold visual system. Covers Georgia's medical-only program under the Georgia Access to Medical Cannabis Commission (GAMCC), the 2017 Atlanta ordinance 17-O-1152 (Kwanza Hall, $75 fine), the 2019 Georgia's Hope Act (HB 324), the 2021 SB 195 30-retailer framework, the 2023 first-dispensary opening (Trulieve Marietta), and the 2026 SB 220 "Putting Georgia's Patients First Act" expansion (removed the 5% THC cap, added vapes/concentrates/flower-for-vaporization, replaced term "low-THC oil," codified 12,000 mg possession limit per OCGA §31-2A-18; enrollment jumped from 36,595 to 44,854 patients in six weeks). Dispensary footprint under Trulieve Georgia and Botanical Sciences. All 28 Denver-parity sections present with 6/6/6/6-card bands, 8 Favorites, 8-step Review Standards, 30-source Reference Library. All specific facts verified via WebSearch against GAMCC, DPH, NORML, MPP, AJC, WABE, Axios Atlanta, MJBizDaily, Fox 5 Atlanta, Akerman and the Georgia DOR rate chart. |
 
 ---
 
