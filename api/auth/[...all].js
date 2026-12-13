@@ -1,16 +1,26 @@
 // Catch-all Better Auth handler for Vercel + the local dev server.
-// Converts a Node IncomingMessage into a Fetch-API Request, passes it to
-// Better Auth, and streams the Response back.
-const { getAuth } = require('../_auth.js');
-
+// Imports are deferred inside the handler so an import-time failure returns
+// a readable JSON error instead of Vercel's opaque FUNCTION_INVOCATION_FAILED.
 module.exports = async (req, res) => {
+  const diag = {
+    env: {
+      MONGODB_URI: !!process.env.MONGODB_URI,
+      MONGODB_DB: !!process.env.MONGODB_DB,
+      BETTER_AUTH_SECRET: !!process.env.BETTER_AUTH_SECRET,
+      BETTER_AUTH_URL: process.env.BETTER_AUTH_URL || '(unset)',
+    },
+    node: process.version,
+    step: 'start',
+  };
   try {
+    diag.step = 'require _auth';
+    const { getAuth } = require('../_auth.js');
+    diag.step = 'build auth';
     const auth = await getAuth();
+    diag.step = 'build request';
     const host = req.headers.host || 'localhost:3000';
     const proto = (req.headers['x-forwarded-proto'] || 'http').split(',')[0].trim();
     const url = `${proto}://${host}${req.url}`;
-
-    // Build a Fetch Request from the Node IncomingMessage.
     const headers = new Headers();
     for (const [k, v] of Object.entries(req.headers)) {
       if (v == null) continue;
@@ -25,16 +35,21 @@ module.exports = async (req, res) => {
       body = Buffer.concat(chunks);
     }
     const request = new Request(url, { method: req.method, headers, body });
+    diag.step = 'call auth.handler';
     const response = await auth.handler(request);
-
     res.statusCode = response.status;
     response.headers.forEach((v, k) => res.setHeader(k, v));
     const buf = Buffer.from(await response.arrayBuffer());
     res.end(buf);
   } catch (e) {
-    console.error('[auth handler]', e);
+    console.error('[auth handler]', diag, e);
     res.statusCode = 500;
     res.setHeader('Content-Type', 'application/json');
-    res.end(JSON.stringify({ error: 'auth handler error', detail: e.message }));
+    res.end(JSON.stringify({
+      error: 'auth handler error',
+      detail: e && e.message ? e.message : String(e),
+      stack: (e && e.stack ? String(e.stack).split('\n').slice(0, 6) : null),
+      diag,
+    }));
   }
 };
