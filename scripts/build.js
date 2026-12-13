@@ -165,9 +165,11 @@ const urls = [
   // Pretty URLs for every state — served by the pre-rendered pages
   // at dist/state/<code>/index.html. These are what Google indexes.
   ...D.states.map(s => ({ loc: SITE + '/state/' + s.c.toLowerCase() + '/', prio: '0.8', freq: 'weekly' })),
-  // Pretty URLs for every listing — served by the pre-rendered pages
-  // at dist/dispensary/<slug>/index.html.
-  ...D.listings.map(l => ({ loc: SITE + '/dispensary/' + l.id + '/', prio: l.prem ? '0.9' : l.sel ? '0.7' : '0.5', freq: 'weekly' })),
+  // Pretty URLs only for listings that actually have a pre-rendered page
+  // (paid tiers + top-rated free listings). Free listings without a static
+  // page are still reachable through the SPA hash router.
+  ...D.listings.filter(l => l.sel || (Number(l.r || 0) >= 4.5 && Number(l.rc || 0) >= 25))
+    .map(l => ({ loc: SITE + '/dispensary/' + l.id + '/', prio: l.prem ? '0.9' : l.sel ? '0.7' : '0.6', freq: 'weekly' })),
   // City index hub + hand-researched city guides at pretty URLs
   { loc: SITE + '/city/', prio: '0.9', freq: 'weekly' },
   { loc: SITE + '/city/denver/', prio: '0.8', freq: 'monthly' },
