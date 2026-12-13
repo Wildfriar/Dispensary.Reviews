@@ -5,7 +5,7 @@
 // requireUser(req, res)      → session OR 401 (returns null if sent)
 // requireAdmin(req, res)     → admin profile OR 401/403
 // requireOwner(req, res)     → owner profile OR 401/403
-const { getAuth } = require('../lib/auth.js');
+const { getAuth } = require('./_auth.js');
 const { db } = require('./_db.js');
 const { ObjectId } = require('mongodb');
 
