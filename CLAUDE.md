@@ -44,7 +44,7 @@ Denver (site/city/denver/index.html) is the reference. Every annual guidebook mu
 7. Dispensary Experience — 6 visit cards.
 8. At a Glance stat panel (6 metrics minimum).
 9. Market Intelligence — **a specific statewide sales chart with year-by-year data**, not a relative placeholder bar graph.
-10. **Interactive Map or district-filter chips** section — with working JavaScript filter behavior.
+10. **Interactive Leaflet map** — a real slippy-map (Leaflet 1.9.4 from unpkg, CARTO light tile layer) with pins at verified latitude/longitude for every profiled dispensary, teal district pins carrying popup lists, and a "Find my nearest profiled dispensary" button that geolocates and recenters. District-filter chips alone do NOT satisfy this requirement — chips lack spatial context and are a shortcut. The reference is Denver's `#dvmap` and Atlanta's `#atmap`; model future guides on those.
 11. City Atlas gold band with **4 named district subsections, 3–4 paragraphs each of neighborhood retail context** — not 4 brief cards.
 12. Some of Our Favorites — **exactly 8 cards** (directory slug or Coming Soon placeholder, dashed-border formatting matches).
 13. **Historical License Timeline** — specific brand-first-license dates per state, named operators.
