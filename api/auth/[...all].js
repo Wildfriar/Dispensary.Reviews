@@ -4,9 +4,18 @@ const { getAuth } = require('../_auth.js');
 module.exports = async (req, res) => {
   try {
     const auth = await getAuth();
-    const host = req.headers.host || 'localhost:3000';
-    const proto = (req.headers['x-forwarded-proto'] || 'http').split(',')[0].trim();
-    const url = `${proto}://${host}${req.url}`;
+    // Build the URL from BETTER_AUTH_URL in production so the magic-link
+    // handler never trusts a client-controlled Host header. Fall back to
+    // the request's own host only when the env is unset (local dev).
+    const base = process.env.BETTER_AUTH_URL;
+    let url;
+    if (base) {
+      url = base.replace(/\/+$/, '') + req.url;
+    } else {
+      const host = req.headers.host || 'localhost:3000';
+      const proto = (req.headers['x-forwarded-proto'] || 'http').split(',')[0].trim();
+      url = `${proto}://${host}${req.url}`;
+    }
     const headers = new Headers();
     for (const [k, v] of Object.entries(req.headers)) {
       if (v == null) continue;

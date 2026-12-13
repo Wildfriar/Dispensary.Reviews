@@ -148,6 +148,16 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Render an evidenceUrl safely: only http/https links become clickable.
+// Anything else (javascript:, data:, mailto:, invalid) renders as plain text.
+function renderEvidence(raw){
+  if (!raw) return '<em>none</em>';
+  let ok = false;
+  try { const u = new URL(raw); ok = (u.protocol === 'http:' || u.protocol === 'https:'); } catch {}
+  return ok
+    ? `<a href="${esc(raw)}" target="_blank" rel="noopener noreferrer">${esc(raw)}</a>`
+    : `<span style="color:#999">${esc(raw)}</span>`;
+}
 async function api(path, opts={}){
   const r = await fetch(path, { credentials:'same-origin', headers:{'content-type':'application/json'}, ...opts });
   if (r.status === 401 || r.status === 403) { showGate(); throw new Error('auth'); }
@@ -196,7 +206,7 @@ async function loadClaims(){
     claims.map(c=>`<tr>
       <td><code>${esc(c.listingId)}</code></td>
       <td>${esc(c.userId)}</td>
-      <td>${c.evidenceUrl?`<a href="${esc(c.evidenceUrl)}" target="_blank" rel="noopener">${esc(c.evidenceUrl)}</a>`:'<em>none</em>'}</td>
+      <td>${renderEvidence(c.evidenceUrl)}</td>
       <td>${esc(new Date(c.createdAt).toLocaleDateString())}</td>
       <td class="row-actions">
         <button class="btn" data-approve="${c._id}">Approve</button>

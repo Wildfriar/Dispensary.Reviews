@@ -27,8 +27,17 @@ module.exports = async (req, res) => {
     const evidenceUrl = String(body.evidenceUrl || '').trim();
     const note        = String(body.note || '').trim().slice(0, 1000);
     if (!listingId)   return json(res, 400, { error: 'listingId required' });
-    if (!/^https?:\/\//.test(evidenceUrl) && !evidenceUrl.includes('@')) {
-      return json(res, 400, { error: 'evidenceUrl must be a URL or an email address' });
+    // evidenceUrl must be either an http(s) URL (strict scheme check) or a
+    // plain email address — never javascript:/data: URIs, which could render
+    // as a clickable XSS in the admin dashboard.
+    const isEmail = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(evidenceUrl);
+    let isUrl = false;
+    try {
+      const u = new URL(evidenceUrl);
+      isUrl = u.protocol === 'http:' || u.protocol === 'https:';
+    } catch { /* not a URL */ }
+    if (!isUrl && !isEmail) {
+      return json(res, 400, { error: 'evidenceUrl must be an http(s) URL or an email address' });
     }
 
     // Already owned?
