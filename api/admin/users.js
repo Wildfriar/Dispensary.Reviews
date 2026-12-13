@@ -59,12 +59,27 @@ module.exports = async (req, res) => {
     if (userId === ctx.user.id && patch.role && patch.role !== 'admin') {
       return json(res, 400, { error: 'cannot demote yourself' });
     }
+    // Capture the before-state for a forensic audit trail.
+    const before = await d.collection('profiles').findOne({ userId }, { projection: { role: 1, suspended: 1 } });
+    // Promotions to admin must be explicitly confirmed — a one-char typo on
+    // a dropdown shouldn't mint a new persistent admin. Compromised admin
+    // cookie still can, but not via a stray click.
+    if (patch.role === 'admin' && before?.role !== 'admin' && body.confirm !== true) {
+      return json(res, 400, { error: 'admin promotion requires confirm:true' });
+    }
     await d.collection('profiles').updateOne(
       { userId },
       { $set: patch, $setOnInsert: { userId, createdAt: new Date() } },
       { upsert: true },
     );
-    await d.collection('audit_log').insertOne({ actor: ctx.user.id, action: 'user.update', target: { userId, patch }, at: new Date() });
+    await d.collection('audit_log').insertOne({
+      actor: ctx.user.id,
+      action: 'user.update',
+      target: { userId },
+      before: { role: before?.role || null, suspended: !!before?.suspended },
+      after: { role: patch.role ?? before?.role ?? 'user', suspended: patch.suspended ?? !!before?.suspended },
+      at: new Date(),
+    });
     return json(res, 200, { ok: true });
   }
 
