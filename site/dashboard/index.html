@@ -191,7 +191,7 @@ $('edit-form').addEventListener('submit', async (e) => {
 async function load(){
   try {
     const me = await api('/api/profile');
-    $('whoami').textContent = me.user.email;
+    $('whoami').textContent = (me.profile && me.profile.email) || (me.user && me.user.email) || '';
     const d = await api('/api/owner/listing');
     $('gate').style.display='none';
     $('app').style.display='block';
