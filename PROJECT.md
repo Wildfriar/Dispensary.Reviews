@@ -4,7 +4,7 @@ Living record of design decisions, functionality, architecture, completed work, 
 
 Operator: Mystic Ventures, LLC (Fairfield County, Connecticut). Lawyer-operator. Site domain: www.dispensary.reviews. Repo: `wildfriar/dispensary.reviews`.
 
-Last updated: 2026-12-03 (post-PR #46)
+Last updated: 2026-12-13 (post-PR #52)
 
 ---
 
@@ -156,6 +156,7 @@ Sitemap auto-regenerates during build; currently ~4,000 URLs.
 | #49 | Home brand-eyebrow further enlarged to 72–136px |
 | #50 | **Region-based Guide + Trail navigation.** Home tiles → Region tiles → State grid → City grid. Generator `scripts/generate-region-pages.js`. "Coming soon" tiles where no city content yet. |
 | #51 | Adopt Sobriety Select's 10-region taxonomy (New England, Mid-Atlantic, Southeast, Southwest, Midwest, Great Plains, Mountain West, Pacific Northwest, West Coast, Non-Contiguous). State tiles now show a **white SVG outline of each state** at 25% opacity behind the text (`site/img/states/<CODE>.svg`, generated from `us-atlas` via `scripts/generate-state-svgs.js`, 51 states+DC). |
+| #52 | **Atlanta annual guidebook at Denver parity.** New `site/city/atlanta/index.html` (113 KB, 919 lines), hand-crafted in the website's teal/navy/gold visual system. Covers Georgia's medical-only program under the Georgia Access to Medical Cannabis Commission, the 2017 Atlanta ordinance 17-O-1152, the 2026 SB 220 "Patients First Act" expansion (removed 5% THC cap, added vapes/concentrates/flower-for-vaporization, replaced term "low-THC oil"), and the dispensary footprint under Trulieve Georgia and Botanical Sciences. All 28 Denver-parity sections present (hero+SVG map, TOC, 6-event history timeline, 6-card deep dive, 6-card industry heritage, 6-card dispensary experience, 6-metric At a Glance, patient-registry enrollment chart with year-by-year data, Leaflet interactive map with district pins, 4 named district subsections in the gold band + 4 full District Guide sections (Cobb/DeKalb/Henry/Coweta, 3-4 paragraphs each), 8 Favorites cards, Historical License Timeline, 8-step Review Standards, Compare Two Dispensaries JS tool, License Verify teal band, 6-card The Law, 3-card Menus & Price gold band with worked example, 6-card Health & Safety, 6-card Beginner Mistakes, 4-card Out-of-State Visitors, 6-card Rhythm, 6-card Pre-Trip, 6-card Gift & Souvenir, 8 FAQs, Trail companion split, 30-source Reference Library, footer). All specific facts verified via WebSearch against GAMCC, DPH, NORML, MPP, AJC, WABE, Axios Atlanta, MJBizDaily, Fox 5 Atlanta, Akerman and the Georgia DOR rate chart. |
 
 ---
 
