@@ -4,8 +4,8 @@
   "cleanUrls": true,
   "rewrites": [
     { "source": "/api/auth/:path*", "destination": "/api/auth/[...all]" },
-    { "source": "/dispensary/:slug/", "destination": "/index.html" },
-    { "source": "/dispensary/:slug", "destination": "/index.html" }
+    { "source": "/dispensary/:slug/", "destination": "/api/dispensary-page?slug=:slug" },
+    { "source": "/dispensary/:slug", "destination": "/api/dispensary-page?slug=:slug" }
   ],
   "redirects": [
     {
