@@ -1,7 +1,7 @@
 // GET   /api/admin/claims            → list pending claims
 // PATCH /api/admin/claims { id, status, reason } → verify/reject
 // On verify: creates a listing_ownership row and promotes the user to 'owner'.
-const { requireAdmin, json } = require('../_session.js');
+const { requireAdmin, json, syncOwnerRole } = require('../_session.js');
 const { db } = require('../_db.js');
 const { ObjectId } = require('mongodb');
 
@@ -48,11 +48,9 @@ module.exports = async (req, res) => {
         { $set: { listingId: claim.listingId, userId: claim.userId, verifiedAt: now } },
         { upsert: true },
       );
-      // Promote the user to 'owner' unless already admin.
-      await d.collection('profiles').updateOne(
-        { userId: claim.userId, role: { $ne: 'admin' } },
-        { $set: { role: 'owner', updatedAt: now } },
-      );
+      // Promote the user to 'owner' unless already admin. syncOwnerRole
+      // also handles future revokes (via DELETE /api/admin/ownership).
+      await syncOwnerRole(claim.userId);
       // Reject other pending claims on this listing (one owner per listing).
       await d.collection('listing_claims').updateMany(
         { listingId: claim.listingId, status: 'pending', _id: { $ne: _id } },

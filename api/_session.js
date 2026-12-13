@@ -105,8 +105,34 @@ async function requireOwner(req, res) {
   return ctx;
 }
 
+// Explicit per-resource ownership check. Use INSIDE an endpoint after
+// requireOwner/requireUser to confirm the caller actually owns the listing
+// they're mutating. requireOwner alone is a role check, not an authz check.
+async function requireOwnership(req, res, ctx, listingSlug) {
+  const d = await db();
+  const own = await d.collection('listing_ownership').findOne({
+    listingId: listingSlug, userId: ctx.user.id,
+  });
+  if (!own) { json(res, 403, { error: 'not the owner of this listing' }); return false; }
+  return true;
+}
+
+// Keep profile.role in sync with ownership state. Call after creating or
+// deleting a listing_ownership row.
+async function syncOwnerRole(userId) {
+  const d = await db();
+  const prof = await d.collection('profiles').findOne({ userId });
+  if (!prof || prof.role === 'admin') return; // never demote an admin
+  const owns = await d.collection('listing_ownership').countDocuments({ userId });
+  const newRole = owns > 0 ? 'owner' : 'user';
+  if (prof.role !== newRole) {
+    await d.collection('profiles').updateOne({ userId }, { $set: { role: newRole, updatedAt: new Date() } });
+  }
+}
+
 module.exports = {
   getSession, getProfile,
-  requireUser, requireAdmin, requireOwner,
+  requireUser, requireAdmin, requireOwner, requireOwnership,
+  syncOwnerRole,
   json, ObjectId,
 };
