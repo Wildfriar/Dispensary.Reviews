@@ -29,6 +29,22 @@ function stateProjection(code, W=200, H=160) {
   PROJ_CACHE[key] = { proj, feature: f };
   return PROJ_CACHE[key];
 }
+const REGION_SVG_CACHE = {};
+function regionOutlineSvg(stateCodes, inkColor) {
+  const key = stateCodes.join(',') + '|' + inkColor;
+  if (REGION_SVG_CACHE[key]) return REGION_SVG_CACHE[key];
+  const feats = stateCodes.map(c => STATE_FEATURES[c]).filter(Boolean);
+  if (!feats.length) return '';
+  const W = 400, H = 208;
+  const fc = { type: 'FeatureCollection', features: feats };
+  const proj = geoMercator().fitSize([W - 24, H - 24], fc);
+  const t = proj.translate();
+  proj.translate([t[0] + 12, t[1] + 12]);
+  const paths = feats.map(f => `<path d="${geoPath(proj)(f)}"/>`).join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" fill="none" stroke="${inkColor}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${paths}</svg>`;
+  REGION_SVG_CACHE[key] = svg;
+  return svg;
+}
 function cityTileSvg(stateCode, cityLatLon, inkColor) {
   const W=200, H=160;
   const sp = stateProjection(stateCode, W, H);
@@ -194,6 +210,8 @@ h1{font:800 clamp(34px,4.4vw,52px)/1.05 Inter;margin:0 0 14px;color:var(--ink);l
 .rt small{display:block;font:500 clamp(13px,1.6cqw,15px) Inter;color:rgba(255,255,255,.9);margin-top:4px}
 .rt .arr{align-self:flex-end;font:700 clamp(12px,1.5cqw,14px) Inter;color:#fff;opacity:.95}
 .rt .pill{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.9);color:var(--ink);font:700 10px Inter;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;z-index:3}
+.rt .routline{position:absolute;inset:0;z-index:1;display:grid;place-items:end;padding:5% 4% 6% 42%;opacity:.5;pointer-events:none}
+.rt .routline svg{width:100%;height:100%;max-height:100%}
 .foot{border-top:1px solid var(--line);padding:30px 24px;text-align:center;color:var(--gray7);font-size:13px;background:#fafafa;margin-top:60px}
 .foot a{color:var(--gray7);text-decoration:none;margin:0 10px}
 @media(max-width:760px){
@@ -249,7 +267,8 @@ function render(outDir, D) {
       const img = regionImg(rootDir, slug);
       const style = img ? `background-image:url(${img})` : `background:#026873`;
       const nStates = r.states.length;
-      return `<a class="rt${img?' photo':''}" style="${style}" href="/${flow}/${slug}/"><span class="pill">${nStates} state${nStates!==1?'s':''}</span>${img?'<span class="shade"></span>':''}<div class="inner"><div><h3>${r.name}</h3><small>${r.tagline}</small></div><span class="arr">Explore &rsaquo;</span></div></a>`;
+      const outline = img ? '' : `<span class="routline">${regionOutlineSvg(r.states, '#ffffff')}</span>`;
+      return `<a class="rt${img?' photo':''}" style="${style}" href="/${flow}/${slug}/"><span class="pill">${nStates} state${nStates!==1?'s':''}</span>${img?'<span class="shade"></span>':''}${outline}<div class="inner"><div><h3>${r.name}</h3><small>${r.tagline}</small></div><span class="arr">Explore &rsaquo;</span></div></a>`;
     }).join('');
     const hubHtml = HEAD(`${flowLabel} by Region | Dispensary.Reviews`,
       `Browse ${flowLabel.toLowerCase()} by U.S. region, then by state, then by city.`,
