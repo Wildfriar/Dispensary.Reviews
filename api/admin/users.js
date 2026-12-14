@@ -1,12 +1,8 @@
 // GET   /api/admin/users?q=&page=&limit=
 // PATCH /api/admin/users { userId, role?, suspended? }
-const { requireAdmin, json } = require('../_session.js');
-const { db } = require('../_db.js');
-
-async function readJson(req) {
-  let s = ''; for await (const c of req) s += c;
-  return s ? JSON.parse(s) : {};
-}
+const { requireAdmin, requireFreshSession, json } = require('../_session.js');
+const { db, escapeRegex } = require('../_db.js');
+const { readJson } = require('../_body.js');
 function toInt(v, d) { const n = parseInt(v, 10); return Number.isFinite(n) ? n : d; }
 
 module.exports = async (req, res) => {
@@ -15,15 +11,12 @@ module.exports = async (req, res) => {
 
   if (req.method === 'GET') {
     const url = new URL(req.url, 'http://x');
-    const q = (url.searchParams.get('q') || '').trim();
+    const q = (url.searchParams.get('q') || '').trim().slice(0, 80);
     const page = Math.max(1, toInt(url.searchParams.get('page'), 1));
     const limit = Math.min(200, Math.max(1, toInt(url.searchParams.get('limit'), 50)));
     const skip = (page - 1) * limit;
 
-    const filter = q ? { $or: [
-      { email: new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') },
-      { name: new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') },
-    ] } : {};
+    const filter = q ? (() => { const rx = new RegExp(escapeRegex(q), 'i'); return { $or: [{ email: rx }, { name: rx }] }; })() : {};
 
     const total = await d.collection('user').countDocuments(filter);
     const users = await d.collection('user').find(filter)
@@ -59,12 +52,30 @@ module.exports = async (req, res) => {
     if (userId === ctx.user.id && patch.role && patch.role !== 'admin') {
       return json(res, 400, { error: 'cannot demote yourself' });
     }
+    // Capture the before-state for a forensic audit trail.
+    const before = await d.collection('profiles').findOne({ userId }, { projection: { role: 1, suspended: 1 } });
+    // Promotions to admin must be explicitly confirmed — a one-char typo on
+    // a dropdown shouldn't mint a new persistent admin. Compromised admin
+    // cookie still can, but not via a stray click.
+    if (patch.role === 'admin' && before?.role !== 'admin' && body.confirm !== true) {
+      return json(res, 400, { error: 'admin promotion requires confirm:true' });
+    }
+    // Step-up auth: role changes AND suspending users require a fresh session.
+    // Stolen cookies can read admin data but not escalate privileges.
+    if (!(await requireFreshSession(req, res, ctx, 10))) return;
     await d.collection('profiles').updateOne(
       { userId },
       { $set: patch, $setOnInsert: { userId, createdAt: new Date() } },
       { upsert: true },
     );
-    await d.collection('audit_log').insertOne({ actor: ctx.user.id, action: 'user.update', target: { userId, patch }, at: new Date() });
+    await d.collection('audit_log').insertOne({
+      actor: ctx.user.id,
+      action: 'user.update',
+      target: { userId },
+      before: { role: before?.role || null, suspended: !!before?.suspended },
+      after: { role: patch.role ?? before?.role ?? 'user', suspended: patch.suspended ?? !!before?.suspended },
+      at: new Date(),
+    });
     return json(res, 200, { ok: true });
   }
 

@@ -69,9 +69,13 @@ function catsFromListing(l) {
       cats,
       x: xy ? +xy[0].toFixed(1) : null,
       y: xy ? +xy[1].toFixed(1) : null,
-      sel: l.featureTier && ['basic', 'standard', 'pro', 'premium'].includes(l.featureTier) ? 1 : 0,
+      lt: (l.lat != null) ? +Number(l.lat).toFixed(4) : null,
+      ln: (l.lon != null) ? +Number(l.lon).toFixed(4) : null,
+      sel: 0,
     };
-    if (l.featureTier === 'premium' || l.featureTier === 'pro') o.prem = 1;
+    if (l.featureTier === 'premium') o.tier = 'premium';
+    else if (l.featureTier === 'select') o.tier = 'select';
+    if (o.tier) { o.sel = 1; if (o.tier === 'premium') o.prem = 1; }
     // Detail fields (desc, phone, website) stay out of the SPA payload; a
     // Cloudinary image suffix is included so list/card renders can show the
     // real storefront. Placeholders are omitted (SPA falls back to local stock).

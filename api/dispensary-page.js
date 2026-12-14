@@ -39,7 +39,19 @@ function page(l, stateName, stateCode) {
   const descBase = l.description || `${l.name} is a licensed ${typesLabel} cannabis dispensary in ${l.city}, ${stateName}. View address, phone, hours, and products.`;
   const desc = descBase.length > 160 ? descBase.slice(0, 157) + '…' : descBase;
   const canonical = `${SITE}/dispensary/${encodeURIComponent(l.slug)}/`;
-  const ogImg = l.featuredImage || `${SITE}/img/s7.jpg`;
+  // og:image is proxied/cached by social scrapers (Facebook, Twitter, Slack).
+  // Only accept Cloudinary or the site's own fallback — never ship a user-
+  // supplied URL that could point at an attacker-controlled host.
+  const safeImg = (() => {
+    if (!l.featuredImage) return null;
+    try {
+      const u = new URL(l.featuredImage);
+      if (u.protocol !== 'https:') return null;
+      if (u.host === 'res.cloudinary.com') return l.featuredImage;
+    } catch {}
+    return null;
+  })();
+  const ogImg = safeImg || `${SITE}/img/s7.jpg`;
   const addr = [l.address1, l.address2].filter(Boolean).join(', ');
   const fullAddr = `${addr}, ${l.city}, ${stateCode} ${l.zip || ''}`.trim();
 
@@ -154,7 +166,13 @@ ${l.rating ? `<div class="rating">★ ${l.rating} <span style="color:var(--gray7
 <dl>
 <dt>Address</dt><dd>${esc(fullAddr)}</dd>
 ${l.phone ? `<dt>Phone</dt><dd><a href="tel:${esc(String(l.phone).replace(/[^+\d]/g,''))}">${esc(l.phone)}</a></dd>` : ''}
-${l.website ? `<dt>Website</dt><dd><a href="${esc(l.website.startsWith('http') ? l.website : 'https://' + l.website)}" target="_blank" rel="noopener nofollow">${esc(l.website)}</a></dd>` : ''}
+${(() => {
+  if (!l.website) return '';
+  const raw = l.website.startsWith('http') ? l.website : 'https://' + l.website;
+  try { const u = new URL(raw); if (u.protocol !== 'http:' && u.protocol !== 'https:') return ''; }
+  catch { return ''; }
+  return `<dt>Website</dt><dd><a href="${esc(raw)}" target="_blank" rel="noopener noreferrer nofollow">${esc(l.website)}</a></dd>`;
+})()}
 </dl>
 <p style="margin-top:20px"><a class="cta" href="${SITE}/#d-${esc(l._id)}">See on interactive map →</a> <a class="cta ghost" href="${SITE}/state/${stateCode.toLowerCase()}/">All ${esc(stateName)} dispensaries</a></p>
 </div>
@@ -194,8 +212,9 @@ module.exports = async (req, res) => {
     const listing = await d.collection('listings').findOne({ slug });
     if (!listing) return notFound(res, slug);
 
-    // Apply approved edits overlay
-    const edit = await d.collection('listing_edits').findOne({ listingId: listing._id.toString(), status: 'approved' });
+    // Apply approved edits overlay. listingId is the slug everywhere; the
+    // previous _id.toString() lookup never matched any writer.
+    const edit = await d.collection('listing_edits').findOne({ listingId: slug, status: 'approved' });
     const merged = edit ? { ...listing, ...edit.changes } : listing;
     merged._id = listing._id.toString();
 

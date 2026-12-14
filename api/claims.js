@@ -2,11 +2,8 @@
 // GET  /api/claims                                     → current user's claims
 const { requireUser, json } = require('./_session.js');
 const { db } = require('./_db.js');
-
-async function readJson(req) {
-  let data = ''; for await (const c of req) data += c;
-  return data ? JSON.parse(data) : {};
-}
+const rl = require('./_ratelimit.js');
+const { readJson } = require('./_body.js');
 
 module.exports = async (req, res) => {
   const ctx = await requireUser(req, res); if (!ctx) return;
@@ -22,13 +19,23 @@ module.exports = async (req, res) => {
   }
 
   if (req.method === 'POST') {
+    if (!rl.limit(req, res, { bucket: 'claims.post', limit: 10, windowMs: 3600 * 1000 })) return;
     let body; try { body = await readJson(req); } catch { return json(res, 400, { error: 'bad json' }); }
     const listingId   = String(body.listingId || '').trim();
     const evidenceUrl = String(body.evidenceUrl || '').trim();
     const note        = String(body.note || '').trim().slice(0, 1000);
     if (!listingId)   return json(res, 400, { error: 'listingId required' });
-    if (!/^https?:\/\//.test(evidenceUrl) && !evidenceUrl.includes('@')) {
-      return json(res, 400, { error: 'evidenceUrl must be a URL or an email address' });
+    // evidenceUrl must be either an http(s) URL (strict scheme check) or a
+    // plain email address — never javascript:/data: URIs, which could render
+    // as a clickable XSS in the admin dashboard.
+    const isEmail = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(evidenceUrl);
+    let isUrl = false;
+    try {
+      const u = new URL(evidenceUrl);
+      isUrl = u.protocol === 'http:' || u.protocol === 'https:';
+    } catch { /* not a URL */ }
+    if (!isUrl && !isEmail) {
+      return json(res, 400, { error: 'evidenceUrl must be an http(s) URL or an email address' });
     }
 
     // Already owned?

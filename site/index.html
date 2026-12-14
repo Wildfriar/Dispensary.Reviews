@@ -36,7 +36,6 @@
 <link rel="dns-prefetch" href="https://res.cloudinary.com">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
 <link rel="preload" as="script" href="/data.js" fetchpriority="high">
-<link rel="preload" as="script" href="/map.js">
 <link rel="preload" as="script" href="/payment-config.js">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"></noscript>
@@ -145,6 +144,8 @@ nav.main{display:flex;align-items:center;gap:2px;margin-left:10px}
 .tile.rtile.gold{background:#FFBE0B;color:#1a1300}
 .tile.rtile.gold h3,.tile.rtile.gold .arr{color:#1a1300}
 .tile.rtile.gold small{color:rgba(26,19,0,.72)}
+.tile.rtile .routline{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:right center;padding:14% 6% 14% 36%;opacity:.5;pointer-events:none;z-index:1}
+.tile.rtile.gold .routline{filter:invert(1)}
 .split{position:relative;border-radius:24px;overflow:hidden;min-height:400px;margin:20px 0 40px}
 .split>img{position:absolute;inset:0 423px 0 0;width:calc(100% - 423px);height:100%;object-fit:cover}
 .split .pn{position:absolute;top:0;right:0;width:423px;height:100%;padding:40px;display:flex;flex-direction:column;justify-content:center;color:#fff;z-index:1}
@@ -188,17 +189,20 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 0}
 .rcard .nm{display:flex;align-items:center;gap:6px;margin:12px 0 6px}
 .rcard h3{font:600 15px/22px var(--sora);color:#000;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mapc{position:sticky;top:150px;align-self:start;height:calc(100vh - 150px);background:#eceae6;overflow:hidden}
-.mapc svg{width:100%;height:100%;display:block}
-.mapc .st{fill:#f6f5f2;stroke:#d4d1ca;stroke-width:.7;vector-effect:non-scaling-stroke}
-.mapc .st.hl{fill:#fff}
-.mapc .pin{cursor:pointer}
-.mapc .pin:hover path{filter:brightness(1.2)}
+.mapc,.locmap,.nearby .mapc{z-index:0}
+.drmk{background:transparent;border:none}
+.leaflet-popup-content-wrapper{border-radius:10px;padding:0;overflow:hidden}
+.leaflet-popup-content{margin:0;width:260px!important}
+.drpop{display:block;text-decoration:none;color:var(--ink);font:500 12px/1.3 var(--inter)}
+.drpop img{display:block;width:100%;height:150px;object-fit:cover}
+.drpop b{display:block;padding:10px 12px 2px;font:700 13px/1.25 var(--inter);color:var(--ink)}
+.drpop b .chk{color:#026873;margin-left:4px}
+.drpop .pa,.drpop .pc,.drpop .pt{padding:0 12px;color:var(--gray7);margin-top:2px}
+.drpop .pt{padding-bottom:10px;color:#026873;font-weight:600}
+.drpop .pph{padding:6px 12px 10px;color:#026873;font-weight:600;border-top:1px solid #eee;margin-top:6px}
 .mz{position:absolute;right:14px;bottom:20px;display:flex;flex-direction:column;background:#fff;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .mz button{width:40px;height:40px;font-size:22px;color:#666}
 .mz button+button{border-top:1px solid #e5e5e5}
-.mpop{position:absolute;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.22);padding:10px;width:236px;display:none;z-index:5;pointer-events:none}.mpop .pa{font:500 12px/1.35 var(--inter);color:#111;margin-top:4px}.mpop .pc{font:400 12px/1.35 var(--inter);color:var(--gray7)}.mpop .pt{font:600 11px var(--inter);color:var(--teal);margin-top:6px}.pin.on path:first-child{fill:#023E73}
-.mpop img{border-radius:8px;aspect-ratio:16/10;object-fit:cover;width:100%;margin-bottom:8px}
-.mpop b{font:600 14px var(--sora);display:block}
 .pag{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .pag button{min-width:40px;height:40px;border-radius:10px;border:.8px solid var(--ink);font:500 15px var(--cal);color:var(--ink)}
 .pag button.on{background:var(--teal);border-color:var(--teal);color:#fff}
@@ -343,7 +347,6 @@ html,body{overflow-x:hidden}
  .chatb{right:14px;bottom:14px}.chatb .bt{width:48px;height:48px}.chatp{right:10px;left:10px;width:auto;bottom:74px}
  .modal .mbox{padding:22px}.quiz{padding:24px 12px 60px;min-height:calc(100vh - 64px)}.qcard{padding:28px 20px}.qcard h1{font-size:34px}.qcard h2{font-size:22px}.qopt{font-size:17px;padding:14px 16px}.qnav .qfoot{display:none}
 }
-@media(hover:none){.mpop{pointer-events:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .dtop .src{font-size:11px;color:#8a8677;margin-top:6px}.dhero{background:#e7efef}.dhero>div{height:100%}
 .meta.ph{color:#026873;font-weight:600}.meta.ph svg{width:14px;height:14px}.pph{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#026873;margin-top:4px}.pph svg{width:12px;height:12px}.dtel{color:#026873;font-weight:600;text-decoration:none}.dtel:hover{text-decoration:underline}.qph{color:#026873;font-weight:600}.dact a.btn-tl{display:inline-flex;align-items:center;gap:8px}
@@ -359,8 +362,8 @@ html,body{overflow-x:hidden}
 @media(max-width:700px){.rmapw{padding:12px;border-radius:16px}.rlbl text{font-size:28px;stroke-width:5px}.rinfo{margin-top:10px;padding:10px 12px}.rinfo a{margin-left:0}}
 .page.wide{max-width:1120px}.kick{font:600 13px var(--inter);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}.lede{font-size:18px;color:#444;max-width:720px}
 .bt{display:inline-flex;background:#eef1ef;border-radius:999px;padding:4px;margin:28px 0 20px}.bt button{border:0;background:none;border-radius:999px;padding:10px 18px;font:600 14px var(--inter);color:#555;cursor:pointer}.bt button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}.bt i{font-style:normal;color:var(--teal);font-size:12px;margin-left:4px}
-.thplan{display:inline-flex;align-items:center;gap:6px}.thplan .vchk{width:14px;height:14px}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}.plan{position:relative;border:1.5px solid var(--line);border-radius:20px;padding:28px 24px;background:#fff;display:flex;flex-direction:column}.plan.premium{border-color:var(--teal);box-shadow:0 10px 30px rgba(2,104,115,.12)}.plan.select{border-color:var(--gold)}
-.pbadge{position:absolute;top:-12px;left:24px;background:var(--teal);color:#fff;font:600 12px var(--inter);padding:5px 12px;border-radius:999px}
+.thplan{display:inline-flex;align-items:center;gap:6px}.thplan .vchk{width:14px;height:14px}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}.plan{position:relative;border:1.5px solid var(--line);border-radius:20px;padding:28px 24px;background:#fff;display:flex;flex-direction:column}.plan.premium{border-color:var(--gold);box-shadow:0 10px 30px rgba(255,190,11,.18)}.plan.select{border-color:var(--teal)}
+.pbadge{position:absolute;top:-12px;left:24px;background:var(--gold);color:#1a1300;font:600 12px var(--inter);padding:5px 12px;border-radius:999px}
 .plan h3{font:700 24px var(--cal);margin:0;display:flex;align-items:center;gap:8px;color:var(--ink)}.plan h3 .vchk,.ckn .vchk,.sl .vchk{width:22px;height:22px}.pt2{color:#666;margin:4px 0 16px;font-size:14px}
 .pp b{font:700 40px var(--cal);color:var(--ink)}.pp span{color:#666;margin-left:4px}.ps{font-size:13px;color:var(--teal);min-height:18px;margin:4px 0 18px}
 .pbtn{justify-content:center;text-align:center;text-decoration:none;display:flex}
@@ -535,7 +538,7 @@ html,body{overflow-x:hidden}
 <main id="app"><p style="padding:80px;text-align:center;color:#666">Loading dispensaries…</p></main>
 <footer><div class="fin" id="foot"></div></footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
-<script src="payment-config.js" defer></script><script src="data.js" defer></script><script src="map.js" defer></script><script>
+<script src="payment-config.js" defer></script><script src="data.js" defer></script><script>
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -547,19 +550,19 @@ const rs=s=>s.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
 const telH=l=>'tel:+1'+(l.ph||'').replace(/\D/g,'');
 const PHI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>';
 const phMeta=l=>l.sel&&l.ph?`<div class="meta ph">${PHI}${esc(l.ph)}</div>`:'';
+const tierChk=l=>l&&l.tier==='premium'?ico.chk:l&&l.tier==='select'?ico.chkT:'';
 const ico={pin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>',
  type:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 9.5 7.5 4 8.3l4 3.9-.9 5.6L12 15l4.9 2.8-.9-5.6 4-3.9-5.5-.8z"/></svg>',
- chk:'<svg class="vchk" viewBox="0 0 29 29" aria-label="Verified"><rect x="1.4" y="2.1" width="24.9" height="24.9" rx="4" fill="var(--gold)" stroke="#C98F00" stroke-width=".8"/><path d="M28.5 4.3 12.7 20.3 7 14.4l2.1-2 3.6 3.8L26.5 2.2z" fill="#fff"/><path d="M27 5.8 12.7 20.3 7 14.4" fill="none" stroke="#fff" stroke-width=".6"/></svg>', chkG:'<svg class="vchk" viewBox="0 0 29 29" aria-label="Claimed"><rect x="1.4" y="2.1" width="24.9" height="24.9" rx="4" fill="#16a34a" stroke="#15803d" stroke-width=".8"/><path d="M28.5 4.3 12.7 20.3 7 14.4l2.1-2 3.6 3.8L26.5 2.2z" fill="#fff"/><path d="M27 5.8 12.7 20.3 7 14.4" fill="none" stroke="#fff" stroke-width=".6"/></svg>',
+ chk:'<svg class="vchk" viewBox="0 0 29 29" aria-label="Premium"><rect x="1.4" y="2.1" width="24.9" height="24.9" rx="4" fill="var(--gold)" stroke="#C98F00" stroke-width=".8"/><path d="M28.5 4.3 12.7 20.3 7 14.4l2.1-2 3.6 3.8L26.5 2.2z" fill="#fff"/><path d="M27 5.8 12.7 20.3 7 14.4" fill="none" stroke="#fff" stroke-width=".6"/></svg>', chkT:'<svg class="vchk" viewBox="0 0 29 29" aria-label="Select"><rect x="1.4" y="2.1" width="24.9" height="24.9" rx="4" fill="#026873" stroke="#014a52" stroke-width=".8"/><path d="M28.5 4.3 12.7 20.3 7 14.4l2.1-2 3.6 3.8L26.5 2.2z" fill="#fff"/><path d="M27 5.8 12.7 20.3 7 14.4" fill="none" stroke="#fff" stroke-width=".6"/></svg>', chkG:'<svg class="vchk" viewBox="0 0 29 29" aria-label="Claimed"><rect x="1.4" y="2.1" width="24.9" height="24.9" rx="4" fill="#16a34a" stroke="#15803d" stroke-width=".8"/><path d="M28.5 4.3 12.7 20.3 7 14.4l2.1-2 3.6 3.8L26.5 2.2z" fill="#fff"/><path d="M27 5.8 12.7 20.3 7 14.4" fill="none" stroke="#fff" stroke-width=".6"/></svg>',
  chev:'<svg viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'};
-let D,S={},MAP,byId={},UI={state:'',type:'',amen:'',q:'',page:1,sort:'rel'};
+let D,S={},byId={},UI={state:'',type:'',amen:'',q:'',page:1,sort:'rel'};
 const img=n=>'img/'+n+'.jpg';
 let GKEY=(()=>{try{return localStorage.getItem('dr_gkey')||''}catch(e){return ''}})()||window.GMAPS_KEY||'';
 const fullAddr=l=>`${l.a}, ${l.c}, ${l.s}${l.z?' '+l.z:''}`;
 const initials=n=>n.replace(/[^A-Za-z0-9 ]/g,'').split(/\s+/).filter(w=>w&&!/^(the|of|and|co|llc)$/i.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-const hh=x=>{let h=7;for(const c of x)h=(h*31+c.charCodeAt(0))>>>0;return h};
 const CLOUD='ubydg0t9';
 const cimg=(l,w,h)=>{if(!l.img||l.img.indexOf('/')<0)return '';const t=w?`c_fill,w_${w}${h?`,h_${h}`:''},q_auto,f_auto/`:'q_auto,f_auto/';return `https://res.cloudinary.com/${CLOUD}/image/upload/${t}${l.img}`};
-const stock=(l,w)=>{const h=hh(l.id);const tok=(l.img&&l.img.indexOf('/')<0)?l.img:(l.cats.includes('hemp')&&l.cats.length==1?'h'+(1+h%8):(h%3===0?'p'+(1+h%8):'s'+(1+h%10)));return (w?'img/L/':'img/')+tok+'.jpg'};
+const stock=(l,w)=>{const h=hash(l.id);const tok=(l.img&&l.img.indexOf('/')<0)?l.img:(l.cats.includes('hemp')&&l.cats.length==1?'h'+(1+h%8):(h%3===0?'p'+(1+h%8):'s'+(1+h%10)));return (w?'img/L/':'img/')+tok+'.jpg'};
 const PH=(l,w)=>w?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 470"><rect width="1400" height="470" fill="#dfeaea"/><circle cx="700" cy="200" r="84" fill="#026873"/><text x="700" y="228" font-family="Arial,sans-serif" font-size="74" font-weight="700" fill="#fff" text-anchor="middle">${initials(l.n).replace(/[<&]/g,'')}</text><text x="700" y="345" font-family="Arial,sans-serif" font-size="24" fill="#4b5563" text-anchor="middle">Street View of this storefront loads on the live site</text></svg>`):'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7efef"/><stop offset="1" stop-color="#cfdfe0"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><circle cx="200" cy="170" r="64" fill="#026873"/><text x="200" y="192" font-family="Arial,sans-serif" font-size="58" font-weight="700" fill="#fff" text-anchor="middle">${initials(l.n).replace(/[<&]/g,'')}</text><text x="200" y="290" font-family="Arial,sans-serif" font-size="19" fill="#4b5563" text-anchor="middle">Street View loads on the live site</text></svg>`);
 const sv=(l,w,h)=>cimg(l,w,h)||(GKEY?`https://maps.googleapis.com/maps/api/streetview?size=${w}x${h}&location=${encodeURIComponent(fullAddr(l))}&source=outdoor&fov=80&return_error_code=true&key=${encodeURIComponent(GKEY)}`:stock(l));
 const pimg=(l,w,h)=>`<img loading="lazy" decoding="async" width="${w||640}" height="${h||640}" src="${sv(l,w||640,h||640)}" data-ph="${l.id}" alt="${esc(l.n)} storefront">`;
@@ -580,8 +583,8 @@ function dealsBadge(l){
  }
  return '';
 }
-function card(l,ad){return `<a class="acard" href="#d-${l.id}">${dealsBadge(l)}<div class="im">${pimg(l)}</div><div class="bd"><div style="display:flex;align-items:center;gap:6px;margin-bottom:8px"><h3 style="margin:0;flex:1">${esc(l.n)}</h3>${l.sel?ico.chk:''}</div><div class="meta">${ico.pin}${esc(l.a)}, ${esc(l.c)}, ${esc(l.s)}</div>${phMeta(l)}<div class="meta">${ico.type}${l.cats.map(c=>TYPES[c]).join(' · ')}</div></div></a>`}
-function rcard(l){return `<a class="rcard" href="#d-${l.id}" data-id="${l.id}">${dealsBadge(l)}<div class="im">${pimg(l)}</div><div class="nm"><h3>${esc(l.n)}</h3>${l.sel?ico.chk:''}</div><div class="meta">${ico.pin}${esc(l.a)}, ${esc(l.c)}, ${esc(l.s)}</div>${phMeta(l)}<div class="meta">${ico.type}${l.cats.map(c=>TYPES[c]).join(' · ')}</div></a>`}
+function card(l,ad){return `<a class="acard" href="#d-${l.id}">${dealsBadge(l)}<div class="im">${pimg(l)}</div><div class="bd"><div style="display:flex;align-items:center;gap:6px;margin-bottom:8px"><h3 style="margin:0;flex:1">${esc(l.n)}</h3>${tierChk(l)}</div><div class="meta">${ico.pin}${esc(l.a)}, ${esc(l.c)}, ${esc(l.s)}</div>${phMeta(l)}<div class="meta">${ico.type}${l.cats.map(c=>TYPES[c]).join(' · ')}</div></div></a>`}
+function rcard(l){return `<a class="rcard" href="#d-${l.id}" data-id="${l.id}">${dealsBadge(l)}<div class="im">${pimg(l)}</div><div class="nm"><h3>${esc(l.n)}</h3>${tierChk(l)}</div><div class="meta">${ico.pin}${esc(l.a)}, ${esc(l.c)}, ${esc(l.s)}</div>${phMeta(l)}<div class="meta">${ico.type}${l.cats.map(c=>TYPES[c]).join(' · ')}</div></a>`}
 function rowSec(title,items,extra=''){const id='r'+Math.random().toString(36).slice(2,7);const ft=/^Featured\b/i.test(title)?' data-ft="1"':'';return `<section class="sec"${ft}><div class="shead"><h2>${title}</h2><div style="display:flex;align-items:center;gap:14px">${extra}<div class="carr"><button data-sc="${id}" data-d="-1" aria-label="Previous">‹</button><button data-sc="${id}" data-d="1" aria-label="Next">›</button></div></div></div><div class="row" id="${id}"${ft}>${items}</div></section>`}
 const count=f=>D.listings.filter(f).length;
 // --- IP-based geolocation: fetches the viewer's US state once and caches it. ---
@@ -611,14 +614,13 @@ function setCanon(url){let el=document.querySelector('link[rel="canonical"]');if
 function setSeo(title,desc,path){const t=title+' | '+SEO_SITE;document.title=t;setMeta('description',desc);setProp('og:title',t);setProp('og:description',desc);setProp('og:url','https://dispensary.reviews/'+(path||''));setMeta('twitter:title',t);setMeta('twitter:description',desc);setCanon('https://dispensary.reviews/'+(path||''))}
 function listingLd(l){const s=ST(l.s);const addr={"@type":"PostalAddress","streetAddress":l.a,"addressLocality":l.c,"addressRegion":l.s,"postalCode":l.z||undefined,"addressCountry":"US"};const pretty="https://dispensary.reviews/dispensary/"+l.id+"/";return {"@context":"https://schema.org","@type":"Store","additionalType":"https://schema.org/LocalBusiness","@id":pretty,"name":l.n,"description":l.desc||(l.n+' is a licensed '+l.cats.map(c=>TYPES[c]).join(' / ')+' retailer in '+l.c+', '+s.n+'.'),"url":pretty,"image":"https://dispensary.reviews/"+stock(l,1),"telephone":l.ph||undefined,"address":addr,"keywords":l.cats.map(c=>TYPES[c]).join(', ')+', cannabis dispensary, '+s.n+' dispensary','areaServed':s.n,'knowsAbout':l.cats.map(c=>TYPES[c]),'paymentAccepted':(l.pay||['Cash','Debit']).join(', '),'openingHours':l.hrs||undefined}}
 function updateSeo(h){const m=h.match(/^d-(.+)$/);if(m&&byId[m[1]]){const l=byId[m[1]];const s=ST(l.s);setSeo(l.n+' — '+l.c+', '+s.n+' Dispensary','Visit '+l.n+' at '+fullAddr(l)+'. '+(l.desc?l.desc.slice(0,160):'Licensed '+l.cats.map(c=>TYPES[c]).join(' and ')+' retailer in '+l.c+', '+s.n+'.'),'dispensary/'+l.id+'/');document.getElementById('ldpage').textContent=JSON.stringify(listingLd(l));return}document.getElementById('ldpage').textContent='';const sm=h.match(/^explore-([a-z]{2})/);if(sm){const st=sm[1].toUpperCase();const s=ST(st);const n=D.listings.filter(l=>l.s===st).length;setSeo('Dispensaries in '+s.n,'Browse '+n+' licensed cannabis dispensaries in '+s.n+' — recreational, medical and hemp retailers on an interactive map with verified Select profiles.','state/'+st.toLowerCase()+'/');return}const PG={'':'home','home':'home','explore':['Explore All Dispensaries','Browse every licensed cannabis dispensary in the Dispensary.Reviews directory on an interactive U.S. map.'],'quiz':['Dispensary Match Quiz','Answer six quick questions to find a licensed dispensary that fits your state, type and preferences.'],'state-laws':['Cannabis Laws by State','State-by-state cannabis laws, medical card rules and adult-use status for all 50 U.S. states.'],'how-it-works':['How Dispensary.Reviews Works','Learn how Dispensary.Reviews maps every state\'s legal cannabis and hemp retailers into one trusted directory.'],'faqs':['Frequently Asked Questions','Answers to common questions about Dispensary.Reviews, Select profiles, medical cards and cannabis laws.'],'about':['About Dispensary.Reviews','Our mission: help adults and patients find legal, licensed dispensaries with confidence.'],'for-dispensaries':['For Dispensaries — Plans & Pricing','Claim your free listing or upgrade to Select or Premium placement on Dispensary.Reviews.']};const p=PG[h];if(p==='home'||!p){setSeo(SEO_HOME_T.split(' | ')[0]||SEO_HOME_T,SEO_HOME_D,'');return}setSeo(p[0],p[1],'#'+h)}
-function home(){let sel=D.listings.filter(l=>l.prem);
- if(sel.length<3){const ids=new Set(sel.map(l=>l.id));const fillers=D.listings.filter(l=>!ids.has(l.id)&&(l.sel||l.img||l.n));fillers.sort((a,b)=>(b.sel|0)-(a.sel|0)||(b.img?1:0)-(a.img?1:0));sel=sel.concat(fillers.slice(0,3-sel.length));}
+function home(){const sel=D.listings.filter(l=>l.prem);
  const stateOpts=D.states.map(s=>`<option value="${s.c}">${esc(s.n)}</option>`).join('');
  return `<div class="wrap"><section class="hero"><h1>Your Map to the Best Dispensaries.</h1><p>Discover dispensaries near you or wherever you travel. Read reviews, compare menus and prices, find local deals, and explore exclusive city guides and curated cannabis trails.</p>
  <form class="fbox" id="hf"><label class="sel"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h7"/></svg><select id="hft" aria-label="Dispensary type"><option value="" disabled selected>Select Dispensary Type</option><option value="rec">Recreational</option><option value="med">Medical</option><option value="hemp">Hemp &amp; CBD</option><option value="all">All</option></select><svg class="ch" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></label>
  <label class="sel"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><select id="hfs" aria-label="Location"><option value="">Select Desired Location</option>${stateOpts}</select><svg class="ch" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></label>
  <button class="btn-gold off" id="hfb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Browse</button></form></section>
- ${rowSec('Featured Dispensaries',(()=>{const t=sel.map(l=>card(l,1));t.splice(3,0,promo('your state',1));return t.join('')})(),'<span class="ads">Ads <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span>')}
+ ${rowSec('Featured Dispensaries',sel.map(l=>card(l,1)).join(''),'<span class="ads">Ads <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span>')}
  <div id="georow"></div>
  <div class="split"><img src="img/u_phone.jpg" alt="Man smiling at his phone" style="object-position:center 30%"><div class="pn" style="background:#026873"><h2>A Smarter Way to<br>Find Your Dispensary</h2><p><b>Finding the right dispensary shouldn't feel like guesswork.</b> Dispensary.Reviews uses a map-forward interface and smart matching tools to guide you to legal, licensed shops — recreational, medical or hemp — whether it's down the street or across the country. Our platform simplifies your search so you can focus on what matters most: a great experience.</p></div></div>
  ${rowSec('Dispensary Types',['rec','med','hemp'].map(t=>`<a class="tile sq" href="#type-${TSLUG[t]}"><div class="im"><img loading="lazy" src="${img({rec:'s1',med:'p1',hemp:'h1'}[t])}" alt="${TYPES[t]}"></div><h3>${TYPES[t]}</h3><small>${count(l=>l.cats.includes(t))}+ Dispensaries</small></a>`).join('')+`<a class="tile sq" href="#explore"><div class="im"><img loading="lazy" src="img/s7.jpg" alt="All dispensaries"></div><h3>All Dispensaries</h3><small>${D.listings.length}+ Dispensaries</small></a>`,'<a class="seeall" href="#how-it-works">See All</a>')}
@@ -635,8 +637,7 @@ function home(){let sel=D.listings.filter(l=>l.prem);
   {s:'california-coast',t:'California Coast',d:'LA, San Francisco, San Diego'},
   {s:'alaska-hawaii',t:'Alaska & Hawaiʻi',d:'Anchorage, Honolulu'},
 ];const colors=['teal','gold','navy','ink'];
-const IMGS={'new-england':'webp','mid-atlantic':'webp','southeast':'webp','florida-gulf-coast':null,'midwest-great-lakes':'png','great-plains':'webp','southwest':'webp','rocky-mountains':'webp','pacific-northwest':'png','california-coast':'png','alaska-hawaii':null};
-const tileHtml=(href,r,fallback)=>{const ext=IMGS[r.s];const bg=ext?`style="background-image:url(/img/regions/${r.s}.${ext})"`:'';const cls=ext?'rtile photo':`rtile ${fallback}`;return `<a class="tile sq ${cls}" href="${href}" ${bg}><span class="shade"></span><span class="rc"><h3>${r.t}</h3><small>${r.d}</small><span class="arr">Explore &rsaquo;</span></span></a>`};
+const tileHtml=(href,r,fallback)=>`<a class="tile sq rtile ${fallback}" href="${href}"><img class="routline" src="/img/region-outlines/${r.s}.svg" alt="" aria-hidden="true" loading="lazy"><span class="rc"><h3>${r.t}</h3><small>${r.d}</small><span class="arr">Explore &rsaquo;</span></span></a>`;
 return rowSec('Explore Our City Guidebooks',
   R.map((r,i)=>tileHtml(`/guides/${r.s}/`,r,colors[i%4])).join(''),
   '<a class="seeall" href="/guides/">See All Regions</a>')
@@ -645,7 +646,7 @@ return rowSec('Explore Our City Guidebooks',
   '<a class="seeall" href="/trails/">See All Regions</a>')})()}
  <div class="split"><img src="img/s9.jpg" alt="Two people at a dispensary counter, a budtender helping a customer"><div class="pn" style="background:#023E73;border-radius:0 24px 24px 0"><h2 style="font-size:26px">Run a dispensary?<br>It's free to be listed!</h2><p>We offer a free, comprehensive listing service for licensed dispensaries and hemp retailers, complemented by premium advertising designed to accelerate customer acquisition and store growth.</p><a class="btn-white" href="#for-dispensaries">Claim Your Listing</a></div></div></div>`}
 // ---------- results ----------
-function scope(){return D.listings.filter(l=>(!UI.state||l.s===UI.state)&&(!UI.type||l.cats.includes(UI.type))&&(!UI.amen||(l.sel&&profile(l).am.includes(UI.amen)))&&(!UI.q||(l.n+' '+l.c+' '+ST(l.s).n+' '+l.s).toLowerCase().includes(UI.q.toLowerCase())))}
+function scope(){return D.listings.filter(l=>(!UI.state||l.s===UI.state)&&(!UI.type||l.cats.includes(UI.type))&&(!UI.amen||(l.sel&&l._am.includes(UI.amen)))&&(!UI.q||(l.n+' '+l.c+' '+ST(l.s).n+' '+l.s).toLowerCase().includes(UI.q.toLowerCase())))}
 function sorted(L){const a=[...L];if(UI.sort==='az')a.sort((x,y)=>x.n.localeCompare(y.n));else if(UI.sort==='city')a.sort((x,y)=>(x.s+x.c).localeCompare(y.s+y.c));else a.sort((x,y)=>(y.prem|0)-(x.prem|0)||(x.s+x.c).localeCompare(y.s+y.c));return a}
 function pill(id,label,opts,val){return `<label class="fpill ${val?'on':''}"><select id="${id}" aria-label="${label}"><option value="">${label}</option>${opts.map(o=>`<option value="${esc(o[0])}" ${o[0]===val?'selected':''}>${esc(o[1])}</option>`).join('')}</select>${ico.chev}</label>`}
 function results(){const L=sorted(scope());const per=15,pages=Math.max(1,Math.ceil(L.length/per));UI.page=Math.min(UI.page,pages);const pg=L.slice((UI.page-1)*per,UI.page*per);UI._pg=pg;
@@ -661,38 +662,51 @@ function results(){const L=sorted(scope());const per=15,pages=Math.max(1,Math.ce
  ${L.length?`<div class="rgrid">${pg.map(rcard).join('')}</div>`:`<p class="empty">No dispensaries match these filters. <button class="seeall" id="freset2">Reset filters</button></p>`}
  ${pages>1?`<div class="pag"><button data-pg="${UI.page-1}" ${UI.page<2?'disabled':''} aria-label="Previous page">‹</button>${Array.from({length:pages},(_,i)=>i+1).filter(i=>i<3||i>pages-2||Math.abs(i-UI.page)<2).map((i,k,a)=>(k&&i-a[k-1]>1?'<span style="align-self:center">…</span>':'')+`<button data-pg="${i}" class="${i===UI.page?'on':''}">${i}</button>`).join('')}<button data-pg="${UI.page+1}" ${UI.page>=pages?'disabled':''} aria-label="Next page">›</button></div>`:''}
  </div><div class="mapc" id="mapc"></div></div><button class="mapfab" id="mapfab"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>Map</span></button>`}
-// ---------- map ----------
-const PIN='M0 0C-1-4.6-7-7.8-7-13.5A7 7 0 0 1 7-13.5C7-7.8 1-4.6 0 0Z';
-function drawMap(el,L,focus){if(!el||!MAP)return;const W=975,H=610;let pts=L.filter(l=>l.x!=null);let b;
- if(focus&&focus.length){const xs=focus.map(c=>MAP[c].b).filter(Boolean);b=[[Math.min(...xs.map(v=>v[0][0])),Math.min(...xs.map(v=>v[0][1]))],[Math.max(...xs.map(v=>v[1][0])),Math.max(...xs.map(v=>v[1][1]))]]}
- else if(pts.length&&pts.length<760&&(UI.state||UI.q||pts.length<=60)){b=[[Math.min(...pts.map(p=>p.x)),Math.min(...pts.map(p=>p.y))],[Math.max(...pts.map(p=>p.x)),Math.max(...pts.map(p=>p.y))]]}
- else b=[[0,0],[W,H]];
- const ew=el.clientWidth||600,eh=el.clientHeight||500,ar=ew/eh;let bw=Math.max(b[1][0]-b[0][0],60),bh=Math.max(b[1][1]-b[0][1],40);bw*=1.25;bh*=1.25;if(bw/bh>ar)bh=bw/ar;else bw=bh*ar;const cx=(b[0][0]+b[1][0])/2,cy=(b[0][1]+b[1][1])/2;
- el._vb=[cx-bw/2,cy-bh/2,bw,bh];renderMap(el,pts)}
-function renderMap(el,pts){const [x,y,w,h]=el._vb;const k=w/(el.clientWidth||600);const hl=new Set(pts.map(p=>p.s));
- const paths=Object.entries(MAP).map(([c,m])=>`<path class="st ${hl.has(c)?'hl':''}" d="${m.d}"/>`).join('');
- const lbl=Object.entries(MAP).filter(([c])=>hl.has(c)&&w<500).map(([c,m])=>`<text x="${(m.b[0][0]+m.b[1][0])/2}" y="${(m.b[0][1]+m.b[1][1])/2}" font-size="${11*k}" fill="#8b877c" text-anchor="middle" font-family="Inter" font-weight="600">${esc(ST(c).n.toUpperCase())}</text>`).join('');
- const pins=[...pts].sort((a,b)=>a.sel-b.sel||a.y-b.y).map(p=>`<g class="pin" data-id="${p.id}" transform="translate(${p.x} ${p.y}) scale(${k*(matchMedia('(hover:none)').matches?2:1.45)})"><path d="${PIN}" fill="${p.sel?'#FFBE0B':'#03707a'}" stroke="${p.sel?'#C98F00':'#024a52'}" stroke-width="1"/>${p.sel?'<path d="M0-18l1.5 3 3.3.5-2.4 2.3.6 3.3L0-10.5l-3 1.6.6-3.3-2.4-2.3 3.3-.5z" fill="#fff"/>':'<circle cy="-13.5" r="2.6" fill="#014a52"/>'}</g>`).join('');
- el.innerHTML=`<svg viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of dispensaries">${paths}${lbl}${pins}</svg><div class="mz"><button data-z="0.6" aria-label="Zoom in">+</button><button data-z="1.6" aria-label="Zoom out">−</button></div><div class="mpop"></div>`;el._pts=pts}
-document.addEventListener('click',e=>{const z=e.target.closest('[data-z]');if(z){const el=z.closest('.mapc,.locmap');const f=+z.dataset.z;const [x,y,w,h]=el._vb;el._vb=[x+w*(1-f)/2,y+h*(1-f)/2,w*f,h*f];renderMap(el,el._pts);return}
- const p=e.target.closest('.pin');if(p){if(matchMedia('(hover:none)').matches&&!p.classList.contains('on')){openPop(p);return}location.hash='d-'+p.dataset.id;return}
- if(!e.target.closest('.mpop'))closePops();
- document.querySelectorAll('.mpop').forEach(x=>x.style.display='none')});
-
-// ---------- pin hover cards: open on hover, close on leave, one at a time ----------
-function closePops(){document.querySelectorAll('.mpop').forEach(x=>{x.style.display='none';x.innerHTML=''});document.querySelectorAll('.pin.on').forEach(x=>x.classList.remove('on'))}
-function openPop(p){const el=p.closest('.mapc,.locmap');const l=byId[p.dataset.id];if(!el||!l)return;closePops();p.classList.add('on');p.parentNode.appendChild(p);const pp=el.querySelector('.mpop');
- pp.innerHTML=`<a href="#d-${l.id}">${pimg(l,440,275)}<b>${esc(l.n)}</b><div class="pa">${esc(l.a)}</div><div class="pc">${esc(l.c)}, ${esc(ST(l.s).n)}${l.z?' '+esc(l.z):''}</div><div class="pt">${l.cats.map(c=>TYPES[c]).join(' · ')}</div>${l.sel&&l.ph?`<div class="pph">${PHI}${esc(l.ph)}</div>`:''}</a>`;
- pp.style.display='block';const r=p.getBoundingClientRect(),er=el.getBoundingClientRect(),w=236,h=pp.offsetHeight||250;
- let x=r.left-er.left+r.width/2-w/2,y=r.top-er.top-h-10;if(y<8)y=r.bottom-er.top+10;pp.style.left=Math.min(Math.max(x,8),er.width-w-8)+'px';pp.style.top=Math.min(Math.max(y,8),er.height-h-8)+'px'}
-document.addEventListener('mouseover',e=>{if(matchMedia('(hover:none)').matches)return;const p=e.target.closest&&e.target.closest('.pin');if(p&&!p.classList.contains('on'))openPop(p)});
-document.addEventListener('mouseout',e=>{if(matchMedia('(hover:none)').matches)return;const p=e.target.closest&&e.target.closest('.pin');if(p&&!(e.relatedTarget&&p.contains(e.relatedTarget)))closePops()});
+// ---------- map (Leaflet + OpenStreetMap) ----------
+let _leaflet;
+function loadLeaflet(){
+ if(_leaflet)return _leaflet;
+ _leaflet=new Promise((res,rej)=>{
+  const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';css.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';css.crossOrigin='';document.head.appendChild(css);
+  const s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';s.crossOrigin='';s.async=true;s.onload=()=>res(window.L);s.onerror=rej;document.head.appendChild(s);
+ });
+ return _leaflet;
+}
+function pinIcon(L,sel){
+ const fill=sel?'#FFBE0B':'#03707a',stroke=sel?'#C98F00':'#024a52',star=sel?'<path d="M0 -22l1.8 3.6 4 .6-2.9 2.8.7 4L0 -12.9l-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#fff"/>':'<circle cy="-16" r="3" fill="#014a52"/>';
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -32 24 32" width="30" height="40"><path d="M0 0C-1.5-6-11-10-11-20A11 11 0 0 1 11-20C11-10 1.5-6 0 0Z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>${star}</svg>`;
+ return L.divIcon({html:svg,className:'drmk',iconSize:[30,40],iconAnchor:[15,40],popupAnchor:[0,-38]});
+}
+function popupHtml(l){return `<a class="drpop" href="#d-${l.id}">${pimg(l,320,200)}<b>${esc(l.n)} ${l.sel?'<span class="chk">✓</span>':''}</b><div class="pa">${esc(l.a)}</div><div class="pc">${esc(l.c)}, ${esc(ST(l.s).n)}${l.z?' '+esc(l.z):''}</div><div class="pt">${l.cats.map(c=>TYPES[c]).join(' · ')}</div>${l.sel&&l.ph?`<div class="pph">${PHI}${esc(l.ph)}</div>`:''}</a>`}
+async function drawMap(el,listings,focus){
+ if(!el)return;
+ const L=await loadLeaflet();
+ const pts=(listings||[]).filter(l=>l.lt!=null&&l.ln!=null);
+ if(el._lmap){el._lmap.remove();el._lmap=null}
+ el.innerHTML='';
+ const m=L.map(el,{scrollWheelZoom:false,zoomControl:true,attributionControl:true,worldCopyJump:true}).setView([39.5,-98.35],4);
+ el._lmap=m;
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
+ if(!pts.length)return;
+ const sorted=[...pts].sort((a,b)=>(a.sel|0)-(b.sel|0));
+ const markers=sorted.map(l=>{
+  const mk=L.marker([l.lt,l.ln],{icon:pinIcon(L,l.sel),riseOnHover:true,title:l.n});
+  mk.bindPopup(()=>popupHtml(l),{maxWidth:280,className:'drpopw'});
+  mk.on('click',()=>mk.openPopup());
+  return mk;
+ });
+ const grp=L.layerGroup(markers).addTo(m);
+ el._lgrp=grp;
+ if(pts.length===1){m.setView([pts[0].lt,pts[0].ln],13)}
+ else{const b=L.latLngBounds(pts.map(p=>[p.lt,p.ln]));m.fitBounds(b,{padding:[28,28],maxZoom:14})}
+ requestAnimationFrame(()=>m.invalidateSize());
+}
 // ---------- detail ----------
 function detail(l){const s=ST(l.s);const near=D.listings.filter(x=>x.s===l.s&&x.id!==l.id).sort((a,b)=>((a.x-l.x)**2+(a.y-l.y)**2)-((b.x-l.x)**2+(b.y-l.y)**2)).slice(0,6);
  const types=l.cats.map(c=>TYPES[c]).join(', ');
  const acts=l.sel?`${l.ph?`<a class="btn-tl" href="${telH(l)}" style="text-decoration:none">${PHI.replace('stroke="currentColor"','stroke="#fff" width="14" height="14"')}Call<span class="cn"> ${esc(l.ph)}</span></a>`:''}${l.dutchie?`<a class="btn-gd" href="https://dutchie.com/dispensary/${esc(l.dutchie)}" target="_blank" rel="noopener" style="text-decoration:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Shop Menu</a>`:''}${l.prem?`<button class="btn-gd" data-modal="contact" data-for="${l.id}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>Contact Now</button>`:""}`:`<span>Is this your dispensary?</span><a class="btn-ot" href="#checkout/free/m/${l.id}" style="text-decoration:none">Claim Free Listing</a><a class="btn-tl" href="#checkout/select/y/${l.id}" style="text-decoration:none">Upgrade to Select <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`;
- const head=`<div class="wrap" style="padding-top:0"><div class="dhero" id="pano"><img src="${GKEY?sv(l,640,400):stock(l,1)}" data-ph="${l.id}" data-w="1" alt="${esc(l.n)} storefront"></div><div class="dtop" id="dtop"><div><h1>${esc(l.n)} ${l.sel?ico.chk:''}</h1><div class="dmeta"><span>${esc(fullAddr(l))}</span><i>•</i><span>Dispensary Type: ${types}</span>${l.ph?`<i>•</i><a class="dtel" href="${telH(l)}">${esc(l.ph)}</a>`:''}</div><div class="src">Source: ${esc(l.src)}</div></div><div class="dact">${acts}</div></div>`;
- $('#sbar').className='sbar '+(l.sel?'s':'u');$('#sbar').innerHTML=`<div class="in"><div><h3>${esc(l.n)} ${l.sel?ico.chk:''}</h3><div class="dmeta" style="font-size:11px"><span>${esc(fullAddr(l))}</span><i>•</i><span>Dispensary Type: ${types}</span></div></div><div class="dact">${acts}</div></div>`;
+ const head=`<div class="wrap" style="padding-top:0"><div class="dhero" id="pano"><img src="${GKEY?sv(l,640,400):stock(l,1)}" data-ph="${l.id}" data-w="1" alt="${esc(l.n)} storefront"></div><div class="dtop" id="dtop"><div><h1>${esc(l.n)} ${tierChk(l)}</h1><div class="dmeta"><span>${esc(fullAddr(l))}</span><i>•</i><span>Dispensary Type: ${types}</span>${l.ph?`<i>•</i><a class="dtel" href="${telH(l)}">${esc(l.ph)}</a>`:''}</div><div class="src">Source: ${esc(l.src)}</div></div><div class="dact">${acts}</div></div>`;
+ $('#sbar').className='sbar '+(l.sel?'s':'u');$('#sbar').innerHTML=`<div class="in"><div><h3>${esc(l.n)} ${tierChk(l)}</h3><div class="dmeta" style="font-size:11px"><span>${esc(fullAddr(l))}</span><i>•</i><span>Dispensary Type: ${types}</span></div></div><div class="dact">${acts}</div></div>`;
  const nearB=`<div class="nearby"><div><div class="shead" style="margin-bottom:6px"><div><h2 style="font:600 22px/1.3 var(--sora);color:var(--ink);margin:0">Other nearby dispensaries</h2><p class="sub" style="font-size:12px;color:var(--gray7);margin:2px 0 0">Explore additional dispensaries located close to this one.</p></div><a class="btn-ot" style="padding:8px 14px;font-size:13px;border-color:#999;color:#111" href="#explore-${l.s.toLowerCase()}">See All</a></div><h2 class="t" style="font:700 20px/28px var(--sora);color:var(--ink);margin:14px 0 0">Dispensary Options (1-${Math.min(6,near.length)} of ${near.length})</h2><div class="rgrid">${near.map(rcard).join('')}</div></div><div class="mapc" id="nmap"></div></div>`;
  if(!l.sel)return head+`<p class="dnote">This dispensary's contact info is not available because their profile is not verified.</p>${nearB}</div>`;
  const P=profile(l);const box=a=>`<div class="boxes">${a.map(x=>`<div class="box">${esc(x)}</div>`).join('')}</div>`;
@@ -767,7 +781,7 @@ function qres(){const s=ST(Q.a.state);const ok=legal(s);let want=Q.a.type==='any
  if(Q.a.type!=='any'&&!ok.includes(Q.a.type))msg.push(`${TYPES[Q.a.type]} dispensaries aren't legal in ${s.n}. Here's what is available instead.`),want=ok;
  if(want.includes('med')&&Q.a.card!=='yes'){if(want.length>1){want=want.filter(t=>t!=='med');msg.push('Medical-only shops are hidden because they require a medical card.')}else msg.push(`You'll need a ${s.n} medical card to shop at these dispensaries.`)}
  let L=D.listings.filter(l=>l.s===s.c&&l.cats.some(c=>want.includes(c)));L.sort((a,b)=>(b.prem|0)-(a.prem|0));const total=L.length;L=L.slice(0,6);
- return `<section class="quiz"><div class="qwrap"><div class="qk">${ico.chk} Dispensary Match Quiz</div><div class="qcard"><div class="qtrack"></div><div class="qbar" style="width:100%"></div><div class="qstep">Your matches</div><h2>${total} ${total===1?'dispensary':'dispensaries'} in ${esc(s.n)}</h2><p class="qs">${esc(s.note||'Recreational and medical sales are legal here.')}</p>${msg.map(m=>`<p class="qmsg">${esc(m)}</p>`).join('')}${L.length?`<div class="qres">${L.map(l=>`<a href="#d-${l.id}">${pimg(l,128,128)}<div><b>${esc(l.n)} ${l.sel?ico.chk:''}</b><small>${esc(l.a)}, ${esc(l.c)}</small>${l.sel&&l.ph?`<small class="qph">${esc(l.ph)}</small>`:''}<small>${l.cats.map(c=>TYPES[c]).join(' · ')}</small></div></a>`).join('')}</div>`:`<p class="qmsg">We're still verifying listings for ${esc(s.n)}. Check back soon.</p>`}<div class="qnav"><button class="bk" data-q="restart">← Start over</button><a class="qbtn" style="width:auto;padding:14px 22px;font-size:15px" href="#explore-${s.c.toLowerCase()}">See all on the map →</a></div></div><p class="qfoot">Confidential · No account required · Dispensary.Reviews © 2026</p></div></section>`}
+ return `<section class="quiz"><div class="qwrap"><div class="qk">${ico.chk} Dispensary Match Quiz</div><div class="qcard"><div class="qtrack"></div><div class="qbar" style="width:100%"></div><div class="qstep">Your matches</div><h2>${total} ${total===1?'dispensary':'dispensaries'} in ${esc(s.n)}</h2><p class="qs">${esc(s.note||'Recreational and medical sales are legal here.')}</p>${msg.map(m=>`<p class="qmsg">${esc(m)}</p>`).join('')}${L.length?`<div class="qres">${L.map(l=>`<a href="#d-${l.id}">${pimg(l,128,128)}<div><b>${esc(l.n)} ${tierChk(l)}</b><small>${esc(l.a)}, ${esc(l.c)}</small>${l.sel&&l.ph?`<small class="qph">${esc(l.ph)}</small>`:''}<small>${l.cats.map(c=>TYPES[c]).join(' · ')}</small></div></a>`).join('')}</div>`:`<p class="qmsg">We're still verifying listings for ${esc(s.n)}. Check back soon.</p>`}<div class="qnav"><button class="bk" data-q="restart">← Start over</button><a class="qbtn" style="width:auto;padding:14px 22px;font-size:15px" href="#explore-${s.c.toLowerCase()}">See all on the map →</a></div></div><p class="qfoot">Confidential · No account required · Dispensary.Reviews © 2026</p></div></section>`}
 // ---------- pages ----------
 function laws(){return `<div class="page" style="max-width:1100px"><h1>Cannabis Laws by State</h1><p>What's legal to buy in each state as of December 2026, and where to find it. Tap a state to see its dispensaries.</p><div class="note">Federal hemp rules change on December 11, 2026, when most intoxicating hemp-THC products fall outside the legal definition of hemp. Non-intoxicating CBD stays legal; state rules still apply.</div><div style="overflow-x:auto"><table class="ltab"><thead><tr><th>State</th><th>Legal to buy</th><th>Notes</th><th></th></tr></thead><tbody>${D.states.map(s=>`<tr><td><b>${esc(s.n)}</b></td><td style="white-space:nowrap">${legal(s).map(t=>`<span class="pill p-${t}">${TYPES[t]}</span>`).join('')}</td><td style="color:#555">${esc(s.note||'Recreational (21+) and medical sales are legal.')}</td><td><a href="#explore-${s.c.toLowerCase()}">${count(l=>l.s===s.c)} listings</a></td></tr>`).join('')}</tbody></table></div></div>`}
 function how(){return `<div class="page"><h1>How Dispensary.Reviews Works</h1><p>We map every state's legal cannabis and hemp retailers into one trusted directory, so you only see places you can actually shop.</p><h2>Dispensary types explained</h2><p><span class="pill p-rec">Recreational</span> Adult-use stores open to anyone 21+ with a valid ID, in the ${D.states.filter(s=>s.st==='rec').length} states where adult-use sales are legal.</p><p><span class="pill p-med">Medical</span> Dispensaries for registered patients with a state-issued medical card. Some states call them pharmacies, compassion centers or treatment centers.</p><p><span class="pill p-hemp">Hemp &amp; CBD</span> Retailers selling hemp-derived products such as CBD oils, topicals and wellness goods. They operate in all 50 states, subject to federal and state hemp rules.</p><h2>Choosing the right dispensary</h2><ul><li>Start with your state's laws: they decide which types you can visit.</li><li>Look for the gold check: Select dispensaries have verified their profile, menu and amenities.</li><li>Use the map to compare locations, then open a profile for products, amenities and payment options.</li><li>Not sure where to begin? The <a href="#quiz" style="color:var(--teal);font-weight:600">2-minute quiz</a> matches you by state, type and preferences.</li></ul><h2>Unverified listings</h2><p>Every dispensary starts as an unverified listing built from public licensing and business records. Contact details appear once the business claims and verifies its profile.</p></div>`}
@@ -782,14 +796,14 @@ function priceHTML(k,b){const P=PLANS[k];if(!P.m)return `<div class="pp"><b>$0</
  return b==='y'?`<div class="pp"><b>${money(P.y)}</b><span>/year</span></div><div class="ps">${money(P.y/12)}/mo billed yearly · save ${money(save(k))}</div>`:`<div class="pp"><b>${money(P.m)}</b><span>/month</span></div><div class="ps">or ${money(P.y)}/year (save ${money(save(k))})</div>`}
 function promo(where,row){return `<a class="promo${row?' row1':''}" href="#for-dispensaries"><span class="ads">Ad spot available</span><b>Your dispensary could be featured here</b><span>Premium placement puts you at the top of ${esc(where)} results and on the homepage.</span><em>Get Premium from ${money(PLANS.premium.y/12)}/mo →</em></a>`}
 function planCards(){return `<div class="bt" role="group" aria-label="Billing"><button data-bill="m" class="${BILL==='m'?'on':''}">Monthly</button><button data-bill="y" class="${BILL==='y'?'on':''}">Yearly <i>Save up to ${Math.round(save('premium')/(PLANS.premium.m*12)*100)}%</i></button></div>
- <div class="plans">${Object.keys(PLANS).map(k=>{const P=PLANS[k];return `<div class="plan ${k}">${k==='premium'?'<div class="pbadge">Most visibility</div>':''}<h3>${k==='select'?ico.chk:k==='free'?ico.chkG:''}${P.n}</h3><p class="pt2">${P.tag}</p>${priceHTML(k,BILL)}
-  <a class="${k==='free'?'btn-ot':k==='select'?'btn-gd':'btn-tl'} pbtn" href="#checkout/${k}/${k==='free'?'m':BILL}">${k==='free'?'Claim my listing':'Choose '+P.n}</a>
+ <div class="plans">${Object.keys(PLANS).map(k=>{const P=PLANS[k];return `<div class="plan ${k}">${k==='premium'?'<div class="pbadge">Most visibility</div>':''}<h3>${k==='premium'?ico.chk:k==='select'?ico.chkT:k==='free'?ico.chkG:''}${P.n}</h3><p class="pt2">${P.tag}</p>${priceHTML(k,BILL)}
+  <a class="${k==='free'?'btn-ot':k==='select'?'btn-tl':'btn-gd'} pbtn" href="#checkout/${k}/${k==='free'?'m':BILL}">${k==='free'?'Claim my listing':'Choose '+P.n}</a>
   <ul>${FEAT.map(f=>`<li class="${f[k==='free'?1:k==='select'?2:3]?'y':'n'}">${f[0]}</li>`).join('')}</ul></div>`}).join('')}</div>`}
 function forD(){return `<div class="page wide"><p class="kick">For dispensaries</p><h1>Get listed in minutes. No sales calls.</h1><p class="lede">Find your dispensary, pick a plan and pay online. You manage everything yourself, and you can upgrade, downgrade or cancel at any time.</p>
  <div style="display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 8px"><a class="btn-tl" href="#checkout/select/y">Get started →</a><a class="btn-ot" href="#checkout/free/m" style="text-decoration:none">Claim your listing</a></div>
  <div id="plansWrap">${planCards()}</div>
  <h2>Select vs. Premium</h2><p>Premium includes everything in Select. The only difference is <b>Premium placement (Ads)</b>: your dispensary appears in the “Featured Dispensaries” spots above the regular results for your state and your dispensary type, and in the Featured row on the homepage. Featured spots are labeled “Ads.”</p><p style="background:#fff8e1;border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px;margin:14px 0 20px"><b>Limited inventory.</b> We will only take up to <b>two Premium listings per city</b> so featured placement stays meaningful. When a city is sold out, the next spot opens when an existing Premium slot lapses.</p>
- <table class="ltab cmp"><thead><tr><th></th><th><span class="thplan">${ico.chkG}Claimed</span></th><th><span class="thplan">${ico.chk}Select</span></th><th>Premium</th></tr></thead><tbody>${FEAT.map(f=>`<tr><td>${f[0].split(':')[0]}</td>${[1,2,3].map(i=>`<td>${f[i]?'✓':'—'}</td>`).join('')}</tr>`).join('')}<tr><td>Price</td><td>$0</td><td>${money(PLANS.select.m)}/mo or ${money(PLANS.select.y)}/yr</td><td>${money(PLANS.premium.m)}/mo or ${money(PLANS.premium.y)}/yr</td></tr></tbody></table>
+ <table class="ltab cmp"><thead><tr><th></th><th><span class="thplan">${ico.chkG}Claimed</span></th><th><span class="thplan">${ico.chkT}Select</span></th><th><span class="thplan">${ico.chk}Premium</span></th></tr></thead><tbody>${FEAT.map(f=>`<tr><td>${f[0].split(':')[0]}</td>${[1,2,3].map(i=>`<td>${f[i]?'✓':'—'}</td>`).join('')}</tr>`).join('')}<tr><td>Price</td><td>$0</td><td>${money(PLANS.select.m)}/mo or ${money(PLANS.select.y)}/yr</td><td>${money(PLANS.premium.m)}/mo or ${money(PLANS.premium.y)}/yr</td></tr></tbody></table>
  <h2>How it works</h2><div class="steps3"><div><b>1</b><h3>Find your dispensary</h3><p>Search for your store. If it isn't listed yet, add it with your state license address.</p></div><div><b>2</b><h3>Pick a plan</h3><p>Free, Select or Premium. Pay monthly, or pay for the year and save.</p></div><div><b>3</b><h3>Go live</h3><p>We match your listing to its state license, then your upgrades switch on.</p></div></div>
  <h2>Custom Pricing</h2>
  <div style="background:#eef6f7;border-radius:16px;padding:24px 28px;margin:8px 0 24px;border:1px solid #b9d7da">
@@ -824,7 +838,7 @@ function customQuote(){return `<div class="page" style="max-width:860px"><p clas
 </form></div>`}
 let CK={};
 function checkout(plan,bill,lid){plan=PLANS[plan]?plan:'select';bill=bill==='m'?'m':'y';CK={plan,bill,lid:byId[lid]?lid:'',add:false};
- const radio=k=>`<label class="ckp ${k===plan?'on':''}" data-ckp="${k}"><input type="radio" name="ckplan" value="${k}" ${k===plan?'checked':''}><span class="ckn">${k==='select'?ico.chk:k==='free'?ico.chkG:''}${PLANS[k].n}</span><span class="ckt">${PLANS[k].tag}</span><span class="ckpr" data-ckpr="${k}"></span></label>`;
+ const radio=k=>`<label class="ckp ${k===plan?'on':''}" data-ckp="${k}"><input type="radio" name="ckplan" value="${k}" ${k===plan?'checked':''}><span class="ckn">${k==='premium'?ico.chk:k==='select'?ico.chkT:k==='free'?ico.chkG:''}${PLANS[k].n}</span><span class="ckt">${PLANS[k].tag}</span><span class="ckpr" data-ckpr="${k}"></span></label>`;
  return `<div class="ck"><div class="ckm"><p class="kick">Checkout</p><h1>Set up your listing</h1>
  <form id="ckf" novalidate>
  <section class="cks"><h2><i>1</i>Choose your plan</h2><div class="ckps">${Object.keys(PLANS).map(radio).join('')}</div>
@@ -841,7 +855,7 @@ function checkout(plan,bill,lid){plan=PLANS[plan]?plan:'select';bill=bill==='m'?
  <button class="btn-tl ckgo" type="submit" id="ckgo"></button><p class="cktos">By continuing you agree to our <a href="/legal/terms/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/legal/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</p></form></div>
  <aside class="cksum"><h3>Order summary</h3><div id="cksum"></div></aside></div>`}
 function ckList(){const el=$('#cklist');if(!el)return;const l=byId[CK.lid];
- if(l){el.innerHTML=`<div class="cksel"><div><b>${esc(l.n)} ${l.sel?ico.chk:''}</b><span>${esc(fullAddr(l))}</span></div><button type="button" class="lnk" data-ckclear>Change</button></div>`;return}
+ if(l){el.innerHTML=`<div class="cksel"><div><b>${esc(l.n)} ${tierChk(l)}</b><span>${esc(fullAddr(l))}</span></div><button type="button" class="lnk" data-ckclear>Change</button></div>`;return}
  if(CK.add){el.innerHTML=`<div class="g2"><label class="full">Dispensary name<input required data-new></label><label class="full">Street address<input required autocomplete="street-address" data-new></label><label>City<input required data-new></label><label>State<select required data-new><option value="">Choose…</option>${D.states.map(s=>`<option>${s.c}</option>`).join('')}</select></label><label>ZIP<input required inputmode="numeric" data-new></label><label>State license number<input data-new></label></div><p class="hint">We'll match this to the state's license records before it goes live.</p><button type="button" class="lnk" data-ckfind>← Search existing listings instead</button>`;return}
  el.innerHTML=`<label>Search by dispensary name or city<input id="ckq" autocomplete="off" placeholder="e.g. Nectar, Portland"></label><div id="ckres" class="ckres"></div><button type="button" class="lnk" data-ckadd>My dispensary isn't listed. Add it →</button>`}
 function ckSearch(q){const r=$('#ckres');if(!r)return;q=q.trim().toLowerCase();if(q.length<2){r.innerHTML='';return}
@@ -856,7 +870,7 @@ function ckSync(){const {plan,bill}=CK,P=PLANS[plan],paid=plan!=='free';
  $('#ckren').textContent=paid?`, and I authorize ${money(due)} today and every ${bill==='y'?'year':'month'} until I cancel`:'';
  $('#ckgo').textContent=paid?(_url?`Continue to ${_prov} — ${money(due)}`:`Pay ${money(due)} and start ${P.n}`):'Claim my free listing';
  const l=byId[CK.lid];
- $('#cksum').innerHTML=`<div class="sl"><span>${plan==='select'?ico.chk:''}${P.n} plan</span><b>${paid?(bill==='y'?money(P.y)+'/yr':money(P.m)+'/mo'):'$0'}</b></div>
+ $('#cksum').innerHTML=`<div class="sl"><span>${plan==='premium'?ico.chk:plan==='select'?ico.chkT:''}${P.n} plan</span><b>${paid?(bill==='y'?money(P.y)+'/yr':money(P.m)+'/mo'):'$0'}</b></div>
   <div class="sl sm"><span>Listing</span><span>${l?esc(l.n):CK.add?'New listing':'Not chosen yet'}</span></div>
   ${paid?`<div class="sl sm"><span>Billing</span><span>${bill==='y'?'Yearly':'Monthly'}</span></div>${bill==='y'?`<div class="sl sm sv"><span>Yearly savings</span><span>−${money(save(plan))}</span></div>`:`<div class="sl sm"><button type="button" class="lnk" data-ckb="y">Switch to yearly and save ${money(save(plan))}</button></div>`}`:''}
   <div class="sl tot"><span>Due today</span><b>${money(due)}</b></div>
@@ -953,7 +967,7 @@ function route(){const h=(location.hash||'#home').slice(1);updateSeo(h);$('#mnav
  else if(h==='explore'||h==='search'||(m=h.match(/^explore-([a-z]{2})(?:-(recreational|medical|hemp))?$/))||(m=h.match(/^(type|amenity)-(.+)$/))){
   if(m&&m[1]==='type')setF({type:TFROM[m[2]]||''});else if(m&&m[1]==='amenity')setF({amen:(AMEN.find(a=>rs(a[0])===m[2])||[''])[0]});else if(m)setF({state:m[1].toUpperCase(),type:TFROM[m[2]]||''});else if(h==='explore'&&!UI._keep)setF({});UI._keep=0;
   renderRes();scrollTo({top:0,behavior:'smooth'});return}
- else if(h.startsWith('d-')&&byId[h.slice(2)]){const l=byId[h.slice(2)];app.innerHTML=detail(l);loadReviews();requestAnimationFrame(()=>{pano(l);drawMap($('#nmap'),D.listings.filter(x=>x.s===l.s),[l.s]);const lm=$('#lmap');if(lm){drawMap(lm,[l],[l.s]);const [x,y,w,hh]=lm._vb;const f=.35;lm._vb=[l.x-w*f/2,l.y-hh*f/2,w*f,hh*f];renderMap(lm,[l])}})}
+ else if(h.startsWith('d-')&&byId[h.slice(2)]){const l=byId[h.slice(2)];app.innerHTML=detail(l);loadReviews();requestAnimationFrame(()=>{pano(l);drawMap($('#nmap'),D.listings.filter(x=>x.s===l.s));const lm=$('#lmap');if(lm)drawMap(lm,[l])})}
  else if(h==='quiz'){Q={i:-1,a:{}};app.innerHTML=quiz()}
  else if(h==='custom-quote'){app.innerHTML=customQuote()}
  else if(h==='custom-quote-sent'){app.innerHTML='<div class="page" style="text-align:center;padding:80px 20px;max-width:720px"><p class="kick">Request received</p><h1>Thanks — we\'ll be in touch.</h1><p class="lede">We received your custom pricing request. A member of our team will reply within one business day with a tailored quote.</p><a class="btn-tl" href="#for-dispensaries">Back to Plans &amp; Pricing</a></div>'}
@@ -966,7 +980,7 @@ function renderRes(){$('#app').innerHTML=results();requestAnimationFrame(()=>dra
  on('fs','state');on('ft','type');const fo=$('#fo');fo.onchange=()=>{UI.sort=fo.value||'rel';renderRes()};
  [$('#freset'),$('#freset2')].forEach(b=>b&&(b.onclick=()=>{setF({});renderRes()}));const fab=$('#mapfab');fab.onclick=()=>{const on=$('#res').classList.toggle('showmap');fab.querySelector('span').textContent=on?'List':'Map';if(on){scrollTo(0,0);requestAnimationFrame(()=>drawMap($("#mapc"),UI._pg||scope(),null))}};
  document.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{UI.page=+b.dataset.pg;renderRes();scrollTo(0,0)});
- document.querySelectorAll('.rcard').forEach(c=>{c.onmouseenter=()=>{const p=document.querySelector(`.mapc .pin[data-id="${c.dataset.id}"]`);if(p){p.parentNode.appendChild(p);p.querySelector('path').setAttribute('fill','#023E73')}};c.onmouseleave=()=>{const p=document.querySelector(`.mapc .pin[data-id="${c.dataset.id}"]`);if(p)p.querySelector('path').setAttribute('fill',byId[c.dataset.id].sel?'#FFBE0B':'#03707a')}})}
+}
 function bindHome(){const t=$('#hft'),s=$('#hfs'),b=$('#hfb');if(!t)return;const up=()=>b.classList.toggle('off',!(t.value||s.value));t.onchange=s.onchange=up;
  $('#hf').onsubmit=e=>{e.preventDefault();setF({state:s.value,type:t.value==='all'?'':t.value});UI._keep=1;if(location.hash==='#explore')renderRes();else location.hash='explore'}}
 document.addEventListener('click',e=>{const sc=e.target.closest('[data-sc]');if(sc){const r=document.getElementById(sc.dataset.sc);r.scrollBy({left:+sc.dataset.d*r.clientWidth*.75,behavior:'smooth'});r.__pz=1;clearTimeout(r.__pzT);r.__pzT=setTimeout(()=>r.__pz=0,6000)}
@@ -978,8 +992,8 @@ const doSearch=v=>{setF({q:v.trim()});UI._keep=1;if(location.hash==='#search')re
 $('#hs').onsubmit=e=>{e.preventDefault();doSearch($('#hsq').value)};$('#ms').onsubmit=e=>{e.preventDefault();doSearch($('#msq').value)};
 addEventListener('hashchange',()=>{if(location.hash==='#search'||(location.hash==='#explore'&&UI._keep)){renderRes();scrollTo(0,0);return}route()});
 addEventListener('scroll',()=>{const d=$('#dtop');if(d)$('#sbar').classList.toggle('on',d.getBoundingClientRect().bottom<(innerWidth<=760?64:82))},{passive:true});
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>document.querySelectorAll('.mapc').forEach(el=>el._vb&&renderMap(el,el._pts)),150)});
-addEventListener('DOMContentLoaded',()=>Promise.resolve([window.__DATA,window.__MAP]).then(([d,m])=>{D=d;MAP=m;try{document.getElementById('ldfeat').textContent=JSON.stringify({'@context':'https://schema.org','@type':'ItemList','name':'Featured licensed dispensaries on Dispensary.Reviews','itemListElement':D.listings.filter(l=>l.sel).slice(0,30).map((l,i)=>({'@type':'ListItem','position':i+1,'url':'https://dispensary.reviews/#d-'+l.id,'name':l.n+' — '+l.c+', '+l.s}))})}catch(e){}D.states.forEach(s=>S[s.c]=s);D.listings.forEach(l=>byId[l.id]=l);$('#foot').innerHTML=foot();route()}).catch(()=>{$('#app').innerHTML='<p style="padding:80px;text-align:center">Could not load listings. Please refresh.</p>'}));
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>document.querySelectorAll('.mapc,.locmap').forEach(el=>el._lmap&&el._lmap.invalidateSize()),150)});
+addEventListener('DOMContentLoaded',()=>Promise.resolve(window.__DATA).then((d)=>{D=d;try{document.getElementById('ldfeat').textContent=JSON.stringify({'@context':'https://schema.org','@type':'ItemList','name':'Featured licensed dispensaries on Dispensary.Reviews','itemListElement':D.listings.filter(l=>l.prem).slice(0,30).map((l,i)=>({'@type':'ListItem','position':i+1,'url':'https://dispensary.reviews/#d-'+l.id,'name':l.n+' — '+l.c+', '+l.s}))})}catch(e){}D.states.forEach(s=>S[s.c]=s);D.listings.forEach(l=>{l.sel=(l.tier==='select'||l.tier==='premium')?1:0;l._am=profile(l).am;byId[l.id]=l});$('#foot').innerHTML=foot();route()}).catch(()=>{$('#app').innerHTML='<p style="padding:80px;text-align:center">Could not load listings. Please refresh.</p>'}));
 }
 </script>
 <script src="/js/spa-auth.js" defer></script>
