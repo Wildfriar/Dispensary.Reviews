@@ -14,3 +14,5 @@ leafly-dispensaries-us-*.csv
 leafly-dispensaries-us-*.csv.*
 *.progress.log
 migrate-images.failures.json
+smoke_vape_shops_full.csv
+*.csv
