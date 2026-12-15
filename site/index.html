@@ -702,8 +702,9 @@ function loadLeaflet(){
  });
  return _leaflet;
 }
-function pinIcon(L,sel){
- const fill=sel?'#FFBE0B':'#03707a',stroke=sel?'#C98F00':'#024a52',star=sel?'<path d="M0 -22l1.8 3.6 4 .6-2.9 2.8.7 4L0 -12.9l-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#fff"/>':'<circle cy="-16" r="3" fill="#014a52"/>';
+function pinIcon(L,l){
+ const prem=!!(l&&l.prem),sel=!!(l&&l.sel);
+ const fill=prem?'#FFBE0B':sel?'#16A34A':'#03707a',stroke=prem?'#C98F00':sel?'#0E7A3C':'#024a52',star=(prem||sel)?'<path d="M0 -22l1.8 3.6 4 .6-2.9 2.8.7 4L0 -12.9l-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#fff"/>':'<circle cy="-16" r="3" fill="#014a52"/>';
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -32 24 32" width="30" height="40"><path d="M0 0C-1.5-6-11-10-11-20A11 11 0 0 1 11-20C11-10 1.5-6 0 0Z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>${star}</svg>`;
  return L.divIcon({html:svg,className:'drmk',iconSize:[30,40],iconAnchor:[15,40],popupAnchor:[0,-38]});
 }
@@ -718,9 +719,9 @@ async function drawMap(el,listings,focus,fitPts){
  el._lmap=m;
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
  if(!pts.length)return;
- const sorted=[...pts].sort((a,b)=>(a.sel|0)-(b.sel|0));
+ const rank=x=>x.prem?2:x.sel?1:0;const sorted=[...pts].sort((a,b)=>rank(a)-rank(b));
  const markers=sorted.map(l=>{
-  const mk=L.marker([l.lt,l.ln],{icon:pinIcon(L,l.sel),riseOnHover:true,title:l.n});
+  const mk=L.marker([l.lt,l.ln],{icon:pinIcon(L,l),riseOnHover:true,title:l.n});
   mk.bindPopup(()=>popupHtml(l),{maxWidth:280,className:'drpopw',autoPan:false});
   mk.on('mouseover',()=>mk.openPopup());
   mk.on('click',()=>mk.openPopup());
