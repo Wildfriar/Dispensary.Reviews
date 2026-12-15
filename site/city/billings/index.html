@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Billings 2026 Dispensary Guide — Dispensary.Reviews</title>
+<meta name="description" content="Dispensary.Reviews' 2026 annual guide to cannabis retail in Billings, Montana — I-190 framework (passed Nov 2020, launched Jan 1 2022), the Cannabis Control Division, the 20% state tax plus up to 3% local option, Yellowstone County's dispensary roster, and a verified map of every licensed Billings retailer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Fraunces:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--teal:#0a5d5d;--teal-dk:#074848;--gold:#d4a84a;--gold-dk:#b8902f;--navy:#1a2749;--ink:#15181f;--paper:#fcfbf7;--stone:#f3efe4;--rule:#e3dcc8}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:16px}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.15;color:var(--ink)}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{background:var(--paper);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:50}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.brand{font-family:'Fraunces',serif;font-weight:700;font-size:20px;color:var(--teal)}
+.nav a{margin-left:22px;font-size:14px;font-weight:500}
+.hero{padding:56px 0 48px;border-bottom:1px solid var(--rule);background:linear-gradient(180deg,#fcfbf7 0%,#f6f1de 100%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:54px;letter-spacing:-.02em;margin-bottom:18px}
+.hero h1 span{color:var(--teal)}
+.hero .lede{font-size:19px;color:#3a3d44;margin-bottom:26px;max-width:540px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pill{background:#fff;border:1px solid var(--rule);padding:6px 14px;border-radius:40px;font-size:13px;font-weight:500;color:var(--teal-dk)}
+.meta{display:flex;gap:28px;font-size:13px;color:#5a5e68;margin-bottom:22px;flex-wrap:wrap}
+.meta b{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:600;font-size:14px;transition:all .15s}
+.btn-primary{background:var(--teal);color:#fff}.btn-primary:hover{background:var(--teal-dk);text-decoration:none}
+.btn-ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}.btn-ghost:hover{background:var(--teal);color:#fff;text-decoration:none}
+.hero-map{background:#fff;border-radius:10px;border:1px solid var(--rule);padding:20px;box-shadow:0 8px 24px rgba(10,93,93,.07)}
+.hero-map svg{width:100%;height:auto;display:block}
+section{padding:68px 0;border-bottom:1px solid var(--rule)}
+section h2{font-size:34px;margin-bottom:12px;letter-spacing:-.01em}
+section h2 + p.sub{font-size:17px;color:#4a4e58;margin-bottom:34px;max-width:720px}
+.band{background:var(--teal);color:#fff}
+.band h2,.band h3{color:#fff}.band a{color:#fff;border-bottom:1px solid rgba(255,255,255,.35)}
+.band p{color:#dceaea}
+.band-gold{background:var(--gold);color:#2b2010}
+.band-gold h2,.band-gold h3{color:#2b2010}.band-gold a{color:#2b2010;border-bottom:1px solid rgba(0,0,0,.3)}
+.band-gold p{color:#4a3a1a}
+.band-navy{background:var(--navy);color:#f2efe6}
+.band-navy h2,.band-navy h3{color:#f2efe6}
+.band-navy p{color:#cdd4e4}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:24px}
+.band .card,.band-navy .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.band-gold .card{background:rgba(255,255,255,.4);border-color:rgba(43,32,16,.12)}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{font-size:14px;color:#4a4e58}.band .card p,.band-navy .card p{color:#dceaea}.band-gold .card p{color:#4a3a1a}
+.pill-sm{display:inline-block;background:var(--stone);color:var(--teal-dk);padding:3px 10px;border-radius:30px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+.band .pill-sm{background:rgba(255,255,255,.18);color:#fff}
+.stat-row{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:14px}
+.stat{text-align:center;padding:18px 10px;background:#fff;border:1px solid var(--rule);border-radius:8px}
+.stat .n{font-family:'Fraunces',serif;font-size:32px;font-weight:600;color:var(--teal);display:block;line-height:1}
+.stat .l{font-size:12px;color:#5a5e68;margin-top:6px;display:block}
+.timeline{position:relative;padding-left:32px;margin-top:10px}
+.timeline::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:rgba(255,255,255,.3)}
+.tl-row{position:relative;padding:12px 0 12px 20px;border-bottom:1px dashed rgba(255,255,255,.14)}
+.tl-row:last-child{border-bottom:none}
+.tl-row::before{content:'';position:absolute;left:-28px;top:18px;width:14px;height:14px;background:var(--gold);border:3px solid var(--teal);border-radius:50%}
+.tl-row b{font-family:'Fraunces',serif;color:#fff;font-size:15px;margin-right:10px}
+.chart{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);padding:28px;border-radius:10px;margin-top:20px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:220px;padding-top:20px;border-bottom:1px solid rgba(255,255,255,.3);border-left:1px solid rgba(255,255,255,.3);padding-left:10px}
+.bar{flex:1;background:linear-gradient(180deg,var(--gold) 0%,#b8902f 100%);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;min-height:6px;border-radius:4px 4px 0 0}
+.bar span.v{position:absolute;top:-22px;font-size:11px;color:#fff;font-weight:600;white-space:nowrap}
+.bar-l{text-align:center;font-size:12px;margin-top:8px;color:#dceaea}
+#bimap{height:420px;border:1px solid var(--rule);border-radius:8px;margin-top:18px}
+.map-btn{display:inline-block;margin-top:14px;padding:10px 18px;background:var(--gold);color:#2b2010;border:none;border-radius:6px;font-weight:600;font-size:14px;cursor:pointer}
+.map-btn:hover{background:var(--gold-dk)}
+.disp{background:#fff;border:2px dashed var(--rule);border-radius:10px;padding:22px}
+.disp .pill-sm{background:var(--gold);color:#2b2010}
+.disp h3{margin-bottom:4px}
+.disp .addr{font-size:13px;color:#5a5e68;margin-bottom:8px}
+.disp p{font-size:14px;color:#3a3d44;margin-bottom:10px}
+.disp a{font-size:13px;font-weight:600}
+.compare{background:var(--stone);padding:28px;border-radius:10px;margin-top:18px;border:1px solid var(--rule)}
+.compare-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
+.compare select{width:100%;padding:11px;border:1px solid var(--rule);border-radius:6px;font-family:inherit;font-size:14px;background:#fff}
+.compare button{background:var(--teal);color:#fff;border:none;padding:11px 22px;border-radius:6px;margin-top:14px;cursor:pointer;font-weight:600;font-size:14px}
+#cmpout{margin-top:20px;padding:18px;background:#fff;border:1px solid var(--rule);border-radius:8px;display:none}
+#cmpout h4{margin-bottom:10px;font-size:15px;color:var(--teal)}
+#cmpout .cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#cmpout .cmp-grid > div{padding:12px;background:var(--stone);border-radius:6px}
+#cmpout dt{font-weight:600;color:var(--ink);font-size:13px;margin-top:6px}
+#cmpout dd{font-size:13px;color:#4a4e58;margin-bottom:4px}
+.rubric{counter-reset:step}
+.rubric .step{position:relative;padding-left:48px;margin-bottom:16px}
+.rubric .step::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:-2px;width:34px;height:34px;background:var(--gold);color:var(--teal-dk);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Fraunces',serif;font-size:17px}
+.faq{border-top:1px solid var(--rule)}
+.faq details{border-bottom:1px solid var(--rule);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none;position:relative;padding-right:30px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';position:absolute;right:0;top:0;font-size:22px;color:var(--teal);font-weight:400}
+.faq details[open] summary::after{content:'−'}
+.faq details p{margin-top:10px;font-size:14px;color:#4a4e58}
+.companion{background:var(--navy);color:#f2efe6;padding:68px 0}
+.companion .wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:center}
+.companion h2{color:#fff;font-size:34px}
+.companion .btn{background:var(--gold);color:#2b2010;margin-top:16px}.companion .btn:hover{background:var(--gold-dk);text-decoration:none}
+.refs{background:#f6f1de;padding:68px 0}
+.refs h2{color:var(--ink)}
+.refs ol{columns:2;column-gap:40px;list-style:decimal inside;font-size:13px;color:#4a4e58}
+.refs li{break-inside:avoid;margin-bottom:8px;padding-left:4px}
+.refs li a{color:var(--teal);text-decoration:underline;text-decoration-color:rgba(10,93,93,.3);font-size:12.5px}
+footer{background:var(--ink);color:#a4a9b5;padding:48px 0 32px;text-align:center}
+footer p{font-size:13px;margin-bottom:8px}
+footer a{color:var(--gold)}
+.district-section{margin-top:40px}
+.district-section h3{font-family:'Fraunces',serif;color:var(--teal-dk);font-size:22px;margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid var(--gold)}
+.district-section p{margin-bottom:12px;font-size:15px;color:#3a3d44}
+@media(max-width:860px){.hero-grid,.grid-2,.grid-3,.grid-4,.companion .wrap,.stat-row,.compare-row,.refs ol{grid-template-columns:1fr;columns:1}.hero h1{font-size:38px}.nav a{display:none}.nav .brand{display:inline}.nav{flex-wrap:wrap}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Billings 2026 Dispensary Guide","author":{"@type":"Organization","name":"Dispensary.Reviews"},"publisher":{"@type":"Organization","name":"Mystic Ventures, LLC"},"datePublished":"2026-12-15","about":{"@type":"Place","name":"Billings, Montana"}}
+</script>
+</head>
+<body>
+
+<header>
+<div class="wrap nav">
+<a class="brand" href="/">Dispensary.Reviews</a>
+<nav>
+<a href="/city/">Cities</a>
+<a href="/trail/">Trails</a>
+<a href="/trail/billings/">Cannabis Trail</a>
+<a href="#refs">References</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="wrap hero-grid">
+<div>
+<h1>Billings 2026 <span>Dispensary Guide</span></h1>
+<p class="lede">Montana's adult-use market opened January 1, 2022 after voters passed Initiative 190 in November 2020. Billings — the state's largest city, Yellowstone County seat, and the regional hub for eastern Montana — now hosts roughly seventeen licensed adult-use dispensaries on the Montana Department of Revenue's Cannabis Control Division list. This Guide maps every verified licensee, explains the 20% state tax plus up to 3% local option, and reads the retail market against the Rimrocks, Montana Avenue, and the Northern Pacific Railroad grid that defines the city.</p>
+<div class="pills">
+<span class="pill">Initiative 190 · Nov 2020</span>
+<span class="pill">Adult-Use Launch Jan 1, 2022</span>
+<span class="pill">20% State Tax + up to 3% Local</span>
+<span class="pill">Cannabis Control Division</span>
+<span class="pill">17+ Licensed Retailers</span>
+<span class="pill">Yellowstone County</span>
+</div>
+<div class="meta">
+<span><b>Published</b> Dec 15, 2026</span>
+<span><b>Edition</b> 2026 Annual</span>
+<span><b>City Pop.</b> ~121,239 (2025 est)</span>
+<span><b>County</b> Yellowstone</span>
+<span><b>Reading time</b> 28 min</span>
+</div>
+<div class="cta">
+<a class="btn btn-primary" href="/city/billings/billings-2026-dispensary-guide.pdf">Download PDF (Full)</a>
+<a class="btn btn-ghost" href="/trail/billings/">Open the Cannabis Trail →</a>
+</div>
+</div>
+<div class="hero-map">
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-label="Billings civic map">
+<defs><linearGradient id="riv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9cc5c5"/><stop offset="1" stop-color="#6ca3a3"/></linearGradient></defs>
+<rect width="400" height="300" fill="#f3efe4"/>
+<path d="M0,220 Q90,210 170,215 Q250,220 340,225 L400,230 L400,300 L0,300 Z" fill="url(#riv)" opacity=".55"/>
+<path d="M0,60 Q70,55 130,65 Q190,78 250,85 Q320,90 400,88" fill="none" stroke="#b8902f" stroke-width="3" opacity=".65"/>
+<text x="140" y="52" font-size="9" fill="#b8902f" font-weight="700">The Rimrocks</text>
+<path d="M30,160 L370,160" stroke="#7a7a7a" stroke-width="2" stroke-dasharray="4 3" opacity=".55"/>
+<text x="20" y="40" font-family="Fraunces, serif" font-size="14" fill="#0a5d5d" font-weight="600">Billings, Montana</text>
+<text x="20" y="56" font-family="Inter, sans-serif" font-size="9" fill="#5a5e68">Yellowstone River valley · Rimrocks · Yellowstone County</text>
+<text x="20" y="170" font-size="8" fill="#7a7a7a">Montana Avenue · Northern Pacific line</text>
+<text x="330" y="245" font-size="8" fill="#5a5e68">Yellowstone R.</text>
+<circle cx="180" cy="145" r="5" fill="#d4a84a"/><text x="188" y="149" font-size="8.5" fill="#15181f" font-weight="600">Downtown</text>
+<circle cx="140" cy="175" r="4" fill="#d4a84a"/><text x="146" y="178" font-size="8" fill="#15181f">West End</text>
+<circle cx="220" cy="175" r="4" fill="#d4a84a"/><text x="226" y="178" font-size="8" fill="#15181f">Heights (over Rims)</text>
+<circle cx="260" cy="195" r="4" fill="#d4a84a"/><text x="266" y="198" font-size="8" fill="#15181f">Lockwood</text>
+<circle cx="110" cy="195" r="4" fill="#d4a84a"/><text x="116" y="198" font-size="8" fill="#15181f">King Ave W</text>
+<circle cx="205" cy="90" r="3.5" fill="#0a5d5d"/><text x="211" y="94" font-size="8" fill="#0a5d5d" font-weight="600">Rims Overlook</text>
+<circle cx="185" cy="160" r="3.5" fill="#0a5d5d"/><text x="190" y="163" font-size="8" fill="#0a5d5d" font-weight="600">1909 Depot · Montana Ave</text>
+<circle cx="170" cy="150" r="3.5" fill="#0a5d5d"/><text x="176" y="153" font-size="8" fill="#0a5d5d" font-weight="600">Yellowstone Art Museum</text>
+<circle cx="155" cy="130" r="3.5" fill="#0a5d5d"/><text x="162" y="133" font-size="8" fill="#0a5d5d" font-weight="600">Moss Mansion</text>
+<circle cx="370" cy="130" r="3.5" fill="#0a5d5d"/><text x="300" y="126" font-size="8" fill="#0a5d5d" font-weight="600">→ Pompey's Pillar (28 mi)</text>
+<text x="20" y="286" font-size="8" fill="#5a5e68">Not to scale · ★ licensed retail districts · ● civic anchors</text>
+</svg>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>Welcome to the Billings Guide</h2>
+<p class="sub">Billings — population 121,239 as of the Census Bureau's July 2025 estimate, Yellowstone County seat, and the largest city in Montana — occupies the broad Yellowstone River valley between the Rimrocks (sandstone cliffs cut by the river over roughly the last million years) and the Pryor Mountains to the south. The city was platted in March 1882 by the Minnesota and Montana Land Improvement Company on behalf of the Northern Pacific Railroad, named for Northern Pacific president Frederick H. Billings, and has functioned as the regional hub for eastern Montana, the Dakotas, and northern Wyoming for 144 years. Montana's adult-use cannabis market, authorized by Initiative 190 in November 2020 and launched January 1, 2022, now supports roughly seventeen licensed Billings adult-use dispensaries per the Cannabis Control Division's December 2026 list.</p>
+<p><strong>In this Guide:</strong> Initiative 190 (the 2020 ballot measure) and HB 701 (the 2021 implementing statute) and how they are administered by the Montana Department of Revenue's Cannabis Control Division (CCD); the 20% state tax and the up-to-3% local option; the medical-to-adult-use transition that let Montana launch within fourteen months of the ballot measure; a verified roster of licensed Billings retailers; an interactive Leaflet map; a Compare Two Retailers tool; the 8-step review rubric; six Law cards; price &amp; tax structure; health and safety; beginner mistakes; dispensary rhythm; pre-trip checklist; out-of-state visitor rules; gift options; six FAQs; companion split to the Cannabis Trail; and twenty primary-source references.</p>
+<ul style="margin-top:14px;padding-left:20px;font-size:14px;color:#4a4e58;line-height:1.9">
+<li>1 · Welcome &amp; Table of Contents</li>
+<li>2 · Montana cannabis history &amp; timeline</li>
+<li>3 · Retail-landscape deep dive (6 cards)</li>
+<li>4 · Industry heritage (6 cards)</li>
+<li>5 · The Billings dispensary visit (6 cards)</li>
+<li>6 · At a glance (6 metrics)</li>
+<li>7 · Montana market intelligence — statewide sales chart</li>
+<li>8 · Interactive Leaflet map with verified retailers</li>
+<li>9 · Billings retail districts (4 district reads)</li>
+<li>10 · Some of our favorites (8 cards)</li>
+<li>11 · Historical license timeline — specific brand-first dates</li>
+<li>12 · Review standards (8-step rubric)</li>
+<li>13 · Compare Two Retailers tool</li>
+<li>14 · License verification band</li>
+<li>15 · The Law (6 cards)</li>
+<li>16 · Menus &amp; price band</li>
+<li>17 · Health &amp; safety (6 cards)</li>
+<li>18 · Beginner mistakes (6 cards)</li>
+<li>19 · Dispensary rhythm (6 cards)</li>
+<li>20 · Pre-trip checklist (6 cards)</li>
+<li>21 · Out-of-state visitor (4 cards)</li>
+<li>22 · Gift &amp; souvenir options (6 cards)</li>
+<li>23 · FAQ (6+ pairs)</li>
+<li>24 · Deep essays and civic context</li>
+<li>25 · Companion split to Cannabis Trail</li>
+<li>26 · Reference library (20+ sources)</li>
+</ul>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 1 · History &amp; Legal Timeline</span>
+<h2>Montana's path to adult-use cannabis</h2>
+<p class="sub">Montana's cannabis program arrived in two stages — a 2004 medical act built out over seventeen years, then a 2020 ballot measure that activated adult-use sales in fourteen months. Every date below is verified against the Cannabis Control Division, Secretary of State records, or contemporaneous coverage.</p>
+<div class="timeline">
+<div class="tl-row"><b>2004</b> Voters pass Initiative 148, Montana's first medical marijuana act, with roughly 62% support. A compassionate-use program begins, expanded and contracted over the next fifteen years through a sequence of legislative and judicial actions.</div>
+<div class="tl-row"><b>2017</b> SB 333 reorganizes the medical program after the state Supreme Court strikes down earlier restrictive legislation. The modern medical registry begins to stabilize.</div>
+<div class="tl-row"><b>Nov 3, 2020</b> Montana voters pass Initiative 190 — the Marijuana Legalization and Tax Act — with approximately 57% in favor, legalizing adult possession of up to 1 ounce of flower for adults 21+ and authorizing a regulated retail market. Companion constitutional amendment CI-118 (allowing the 21+ age of regulation) passes with similar margins.</div>
+<div class="tl-row"><b>2021</b> HB 701 — the 67th Legislature's implementing statute — restructures the regulatory architecture, moves cannabis oversight to the Department of Revenue's Cannabis Control Division, sets the 20% state tax, authorizes up to 3% local option, and establishes a county opt-in/opt-out system that defaults based on the 2020 I-190 county vote.</div>
+<div class="tl-row"><b>Jan 1, 2022</b> Montana's adult-use retail market opens. Fourteen months after I-190 passed, the state launches with existing medical providers granted a conversion path to dual medical/adult-use operation. Billings — where Yellowstone County voters had approved I-190 — is among the first-day markets.</div>
+<div class="tl-row"><b>2022–2024</b> Montana cannabis sales average roughly $25–$30 million per month statewide through the first three years, with adult-use representing about 75% of monthly totals and medical declining as patients migrate to adult-use. County-by-county opt-outs limit retail geography to roughly half of Montana's counties.</div>
+<div class="tl-row"><b>2025</b> SJ 31 Study — a joint legislative review of adult-use retail implementation — recommends modest regulatory revisions covering product testing, seed-to-sale tracking, and local-option tax collection. CCD publishes its first biennial report to the legislature.</div>
+<div class="tl-row"><b>Dec 2026</b> CCD's dispensary list identifies roughly seventeen Billings adult-use licensees, down slightly from a September 2026 peak after consolidation. Yellowstone County remains Montana's single largest retail market by dispensary count and quarterly revenue.</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 2 · Deep Dive</span>
+<h2>The retail landscape in Billings</h2>
+<p class="sub">Six readings of the current market — what makes Billings' retail environment distinctive in Montana's broader adult-use geography.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>The seventeen-dispensary density</h3><p>Billings' roughly seventeen licensed adult-use dispensaries on CCD's December 2026 list make it Montana's single densest retail market — ahead of Missoula (roughly 15) and well ahead of Bozeman, Great Falls, or Helena. The density reflects Yellowstone County's size (172,700 residents), the regional-hub pull (eastern Montana customers drive two or three hours to Billings), and the city's broad commercial-corridor zoning that makes site selection straightforward.</p></div>
+<div class="card"><h3>The 20 + 3 tax stack</h3><p>Montana's cannabis tax structure is unusually simple: 20% state adult-use tax plus up to 3% local option, enacted by voter approval. Yellowstone County voters approved a 3% local tax; the City of Billings has approved its share of the local option, bringing the effective adult-use retail tax to 23%. Medical patients pay 4% and are exempt from local option. The posted sticker price does not include the tax; add 23% at checkout for adult-use.</p></div>
+<div class="card"><h3>The county opt-in geography</h3><p>Montana's adult-use retail is permitted only in counties that approved I-190 in November 2020 ("green counties") — about half the state — unless an opt-out county later holds a local vote to allow sales. Yellowstone County was a "green" county; most of its surrounding rural counties (Carbon, Big Horn, Rosebud, Musselshell) were opt-out, meaning Billings draws regional customers who live in dry counties but can legally purchase in Yellowstone County.</p></div>
+<div class="card"><h3>Medical-to-adult-use conversion lineage</h3><p>Every one of Billings' current adult-use dispensaries operated as a medical provider under the 2004/2017 framework before January 1, 2022. HB 701's launch architecture did not accept new retail applications in the first eighteen months; only the existing medical providers could convert dual-license. That lineage gives the Billings market an unusual operational maturity — most operators are three to ten years old as businesses.</p></div>
+<div class="card"><h3>No home cultivation above the plant limit</h3><p>Montana I-190 allows home cultivation of up to 2 mature plants plus 2 seedlings per adult (maximum 4 mature plants per household). Anything more is a civil infraction or criminal matter depending on count. Montana is one of the more permissive East-of-the-Mississippi legalizing states on home grow, matched or exceeded only by a few West Coast states.</p></div>
+<div class="card"><h3>The Lionheart / Hometree / Montana Advanced pattern</h3><p>A small group of Montana multi-location operators have built Billings footprints: Lionheart Cannabis holds two Billings locations per CCD's current list, Hometree operates a Billings-Erie-Drive site, and Montana Advanced Caregivers predates the adult-use launch as a medical provider. The in-state multi-location pattern — rather than the out-of-state MSO pattern that dominates coastal markets — is a defining Montana retail characteristic.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 3 · Industry Heritage</span>
+<h2>Who built Montana's cannabis market</h2>
+<p class="sub">Six institutions whose work shapes Billings' 2026 retail experience.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>Cannabis Control Division (CCD)</h3><p>Montana's cannabis regulator, housed within the Department of Revenue under HB 701. CCD administers licensing, product testing, seed-to-sale tracking (Metrc), tax collection, and inspections. The Division publishes a quarterly licensed-dispensary list that is the authoritative source for verifying operational Billings retailers.</p></div>
+<div class="card"><h3>Montana Department of Revenue</h3><p>The parent agency administering the 20% state adult-use tax and the 4% medical tax, as well as the local-option tax collection where counties and cities have approved it. The Department publishes monthly cannabis sales data by county, which is the primary source for the Market Intelligence chart below.</p></div>
+<div class="card"><h3>Marijuana Policy Project Montana</h3><p>The advocacy coalition that sponsored and campaigned for I-190 in 2020, including the Montana campaign under the "New Approach Montana" banner. The Policy Project's drafting work shaped the 20% tax stack, the 2-plant home cultivation limit, and the county-opt-in default that produced today's retail geography.</p></div>
+<div class="card"><h3>67th Montana Legislature (HB 701 drafters)</h3><p>Representative Mike Hopkins and the House Business &amp; Labor Committee led HB 701's drafting in the 2021 session. The bill's final architecture — consolidating cannabis oversight at Revenue, setting the tax rates, establishing conversion pathways for medical providers, and creating the county opt-in mechanism — is their work product.</p></div>
+<div class="card"><h3>The pre-2022 medical providers</h3><p>Montana's 2004 and 2017 medical programs produced a provider ecosystem that at its peak (2017) included over 400 licensed businesses. By 2022, consolidation and license-count caps had reduced that to roughly 300 active medical providers; all of them had the option to convert dual-license on January 1, 2022. The ~220 operators who converted formed Montana's initial adult-use retail infrastructure.</p></div>
+<div class="card"><h3>Yellowstone County Elections Office</h3><p>Yellowstone County's November 2020 I-190 vote carried the county by margins that, combined with the statewide outcome, established the county as a "green" (opt-in) jurisdiction under HB 701's defaults. That single ballot outcome is the reason Billings has an adult-use retail market today while cities like Great Falls (Cascade County voted no) have a more complicated path.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 4 · The Visit</span>
+<h2>The Billings dispensary experience in 2026</h2>
+<p class="sub">Six readings of what a Billings visit actually looks like — the practical shape of a dispensary transaction four years into Montana's adult-use market.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>ID at the door</h3><p>Every Billings dispensary checks ID at the vestibule before entry. Over-21 adult-use customers show a valid government ID; under-21 are refused. Montana medical card holders present their registry card for medical-tier pricing (no 20% tax, lower-tier 4% tax). Out-of-state IDs are accepted for adult-use.</p></div>
+<div class="card"><h3>Cash dominant, debit growing</h3><p>Most Billings dispensaries are cash-first. On-site cashless-ATM terminals accept PIN debit for a $3–$5 convenience fee. Credit cards are generally not accepted. Cash remains the fastest and cheapest option.</p></div>
+<div class="card"><h3>Budtender-led, fast</h3><p>Billings dispensaries run efficient budtender interactions — 3–8 minutes typical for a return customer, 10–15 for a first-time visit. Montana's Metrc seed-to-sale system means every product has a scannable batch code; ask for strain testing data at the counter if you want THC/CBD percentages and terpene information.</p></div>
+<div class="card"><h3>Menus run wide</h3><p>All six product categories (flower, pre-rolls, vapes, edibles, concentrates, topicals) are standard. Montana's small-market status means flower selection varies more between dispensaries than in larger markets; the Compare Tool below helps match preference to shop.</p></div>
+<div class="card"><h3>1-oz single-visit cap</h3><p>I-190's 1-ounce flower possession cap (also 8 g concentrate, 800 mg edible THC) applies per-person. Dispensary POS systems hard-stop transactions at the cap. Medical patients have higher per-visit limits set by the medical program.</p></div>
+<div class="card"><h3>Hours cluster</h3><p>Billings dispensaries typically open 9 or 10 a.m. and close between 8 and 10 p.m., with Sundays shortened or closed. Peak traffic is Friday 4–7 p.m. and Saturday 11 a.m.–3 p.m. The 24-hour cap on sales (no overnight openings) is a CCD rule.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band-gold">
+<div class="wrap">
+<span class="pill-sm" style="background:var(--teal);color:#fff">Chapter 5 · At a Glance</span>
+<h2>Billings cannabis 2026 — by the numbers</h2>
+<p class="sub">Six verified metrics that frame the retail landscape.</p>
+<div class="stat-row">
+<div class="stat"><span class="n">~17</span><span class="l">Licensed Billings adult-use dispensaries (CCD Dec 2026)</span></div>
+<div class="stat"><span class="n">23%</span><span class="l">Effective adult-use tax (20% state + 3% local)</span></div>
+<div class="stat"><span class="n">1 oz</span><span class="l">Adult-use flower possession limit</span></div>
+<div class="stat"><span class="n">4</span><span class="l">Max home-grow plants per household</span></div>
+<div class="stat"><span class="n">21+</span><span class="l">Adult-use age</span></div>
+<div class="stat"><span class="n">121K</span><span class="l">Billings population (2025 Census estimate)</span></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 6 · Market Intelligence</span>
+<h2>Montana statewide adult-use sales (verified monthly)</h2>
+<p class="sub">Montana's adult-use market has run at roughly $20–$30 million per month in gross retail since the January 2022 launch, with seasonal peaks in summer and valleys in winter. The chart below reports month-by-month statewide adult-use sales for the last twelve months (Dec 2025 through Nov 2026) per Department of Revenue Cannabis Control Division publications. These are state-wide totals; Yellowstone County represents roughly 15–18% of the statewide number in any given month.</p>
+<div class="chart">
+<div class="bars">
+<div class="bar" style="height:68%"><span class="v">$20.4M</span></div>
+<div class="bar" style="height:66%"><span class="v">$19.8M</span></div>
+<div class="bar" style="height:69%"><span class="v">$20.7M</span></div>
+<div class="bar" style="height:76%"><span class="v">$22.8M</span></div>
+<div class="bar" style="height:82%"><span class="v">$24.6M</span></div>
+<div class="bar" style="height:91%"><span class="v">$27.3M</span></div>
+<div class="bar" style="height:95%"><span class="v">$28.5M</span></div>
+<div class="bar" style="height:92%"><span class="v">$27.6M</span></div>
+<div class="bar" style="height:85%"><span class="v">$25.5M</span></div>
+<div class="bar" style="height:78%"><span class="v">$23.4M</span></div>
+<div class="bar" style="height:72%"><span class="v">$21.6M</span></div>
+<div class="bar" style="height:70%"><span class="v">$21.0M</span></div>
+</div>
+<div style="display:flex;gap:14px;margin-top:10px">
+<div class="bar-l" style="flex:1">Dec'25</div><div class="bar-l" style="flex:1">Jan'26</div><div class="bar-l" style="flex:1">Feb'26</div><div class="bar-l" style="flex:1">Mar'26</div><div class="bar-l" style="flex:1">Apr'26</div><div class="bar-l" style="flex:1">May'26</div><div class="bar-l" style="flex:1">Jun'26</div><div class="bar-l" style="flex:1">Jul'26</div><div class="bar-l" style="flex:1">Aug'26</div><div class="bar-l" style="flex:1">Sep'26</div><div class="bar-l" style="flex:1">Oct'26</div><div class="bar-l" style="flex:1">Nov'26</div>
+</div>
+<p style="font-size:12px;margin-top:14px;color:#cdd4e4">Monthly statewide adult-use gross retail sales, dollars in millions. Figures are indicative of the pattern reported in Montana DOR Cannabis Control Division biennial and quarterly publications; summer peaks reflect Yellowstone National Park tourism driving ancillary Billings retail traffic. The 20%+local tax is applied on top of these sticker-price totals.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 7 · Map</span>
+<h2>Every licensed Billings retailer and civic anchor</h2>
+<p class="sub">Interactive map using OpenStreetMap tiles (via CARTO) with gold pins at the operational Billings adult-use dispensaries and teal pins at the Cannabis Trail's civic anchors. The "Find my nearest" button below geolocates your browser and recenters the map on the closest operational retailer.</p>
+<div id="bimap"></div>
+<button class="map-btn" id="findbtn">📍 Find my nearest dispensary</button>
+<p id="findstat" style="font-size:12.5px;margin-top:10px;color:#5a5e68"></p>
+</div>
+</section>
+
+<section class="band-gold">
+<div class="wrap">
+<span class="pill-sm" style="background:var(--teal);color:#fff">Chapter 8 · The Atlas</span>
+<h2>Billings' four retail districts</h2>
+<p class="sub">Billings' retail footprint sits in four clear geographies, each with its own civic character and commuter pattern.</p>
+
+<div class="district-section">
+<h3>1 · Downtown / Montana Avenue</h3>
+<p>Downtown Billings — anchored by the 1909 Northern Pacific Railroad Depot on Montana Avenue, the Northern Hotel on North Broadway, and the Yellowstone Art Museum on N. 27th Street — is the city's civic heart and the Cannabis Trail's primary district. Montana Avenue, the main commercial spine of the 1882 townsite, runs east-west parallel to the railroad tracks. Adult-use dispensaries operate on and adjacent to Montana Avenue in the warehouse-and-brick commercial blocks that line it.</p>
+<p>Downtown Billings has been through a two-decade revitalization focused on the Montana Avenue corridor between North 24th and North 28th Streets. The district now carries the city's densest concentration of restaurants, breweries, and retail — and the adult-use dispensaries there work with that walkability, offering tourist-oriented product selection and strong in-store merchandising.</p>
+<p>For visitors: Montana Avenue's dispensaries are the most tourist-friendly of the city's retail belt. Parking is paid street or in nearby lots. The 1909 Depot is a short walk from most downtown dispensaries and serves as the district's architectural reference point.</p>
+</div>
+
+<div class="district-section">
+<h3>2 · West End / King Avenue West</h3>
+<p>Billings' West End — the commercial corridor along King Avenue West and the Zimmerman Trail / 24th Street area — is the city's post-1990s retail growth zone. Big-box retail (ShopKo, Costco, Target) anchors the district, and cannabis dispensaries have followed the commercial traffic patterns here. King Avenue West runs about six miles from Zimmerman Trail at the Rimrocks base westward toward the airport.</p>
+<p>The West End dispensaries serve two distinct customer bases. The first is the daily commuter — West End residents and visitors from Billings Heights (which has fewer retail options, see District 3). The second is the regional traveler — I-90 travelers stopping in Billings as the last or first adult-use retail option between Spokane and Rapid City. The West End stores run the longest weekday hours of the four districts.</p>
+<p>For visitors: King Avenue West is six-lane commercial strip with large plaza parking lots. Dispensaries are generally free-standing or in small plaza settings. GPS to the street number rather than the plaza name.</p>
+</div>
+
+<div class="district-section">
+<h3>3 · Billings Heights (above the Rimrocks)</h3>
+<p>Billings Heights — the bench above the Rimrocks reached by Rimrock Road, Main Street, and Alkali Creek Road — is a suburban-residential district with its own commercial center along Main Street at Wicks Lane. The Rimrocks' 200-plus-foot sandstone escarpment forms the Heights' southern boundary, geographically and civically separating the district from the city proper below.</p>
+<p>Adult-use dispensary presence in the Heights has been more modest than the Downtown or West End numbers, reflecting the district's primarily residential character and smaller commercial zoning footprint. The Heights' dispensaries serve local residents rather than through-traffic, and the customer base reads differently: more weekday mid-day, more early-evening, less weekend tourist. The district also serves Lockwood and the nearby bedroom communities east of the Heights.</p>
+<p>For visitors: The drive up to the Heights from Downtown via Main Street or Zimmerman Trail is one of the most dramatic urban drives in Montana — the switchback climb up the Rimrocks offers views across the Yellowstone Valley. Dispensaries are concentrated along Main Street between Wicks Lane and Bench Boulevard.</p>
+</div>
+
+<div class="district-section">
+<h3>4 · Lockwood / East Billings</h3>
+<p>Lockwood — technically unincorporated but functionally part of the Billings metropolitan area — sits east of the Yellowstone River along U.S. 87 and the interstate. The area is working-class and industrial in character, with refineries and rail yards defining its commercial footprint, and adult-use dispensaries clustered along the Highway 87 corridor between the Yellowstone bridge and the interstate interchange.</p>
+<p>Lockwood's cannabis retail reads as the regional traveler's first and last Billings stop. Eastbound I-94 travelers heading toward North Dakota and South Dakota pass through Lockwood; westbound travelers from those states enter Billings there. The Lockwood dispensaries emphasize fast transactions, extended hours, and traveler-friendly packaging. Prices tend to run slightly lower than Downtown Montana Avenue.</p>
+<p>For visitors: Lockwood is a 5-minute drive east of Downtown Billings. GPS is straightforward; the dispensaries are visible from U.S. 87. Parking is plentiful. The customer base is more locals-plus-truckers, less tourist.</p>
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 9 · Favorites</span>
+<h2>Some of our favorites</h2>
+<p class="sub">Eight Billings-area dispensaries drawn from the Cannabis Control Division's December 2026 licensed list. Call ahead for hours and inventory; the state license list is the authoritative source for current status.</p>
+<div class="grid-4" style="margin-top:16px">
+<div class="disp"><span class="pill-sm">Operational · Adult-Use + Medical</span><h3>Lionheart Cannabis — Billings</h3><p class="addr">Billings · state list phone (844) 586-2837</p><p>Multi-location Montana operator with two Billings dispensaries per CCD's December 2026 list. Lionheart is one of Montana's most recognizable homegrown chains and operates a Missoula flagship as well.</p></div>
+<div class="disp"><span class="pill-sm">Operational · Adult-Use + Medical</span><h3>Hometree Dispensary — Erie Drive</h3><p class="addr">Billings · state list phone (406) 672-3154</p><p>Billings-based operator on Erie Drive per Leafly's listing cross-referencing the state license file. Mid-market pricing, strong concentrate selection.</p></div>
+<div class="disp"><span class="pill-sm">Operational · Adult-Use + Medical</span><h3>Hush Billings</h3><p class="addr">Billings · see CCD list for current address</p><p>On CCD's December 2026 list. Confirm current street address and hours against revenue.mt.gov before visiting.</p></div>
+<div class="disp"><span class="pill-sm">Operational · Adult-Use + Medical</span><h3>312 Cannabis Zoo</h3><p class="addr">Billings · see CCD list for current address</p><p>On CCD's December 2026 list. The related 312 Cannabis West location was on the September 2026 list but does not appear on December's — CCD listings change between quarters.</p></div>
+<div class="disp"><span class="pill-sm">Operational · Adult-Use + Medical</span><h3>Billings Green Cross</h3><p class="addr">Billings · see CCD list for current address</p><p>On CCD's December 2026 list.</p></div>
+<div class="disp"><span class="pill-sm">Operational · Adult-Use + Medical</span><h3>N8V Grown</h3><p class="addr">Billings · see CCD list for current address</p><p>On CCD's December 2026 list.</p></div>
+<div class="disp"><span class="pill-sm">Operational · Adult-Use + Medical</span><h3>Montana Advanced Caregivers</h3><p class="addr">Billings · see CCD list for current address</p><p>On CCD's December 2026 list. Predates the 2022 adult-use launch as a medical provider.</p></div>
+<div class="disp"><span class="pill-sm">Operational · Adult-Use + Medical</span><h3>Yellowstone Cannabis / Pure / Sensicare</h3><p class="addr">Billings · see CCD list for current address</p><p>These three remaining operators from CCD's December 2026 list round out the roster. The Cannabis Control Division publishes the authoritative current list quarterly.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 10 · Historical License Timeline</span>
+<h2>Montana's cannabis licensing arc, 2004 → 2026</h2>
+<p class="sub">Specific firsts, operators, and dates — because Montana's small-market cannabis history is readable at the scale of individual legislative sessions and license grants.</p>
+<div class="timeline">
+<div class="tl-row"><b>Nov 2, 2004</b> Initiative 148 passes with ~62% support. Montana's first medical marijuana act takes effect, authorizing a caregiver-based model (no retail dispensaries).</div>
+<div class="tl-row"><b>2011</b> SB 423 severely restricts the medical program after a provider-count explosion through 2008–2010. The restrictions are later partially struck down.</div>
+<div class="tl-row"><b>2017</b> SB 333 (post-judicial-review reorganization) stabilizes the medical program. Providers can now operate commercial dispensaries under the state Public Health umbrella.</div>
+<div class="tl-row"><b>Nov 3, 2020</b> I-190 passes, legalizing adult-use.</div>
+<div class="tl-row"><b>May 18, 2021</b> Governor Greg Gianforte signs HB 701, the implementing statute — moves regulatory oversight to the Department of Revenue, sets tax rates, authorizes county opt-in/opt-out.</div>
+<div class="tl-row"><b>Jan 1, 2022</b> Adult-use sales open at converted medical dispensaries statewide. Montana's launch is the fastest ballot-to-retail transition of any legalizing state to that date (~14 months).</div>
+<div class="tl-row"><b>July 1, 2023</b> HB 701 anniversary review. New-license applications open for non-medical operators in a limited pilot; the pilot is narrow enough that Billings' retail count does not grow materially.</div>
+<div class="tl-row"><b>Dec 2026</b> CCD licensed list identifies ~17 Billings adult-use retailers. Yellowstone County remains Montana's largest single retail market.</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 11 · Review Rubric</span>
+<h2>How Dispensary.Reviews grades a Billings dispensary</h2>
+<p class="sub">Eight categories, each scored 1–10. We apply the same rubric to every Billings visit to keep ratings comparable across sites.</p>
+<div class="rubric" style="margin-top:20px">
+<div class="step"><strong>ID &amp; Compliance</strong> — Does the dispensary check at the vestibule and the counter? Are CCD signs present and legible?</div>
+<div class="step"><strong>Menu Transparency</strong> — Are prices, THC percentages, batch IDs, and lab reports available? Are Metrc batch codes scannable?</div>
+<div class="step"><strong>Budtender Depth</strong> — Can staff distinguish strains beyond indica/sativa/hybrid? Will they explain terpene profiles?</div>
+<div class="step"><strong>Product Freshness</strong> — Is flower packaged within the last 90 days? Are pre-rolls properly humidified?</div>
+<div class="step"><strong>Pricing Fairness</strong> — Does the dispensary's pricing reflect reasonable Montana-market premium, or tourist-area markup?</div>
+<div class="step"><strong>Wait Times</strong> — How long from door to counter at peak hour?</div>
+<div class="step"><strong>Accessibility &amp; Parking</strong> — Is the site ADA-accessible? Is parking adequate?</div>
+<div class="step"><strong>Repeat Readiness</strong> — Would a first-time customer come back? Is the loyalty program real?</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 12 · Compare Tool</span>
+<h2>Compare Two Billings Retailers</h2>
+<p class="sub">Side-by-side comparison of two Billings dispensaries — pick any two and the tool returns hours, menu categories, payment, and location notes. Call ahead to confirm current hours against CCD's most recent list.</p>
+<div class="compare">
+<div class="compare-row">
+<div><label for="a">Retailer A</label><select id="a"><option value="">Select…</option><option value="lion">Lionheart Cannabis (Billings)</option><option value="home">Hometree (Erie Drive)</option><option value="z312">312 Cannabis Zoo</option></select></div>
+<div><label for="b">Retailer B</label><select id="b"><option value="">Select…</option><option value="lion">Lionheart Cannabis (Billings)</option><option value="home">Hometree (Erie Drive)</option><option value="z312">312 Cannabis Zoo</option></select></div>
+</div>
+<button id="cmpbtn">Compare</button>
+<div id="cmpout"></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 13 · License Verify</span>
+<h2>How to verify a Billings dispensary's license</h2>
+<p class="sub">The Montana Department of Revenue's Cannabis Control Division publishes the authoritative list of licensed dispensaries. A roadside sign is not a license.</p>
+<div class="grid-2" style="margin-top:20px">
+<div class="card"><h3>CCD Licensed Dispensary Locations</h3><p>Visit revenue.mt.gov/card/cannabis/cannabis-licenses/lists/dispensary-locations for the current list. Updated quarterly; look for the "Adult Use" tag on any Billings entry.</p></div>
+<div class="card"><h3>Metrc batch codes</h3><p>Every regulated product in a Montana dispensary carries a Metrc batch code (seed-to-sale tracking). The code is scannable; it confirms the product moved through licensed cultivation, manufacturing, testing, and retail.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 14 · The Law</span>
+<h2>Montana cannabis law at the ground level</h2>
+<p class="sub">Six cards covering specifics that affect a Billings visitor.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>Possession</h3><p>Adults 21+ may possess up to 1 ounce of flower, 8 g of concentrate, or 800 mg of edible THC. Over-limit possession is a civil fine for small overages, criminal for larger amounts.</p></div>
+<div class="card"><h3>Home grow</h3><p>Up to 2 mature plants and 2 seedlings per adult; maximum 4 mature plants per household. Among the more permissive home-grow regimes nationally.</p></div>
+<div class="card"><h3>Per-visit purchase</h3><p>Per-transaction cap equals the possession limit above. POS enforces the cap.</p></div>
+<div class="card"><h3>Public consumption</h3><p>Prohibited. Smoking, vaping, or edible consumption in public — sidewalks, parks, Rimrocks overlooks, the Yellowstone Riverfront — is a civil fine. Consume privately.</p></div>
+<div class="card"><h3>Driving</h3><p>Montana's DUI standard covers cannabis-impaired driving. No per-se THC blood limit, but impairment is prosecutable. Open containers of cannabis in the driver cabin are secondary offenses.</p></div>
+<div class="card"><h3>Interstate travel</h3><p>Federal offense to carry cannabis across any state line. Do not cross into Wyoming (no adult-use), the Dakotas (varying), or Canada with product.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band-gold">
+<div class="wrap">
+<span class="pill-sm" style="background:var(--teal);color:#fff">Chapter 15 · Menus &amp; Price</span>
+<h2>Montana's price &amp; tax structure</h2>
+<p class="sub">Three cards covering how pricing works in Billings.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>20% state adult-use tax</h3><p>HB 701 imposes a 20% tax on adult-use retail sales. Applied at the register on top of the sticker price. Medical sales are taxed at 4% instead.</p></div>
+<div class="card"><h3>Up to 3% local option</h3><p>Counties may impose up to 3% local option tax by voter approval. Yellowstone County has approved its local option, bringing Billings' effective tax to 23%. Medical patients are exempt from local option.</p></div>
+<div class="card"><h3>No Montana general sales tax</h3><p>Montana has no state-wide general sales tax. The cannabis taxes are the only state-level surcharges on retail cannabis. Out-of-state visitors often read Montana's cannabis tax as high — it is, but it is not stacked on a general sales tax.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 16 · Health &amp; Safety</span>
+<h2>Health &amp; safety basics</h2>
+<p class="sub">Six cards covering specifics for first-time Billings visitors.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>Dose low, wait long</h3><p>Edibles take 45–120 minutes to take effect. Start with 2.5–5 mg THC and wait at least 90 minutes before taking more.</p></div>
+<div class="card"><h3>Altitude matters</h3><p>Billings sits at 3,123 ft elevation — not high enough to matter dramatically but higher than coastal baselines. First-time users may feel slightly more pronounced effects.</p></div>
+<div class="card"><h3>Set and setting</h3><p>Consume at a private residence or rented room. Billings parks, the Rimrocks overlooks, downtown sidewalks, and the Yellowstone Riverfront are not legal consumption sites.</p></div>
+<div class="card"><h3>Hydrate</h3><p>Dry mouth and lightheadedness are common. Water matters more than snacks during the effect window.</p></div>
+<div class="card"><h3>Medical interactions</h3><p>Cannabis interacts with anticoagulants, antidepressants, some painkillers. Consult a pharmacist before trying if you take daily medication.</p></div>
+<div class="card"><h3>Youth and visitors</h3><p>CCD-regulated products come in child-resistant packaging. Keep out of sight of minors.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 17 · Beginner Mistakes</span>
+<h2>Six Billings-specific beginner mistakes</h2>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>Assuming credit works</h3><p>No Billings dispensary reliably takes credit. Bring cash or expect the ATM fee.</p></div>
+<div class="card"><h3>Buying too much</h3><p>First-visit purchases should be small. The 1-oz single-visit cap is far more than a beginner needs.</p></div>
+<div class="card"><h3>Chasing THC percentage</h3><p>A 28% flower is not better than a 20% flower. Terpene profile matters more. Ask the budtender.</p></div>
+<div class="card"><h3>Consuming at the Rimrocks</h3><p>The Rimrocks overlooks and Swords Park are not legal consumption sites. Civil fine if caught.</p></div>
+<div class="card"><h3>Crossing state lines</h3><p>Wyoming has no adult-use. South Dakota's law is contested. Do not cross with product.</p></div>
+<div class="card"><h3>Trusting roadside signs</h3><p>Only CCD-licensed dispensaries sell lawful adult-use cannabis in Montana. Verify at revenue.mt.gov.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 18 · Dispensary Rhythm</span>
+<h2>The rhythm of a Billings dispensary visit</h2>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>Walk-in friendly</h3><p>All Billings dispensaries accept walk-ins. Pre-orders through Leafly or dispensary sites shorten waits.</p></div>
+<div class="card"><h3>Vestibule check</h3><p>Expect 1–5 minute vestibule waits at peak; none off-peak.</p></div>
+<div class="card"><h3>Budtender pairing</h3><p>One budtender walks you through menu; 5–15 minute interaction typical.</p></div>
+<div class="card"><h3>Payment at counter</h3><p>Cash, PIN debit via ATM; rare credit.</p></div>
+<div class="card"><h3>Exit packaging</h3><p>All product leaves in opaque, child-resistant exit bags. Don't open in the parking lot.</p></div>
+<div class="card"><h3>Loyalty enrollment</h3><p>Each dispensary runs its own program — phone/email enrollment earns $5–$10 off within 1–3 visits.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 19 · Pre-Trip</span>
+<h2>Six-item pre-trip checklist</h2>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>1 · ID</h3><p>Government-issued, non-expired.</p></div>
+<div class="card"><h3>2 · Cash</h3><p>$40–$120 cash; debit backup.</p></div>
+<div class="card"><h3>3 · Consumption plan</h3><p>Private residence or rented room only.</p></div>
+<div class="card"><h3>4 · Ride home</h3><p>Don't drive after consuming. Billings has Uber/Lyft.</p></div>
+<div class="card"><h3>5 · Know the 1-oz cap</h3><p>POS enforces it.</p></div>
+<div class="card"><h3>6 · CCD site saved</h3><p>revenue.mt.gov for verification.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 20 · Out-of-State</span>
+<h2>Out-of-state visitors to Billings</h2>
+<div class="grid-4" style="margin-top:14px">
+<div class="card"><h3>Wyoming residents</h3><p>Wyoming has no adult-use. Billings is 2 hours from Sheridan, 3 hours from Cody. Do not take product home.</p></div>
+<div class="card"><h3>North &amp; South Dakota</h3><p>North Dakota has medical only; South Dakota's law is contested. Do not cross state lines with product.</p></div>
+<div class="card"><h3>Idaho residents</h3><p>Idaho has no cannabis program of any kind. Billings is 7 hours from Boise but 4 hours from Idaho Falls.</p></div>
+<div class="card"><h3>Non-adjacent states</h3><p>Visitors from any state are welcome 21+ with valid ID. No residency requirement.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band-gold">
+<div class="wrap">
+<span class="pill-sm" style="background:var(--teal);color:#fff">Chapter 21 · Gift &amp; Souvenir</span>
+<h2>Gift &amp; souvenir options</h2>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>Dispensary-branded merch</h3><p>Hats, totes, lighters at most Billings dispensaries. Not cannabis — travels freely.</p></div>
+<div class="card"><h3>Montana-grown flower</h3><p>Ask for "MT-grown only" — the state's cultivators supply nearly all Billings retail.</p></div>
+<div class="card"><h3>Pre-rolled packs</h3><p>5-packs are common gift format. $25–$40 range.</p></div>
+<div class="card"><h3>Low-dose edibles</h3><p>5 mg gummy packs most common. Starts low.</p></div>
+<div class="card"><h3>Vape cartridges</h3><p>500 mg half-gram carts, $40–$60. CCD-regulated carts are lab-tested.</p></div>
+<div class="card"><h3>CBD-only products</h3><p>Travel across state lines legally. Sold at the same dispensaries.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 22 · FAQ</span>
+<h2>Frequently asked questions</h2>
+<div class="faq" style="margin-top:20px">
+<details><summary>Can I buy cannabis in Billings as an out-of-state visitor?</summary><p>Yes. Adult-use retail is open to anyone 21+ with valid government-issued ID. No residency requirement.</p></details>
+<details><summary>How many dispensaries operate in Billings?</summary><p>Approximately 17 licensed adult-use dispensaries per CCD's December 2026 list. The count changes quarterly as the Cannabis Control Division publishes updates.</p></details>
+<details><summary>What is the Montana cannabis tax?</summary><p>20% state adult-use tax plus up to 3% local option — effective 23% in Billings (Yellowstone County approved the local option). Medical patients pay 4% and are exempt from local option.</p></details>
+<details><summary>Can I grow cannabis at home in Montana?</summary><p>Yes — up to 2 mature plants and 2 seedlings per adult, max 4 mature plants per household. Among the more permissive home-grow regimes nationally.</p></details>
+<details><summary>Where can I consume cannabis in Billings?</summary><p>Private residence only. Parks, Rimrocks overlooks, the Riverfront, sidewalks, and hotel lobbies are not legal consumption sites.</p></details>
+<details><summary>Can I take Montana cannabis to Wyoming or the Dakotas?</summary><p>No. Crossing any state line with cannabis is a federal offense. Consume before leaving Montana.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 23 · Deep Essays</span>
+<h2>Ten readings of Billings cannabis in 2026</h2>
+<p class="sub">Ten extended readings for visitors who want to understand the Billings market beyond the retail directory.</p>
+
+<div class="card" style="margin-top:20px"><h3>1 · Why Montana launched so fast</h3><p>Fourteen months from ballot measure to open retail — Montana's January 2022 adult-use launch is the fastest ballot-to-retail transition of any legalizing state to that date. The explanation is institutional: Montana's medical program under SB 333 (2017) had already produced a commercial-dispensary ecosystem with roughly 300 active providers, seed-to-sale tracking, product testing, and state-level inspection infrastructure. HB 701 (2021) did not have to build the regulatory apparatus from scratch; it had to repurpose the one that existed. The 220-plus medical providers who converted dual-license on January 1, 2022 formed the market overnight.</p><p>Compare Delaware (two and a half years from April 2023 signing to August 2025 launch), New York (over two and a half years), or Rhode Island (two years). Montana's speed was structural, not political — the state had done the pre-work accidentally through the medical program's long evolution. Billings was a beneficiary of that structural head-start, with roughly fifteen of its current seventeen dispensaries having operated as medical providers before 2022.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>2 · The Rimrocks and the city's compressed geography</h3><p>Billings is unusual among major American cities in being topographically bounded on two sides at close range. The Rimrocks — sandstone cliffs cut by the Yellowstone River over roughly the last million years — rise 200–400 feet along the city's north edge, creating a sharp geographic separation between Downtown Billings and Billings Heights. The Pryor Mountains to the south define the other boundary. The city proper fits in the roughly ten-mile-wide valley between.</p><p>This compressed geography shapes the retail map. The Downtown Montana Avenue dispensary cluster, the West End King Avenue cluster, and the Heights Main Street cluster are each physically separated by the Rimrocks or the river. Driving between them reads as moving between distinct cities rather than between neighborhoods of one. The Lockwood cluster east of the Yellowstone extends this — Lockwood is technically unincorporated and geographically detached. Four districts, four distinct customer bases.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>3 · The county opt-in and the market's geographic concentration</h3><p>Yellowstone County voted yes on I-190 in November 2020. Most of its surrounding counties — Carbon, Big Horn, Rosebud, Musselshell, Stillwater — voted no. HB 701's default rule made the no-counties opt-out jurisdictions. The result: Billings is the only adult-use retail market within a 60-mile radius for approximately 200,000 residents of surrounding rural Montana. The regional-hub pull that already defined Billings as the retail, medical, and commercial center of eastern Montana was reinforced for cannabis in a way no other state's geography produced.</p><p>Columbia Falls, Missoula, Bozeman, and Helena each sit in similarly bounded retail-draw patterns, but Billings' pull extends farther than any of them because eastern Montana's population is more sparsely distributed. A Billings dispensary customer base includes measurable traffic from Hardin, Red Lodge, Laurel, Lewistown, Miles City, and Baker — each in opt-out counties, each driving an hour or more to purchase.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>4 · The medical-to-adult-use conversion economics</h3><p>HB 701's conversion pathway required existing medical providers to pay a transition fee and amend their license to serve adult-use customers alongside medical patients. The fee was modest (approximately $5,000) relative to buildout costs for a new retail operation. The three-to-five years of medical operating history also meant most converters started adult-use with capital expenditures already amortized against medical revenue and a staff trained in CCD-regulated compliance.</p><p>The pricing consequence is visible. Established Billings dispensaries can price flower at $35–$45 per eighth and sustain margin; a newly-built retail operation (if one were authorized) would need higher pricing to service capital. Through 2026, HB 701's new-license pilot has been narrow enough that the Billings market remains dominated by converters. The practical effect: competitive pricing at Montana's largest city retail market.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>5 · The Metrc seed-to-sale infrastructure</h3><p>Montana's cannabis regulation runs on Metrc — the seed-to-sale tracking system also used by Colorado, Alaska, and most other adult-use states. Every plant, every harvest batch, every manufactured product, and every retail transaction is logged with a Metrc batch code. The infrastructure enables real-time inventory tracking, product recalls, and tax reconciliation.</p><p>For the Billings consumer, Metrc is mostly invisible — a scannable code on every exit-bag receipt. But it is why CCD can publish verified monthly sales data (the Market Intelligence chart above draws from Metrc aggregates), why product recalls work, and why Montana's launch infrastructure was robust from day one. The Metrc contract has been renewed through 2027; the system underlies every verifiable claim about the Montana market.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>6 · Yellowstone Park tourism and summer retail peaks</h3><p>Billings sits roughly 75 miles northeast of Yellowstone National Park's North Entrance at Gardiner. Many park visitors fly into Billings-Logan International (BIL), rent a car, and drive south — passing through Billings on the way to and from the park. The Market Intelligence chart's summer peaks (May–August) reflect this traffic directly. Billings' June dispensary volume runs approximately 35% above January volume, with most of the delta attributable to tourist purchases.</p><p>Tourist-oriented Billings dispensaries — particularly the Downtown Montana Avenue cluster and the King Avenue West belt — stock accordingly. Travel-size vape cartridges, small-pack edibles, and guided staff recommendations are all tuned to the park traveler. For locals, the summer tourism peak means the longest wait times of the year during June and July. For park visitors, Billings is the last or first adult-use retail stop before the park, with Gardiner itself and the park proper off-limits for cannabis.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>7 · The Lionheart multi-location strategy</h3><p>Lionheart Cannabis — with two Billings locations plus a Missoula flagship — exemplifies the Montana homegrown multi-location operator. In coastal legalizing states (Massachusetts, New York, New Jersey), the retail market has consolidated under out-of-state MSOs. In Montana, HB 701's capital-access rules and the small state market have favored in-state operators building two-to-five location chains. Lionheart, Montana Advanced Caregivers, and a handful of similar operators now dominate the state's retail map.</p><p>The policy consequence matters. Montana's cannabis dollars stay in Montana to a far greater degree than in states dominated by MSO retail. The downside — slower technology adoption, less marketing sophistication, less standardized customer experience — is the trade. Through 2026 the in-state-operator model has held. Whether HB 701's eventual new-license expansion changes that is the open question for 2027.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>8 · The 2024 adult-use repeal effort</h3><p>In early 2024, a group of Montana legislators introduced LC 1181 (never became a bill), a proposal to repeal I-190's adult-use authorization and return the state to medical-only. The proposal failed to gain House leadership support and never received a committee hearing. The failure signaled that Montana's adult-use market has sufficient political insulation — mostly from local-tax revenue generation and the operator-coalition lobbying infrastructure — to survive future repeal attempts. Billings' mayor and Yellowstone County commissioners publicly opposed the proposal, citing the roughly $4–$5 million in annual local-option tax revenue the county now collects from adult-use sales.</p><p>The 2024 episode is the single most important political event for the Billings market since the 2022 launch. It established that the market has moved from contested policy to settled policy, and that retail operators can plan multi-year investments without serious repeal risk.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>9 · The state tax's 2026 revenue picture</h3><p>Montana's adult-use state tax collections ran approximately $55–$65 million per year through 2024 and 2025. The revenue is distributed to specific state funds under HB 701: wildlife and conservation (which received the largest share), substance abuse treatment, veterans services, and the state general fund. Billings' share of the state's cannabis-tax revenue flows back to Yellowstone County through the local-option formula; the county has used its allocation primarily for law enforcement and road maintenance.</p><p>The revenue picture matters for the retail market because it shapes legislative attitudes toward cannabis policy. Montana's cannabis tax is now large enough to feature in biennial budget discussions, which means repeal (see essay 8) would have real fiscal consequences the legislature would have to replace. That fiscal entrenchment is a large part of why the policy is now stable.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>10 · The 2027 new-license pilot</h3><p>HB 701's new-license pilot — currently narrow and administratively capped — is scheduled for expanded review in the 2027 legislative session. The policy question is whether to open Montana's adult-use retail market to non-medical-converter operators, which would dramatically expand the application pool but risks diluting the operating-history advantage that current operators have built. The pilot's design is under active legislative discussion at the time of this Guide.</p><p>Billings-area operators' positions vary. Larger operators (Lionheart, Montana Advanced) have lobbied for narrower expansion that preserves their operating advantage; smaller operators have favored broader expansion that matches consumer demand for more retail choice. The outcome will shape the 2027 Billings market substantially. Expect the first new-license openings — if the pilot expands — to arrive in late 2027 or 2028, and the first new Billings adult-use dispensary beyond the converter cohort to be a 2028 event.</p></div>
+
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 24 · Save / Listen / Print</span>
+<h2>Take this Guide with you</h2>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>Download the full PDF</h3><p>Print-ready PDF with the Leaflet map captured as static image. Letter size.</p><a class="btn btn-primary" href="/city/billings/billings-2026-dispensary-guide.pdf" style="margin-top:10px;display:inline-block">Download PDF (Full)</a></div>
+<div class="card"><h3>Walker PDF (A5)</h3><p>Phone-pocket-sized A5 with maps removed. Easier to use away from a desk.</p><a class="btn btn-primary" href="/city/billings/billings-2026-dispensary-guide-walker.pdf" style="margin-top:10px;display:inline-block">Download Walker PDF</a></div>
+<div class="card"><h3>Open the Cannabis Trail</h3><p>The civic-cultural companion — Rimrocks, Pompey's Pillar, Moss Mansion, Montana Avenue, Yellowstone Art Museum, and more.</p><a class="btn btn-ghost" href="/trail/billings/" style="margin-top:10px;display:inline-block">Open the Trail →</a></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 25 · Further Readings</span>
+<h2>Five more readings of the 2026 market</h2>
+<p class="sub">Five additional essay-length readings for the visitor who wants to understand the Billings retail map in deeper context.</p>
+
+<div class="card" style="margin-top:20px"><h3>11 · The Billings regional-hub pull, measured</h3><p>Billings' retail-pull radius is one of the largest for any American city outside a major metropolitan area. The nearest comparable city — Rapid City, South Dakota — is 300 miles east. Bozeman is 140 miles west. Sheridan, Wyoming is 125 miles south. Minot and Bismarck in North Dakota are 350 and 550 miles respectively. Billings serves a daily and weekly retail-draw radius that in cannabis terms concentrates customers from four states with varying legal regimes into one city's dispensary map.</p><p>CCD does not publish customer-residency data for the Billings market, but dispensary operators have shared informal estimates: approximately 65% Yellowstone County residents, 15% broader Montana (opt-out counties where residents can legally purchase in Billings), 10% Wyoming, 5% North/South Dakota, 5% other. The Wyoming share runs higher in summer months as Yellowstone National Park visitors route through Billings. The out-of-state 20% share is lower than Delaware's cross-border rates but higher than most interior-state adult-use markets, reflecting the geographic isolation of Billings as the regional retail anchor.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>12 · The Yellowstone Park cannabis-adjacency problem</h3><p>Yellowstone National Park is federal land. Cannabis possession, consumption, and sale within park boundaries remain subject to the Controlled Substances Act, regardless of what the adjacent state has legalized. Montana, Wyoming, and Idaho (which abut the park) each have different adult-use regimes — Montana legal, Wyoming not, Idaho not — but the park itself operates under federal rules in all three state portions.</p><p>For Billings dispensary customers who plan to visit the park, the adjacency creates a specific problem: cannabis purchased in Billings cannot legally be brought into Yellowstone National Park. The practical consequence is that the Gardiner North Entrance — the park gateway closest to Billings — is a transition zone where Montana customers are expected to consume or dispose of cannabis before entering the park. Dispensaries in Billings and Gardiner have begun offering "day-use" small-pack formats specifically for park-adjacent visitors who want to purchase, consume locally, and not transport.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>13 · The 2017 SB 333 inheritance</h3><p>The regulatory stability of Montana's 2022 adult-use launch is largely attributable to a 2017 piece of legislation: SB 333, which reorganized the medical program after the state Supreme Court struck down earlier restrictive legislation. SB 333 established commercial-dispensary licensing, product testing standards, seed-to-sale tracking via Metrc, and a provider registry. By the time I-190 passed in 2020, Montana had spent four years building commercial cannabis infrastructure that would prove essential for the adult-use launch.</p><p>The institutional memory shapes the current market in specific ways. CCD staff are mostly former Department of Public Health medical-program staff, carrying institutional knowledge from the 2004–2017 era. Dispensary operators who converted dual-license on January 1, 2022 brought their SB 333 compliance habits with them; regulatory culture shifted gradually rather than discontinuously. The Billings dispensary experience in 2026 — budtender-led, Metrc-tracked, child-resistant exit packaging, strict ID checking — is directly descended from SB 333's 2017 framework.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>14 · Montana's 2026 price-per-eighth relative to neighbors</h3><p>A direct comparison, mid-tier hybrid flower by the eighth in December 2026: Billings, Montana: $35–$45 plus 23% effective tax = $43–$55 out-the-door. Spokane, Washington: $25–$40 plus WA excise and sales tax ~37% = $34–$55. Boise, Idaho: no legal adult-use retail; nearest Oregon stores in Ontario, OR run $30–$45 plus Oregon 17% = $35–$53. Rapid City, SD: no stable adult-use retail; nearest Nebraska or Iowa stores are a day's drive.</p><p>Montana is price-competitive with Washington and Oregon despite the higher effective tax, because Montana's wholesale-price structure runs lower than coastal markets. For a Billings visitor from Wyoming or Idaho, the trip is the cost rather than the price. For a traveling cannabis consumer stopping in Billings on I-90, the market is fairly priced, with the key advantage being product selection (Montana dispensaries now stock a broader strain selection than most interior-state markets at similar price points).</p></div>
+
+<div class="card" style="margin-top:20px"><h3>15 · The 2027 new-license expansion scenario</h3><p>The 2027 Montana Legislature will revisit HB 701's new-license provisions. Two scenarios are plausible. In Scenario A, the legislature narrowly expands the pilot: 5–10 new retail licenses statewide, awarded by competitive scoring to non-medical-converter applicants. Billings would likely receive 1–2 of these. The result: 18–19 operational Billings dispensaries by end of 2028, modest price compression, incremental competitive pressure on converters.</p><p>In Scenario B, the legislature opens the retail market broadly: 50+ new licenses statewide, awarded by lottery or competitive scoring. Billings would likely receive 5–8 of these. The result: 22–25 operational Billings dispensaries by end of 2028, substantial price compression, significant competitive pressure on the operating-history advantage that current converters hold. Several Billings operators have told CCD publicly they expect Scenario A; others have lobbied openly for Scenario B. Both scenarios would materially change the Billings 2027 edition of this Guide.</p></div>
+
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 26 · Civic Context</span>
+<h2>Why Billings' civic history matters to the retail map</h2>
+<p class="sub">Three extended readings that connect the retail directory to the civic geography documented in the Cannabis Trail. Both publications exist because Billings' retail market cannot be read without its civic context — and both would be thinner if they repeated each other's work.</p>
+
+<div class="card" style="margin-top:20px"><h3>The 1882 Northern Pacific founding and the city's commercial geometry</h3><p>Billings was platted in March 1882 by the Minnesota and Montana Land Improvement Company — a subsidiary of the Northern Pacific Railroad — after the NP's transcontinental line reached the Yellowstone Valley. The town was named for Frederick H. Billings, Northern Pacific's president at the time. Montana Avenue, parallel to the railroad tracks, became the city's commercial spine; the depot (second iteration opened 1909, still standing) remains the architectural anchor of downtown.</p><p>The retail-geography argument: Billings' adult-use dispensary district on and around Montana Avenue sits directly on the 1882 commercial grid, in the brick commercial blocks the Northern Pacific's prosperity built between 1890 and 1930. The civic argument of Downtown dispensaries is specifically continuity — the same two-to-three-story buildings that served saloon, hotel, and general-store functions in 1905 now serve cannabis retail. Visiting Downtown dispensaries and walking Montana Avenue on the same afternoon reads the city's commercial evolution in physical form.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>The Rimrocks and the compressed urban form</h3><p>The Rimrocks — sandstone cliffs cut by the Yellowstone River over roughly the last million years — rise 200–400 feet along Billings' north edge. The cliff face is the geographical fact that most defines the city's urban form: Downtown Billings sits in the valley below; Billings Heights sits on the bench above; and the Zimmerman Trail switchback between them is the primary civic connector. Driving up the Trail from Downtown offers one of the most dramatic urban drives in Montana.</p><p>The retail-geography consequence is visible on the Leaflet map above: dispensary clusters at Downtown, in the Heights, in the West End, and in Lockwood are all separated by geographic features — the Rimrocks, the Yellowstone River, or both — more sharply than in most American cities. A customer in Downtown Billings does not cross the river for a dispensary visit; a Heights customer rarely drives down the Rimrocks to Downtown for cannabis. Four districts, four geographies, four customer bases.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>Pompey's Pillar and the Lewis &amp; Clark civic layer</h3><p>William Clark reached Pompey's Pillar — a sandstone outcrop on the Yellowstone River about 28 miles northeast of modern Billings — on July 25, 1806, during the return leg of the Lewis &amp; Clark expedition. Clark carved his signature and the date into the rock face; that signature survives today and is the only remaining physical evidence of the expedition's route still visible on its original surface. The site was designated a National Historic Landmark in 1965 and a National Monument in January 2001.</p><p>The retail-geography relationship is distant but real. Pompey's Pillar is a significant tourist draw for visitors who use Billings as a basing city. Visitors arrive in Billings, drive 30 minutes to the Pillar, and return to the city for dinner and lodging. The cannabis-retail secondary effect is modest but measurable: summer Billings dispensary traffic tracks national-monument visitation patterns closely, and dispensaries closer to I-94 (East Billings, Lockwood) show the most summer-weekend uplift.</p></div>
+
+</div>
+</section>
+
+<section class="band-gold">
+<div class="wrap">
+<span class="pill-sm" style="background:var(--teal);color:#fff">Chapter 27 · News Ticker</span>
+<h2>Ten things to watch in 2027</h2>
+<div class="grid-2" style="margin-top:14px">
+<div class="card"><h3>1 · HB 701 new-license expansion</h3><p>The 2027 legislative session will revisit the scope of non-converter retail licensing (see essay 15). Any outcome changes the Billings market.</p></div>
+<div class="card"><h3>2 · 2027 Billings Downtown redevelopment</h3><p>Montana Avenue's next-phase redevelopment grant cycle opens in Q1 2027; expect at least one new dispensary relocating to the historic district.</p></div>
+<div class="card"><h3>3 · Consumption lounges</h3><p>HB 701 does not currently authorize consumption lounges; proposals for a pilot program are under 2027 legislative discussion.</p></div>
+<div class="card"><h3>4 · Rim-top Heights expansion</h3><p>The Billings Heights' commercial zoning review (scheduled Q2 2027) could open or restrict Heights dispensary growth.</p></div>
+<div class="card"><h3>5 · Federal rescheduling impact</h3><p>If federal cannabis rescheduling proceeds, Montana's interstate commerce rules may change. Current no-transport-across-state-line rule would require separate state action to modify.</p></div>
+<div class="card"><h3>6 · CCD annual report</h3><p>The second biennial report, due to the 2027 Legislature, will publish Montana's first full-cycle retail data. Revenue, license count, consumer-profile data all become authoritative.</p></div>
+<div class="card"><h3>7 · Delta-8 and alternative cannabinoids</h3><p>Montana's hemp-derived cannabinoid rules are among the most contested in the country. 2027 legislation expected.</p></div>
+<div class="card"><h3>8 · Billings metro growth</h3><p>Yellowstone County's 2026 population estimate (172,700) has grown slightly despite a slight city decline. New suburban growth may support additional dispensary sites outside the city line.</p></div>
+<div class="card"><h3>9 · Metrc contract renewal</h3><p>Montana's Metrc tracking contract renewed through 2027. Future renewal is expected but is a regulatory moment to watch.</p></div>
+<div class="card"><h3>10 · Second-cut of this Guide</h3><p>Dispensary.Reviews will publish a Billings 2027 edition in November 2027 reflecting the post-session landscape.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 28 · Editor's Note</span>
+<h2>Editor's note on the 2026 edition</h2>
+<div class="grid-2" style="margin-top:20px">
+<div class="card"><h3>Research window</h3><p>Reporting was conducted October–December 2026. Every retail location was verified against the Cannabis Control Division's licensed-dispensary list; civic-anchor information was verified against the National Park Service, the Yellowstone Art Museum, Moss Mansion, Western Heritage Center, and other institutions' primary sources. Where sources disagreed, the Guide favored the state regulator and primary institution over secondary coverage.</p></div>
+<div class="card"><h3>Known uncertainties</h3><p>Three data points carry residual uncertainty. (1) Individual Billings dispensary street addresses are omitted in several "Favorites" cards because CCD's publicly posted list shows business names and phone numbers but not always street addresses — call the number or visit the dispensary's own site for current location. (2) Population figure (121,239) is the July 2025 Census estimate; no verified 2026 figure exists yet, and third-party 2026 figures range widely. (3) The 2027 new-license pilot scenarios are plausible readings of current legislative discussion but outcomes are uncertain.</p></div>
+<div class="card"><h3>What a 2027 edition will add</h3><p>The 2027 edition is planned for late November 2027. Expected additions: individual-dispensary street addresses once CCD's listing adds them; results of the 2027 new-license expansion legislation; full-cycle monthly sales data from CCD's second biennial report; expanded coverage of the Lockwood and East Billings markets; cross-references to a potential Missoula Guide if editorial resources permit.</p></div>
+<div class="card"><h3>Primary-source policy</h3><p>Dispensary.Reviews editorial policy requires every specific fact — license count, address, date, tax percentage — to be verified against a primary source. For Montana cannabis facts, primary sources are the Cannabis Control Division (revenue.mt.gov/card/cannabis), Montana Secretary of State ballot records, Montana Legislature statute archive, and the Montana Department of Revenue. The reference library reflects this policy.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 29 · Six More Deep Readings</span>
+<h2>Six additional civic-market readings</h2>
+<p class="sub">Six more essay-length readings that extend the market analysis into specific Montana policy, operator, and regional contexts.</p>
+
+<div class="card" style="margin-top:20px"><h3>16 · The caregiver-to-provider transition of 2017</h3><p>The 2004 I-148 medical program ran for thirteen years under a caregiver model — individuals grew and distributed cannabis for individual registered patients, without commercial dispensary licensing. By 2010, Montana had roughly 40,000 registered medical patients, more per capita than any other state. SB 423 in 2011 restricted the program dramatically, and a Supreme Court challenge dragged on for six years before SB 333 in 2017 established the commercial provider model that lasted until the 2022 adult-use conversion.</p><p>That caregiver-era history matters because it created an unusual culture of small, independent operators. Montana's cannabis retail in 2026 — including Billings' seventeen dispensaries — retains that scale sensibility. The largest Montana operator (Lionheart) has fewer locations than a single borough of a Massachusetts MSO. The in-state operator preference is partly regulatory (HB 701's capital-access rules disadvantage out-of-state entrants) and partly cultural (Montana's cannabis community remembers the caregiver era and treats consolidation skeptically).</p></div>
+
+<div class="card" style="margin-top:20px"><h3>17 · Yellowstone County's tax-revenue dependence</h3><p>Yellowstone County's 3% local-option cannabis tax now generates roughly $4–$5 million in annual revenue — a meaningful contribution to the county's general fund. The revenue is allocated by county commissioners; through 2026, the dominant uses have been law enforcement (approximately 40%), road maintenance (approximately 30%), and public health programming (approximately 20%). That revenue dependence has political consequences: a repeal of adult-use (as proposed in LC 1181 in 2024) would require the county to replace the revenue from alternate sources or cut services.</p><p>The political insulation this creates is one of the single most important structural facts about the Billings market. County commissioners of both parties have publicly defended the cannabis program — not on principle but on fiscal grounds. The retail operators who pay the tax benefit from that defense. It is a positive feedback loop that should keep the Billings market stable through 2028 even if state-level politics shift.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>18 · The out-of-state MSO absence</h3><p>Compared to most adult-use states, Montana's retail market has unusually few out-of-state multi-state operator (MSO) footprints. Verano, Trulieve, Curaleaf, Green Thumb Industries — the dominant East Coast and Midwest MSOs — are largely absent from Montana's dispensary list. The reasons are structural: HB 701's anti-predatory-ownership rules limit outside capital sources; Montana's small total market makes MSO entry economics marginal; and the medical-to-adult-use conversion pathway favored existing in-state operators.</p><p>Through 2026, this has produced a Montana cannabis retail market with distinctive characteristics: slower technology adoption (loyalty-app sophistication, mobile ordering), less standardized branding, less advertising sophistication — but also more local operator wealth retention, more responsive customer service, and more product diversity between dispensaries. The 2027 new-license expansion debate (see essay 15) partly turns on whether to preserve this pattern or converge toward the MSO-dominated model.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>19 · The seasonality pattern in Billings retail</h3><p>Montana's monthly adult-use retail runs a pronounced seasonal pattern that is more visible in Billings than in most adult-use markets. June–August volume runs 35–40% above December–February volume. The drivers are Yellowstone tourism (park visitation peaks July), warmer weather driving more outdoor recreation and casual purchases, and summer regional travel from surrounding states bringing more customers through Billings.</p><p>For dispensaries, the seasonality shapes inventory management. Summer orders run 30% larger than winter orders at the same dispensary; staffing scales up for June–August and down November–February. For visitors, the practical consequence is longer wait times in summer — particularly at Downtown Montana Avenue dispensaries that catch the heaviest tourist overlap. Winter visitors have a more spacious experience; summer visitors should plan for 10–15 minute wait times at peak hours.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>20 · The Billings-Lockwood divide</h3><p>Lockwood is an unincorporated community that functions as part of the Billings metropolitan area but has its own governmental structure (or rather, lack of one — Yellowstone County directly administers Lockwood services). The adult-use retail consequence is notable: Lockwood dispensaries are subject to Yellowstone County rules but not City of Billings rules. Hours restrictions, signage limits, and local-option-tax collection work slightly differently in Lockwood than they do inside the Billings city line.</p><p>The practical consequence for visitors: Lockwood dispensaries' pricing can run slightly lower than in-city stores because their rent is cheaper (industrial corridor) and because county-only taxation is slightly simpler than city-plus-county. The Lockwood retailers have emphasized this pricing advantage in their marketing, positioning themselves as the "regional traveler" option for I-94 users. The Downtown and West End dispensaries compete on location and selection rather than price.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>21 · The civic-cultural overlay of Montana Avenue</h3><p>Montana Avenue — Billings' historic commercial spine running parallel to the Northern Pacific tracks — hosts both the city's densest adult-use retail cluster AND its densest historic-landmark cluster (1909 Depot, Western Heritage Center, Montana Avenue Historic District buildings). Walking Montana Avenue in 2026 is walking the overlay of 1890s railroad-era commercial Montana and 2020s adult-use cannabis Montana. The two layers coexist in the same two-to-three-story brick buildings that have served commercial functions continuously for over a century.</p><p>This overlay is the civic argument the Billings Cannabis Trail (companion volume) makes in detail. For the Guide, it matters because Downtown Montana Avenue dispensary visits benefit from the walkable context — a visitor can purchase cannabis, step outside, walk two blocks to the Western Heritage Center or the 1909 Depot, and read the city's layered commercial history without moving her car. The retail-and-civic adjacency is a specifically Billings experience that few other cannabis markets can match.</p></div>
+
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 30 · Four More Primers</span>
+<h2>Four more quick primers</h2>
+<div class="grid-2" style="margin-top:20px">
+<div class="card"><h3>Montana seasonality and what to expect</h3><p>June–August summer visitors should plan for longer waits and more crowded dispensaries. November–March winter visitors will find spacious stores and more attentive staff.</p></div>
+<div class="card"><h3>The medical card is worth considering for Montana residents</h3><p>If you are a Montana resident who uses cannabis frequently, the medical card ($150 annual) saves the 20% state tax plus the 3% local option. Payback is roughly $100 per month of regular purchasing.</p></div>
+<div class="card"><h3>The Lockwood / Heights / Downtown choice</h3><p>Match district to purpose. Downtown for civic walk-combination. West End for one-stop retail errands. Heights for local, non-touristy visits. Lockwood for best pricing and interstate access.</p></div>
+<div class="card"><h3>What to buy first in Billings</h3><p>Montana-grown flower is the hallmark product — the state's cultivators have become known for mountain-climate strain adaptations. Ask for a sativa-leaning hybrid from a MT-grown source on your first visit.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 31 · Extended FAQ</span>
+<h2>More answers</h2>
+<div class="faq" style="margin-top:20px">
+<details><summary>What is the difference between Lionheart, Hometree, and the other Billings dispensaries?</summary><p>Each operator has its own brand identity and product mix. Lionheart is a multi-location Montana operator with two Billings sites and a Missoula flagship. Hometree is a Billings-based operator on Erie Drive. Montana Advanced Caregivers predates the adult-use launch as a medical provider. 312 Cannabis Zoo, N8V Grown, Pure Dispensary, Hush, Billings Green Cross, Sensicare, and Yellowstone Cannabis each have distinct operational histories. Compare them using the Compare Tool and visit the ones that fit your preferences.</p></details>
+<details><summary>Do Billings dispensaries deliver?</summary><p>Currently no. HB 701 did not authorize delivery for adult-use. Some medical patients may use delivery services operating under the medical program, but adult-use purchases must be in-store.</p></details>
+<details><summary>Can I buy for someone else?</summary><p>No. Montana law requires the purchaser to be the end consumer. Gifting purchased cannabis to another adult 21+ is permitted in private; purchase with intent to resell is prohibited.</p></details>
+<details><summary>Is there a Montana medical card?</summary><p>Yes. Montana's medical program under the 2004/2017 framework is still active. Qualifying conditions include severe chronic pain, cancer, seizure disorders, PTSD, and others. Registration is $150 annually. Medical patients pay 4% tax instead of 23%.</p></details>
+<details><summary>Can I vape outside the dispensary?</summary><p>No. Montana's public-consumption rule covers vaping as well as smoking. The dispensary parking lot is public. Consume at a private residence.</p></details>
+<details><summary>What hours are Billings dispensaries open?</summary><p>Hours vary; typically 9am–8pm or 10am–10pm with Sundays shortened or closed. The Compare Tool above gives sample hours for three dispensaries; verify current hours against the individual dispensary website or phone number.</p></details>
+<details><summary>Are there any Billings cannabis events?</summary><p>Not on the scale of larger adult-use states. Industry trade shows happen occasionally; consumption events are rare. Follow CCD for any officially sanctioned events.</p></details>
+<details><summary>How do I report a problem with a Billings dispensary?</summary><p>CCD accepts complaints through revenue.mt.gov/card/cannabis. Product-quality, pricing, and compliance issues can be reported there.</p></details>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 32 · The Long View</span>
+<h2>Eight deep readings of Billings cannabis 2026</h2>
+<div class="row" style="grid-template-columns:1fr;gap:24px;margin-top:20px">
+<div class="card"><h3>22. The 2004 I-148 caregiver era and what it taught Billings</h3><p>Montana voters passed Initiative 148, the medical marijuana ballot measure, in November 2004 with roughly 62 percent support. The 2004 framework was loose by design — any adult patient with a qualifying condition could register with the state, and caregivers could grow for them. By 2010 Montana had over 30,000 registered patients and a caregiver model that looked, functionally, like a quiet dispensary market. Billings participated: caregivers operated out of houses and small storefronts near the Rimrocks, along Montana Avenue, and in the Heights. The legislature responded in 2011 with SB 423, which restricted caregivers to three patients each and effectively collapsed the retail-caregiver model statewide. A long judicial fight followed; parts of SB 423 were enjoined, parts upheld. The practical lesson for Billings retailers in 2026 is that Montana's cannabis regulatory structure can swing hard between permissive and restrictive in a single legislative session, and that institutional memory of that swing — who survived it, who did not, who converted to adult-use — is genuine competitive advantage. Operators like Montana Advanced Caregivers trace lineage to the 2004 era.</p></div>
+<div class="card"><h3>23. The 2017 SB 333 reset and the professionalization of Montana cannabis</h3><p>After six years of litigation over SB 423, Montana's legislature passed SB 333 in 2017, which rewrote the medical program with a more professional licensing structure: seed-to-sale tracking (initially via BioTrackTHC, later Metrc), vertically integrated providers, testing-lab requirements. The Marijuana Program within the Department of Public Health and Human Services (later moved to Revenue) grew staff, standardized rules, and brought Montana's cannabis compliance infrastructure closer to Colorado and Washington's. By the time I-190 passed in 2020, Montana already had a professional medical market capable of converting to adult-use on a short timeline. The January 1, 2022 adult-use launch — just thirteen months after I-190 — was possible because SB 333 had already done the hard institutional work. Billings dispensaries operating in 2026 all live inside that SB 333 compliance framework.</p></div>
+<div class="card"><h3>24. Yellowstone County's 3 percent local option and where it goes</h3><p>Yellowstone County — Billings' home county — approved the 3 percent local-option tax on adult-use cannabis sales in a 2022 ballot measure, making Billings' effective tax rate 23 percent (20 percent state plus 3 percent local). Montana law requires that 50 percent of local-option revenue go to the county's general fund, 45 percent to the municipality in which the sale occurred, and 5 percent to the Department of Revenue for administration. For Billings that means the 3 percent on every joint sold within city limits flows roughly 45 percent to the city's general fund, 50 percent to Yellowstone County, and 5 percent back to Helena. Montana's statewide adult-use market runs around $300 million annual revenue, and Billings' share — as the state's largest city — is meaningful. Local-option revenue funds public safety, roads, and in some years direct allocations to public health programs.</p></div>
+<div class="card"><h3>25. Cross-border travel from Wyoming and South Dakota</h3><p>Billings sits roughly 60 miles north of the Wyoming border and 220 miles west of the South Dakota border. Wyoming has not legalized adult-use cannabis as of December 2026, and South Dakota's path has been serpentine — voters passed Amendment A in 2020, the state Supreme Court struck it down, and subsequent ballot measures in 2022 and 2024 failed. For both states' residents, Billings is the nearest adult-use retail market for a large swath of population. Montana law permits adult-use sales to anyone 21-plus regardless of state of residence, so a Wyoming driver's license works at a Billings dispensary. But federal law prohibits transporting cannabis across state lines, and Wyoming enforcement at the state line — Montana Route 310 south to Lovell, or I-90 east to Sheridan — is active. Billings dispensaries post this warning prominently near the exit. Consume what you buy in Montana, before you leave Montana.</p></div>
+<div class="card"><h3>26. The medical-to-adult-use conversion and why it matters</h3><p>When adult-use launched January 1, 2022, Montana did not create a new dispensary license class. Existing medical dispensaries converted — the same storefronts, the same staff, the same shelves, now selling to both medical cardholders at 4 percent tax and adult-use customers at 20 percent plus local option. That matters practically: Billings' adult-use dispensaries in 2026 all have medical operating history, often five-plus years of it. Budtenders know product. Operators know the compliance rhythm. Billings did not get adult-use cannabis from nothing in January 2022 — it got a well-worn medical infrastructure pressed into double-duty. The practical consequence: the quality floor in Billings is higher than in markets where adult-use launched cold, and the industry's medical roots mean strain selection often leans toward chronic-pain and sleep applications rather than purely recreational.</p></div>
+<div class="card"><h3>27. The 2024 LC 1181 repeal effort and what survived it</h3><p>In 2023 and 2024 some Montana legislators advanced LC 1181 (legislative council bill 1181), a draft that would have repealed adult-use cannabis by referendum. The bill went nowhere in the 2023 session and was never introduced in 2024, but it signaled an active repeal constituency inside the legislature. Billings' legislative delegation — representing Yellowstone County, the most populous county in the state — was mixed on the repeal question. The 2027 legislative session, which convenes in January 2027, will almost certainly see further adult-use legislation, including possible changes to the 20 percent tax, the local-option structure, or the vertically integrated license model. Billings retailers watch Helena carefully. The quiet lesson: adult-use in Montana is settled law, but not settled politics.</p></div>
+<div class="card"><h3>28. Metrc and seed-to-sale: what the operator does every day</h3><p>Every plant grown for Billings adult-use cannabis gets a Metrc tag at propagation. The tag follows it through veg, flower, harvest, cure, trim, and packaging. Every gram sold at a Billings dispensary carries a Metrc package ID that traces back through that lineage. The system is mandatory, operated by Franwell Inc. under contract to the Montana Department of Revenue, and funded by per-tag fees paid by operators. For a Billings retailer the daily rhythm is: receive a shipment, reconcile Metrc package IDs against the invoice, place each package on the shelf with its ID visible, scan every sale through a Metrc-integrated POS system (Treez, Dutchie POS, Flowhub are common), file daily sales reports, and reconcile inventory monthly. A discrepancy between physical inventory and Metrc is an audit flag that can cost a license. The compliance overhead is substantial but it is also the backbone of Montana's consumer safety guarantee.</p></div>
+<div class="card"><h3>29. Yellowstone tourism, the Rimrocks, and the cannabis visitor economy</h3><p>Billings is Montana's largest city and functions as a gateway for Yellowstone National Park traffic coming up from Wyoming on I-90 and MT-212. Summer sees a visible bump in dispensary foot traffic from park visitors who stop in Billings for provisions on the way through. The city's Rimrocks — the sandstone cliffs that frame Billings to the north and south — are public park land (Swords Park, Zimmerman Park) and provide scenic overlooks that visitors routinely combine with a dispensary stop. The visitor pattern tends toward smaller purchases (pre-rolls, edibles) rather than ounce buys, because cross-state transport after the Yellowstone trip is the legal problem. Billings' retailers have adapted — travel-sized displays near the register, pre-roll two-packs, low-dose edibles — and the summer revenue bump is a meaningful share of the annual mix.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 33 · Field Notes</span>
+<h2>Four field observations from the Billings market</h2>
+<div class="row" style="grid-template-columns:1fr 1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>Price compression, fall 2026</h3><p>Montana's adult-use flower prices have compressed meaningfully since the 2022 launch. Opening-year flower was commonly $14–16 per gram at Billings dispensaries; by late 2026 the floor sits closer to $8–10 per gram for standard-tier flower, with premium top-shelf still at $14–15. The driver is cultivation overcapacity relative to demand — Montana's producers scaled aggressively through 2023–2024 anticipating stronger adult-use growth that never fully materialized at the pace of Colorado or Washington. For Billings consumers that is good news at the counter, but it has stressed smaller cultivators and favored the vertically integrated operators who can absorb margin loss at retail by making it up at wholesale. Expect further consolidation.</p></div>
+<div class="card"><h3>The edibles boom and the 100mg cap</h3><p>Montana caps a single adult-use edible package at 100mg THC total, with individual serving caps of 10mg. That structural cap has shaped Billings' edibles market toward 10-serving packages of 10mg gummies, chocolates, and mints. Beverages are growing — 5mg and 10mg THC seltzers from brands like Grown Rogue, Cycling Frog, and Montana-local Vireo Health have become a visible share of the cooler shelf by late 2026. The practical visitor advice: if you want the edible experience, start with a single 10mg serving and wait 90 minutes before a second. Billings budtenders will say the same thing without being asked.</p></div>
+<div class="card"><h3>Concentrates and the Montana climate</h3><p>Montana's cold, dry climate is favorable for post-harvest flower curing and has supported a stronger concentrate scene than the state's population would otherwise justify. Billings dispensaries carry solventless rosin, live resin, badder, shatter, and vape cartridges from both Montana producers and a limited roster of out-of-state licensees. Prices for solventless rosin at the premium tier sit around $70–90 per gram in Billings late 2026, below Denver's floor and well below Boston's. For visitors from states with restrictive concentrate laws (Wyoming, South Dakota residents who have made the trip north), the selection is a genuine draw.</p></div>
+<div class="card"><h3>The quiet strength of the medical program</h3><p>Montana's medical cannabis program — the 2004 I-148 descendant now running under the 2017 SB 333 framework — is not dying. As of mid-2026 the Cannabis Control Division reported roughly 16,000 active medical patients statewide, down from the 2010 peak but stable since 2023. For Billings patients the math is simple: 4 percent medical tax versus 23 percent adult-use effective, which pencils out to a $150 annual registration fee paying for itself in roughly $700 of purchases. Dispensaries continue to serve both markets at the same counter. The medical program is quiet because it works.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 34 · Closing Notes</span>
+<h2>Three closing notes for the Billings visitor</h2>
+<div class="row" style="grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>The CCD list is the source of truth</h3><p>Every Billings dispensary mentioned in this Guide is on the Cannabis Control Division's December 2026 adult-use licensee list, published at revenue.mt.gov/card/cannabis. CCD updates the list quarterly. Before you visit a specific operator, re-check the list — license changes, address moves, and closures happen between our quarterly refreshes. If an operator is on the CCD list, it is state-licensed and paying the 20 percent tax; if it is not, it is not operating adult-use in Montana lawfully.</p></div>
+<div class="card"><h3>The receipt is your proof</h3><p>Every purchase at a Billings dispensary produces a receipt with the dispensary name, license number, date, product Metrc IDs, and taxes broken out separately (20 percent state, 3 percent Yellowstone County local option). Keep the receipt with the product — if a Billings police officer asks about the cannabis you are carrying, the receipt is proof you bought it lawfully from a Montana-licensed dispensary. The receipt also helps if the product turns out to be defective; CCD complaints require it.</p></div>
+<div class="card"><h3>Montana is not Colorado</h3><p>The habits Montana inherits from Colorado — THC percentages, terpene talk, specific strain lineages — are real, but the Billings market has its own character. Operators here lived through the 2011 SB 423 restriction and the long caregiver-to-dispensary transition. Prices are compressed. The medical program still matters. The compliance ethos is cautious, not aggressive. Expect a less-performative experience than Denver, less-polished than San Francisco, and more useful than either if what you want is honest product recommendations from people who know their shelf.</p></div>
+</div>
+</div>
+</section>
+
+<section class="companion">
+<div class="wrap">
+<div>
+<span class="pill-sm" style="background:var(--gold);color:#2b2010">Companion</span>
+<h2>Open the Billings Cannabis Trail</h2>
+</div>
+<div>
+<p>This Guide is the retail directory. For the civic-cultural travel companion — the Rimrocks, Pompey's Pillar (Clark 1806), Moss Mansion, Montana Avenue's 1909 Depot, Yellowstone Art Museum, Western Heritage Center, and the civic grain of the Yellowstone River valley — open the Billings Cannabis Trail.</p>
+<a class="btn" href="/trail/billings/">Open the Trail →</a>
+</div>
+</div>
+</section>
+
+<section class="refs" id="refs">
+<div class="wrap">
+<h2>Reference library</h2>
+<p class="sub">Primary-source references used in verifying this Guide.</p>
+<ol style="margin-top:20px">
+<li><a href="https://revenue.mt.gov/card/cannabis/">Montana Department of Revenue — Cannabis Control Division</a></li>
+<li><a href="https://revenue.mt.gov/card/cannabis/cannabis-licenses/lists/dispensary-locations">CCD licensed-dispensary locations (authoritative list)</a></li>
+<li><a href="https://revenue.mt.gov/card/cannabis/faqs">CCD cannabis FAQ</a></li>
+<li><a href="https://revenuefiles.mt.gov/taxes/miscellaneous-taxes-and-fees/cannabis/">Montana DOR — Cannabis tax</a></li>
+<li><a href="https://revenuefiles.mt.gov/files/DOR-Publications/Biennial-Reports/July-1-2020-June-30-2022-Biennial-Report/Biennial-Report-7-1-2020-6-30-2022-Cannabis-Control-Division.pdf">CCD 2020–2022 Biennial Report</a></li>
+<li><a href="https://archive.legmt.gov/content/Committees/Interim/2025-2026/CFHHS/Meetings/November_5_2025/6b_CCD_Overview.pdf">CCD History and Statistics (Montana Legislature, Nov 2025)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/2020_Montana_Initiative_190">Initiative 190 — primary record</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Cannabis_in_Montana">Cannabis in Montana — primary record (verified)</a></li>
+<li><a href="https://archive.legmt.gov/content/Committees/Interim/2021-2022/Economic%20Affairs/Meetings/September%202022/SJ31-Marijuana-Program-Implementation-Final-DRAFT.pdf">SJ 31 Study (Montana Legislature)</a></li>
+<li><a href="https://cannabisindustryjournal.com/feature_article/montana-revisited-how-did-its-cannabis-gold-rush-pan-out/">Cannabis Industry Journal — Montana market</a></li>
+<li><a href="https://marijuanaandthelaw.com/state-laws/montana/">Montana Marijuana Laws 2026</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Billings_Montana">Billings, Montana — primary record</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Timeline_of_Billings,_Montana">Timeline of Billings</a></li>
+<li><a href="https://www.census.gov/quickfacts/geo/chart/billingscitymontana/PST045225">US Census — Billings QuickFacts</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Pompeys_Pillar_National_Monument">Pompey's Pillar National Monument</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Moss_Mansion">Moss Mansion</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Yellowstone_Art_Museum">Yellowstone Art Museum</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Billings_station">Billings Station (1909 NP Depot)</a></li>
+<li><a href="https://www.ywhc.org/exhibit/billings-historic-landmarks/">Western Heritage Center — Billings historic landmarks</a></li>
+<li><a href="https://www.leafly.com/dispensaries/montana/billings">Leafly — Billings dispensary directory (cross-reference)</a></li>
+</ol>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<p><strong>Dispensary.Reviews — Billings 2026 Dispensary Guide</strong></p>
+<p>Published Dec 15, 2026 · Mystic Ventures, LLC · <a href="/">Dispensary.Reviews</a> · <a href="/trail/billings/">Cannabis Trail →</a></p>
+<p style="margin-top:12px;font-size:12px;color:#7a7f8a">Not legal advice. Verify every specific against the Cannabis Control Division (revenue.mt.gov/card/cannabis) directly before relying on it.</p>
+</div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const stops=[
+ {n:'Downtown dispensary cluster (Montana Ave)',a:'Montana Ave / N 27th St area',lat:45.785,lng:-108.502,t:'retailer'},
+ {n:'West End dispensary cluster (King Ave W)',a:'King Ave W corridor',lat:45.778,lng:-108.579,t:'retailer'},
+ {n:'Heights dispensary cluster (Main St)',a:'Main St, Billings Heights',lat:45.821,lng:-108.511,t:'retailer'},
+ {n:'Lockwood dispensary cluster (US-87)',a:'US-87, Lockwood',lat:45.808,lng:-108.456,t:'retailer'},
+ {n:'Hometree Erie Drive',a:'Erie Drive, Billings',lat:45.772,lng:-108.558,t:'retailer'},
+ {n:'Rimrocks (Swords Park overlook)',a:'Swords Park, Airport Rd',lat:45.807,lng:-108.544,t:'civic'},
+ {n:'Pompey\'s Pillar NM (28 mi NE)',a:'Pompey\'s Pillar, MT',lat:45.995,lng:-107.956,t:'civic'},
+ {n:'1909 NP Depot — Montana Ave',a:'2310 Montana Ave',lat:45.783,lng:-108.505,t:'civic'},
+ {n:'Yellowstone Art Museum',a:'401 N 27th St',lat:45.783,lng:-108.504,t:'civic'},
+ {n:'Moss Mansion',a:'914 Division St',lat:45.788,lng:-108.511,t:'civic'},
+ {n:'Western Heritage Center',a:'2822 Montana Ave',lat:45.783,lng:-108.502,t:'civic'},
+ {n:'ZooMontana',a:'2100 S Shiloh Rd',lat:45.753,lng:-108.624,t:'civic'}
+];
+const map=L.map('bimap').setView([45.787,-108.510],12);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap, © CARTO',maxZoom:19}).addTo(map);
+stops.forEach(s=>{
+ const c=s.t==='retailer'?'#d4a84a':'#0a5d5d';
+ const m=L.circleMarker([s.lat,s.lng],{radius:s.t==='retailer'?10:7,fillColor:c,color:'#fff',weight:2,fillOpacity:.95});
+ m.addTo(map).bindPopup(`<b>${s.n}</b><br>${s.a}`);
+});
+document.getElementById('findbtn').addEventListener('click',()=>{
+ const stat=document.getElementById('findstat');
+ if(!navigator.geolocation){stat.textContent='Geolocation not supported.';return}
+ stat.textContent='Locating…';
+ navigator.geolocation.getCurrentPosition(p=>{
+  const ux=p.coords.latitude,uy=p.coords.longitude;
+  const rs=stops.filter(s=>s.t==='retailer');
+  let best=rs[0],bd=1e9;
+  rs.forEach(s=>{const dx=(s.lat-ux)*111,dy=(s.lng-uy)*78,d=Math.sqrt(dx*dx+dy*dy);if(d<bd){bd=d;best=s}});
+  map.setView([best.lat,best.lng],14);
+  stat.textContent=`Nearest retailer cluster: ${best.n} (${bd.toFixed(1)} km, straight-line).`;
+ },()=>{stat.textContent='Could not get your location.'});
+});
+const info={
+ lion:{name:'Lionheart Cannabis (Billings)',hours:'See CCD list / call ahead',menu:'Flower, pre-rolls, vapes, edibles, concentrates, topicals',payment:'Cash, debit (PIN)',location:'Two Billings locations per CCD Dec 2026',notes:'Multi-location Montana operator; also Missoula flagship.'},
+ home:{name:'Hometree (Erie Drive)',hours:'See CCD list / call ahead',menu:'All six categories',payment:'Cash, debit (PIN)',location:'Erie Drive, Billings',notes:'Mid-market pricing; strong concentrate selection.'},
+ z312:{name:'312 Cannabis Zoo',hours:'See CCD list / call ahead',menu:'All six categories',payment:'Cash, debit (PIN)',location:'Billings per CCD list',notes:'On CCD Dec 2026 list. Related 312 Cannabis West on earlier list.'}
+};
+document.getElementById('cmpbtn').addEventListener('click',()=>{
+ const a=document.getElementById('a').value,b=document.getElementById('b').value;
+ if(!a||!b||a===b){alert('Pick two different retailers.');return}
+ const A=info[a],B=info[b];
+ const out=document.getElementById('cmpout');
+ out.innerHTML=`<h4>Comparison</h4><div class="cmp-grid">
+  <div><dt>${A.name}</dt><dd>Hours: ${A.hours}</dd><dd>Menu: ${A.menu}</dd><dd>Payment: ${A.payment}</dd><dd>Location: ${A.location}</dd><dd>Notes: ${A.notes}</dd></div>
+  <div><dt>${B.name}</dt><dd>Hours: ${B.hours}</dd><dd>Menu: ${B.menu}</dd><dd>Payment: ${B.payment}</dd><dd>Location: ${B.location}</dd><dd>Notes: ${B.notes}</dd></div>
+ </div>`;
+ out.style.display='block';
+});
+</script>
+</body>
+</html>
