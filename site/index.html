@@ -987,6 +987,7 @@ document.addEventListener('click',e=>{const sc=e.target.closest('[data-sc]');if(
  const md=e.target.closest('[data-modal]');if(md){e.preventDefault();modal(md.dataset.modal,md.dataset.for)}
  const qa=e.target.closest('[data-qa]');if(qa&&Q.i>=0&&Q.i<QS.length){const k=QS[Q.i].k;Q.a[k]=qa.dataset.qa;qa.classList.add('on');setTimeout(()=>{Q.i++;$('#app').innerHTML=quiz();scrollTo(0,0)},180)}
  const qb=e.target.closest('[data-q]');if(qb){const a=qb.dataset.q;if(a==='start')Q.i=0;else if(a==='next')Q.i++;else if(a==='back')Q.i=Math.max(-1,Q.i-1);else if(a==='restart'){Q={i:0,a:{}}}$('#app').innerHTML=quiz();scrollTo(0,0)}});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{document.querySelectorAll('.row[data-ft]').forEach(r=>{if(r.__pz||r.matches(':hover')||document.hidden)return;const max=r.scrollWidth-r.clientWidth;if(max<=8)return;if(r.scrollLeft>=max-8)r.scrollTo({left:0,behavior:'smooth'});else r.scrollBy({left:r.clientWidth*.75,behavior:'smooth'})})},5000);
 const doSearch=v=>{setF({q:v.trim()});UI._keep=1;if(location.hash==='#search')renderRes();else location.hash='search'};
 $('#hs').onsubmit=e=>{e.preventDefault();doSearch($('#hsq').value)};$('#ms').onsubmit=e=>{e.preventDefault();doSearch($('#msq').value)};
 addEventListener('hashchange',()=>{if(location.hash==='#search'||(location.hash==='#explore'&&UI._keep)){renderRes();scrollTo(0,0);return}route()});
