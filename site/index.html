@@ -941,7 +941,7 @@ function startAutoScroll(){
       if(max<=8)return;
       if(r.scrollLeft>=max-8)r.scrollTo({left:0,behavior:'smooth'});
       else r.scrollBy({left:r.clientWidth*0.8,behavior:'smooth'});
-    },3000);
+    },6000);
   }
 }
 if(document.readyState!=='loading')setTimeout(startAutoScroll,600);else document.addEventListener('DOMContentLoaded',()=>setTimeout(startAutoScroll,600));
