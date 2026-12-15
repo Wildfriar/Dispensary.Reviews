@@ -181,7 +181,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 0}
 .fpill svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:12px;height:12px;pointer-events:none}
 .reset{font:600 10px var(--sora);color:var(--teal);text-decoration:underline;padding-left:8px;flex:none}
 .sortw{margin-left:auto;display:flex;align-items:center;gap:8px;font:600 11px var(--sora);color:var(--ink);flex:none}
-.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100vh - 150px)}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;min-height:calc(100vh - 150px)}
 .res .lft{padding:22px clamp(16px,1.75vw,28px) 40px}
 .res h2.t{font:700 20px/28px var(--sora);color:var(--ink);margin:0}
 .rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px;margin:16px 0 30px}
@@ -648,7 +648,7 @@ return rowSec('Explore Our City Guidebooks',
  <div class="split"><img src="img/s9.jpg" alt="Two people at a dispensary counter, a budtender helping a customer"><div class="pn" style="background:#023E73;border-radius:0 24px 24px 0"><h2 style="font-size:26px">Run a dispensary?<br>It's free to be listed!</h2><p>We offer a free, comprehensive listing service for licensed dispensaries and hemp retailers, complemented by premium advertising designed to accelerate customer acquisition and store growth.</p><a class="btn-white" href="#for-dispensaries">Claim Your Listing</a></div></div></div>`}
 // ---------- results ----------
 function scope(){return D.listings.filter(l=>(!UI.state||l.s===UI.state)&&(!UI.type||l.cats.includes(UI.type))&&(!UI.amen||(l.sel&&l._am.includes(UI.amen)))&&(!UI.q||(l.n+' '+l.c+' '+ST(l.s).n+' '+l.s).toLowerCase().includes(UI.q.toLowerCase())))}
-function sorted(L){const a=[...L];if(UI.sort==='az')a.sort((x,y)=>x.n.localeCompare(y.n));else if(UI.sort==='city')a.sort((x,y)=>(x.s+x.c).localeCompare(y.s+y.c));else a.sort((x,y)=>(y.prem|0)-(x.prem|0)||(x.s+x.c).localeCompare(y.s+y.c));return a}
+function sorted(L){const a=[...L];const tier=(x,y)=>((y.prem|0)-(x.prem|0))||((y.sel|0)-(x.sel|0));if(UI.sort==='az')a.sort((x,y)=>tier(x,y)||x.n.localeCompare(y.n));else if(UI.sort==='city')a.sort((x,y)=>tier(x,y)||(x.s+x.c).localeCompare(y.s+y.c));else a.sort((x,y)=>tier(x,y)||(x.s+x.c).localeCompare(y.s+y.c));return a}
 function pill(id,label,opts,val){return `<label class="fpill ${val?'on':''}"><select id="${id}" aria-label="${label}"><option value="">${label}</option>${opts.map(o=>`<option value="${esc(o[0])}" ${o[0]===val?'selected':''}>${esc(o[1])}</option>`).join('')}</select>${ico.chev}</label>`}
 function results(){const L=sorted(scope());const per=15,pages=Math.max(1,Math.ceil(L.length/per));UI.page=Math.min(UI.page,pages);const pg=L.slice((UI.page-1)*per,UI.page*per);UI._pg=pg;
  const ads=L.filter(l=>l.prem).slice(0,3);const st=UI.state&&ST(UI.state);
