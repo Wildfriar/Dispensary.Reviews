@@ -617,7 +617,7 @@ function geoAuto(){
  const r=document.querySelector('#georow .row');if(!r)return;
  if(r.scrollWidth<=r.clientWidth+4)return;
  if(!r.__fa){r.__fa=1;r.addEventListener('mouseenter',()=>r.__pz=1);r.addEventListener('mouseleave',()=>r.__pz=0);r.addEventListener('wheel',()=>{r.__pz=1;clearTimeout(r.__pt);r.__pt=setTimeout(()=>r.__pz=0,2500)},{passive:true});}
- if(!r.__clone){r.style.scrollSnapType='none';for(const c of [...r.children]){const d=c.cloneNode(true);d.setAttribute('aria-hidden','true');d.setAttribute('tabindex','-1');r.appendChild(d);}r.__clone=1;}
+ if(!r.__clone){r.style.scrollSnapType='none';r.style.scrollBehavior='auto';for(const c of [...r.children]){const d=c.cloneNode(true);d.setAttribute('aria-hidden','true');d.setAttribute('tabindex','-1');r.appendChild(d);}r.__clone=1;}
  r.__half=r.scrollWidth/2;r.__pos=r.scrollLeft;let last=performance.now();const SPEED=32;
  const step=now=>{if(gen!==_geoGen)return;const dt=Math.min(.05,(now-last)/1000);last=now;
   if(!r.__pz&&!document.hidden){r.__pos+=SPEED*dt;if(r.__half&&r.__pos>=r.__half)r.__pos-=r.__half;r.scrollLeft=r.__pos}
