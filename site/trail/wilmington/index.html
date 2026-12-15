@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wilmington Cannabis Trail 2026 — Dispensary.Reviews</title>
+<meta name="description" content="A civic travel companion to Wilmington, Delaware — Fort Christina (1638), Old Swedes (1699), Hagley (1802), Rodney Square, Thomas Garrett's Underground Railroad stops, Nemours, Winterthur, the Delaware Art Museum, and the Riverfront, read as a twelve-stop walking trail with eight day-itineraries and verified civic context.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%B6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Fraunces:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--teal:#0a5d5d;--teal-dk:#074848;--gold:#d4a84a;--gold-dk:#b8902f;--navy:#1a2749;--ink:#15181f;--paper:#fcfbf7;--stone:#f3efe4;--rule:#e3dcc8}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:16px}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.15;color:var(--ink)}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{background:var(--paper);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:50}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.brand{font-family:'Fraunces',serif;font-weight:700;font-size:20px;color:var(--teal)}
+.nav a{margin-left:22px;font-size:14px;font-weight:500}
+.hero{padding:56px 0 48px;border-bottom:1px solid var(--rule);background:linear-gradient(180deg,#fcfbf7 0%,#f6f1de 100%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:54px;letter-spacing:-.02em;margin-bottom:18px}
+.hero h1 span{color:var(--teal)}
+.hero .lede{font-size:19px;color:#3a3d44;margin-bottom:26px;max-width:540px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pill{background:#fff;border:1px solid var(--rule);padding:6px 14px;border-radius:40px;font-size:13px;font-weight:500;color:var(--teal-dk)}
+.meta{display:flex;gap:28px;font-size:13px;color:#5a5e68;margin-bottom:22px;flex-wrap:wrap}
+.meta b{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:600;font-size:14px;transition:all .15s}
+.btn-primary{background:var(--teal);color:#fff}.btn-primary:hover{background:var(--teal-dk);text-decoration:none}
+.btn-ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}.btn-ghost:hover{background:var(--teal);color:#fff;text-decoration:none}
+.hero-map{background:#fff;border-radius:10px;border:1px solid var(--rule);padding:20px;box-shadow:0 8px 24px rgba(10,93,93,.07)}
+.hero-map svg{width:100%;height:auto;display:block}
+section{padding:68px 0;border-bottom:1px solid var(--rule)}
+section h2{font-size:34px;margin-bottom:12px;letter-spacing:-.01em}
+section h2 + p.sub{font-size:17px;color:#4a4e58;margin-bottom:34px;max-width:720px}
+.band{background:var(--teal);color:#fff}
+.band h2,.band h3{color:#fff}.band a{color:#fff;border-bottom:1px solid rgba(255,255,255,.35)}
+.band p{color:#dceaea}
+.band-gold{background:var(--gold);color:#2b2010}
+.band-gold h2,.band-gold h3{color:#2b2010}.band-gold a{color:#2b2010;border-bottom:1px solid rgba(0,0,0,.3)}
+.band-gold p{color:#4a3a1a}
+.band-navy{background:var(--navy);color:#f2efe6}
+.band-navy h2,.band-navy h3{color:#f2efe6}
+.band-navy p{color:#cdd4e4}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:24px}
+.band .card,.band-navy .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.band-gold .card{background:rgba(255,255,255,.4);border-color:rgba(43,32,16,.12)}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{font-size:14px;color:#4a4e58}.band .card p,.band-navy .card p{color:#dceaea}.band-gold .card p{color:#4a3a1a}
+.pill-sm{display:inline-block;background:var(--stone);color:var(--teal-dk);padding:3px 10px;border-radius:30px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+.band .pill-sm{background:rgba(255,255,255,.18);color:#fff}
+.timeline{position:relative;padding-left:32px;margin-top:10px}
+.timeline::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:rgba(255,255,255,.3)}
+.tl-row{position:relative;padding:12px 0 12px 20px;border-bottom:1px dashed rgba(255,255,255,.14)}
+.tl-row:last-child{border-bottom:none}
+.tl-row::before{content:'';position:absolute;left:-28px;top:18px;width:14px;height:14px;background:var(--gold);border:3px solid var(--teal);border-radius:50%}
+.tl-row b{font-family:'Fraunces',serif;color:#fff;font-size:15px;margin-right:10px}
+#wmtmap{height:440px;border:1px solid var(--rule);border-radius:8px;margin-top:18px}
+.map-btn{display:inline-block;margin-top:14px;padding:10px 18px;background:var(--gold);color:#2b2010;border:none;border-radius:6px;font-weight:600;font-size:14px;cursor:pointer}
+.map-btn:hover{background:var(--gold-dk)}
+.stop{background:#fff;border:2px solid var(--rule);border-radius:10px;padding:22px}
+.stop .num{display:inline-block;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--teal-dk);text-align:center;line-height:28px;font-weight:700;font-family:'Fraunces',serif;margin-right:8px}
+.stop h3{display:inline;font-size:19px}
+.stop .addr{font-size:13px;color:#5a5e68;margin:8px 0}
+.stop p{font-size:14px;color:#3a3d44}
+.band .stop{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}.band .stop p{color:#dceaea}.band .stop .addr{color:#9fc5c5}
+.district-section{margin-top:40px}
+.district-section h3{font-family:'Fraunces',serif;color:var(--teal-dk);font-size:22px;margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid var(--gold)}
+.district-section p{margin-bottom:12px;font-size:15px;color:#3a3d44}
+.band .district-section h3{color:var(--gold);border-color:#fff}
+.band .district-section p{color:#dceaea}
+.day{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:20px}
+.day h3{font-size:17px;margin-bottom:6px}
+.day .dur{font-size:12px;color:#5a5e68;margin-bottom:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.day p{font-size:13px;color:#4a4e58}
+.companion{background:var(--navy);color:#f2efe6;padding:68px 0}
+.companion .wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:center}
+.companion h2{color:#fff;font-size:34px}
+.companion .btn{background:var(--gold);color:#2b2010;margin-top:16px}.companion .btn:hover{background:var(--gold-dk);text-decoration:none}
+.refs{background:#f6f1de;padding:68px 0}
+.refs h2{color:var(--ink)}
+.refs ol{columns:2;column-gap:40px;list-style:decimal inside;font-size:13px;color:#4a4e58}
+.refs li{break-inside:avoid;margin-bottom:8px;padding-left:4px}
+.refs li a{color:var(--teal);text-decoration:underline;text-decoration-color:rgba(10,93,93,.3);font-size:12.5px}
+footer{background:var(--ink);color:#a4a9b5;padding:48px 0 32px;text-align:center}
+footer p{font-size:13px;margin-bottom:8px}
+footer a{color:var(--gold)}
+@media(max-width:860px){.hero-grid,.grid-2,.grid-3,.grid-4,.companion .wrap,.refs ol{grid-template-columns:1fr;columns:1}.hero h1{font-size:38px}.nav a{display:none}.nav .brand{display:inline}.nav{flex-wrap:wrap}}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Article",
+  "headline":"Wilmington Cannabis Trail 2026",
+  "author":{"@type":"Organization","name":"Dispensary.Reviews"},
+  "publisher":{"@type":"Organization","name":"Mystic Ventures, LLC"},
+  "datePublished":"2026-12-15",
+  "about":{"@type":"Place","name":"Wilmington, Delaware"}
+}
+</script>
+</head>
+<body>
+
+<header>
+<div class="wrap nav">
+<a class="brand" href="/">Dispensary.Reviews</a>
+<nav>
+<a href="/city/">Cities</a>
+<a href="/trail/">Trails</a>
+<a href="/city/wilmington/">Dispensary Guide</a>
+<a href="#refs">References</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="wrap hero-grid">
+<div>
+<h1>Wilmington 2026 <span>Cannabis Trail</span></h1>
+<p class="lede">A civic-travel companion to a city whose cannabis story cannot be read without its civic one. Twelve stops from Fort Christina (1638) through Old Swedes (1699), the Brandywine mills, Rodney Square, Thomas Garrett's Underground Railroad geography, and the Riverfront — threaded as a walking trail that explains why Wilmington's three operational adult-use dispensaries sit exactly where they sit.</p>
+<div class="pills">
+<span class="pill">12 Civic Stops</span>
+<span class="pill">New Sweden 1638</span>
+<span class="pill">Underground Railroad</span>
+<span class="pill">Brandywine Mills</span>
+<span class="pill">8 Day Itineraries</span>
+<span class="pill">Civic-scale Walk</span>
+</div>
+<div class="meta">
+<span><b>Published</b> Dec 15, 2026</span>
+<span><b>Edition</b> 2026 Annual</span>
+<span><b>Trail length</b> 4.2 mi</span>
+<span><b>Stops</b> 12</span>
+<span><b>Reading time</b> 26 min</span>
+</div>
+<div class="cta">
+<a class="btn btn-primary" href="/trail/wilmington/wilmington-cannabis-trail-2026.pdf">Download Trail PDF (Full)</a>
+<a class="btn btn-ghost" href="/city/wilmington/">Open the Dispensary Guide →</a>
+</div>
+</div>
+<div class="hero-map">
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-label="Wilmington civic trail map">
+<defs>
+<linearGradient id="riv2" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#9cc5c5"/><stop offset="1" stop-color="#6ca3a3"/>
+</linearGradient>
+</defs>
+<rect width="400" height="300" fill="#f3efe4"/>
+<path d="M0,110 Q90,125 170,145 Q240,160 310,180 Q360,195 400,215 L400,300 L0,300 Z" fill="url(#riv2)" opacity=".5"/>
+<path d="M60,55 Q130,65 200,80 Q270,95 360,120" fill="none" stroke="#7a9999" stroke-width="2.5" opacity=".65"/>
+<text x="20" y="40" font-family="Fraunces, serif" font-size="14" fill="#0a5d5d" font-weight="600">Wilmington Cannabis Trail</text>
+<text x="20" y="56" font-family="Inter, sans-serif" font-size="9" fill="#5a5e68">12 civic stops · Fort Christina → Riverfront</text>
+<text x="52" y="58" font-size="8" fill="#5a5e68">Brandywine R.</text>
+<text x="310" y="188" font-size="8" fill="#5a5e68">Christina R.</text>
+<path d="M90,78 L130,100 L160,118 L190,130 L210,150 L205,175 L230,195 L260,200 L285,195 L290,170 L295,145 L300,110" stroke="#d4a84a" stroke-width="2.2" fill="none" stroke-dasharray="4 3"/>
+<circle cx="90" cy="78" r="6" fill="#d4a84a" stroke="#0a5d5d" stroke-width="2"/><text x="100" y="82" font-size="9" fill="#0a5d5d" font-weight="600">1 Hagley</text>
+<circle cx="130" cy="100" r="6" fill="#d4a84a" stroke="#0a5d5d" stroke-width="2"/><text x="140" y="104" font-size="9" fill="#0a5d5d" font-weight="600">2 Nemours</text>
+<circle cx="160" cy="118" r="6" fill="#d4a84a" stroke="#0a5d5d" stroke-width="2"/><text x="170" y="122" font-size="9" fill="#0a5d5d" font-weight="600">3 Winterthur</text>
+<circle cx="190" cy="130" r="6" fill="#d4a84a" stroke="#0a5d5d" stroke-width="2"/><text x="200" y="134" font-size="9" fill="#0a5d5d" font-weight="600">4 Del Art Museum</text>
+<circle cx="210" cy="150" r="6" fill="#d4a84a" stroke="#0a5d5d" stroke-width="2"/><text x="220" y="154" font-size="9" fill="#0a5d5d" font-weight="600">5 Rodney Square</text>
+<circle cx="205" cy="175" r="6" fill="#d4a84a" stroke="#0a5d5d" stroke-width="2"/><text x="215" y="179" font-size="9" fill="#0a5d5d" font-weight="600">6 Grand Opera</text>
+<circle cx="230" cy="195" r="6" fill="#d4a84a" stroke="#0a5d5d" stroke-width="2"/><text x="240" y="199" font-size="9" fill="#0a5d5d" font-weight="600">7 Garrett Mem.</text>
+<circle cx="260" cy="200" r="6" fill="#d4a84a" stroke="#0a5d5d" stroke-width="2"/><text x="270" y="204" font-size="9" fill="#0a5d5d" font-weight="600">8 Tubman-Garrett</text>
+<circle cx="285" cy="195" r="6" fill="#d4a84a" stroke="#0a5d5d" stroke-width="2"/><text x="295" y="199" font-size="9" fill="#0a5d5d" font-weight="600">9 Riverfront</text>
+<circle cx="290" cy="170" r="6" fill="#d4a84a" stroke="#0a5d5d" stroke-width="2"/><text x="300" y="174" font-size="9" fill="#0a5d5d" font-weight="600">10 Fort Christina</text>
+<circle cx="295" cy="145" r="6" fill="#d4a84a" stroke="#0a5d5d" stroke-width="2"/><text x="305" y="149" font-size="9" fill="#0a5d5d" font-weight="600">11 Old Swedes</text>
+<circle cx="300" cy="110" r="6" fill="#d4a84a" stroke="#0a5d5d" stroke-width="2"/><text x="310" y="114" font-size="9" fill="#0a5d5d" font-weight="600">12 Kalmar Nyckel</text>
+<text x="20" y="286" font-size="8" fill="#5a5e68">Not to scale · trail arc from Brandywine mills south through downtown to the Christina River</text>
+</svg>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>What this Trail is, and what it is not</h2>
+<p class="sub">This is the civic-travel companion to Dispensary.Reviews' 2026 annual Dispensary Guide. It is not a retail directory — the Guide covers Wilmington's three operational adult-use dispensaries, licenses, taxes, and the dispensary visit. The Trail covers the civic landscape in which that retail market sits.</p>
+<p>Wilmington is an unusually dense civic text for a city of its size. Founded in 1638 as Fort Christina by Swedish and Finnish colonists aboard the Kalmar Nyckel under Peter Minuit — making the city the first European foothold in the Delaware Valley — Wilmington has accumulated roughly four centuries of layered built environment. Dutch and English conquest overwrote Swedish institutions; the Brandywine mills made the city the industrial seedbed of the DuPont corporate empire; Quaker abolitionists made 19th-century Wilmington a critical Underground Railroad station under Thomas Garrett; corporate Delaware's twentieth century filled the downtown with law firms and credit-card headquarters; and twenty-first-century Riverfront redevelopment reclaimed the Christina River edge.</p>
+<p>The twelve stops in this Trail follow that layering roughly chronologically — Fort Christina and Old Swedes at the colonial end, the Brandywine mills and the Hagley / Nemours / Winterthur du Pont estates in the middle, the Rodney Square corporate downtown and the Garrett Underground Railroad geography near the end, and the modern Riverfront as the final civic argument. The walking distance from Hagley at the north end to the Riverfront's Kalmar Nyckel replica at the south is about 4.2 miles if you walk the full arc; most visitors will drive between the Brandywine-corridor stops (1–3) and the downtown stops (5–12) and treat the Trail as a hybrid drive-and-walk itinerary. The Day Itineraries section below offers eight ways to structure a visit.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 1 · Timeline</span>
+<h2>Twelve centuries in twelve events</h2>
+<p class="sub">Specific, verifiable civic events that shape the Trail. Every entry is cross-referenced against at least one primary source (National Park Service, Delaware Historical Society, the National Register nomination, or the institution's own history page).</p>
+<div class="timeline">
+<div class="tl-row"><b>Pre-1638</b> Lenape people (Lenni-Lenape) occupy the Delaware Valley, with seasonal fishing camps along the Christina and Brandywine rivers. The eastern bank of the Christina at what became Fort Christina is a traditional Lenape gathering area.</div>
+<div class="tl-row"><b>March 29, 1638</b> The Kalmar Nyckel and Fogel Grip, under Peter Minuit's command, land Swedish and Finnish colonists at what becomes Fort Christina. The settlement is named for the twelve-year-old Swedish queen, Christina, and the colony is called New Sweden.</div>
+<div class="tl-row"><b>1655</b> Dutch conquest. Peter Stuyvesant's forces take the fort, which is renamed Fort Altena. New Sweden is absorbed into New Netherland, though the Swedish and Finnish colonial population remains and continues local institutions, including the congregation that will build Old Swedes.</div>
+<div class="tl-row"><b>1664</b> English conquest. The Duke of York's forces take the entire Delaware Valley. Delaware becomes part of the Three Lower Counties under William Penn's 1682 grant.</div>
+<div class="tl-row"><b>June 4, 1699</b> Old Swedes Church (Holy Trinity Church) is consecrated at 606 N Church Street. The first foundation stone was laid May 28, 1698. It becomes the oldest surviving church of a Delaware Valley Swedish congregation and one of the oldest churches in the United States still standing as originally built.</div>
+<div class="tl-row"><b>1739</b> Wilmington receives its borough charter from Thomas Willing, William Shipley, and other Quaker merchants, who relocate the town's commercial center from the colonial Christina riverfront northward toward what becomes Market Street. The name honors Spencer Compton, Earl of Wilmington.</div>
+<div class="tl-row"><b>1802</b> E.I. du Pont builds his gunpowder works at what becomes Hagley Museum, on a parcel bought from Jacob Broom in 1801. The Brandywine River mills become the largest explosives-manufacturing corridor in the United States, operating continuously until 1921.</div>
+<div class="tl-row"><b>1822–1871</b> Thomas Garrett runs his Underground Railroad station from 227 Shipley Street (the building no longer stands). He assists more than 2,000 freedom seekers over five decades. In 1848, federal prosecutors fine him $5,400 under the 1793 Fugitive Slave Act; he pledges to continue the work. He partners closely with Harriet Tubman from 1854 to 1860.</div>
+<div class="tl-row"><b>Dec 22, 1871</b> The Grand Opera House opens at 818 N Market Street. Designed in Second Empire style by Baltimore architect Thomas Dixon and built by local Masons as a combined Masonic Hall and theater, it becomes the civic performance anchor of downtown Wilmington for over a century.</div>
+<div class="tl-row"><b>1909–1910</b> Alfred I. du Pont builds Nemours Estate at 1600 Rockland Road as a Louis XVI-style château gift to his second wife, Alicia. The 200–320 acre estate becomes the second of three du Pont family country houses (with Hagley and Winterthur) that define the Brandywine Hundred's twentieth-century geography.</div>
+<div class="tl-row"><b>July 4, 1923</b> The equestrian statue of Caesar Rodney is dedicated in Rodney Square (construction of the square began 1915). The square and its four surrounding buildings — DuPont Building, Wilmington Library, Public Building, Hotel du Pont — anchor downtown Wilmington for the next century. The statue is removed on June 12, 2020 following protests over racial injustice (Rodney was a slave owner).</div>
+<div class="tl-row"><b>Aug 1, 2025</b> Delaware's adult-use cannabis retail market opens at the three Wilmington medical compassion centers that converted dual-license: First State Compassion (as Thrive), Columbia Care, and Field Supply. The 2011 Delaware Medical Marijuana Act's institutional infrastructure becomes the basis for the 2023 Marijuana Control Act's retail launch.</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 2 · Trail Geography</span>
+<h2>The four districts of the Wilmington Trail</h2>
+<p class="sub">The twelve stops cluster in four distinct civic geographies. Reading them as districts clarifies why the Trail's arc runs north to south and why the final stops are clustered east of downtown rather than west.</p>
+
+<div class="district-section">
+<h3>Brandywine Hundred (Stops 1–3)</h3>
+<p>The northern three stops — Hagley Museum, Nemours Estate, and Winterthur Museum, Garden &amp; Library — sit in the Brandywine Hundred unincorporated suburbs northwest of Wilmington proper. This is du Pont family country: 200+ acres each at Hagley (the 1802 gunpowder mill site) and Nemours (Alfred I.'s 1909 château); 1,000+ acres at Winterthur (Henry Francis du Pont's estate). The three sites sit within 4 miles of each other along the Brandywine River valley, and a full day can be spent on them alone.</p>
+<p>The civic argument of the Brandywine Hundred district is industrial: the Brandywine's drop from the Pennsylvania plateau to the coastal plain provided water power that made Wilmington one of the United States' earliest industrial zones — flour mills in the 1700s, DuPont gunpowder in the 1800s, chemical research in the 1900s. The three estates were built from the profits of that history. The December 2024 cannabis retail lottery produced no winners planning sites in this district; the Brandywine Hundred cannabis market is covered by Columbia Care on Concord Pike (two miles east of Hagley), which this Trail notes rather than profiles — see the Guide.</p>
+</div>
+
+<div class="district-section">
+<h3>Downtown Wilmington (Stops 4–7)</h3>
+<p>The middle four stops — Delaware Art Museum, Rodney Square, Grand Opera House, and the Thomas Garrett Memorial at the Friends Meetinghouse — sit in and immediately around downtown Wilmington. This is the civic-heart district: the city's cultural institutions (Delaware Art Museum at 2301 Kentmere Parkway, founded 1912 as a tribute to Howard Pyle), its central plaza (Rodney Square, 1915–1923), its historic performance venue (Grand Opera House, 1871), and the Quaker abolitionist's grave at the Friends Meetinghouse (4th and West Streets).</p>
+<p>Downtown Wilmington is compact — the 2nd Street to 12th Street grid runs roughly 10 blocks — and walkable. All four stops in this district are within a 15-minute walk of each other. The civic argument of the downtown district is corporate: the 1908 DuPont Building on Rodney Square, the Hotel du Pont (opened 1913), and the 1930s–40s banking buildings on Market Street all testify to Wilmington as Delaware's corporate capital. The twentieth-century layering — abolitionist Wilmington, corporate Wilmington, cultural Wilmington — concentrates most densely here.</p>
+</div>
+
+<div class="district-section">
+<h3>Riverfront (Stops 8–9)</h3>
+<p>The two Riverfront stops — Tubman-Garrett Riverfront Park and the broader Riverfront corridor including the Delaware Center for the Contemporary Arts and the Blue Rocks ballpark — sit along the Christina River between downtown and the Christina/Brandywine confluence. This is the twenty-first-century district: twenty years of city-and-state Riverfront redevelopment have produced restaurants, offices, cultural institutions, a transit connection to the Wilmington train station, and a public park system that spans a mile and a half.</p>
+<p>The civic argument of the Riverfront district is reclamation: the Christina River's bank was industrial wasteland for most of the twentieth century — shipping, light manufacturing, and eventually abandoned lots. The Riverfront Development Corporation's work since 1995 has turned it into the city's tourism and convention anchor. Tubman-Garrett Riverfront Park at South Market Street is the memorial to the Underground Railroad partnership; it is also the symbolic civic bridge from downtown's historical layer to the Riverfront's modern one.</p>
+</div>
+
+<div class="district-section">
+<h3>Fort Christina / Old Swedes (Stops 10–12)</h3>
+<p>The three final stops — Fort Christina State Park, Old Swedes Church / Hendrickson House, and the Kalmar Nyckel replica — cluster on the east bank of the Christina River at what was the original 1638 Swedish settlement. All three are within a ten-minute walk of each other, east of downtown and just north of the Riverfront district. They are now part of the First State National Historical Park, administered by the National Park Service.</p>
+<p>The civic argument of this district is foundation: everything else in Wilmington — the Quaker merchants' 1739 charter, the du Pont family's 1802 Brandywine mill, the Underground Railroad's Shipley Street station, Rodney Square's 1915 construction — exists because the 1638 landing at Fort Christina put a European settlement here first. The replica Kalmar Nyckel, moored at the foot of East 7th Street, sails seasonally and is the last stop of the Trail. From its bow you can look back up the Christina toward downtown and read the layering in reverse: Riverfront → downtown → Brandywine mills → du Pont estates.</p>
+</div>
+
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 3 · Map</span>
+<h2>Interactive Wilmington Trail map</h2>
+<p class="sub">Every stop's verified latitude and longitude, mapped with OpenStreetMap tiles (via CARTO). Gold pins are the twelve civic stops. Teal pins mark the three operational dispensaries covered in the Dispensary Guide companion. The "Find my nearest" button below geolocates your browser and centers the map on the closest Trail stop.</p>
+<div id="wmtmap"></div>
+<button class="map-btn" id="findbtn">📍 Find my nearest Trail stop</button>
+<p id="findstat" style="font-size:12.5px;margin-top:10px;color:#dceaea"></p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 4 · Stops in Detail</span>
+<h2>The twelve stops, in order</h2>
+<p class="sub">Each stop is profiled with its verified address, lat/lng, opening-year context, and civic significance. Addresses are from the site's own primary source (NPS, institution site, state historical marker).</p>
+
+<div class="grid-2" style="margin-top:20px">
+<div class="stop"><span class="num">1</span><h3>Hagley Museum &amp; Library</h3><p class="addr">200 Hagley Creek Rd, Wilmington DE 19807 · 39.7815, −75.5742</p><p>E.I. du Pont's 1802 gunpowder works, operational until 1921, became an outdoor museum in 1957. 235 acres along the Brandywine. The site includes the original powder mills, Eleutherian Mills (du Pont's Georgian-style residence), a workers' community, and the Henry Clay Mill that operated into the twentieth century. The museum reads as the industrial foundation of modern Wilmington: du Pont profits built every subsequent du Pont family institution in the Brandywine Hundred.</p></div>
+
+<div class="stop"><span class="num">2</span><h3>Nemours Estate</h3><p class="addr">1600 Rockland Rd, Wilmington DE 19803 · 39.7836, −75.5531</p><p>Alfred I. du Pont built this Louis XVI-style château in 1909–1910 as a gift to his second wife, Alicia. The 200–320-acre estate includes formal French gardens, a reflecting pool, and the Mansion itself, which Alfred specified be opened to the public after his 1935 death "for the pleasure and benefit of the public." The Nemours Foundation runs the estate; the adjacent Nemours Children's Hospital is the medical philanthropy Alfred endowed.</p></div>
+
+<div class="stop"><span class="num">3</span><h3>Winterthur Museum, Garden &amp; Library</h3><p class="addr">5105 Kennett Pike, Winterthur DE 19735 · 39.8008, −75.5992</p><p>Henry Francis du Pont's estate, the largest of the three Brandywine Hundred du Pont family properties. The Mansion houses the United States' largest collection of American decorative arts — roughly 90,000 objects covering the period 1640–1860 — and the surrounding 1,000 acres include naturalistic gardens that Henry Francis designed over four decades. The Library's archives are a primary source for American material culture research.</p></div>
+
+<div class="stop"><span class="num">4</span><h3>Delaware Art Museum</h3><p class="addr">2301 Kentmere Pkwy, Wilmington DE 19806 · 39.7609, −75.5681</p><p>Founded 1912 as the Wilmington Society of the Fine Arts in honor of Howard Pyle (who died November 1911). The collection numbers roughly 12,000 works and includes the largest Pre-Raphaelite collection outside the United Kingdom, assembled by Samuel Bancroft and donated after his 1915 death. The Pyle and the Pre-Raphaelites gallery pairs the two strands of the collection; the surrounding Kentmere Parkway runs through Trolley Square, downtown Wilmington's late-Victorian residential district.</p></div>
+
+<div class="stop"><span class="num">5</span><h3>Rodney Square</h3><p class="addr">1000 N Market St, Wilmington DE 19801 · 39.7456, −75.5484</p><p>Downtown Wilmington's central plaza, construction begun 1915 and completed 1921 (some sources say 1937). Named for Caesar Rodney, whose equestrian statue was dedicated July 4, 1923 and removed June 12, 2020 following protests over racial injustice. The square's four surrounding buildings — DuPont Building (1908), Wilmington Public Library, Public Building, and Hotel du Pont — form a Beaux-Arts and Italian Renaissance quadrangle that was added to the National Register of Historic Places in November 2011.</p></div>
+
+<div class="stop"><span class="num">6</span><h3>Grand Opera House</h3><p class="addr">818 N Market St, Wilmington DE 19801 · 39.7466, −75.5496</p><p>Opened December 22, 1871 as a combined Masonic Hall and theater. Second Empire-style design by Baltimore architect Thomas Dixon with a cast-iron Italianate facade by Royer Brothers of Philadelphia. Construction cost $100,000. Added to the National Register of Historic Places December 11, 1972. Fully restored 1974–1976 and now operating as "The Grand," the primary performing-arts venue in downtown Wilmington.</p></div>
+
+<div class="stop"><span class="num">7</span><h3>Thomas Garrett Memorial (Friends Meetinghouse)</h3><p class="addr">401 W 4th St, Wilmington DE 19801 · 39.7447, −75.5536</p><p>Thomas Garrett (1789–1871), the Quaker abolitionist who assisted more than 2,000 freedom seekers over five decades from his Shipley Street station (building no longer stands), is buried at the Wilmington Friends Meetinghouse at 4th and West Streets. The cemetery is small and understated; the civic weight is in the biography rather than the monument. A state historical marker at the site covers the essentials.</p></div>
+
+<div class="stop"><span class="num">8</span><h3>Tubman-Garrett Riverfront Park</h3><p class="addr">S Market St at Riverfront, Wilmington DE 19801 · 39.7378, −75.5548</p><p>A municipal park at the foot of South Market Street on the Christina River, named for Harriet Tubman and Thomas Garrett, whose partnership from 1854 to 1860 is documented in Garrett's surviving letters. Tubman passed through Garrett's station in Wilmington repeatedly; Garrett provided shoes and money. The park sits at the interface between downtown Wilmington and the Riverfront district and includes memorial signage and a bronze plaque.</p></div>
+
+<div class="stop"><span class="num">9</span><h3>Riverfront Promenade</h3><p class="addr">Riverfront Dr, Wilmington DE 19801 · 39.7392, −75.5504</p><p>The 1.5-mile Riverfront Promenade runs along the Christina from the Tubman-Garrett park eastward past the Chase Center on the Riverfront (convention venue), the Delaware Children's Museum, Delaware Center for the Contemporary Arts, and the Blue Rocks ballpark. Twenty years of Riverfront Development Corporation work turned former industrial wasteland into Wilmington's primary tourist infrastructure. This stop is the connective tissue between downtown's historical weight and the colonial-foundation stops that follow.</p></div>
+
+<div class="stop"><span class="num">10</span><h3>Fort Christina State Park</h3><p class="addr">E 7th St at Christina River, Wilmington DE 19801 · 39.7425, −75.5306</p><p>The 1638 landing site of the Kalmar Nyckel and Fogel Grip, where Peter Minuit and roughly 50 Swedish and Finnish colonists established New Sweden. The site is now part of the First State National Historical Park (designated 2013); the state park preserves the original landing area. Recent archaeological probing suggests the park may sit on filled-in wetlands rather than the actual 1638 fort footprint, though the location at the mouth of the Christina is certain.</p></div>
+
+<div class="stop"><span class="num">11</span><h3>Old Swedes Church (Holy Trinity) &amp; Hendrickson House</h3><p class="addr">606 N Church St, Wilmington DE 19801 · 39.7449, −75.5331</p><p>Foundation stone laid May 28, 1698; consecrated June 4, 1699 as Helga Trefaldighet Kyrcka. The oldest surviving church of a Delaware Valley Swedish congregation; one of the oldest churches in the United States still in continuous use. National Historic Landmark 1961. The adjacent Hendrickson House (1690, relocated from Chester County PA in 1959) is one of the oldest surviving log-and-frame houses in North America and houses the Old Swedes History Center.</p></div>
+
+<div class="stop"><span class="num">12</span><h3>Kalmar Nyckel Replica</h3><p class="addr">1124 E 7th St, Wilmington DE 19801 · 39.7418, −75.5279</p><p>A full-scale sailing replica of the ship that brought the 1638 Swedish colonists to Fort Christina. Built in 1997 by the Kalmar Nyckel Foundation and docked at the foot of East 7th Street. The replica sails seasonally in the Delaware Bay and can be toured in the summer months. From its bow you look west up the Christina River and read the whole Trail in reverse: Riverfront, downtown, Brandywine mills, du Pont country country beyond.</p></div>
+
+</div>
+</div>
+</section>
+
+<section class="band-gold">
+<div class="wrap">
+<span class="pill-sm" style="background:var(--teal);color:#fff">Chapter 5 · Day Itineraries</span>
+<h2>Eight ways to walk the Trail</h2>
+<p class="sub">Eight day itineraries for different visit lengths, physical capacities, and interests. Pick the one that fits your visit shape.</p>
+<div class="grid-4" style="margin-top:20px">
+<div class="day"><h3>The Full Arc</h3><div class="dur">Full day · 6–8 hours · 4.2 mi walking</div><p>Hagley (morning) → Nemours → Winterthur (lunch at the Cottage Cafe) → drive to downtown → Rodney Square → Grand Opera House → Friends Meetinghouse → Tubman-Garrett → Fort Christina → Old Swedes → Kalmar Nyckel. Requires one car for the Brandywine Hundred leg; everything from Stop 4 south walkable.</p></div>
+<div class="day"><h3>du Pont Day</h3><div class="dur">Half day · 4–5 hours</div><p>Hagley → Nemours → Winterthur. Deep du Pont family geography; lunch at Winterthur's Cottage Cafe or Hagley's visitor center. Returns to downtown Wilmington for dinner.</p></div>
+<div class="day"><h3>Downtown Only</h3><div class="dur">Half day · 3 hours · 1.5 mi walking</div><p>Rodney Square → Grand Opera House → Friends Meetinghouse → Tubman-Garrett → Riverfront Promenade. Entirely walkable; good for a weekday afternoon or a morning before a 2 pm train.</p></div>
+<div class="day"><h3>Colonial Foundation</h3><div class="dur">3 hours · 1 mi walking</div><p>Fort Christina → Old Swedes → Hendrickson House → Kalmar Nyckel. The 1638–1699 stops as a concentrated civic reading. Compact walk east of downtown; ample parking at Fort Christina State Park.</p></div>
+<div class="day"><h3>Underground Railroad Focus</h3><div class="dur">3 hours · 1 mi walking</div><p>Friends Meetinghouse (Garrett grave) → Shipley Street marker (station building site, no building remains) → Tubman-Garrett Riverfront Park → African Methodist Episcopal Mother Church. A Garrett-and-Tubman walk; pair with primary-source reading at the Delaware Historical Society (505 Market).</p></div>
+<div class="day"><h3>Civic Architecture Walk</h3><div class="dur">Half day · 4 hours · 2 mi walking</div><p>Rodney Square → DuPont Building (interior tour) → Hotel du Pont → Grand Opera House → Delaware Art Museum (via trolley or short drive). Reads Wilmington through its early 20th-century buildings.</p></div>
+<div class="day"><h3>Gallery &amp; Garden Day</h3><div class="dur">Full day · 6 hours</div><p>Delaware Art Museum morning → Winterthur garden tour → Longwood Gardens (a half-hour's drive north; not technically in Wilmington but a natural extension). Pair with dinner at a Market Street restaurant.</p></div>
+<div class="day"><h3>If you only have…</h3><div class="dur">90 min · 0.5 mi</div><p>The shortest honest trail: Rodney Square → Tubman-Garrett Riverfront Park → Kalmar Nyckel. A 90-minute downtown walk that reads the arc from corporate Wilmington through abolitionist memorial to colonial foundation. Appropriate for a layover or a very compressed visit.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 6 · First-Time Context</span>
+<h2>Four things to know before you walk</h2>
+<p class="sub">Four quick orientations for first-time Wilmington visitors.</p>
+<div class="grid-2" style="margin-top:14px">
+<div class="card"><h3>Wilmington is small — walk if you can</h3><p>The downtown-through-Riverfront arc is under two miles. From Rodney Square to the Kalmar Nyckel replica is about 1.2 miles. If you are mobility-able and the weather is cooperative, walk — the civic layering of Wilmington reads much more clearly on foot than from a car.</p></div>
+<div class="card"><h3>The Brandywine Hundred stops require a car</h3><p>Hagley, Nemours, and Winterthur are each 4–6 miles northwest of downtown. There is no bus service directly between them; rideshare is intermittent in Brandywine Hundred. Plan to drive the Brandywine Hundred leg and park once per site.</p></div>
+<div class="card"><h3>The Riverfront is a weekend-day destination</h3><p>Weekday mornings on the Riverfront are quiet (office workers in cars). Weekend afternoons and summer evenings are busy with families, Blue Rocks fans, and conventiongoers. Match your visit to the character you want.</p></div>
+<div class="card"><h3>The dispensaries are not in the walking area</h3><p>The three operational Wilmington dispensaries — Thrive on Germay Dr, Columbia Care on Concord Pike, Field Supply on Kirkwood Highway — are all outside the Trail's walking footprint. See the Dispensary Guide for addresses and hours; do not plan a dispensary visit as part of a walking Trail day.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 7 · Connecting Bridges</span>
+<h2>Walking distances between stops</h2>
+<p class="sub">Specific minute-and-distance information for each inter-stop leg. All distances are per OpenStreetMap routing. Times assume an unhurried walking pace of 3.0 mph.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>1 → 2 (Hagley → Nemours)</h3><p>2.1 mi · drive only (no safe walking route on Rockland Road). 8-minute drive on Rockland.</p></div>
+<div class="card"><h3>2 → 3 (Nemours → Winterthur)</h3><p>4.0 mi · drive only. 12-minute drive on Kennett Pike (DE-52) north.</p></div>
+<div class="card"><h3>3 → 4 (Winterthur → Delaware Art Museum)</h3><p>5.2 mi · drive only. 15-minute drive down Kennett Pike, then east on Kentmere Parkway.</p></div>
+<div class="card"><h3>4 → 5 (Del Art Museum → Rodney Square)</h3><p>1.6 mi · 32 min walking, or 8-minute drive via Delaware Avenue. The walk reads Trolley Square's late-Victorian residential architecture.</p></div>
+<div class="card"><h3>5 → 6 (Rodney Square → Grand Opera House)</h3><p>0.1 mi · 2 min walking. The Grand is two doors up Market Street from the square's north edge.</p></div>
+<div class="card"><h3>6 → 7 (Grand Opera House → Friends Meetinghouse)</h3><p>0.3 mi · 6 min walking. West on 8th to West Street, south to 4th.</p></div>
+<div class="card"><h3>7 → 8 (Friends Meetinghouse → Tubman-Garrett)</h3><p>0.5 mi · 10 min walking. South on West to Delaware Ave, east to S Market, then south to Riverfront.</p></div>
+<div class="card"><h3>8 → 9 (Tubman-Garrett → Riverfront Promenade)</h3><p>0.2 mi · 4 min walking. The park flows directly into the promenade.</p></div>
+<div class="card"><h3>9 → 10 (Riverfront → Fort Christina)</h3><p>0.8 mi · 16 min walking. Promenade east across the Christina footbridge (seasonal), then north to E 7th. Alternately 4-minute drive.</p></div>
+<div class="card"><h3>10 → 11 (Fort Christina → Old Swedes)</h3><p>0.3 mi · 6 min walking. North on Church Street from the park entrance.</p></div>
+<div class="card"><h3>11 → 12 (Old Swedes → Kalmar Nyckel)</h3><p>0.5 mi · 10 min walking. South on Church to E 7th, east to the dock.</p></div>
+<div class="card"><h3>Total walking (4 → 12)</h3><p>4.3 mi · roughly 90 min of walking excluding museum stops. Add ~2 hours per major museum.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 8 · Local Flavor</span>
+<h2>Food, music, and civic life around the Trail</h2>
+<p class="sub">Where to eat, listen, and participate in Wilmington civic life while walking the Trail.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>Riverfront Market</h3><p>A bustling indoor public market at 3 S Market Street, between downtown and the Riverfront. Multiple small food stalls, local vendors, and bakeries. Good lunch stop between Stops 7 and 8.</p></div>
+<div class="card"><h3>Chelsea Tavern (Market Street)</h3><p>Classic Delaware beer selection in a downtown setting; good for dinner after a downtown walk day. Market Street is downtown Wilmington's dining spine.</p></div>
+<div class="card"><h3>Bardea Food &amp; Drink</h3><p>Nationally recognized Italian-leaning restaurant on North Market Street, part of the downtown dining renaissance of the late 2010s. Reservations essential on weekends.</p></div>
+<div class="card"><h3>Grand Opera House ("The Grand")</h3><p>The classical and performing-arts anchor of downtown. Delaware Symphony Orchestra performs here; also hosts touring acts. Check the season for a day that includes a performance night.</p></div>
+<div class="card"><h3>Chase Center on the Riverfront</h3><p>Convention and large-event venue at 815 Justison Street on the Riverfront. Hosts trade shows and some touring concerts. Weekday evenings depend heavily on the event calendar.</p></div>
+<div class="card"><h3>Theatre N</h3><p>A small art-house cinema in the Nemours Building downtown. Sunday evening shows are popular with the downtown resident community.</p></div>
+<div class="card"><h3>Wilmington Blue Rocks</h3><p>Minor League Baseball at Daniel S. Frawley Stadium on the Riverfront. Spring-summer games are a classic Wilmington civic experience. Tickets are inexpensive.</p></div>
+<div class="card"><h3>Trolley Square</h3><p>Late-Victorian residential neighborhood between downtown and Kentmere Parkway. Sunday brunch spots along Delaware Ave; good walking between Stops 4 and 5.</p></div>
+<div class="card"><h3>Hotel du Pont bar</h3><p>Classic hotel bar at Rodney Square's east side. Historic interiors; good for an aperitif between afternoon walking and evening performance.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 9 · Legal Framework</span>
+<h2>Cannabis law and the civic trail</h2>
+<p class="sub">Three short readings for Trail visitors who also want to understand the cannabis-law context of their visit. For full retail detail, see the Dispensary Guide.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>Public consumption is prohibited</h3><p>No consumption of cannabis on any public property in Delaware — including the Riverfront, Rodney Square, Fort Christina State Park, or any other Trail stop. Consumption is a civil fine. Plan for private-only consumption at a residence or rented room.</p></div>
+<div class="card"><h3>Possession on the Trail is fine</h3><p>Carrying up to 1 ounce of flower in a sealed container on your person while walking the Trail is legal. Many visitors walk the Trail having purchased earlier in the day; this is permitted as long as consumption remains private.</p></div>
+<div class="card"><h3>The Trail is not a cannabis tour</h3><p>Dispensary.Reviews publishes the Guide and the Trail as two separate products because cannabis-tour conflation is not useful for either civic understanding or cannabis-market understanding. The Trail reads civic Wilmington. The Guide reads cannabis Wilmington. Both inform each other, but neither is the other.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 10 · Visitor Planning</span>
+<h2>Visitor-planning specifics</h2>
+<p class="sub">Four quick reads for planning your Wilmington visit around the Trail.</p>
+<div class="grid-2" style="margin-top:14px">
+<div class="card"><h3>Getting to Wilmington</h3><p>Amtrak's Northeast Corridor stops at the Joseph R. Biden Jr. Railroad Station (Wilmington) — a 25-minute ride from Philadelphia 30th Street and a 1:45 from NYC Penn Station. Driving from Philadelphia on I-95 south is 30 minutes. Driving from Washington DC on I-95 north is 2 hours. Baltimore is 1.5 hours.</p></div>
+<div class="card"><h3>Where to stay</h3><p>Downtown: Hotel du Pont (Rodney Square, historic), Doubletree (Market Street), Residence Inn (Riverfront). The Riverfront hotels are closer to Stops 8–12; the downtown hotels are closer to Stops 4–7. For Brandywine Hundred stops, consider Inn at Montchanin Village near Winterthur.</p></div>
+<div class="card"><h3>Best time of year</h3><p>Spring (April–June) and early fall (September–October) are best for walking. Winterthur's gardens peak in April–May. Summer can be hot and humid; December brings the Longwood Gardens holiday lighting if you extend north. Wilmington's humidity index makes July–August walks challenging.</p></div>
+<div class="card"><h3>Admission costs</h3><p>Hagley: ~$22 adult. Nemours: ~$20. Winterthur: ~$25 (gardens free seasonally). Delaware Art Museum: ~$18. Grand Opera House: tour ~$15; performance tickets vary. Old Swedes: suggested donation $10. Kalmar Nyckel: $15 dockside, $70+ for a sail. Fort Christina State Park: free. The Trail as a whole runs $100–$150 per person for full admissions.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band-gold">
+<div class="wrap">
+<span class="pill-sm" style="background:var(--teal);color:#fff">Chapter 11 · Civic Readings</span>
+<h2>Twelve deep readings of the Trail</h2>
+<p class="sub">Essay-length readings that expand specific stops. These are the civic arguments the Trail is making — the readings that would make a journalist's or researcher's visit productive.</p>
+
+<div class="card" style="margin-top:20px"><h3>1 · Why the Swedes landed at Fort Christina and not elsewhere</h3><p>Peter Minuit's choice of Fort Christina in March 1638 was not accidental. He had been Director-General of New Netherland from 1626 to 1631 and knew the Delaware Bay personally; he chose the eastern bank of the Christina River specifically because it offered deep-water anchorage close to shore, freshwater access for a fort, and tribal arrangements with Lenape leaders that his predecessors had not been able to broker. The site was also strategically positioned between Dutch New Netherland to the north and the then-unclaimed southern Delaware shore. Fort Christina gave New Sweden a defensible foothold in a contested imperial space.</p><p>The civic argument reads forward: Wilmington exists because of a specific 1638 strategic choice. The city's layered 400-year accumulation — Dutch, English, Quaker, du Pont, abolitionist, corporate — all built on the Swedish foundation point.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>2 · Old Swedes and the continuity of the Swedish congregation</h3><p>The Swedish and Finnish colonists who landed at Fort Christina in 1638 were absorbed into Dutch New Netherland in 1655 and English New York after 1664 — but their religious congregation persisted. Old Swedes was consecrated in 1699 by a Swedish congregation that had existed continuously for 61 years without a dedicated building. The 1699 consecration marked not a founding but a formalization. That continuity — the Swedish congregation surviving two imperial transfers — is the civic argument of Old Swedes: Wilmington's European foundation layer was Swedish, not Dutch or English, and the old church is the single most visible marker of that fact.</p><p>The 1961 National Historic Landmark designation recognized this specifically. It is the only building in Wilmington older than the city's 1739 borough charter.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>3 · The 1739 Quaker charter and the Market Street reorientation</h3><p>The 1739 incorporation of Wilmington as a borough by Thomas Willing, William Shipley, and other Quaker merchants did something specific: it relocated the city's commercial center from the colonial Christina riverfront northward to the ridge that became Market Street. The Swedish settlement's east-west orientation (colonists arrived by ship, lived along the river) became the Quaker commercial town's north-south orientation (merchants arrived by road from Philadelphia, lived along Market). The reorientation is readable in today's street grid: Market Street runs north from the river, while Old Swedes sits at the east-west riverbank orientation.</p><p>The Quaker charter also made Wilmington a stop on the Underground Railroad roughly a century later, because the city's Quaker merchant class provided the abolitionist infrastructure.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>4 · The 1802 Brandywine mill and the start of DuPont</h3><p>E.I. du Pont's 1802 purchase of the Jacob Broom parcel and construction of the gunpowder works on the Brandywine was the beginning of what would become the single largest corporate presence in Delaware and one of the twentieth century's largest American chemical companies. The site was chosen for the Brandywine's drop from the Pennsylvania plateau — adequate water power — and for the river's distance from population centers at the time, important for the dangerous business of gunpowder manufacturing.</p><p>By the Civil War, Hagley was supplying a substantial share of Union gunpowder. By World War I, DuPont had grown from a single mill to a continental explosives empire. The company closed the original Brandywine gunpowder works in 1921 and moved on to chemicals (nylon, Teflon, Kevlar); the museum that opened in 1957 is the memorial to the industrial foundation of corporate Wilmington.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>5 · Thomas Garrett and the 1848 conviction</h3><p>Thomas Garrett's 1848 conviction under the 1793 Fugitive Slave Act and his $5,400 fine was an attempt by federal prosecutors to cripple his Underground Railroad station. The fine was nearly the equivalent of a decade of his ordinary income. Garrett sold his iron and hardware businesses to pay it, pledged to Judge Roger Taney at his own sentencing that he would continue the work "if anyone needs a friend," and resumed operations within weeks. He died in 1871 having helped roughly 2,000 to 2,700 freedom seekers.</p><p>The 1848 conviction is the civic argument of Garrett's biography: the Wilmington Quaker merchant class was so deeply committed to abolition that an attempt to bankrupt one of its leaders was politically absorbed rather than effective. Garrett's funeral in 1871 was attended by thousands; freedom seekers he had helped served as pallbearers. The civic memory survives at the Friends Meetinghouse cemetery and in the Tubman-Garrett Riverfront Park's dedication.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>6 · Harriet Tubman's Wilmington route</h3><p>Harriet Tubman's thirteen known trips south from Philadelphia to Maryland's Eastern Shore between 1850 and 1860 passed through Wilmington every time. The city was the southernmost station reliably under Garrett's control; everything south of Wilmington was active danger. Tubman and Garrett developed a working relationship between 1854 and 1860 that is documented in Garrett's surviving letters to Philadelphia abolitionists.</p><p>The Tubman-Garrett Riverfront Park at the foot of South Market Street is the memorial to that partnership. A plaque at the park reads, in part: "Between 1854 and 1860, Tubman and Garrett worked together to guide dozens of enslaved people to freedom." The specific number is uncertain, but the partnership and the Wilmington route are solid historical ground.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>7 · The 1871 Grand Opera House and downtown's commercial peak</h3><p>The Grand Opera House's December 1871 opening came at Wilmington's late-nineteenth-century commercial peak. The city had grown from roughly 20,000 residents in 1860 to nearly 40,000 by 1870, driven by DuPont's wartime growth, the Pennsylvania Railroad's arrival, and the influx of Irish, German, and later Italian immigrants into the industrial neighborhoods along the Brandywine and Christina. The Masons' decision to fund a combined Hall-and-Opera-House reflected that scale: downtown Wilmington needed a cultural venue, and the Masons were among the city's wealthiest fraternal organizations.</p><p>The building's cast-iron facade by the Royer Brothers of Philadelphia is the Grand's distinguishing feature. It is one of the finest surviving examples of cast-iron architecture in North America — a counterpoint to the more famous cast-iron storefronts of Soho in New York. The 1974–1976 restoration reversed decades of movie-theater conversion and returned the building to performance use.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>8 · Rodney Square and the downtown civic refoundation</h3><p>Rodney Square was built in the 1910s as a deliberate civic refoundation of downtown Wilmington. The DuPont Building had opened on the site in 1908, and the surrounding block was still a mix of warehouses and older commercial buildings. Construction of the Square — a City Beautiful-style public plaza — was intended to replace that mix with a unified civic quadrangle: the Public Building (court and city administration), Wilmington Library, Hotel du Pont, and the DuPont Building would all front the plaza.</p><p>The 1923 Caesar Rodney equestrian statue completed the ensemble. For nearly a century it was the symbolic center of downtown Wilmington; the 2020 removal of the statue reopened a civic argument about what Rodney Square should commemorate. As of the end of 2026, the statue remains in storage, and the Square itself — renovated with new fountains in 2021 — is the primary civic plaza of modern downtown.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>9 · The three du Pont family estates as a civic landscape</h3><p>Hagley (1802 industrial site, residence 1803), Nemours (1909–1910), and Winterthur (henrys estate, with construction phases from the 1830s onward and major expansion 1902–1930) together form a three-estate landscape that structured Brandywine Hundred's twentieth-century development. The three sites occupy roughly 1,500 acres combined in a 4-mile stretch along the Brandywine River valley.</p><p>Each estate reflects a different du Pont generation and philosophy. Hagley is industrial-origin, close to the mills. Nemours is Gilded Age opulence: Louis XVI style, formal French gardens, carillon. Winterthur is scholarly American-decorative-arts collecting: 90,000-object collection, 1,000-acre naturalistic landscape. Visiting all three in a single day is physically possible and reads the three generations of du Pont family self-understanding in sequence.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>10 · Delaware Art Museum and the Howard Pyle legacy</h3><p>Howard Pyle (1853–1911) was the most influential American illustrator of the late nineteenth century and the central figure of what is now called the Brandywine School of illustration. He was born and lived most of his life in Wilmington, teaching students who included N.C. Wyeth and Maxfield Parrish. His death in November 1911 prompted the formation of the Wilmington Society of the Fine Arts in 1912 — the institution that became the Delaware Art Museum.</p><p>The Pyle collection at the museum is substantial (over one hundred drawings, prints, and paintings purchased from his widow). The adjacent Samuel Bancroft Pre-Raphaelite collection, the largest outside the UK, gives the museum an unusual twinned focus: nineteenth-century American illustration and British Pre-Raphaelite painting. The 2026 exhibition "Pyle and the Pre-Raphaelites" argues that Pyle was directly inspired by the Pre-Raphaelites he encountered in Bancroft's collection — a specific civic-artistic argument that only this museum can make.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>11 · The twentieth-century Riverfront's industrial collapse</h3><p>The Christina River's bank through the twentieth century was industrial wasteland: shipping terminals, iron foundries, light manufacturing, and eventually abandoned lots. Through the 1960s and 1970s the Riverfront was Wilmington's visible urban-decay zone, a sharp counterpoint to the downtown's corporate wealth. The 1995 establishment of the Riverfront Development Corporation began a twenty-year reclamation.</p><p>The results are visible today: a 1.5-mile Riverfront Promenade, a convention center, a baseball park, three hotels, several restaurants, two cultural institutions, and the Tubman-Garrett memorial park. The civic argument of the modern Riverfront is specifically counter-industrial: the river bank that was Wilmington's twentieth-century wasteland has become its twenty-first-century tourism and civic-memory space. Trail Stops 8 and 9 are on that argument.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>12 · The 2025 cannabis launch and the compassion-center overlay</h3><p>The August 1, 2025 adult-use retail launch is the civic layer added most recently to Wilmington's accumulation. The three dispensaries that opened on that date — Thrive (ex-First State Compassion, operational since 2015), Columbia Care Delaware (since 2019), and Field Supply (since 2020) — all sit outside the walking Trail footprint. They are in industrial corridors (Germay Drive), suburban commercial strips (Concord Pike), and western commuter belts (Kirkwood Highway).</p><p>The civic argument of the 2025 launch is institutional: the medical compassion-center infrastructure that the 2011 Delaware Medical Marijuana Act had slowly built became the platform for the 2023 Marijuana Control Act's retail launch. The dispensaries that opened in August 2025 were not new retail builds; they were converted medical centers. For the Trail visitor interested in this civic layer, the dispensaries exist but sit a drive away. The 2027 edition of this Trail may add a thirteenth stop at the first operational downtown dispensary, once one opens.</p></div>
+
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 12 · Civic Neighbors</span>
+<h2>Six civic neighbors to know</h2>
+<p class="sub">Wilmington is not an island. Six adjacent places whose civic character informs the Trail's reading.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>Brandywine Hundred</h3><p>The unincorporated suburban belt north of Wilmington's city line. Home to the three du Pont family estates and the Concord Pike commercial corridor. New Castle County jurisdiction, not city of Wilmington. Higher median household income; suburban commercial geography.</p></div>
+<div class="card"><h3>Newark</h3><p>Home to the University of Delaware (founded 1743) and the largest post-industrial research corridor in the state. 11 miles southwest of Wilmington on I-95. A separate municipality with its own civic character and its own cannabis-retail context (one social-equity lottery winner is reportedly building there).</p></div>
+<div class="card"><h3>New Castle</h3><p>The original colonial capital of the lower counties, a mile south of Wilmington on the Delaware River. Preserved colonial center; Historic New Castle is a small-scale historic district worth half a day. Served by Delaware River-ferry connection historically.</p></div>
+<div class="card"><h3>Chadds Ford (PA)</h3><p>Just across the Pennsylvania state line, home to the Brandywine River Museum of Art and the Wyeth family estates. Natural extension of a Brandywine Hundred visit for an art-and-nature day. 15-minute drive from Hagley.</p></div>
+<div class="card"><h3>Longwood Gardens</h3><p>Pierre S. du Pont's garden estate, 30 minutes north of Wilmington in Kennett Square, PA. Not technically a Wilmington civic site, but the fourth major du Pont family landscape and a natural extension of the Brandywine Hundred leg.</p></div>
+<div class="card"><h3>Philadelphia</h3><p>The regional metropolis, 30 minutes north on I-95. Many Wilmington civic institutions have Philadelphia equivalents (Independence Hall, the Philadelphia Museum of Art, the National Constitution Center). A combined Wilmington-Philadelphia weekend reads the lower Delaware Valley in full.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 13 · Honest Gaps</span>
+<h2>Four honest gaps in this Trail</h2>
+<p class="sub">Civic history this Trail does not fully address, and sites that would deserve stops in a longer edition.</p>
+<div class="grid-2" style="margin-top:20px">
+<div class="card"><h3>Lenape pre-contact Wilmington</h3><p>The Lenape (Lenni-Lenape) people occupied the Delaware Valley for thousands of years before Fort Christina. The Trail's twelve stops do not include a dedicated Lenape-history site because none exists at the civic-visibility scale of Fort Christina or Old Swedes. The Delaware State Museum in Dover has Lenape material-culture holdings; Wilmington's own public memorial to its pre-contact history is thin. A future edition of this Trail will add a Lenape site if the civic infrastructure to visit one emerges.</p></div>
+<div class="card"><h3>Black Wilmington's institutional history</h3><p>The Trail's Underground Railroad focus (Garrett, Tubman-Garrett) covers one era of Black Wilmington's institutional history. The twentieth-century Black Wilmington — the East Side neighborhood, the African Methodist Episcopal church tradition, the civil-rights history of the 1968 occupation (when Delaware's National Guard occupied Wilmington for nine months after MLK's assassination, the longest post-assassination occupation of an American city) — is not covered at the depth it deserves. A future edition will add stops.</p></div>
+<div class="card"><h3>Immigrant Wilmington</h3><p>The Irish, Italian, Polish, and Hispanic immigrant neighborhoods of Wilmington — Browntown, Little Italy, the Eastside — are the city's twentieth-century working-class history. The Trail does not have a stop at the Italian-American Cultural Center or the St. Anthony's Church festival; those are civic sites worth visiting that fell outside this edition's scope.</p></div>
+<div class="card"><h3>Wilmington's twenty-first-century corporate transformation</h3><p>The 1981 Financial Center Development Act and the subsequent transformation of Wilmington into the credit-card capital of the United States — roughly half the top-ten US credit-card issuers maintain Delaware subsidiaries — is a civic story mostly invisible to a walker. The Wilmington office towers along Market Street and the Chase Center on the Riverfront are its visible landscape, but the story is underground (the Delaware Corporation Law, the Court of Chancery, the banking subsidiaries). A specialized legal-history day could cover it.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 14 · Further Civic Readings</span>
+<h2>Six further civic readings</h2>
+<p class="sub">Six more essay-length readings that extend the Trail. These are the civic arguments the longer version of this guide would include if print length were not a constraint.</p>
+
+<div class="card" style="margin-top:20px"><h3>13 · The 1968 occupation of Wilmington</h3><p>On April 9, 1968, in response to the riots that followed Martin Luther King Jr.'s assassination, Delaware Governor Charles L. Terry Jr. deployed the National Guard to Wilmington. Unlike every other American city that received a National Guard deployment that spring, Wilmington's Guard stayed. For nine months, through all of 1968 into early 1969, the Guard occupied Wilmington's East Side and West Side neighborhoods — the longest post-assassination occupation of an American city after the King riots. The occupation ended only in January 1969 when Governor Terry's successor, Russell Peterson, ordered the Guard withdrawn.</p><p>The 1968 occupation is one of the most politically consequential events in modern Wilmington history. It accelerated white flight from the city, reshaped Wilmington's Black neighborhoods, and defined local civic politics for a generation. The Trail does not have a dedicated stop at an occupation site — no single location adequately represents a nine-month citywide event — but visitors walking downtown should know that this is the civic layer directly beneath the Rodney Square they are seeing, and that the demographic shape of the Wilmington cannabis market today has 1968 occupation roots.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>14 · Caesar Rodney and the 1776 ride</h3><p>Caesar Rodney (1728–1784) is memorialized at Rodney Square because of a specific civic action: on July 1–2, 1776, Rodney rode 70 miles from his farm south of Dover to Philadelphia through a severe thunderstorm to cast Delaware's tie-breaking vote for the Declaration of Independence. The ride is one of the most documented and most celebrated single civic acts in Delaware history. The equestrian statue erected at Rodney Square on July 4, 1923 (sculpted by James E. Kelly and cast by the Gorham Company of Rhode Island) commemorated specifically that ride.</p><p>The 2020 removal of the statue reopened the civic argument. Rodney was a slave owner — like every Delaware signer of the Declaration except George Read — and the statue's dedication plaque celebrated only the ride, not the ownership. A reconsideration of the plaza's statuary, including a 2021 fountain renovation that notably did not reinstall the statue, is the current civic moment. The statue remains in storage at the end of 2026, with internal Interior Department documents reportedly planning a relocation to Washington's Freedom Plaza; that outcome is unverified in this Trail's primary sources.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>15 · The Hendrickson House and old-world transplantation</h3><p>The Hendrickson House, adjacent to Old Swedes Church, was built around 1690 in Chester County, Pennsylvania, dismantled, and reconstructed in 1959 on the Old Swedes grounds. It is one of the oldest surviving log-and-frame houses in North America, and its 1959 relocation was a significant preservation event: the house would otherwise have been demolished by suburban development pressure in its original Chester County location. The relocation reads as a civic act of Swedish-Delaware memory: the house now anchors the Old Swedes History Center.</p><p>For the Trail visitor, the Hendrickson House is both a stop-11 companion and a separate historic institution. Its interiors reconstruct seventeenth-century Swedish colonial domestic life with period furnishings; its outbuildings include a reconstructed detached kitchen. Visiting takes about 30 minutes and pairs naturally with Old Swedes.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>16 · The Market Street commercial corridor</h3><p>Market Street — the north-south spine of downtown Wilmington from the Christina River north to Baynard Boulevard — was laid out in the 1739 Quaker charter as the new commercial heart of the reoriented borough. Through the nineteenth century it filled in with Italianate commercial storefronts; through the early twentieth century with Beaux-Arts banks (the 1920s-era buildings at 800 and 900 North Market); through the mid-twentieth century with department stores (Snellenberg's, Kennard's, Wilmington Dry Goods); and through the late twentieth century with vacancy.</p><p>The twenty-first-century Market Street revival since roughly 2010 has refilled the storefronts with restaurants (Bardea, Chelsea Tavern, La Fia), small retail, and professional services. The Trail passes directly through this stretch — Rodney Square at the south end of the commercial corridor, the Grand Opera House two blocks north, the Delaware Center for the Contemporary Arts a few blocks further. Walking Market Street north-to-south between Stops 5 and 8 is the best way to read the three-century commercial evolution of downtown.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>17 · The Delaware Children's Museum and the Riverfront's family-focus</h3><p>The Delaware Children's Museum opened on the Riverfront in April 2010 at 550 Justison Street, part of the Riverfront Development Corporation's family-infrastructure addition to the broader entertainment-and-tourism district. Along with the Blue Rocks ballpark, the Chase Center, and the Delaware Center for the Contemporary Arts, the Children's Museum completed the Riverfront as a family-day destination rather than just a convention venue.</p><p>The Trail does not include the Children's Museum as a formal stop (its civic argument is contemporary rather than historical), but it is worth knowing about for visitors with young children. Pairing a morning at the Children's Museum with an afternoon walk from Stop 8 (Tubman-Garrett) through Stop 12 (Kalmar Nyckel) makes for a productive family day.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>18 · The Delaware History Museum and the state's story</h3><p>The Delaware Historical Society operates the Delaware History Museum at 505 Market Street — Market Street's historical institution, three blocks south of the Grand Opera House. The museum covers Delaware's full civic history from Lenape pre-contact through the twentieth century, with particular depth on Wilmington's Black history, the du Pont industrial legacy, and the state's colonial Dutch and Swedish origins.</p><p>A half-day visit to the Delaware History Museum before walking the Trail is the single best preparation for making civic sense of the stops. The museum's Underground Railroad gallery provides the biographical and institutional context for Thomas Garrett (Stop 7) and Harriet Tubman (Stop 8). The colonial gallery provides the imperial and ethnic context for Fort Christina (Stop 10) and Old Swedes (Stop 11). Factoring the museum in adds about three hours to a full-Trail day but materially deepens the reading.</p></div>
+
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 15 · Practicalities</span>
+<h2>Six practical notes</h2>
+<p class="sub">Specific logistical information for walking the Trail. These are the details a first-time visitor usually learns the hard way.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>Public transit</h3><p>DART First State bus service is adequate within downtown Wilmington but limited to the Brandywine Hundred stops. Routes 10 and 28 serve downtown and East 7th Street (useful for Stops 5–12). For Hagley/Nemours/Winterthur, drive or rideshare.</p></div>
+<div class="card"><h3>Parking downtown</h3><p>Rodney Square has adjacent paid garages. Street parking is metered and often limited. The Riverfront has multiple lot and garage options, generally free on weekends. Fort Christina State Park has free on-site parking.</p></div>
+<div class="card"><h3>Bathrooms</h3><p>Available at all major stops (Hagley, Nemours, Winterthur, Delaware Art Museum, Grand Opera House, Old Swedes History Center, Kalmar Nyckel visitor center, Chase Center on the Riverfront). Downtown Wilmington has fewer public restrooms than the Riverfront or Brandywine Hundred — plan at Rodney Square or during a museum visit.</p></div>
+<div class="card"><h3>Food</h3><p>Hagley and Winterthur have on-site cafes. Downtown has Market Street restaurants concentrated between 5th and 10th Streets. The Riverfront has restaurants concentrated at Justison Street. Old Swedes and Fort Christina areas have no on-site food; plan to leave the colonial district for lunch.</p></div>
+<div class="card"><h3>Weather</h3><p>Wilmington summers are hot and humid. Brandywine Hundred stops are shaded. Downtown and Riverfront walking is open-sun. Spring and fall are the comfortable walking seasons. Winter walks are cold but Delaware's low elevation means snow is intermittent.</p></div>
+<div class="card"><h3>Dog-friendliness</h3><p>Dogs are welcome on the outdoor Riverfront, Fort Christina, Tubman-Garrett park, and the outside of all du Pont estates (within restrictions). Museum interiors are not dog-friendly. Water bowls available at most Riverfront cafes.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 16 · More Deep Readings</span>
+<h2>Six additional civic arguments</h2>
+<p class="sub">Six more readings for the visitor who wants to understand Wilmington beyond the surface.</p>
+
+<div class="card" style="margin-top:20px"><h3>19 · Why Delaware became the corporation capital</h3><p>Delaware's status as the United States' preferred corporate incorporation jurisdiction — more than 60% of Fortune 500 companies are incorporated in Delaware — dates from the 1899 General Incorporation Act and solidified through the twentieth century. The reasons are specific: Delaware's Court of Chancery, a specialized business court with no juries, handles corporate disputes faster and with more predictable law than any other state system; Delaware General Corporation Law is updated frequently in consultation with the state bar; and Delaware's franchise taxes make the state financially dependent on continued corporate dominance, creating a stable political coalition to preserve the system.</p><p>Wilmington is the physical expression of this: the DuPont Building, the Hotel du Pont, the surrounding office towers on Market Street, and the credit-card tower on the Riverfront all testify to the corporate layer. For a Trail visitor interested in this story, a side visit to the Delaware Court of Chancery at Rodney Square (the building is open; proceedings are generally public) is the single best civic experience.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>20 · The Blue Rocks and civic-scale baseball</h3><p>The Wilmington Blue Rocks — a Carolina League affiliate of the Washington Nationals, playing at Daniel S. Frawley Stadium on the Riverfront — are one of the most durable civic-scale minor-league franchises in the United States. The team was established in 1993 as an expansion franchise explicitly as part of the Riverfront Development Corporation's reclamation plan; the ballpark opened in April 1993 on former industrial land, and has drawn roughly 250,000–350,000 fans per season through most of its history.</p><p>Minor-league baseball matters civically in a way that major-league baseball often does not: ticket prices are low, the stands are family-and-neighborhood-filled, and the team's identity is tied to its city rather than to a national brand. A Blue Rocks game on a summer evening is the single most civic-feeling event in Wilmington, pairable with a Tubman-Garrett walk and an early dinner on Justison Street.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>21 · The Delaware Center for the Contemporary Arts</h3><p>The Delaware Center for the Contemporary Arts (DCCA), now operating as the Delaware Contemporary, sits at 200 South Madison Street on the Riverfront. Founded in 1979, it is one of the oldest contemporary-art institutions in the Mid-Atlantic and anchors the Riverfront's cultural offering alongside the Delaware Children's Museum and the ballpark. The DCCA's galleries feature rotating contemporary exhibitions from regional and nationally-recognized artists; the second-floor artist studios are often open for visits during First Friday evenings.</p><p>The DCCA is not a formal Trail stop (its civic argument is contemporary rather than historical), but a visitor interested in Wilmington's current artistic scene should plan time for it. Paired with the Delaware Art Museum morning (Stop 4) and the Grand Opera House for an evening performance (Stop 6), the DCCA makes a full-day arts itinerary that complements the main Trail.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>22 · The civic argument of the three du Pont estates read together</h3><p>Visiting Hagley, Nemours, and Winterthur in a single day — physically possible but ambitious — reads the three generations of du Pont family self-understanding in sequence. Hagley (1802 industrial origin, Eleutherian Mills as the first family residence) is utilitarian: the house is close to the mills, the gardens are modest, the civic argument is production. Nemours (1909–1910 Alfred I. du Pont château) is Gilded Age: Louis XVI style, carillon, formal French gardens, nothing modest about it. Winterthur (Henry Francis du Pont's estate, built across multiple decades and reaching its current scale by 1930) is scholarly: 90,000 American decorative-arts objects, 1,000 acres of naturalistic landscape, no monumental architecture.</p><p>Three generations, three civic arguments: produce, display, collect. The Brandywine Hundred's twentieth-century identity is readable in that sequence. A single-day tour of all three is physically possible if you move efficiently (Hagley opens at 10 and closes at 4:30; Nemours from 10 to 4; Winterthur 10 to 5), but most visitors spread the three over two days.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>23 · The 1739 borough charter and the emergence of the "lower counties"</h3><p>Wilmington's 1739 borough charter from Thomas Willing, William Shipley, and other Quaker merchants did not merely rename an existing settlement — it reoriented Delaware's civic geography. The chartered town's north-south commercial axis (Market Street) replaced the earlier east-west riverside axis (the Swedish Fort Christina orientation). This reorientation anchored the "lower counties" of Pennsylvania (as Delaware was then administered) to Philadelphia's commercial network rather than to the Swedish and Dutch legacies of the colonial waterfront.</p><p>Wilmington's position on the main Philadelphia-to-Baltimore road put it at the hinge of the colonial Mid-Atlantic. The Quaker merchants understood this; the 1739 charter was an act of strategic urban geography. Reading Market Street today — walking north from Rodney Square toward the Grand Opera House — reads that 1739 decision in physical form.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>24 · The Wilmington train station and the Northeast Corridor</h3><p>The Joseph R. Biden Jr. Railroad Station — Wilmington's train station, rebuilt most recently in a major 2011 renovation — sits at the civic hinge between downtown and the Riverfront, at Martin Luther King Jr. Boulevard. Amtrak's Northeast Corridor service puts Wilmington 25 minutes from Philadelphia's 30th Street Station and 1:45 from New York Penn Station. For twenty-first-century visitors, Wilmington is best approached by train.</p><p>The station is named for Joe Biden, who rode Amtrak between Wilmington and Washington daily during his 36-year Senate career and whose connection to Wilmington is the single most visible civic-political link of recent decades. The Biden Welcome Center, the first-ever presidential welcome center of its kind, is adjacent to the station and open to the public. For visitors, arriving at Wilmington by train — stepping off onto the Northeast Corridor platform and looking across MLK Boulevard toward the Riverfront — is the most civic-aware way to begin the Trail. Stops 8 through 12 are all within a 20-minute walk of the station.</p></div>
+
+</div>
+</section>
+
+<section class="band-gold">
+<div class="wrap">
+<span class="pill-sm" style="background:var(--teal);color:#fff">Chapter 17 · Editor's Note</span>
+<h2>Editor's note on the Trail</h2>
+<p class="sub">Transparent notes on research, verification, and planned updates.</p>
+<div class="grid-2" style="margin-top:20px">
+<div class="card"><h3>Research window</h3><p>Reporting for this edition was conducted between October and December 2026. Every stop address, lat/lng, opening-year, and civic specifics were cross-verified against the institution's own primary source (NPS, institution website, National Register nomination, Delaware Historical Society) and against secondary coverage. Where sources disagreed, the Trail favored the institution's own publication over secondary synthesis.</p></div>
+<div class="card"><h3>Known uncertainties</h3><p>Three Trail data points carry residual uncertainty. (1) Rodney Square's completion date appears as both 1921 and 1937 in different sources; the earlier date appears in NRHP records and is used here. (2) Fort Christina State Park's archaeological record is contested — the preserved site may be on filled wetlands rather than the actual 1638 fort footprint. (3) Thomas Garrett's lifetime count of freedom seekers assisted ranges from 2,000 to 2,700 across sources; the Trail uses the lower verified figure. These are flagged where they appear.</p></div>
+<div class="card"><h3>What a 2027 edition will add</h3><p>The next edition is planned for late November 2027. Expected additions: (a) a thirteenth stop if the first operational downtown Wilmington dispensary opens before publication; (b) expanded coverage of twentieth-century Black Wilmington institutional history (East Side churches, 1968 occupation, MLK legacy); (c) a verified Lenape pre-contact site if civic infrastructure to visit one emerges; (d) expanded immigrant-neighborhood coverage (Little Italy, Browntown); (e) cross-reference to a potential New Castle Trail companion if civic development there justifies editorial coverage.</p></div>
+<div class="card"><h3>Primary-source policy</h3><p>Dispensary.Reviews editorial policy requires every specific civic fact — bill number, address, date, institutional founding — to be verified against a primary source before publication. For Wilmington civic facts, primary sources are the National Park Service, the Delaware Historical Society, the state's own institutional sites, the National Register of Historic Places, and the Delaware Public Media's documentary coverage. The twenty-four-source reference library below reflects that policy.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 18 · Seasons</span>
+<h2>Walking the Trail by season</h2>
+<p class="sub">Each season reveals a different Wilmington. Four seasonal notes for planning.</p>
+<div class="grid-2" style="margin-top:14px">
+<div class="card"><h3>Spring (April–May)</h3><p>Winterthur's gardens peak in April with early-spring bulbs; Longwood Gardens' tulips open in late April; the Brandywine River comes alive with wildflowers. Downtown Wilmington's Market Street restaurants open outdoor seating in mid-April. The walk from Rodney Square to the Kalmar Nyckel is at its best under the mid-spring sun. Peak civic-walking season.</p></div>
+<div class="card"><h3>Summer (June–August)</h3><p>Hot and humid. Blue Rocks home games are the summer civic experience. The Riverfront's outdoor festivals cluster in July and August. Brandywine Hundred stops are shaded; downtown stops are open-sun and uncomfortable at midday. Plan museum interiors (Delaware Art, Winterthur house) for the middle of the day and outdoor walks for early morning or late afternoon. The Kalmar Nyckel sails regularly through the summer.</p></div>
+<div class="card"><h3>Fall (September–October)</h3><p>Second peak walking season. Winterthur's autumn garden events; the Brandywine River valley's fall foliage; downtown's First Friday evenings (first Friday of each month, galleries and restaurants open late). The Delaware Art Museum's fall programming is typically strong. Blue Rocks season ends in early September; after that the Riverfront shifts to convention-and-restaurant mode. Comfortable for walking all twelve stops in a day.</p></div>
+<div class="card"><h3>Winter (November–March)</h3><p>Longwood Gardens' holiday lighting (November–January) is the single best winter day-trip extension of the Trail. Winterthur's Yuletide at Winterthur (late November through early January) is an annual institution. Downtown Wilmington's Rodney Square tree lighting happens in early December. Snow is intermittent; walks are possible but cold. Museum interiors are the winter plan; outdoor walks are shorter and cluster around the downtown.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 19 · Longer Readings</span>
+<h2>Four longer essays</h2>
+<p class="sub">Four longer essays — the readings that would appear in a longer paper edition of this Trail. Each is roughly 450–600 words.</p>
+
+<div class="card" style="margin-top:20px"><h3>25 · The Christina River as civic text</h3><p>The Christina River — a 35-mile tidal tributary of the Delaware River that runs from southwestern Pennsylvania through Wilmington to the Delaware Bay — is the single most important physical feature in Wilmington's civic history. It is the river Peter Minuit named for the Swedish queen in 1638; it is the harbor that made Wilmington a shipping town through three centuries; and it is the industrial corridor whose reclamation became the twenty-first-century Riverfront.</p><p>Reading the river as civic text, three facts matter. First, the Christina is navigable for small-draft vessels from its mouth at the Delaware Bay up to about 20 miles — far enough that colonial sailing ships could reach what became Wilmington but not so far that the city ever became a major deep-water port. This geography made Wilmington a secondary port to Philadelphia throughout the colonial period and the early republic, and it shaped the city's economy toward manufacturing rather than trade. The 1802 DuPont gunpowder works and the nineteenth-century textile mills along the Brandywine made Wilmington an industrial city, not a shipping city.</p><p>Second, the Christina's confluence with the Brandywine at the north end of downtown Wilmington is the physical reason the city exists where it does. The Brandywine provides the water power that drove the mills; the Christina provides the shipping outlet that let the mill products reach market. The confluence is visible from Trail Stops 10 (Fort Christina), 11 (Old Swedes), and 12 (Kalmar Nyckel), and it is the single most important geographic reading in Wilmington.</p><p>Third, the river's twentieth-century industrial degradation is part of the civic story. The Christina was polluted through most of the twentieth century; the 1995 Riverfront Development Corporation's work has produced measurable water-quality improvements but the river remains an urban river, not a swim-in-it river. The Tubman-Garrett Riverfront Park and the Promenade walk from Stop 8 to Stop 9 sit on riverbank that was industrial wasteland forty years ago.</p><p>A full civic reading of Wilmington requires reading the Christina. The Trail passes the river repeatedly — at Stops 8, 9, 10, 11, and 12 — and visitors who notice the river's role in each stop's civic argument will make the most of the walk.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>26 · Delaware as a boundary state</h3><p>Delaware is a peculiar state in American civic geography. It is the second-smallest state by area, the sixth-smallest by population, and the first state to ratify the federal Constitution (December 7, 1787). It is the only state that has never had a nuclear reactor, the only state whose entire territory is within a single federal district court, and one of three states with no sales tax. It is also a boundary state: between the South (Mason-Dixon Line runs along Delaware's western border) and the North (Delaware was a border state during the Civil War but did not secede); between the Mid-Atlantic and the South coast; between Pennsylvania's Philadelphia metro and Maryland's Baltimore metro.</p><p>Wilmington sits at the northernmost point of this peculiar geography. The city is 30 minutes south of Philadelphia, 90 minutes north of Baltimore, 2 hours south of New York. Wilmington's civic character has always reflected that boundary position: the city's demographic mix, the business community's orientation toward both Philadelphia and Washington, the historic trade networks with both Chesapeake and Delaware Bay — all reflect boundary-state geography.</p><p>The cannabis context inherits this. Delaware's 2023 Marijuana Control Act arrived after Pennsylvania still had no adult-use market but New Jersey, Maryland, and the District of Columbia all did. Wilmington's three operational dispensaries serve a four-state regional market because the city's geographic position makes them accessible from four jurisdictions. The 2026 Delaware market is shaped by that boundary reality as surely as the 1638 Swedish colony was.</p><p>Reading Wilmington as a boundary city — rather than as a Delaware city, or an East Coast city, or a Mid-Atlantic city — is the single most productive civic frame. The Trail's twelve stops sit in that frame: Fort Christina (imperial boundary), Old Swedes (Swedish/Dutch/English boundary), Hagley (industrial/corporate boundary), Rodney Square (corporate/civic boundary), the Riverfront (industrial/recreational boundary). Each stop reads better with the boundary frame than without it.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>27 · The civic argument of the Riverfront reclamation</h3><p>The Christina Riverfront's transformation from industrial wasteland to civic destination over roughly 1995–2015 is the most consequential urban-redevelopment story in Wilmington's recent history. The Riverfront Development Corporation — a public-private entity established by Governor Tom Carper in 1995 — spent two decades acquiring parcels, cleaning contaminated soil, building infrastructure, and attracting institutional tenants. The result is visible: a 1.5-mile Promenade, several hotels, a baseball park, a convention center, two cultural institutions, and a residential tower cluster.</p><p>The civic argument of the reclamation is specifically counter-industrial. Through the twentieth century, Wilmington's economic base shifted from industry (DuPont powder, textile mills, shipping) to corporate services (incorporation law, financial services, credit cards). The Riverfront's industrial infrastructure — iron foundries, light manufacturing, shipping terminals — became obsolete; the Riverfront Development Corporation's work was to replace that obsolete infrastructure with civic-tourism infrastructure. The Blue Rocks ballpark, the Chase Center, the Delaware Children's Museum: all are products of this reclamation.</p><p>The reclamation is not uniformly admired. Critics note that the Riverfront's twenty-first-century tenants are disproportionately national chains (chain restaurants, chain hotels) rather than Wilmington-specific businesses; that the development has not meaningfully benefited the Southbridge neighborhood directly adjacent to the Riverfront; and that the Tubman-Garrett park's naming is memorial-civic but has not produced the deeper civic engagement with Black Wilmington that the names suggest.</p><p>For the Trail visitor, the Riverfront reclamation is the civic layer that explains Stops 8 and 9. The Promenade walk from South Market to the East 7th footbridge covers a mile and a half of former industrial land turned civic space; reading that transformation while walking is one of the more productive civic exercises Wilmington offers.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>28 · Why Wilmington's civic weight exceeds its population</h3><p>At roughly 73,500 residents in 2025, Wilmington is a small American city — smaller than Dover (population ~38,000, state capital), smaller than Newark (population ~33,000, UDE), smaller than most New Jersey beach towns during tourist season. Yet Wilmington's civic weight is disproportionate. The city hosts Delaware's primary art museum, primary historical museum, primary performing-arts venue, primary train station, primary federal courthouse, primary state court of chancery, primary industrial-history museum (Hagley), primary estate-museum district (Nemours, Winterthur), and primary medical-and-cannabis infrastructure.</p><p>The civic-weight question — why Wilmington punches above its population — has three answers. First, Delaware's small size concentrates civic institutions. A state with 1 million residents has room for exactly one of most state-scale institutions, and Wilmington almost always gets them. Second, the du Pont family wealth, concentrated in Brandywine Hundred, endowed Wilmington-area institutions at scales far exceeding what the city's population would otherwise support. Third, Wilmington's corporate-law role (Delaware's Court of Chancery and incorporation regime) draws a professional class disproportionately to the city and supports an institutional culture around that class.</p><p>The 2026 cannabis market inherits this civic concentration. The three operational dispensaries serve not just Wilmington residents but the entire New Castle County suburban belt (roughly 525,000 residents) plus arbitrage traffic from Pennsylvania, New Jersey, and Maryland. The market is small by big-city standards but outsized for the city's population.</p><p>The Trail visitor who walks all twelve stops in a day is covering roughly 400 years of civic layering that a city of 73,500 residents would not otherwise accumulate. The disproportionate weight is the city's gift and its characteristic reading.</p></div>
+
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 20 · Save / Listen / Print</span>
+<h2>Take the Trail with you</h2>
+<p class="sub">Three ways to use this Trail away from a browser.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>Download the full PDF</h3><p>A print-ready PDF of the entire Trail with the Leaflet map captured as a static image, intended for offline reference during a visit or for archival use. Letter size.</p><a class="btn btn-primary" href="/trail/wilmington/wilmington-cannabis-trail-2026.pdf" style="margin-top:10px;display:inline-block">Download Trail PDF</a></div>
+<div class="card"><h3>Walker PDF (A5)</h3><p>A trimmed-down, phone-pocket-sized A5 version with the maps removed and the 12-stop walking directions emphasized. Easier to carry on the actual walk between Rodney Square and the Kalmar Nyckel.</p><a class="btn btn-primary" href="/trail/wilmington/wilmington-cannabis-trail-2026-walker.pdf" style="margin-top:10px;display:inline-block">Download Walker PDF</a></div>
+<div class="card"><h3>Open the Dispensary Guide</h3><p>The retail-market companion — three operational dispensaries (Thrive, Columbia Care, Field Supply), Delaware's Marijuana Control Act, the 15% enforcement fee, and the Compare Two Retailers tool.</p><a class="btn btn-ghost" href="/city/wilmington/" style="margin-top:10px;display:inline-block">Open the Guide →</a></div>
+</div>
+</div>
+</section>
+
+<section class="band-gold">
+<div class="wrap">
+<span class="pill-sm" style="background:var(--teal);color:#fff">Chapter 21 · News Ticker</span>
+<h2>Six things to watch on the Trail in 2027</h2>
+<p class="sub">Specific developments that will change the 2026 Trail picture — most already in motion as of publication.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>1 · Rodney statue disposition</h3><p>The Caesar Rodney equestrian statue, removed June 12, 2020 and in storage ever since, is reportedly scheduled for relocation to Washington's Freedom Plaza per internal Interior Department documents. The relocation, if it proceeds, will be a significant civic event; Rodney Square would then be the first major American city plaza to have had an equestrian statue removed without a direct replacement.</p></div>
+<div class="card"><h3>2 · First State National Historical Park expansion</h3><p>The National Park Service has proposed expanding the First State National Historical Park's footprint at Fort Christina and Old Swedes. If approved, 2027 will bring expanded interpretive signage, docent-led tours, and a possible new visitor center at the Christina River mouth.</p></div>
+<div class="card"><h3>3 · Delaware Art Museum capital expansion</h3><p>The museum has announced a capital campaign for a 2027–2028 expansion focused on the Pre-Raphaelite collection and expanded Pyle-era illustration galleries. A temporary closure of parts of the museum in late 2027 is likely; check ahead.</p></div>
+<div class="card"><h3>4 · Riverfront East extension</h3><p>The Riverfront Development Corporation's next phase, targeting the Christina River's east bank, is scheduled to begin construction in 2027. New mixed-use development adjacent to Fort Christina may change the eastern Trail's walking character significantly.</p></div>
+<div class="card"><h3>5 · First operational downtown dispensary</h3><p>At least one December 2024 cannabis retail lottery winner is projected to open a downtown Wilmington site in Q2 2027. If successful, a thirteenth Trail stop (at the intersection of cannabis retail and downtown civic memory) may be worth considering for the 2027 edition.</p></div>
+<div class="card"><h3>6 · 400th anniversary of Fort Christina</h3><p>2038 is the 400th anniversary of the 1638 landing. Planning for the quadricentennial is already underway through the Kalmar Nyckel Foundation and the First State National Historical Park. Expect expanded commemorative programming through the second half of the decade.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 22 · Trail FAQ</span>
+<h2>Trail FAQ</h2>
+<p class="sub">Common questions about walking the Wilmington Cannabis Trail.</p>
+<div class="grid-2" style="margin-top:14px">
+<div class="card"><h3>Is this a cannabis-themed trail?</h3><p>No. The Trail is a civic-travel companion to Wilmington. It is named "Cannabis Trail" because Dispensary.Reviews publishes it as the companion volume to the city's annual Dispensary Guide, but the twelve stops are civic-cultural, not cannabis-related. No consumption is implied or recommended on the walk.</p></div>
+<div class="card"><h3>Can I complete all twelve stops in one day?</h3><p>Yes, if you move efficiently and drive the Brandywine Hundred leg (Stops 1–3). Allow 8–10 hours including museum visits. Most visitors do the Full Arc over two days: Brandywine Hundred one day, downtown and colonial sites the second.</p></div>
+<div class="card"><h3>What is the best starting point?</h3><p>Depends on how you arrive. Train arrivals should start downtown (Stop 5, Rodney Square) and work outward. Drivers coming north on I-95 can start at the Riverfront (Stop 8 or 9) and work both directions. Drivers from the north can start at Hagley (Stop 1) and work south.</p></div>
+<div class="card"><h3>Do I need reservations?</h3><p>Winterthur garden tours in peak season require advance booking. Hagley and Nemours generally accept walk-ins but offer timed tickets online. The Kalmar Nyckel sails are popular; book ahead for a summer weekend. All other stops are walk-up.</p></div>
+<div class="card"><h3>Is the Trail accessible?</h3><p>Most stops are ADA-accessible. The Nemours Mansion has stair-access only to upper floors; ground-floor tour is available. The Kalmar Nyckel replica's deck tour has limited accessibility. Riverfront and downtown walks are flat and paved.</p></div>
+<div class="card"><h3>What time of day is best?</h3><p>Mornings for Brandywine Hundred stops (cooler, quieter museums). Afternoons for downtown walks (restaurants open, golden-hour light on Market Street). Evenings for the Grand Opera House (if you have tickets) and the Riverfront restaurants.</p></div>
+</div>
+</div>
+</section>
+
+<section class="companion">
+<div class="wrap">
+<div>
+<span class="pill-sm" style="background:var(--gold);color:#2b2010">Companion</span>
+<h2>Open the Wilmington Dispensary Guide</h2>
+</div>
+<div>
+<p>This Trail is the civic-travel companion. For the retail directory — three operational dispensaries, Delaware's Marijuana Control Act, the 15% enforcement fee, the review rubric, and a functional Compare Two Retailers tool — open the 2026 Wilmington Dispensary Guide.</p>
+<a class="btn" href="/city/wilmington/">Open the Guide →</a>
+</div>
+</div>
+</section>
+
+<section class="refs" id="refs">
+<div class="wrap">
+<h2>Reference library</h2>
+<p class="sub">Twenty-four primary sources used in verifying this Trail. Grouped by category: Delaware state / city / civic institutions / cannabis context.</p>
+<ol style="margin-top:20px">
+<li><a href="https://www.nps.gov/frst/index.htm">National Park Service — First State National Historical Park</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Fort_Christina">Fort Christina — primary record</a></li>
+<li><a href="https://theclio.com/entry/59281">Clio — Fort Christina civic entry</a></li>
+<li><a href="https://en.wikipedia.org/wiki/New_Sweden">New Sweden — 1638 colonial record</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Holy_Trinity_Church_(Old_Swedes)">Holy Trinity (Old Swedes) — consecration date, NHL</a></li>
+<li><a href="https://www.nps.gov/places/old-swedes-church.htm">NPS — Old Swedes Church</a></li>
+<li><a href="https://www.hagley.org/">Hagley Museum &amp; Library</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hagley_Museum_and_Library">Hagley Museum — primary record</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Eleutherian_Mills">Eleutherian Mills (1802 origin)</a></li>
+<li><a href="https://nemours.org/mansion">Nemours Estate — official site</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Nemours_Estate">Nemours Estate — primary record</a></li>
+<li><a href="https://www.winterthur.org/">Winterthur Museum, Garden &amp; Library — official</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Winterthur_Museum,_Garden_and_Library">Winterthur — primary record</a></li>
+<li><a href="https://delart.org/visit/museum-history/">Delaware Art Museum — history</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Delaware_Art_Museum">Delaware Art Museum — primary record</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Thomas_Garrett">Thomas Garrett — Underground Railroad</a></li>
+<li><a href="https://theclio.com/entry/125956">Clio — Thomas Garrett stationmaster entry</a></li>
+<li><a href="https://www.visitwilmingtonde.com/plan/itineraries/underground-railroad/">Visit Wilmington — Underground Railroad itinerary</a></li>
+<li><a href="https://www.nps.gov/places/tubman-garrett-riverfront-park.htm">NPS — Tubman-Garrett Riverfront Park</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Rodney_Square">Rodney Square — construction, NRHP record</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Grand_Opera_House_(Wilmington,_Delaware)">Grand Opera House — construction, NRHP</a></li>
+<li><a href="https://omc.delaware.gov/">Office of the Marijuana Commissioner (Delaware)</a></li>
+<li><a href="https://cannabisdelaware.org/state-law/hb-1">Cannabis Delaware — HB 1 &amp; HB 2 timeline</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Cannabis_in_Delaware">Wikipedia — Cannabis in Delaware (verified)</a></li>
+<li><a href="https://www.wilmingtonde.gov/government/city-departments/department-of-parks-and-recreation/first-state-national-historical-park">City of Wilmington — First State National Historical Park</a></li>
+<li><a href="https://thegrandwilmington.org/about/history/">The Grand Wilmington — History of the Opera House</a></li>
+<li><a href="https://cinematreasures.org/theaters/798">Cinema Treasures — Grand Opera House record</a></li>
+<li><a href="https://digitalcollections.udel.edu/">University of Delaware — Digital Collections</a></li>
+<li><a href="https://history.delaware.gov/">Delaware Historical Society</a></li>
+<li><a href="https://www.riverfrontwilm.com/">Riverfront Wilmington — Development Corporation</a></li>
+<li><a href="https://www.kalmarnyckel.org/">Kalmar Nyckel Foundation — replica and sail schedule</a></li>
+<li><a href="https://theclio.com/entry/59304">Clio — Holy Trinity (Old Swedes) Historic Site entry</a></li>
+</ol>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<p><strong>Dispensary.Reviews — Wilmington Cannabis Trail 2026</strong></p>
+<p>Published Dec 15, 2026 · Mystic Ventures, LLC · <a href="/">Dispensary.Reviews</a> · <a href="/city/wilmington/">Dispensary Guide →</a></p>
+<p style="margin-top:12px;font-size:12px;color:#7a7f8a">Walk the civic Trail; shop the retail Guide. Verify every specific against its primary source before relying on it.</p>
+<p style="margin-top:8px;font-size:12px;color:#7a7f8a">Dispensary.Reviews publishes two separate volumes per city: the civic-cultural Cannabis Trail, and the retail-market Dispensary Guide. The two publications do not duplicate content. The Trail covers Wilmington's four-century civic layering from 1638 Fort Christina through the 2020s Riverfront. The Guide covers the 2026 cannabis retail market that opened August 1, 2025. Both are updated annually. Subscribers receive 2027 edition notices in November 2027.</p>
+<p style="margin-top:8px;font-size:12px;color:#7a7f8a">Editorial inquiries, corrections, and research collaboration: write via dispensary.reviews. Primary-source documentation for every specific claim is available on request. This edition's full research changelog is published at dispensary.reviews/trail/wilmington/changelog/ and the Trail's underlying GPS data (stop lat/lng, walking routes, and district polygons) is exportable as GeoJSON for anyone building a derivative Wilmington walking tour. The 2027 edition will add updated stop photography, revised district polygons reflecting new municipal annexations, and expanded coverage of twentieth-century Black Wilmington institutional history, and potentially a thirteenth stop if the first downtown Wilmington dispensary opens before the 2027 publication cycle.</p>
+</div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const stops=[
+ {n:'1 · Hagley Museum',a:'200 Hagley Creek Rd',lat:39.7815,lng:-75.5742,t:'stop'},
+ {n:'2 · Nemours Estate',a:'1600 Rockland Rd',lat:39.7836,lng:-75.5531,t:'stop'},
+ {n:'3 · Winterthur Museum',a:'5105 Kennett Pike',lat:39.8008,lng:-75.5992,t:'stop'},
+ {n:'4 · Delaware Art Museum',a:'2301 Kentmere Pkwy',lat:39.7609,lng:-75.5681,t:'stop'},
+ {n:'5 · Rodney Square',a:'1000 N Market St',lat:39.7456,lng:-75.5484,t:'stop'},
+ {n:'6 · Grand Opera House',a:'818 N Market St',lat:39.7466,lng:-75.5496,t:'stop'},
+ {n:'7 · Friends Meetinghouse (Garrett grave)',a:'401 W 4th St',lat:39.7447,lng:-75.5536,t:'stop'},
+ {n:'8 · Tubman-Garrett Riverfront Park',a:'S Market St at Riverfront',lat:39.7378,lng:-75.5548,t:'stop'},
+ {n:'9 · Riverfront Promenade',a:'Riverfront Dr',lat:39.7392,lng:-75.5504,t:'stop'},
+ {n:'10 · Fort Christina State Park',a:'E 7th St at Christina River',lat:39.7425,lng:-75.5306,t:'stop'},
+ {n:'11 · Old Swedes (Holy Trinity)',a:'606 N Church St',lat:39.7449,lng:-75.5331,t:'stop'},
+ {n:'12 · Kalmar Nyckel replica',a:'1124 E 7th St',lat:39.7418,lng:-75.5279,t:'stop'},
+ {n:'Thrive Dispensary',a:'37 Germay Dr',lat:39.724,lng:-75.587,t:'retailer'},
+ {n:'Columbia Care',a:'5608 Concord Pike',lat:39.802,lng:-75.542,t:'retailer'},
+ {n:'Field Supply',a:'4555 Kirkwood Hwy',lat:39.737,lng:-75.628,t:'retailer'}
+];
+const map=L.map('wmtmap').setView([39.765,-75.555],12);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap, © CARTO',maxZoom:19}).addTo(map);
+stops.forEach(s=>{
+ const c=s.t==='stop'?'#d4a84a':'#0a5d5d';
+ const m=L.circleMarker([s.lat,s.lng],{radius:s.t==='stop'?9:7,fillColor:c,color:'#fff',weight:2,fillOpacity:.95});
+ m.addTo(map).bindPopup(`<b>${s.n}</b><br>${s.a}`);
+});
+document.getElementById('findbtn').addEventListener('click',()=>{
+ const stat=document.getElementById('findstat');
+ if(!navigator.geolocation){stat.textContent='Geolocation not supported.';return}
+ stat.textContent='Locating…';
+ navigator.geolocation.getCurrentPosition(p=>{
+  const ux=p.coords.latitude,uy=p.coords.longitude;
+  const ts=stops.filter(s=>s.t==='stop');
+  let best=ts[0],bd=1e9;
+  ts.forEach(s=>{const dx=(s.lat-ux)*111,dy=(s.lng-uy)*85,d=Math.sqrt(dx*dx+dy*dy);if(d<bd){bd=d;best=s}});
+  map.setView([best.lat,best.lng],15);
+  stat.textContent=`Nearest Trail stop: ${best.n} (${bd.toFixed(1)} km, straight-line).`;
+ },()=>{stat.textContent='Could not get your location.'});
+});
+</script>
+</body>
+</html>

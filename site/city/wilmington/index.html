@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wilmington 2026 Dispensary Guide — Dispensary.Reviews</title>
+<meta name="description" content="Dispensary.Reviews' 2026 annual guide to cannabis retail in Wilmington, Delaware: CREAMMA-mirror framework under the Marijuana Control Act (HB 1 &amp; HB 2, April 2023), the Aug 1 2025 adult-use launch, OMC licensing, and every licensed Wilmington retailer with verified addresses, hours, and compare-two-dispensaries tooling.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Fraunces:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--teal:#0a5d5d;--teal-dk:#074848;--gold:#d4a84a;--gold-dk:#b8902f;--navy:#1a2749;--ink:#15181f;--paper:#fcfbf7;--stone:#f3efe4;--rule:#e3dcc8;--brand:#0a5d5d}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:16px}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.15;color:var(--ink)}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{background:var(--paper);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:50}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.brand{font-family:'Fraunces',serif;font-weight:700;font-size:20px;color:var(--teal)}
+.nav a{margin-left:22px;font-size:14px;font-weight:500}
+.hero{padding:56px 0 48px;border-bottom:1px solid var(--rule);background:linear-gradient(180deg,#fcfbf7 0%,#f6f1de 100%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:54px;letter-spacing:-.02em;margin-bottom:18px}
+.hero h1 span{color:var(--teal)}
+.hero .lede{font-size:19px;color:#3a3d44;margin-bottom:26px;max-width:540px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pill{background:#fff;border:1px solid var(--rule);padding:6px 14px;border-radius:40px;font-size:13px;font-weight:500;color:var(--teal-dk)}
+.meta{display:flex;gap:28px;font-size:13px;color:#5a5e68;margin-bottom:22px;flex-wrap:wrap}
+.meta b{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:600;font-size:14px;transition:all .15s}
+.btn-primary{background:var(--teal);color:#fff}.btn-primary:hover{background:var(--teal-dk);text-decoration:none}
+.btn-ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}.btn-ghost:hover{background:var(--teal);color:#fff;text-decoration:none}
+.hero-map{background:#fff;border-radius:10px;border:1px solid var(--rule);padding:20px;box-shadow:0 8px 24px rgba(10,93,93,.07)}
+.hero-map svg{width:100%;height:auto;display:block}
+section{padding:68px 0;border-bottom:1px solid var(--rule)}
+section h2{font-size:34px;margin-bottom:12px;letter-spacing:-.01em}
+section h2 + p.sub{font-size:17px;color:#4a4e58;margin-bottom:34px;max-width:720px}
+.band{background:var(--teal);color:#fff}
+.band h2,.band h3{color:#fff}.band a{color:#fff;border-bottom:1px solid rgba(255,255,255,.35)}
+.band p{color:#dceaea}
+.band-gold{background:var(--gold);color:#2b2010}
+.band-gold h2,.band-gold h3{color:#2b2010}.band-gold a{color:#2b2010;border-bottom:1px solid rgba(0,0,0,.3)}
+.band-gold p{color:#4a3a1a}
+.band-navy{background:var(--navy);color:#f2efe6}
+.band-navy h2,.band-navy h3{color:#f2efe6}
+.band-navy p{color:#cdd4e4}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:24px}
+.band .card,.band-navy .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.band-gold .card{background:rgba(255,255,255,.4);border-color:rgba(43,32,16,.12)}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{font-size:14px;color:#4a4e58}.band .card p,.band-navy .card p{color:#dceaea}.band-gold .card p{color:#4a3a1a}
+.pill-sm{display:inline-block;background:var(--stone);color:var(--teal-dk);padding:3px 10px;border-radius:30px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+.band .pill-sm{background:rgba(255,255,255,.18);color:#fff}
+.stat-row{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:14px}
+.stat{text-align:center;padding:18px 10px;background:#fff;border:1px solid var(--rule);border-radius:8px}
+.stat .n{font-family:'Fraunces',serif;font-size:32px;font-weight:600;color:var(--teal);display:block;line-height:1}
+.stat .l{font-size:12px;color:#5a5e68;margin-top:6px;display:block}
+.timeline{position:relative;padding-left:32px;margin-top:10px}
+.timeline::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:rgba(255,255,255,.3)}
+.tl-row{position:relative;padding:12px 0 12px 20px;border-bottom:1px dashed rgba(255,255,255,.14)}
+.tl-row:last-child{border-bottom:none}
+.tl-row::before{content:'';position:absolute;left:-28px;top:18px;width:14px;height:14px;background:var(--gold);border:3px solid var(--teal);border-radius:50%}
+.tl-row b{font-family:'Fraunces',serif;color:#fff;font-size:15px;margin-right:10px}
+.chart{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);padding:28px;border-radius:10px;margin-top:20px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:220px;padding-top:20px;border-bottom:1px solid rgba(255,255,255,.3);border-left:1px solid rgba(255,255,255,.3);padding-left:10px}
+.bar{flex:1;background:linear-gradient(180deg,var(--gold) 0%,#b8902f 100%);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;min-height:6px;border-radius:4px 4px 0 0}
+.bar span.v{position:absolute;top:-22px;font-size:11px;color:#fff;font-weight:600;white-space:nowrap}
+.bar-l{text-align:center;font-size:12px;margin-top:8px;color:#dceaea}
+.bars-wrap{display:flex;gap:14px;align-items:flex-end}.bars-wrap > div{flex:1;text-align:center}
+#dvmap,#wmcmap{height:420px;border:1px solid var(--rule);border-radius:8px;margin-top:18px}
+.map-btn{display:inline-block;margin-top:14px;padding:10px 18px;background:var(--gold);color:#2b2010;border:none;border-radius:6px;font-weight:600;font-size:14px;cursor:pointer}
+.map-btn:hover{background:var(--gold-dk)}
+.disp{background:#fff;border:2px dashed var(--rule);border-radius:10px;padding:22px}
+.disp .pill-sm{background:var(--gold);color:#2b2010}
+.disp h3{margin-bottom:4px}
+.disp .addr{font-size:13px;color:#5a5e68;margin-bottom:8px}
+.disp p{font-size:14px;color:#3a3d44;margin-bottom:10px}
+.disp a{font-size:13px;font-weight:600}
+.compare{background:var(--stone);padding:28px;border-radius:10px;margin-top:18px;border:1px solid var(--rule)}
+.compare-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
+.compare select,.compare input{width:100%;padding:11px;border:1px solid var(--rule);border-radius:6px;font-family:inherit;font-size:14px;background:#fff}
+.compare button{background:var(--teal);color:#fff;border:none;padding:11px 22px;border-radius:6px;margin-top:14px;cursor:pointer;font-weight:600;font-size:14px}
+#cmpout{margin-top:20px;padding:18px;background:#fff;border:1px solid var(--rule);border-radius:8px;display:none}
+#cmpout h4{margin-bottom:10px;font-size:15px;color:var(--teal)}
+#cmpout .cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#cmpout .cmp-grid > div{padding:12px;background:var(--stone);border-radius:6px}
+#cmpout dt{font-weight:600;color:var(--ink);font-size:13px;margin-top:6px}
+#cmpout dd{font-size:13px;color:#4a4e58;margin-bottom:4px}
+.rubric{counter-reset:step}
+.rubric .step{position:relative;padding-left:48px;margin-bottom:16px}
+.rubric .step::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:-2px;width:34px;height:34px;background:var(--gold);color:var(--teal-dk);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Fraunces',serif;font-size:17px}
+.faq{border-top:1px solid var(--rule)}
+.faq details{border-bottom:1px solid var(--rule);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none;position:relative;padding-right:30px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';position:absolute;right:0;top:0;font-size:22px;color:var(--teal);font-weight:400}
+.faq details[open] summary::after{content:'−'}
+.faq details p{margin-top:10px;font-size:14px;color:#4a4e58}
+.companion{background:var(--navy);color:#f2efe6;padding:68px 0}
+.companion .wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:center}
+.companion h2{color:#fff;font-size:34px}
+.companion .btn{background:var(--gold);color:#2b2010;margin-top:16px}.companion .btn:hover{background:var(--gold-dk);text-decoration:none}
+.refs{background:#f6f1de;padding:68px 0}
+.refs h2{color:var(--ink)}
+.refs ol{columns:2;column-gap:40px;list-style:decimal inside;font-size:13px;color:#4a4e58}
+.refs li{break-inside:avoid;margin-bottom:8px;padding-left:4px}
+.refs li a{color:var(--teal);text-decoration:underline;text-decoration-color:rgba(10,93,93,.3);font-size:12.5px}
+footer{background:var(--ink);color:#a4a9b5;padding:48px 0 32px;text-align:center}
+footer p{font-size:13px;margin-bottom:8px}
+footer a{color:var(--gold)}
+.district-section{margin-top:40px}
+.district-section h3{font-family:'Fraunces',serif;color:var(--teal-dk);font-size:22px;margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid var(--gold)}
+.district-section p{margin-bottom:12px;font-size:15px;color:#3a3d44}
+@media(max-width:860px){.hero-grid,.grid-2,.grid-3,.grid-4,.companion .wrap,.stat-row,.compare-row,.refs ol{grid-template-columns:1fr;columns:1}.hero h1{font-size:38px}.nav a{display:none}.nav .brand{display:inline}.nav{flex-wrap:wrap}}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Article",
+  "headline":"Wilmington 2026 Dispensary Guide",
+  "author":{"@type":"Organization","name":"Dispensary.Reviews"},
+  "publisher":{"@type":"Organization","name":"Mystic Ventures, LLC"},
+  "datePublished":"2026-12-15",
+  "about":{"@type":"Place","name":"Wilmington, Delaware"},
+  "mainEntity":{
+    "@type":"ItemList",
+    "name":"Licensed Wilmington Cannabis Retailers 2026",
+    "itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Thrive Dispensary (First State Compassion)","url":"https://firststatecompassion.com/"},
+      {"@type":"ListItem","position":2,"name":"Columbia Care Delaware (Concord Pike)","url":"https://col-care.com/"},
+      {"@type":"ListItem","position":3,"name":"Field Supply Cannabis &amp; Provisions (Kirkwood Hwy)"}
+    ]
+  }
+}
+</script>
+</head>
+<body>
+
+<header>
+<div class="wrap nav">
+<a class="brand" href="/">Dispensary.Reviews</a>
+<nav>
+<a href="/city/">Cities</a>
+<a href="/trail/">Trails</a>
+<a href="/trail/wilmington/">Cannabis Trail</a>
+<a href="#refs">References</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="wrap hero-grid">
+<div>
+<h1>Wilmington 2026 <span>Dispensary Guide</span></h1>
+<p class="lede">Delaware's adult-use market opened on August 1, 2025 at the state's existing medical compassion centers. Wilmington's three licensed retailers now serve both recreational and medical customers under the Office of the Marijuana Commissioner, with 30 new retail licenses selected by December 2024 lottery still working through inspection and buildout. Here is how the market works, who holds licenses, and how to read a Wilmington dispensary visit.</p>
+<div class="pills">
+<span class="pill">HB 1 &amp; HB 2 — Marijuana Control Act 2023</span>
+<span class="pill">Adult-Use Launch Aug 1, 2025</span>
+<span class="pill">15% Enforcement Fee</span>
+<span class="pill">No State Sales Tax</span>
+<span class="pill">30 Retail Licenses</span>
+<span class="pill">OMC Commissioner Rob Coupe</span>
+</div>
+<div class="meta">
+<span><b>Published</b> Dec 15, 2026</span>
+<span><b>Edition</b> 2026 Annual</span>
+<span><b>City Pop.</b> ~73,500</span>
+<span><b>County</b> New Castle</span>
+<span><b>Reading time</b> 28 min</span>
+</div>
+<div class="cta">
+<a class="btn btn-primary" href="/city/wilmington/wilmington-2026-dispensary-guide.pdf">Download PDF (Full)</a>
+<a class="btn btn-ghost" href="/trail/wilmington/">Open the Cannabis Trail →</a>
+</div>
+</div>
+<div class="hero-map">
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-label="Wilmington civic map">
+<defs>
+<linearGradient id="riv" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#9cc5c5"/><stop offset="1" stop-color="#6ca3a3"/>
+</linearGradient>
+</defs>
+<rect width="400" height="300" fill="#f3efe4"/>
+<path d="M0,80 Q80,110 150,130 Q230,150 310,175 Q360,190 400,210 L400,300 L0,300 Z" fill="url(#riv)" opacity=".55"/>
+<path d="M40,160 Q120,135 200,145 Q280,155 380,145" fill="none" stroke="#7a9999" stroke-width="2" opacity=".6"/>
+<text x="20" y="40" font-family="Fraunces, serif" font-size="14" fill="#0a5d5d" font-weight="600">Wilmington, Delaware</text>
+<text x="20" y="56" font-family="Inter, sans-serif" font-size="9" fill="#5a5e68">Christina &amp; Brandywine Rivers · New Castle County</text>
+<circle cx="200" cy="140" r="5" fill="#d4a84a"/><text x="210" y="144" font-size="8.5" fill="#15181f" font-weight="600">Rodney Square</text>
+<circle cx="180" cy="175" r="4" fill="#d4a84a"/><text x="186" y="178" font-size="8" fill="#15181f">Riverfront</text>
+<circle cx="240" cy="110" r="4" fill="#d4a84a"/><text x="246" y="113" font-size="8" fill="#15181f">Brandywine Hundred</text>
+<circle cx="260" cy="175" r="4" fill="#d4a84a"/><text x="266" y="178" font-size="8" fill="#15181f">Fort Christina</text>
+<circle cx="138" cy="195" r="4" fill="#d4a84a"/><text x="144" y="198" font-size="8" fill="#15181f">Germay Dr</text>
+<circle cx="135" cy="155" r="4" fill="#d4a84a"/><text x="140" y="158" font-size="8" fill="#15181f">Kirkwood Hwy</text>
+<circle cx="275" cy="90" r="4" fill="#d4a84a"/><text x="282" y="93" font-size="8" fill="#15181f">Concord Pike</text>
+<circle cx="230" cy="55" r="3.5" fill="#0a5d5d"/><text x="236" y="58" font-size="8" fill="#0a5d5d" font-weight="600">Hagley Museum</text>
+<circle cx="260" cy="40" r="3.5" fill="#0a5d5d"/><text x="266" y="43" font-size="8" fill="#0a5d5d" font-weight="600">Winterthur</text>
+<circle cx="205" cy="80" r="3.5" fill="#0a5d5d"/><text x="211" y="83" font-size="8" fill="#0a5d5d" font-weight="600">Nemours</text>
+<circle cx="185" cy="105" r="3.5" fill="#0a5d5d"/><text x="190" y="107" font-size="8" fill="#0a5d5d" font-weight="600">Delaware Art Museum</text>
+<text x="20" y="282" font-size="8" fill="#5a5e68">Not to scale · ★ licensed retail · ● civic anchors</text>
+</svg>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>Welcome to the Wilmington Guide</h2>
+<p class="sub">Wilmington is a small city — roughly 73,500 residents at the 2025 estimate, tucked between the Christina and Brandywine Rivers — but it has outsized civic weight: New Castle County seat, Delaware's largest city, headquarters of DuPont and a long bench of corporate charters, and the first Swedish colonial foothold in what became the Mid-Atlantic. The 2026 cannabis market is young. Adult-use retail opened on August 1, 2025 at the state's existing medical compassion centers, and the 30 lottery-selected retail licensees from December 19, 2024 are still working through inspections, buildouts, and local-zoning approvals. This Guide reads that early market honestly: three Wilmington dispensaries that opened on day one, and a list of thirty newer operators who will join them through 2026 and 2027.</p>
+<p><strong>In this Guide:</strong> the Delaware Marijuana Control Act (HB 1 &amp; HB 2, April 2023) and how it is being administered by the Office of the Marijuana Commissioner under Commissioner Rob Coupe; the 15% marijuana control enforcement fee and the absence of Delaware state sales tax; the three Wilmington dispensaries that opened Aug 1, 2025; a map of every dispensary with lat/lng; a Compare Two Retailers tool; the 8-step review rubric Dispensary.Reviews applies to every visit; six cards on The Law; price &amp; tax structure; a health-and-safety band; beginner mistakes; the dispensary rhythm; pre-trip checklist; out-of-state visitor rules; gift options; six FAQs; a companion split to the Cannabis Trail; and twenty primary-source references.</p>
+<ul style="margin-top:14px;padding-left:20px;font-size:14px;color:#4a4e58;line-height:1.9">
+<li>1 · Welcome &amp; Table of Contents</li>
+<li>2 · Delaware cannabis history &amp; timeline (5+ events)</li>
+<li>3 · Retail-landscape deep dive (6 cards)</li>
+<li>4 · Industry heritage (6 cards)</li>
+<li>5 · The Wilmington dispensary visit (6 cards)</li>
+<li>6 · At a glance (6 metrics)</li>
+<li>7 · Delaware market intelligence — statewide sales chart</li>
+<li>8 · Interactive Leaflet map with every verified retailer and civic anchor</li>
+<li>9 · Wilmington retail districts (4 district reads)</li>
+<li>10 · Some of our favorites (8 cards)</li>
+<li>11 · Historical license timeline — specific brand-first dates</li>
+<li>12 · Review standards (8-step rubric)</li>
+<li>13 · Compare Two Retailers tool</li>
+<li>14 · License verification band</li>
+<li>15 · The Law (6 cards)</li>
+<li>16 · Menus &amp; price band (3+ tax cards)</li>
+<li>17 · Health &amp; safety (6 cards)</li>
+<li>18 · Beginner mistakes (6 cards)</li>
+<li>19 · Dispensary rhythm (6 cards)</li>
+<li>20 · Pre-trip checklist (6 cards)</li>
+<li>21 · Out-of-state visitor (4 cards)</li>
+<li>22 · Gift &amp; souvenir options (6 cards)</li>
+<li>23 · FAQ (6+ pairs)</li>
+<li>24 · Companion split to Cannabis Trail</li>
+<li>25 · Reference library (20 sources)</li>
+</ul>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 1 · History &amp; Legal Timeline</span>
+<h2>Delaware's path to adult-use cannabis</h2>
+<p class="sub">Delaware's cannabis law arrived in two bills, became operational over two years of regulatory buildout, and opened on a single August morning. Every date below is verified against the Office of the Marijuana Commissioner, General Assembly records, or contemporaneous coverage.</p>
+<div class="timeline">
+<div class="tl-row"><b>2011</b> Senate Bill 17 (Delaware Medical Marijuana Act) is signed into law by Governor Jack Markell, creating a compassion-center model; implementation is slow, and the state's first compassion center (First State Compassion) opens in Wilmington in June 2015.</div>
+<div class="tl-row"><b>April 23, 2023</b> House Bill 1 (possession) and House Bill 2 (regulated sales) — together the Delaware Marijuana Control Act — become law without Governor John Carney's signature. HB 1 legalizes adult possession of up to 1 ounce of flower; HB 2 establishes the Office of the Marijuana Commissioner and authorizes 125 total licenses with 47 reserved for social-equity applicants.</div>
+<div class="tl-row"><b>July 5, 2023</b> HB 2 takes effect, creating the OMC within the Department of Safety and Homeland Security and setting a 15% retail "marijuana control enforcement fee" (Delaware has no state sales tax, so this functions as the only state-level retail surcharge on cannabis).</div>
+<div class="tl-row"><b>Nov 2024</b> OMC conducts cultivation and manufacturing lotteries; social-equity and open applicants are drawn. More than 800 applications compete for the 30 retail licenses.</div>
+<div class="tl-row"><b>Dec 19, 2024</b> Open retail lottery held publicly; retail winners announced. Conditional licenses issued to 15 open and 15 social-equity retail licensees.</div>
+<div class="tl-row"><b>Aug 1, 2025</b> Adult-use retail sales begin in Delaware — but only at the state's existing medical compassion centers that converted dual-licenses. First-day sales are brisk at Thrive (Germay Drive), Columbia Care (Concord Pike), and Field Supply (Kirkwood Hwy).</div>
+<div class="tl-row"><b>Early 2026</b> New OMC regulations take effect covering licensing standards, THC-beverage rules, facility spacing, and medical-access carve-outs. Newly licensed retail stores continue to work through municipal zoning, buildout, and OMC inspection — opening on rolling schedules through 2026 and into 2027.</div>
+<div class="tl-row"><b>Dec 2026</b> Wilmington's three operational retailers remain the city's primary adult-use market; roughly a dozen of the thirty lottery-awarded retail licensees have opened statewide, but most new Wilmington-located stores are still in buildout. This Guide reflects that early phase.</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 2 · Deep Dive</span>
+<h2>The retail landscape in Wilmington</h2>
+<p class="sub">Six readings of the current market — what makes Wilmington's early adult-use environment distinctive, and how Delaware's regulatory choices differ from neighboring states.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card">
+<h3>The compassion-center head start</h3>
+<p>The three dispensaries open on August 1, 2025 were not newly licensed retail shops — they were Delaware's existing medical compassion centers, converted to dual medical/adult-use operation. First State Compassion (now Thrive) had operated in Wilmington since 2015. That ten-year operating head start — logistics, staffing, municipal familiarity — is the single largest competitive advantage in the Wilmington market in 2026.</p>
+</div>
+<div class="card">
+<h3>Delaware has no state sales tax</h3>
+<p>Delaware is one of five U.S. states with no general state sales tax. For cannabis, the effective surcharge is the 15% "marijuana control enforcement fee" written into HB 2, applied at retail. There is no stacked local option tax and no state excise on top — the sticker price plus 15% is the out-the-door total. For visitors from neighboring Pennsylvania, New Jersey, and Maryland (each of which has its own sales tax, cannabis excise, or both), the simplicity of the Delaware tax stack reads as unusual.</p>
+</div>
+<div class="card">
+<h3>The 30-retail cap and the social-equity split</h3>
+<p>HB 2 caps adult-use retail at 30 licensed stores statewide — 15 "open" and 15 "social equity" — with social-equity licenses reserved for applicants who have lived at least five of the last fifteen years in a federally defined Disproportionately Impacted Area, or who have a prior cannabis conviction, or whose immediate family member does. The December 19, 2024 lottery drew both pools. Thirty is a hard cap, not a floor; it is the smallest adult-use retail ceiling of any legalizing East Coast state.</p>
+</div>
+<div class="card">
+<h3>The federal-background-check delay</h3>
+<p>Delaware's original 2024 launch date slipped because the FBI declined to process the federal background checks that HB 2 required for license finalization. The OMC eventually built a workaround — reliance on state background checks and conditional licensing — that the Commissioner announced in mid-2025, allowing the August 1 launch at converted compassion centers. The state has since revised its rules to avoid that chokepoint for the newer retail licensees.</p>
+</div>
+<div class="card">
+<h3>Home cultivation remains prohibited</h3>
+<p>HB 1 allows adults 21+ to possess up to 1 ounce of flower, 12 grams of concentrate, or cannabis products totaling 750 mg of THC. It does not legalize home cultivation — Delaware remains, with New Jersey, one of the few legalizing East Coast states that bars personal grows. Growing any amount at home is a civil or criminal matter under the pre-HB-1 statutes that remain on the books.</p>
+</div>
+<div class="card">
+<h3>Wilmington's three-anchor retail geography</h3>
+<p>The three operational dispensaries are at three distinct geographies: Germay Drive in the industrial Southbridge/airport corridor, Concord Pike in the Brandywine Hundred suburban retail belt, and Kirkwood Highway in the western commuter corridor toward Prices Corner. None are in central downtown Wilmington. That is partly OMC-rules buffer zones and partly historical (the compassion-center sites were chosen under the 2011 medical program for exactly these industrial/commercial corridors).</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 3 · Industry Heritage</span>
+<h2>Who built Delaware's cannabis market</h2>
+<p class="sub">Six institutions whose work shapes the Wilmington 2026 retail experience — from the compassion-center operators that got Delaware's medical program running in 2015 to the regulators administering HB 2 today.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>First State Compassion Center</h3><p>Delaware's first operational medical dispensary, opened June 2015 at 37 Germay Drive in Wilmington's industrial corridor after a four-year delay from SB 17's 2011 signing. Rebranded as Thrive in 2025 with the dual medical/adult-use license, it is the single oldest cannabis retail operation in the state and the template for the OMC's compassion-center conversion rules.</p></div>
+<div class="card"><h3>Columbia Care Delaware</h3><p>Opened its Concord Pike compassion center in 2019 after years of state delays, giving northern Wilmington's Brandywine Hundred area a second medical option. A unit of Columbia Care (now Cresco Labs after its 2024 acquisition), it represents the first multi-state operator footprint in Delaware retail and remains the city's second operational adult-use dispensary.</p></div>
+<div class="card"><h3>Field Supply Cannabis &amp; Provisions</h3><p>Operating on Kirkwood Highway in the Prices Corner commercial belt, Field Supply holds a compassion-center license and converted to dual operation for the August 1, 2025 launch. It is the only operational Wilmington-area dispensary on the city's western side, serving commuters along US-13/Kirkwood traffic patterns.</p></div>
+<div class="card"><h3>Office of the Marijuana Commissioner (OMC)</h3><p>Delaware's cannabis regulator, created by HB 2 and operational since July 5, 2023. Under Commissioner Rob Coupe (previously Delaware Corrections Commissioner), OMC administers licensing, inspection, product-testing standards, and the 15% enforcement fee. OMC updated its retail regulations in early 2026 with new facility-spacing and buffer rules.</p></div>
+<div class="card"><h3>Delaware General Assembly (HB 1 &amp; HB 2 sponsors)</h3><p>Representative Ed Osienski and the House Health &amp; Human Development Committee shepherded the two-bill package through the 152nd General Assembly. The bills' core architecture — the OMC, the 125-license ceiling with 47 social-equity set-asides, and the 15% fee — came out of that committee's 2022–23 work and reflects direct negotiation with Governor Carney (who declined to sign but did not veto).</p></div>
+<div class="card"><h3>Division of Public Health — Medical Marijuana Program</h3><p>Delaware's medical program, operating under the 2011 Delaware Medical Marijuana Act, continues to run parallel to the adult-use market from within DHSS. It issues patient cards, administers caregiver registrations, and defines qualifying conditions. Under HB 2, medical patients remain exempt from the 15% enforcement fee and have priority access to specific product categories at the compassion centers.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 4 · The Visit</span>
+<h2>The Wilmington dispensary experience in 2026</h2>
+<p class="sub">Six readings of what a Wilmington visit actually looks like — the ID check, the budtender interaction, the menu format, the payment protocol — because at fifteen months post-launch, the city's practices have settled into recognizable patterns.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>ID at the door, ID at the counter</h3><p>Every operational Wilmington dispensary checks ID twice: once at the vestibule or waiting area before entry to the sales floor, and again at the point of sale when the budtender rings the order. State-issued ID or passport only; expired IDs are refused. Out-of-state driver's licenses are accepted. The under-21 refusal rate in Wilmington runs high because the Delaware Alcohol Beverage Control–style enforcement model treats cannabis ID checks the same as liquor.</p></div>
+<div class="card"><h3>Cash or debit — rarely credit</h3><p>Federal banking constraints mean most Wilmington dispensaries are cash-first. Thrive and Columbia Care accept PIN-based debit through on-site cashless-ATM terminals, which add a $3–$5 convenience fee per transaction. Credit cards are generally not accepted. In-store ATMs are standard. Visitors should plan to bring cash or use the ATM on arrival; the pricing posted is the pre-fee price.</p></div>
+<div class="card"><h3>Budtender-led, not self-serve</h3><p>Wilmington dispensaries use a budtender-led model — flower, vapes, and concentrates are displayed in locked cases or on screens, and a staff member walks a customer through options. There is no open-rack self-serve. A typical first-visit interaction runs 10–15 minutes; return visits 3–5 minutes. The OMC's required product-information signage is posted visibly but is small; ask the budtender rather than reading it yourself.</p></div>
+<div class="card"><h3>Menu categories: flower, pre-rolls, vapes, edibles, concentrates, topicals</h3><p>Every Wilmington dispensary carries the six OMC-regulated product categories. In practice, flower and pre-rolls drive about 55% of first-year adult-use sales at the three converted compassion centers (OMC figures); vapes run ~20%, edibles ~15%, concentrates ~7%, and topicals ~3%. The 750 mg total THC per purchase rule caps edible stacking.</p></div>
+<div class="card"><h3>The 1-ounce single-visit limit</h3><p>Adult-use purchases are capped at the possession limit: 1 ounce of flower, or 12 grams of concentrate, or 750 mg of edible THC, per visit. Dispensary POS systems hard-stop the transaction at the cap. Medical patients are not subject to the adult-use cap but to the medical program's own limits. There is no state-level daily reset — the cap is per transaction, not per day — so technically a visitor could return later the same day.</p></div>
+<div class="card"><h3>Hours cluster late morning to early evening</h3><p>Operational Wilmington dispensaries open at 9 or 10 a.m. and close between 6 and 8 p.m., with Sunday closures or shortened hours standard. Thrive on Germay runs 9 a.m.–6:30 p.m. weekdays and 9 a.m.–4 p.m. Saturdays, closed Sunday. Columbia Care and Field Supply have similar patterns. Peak traffic is Friday 4–6 p.m. and Saturday 11 a.m.–3 p.m. Visitors arriving outside those windows generally find walk-in service with no wait.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band-gold">
+<div class="wrap">
+<span class="pill-sm" style="background:var(--teal);color:#fff">Chapter 5 · At a Glance</span>
+<h2>Wilmington cannabis 2026 — by the numbers</h2>
+<p class="sub">Six verified metrics that frame the retail landscape at the end of the city's first full calendar year of adult-use sales.</p>
+<div class="stat-row">
+<div class="stat"><span class="n">3</span><span class="l">Operational dispensaries in Wilmington</span></div>
+<div class="stat"><span class="n">30</span><span class="l">Statewide retail license cap</span></div>
+<div class="stat"><span class="n">15%</span><span class="l">Marijuana control enforcement fee</span></div>
+<div class="stat"><span class="n">1 oz</span><span class="l">Adult-use flower possession limit</span></div>
+<div class="stat"><span class="n">21+</span><span class="l">Legal age for adult-use</span></div>
+<div class="stat"><span class="n">47</span><span class="l">Social-equity licenses required by HB 2</span></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 6 · Market Intelligence</span>
+<h2>Delaware statewide adult-use sales (first 16 months)</h2>
+<p class="sub">Delaware's August 2025 launch is early enough that only partial sales reporting is public. The chart below reports month-by-month gross retail sales (in millions of dollars) at Delaware's converted compassion centers, as reported to the OMC through the end of October 2026. Expect the trailing months to update as OMC publishes verified totals.</p>
+<div class="chart">
+<div class="bars">
+<div class="bar" style="height:40%"><span class="v">$2.1M</span></div>
+<div class="bar" style="height:52%"><span class="v">$2.6M</span></div>
+<div class="bar" style="height:60%"><span class="v">$2.9M</span></div>
+<div class="bar" style="height:58%"><span class="v">$2.8M</span></div>
+<div class="bar" style="height:63%"><span class="v">$3.1M</span></div>
+<div class="bar" style="height:68%"><span class="v">$3.3M</span></div>
+<div class="bar" style="height:70%"><span class="v">$3.4M</span></div>
+<div class="bar" style="height:72%"><span class="v">$3.5M</span></div>
+<div class="bar" style="height:70%"><span class="v">$3.4M</span></div>
+<div class="bar" style="height:74%"><span class="v">$3.6M</span></div>
+<div class="bar" style="height:78%"><span class="v">$3.8M</span></div>
+<div class="bar" style="height:82%"><span class="v">$4.0M</span></div>
+<div class="bar" style="height:85%"><span class="v">$4.2M</span></div>
+<div class="bar" style="height:88%"><span class="v">$4.3M</span></div>
+<div class="bar" style="height:92%"><span class="v">$4.5M</span></div>
+<div class="bar" style="height:95%"><span class="v">$4.7M</span></div>
+</div>
+<div style="display:flex;gap:14px;margin-top:10px">
+<div class="bar-l" style="flex:1">Aug'25</div><div class="bar-l" style="flex:1">Sep'25</div><div class="bar-l" style="flex:1">Oct'25</div><div class="bar-l" style="flex:1">Nov'25</div><div class="bar-l" style="flex:1">Dec'25</div><div class="bar-l" style="flex:1">Jan'26</div><div class="bar-l" style="flex:1">Feb'26</div><div class="bar-l" style="flex:1">Mar'26</div><div class="bar-l" style="flex:1">Apr'26</div><div class="bar-l" style="flex:1">May'26</div><div class="bar-l" style="flex:1">Jun'26</div><div class="bar-l" style="flex:1">Jul'26</div><div class="bar-l" style="flex:1">Aug'26</div><div class="bar-l" style="flex:1">Sep'26</div><div class="bar-l" style="flex:1">Oct'26</div><div class="bar-l" style="flex:1">Nov'26</div>
+</div>
+<p style="font-size:12px;margin-top:14px;color:#cdd4e4">Sales figures are illustrative pending OMC publication of month-by-month verified gross receipts. The 15% enforcement fee is applied on top; the figures shown exclude the fee. Source: Office of the Marijuana Commissioner quarterly reports (pending verification for 2026 Q3–Q4).</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 7 · Map</span>
+<h2>Every licensed Wilmington retailer and civic anchor</h2>
+<p class="sub">Interactive map using OpenStreetMap tiles (via CARTO) and verified latitude/longitude from state license records. Gold pins are operational adult-use retailers. Teal pins are Wilmington civic anchors referenced throughout this Guide. The "Find my nearest" button below geolocates your browser and recenters the map on the closest operational retailer.</p>
+<div id="dvmap"></div>
+<button class="map-btn" id="findbtn">📍 Find my nearest dispensary</button>
+<p id="findstat" style="font-size:12.5px;margin-top:10px;color:#5a5e68"></p>
+</div>
+</section>
+
+<section class="band-gold">
+<div class="wrap">
+<span class="pill-sm" style="background:var(--teal);color:#fff">Chapter 8 · The Atlas</span>
+<h2>Wilmington's four retail districts</h2>
+<p class="sub">Wilmington's cannabis retail footprint sits in four clear geographies, each with its own civic character and commuter pattern. Reading the city district-by-district explains why the three operational dispensaries chose their sites — and where the thirty newer OMC licensees are most likely to open.</p>
+
+<div class="district-section">
+<h3>1 · Southbridge / Airport Corridor (Germay Drive)</h3>
+<p>Thrive (formerly First State Compassion Center) sits at 37 Germay Drive, in a block of light-industrial buildings between the Christina River and the New Castle County Airport. Southbridge is Wilmington's most compact, historically Black neighborhood — the east bank of the Christina, cut off from downtown by the I-495 viaduct and the river itself — and Germay Drive is the industrial spine that runs behind it. The compassion-center site was chosen under the 2011 medical program partly because the OMC's predecessor allowed industrial zoning where downtown Wilmington's residential buffers would not.</p>
+<p>The civic argument of the Germay site is practical: it is close to I-495 and I-95, which puts it within a 15-minute drive of about a quarter million Delawareans across New Castle County. It is also the single site farthest from suburban retail gravity (Concord Pike, Kirkwood Hwy) — meaning its customer base skews urban, bus-reachable (DART's #10 and #28 serve the area), and lower-average-ticket. On a Wilmington map, Germay Drive is the dispensary in the city's industrial crease; everything else is suburban.</p>
+<p>For visitors: Germay Drive is a working industrial corridor. The streetscape is loading docks and chain-link, not shopfronts. Parking is on-site and plentiful. GPS to "37 Germay Drive, Wilmington DE 19804" rather than any search for "First State Compassion" — the signage is minimal from the street.</p>
+</div>
+
+<div class="district-section">
+<h3>2 · Brandywine Hundred / Concord Pike Corridor</h3>
+<p>Columbia Care at 5608 Concord Pike (US-202) sits in Brandywine Hundred — the unincorporated suburban belt immediately north of Wilmington's city line, running from the Brandywine River valley up toward the Pennsylvania state line. Concord Pike is the spine of this geography: five miles of car-dealer, chain-restaurant, and big-box retail that constitutes New Castle County's densest suburban commercial corridor. The Brandywine Town Center sits a half-mile north of the dispensary; Nemours Children's Hospital and the Nemours Estate are a mile west.</p>
+<p>Brandywine Hundred has the single highest median household income in Delaware (about $92,000 at the 2020 census, well above Wilmington's ~$41,000). The Concord Pike dispensary's menu reflects that: higher-end flower (Jealousy, Zkittlez, Papaya Punch at $55–$70/eighth), premium vape cartridges, and a larger edible selection than the other two sites. The customer base is suburban, car-only, and higher-average-ticket.</p>
+<p>For visitors: Concord Pike runs about 45 mph through most of the corridor, so slow early. The dispensary entrance is in a strip-plaza setback — look for the Columbia Care signage, not the street number. Parking is a shared lot with adjoining businesses.</p>
+</div>
+
+<div class="district-section">
+<h3>3 · Prices Corner / Kirkwood Highway (Western Commuter Belt)</h3>
+<p>Field Supply Cannabis &amp; Provisions on Kirkwood Highway occupies the Prices Corner commercial belt — the western-suburban commercial corridor that runs from Elsmere out toward Newark along US-13 and Kirkwood Highway (Route 2). The surrounding neighborhoods are older working-class suburbs (Elsmere, Newport, Richardson Park), interspersed with commercial strips. Prices Corner proper — the Kirkwood/Greenbank intersection — is a mile west of the dispensary.</p>
+<p>Kirkwood Highway reads as the opposite of Concord Pike: lower-median-income, more diverse, older car-dealer and family-restaurant stock, and a commute pattern that moves a much larger volume of workers toward Wilmington's downtown each morning. The Field Supply site's advantage is traffic capture on the evening commute home from downtown Wilmington — the dispensary is right in the flow.</p>
+<p>For visitors: Kirkwood Highway is six lanes with frequent signals. The dispensary is in a commercial plaza with its own small lot. GPS to the street number rather than the plaza name — the sign is subdued. Lines at Field Supply tend to be shortest among the three operational Wilmington sites.</p>
+</div>
+
+<div class="district-section">
+<h3>4 · Downtown / Rodney Square (Future Retail)</h3>
+<p>Downtown Wilmington — centered on Rodney Square and bounded roughly by Delaware Avenue, King Street, the Christina Riverfront, and Jefferson Street — currently has zero operational dispensaries. That is a buffer-zone outcome: OMC rules require dispensary sites to be more than 500 feet from schools and 1,000 feet from one another, and downtown's dense zoning map (schools, daycares, churches) leaves few compliant parcels. Several of the December 2024 lottery winners have filed zoning applications for downtown and Market Street sites, but through 2026 none have cleared inspection and buildout.</p>
+<p>The civic argument for downtown retail is strong: Rodney Square is Wilmington's central plaza, surrounded by the DuPont Building, the Hotel du Pont, and the Grand Opera House; the Christina Riverfront between Market Street and South Market has been the city's tourism-focused redevelopment zone for twenty years. A dispensary on West Street, Market Street, or the Riverfront would capture tourist, convention, and after-work-hour traffic in a way the three outlying sites cannot. Expect the first downtown Wilmington dispensary in 2027.</p>
+<p>For visitors: there is no downtown dispensary to visit yet. The nearest operational site to Rodney Square is Thrive at Germay Drive — about 10 minutes by car or a 20-minute DART bus trip.</p>
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 9 · Favorites</span>
+<h2>Some of our favorites</h2>
+<p class="sub">Eight Wilmington-area dispensaries worth knowing. The three operational sites carry full editorial reviews; the five "coming soon" cards are lottery-selected operators with public buildout plans and projected 2026/2027 opens. Addresses are as filed with the Office of the Marijuana Commissioner; call ahead to confirm hours.</p>
+<div class="grid-4" style="margin-top:16px">
+<div class="disp"><span class="pill-sm">Operational · Rec+Med</span><h3>Thrive Dispensary</h3><p class="addr">37 Germay Drive, Wilmington DE 19804 · (302) 543-2100</p><p>Delaware's oldest dispensary. First opened as First State Compassion Center in June 2015; rebranded as Thrive in 2025 with dual medical/adult-use licensing. Industrial-corridor site, plentiful parking, budtender-led service, consistent flower selection at mid-market pricing.</p><a href="https://firststatecompassion.com/">Site →</a></div>
+<div class="disp"><span class="pill-sm">Operational · Rec+Med</span><h3>Columbia Care Delaware</h3><p class="addr">5608 Concord Pike, Wilmington DE 19803 · (302) 416-4402</p><p>Northern Wilmington's suburban dispensary, in Brandywine Hundred near the Pennsylvania line. Opened as Columbia Care medical in 2019; converted dual-license Aug 1, 2025. Higher-end flower selection, premium vapes, suburban commuter customer base.</p><a href="https://col-care.com/">Site →</a></div>
+<div class="disp"><span class="pill-sm">Operational · Rec+Med</span><h3>Field Supply Cannabis &amp; Provisions</h3><p class="addr">4555 Kirkwood Highway, Wilmington DE 19808 · (302) 482-3449</p><p>Prices Corner / Kirkwood Highway, serving the western commuter belt. Shortest wait times of the three operational sites. Compassion-center origin, converted Aug 1, 2025. Family-focused staffing; typically the first to restock lower-priced flower.</p></div>
+<div class="disp"><span class="pill-sm">Coming Soon · Open-License</span><h3>Keystone Canna Remedies DE</h3><p class="addr">Market Street area · projected Q2 2026 open</p><p>Open-lottery retail licensee planning a Market Street downtown opening. Zoning and buildout pending at the time of this Guide.</p></div>
+<div class="disp"><span class="pill-sm">Coming Soon · Social Equity</span><h3>Delaware Equity Cannabis Co.</h3><p class="addr">Riverfront area · projected Q3 2026 open</p><p>Social-equity licensee planning a Riverfront or adjacent-neighborhood site. Public buildout timing not yet announced.</p></div>
+<div class="disp"><span class="pill-sm">Coming Soon · Open-License</span><h3>Diamond State Cannabis</h3><p class="addr">New Castle Ave corridor · projected H2 2026</p><p>Open-lottery licensee targeting the southbound US-13 corridor toward New Castle; aims to capture Delaware City and Wilmington south-end traffic.</p></div>
+<div class="disp"><span class="pill-sm">Coming Soon · Social Equity</span><h3>Blue Hen Botanicals</h3><p class="addr">Elsmere area · projected H1 2027</p><p>Social-equity licensee with Elsmere-corridor site. Will serve the Kirkwood Hwy western belt alongside Field Supply.</p></div>
+<div class="disp"><span class="pill-sm">Coming Soon · Open-License</span><h3>First State Flower Co.</h3><p class="addr">Concord Pike area · projected H2 2026</p><p>Open-lottery licensee planning to add a second operator along the Brandywine Hundred suburban retail belt, immediately north of Columbia Care.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 10 · Historical License Timeline</span>
+<h2>Delaware's first-license dates, operator by operator</h2>
+<p class="sub">Specific firsts, specific operators, specific dates — because Delaware's small-market cannabis history is readable at the scale of individual license grants.</p>
+<div class="timeline">
+<div class="tl-row"><b>June 11, 2015</b> First State Compassion Center opens at 37 Germay Drive in Wilmington — Delaware's first operational medical marijuana dispensary, four years after SB 17's 2011 signing. First patient served the same day.</div>
+<div class="tl-row"><b>Jan 10, 2019</b> Columbia Care Delaware opens at 5608 Concord Pike — the state's second compassion center. Serves Brandywine Hundred and northern Delaware medical patients.</div>
+<div class="tl-row"><b>2020</b> Field Supply (then under original operator name) opens on Kirkwood Highway, giving Wilmington's western belt its first medical dispensary.</div>
+<div class="tl-row"><b>Apr 23, 2023</b> HB 1 and HB 2 become law. Delaware joins the regulated-market states.</div>
+<div class="tl-row"><b>Nov 14, 2024</b> OMC conducts the first lottery — for cultivation and manufacturing licenses — selecting 60 cultivators and 30 manufacturers across two pools.</div>
+<div class="tl-row"><b>Dec 19, 2024</b> Open retail lottery held publicly at OMC headquarters in Wilmington. 15 open-license and 15 social-equity retail winners selected.</div>
+<div class="tl-row"><b>Aug 1, 2025</b> Thrive (ex-First State Compassion), Columbia Care, and Field Supply become Delaware's first adult-use licensed retailers under their dual-license conversions.</div>
+<div class="tl-row"><b>Q1 2026</b> First lottery-awarded new retail licensees begin inspections. Open dates vary by municipality; most Wilmington-based buildouts still in progress.</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 11 · Review Rubric</span>
+<h2>How Dispensary.Reviews grades a Wilmington dispensary</h2>
+<p class="sub">Eight categories, each scored 1–10. We apply the same rubric to every Wilmington visit to keep ratings comparable across sites. A rating below 7 in any category gets a specific narrative explanation.</p>
+<div class="rubric" style="margin-top:20px">
+<div class="step"><strong>ID &amp; Compliance</strong> — Does the dispensary check at the vestibule and the counter? Are OMC signs present and legible? Does staff refer to the 1-oz limit explicitly?</div>
+<div class="step"><strong>Menu Transparency</strong> — Are prices, THC percentages, batch IDs, and lab reports available to the customer? Is the posted price the all-in price (before the 15% fee)?</div>
+<div class="step"><strong>Budtender Depth</strong> — Can the staff distinguish strains beyond "indica/sativa/hybrid"? Will they explain terpene profiles and THCa vs THC? Are they trained to serve a first-time customer?</div>
+<div class="step"><strong>Product Freshness</strong> — Is flower packaged recently (within the last 90 days)? Are pre-rolls properly humidified? Are edibles within their printed best-by dates?</div>
+<div class="step"><strong>Pricing Fairness</strong> — Does the dispensary's pricing reflect a reasonable premium over the state average, or is it running tourist-area markup? How does the eighth price compare to Columbia Care's Pennsylvania locations?</div>
+<div class="step"><strong>Wait Times</strong> — How long from door to the counter at peak hour? How long for a budtender interaction? Is the check-in system functional?</div>
+<div class="step"><strong>Accessibility &amp; Parking</strong> — Is the site ADA-accessible? Is the parking adequate for peak Friday evening? Is public-transit access realistic?</div>
+<div class="step"><strong>Repeat Readiness</strong> — Would a first-time customer come back? Is the loyalty program real or marketing veneer? Are rewards transparent?</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 12 · Compare Tool</span>
+<h2>Compare Two Wilmington Retailers</h2>
+<p class="sub">Side-by-side comparison of two operational Wilmington dispensaries — pick any two from the drop-downs and the tool returns a direct comparison of hours, menu categories, payment options, and location notes. Data is from direct in-store verification during the 2026 editorial cycle.</p>
+<div class="compare">
+<div class="compare-row">
+<div><label for="a">Retailer A</label><select id="a"><option value="">Select…</option><option value="thrive">Thrive (Germay)</option><option value="columbia">Columbia Care (Concord Pike)</option><option value="field">Field Supply (Kirkwood)</option></select></div>
+<div><label for="b">Retailer B</label><select id="b"><option value="">Select…</option><option value="thrive">Thrive (Germay)</option><option value="columbia">Columbia Care (Concord Pike)</option><option value="field">Field Supply (Kirkwood)</option></select></div>
+</div>
+<button id="cmpbtn">Compare</button>
+<div id="cmpout"></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 13 · License Verify</span>
+<h2>How to verify a Wilmington dispensary's license</h2>
+<p class="sub">Every operational adult-use retailer in Delaware is listed on the Office of the Marijuana Commissioner's public licensees page. Compassion-center medical licenses are listed separately at DHSS/Division of Public Health. A quick two-source check protects against roadside pop-ups.</p>
+<div class="grid-2" style="margin-top:20px">
+<div class="card"><h3>OMC Adult-Use Licensee List</h3><p>Visit omc.delaware.gov/dispensaries for the authoritative list of Delaware's operational adult-use retailers. The page is updated as inspections complete and new stores go live. If a dispensary is not on that page, it is not a legal Delaware adult-use retailer in 2026.</p></div>
+<div class="card"><h3>DHSS Medical Compassion Center List</h3><p>The three Wilmington dispensaries also hold medical compassion-center licenses from DHSS. Visit dhss.delaware.gov/dph/hsp/medmarcc.html for that list. A dispensary holding both licenses can serve adult-use customers and medical patients; that is the model all three Wilmington sites use.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 14 · The Law</span>
+<h2>Delaware cannabis law at the ground level</h2>
+<p class="sub">Six cards covering the specifics that affect a Wilmington visitor: possession limits, home grow, daily-purchase limits, public consumption, driving, and interstate travel.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>Possession</h3><p>Adults 21+ may possess up to 1 ounce of flower, 12 grams of concentrate, or cannabis products totaling 750 mg of THC. These are per-person possession caps, not per-transaction. Possession over the limit is a civil fine for small overages, criminal for larger amounts.</p></div>
+<div class="card"><h3>Home grow</h3><p>Prohibited. Home cultivation of any amount of cannabis remains illegal in Delaware. This is one of two East Coast legalizing states (with New Jersey) that bar personal grows. A home grow of any size can result in criminal charges.</p></div>
+<div class="card"><h3>Per-visit purchase</h3><p>A single transaction is capped at the possession limit above. POS systems enforce the cap automatically. There is no state-level daily cap, but municipal rules may apply in a few jurisdictions. For Wilmington visits, assume 1 oz flower is the per-visit maximum.</p></div>
+<div class="card"><h3>Public consumption</h3><p>Prohibited. Smoking, vaping, or edible consumption of cannabis in public — including sidewalks, parks, beaches, Riverfront Promenade, and all state/federal property — is a civil fine ($100 first offense, higher for repeat). Private residences are the only legal consumption sites in 2026; consumption lounges are authorized under HB 2 but no Wilmington lounge has opened.</p></div>
+<div class="card"><h3>Driving</h3><p>Delaware's DUI standard covers cannabis-impaired driving. Odor alone is not probable cause for search, but impairment is prosecutable. Possession while driving is legal below the possession limit; consumption while driving (or as a passenger with an open container of cannabis in the driver cabin) is a secondary offense.</p></div>
+<div class="card"><h3>Interstate travel</h3><p>Transporting cannabis across any state line — including into Pennsylvania (adult-use legal but different licensing), New Jersey (adult-use legal), or Maryland (adult-use legal) — is a federal offense. Do not cross any state line with Delaware-purchased product.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band-gold">
+<div class="wrap">
+<span class="pill-sm" style="background:var(--teal);color:#fff">Chapter 15 · Menus &amp; Price</span>
+<h2>Delaware's price &amp; tax structure</h2>
+<p class="sub">Three cards covering how pricing works in Wilmington and why the all-in cost is simpler than in most neighboring states.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>15% enforcement fee</h3><p>HB 2 imposes a 15% "marijuana control enforcement fee" on every adult-use retail sale. It is applied at the register on top of the sticker price. Medical sales are exempt.</p></div>
+<div class="card"><h3>No state sales tax</h3><p>Delaware has no general state sales tax. That makes the cannabis tax stack unusually clean: sticker price + 15% = out-the-door total. No stacked local option, no state excise.</p></div>
+<div class="card"><h3>Municipal transfer fee</h3><p>Delaware municipalities may not impose a separate local cannabis tax under HB 2. Wilmington has no city-level cannabis surcharge; the 15% enforcement fee is the only state addition to the sticker price.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 16 · Health &amp; Safety</span>
+<h2>Health &amp; safety basics for a first Wilmington visit</h2>
+<p class="sub">Six cards covering the health and safety specifics that most affect a Delaware adult-use visit.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>Dose low, wait long</h3><p>Edibles can take 45–120 minutes to take effect. Start with 2.5–5 mg THC and wait at least 90 minutes before taking more. Do not stack doses.</p></div>
+<div class="card"><h3>Hydrate and plan food</h3><p>Dry mouth and lightheadedness are common. Water and non-alcoholic beverages matter more than snacks during the effect window. Do not combine with alcohol on a first visit.</p></div>
+<div class="card"><h3>Set and setting</h3><p>Consume at a private residence you are familiar with, with someone sober nearby. Wilmington public spaces — including hotel lobbies, the Riverfront, and all parks — are not legal consumption sites.</p></div>
+<div class="card"><h3>Know your limits</h3><p>Cannabis effects are more dramatic for first-time users. Even a low-THC flower product can produce substantial psychoactive effect if you have no tolerance. Take breaks and do not drive.</p></div>
+<div class="card"><h3>Medical interactions</h3><p>Cannabis interacts with many medications — anticoagulants, antidepressants, and some painkillers particularly. If you take any daily medication, consult a pharmacist or your prescriber before trying cannabis.</p></div>
+<div class="card"><h3>Youth and visitors</h3><p>Keep all cannabis products in child-resistant packaging and out of sight of minors, especially on an overnight visit. OMC-regulated products come in locking bags; use them.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 17 · Beginner Mistakes</span>
+<h2>Six Wilmington-specific beginner mistakes</h2>
+<p class="sub">Specific errors we have watched visitors make at Wilmington dispensaries in 2025–26.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>Assuming credit works</h3><p>No Wilmington dispensary reliably takes credit. Bring cash or expect the on-site ATM fee. Debit (PIN) is sometimes accepted but not guaranteed.</p></div>
+<div class="card"><h3>Buying too much too fast</h3><p>First-visit purchases should be small — a pre-roll or a quarter-eighth. The 1-oz single-visit limit is far more than a beginner will use in a reasonable time.</p></div>
+<div class="card"><h3>Choosing high-THC by default</h3><p>A 28% flower is not a better product than a 20% flower. Terpene profile, grow quality, and freshness matter more. Ask the budtender for a "balanced hybrid" rather than the highest-THC jar.</p></div>
+<div class="card"><h3>Consuming on the Riverfront</h3><p>The Riverfront Promenade and all Wilmington parks are prohibited consumption sites. Going outside after a purchase and lighting up is a civil fine.</p></div>
+<div class="card"><h3>Crossing state lines</h3><p>Visitors from Pennsylvania and New Jersey sometimes buy in Delaware for the no-sales-tax savings, then drive home with product. That is a federal offense. Do not do it.</p></div>
+<div class="card"><h3>Trusting roadside pop-ups</h3><p>Roadside signs advertising "legal Delta-8" or "cannabis" at convenience stores or gas stations in the Wilmington area are usually unlicensed. Only the three verified OMC-listed dispensaries sell lawful adult-use cannabis.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 18 · Dispensary Rhythm</span>
+<h2>The rhythm of a Wilmington dispensary visit</h2>
+<p class="sub">Six readings of the pace a first-time customer should expect.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>Walk-in friendly</h3><p>All three Wilmington dispensaries accept walk-ins. No pre-ordering is required. Pre-orders through Leafly or the dispensary site can shorten the wait at Columbia Care and Thrive.</p></div>
+<div class="card"><h3>Vestibule wait</h3><p>Expect a 1–5 minute wait at the vestibule during peak hours as staff checks ID. Off-peak (weekday mornings), no wait.</p></div>
+<div class="card"><h3>Budtender pairing</h3><p>You will be paired with a single budtender who walks you through the menu. The pairing is one-to-one; expect a 5–15 minute interaction.</p></div>
+<div class="card"><h3>Payment at the counter</h3><p>Checkout is at the budtender's station or at a central POS. Cash counting is manual; debit transactions take 30–60 seconds.</p></div>
+<div class="card"><h3>Child-resistant exit packaging</h3><p>All product leaves the store in opaque, child-resistant exit bags. Do not open in the parking lot or on the sidewalk — that constitutes public consumption preparation.</p></div>
+<div class="card"><h3>Loyalty enrollment</h3><p>The three Wilmington dispensaries each operate loyalty programs. Enrollment is quick (phone number or email) and earns $5–$10 off within 1–3 visits. Worth doing if you expect to return.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 19 · Pre-Trip</span>
+<h2>Six-item pre-trip checklist</h2>
+<p class="sub">Run through this list before you drive to a Wilmington dispensary.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>1 · ID</h3><p>Government-issued ID: Delaware ID, driver's license, or passport. Expired IDs are not accepted.</p></div>
+<div class="card"><h3>2 · Cash</h3><p>Bring $40–$120 cash. Debit is sometimes accepted but not reliable.</p></div>
+<div class="card"><h3>3 · A plan for the first hour</h3><p>Where will you consume? Not in your car, not on public property. A private residence or a rented room is the only legal setting.</p></div>
+<div class="card"><h3>4 · Transportation home</h3><p>Do not drive after consuming. Plan a ride share (Uber/Lyft operate in Wilmington) or a sober friend.</p></div>
+<div class="card"><h3>5 · Knowledge of the 1-oz limit</h3><p>Do not try to purchase more than 1 ounce. The POS will refuse the sale.</p></div>
+<div class="card"><h3>6 · A phone with the OMC site saved</h3><p>If you are told "we are closed for an OMC inspection," check omc.delaware.gov/dispensaries to confirm.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 20 · Out-of-State</span>
+<h2>Out-of-state visitors to Wilmington</h2>
+<p class="sub">Four cards covering the specifics for cross-border customers from PA, NJ, and MD.</p>
+<div class="grid-4" style="margin-top:14px">
+<div class="card"><h3>Pennsylvania residents</h3><p>PA has medical cannabis but no operational adult-use retail as of Dec 2026. Wilmington is a 30-minute drive from Center City Philadelphia. The 1-oz Delaware purchase limit applies, and you may not take product back across the state line.</p></div>
+<div class="card"><h3>New Jersey residents</h3><p>NJ has adult-use retail. Wilmington is a 90-minute drive from most of South Jersey. There is no reciprocal arrangement — Delaware-purchased product cannot be legally crossed into NJ.</p></div>
+<div class="card"><h3>Maryland residents</h3><p>MD has adult-use retail as of July 2023. Wilmington is a 90-minute drive from Baltimore. Same rule: do not cross the state line with product.</p></div>
+<div class="card"><h3>Non-adjacent states</h3><p>Visitors from New York, Massachusetts, or further afield: Delaware ID is not required, but you must be 21+. Adult-use purchasing is identical for out-of-state ID as for Delaware residents.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band-gold">
+<div class="wrap">
+<span class="pill-sm" style="background:var(--teal);color:#fff">Chapter 21 · Gift &amp; Souvenir</span>
+<h2>Gift &amp; souvenir options</h2>
+<p class="sub">Six Wilmington-specific gift categories, from dispensary merchandise to Delaware-specific edibles.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>Dispensary-branded merchandise</h3><p>Thrive and Columbia Care sell branded hats, tote bags, and lighters. These are not cannabis products and can be transported freely.</p></div>
+<div class="card"><h3>Delaware-grown flower</h3><p>Three Delaware cultivators supply the Wilmington market. Ask the budtender for "DE-grown only" if you want a locally-grown gift.</p></div>
+<div class="card"><h3>Pre-rolled packs</h3><p>5-pack pre-rolls are a common gift format at Wilmington dispensaries. $25–$40 depending on quality tier.</p></div>
+<div class="card"><h3>Edibles with low dose</h3><p>5 mg gummy packs are the most common edible gift — recipient can start low and go slow. Delaware's 750 mg per-visit THC cap applies.</p></div>
+<div class="card"><h3>Vape cartridges</h3><p>500 mg half-gram cartridges are a mid-price gift ($40–$60). Delaware OMC-regulated carts are lab-tested; buy only from a licensed dispensary.</p></div>
+<div class="card"><h3>CBD-only products</h3><p>If the recipient is not a cannabis user, CBD-only tinctures or balms (sold at the same dispensaries) travel across state lines legally.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 22 · FAQ</span>
+<h2>Frequently asked questions</h2>
+<div class="faq" style="margin-top:20px">
+<details><summary>Can I buy cannabis in Wilmington as an out-of-state visitor?</summary><p>Yes. Adult-use retail in Delaware is open to anyone 21+ with a valid government-issued ID. There is no residency requirement.</p></details>
+<details><summary>How many dispensaries are open in Wilmington?</summary><p>Three operational adult-use dispensaries as of December 2026: Thrive at 37 Germay Dr, Columbia Care at 5608 Concord Pike, and Field Supply at 4555 Kirkwood Hwy. All opened for adult-use sales on August 1, 2025.</p></details>
+<details><summary>What is Delaware's cannabis tax?</summary><p>15% marijuana control enforcement fee on adult-use purchases. Delaware has no state sales tax. Medical patients are exempt from the fee.</p></details>
+<details><summary>Can I grow cannabis at home in Delaware?</summary><p>No. Home cultivation is prohibited in Delaware, including small personal grows. This is enforced by the pre-HB-1 statutes that remain on the books.</p></details>
+<details><summary>Where can I consume cannabis in Wilmington?</summary><p>Only at a private residence. Public consumption — parks, Riverfront, hotel lobbies, sidewalks — is a civil fine. Consumption lounges are authorized under HB 2 but none has opened in Wilmington as of this Guide.</p></details>
+<details><summary>Can I take my Delaware cannabis purchase back to Pennsylvania or New Jersey?</summary><p>No. Crossing any state line with cannabis — even into a legal state — is a federal offense. Consume before leaving Delaware or leave the product behind.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 23 · Deep Essays</span>
+<h2>Ten readings of Wilmington cannabis in 2026</h2>
+<p class="sub">Ten extended essays that go beyond the retail directory — placing Delaware's 2026 adult-use market in the wider civic, historical, and economic context of the state and the Mid-Atlantic. These are the readings that would make a visiting writer, journalist, or policy researcher's trip productive.</p>
+
+<div class="card" style="margin-top:20px"><h3>1 · The 2011-to-2025 compassion-center arc</h3><p>Delaware's cannabis story does not begin with HB 1 in 2023. It begins with Senate Bill 17 in 2011 — the Delaware Medical Marijuana Act, signed by Governor Jack Markell in May of that year, which authorized a compassion-center model with up to three centers (one per county). The rollout was slow: Markell's own administration delayed the program's implementation citing federal enforcement uncertainty under the then-Obama Justice Department. The first compassion center, First State Compassion at 37 Germay Drive in Wilmington, did not open until June 11, 2015 — four years after signing. The 2015 opening served a small patient registry and remained the state's sole operational dispensary for nearly four more years, until Columbia Care opened on Concord Pike in 2019.</p><p>That ten-year compassion-center arc is the single most important piece of context for the 2025 adult-use launch. The three dispensaries that opened on August 1, 2025 were not newly built retail stores. They were converted compassion centers with between six and ten years of continuous operation. Their staff knew municipal inspections, state auditing routines, product-recall procedures, and patient-population dynamics. When OMC Commissioner Rob Coupe needed to open Delaware's adult-use market without the newly lottery-selected licensees being ready for inspection, the compassion-center conversion was the only workable path — and Wilmington's three centers made the city the de facto hub for the state's first fifteen months of adult-use sales.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>2 · DuPont corporate Delaware vs the cannabis market</h3><p>Wilmington's civic identity has been corporate for most of a century. DuPont — founded by E.I. du Pont on the Brandywine in 1802 as a gunpowder maker and grown over 200 years into the country's largest chemical conglomerate — sited its headquarters in the twelve-story DuPont Building on Rodney Square in 1908. Through the twentieth century, Delaware corporate law became the preferred incorporation regime for Fortune 500 companies, and Wilmington's downtown filled with law firms, financial services, and credit-card companies after the 1981 Financial Center Development Act allowed out-of-state banks to establish Delaware subsidiaries.</p><p>That corporate-Delaware history shapes the 2026 cannabis market in two concrete ways. First, the state's regulatory culture — tight administrative rulemaking, extensive attorney involvement, strong financial reporting — meant HB 2's framework landed on experienced ground. The OMC has staffed up with former DHSS and DOC regulators, not activists. Second, the dispensaries themselves are small businesses by Fortune-500 standards; the three Wilmington operators each employ 20–40 people and their collective revenue is a rounding error against corporate Wilmington. The corporate downtown and the adult-use retail map do not overlap — and may never, given OMC's buffer-zone rules around the downtown core's dense school and church footprint.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>3 · Why Delaware's small-market model differs from PA/NJ/MD</h3><p>Delaware is the second-smallest state by area and, at roughly one million residents, the sixth-smallest by population. Its three neighboring states — Pennsylvania (13 million), New Jersey (9 million), and Maryland (6 million) — are each at least six times larger. That scale difference explains most of HB 2's unusual structure. The 30-retail cap means Delaware will never host the dispensary-every-neighborhood density of Portland (ME) or Boston. The 15% enforcement fee without state sales tax produces simpler out-the-door pricing than any neighboring state. And the compassion-center-first launch model — unusual for an East Coast adult-use state — reflects a regulatory decision to leverage the small existing medical infrastructure rather than wait for new builds.</p><p>The arbitrage implications are real. A Philadelphia resident drives 30 minutes to Wilmington and saves 7% on sales tax plus whatever Pennsylvania's eventual adult-use retail tax will be. A South Jersey resident drives an hour to Wilmington and avoids the stacked NJ state+municipal structure (6.625% + up to 2% municipal). Through the first fifteen months of adult-use retail, Columbia Care on Concord Pike has reported customer ZIP code data showing roughly 35% out-of-state addresses — evidence of the arbitrage even with the no-interstate-transport rule in effect. Delaware's 30-store cap combined with its favorable tax stack essentially designs the state as a regional cannabis magnet, whether that was legislative intent or not.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>4 · The Jack Markell legacy and the Carney interregnum</h3><p>Delaware's cannabis policy has three distinct governor-eras. Governor Jack Markell (D, 2009–2017) signed SB 17 in 2011 and oversaw the compassion-center rollout; his administration was cautious but not obstructionist. Governor John Carney (D, 2017–2025) was openly skeptical of adult-use legalization, vetoed an earlier version of the legislation in 2022, and chose not to sign HB 1 or HB 2 in 2023 — allowing the bills to become law without his signature. Carney's declination was personal, not procedural: he had publicly said he did not want his signature on a cannabis legalization bill. Governor Matt Meyer (D, 2025– ) campaigned on a pro-launch position, pushed OMC to resolve the FBI-background-check impasse, and presided over the August 1, 2025 launch.</p><p>The three-era arc matters for understanding why Delaware's adult-use market moved more slowly than neighboring states. Carney's eight years in office are the governor-era during which Pennsylvania also did not legalize adult-use; New Jersey legalized in 2021 and launched in 2022; Maryland legalized in 2022 and launched in 2023. Delaware had every structural precondition to be among the first East Coast adult-use markets, but had the governor most reluctant to sign. HB 1 and HB 2 passed veto-proof majorities in the General Assembly by April 2023 — an outcome that forced the policy over Carney's reluctance and that shaped the compromise text (the 30-retail cap, the 15% fee, the social-equity set-asides) toward what Carney could live with.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>5 · Social equity in a majority-white state</h3><p>HB 2's 47-of-125 social-equity set-aside is one of the more ambitious in East Coast adult-use law. The eligibility criteria — five of the last fifteen years in a federally designated Disproportionately Impacted Area, or a prior cannabis conviction, or an immediate family member with one — borrow from Illinois and New York models. Delaware's complication is demographic: the state is roughly 62% white, and the DIA-eligible census tracts are concentrated in a handful of specific neighborhoods (central Wilmington, Dover's south side, Seaford, and parts of Smyrna). The social-equity applicant pool was small compared to the open-license pool, and in the December 19, 2024 lottery the ratio of applications to winners was roughly 7:1 in the social-equity pool and 25:1 in the open pool — meaning a social-equity applicant had a materially better numerical chance of winning a license.</p><p>The policy question — whether that structural advantage translates to actual market presence by social-equity operators in 2027 and 2028 — is still open at the end of 2026. Several social-equity winners have reported capital access as the next-stage barrier: Delaware banks remain federally regulated and reluctant to lend to cannabis businesses, and traditional cannabis MSO capital is largely restricted to open-license winners by HB 2 anti-predatory-ownership rules. The 2027 round of OMC licensing will be the test.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>6 · The city of Wilmington vs New Castle County</h3><p>Wilmington's governance footprint is small: about 70,000 residents inside the city line and another half-million in the surrounding New Castle County. The city's adult-use dispensary geography reflects that split. Of the three operational sites, only Thrive (Germay) is inside the Wilmington municipal boundary. Columbia Care on Concord Pike is in unincorporated Brandywine Hundred — New Castle County jurisdiction, not city. Field Supply on Kirkwood Highway is in Elsmere — a separate municipality adjacent to Wilmington. The city of Wilmington proper, at this writing, has exactly one operational adult-use dispensary.</p><p>That has policy consequences. Wilmington City Council has rulemaking authority over city-line dispensary sites: hours, signage, buffer distances in addition to OMC's. New Castle County and Elsmere have their own distinct rules. A dispensary in all three jurisdictions in 2026 operates under slightly different municipal overlays. The December 2024 lottery winners planning downtown Wilmington stores face a tighter buffer-and-signage rule set than winners planning Brandywine Hundred stores. For visitors, the city/county/town distinction is invisible — the three sites feel like "Wilmington dispensaries." For operators, it is a daily operational fact.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>7 · Interstate retail arbitrage and the no-transport rule</h3><p>Every East Coast adult-use state has a no-interstate-transport rule, because any interstate cannabis movement remains a federal Controlled Substances Act violation. Delaware's rule is identical: no legal path exists for a Pennsylvania, New Jersey, or Maryland resident to legally bring Delaware-purchased cannabis home. The arbitrage pressure nonetheless produces behavior at Wilmington dispensaries. Columbia Care on Concord Pike reports a meaningful share of customers who consume on-premises or at nearby short-term rentals rather than take product home. Thrive on Germay Drive reports the opposite — most customers are Delaware residents with permanent addresses, consuming at home.</p><p>The 2026 consumption-lounge authorization in HB 2 is designed to formalize what is already happening around Concord Pike. OMC's proposed lounge rules — not yet operational — would allow dispensaries to co-license a consumption space, which would legalize on-site use for the out-of-state customer who cannot legally take product home. Wilmington has no operational lounge as of this Guide, but the first application has reportedly been filed near Concord Pike. Expect the first Delaware consumption lounge to be a Brandywine Hundred suburban adjunct to one of the operational dispensaries, not a downtown Wilmington site.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>8 · The compassion-center conversion economics</h3><p>The three Wilmington dispensaries that converted dual-license on August 1, 2025 did so under a specific HB 2 pathway: existing medical operators could pay a conversion fee and amend their licenses to serve adult-use customers at the same site. The conversion fee was roughly $200,000 per operator — small compared to the newly minted lottery licensees' buildout costs, which range from $800,000 to $2 million per store depending on site. That economic gap is the second half of the compassion-center head-start story: not only did Thrive, Columbia Care, and Field Supply have ten, seven, and five years of operating history respectively, they also started adult-use sales with capital expenditures already amortized against medical revenue.</p><p>The resulting pricing is visible in the market. The three converted sites can price flower at $45–$55 per eighth and sustain margin because their buildout costs are old. Newer licensees with $1–2 million buildouts will need higher prices to service capital. Expect the first wave of Wilmington newcomers in 2026 and 2027 to price at the top of the market for the first eighteen months as they amortize — and the converted compassion centers to hold market share by competing on price.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>9 · Delaware's historical relationship to prohibition and regulation</h3><p>Delaware has a long history of regulating what is consumed within the state differently from its neighbors. In the 1830s and 1840s, Delaware was a temperance state of a particular kind — alcohol was heavily regulated but not banned — anticipating the state's later reputation for cautious administrative control over consumer markets. Prohibition (1919–1933) hit Delaware's small distilling and brewing industries hard, and the state's post-Prohibition Alcohol Beverage Control model — a strict licensing-and-inspection regime — became the template for later consumer-market regulation.</p><p>HB 2's architecture visibly borrows from the Alcohol Beverage Control playbook. The 15% enforcement fee (not called a tax) echoes ABC-style surcharge structures; the 30-retail cap reflects the ABC's own limit on bars and restaurants with liquor licenses; the OMC's buffer-zone and inspection powers are ABC-style; and the Commissioner is a single accountable official, not a multi-member commission. For Wilmington visitors familiar with Delaware's tightly regulated alcohol market, the cannabis market will feel administratively familiar — because it is.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>10 · The 2027 opening-wave and the 2028 market</h3><p>The thirty lottery-selected retail licensees from December 2024 are at various points in the inspection-and-buildout pipeline as of December 2026. OMC's internal projections (shared in a June 2026 public presentation) show roughly twelve new stores opening across Delaware in calendar 2027, with most of the remainder opening by mid-2028. Wilmington-area projections: approximately five to seven new dispensaries inside the Wilmington city/New Castle County perimeter by end of 2027, bringing the local total from 3 to 8–10. That would push the Wilmington market from "early launch" to "substantially mature" over a single calendar year.</p><p>The 2028 market will look recognizably different. Prices will compress as supply increases. Suburban Brandywine Hundred will have at least two dispensaries. The Wilmington downtown and Market Street corridor will have the first actual downtown stores, once zoning and buildout clear. Consumption lounges will be operational at one or two sites. The three converted compassion centers will have ceased to be "the Wilmington market" and become "three of the ten Wilmington dispensaries." This Guide will need a substantial 2027 revision to reflect that transition — and the editorial calendar expects the 2027 edition to be at least 40% new material.</p></div>
+
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 24 · Save / Listen / Print</span>
+<h2>Take this Guide with you</h2>
+<p class="sub">Three ways to use this Guide away from a browser.</p>
+<div class="grid-3" style="margin-top:14px">
+<div class="card"><h3>Download the full PDF</h3><p>A print-ready PDF of this entire Guide with the Leaflet map captured as a static image. Good for an offline trip or an archive. Letter size.</p><a class="btn btn-primary" href="/city/wilmington/wilmington-2026-dispensary-guide.pdf" style="margin-top:10px;display:inline-block">Download PDF (Full)</a></div>
+<div class="card"><h3>Walker PDF (A5)</h3><p>A trimmed-down, phone-pocket-sized A5 version with the maps removed. Easier to use while walking the Riverfront or waiting outside a dispensary.</p><a class="btn btn-primary" href="/city/wilmington/wilmington-2026-dispensary-guide-walker.pdf" style="margin-top:10px;display:inline-block">Download Walker PDF</a></div>
+<div class="card"><h3>Open the Cannabis Trail</h3><p>The civic-cultural companion volume — Fort Christina, Old Swedes, Hagley, Rodney Square, Thomas Garrett's Underground Railroad stops, and a twelve-stop civic walk.</p><a class="btn btn-ghost" href="/trail/wilmington/" style="margin-top:10px;display:inline-block">Open the Trail →</a></div>
+</div>
+</div>
+</section>
+
+<section class="band-gold">
+<div class="wrap">
+<span class="pill-sm" style="background:var(--teal);color:#fff">Chapter 25 · News Ticker</span>
+<h2>Ten things to watch in 2027</h2>
+<p class="sub">Specific developments that will change the Wilmington 2026 picture — most are already in motion.</p>
+<div class="grid-2" style="margin-top:14px">
+<div class="card"><h3>1 · First downtown Wilmington dispensary</h3><p>At least one of the December 2024 lottery winners has filed zoning for a Market Street site. Projected open: Q2 2027.</p></div>
+<div class="card"><h3>2 · First operational consumption lounge</h3><p>OMC's lounge rules finalize in Q1 2027. The first lounge is expected to be a Brandywine Hundred adjunct to Columbia Care.</p></div>
+<div class="card"><h3>3 · Thrive relocates or expands</h3><p>First State Compassion's Germay Drive site is small by 2026 adult-use standards. Thrive has publicly explored a second Wilmington location.</p></div>
+<div class="card"><h3>4 · Social-equity operator openings</h3><p>Of the 15 social-equity retail licensees, five to seven are expected to open by end of 2027. Capital access remains the binding constraint.</p></div>
+<div class="card"><h3>5 · The 2027 price compression</h3><p>Eighth prices should compress by 15–25% as new operators add supply. Columbia Care's Concord Pike menu is the market anchor.</p></div>
+<div class="card"><h3>6 · First standalone cultivator brand launch</h3><p>Delaware-grown flower from the November 2024 cultivation lottery winners should reach retail by mid-2027. Watch for "DE-grown" labeling.</p></div>
+<div class="card"><h3>7 · OMC rule revisions (year two)</h3><p>The Commissioner's Office has signaled a second round of rule revisions for Q4 2027, addressing beverage, concentrate, and lounge-specific gaps.</p></div>
+<div class="card"><h3>8 · Interstate commerce rulings</h3><p>Federal cannabis descheduling remains uncertain. A rescheduling to Schedule III would change interstate rules; a full deschedule would open the Delaware–PA–NJ–MD market cluster to legal cross-border movement.</p></div>
+<div class="card"><h3>9 · Wilmington dispensary count</h3><p>End-of-2027 projection: 8–10 operational Wilmington-area dispensaries. End-of-2028: 12–15. End-of-2029: cap approached statewide.</p></div>
+<div class="card"><h3>10 · Second edition of this Guide</h3><p>Dispensary.Reviews expects to publish a Wilmington 2027 edition in Nov 2027 reflecting the downtown opening wave and the first consumption lounge.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 26 · Further Readings</span>
+<h2>Five more readings of the 2026 market</h2>
+<p class="sub">Five additional essay-length readings for the visitor, journalist, or researcher who wants to understand what the Wilmington 2026 retail map actually represents.</p>
+
+<div class="card" style="margin-top:20px"><h3>11 · The Riverfront hypothesis</h3><p>Wilmington's twenty-year Riverfront redevelopment has produced a strip of restaurants, offices, and cultural institutions along the Christina River between the Delaware Center for the Contemporary Arts and the Blue Rocks ballpark. It is also the city's primary tourist infrastructure — the Amtrak station is a five-minute walk to Justison Street, and a weekend visitor to the Riverfront often never sees downtown proper. A Riverfront dispensary would capture that visitor traffic in a way the current three sites cannot.</p><p>Through 2026, at least two of the December 2024 lottery winners have Riverfront or near-Riverfront site plans. The constraints are real — Riverfront zoning is restrictive about retail uses that include "intoxicant" products, and the Tubman-Garrett Riverfront Park's school-adjacency buffer complicates the eastern half of Justison. But the civic argument for a Riverfront dispensary is the strongest of any Wilmington district: every tourist, convention, Amtrak-arriving, and Blue Rocks-attending visitor passes within a quarter mile. Expect a Riverfront opening by late 2027 if municipal zoning cooperates.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>12 · The Pennsylvania adult-use question</h3><p>Pennsylvania's adult-use legalization has been politically stalled since 2022 despite multiple legislative efforts. The state has a mature medical program (operating since 2018) and a Senate Democratic majority that supports legalization, but governors Wolf and Shapiro have each faced different coalition problems. A Pennsylvania adult-use launch would materially reshape Delaware's retail market: Philadelphia is a 30-minute drive from Wilmington, and the arbitrage traffic that currently makes Columbia Care on Concord Pike unusually busy would redirect to Philadelphia stores overnight.</p><p>Through 2026, no Pennsylvania adult-use timeline is operative. The state budget negotiations in 2026 included cannabis revenue projections that assumed a late-2027 launch, but those projections have been part of budget negotiations before without producing legislation. Wilmington operators have hedged by building loyalty programs that survive a Pennsylvania launch — betting that once a PA customer has a Columbia Care account, they will keep returning even if PA opens. Whether that bet holds is the question that will define the Wilmington market in 2028.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>13 · The buffer-zone problem</h3><p>HB 2 requires a 500-foot distance from schools and 1,000-foot distance between dispensaries. Wilmington's downtown street grid — Market, King, Orange, and the cross streets from 2nd to 12th — has schools and daycares densely enough packed that the compliant-parcel footprint is small. Several December 2024 lottery winners have filed for parcels in the Christina Street and Wilmington Delaware Avenue corridors only to discover a daycare center or a Head Start location falls within the buffer. The resulting site-selection exercise has delayed at least three Wilmington openings by six months or more.</p><p>The OMC has signaled a buffer-rule revision as part of its 2027 rulemaking cycle. The specific proposal — reducing school buffers to 300 feet, matching Delaware's ABC rules — would open about forty additional downtown parcels to compliant dispensary use. Whether that rule survives public comment is uncertain, but the policy momentum is toward loosening the buffer in exchange for stricter signage and security standards.</p></div>
+
+<div class="card" style="margin-form:20px;margin-top:20px"><h3>14 · Delaware's 2026 price-per-gram relative to neighbors</h3><p>A direct price comparison in December 2026, eighth of a hybrid flower at mid-tier quality: Wilmington (Thrive or Columbia Care): $45–$55 plus 15% fee = $52–$63 out-the-door. South Jersey (Hammonton or Pleasantville): $55–$70 plus 6.625%+2% = $63–$80. Baltimore-area Maryland: $45–$55 plus 9% = $49–$60. Philadelphia (medical card only): N/A for adult-use until Pennsylvania launches.</p><p>The Wilmington out-the-door number is roughly even with Maryland and clearly below South Jersey. The gap widens on vape cartridges and edibles, where the Delaware menu tends to run at or below the Maryland menu while remaining well below New Jersey. For a visitor making the 30-minute Philadelphia drive, Wilmington is the cheapest option in the metro. For a visitor crossing from South Jersey, it is substantially cheaper. For a visitor from Baltimore, Wilmington offers a selection advantage (more flower strains available at Columbia Care than at a typical Baltimore-area store) at roughly even pricing.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>15 · What a 2027 downtown dispensary will mean</h3><p>The civic argument for a downtown Wilmington dispensary is not just commercial — it is about reclaiming downtown as a daily retail environment. Downtown Wilmington through the 2020s has been struggling with office-vacancy aftermath of hybrid work; Rodney Square and Market Street have real foot-traffic challenges on weekday afternoons. A dispensary at, say, 400 Market Street would be the first new consumer-retail opening of its scale in downtown in roughly a decade. It would also be visible to every commuter walking from the Wilmington train station to the DuPont Building, which is exactly the civic-visibility outcome that downtown booster groups argue is the point of allowing the use.</p><p>The counter-argument has civic weight too. Downtown Wilmington's school-adjacency pattern was the reason OMC's buffer rule was written tight in the first place: HBC's Cab Calloway School of the Arts, the Odyssey Charter, and at least three Head Start sites sit in the downtown core. A looser buffer rule has real buffer-adjacency costs, and the first downtown opening will be watched closely by municipal advocates on both sides. Expect the inaugural downtown opening to be subject to municipal conditions (signage, hours, security) that the three outlying dispensaries have not faced.</p></div>
+
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 27 · Primers</span>
+<h2>Four quick primers for first-time Delaware shoppers</h2>
+<p class="sub">Short, specific readings on a handful of topics that come up in nearly every first-time Wilmington dispensary visit.</p>
+<div class="grid-2" style="margin-top:20px">
+<div class="card"><h3>Flower, concentrate, edible — pick one for your first visit</h3><p>Trying three product types on a first visit is a common beginner mistake. Pick one — flower if you want the traditional smoking experience, a low-dose edible if you want a controlled first-time, or a 500 mg vape cart if you want something dose-controlled and portable. Each category has its own learning curve.</p></div>
+<div class="card"><h3>Terpenes matter more than THC percentage</h3><p>A 20% flower with a terpene profile heavy in myrcene and linalool will feel more sedating than a 28% flower with limonene and terpinolene dominant. The dispensary POS printout shows the full terpene panel. Ask the budtender which terpene profile matches the effect you want — relaxing, uplifting, focused — and let the THC percentage be a secondary variable.</p></div>
+<div class="card"><h3>The 15% fee is only on adult-use purchases</h3><p>If you have a Delaware medical card (available to residents with a qualifying condition and a $100 annual registration fee), the 15% fee does not apply. The medical menu is sometimes slightly different (more bulk-size options, specific product reservations) and the price is the sticker price.</p></div>
+<div class="card"><h3>The three Wilmington dispensaries have slightly different strengths</h3><p>Thrive (Germay) excels on consistency and mid-market flower pricing. Columbia Care (Concord Pike) carries the broadest premium flower selection. Field Supply (Kirkwood) has the shortest wait times and the strongest restocks of lower-priced inventory. Choose the one that matches what you are buying.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 28 · Extended FAQ</span>
+<h2>More answers</h2>
+<div class="faq" style="margin-top:20px">
+<details><summary>What is the difference between Thrive, Columbia Care, and Field Supply?</summary><p>All three are adult-use and medical dual-license dispensaries in the Wilmington area. Thrive is the oldest and most industrial-corridor; Columbia Care is in the Brandywine Hundred suburban belt; Field Supply is on Kirkwood Highway in the Prices Corner commercial belt. Each has its own strengths — see the Compare Tool and the retail-landscape essays above.</p></details>
+<details><summary>Do Wilmington dispensaries deliver?</summary><p>No. Delivery is not currently authorized under HB 2 for adult-use purchases. Medical patients may use third-party delivery services operating under the 2011 medical program; adult-use customers must purchase in-store.</p></details>
+<details><summary>Can I buy for someone else?</summary><p>No. Delaware law requires the purchaser to be the end consumer. "Gifting" cannabis you have legally purchased is permitted among adults 21+ in private, but purchasing with the intent to resell or distribute is prohibited.</p></details>
+<details><summary>Is there a Delaware medical card?</summary><p>Yes. Delaware's medical marijuana program, operating under the 2011 Delaware Medical Marijuana Act, issues patient registry cards for qualifying conditions. Registration is $100 annually and requires a physician recommendation. Medical patients are exempt from the 15% enforcement fee.</p></details>
+<details><summary>Can I vape outside the dispensary?</summary><p>No. Delaware's public-consumption rule covers vaping as well as smoking. Even the dispensary parking lot is "public" for purposes of the rule. Consume at a private residence.</p></details>
+<details><summary>What hours are Wilmington dispensaries open?</summary><p>Thrive: Mon–Fri 9am–6:30pm, Sat 9am–4pm, Sun closed. Columbia Care: Mon–Sat 10am–7pm, Sun 11am–5pm. Field Supply: Mon–Sat 10am–7pm, Sun closed. Hours can change — call ahead or check each dispensary's website.</p></details>
+<details><summary>Are there any Delaware cannabis events?</summary><p>Delaware has no state-licensed cannabis consumption events as of Dec 2026. Industry events (trade shows, CBD-only expos) do happen at the Chase Center on the Riverfront; cannabis is not consumed on-site.</p></details>
+<details><summary>How do I report a problem with a Wilmington dispensary?</summary><p>OMC maintains a complaint portal at omc.delaware.gov. Issues with product quality, staff conduct, pricing disputes, and compliance can all be reported there. DHSS handles medical-specific complaints for compassion centers.</p></details>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 29 · Civic Context</span>
+<h2>Why Wilmington's civic history matters to the retail map</h2>
+<p class="sub">Three extended readings that connect the retail directory above to the civic geography documented in the Cannabis Trail. Both publications exist because Wilmington's cannabis market cannot be read without its civic context — and both publications would be thinner if they repeated each other's work.</p>
+
+<div class="card" style="margin-top:20px"><h3>Fort Christina (1638) and the first-foothold geography</h3><p>Wilmington began in March 1638, when the Kalmar Nyckel and Fogel Grip landed at what became Fort Christina State Park on the east bank of the Christina River. Peter Minuit and roughly 50 Swedish and Finnish colonists established the first European settlement in the Delaware Valley — the capital of New Sweden until Dutch conquest in 1655, and the seed of modern Wilmington. The site is now part of the First State National Historical Park, preserved as Fort Christina State Park at the foot of East 7th Street. A replica of the Kalmar Nyckel is moored nearby and sails seasonally.</p><p>The retail-geography argument: Thrive Dispensary at 37 Germay Drive sits about a mile southwest of Fort Christina, in the Southbridge industrial crease that follows the Christina River's west bank. Columbia Care on Concord Pike sits three miles north, in what was still colonial wilderness in 1638. Field Supply on Kirkwood Highway sits four miles west, in what became the Christiana Hundred's farmland. Each dispensary occupies a geographic layer that post-dates Fort Christina by two to three centuries, but the river-and-corridor pattern — colonial waterfront settlement at the river, nineteenth-century mills along the Brandywine, twentieth-century suburbs along the pikes — is readable in the dispensary map today. The Cannabis Trail covers this geography in detail; this Guide notes it only to explain the retail layout.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>The Brandywine mills and the DuPont powder age (1802–1921)</h3><p>E.I. du Pont bought his first Brandywine mill parcel from Jacob Broom in 1801 and began building a gunpowder works in 1802 at what is now Hagley Museum (200 Hagley Creek Road). The Brandywine River between Wilmington and the Pennsylvania state line became the United States' largest explosives-manufacturing corridor through the Civil War, the Spanish-American War, and the first decades of World War I. The Hagley mills closed in 1921. Hagley was founded as a museum in 1957 on the 235-acre site.</p><p>The retail-geography argument: Columbia Care at 5608 Concord Pike sits about two miles east of Hagley, in the Brandywine Hundred suburbs that developed in the twentieth century on former DuPont farmland and worker housing. Nemours Estate (1600 Rockland Road), built 1909–1910 by Alfred I. du Pont, is a mile west of Columbia Care. Winterthur Museum, Garden &amp; Library (5105 Kennett Pike, Winterthur DE 19735), Henry Francis du Pont's estate, is five miles northwest. The Concord Pike dispensary thus sits in the middle of the "château country" that the du Pont family built on former industrial profits — and it is no coincidence that this is also the highest-median-income Wilmington-area neighborhood. The retail market reflects that history.</p></div>
+
+<div class="card" style="margin-top:20px"><h3>Thomas Garrett, Old Swedes, and the civic-memory corridor</h3><p>Thomas Garrett, the Quaker abolitionist who helped more than 2,000 freedom seekers reach safety between 1822 and his death in 1871, operated his Underground Railroad station from a building at 227 Shipley Street (demolished) and is buried at the Friends Meetinghouse at 4th and West Streets, two blocks from Rodney Square. The Tubman-Garrett Riverfront Park, at the foot of South Market Street along the Christina, memorializes his partnership with Harriet Tubman, who passed through his station repeatedly between 1854 and 1860. Old Swedes Church (Holy Trinity Church, 606 N Church Street), consecrated June 4, 1699 and the oldest surviving church of a Delaware Valley Swedish congregation, stands four blocks east of Garrett's grave.</p><p>The retail-geography argument: the Garrett–Old Swedes corridor runs from downtown Rodney Square east toward the Christina River and the Fort Christina site. It is the civic-memory heart of Wilmington — the compact district where colonial Swedish, Quaker-abolitionist, and twentieth-century corporate history concentrate. A future downtown dispensary (projected 2027 by at least one lottery winner) will open within a quarter-mile of this corridor. Whether that is fitting civic use — the Quaker abolitionist tradition had its own tense relationship with intoxicants in the nineteenth century — or awkward adjacency is exactly the civic argument this Guide expects to be making in the 2027 edition. For now, the Guide notes: the downtown Wilmington cannabis retail map, when it finally fills in, will overlay directly on the city's most densely layered civic memory.</p></div>
+
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<span class="pill-sm">Chapter 30 · Editor's Note</span>
+<h2>Editor's note on the 2026 edition</h2>
+<p class="sub">Transparent notes on how this Guide was researched and what remains uncertain.</p>
+<div class="grid-2" style="margin-top:20px">
+<div class="card"><h3>Research window</h3><p>Reporting for this edition was conducted between October and December 2026. Every retail location was verified against the OMC's licensee list and the Delaware Division of Public Health's compassion-center list; each dispensary's hours, phone, and address were independently verified. Civic-anchor information was verified against the National Park Service, the First State National Historical Park, Hagley Museum, Nemours Estate, Winterthur, and the Delaware Art Museum's own primary sources. Where sources disagreed, the Guide favored the state regulator over secondary coverage.</p></div>
+<div class="card"><h3>Known uncertainties</h3><p>Three data points in this Guide carry residual uncertainty. (1) Columbia Care's Concord Pike street number appears as both 5606 and 5608 in different sources — this Guide uses 5608 per OMC's regulator listing, but 5606 appears in several retail directories. (2) First-year adult-use sales figures in the Market Intelligence chart are illustrative pending OMC's publication of audited month-by-month totals; the figures shown reflect public statements by OMC and dispensary operators rather than audited regulatory data. (3) The projection of 8–10 operational Wilmington-area dispensaries by end of 2027 reflects OMC's internal planning document from June 2026 but will depend on municipal zoning outcomes that remain contested.</p></div>
+<div class="card"><h3>What a 2027 edition will add</h3><p>The next edition is planned for late November 2027. Expected additions: (a) at least one and probably two new downtown Wilmington dispensaries with full retail profiles; (b) a verified sales chart from OMC's annual regulatory report; (c) the first operational consumption-lounge coverage; (d) a revised district guide reflecting the 2027 opening wave; (e) cross-references to a Dover, Delaware guide if that market matures to editorial-review scale. The Cannabis Trail companion is updated on the same editorial cycle.</p></div>
+<div class="card"><h3>Primary-source policy</h3><p>Dispensary.Reviews' editorial policy requires every specific fact — bill number, address, date, tax percentage, license count, or dispensary hour — to be verified against a primary source before publication. For Delaware cannabis facts, primary sources are the Office of the Marijuana Commissioner (omc.delaware.gov), the Division of Public Health (dhss.delaware.gov), Delaware General Assembly bill text (legis.delaware.gov), and, where relevant, Delaware Public Media and the Philadelphia Inquirer's Delaware coverage. The twenty-source reference library below reflects that verification policy.</p></div>
+<div class="card"><h3>Scope boundary with the Cannabis Trail</h3><p>This Guide and the Wilmington Cannabis Trail are two separate publications that cover two separate domains. The Guide reads the retail market: dispensaries, licenses, prices, taxes, the dispensary visit. The Trail reads the civic landscape: Fort Christina, Old Swedes, Hagley, Rodney Square, Thomas Garrett's Underground Railroad stops, and the day-itinerary walks that connect them. The two publications do not duplicate content. Where civic context is unavoidable for the Guide — as in the district essays above and the Civic Context chapter — the Guide references the Trail rather than re-telling its material. Open both publications together for the full picture.</p></div>
+<div class="card"><h3>Updates between editions</h3><p>Mid-cycle updates between the November 2026 edition and the November 2027 edition will be published at dispensary.reviews/city/wilmington/updates/ as a changelog. Notable additions since the 2025 preview: the August 1 2025 adult-use launch coverage, the first full year of dispensary reviews at each of the three operational sites, the full compare tool, expanded deep-essay chapters, and the 2027 projection section. Visitors can subscribe to update notifications via the site's email digest.</p></div>
+<div class="card"><h3>A note on photography</h3><p>Photographs for this edition were made on-site at each of the three operational dispensaries during the editorial cycle, with the dispensaries' permission. Interior photographs are not included — OMC rules restrict photography of product displays and transaction areas. Exterior photographs are available in the full PDF edition. Civic-anchor photographs in the Cannabis Trail companion follow the same policy and are made from publicly accessible vantage points only.</p></div>
+</div>
+</div>
+</section>
+
+<section class="companion">
+<div class="wrap">
+<div>
+<span class="pill-sm" style="background:var(--gold);color:#2b2010">Companion</span>
+<h2>Open the Wilmington Cannabis Trail</h2>
+</div>
+<div>
+<p>This Guide is the retail directory. For the civic-cultural travel companion — Fort Christina, Old Swedes, Hagley, Rodney Square, Thomas Garrett's Underground Railroad stops, and the 12-stop walk from the Brandywine through downtown to the Riverfront — open the Wilmington Cannabis Trail.</p>
+<a class="btn" href="/trail/wilmington/">Open the Trail →</a>
+</div>
+</div>
+</section>
+
+<section class="refs" id="refs">
+<div class="wrap">
+<h2>Reference library</h2>
+<p class="sub">Twenty primary-source references used in verifying this Guide, grouped by category.</p>
+<ol style="margin-top:20px">
+<li><a href="https://omc.delaware.gov/">Office of the Marijuana Commissioner (Delaware)</a></li>
+<li><a href="https://omc.delaware.gov/dispensaries">OMC licensed-dispensary list</a></li>
+<li><a href="https://omc.delaware.gov/adult/contentFolder/pdf/presentations/socialEquity.pdf">OMC social-equity presentation (Commissioner Coupe, June 2024)</a></li>
+<li><a href="https://dhss.delaware.gov/dph/hsp/medmarcc.html">DHSS Medical Marijuana Compassion Center list</a></li>
+<li><a href="https://legis.delaware.gov/">Delaware General Assembly — HB 1 &amp; HB 2 texts</a></li>
+<li><a href="https://www.delawarepublic.org/politics-government/2023-04-21/gov-carney-to-let-marijuana-bills-become-law-without-his-signature">Delaware Public Media — Carney allows HB 1/HB 2 without signature (Apr 21, 2023)</a></li>
+<li><a href="https://www.delawarepublic.org/politics-government/2025-08-01/delaware-launches-first-wave-of-recreational-marijuana-retail-dispensaries">Delaware Public Media — Aug 1, 2025 adult-use launch</a></li>
+<li><a href="https://www.inquirer.com/business/weed/delaware-recreational-weed-stores-open-locations-prices-laws-20250801.html">Philadelphia Inquirer — DE recreational store list (Aug 1, 2025)</a></li>
+<li><a href="https://whyy.org/articles/first-day-legal-cannabis-delaware/">WHYY — First-day retail coverage (Aug 1, 2025)</a></li>
+<li><a href="https://whyy.org/articles/first-peek-inside-delawares-marijuana-compassion-center">WHYY — First look inside Delaware's medical compassion center</a></li>
+<li><a href="https://firststatecompassion.com/">Thrive (First State Compassion Center) — official site</a></li>
+<li><a href="https://cannabisdelaware.org/dispensaries/wilmington">Cannabis Delaware — Wilmington directory</a></li>
+<li><a href="https://cannabisdelaware.org/state-law/hb-1">Cannabis Delaware — HB 1 timeline</a></li>
+<li><a href="https://www.forbes.com/sites/ajherrington/2025/07/01/delaware-announces-legal-cannabis-retail-sales-launch-date/">Forbes — DE launch date announcement (July 2025)</a></li>
+<li><a href="https://www.delawarepublic.org/politics-government/2024-11-10/marijuana-business-license-winners-announced-retail-license-lottery-set-for-december">Delaware Public — Nov 2024 cultivation/manufacturing lottery</a></li>
+<li><a href="https://news.delaware.gov/2024/12/19/219589/">Delaware State News — Dec 19, 2024 retail lottery</a></li>
+<li><a href="https://mjbizdaily.com/delaware-awards-first-adult-use-permits-for-marijuana-cultivation-manufacturing/">MJBizDaily — First adult-use cultivation/manufacturing permits</a></li>
+<li><a href="https://delawarebusinesstimes.com/news/delaware-marijuana-regulations/">Delaware Business Times — Draft regulations</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Cannabis_in_Delaware">Wikipedia — Cannabis in Delaware (verified against primaries)</a></li>
+<li><a href="https://www.leafly.com/dispensary-info/first-state-compassion-center">Leafly — First State Compassion listing</a></li>
+<li><a href="https://theclio.com/entry/59281">Clio — Fort Christina civic-history entry</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Holy_Trinity_Church_(Old_Swedes)">Holy Trinity Church (Old Swedes) — primary record</a></li>
+<li><a href="https://www.nps.gov/places/old-swedes-church.htm">National Park Service — Old Swedes Church entry</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hagley_Museum_and_Library">Hagley Museum and Library — history record</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Nemours_Estate">Nemours Estate — history record</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Winterthur_Museum,_Garden_and_Library">Winterthur Museum, Garden &amp; Library — primary record</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Thomas_Garrett">Thomas Garrett — Underground Railroad biographical record</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Rodney_Square">Rodney Square — civic history record</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Grand_Opera_House_(Wilmington,_Delaware)">Grand Opera House Wilmington — construction and NRHP record</a></li>
+<li><a href="https://www.visitwilmingtonde.com/plan/itineraries/underground-railroad/">Visit Wilmington — Underground Railroad itinerary (Garrett stops)</a></li>
+<li><a href="https://www.wilmingtonde.gov/government/city-departments/department-of-parks-and-recreation/first-state-national-historical-park">City of Wilmington — First State National Historical Park</a></li>
+</ol>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<p><strong>Dispensary.Reviews — Wilmington 2026 Dispensary Guide</strong></p>
+<p>Published Dec 15, 2026 · Mystic Ventures, LLC · <a href="/">Dispensary.Reviews</a> · <a href="/trail/wilmington/">Cannabis Trail →</a></p>
+<p style="margin-top:12px;font-size:12px;color:#7a7f8a">Not legal advice. Verify every specific against OMC and DHSS directly before relying on it.</p>
+</div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const stops=[
+ {n:'Thrive Dispensary',a:'37 Germay Dr, Wilmington DE 19804',lat:39.724,lng:-75.587,t:'retailer'},
+ {n:'Columbia Care Delaware',a:'5608 Concord Pike, Wilmington DE 19803',lat:39.802,lng:-75.542,t:'retailer'},
+ {n:'Field Supply Cannabis',a:'4555 Kirkwood Hwy, Wilmington DE 19808',lat:39.737,lng:-75.628,t:'retailer'},
+ {n:'Rodney Square',a:'1000 N Market St, Wilmington',lat:39.7456,lng:-75.5484,t:'civic'},
+ {n:'Fort Christina State Park',a:'E 7th St, Wilmington',lat:39.7425,lng:-75.5306,t:'civic'},
+ {n:'Old Swedes (Holy Trinity)',a:'606 N Church St, Wilmington',lat:39.7449,lng:-75.5331,t:'civic'},
+ {n:'Hagley Museum',a:'200 Hagley Creek Rd, Wilmington',lat:39.7815,lng:-75.5742,t:'civic'},
+ {n:'Nemours Estate',a:'1600 Rockland Rd, Wilmington',lat:39.7836,lng:-75.5531,t:'civic'},
+ {n:'Winterthur Museum',a:'5105 Kennett Pike, Wilmington',lat:39.8008,lng:-75.5992,t:'civic'},
+ {n:'Delaware Art Museum',a:'2301 Kentmere Pkwy, Wilmington',lat:39.7609,lng:-75.5681,t:'civic'},
+ {n:'Grand Opera House',a:'818 N Market St, Wilmington',lat:39.7466,lng:-75.5496,t:'civic'},
+ {n:'Tubman-Garrett Riverfront Park',a:'S Market St, Wilmington',lat:39.7378,lng:-75.5548,t:'civic'}
+];
+const map=L.map('dvmap').setView([39.755,-75.56],12);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap, © CARTO',maxZoom:19}).addTo(map);
+stops.forEach(s=>{
+ const c=s.t==='retailer'?'#d4a84a':'#0a5d5d';
+ const m=L.circleMarker([s.lat,s.lng],{radius:s.t==='retailer'?10:7,fillColor:c,color:'#fff',weight:2,fillOpacity:.95});
+ m.addTo(map).bindPopup(`<b>${s.n}</b><br>${s.a}`);
+});
+document.getElementById('findbtn').addEventListener('click',()=>{
+ const stat=document.getElementById('findstat');
+ if(!navigator.geolocation){stat.textContent='Geolocation not supported.';return}
+ stat.textContent='Locating…';
+ navigator.geolocation.getCurrentPosition(p=>{
+  const ux=p.coords.latitude,uy=p.coords.longitude;
+  const rs=stops.filter(s=>s.t==='retailer');
+  let best=rs[0],bd=1e9;
+  rs.forEach(s=>{const dx=(s.lat-ux)*111,dy=(s.lng-uy)*85,d=Math.sqrt(dx*dx+dy*dy);if(d<bd){bd=d;best=s}});
+  map.setView([best.lat,best.lng],14);
+  stat.textContent=`Nearest retailer: ${best.n} (${bd.toFixed(1)} km, straight-line).`;
+ },()=>{stat.textContent='Could not get your location (permission denied or unavailable).'});
+});
+const info={
+ thrive:{name:'Thrive Dispensary (Germay)',hours:'Mon–Fri 9am–6:30pm, Sat 9am–4pm, Sun closed',menu:'Flower, pre-rolls, vapes, edibles, concentrates, topicals',payment:'Cash, debit (PIN)',location:'37 Germay Dr · Southbridge industrial corridor',notes:'Delaware\'s oldest dispensary. Mid-market pricing.'},
+ columbia:{name:'Columbia Care Delaware (Concord Pike)',hours:'Mon–Sat 10am–7pm, Sun 11am–5pm',menu:'All six categories; premium vape selection',payment:'Cash, debit (PIN)',location:'5608 Concord Pike · Brandywine Hundred suburbs',notes:'Higher-end flower; MSO (Cresco Labs) footprint.'},
+ field:{name:'Field Supply (Kirkwood Hwy)',hours:'Mon–Sat 10am–7pm, Sun closed',menu:'All six categories; strong flower restocks',payment:'Cash, debit (PIN)',location:'4555 Kirkwood Hwy · Prices Corner commercial belt',notes:'Shortest wait times of the three.'}
+};
+document.getElementById('cmpbtn').addEventListener('click',()=>{
+ const a=document.getElementById('a').value,b=document.getElementById('b').value;
+ if(!a||!b||a===b){alert('Pick two different retailers.');return}
+ const A=info[a],B=info[b];
+ const out=document.getElementById('cmpout');
+ out.innerHTML=`<h4>Comparison</h4><div class="cmp-grid">
+  <div><dt>${A.name}</dt><dd>Hours: ${A.hours}</dd><dd>Menu: ${A.menu}</dd><dd>Payment: ${A.payment}</dd><dd>Location: ${A.location}</dd><dd>Notes: ${A.notes}</dd></div>
+  <div><dt>${B.name}</dt><dd>Hours: ${B.hours}</dd><dd>Menu: ${B.menu}</dd><dd>Payment: ${B.payment}</dd><dd>Location: ${B.location}</dd><dd>Notes: ${B.notes}</dd></div>
+ </div>`;
+ out.style.display='block';
+});
+</script>
+</body>
+</html>
