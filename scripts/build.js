@@ -268,3 +268,26 @@ let files = 0, bytes = 0;
 })(out);
 console.log(`Built dist/ — ${files} files, ${(bytes / 1048576).toFixed(1)} MB`);
 console.log(`SEO: robots.txt, sitemap.xml (${urls.length} urls), llms.txt, llms-full.txt`);
+
+// Inject the Google Maps key from env into every HTML page that opts in with
+// the <!--GMAPS_KEY--> placeholder, exposing it as window.GMAPS_KEY. Runs
+// LAST so prerendered + generated pages all get it. If the env var is unset
+// (local dev without a key), the tag collapses to empty and Street View just
+// stays hidden — site still works.
+const GKEY = process.env.GOOGLE_MAPS_KEY || '';
+const gkeyTag = GKEY ? `<script>window.GMAPS_KEY=${JSON.stringify(GKEY)};</script>` : '';
+let keyed = 0;
+(function injectKey(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) injectKey(p);
+    else if (e.name.endsWith('.html')) {
+      const html = fs.readFileSync(p, 'utf8');
+      if (html.includes('<!--GMAPS_KEY-->')) {
+        fs.writeFileSync(p, html.replace('<!--GMAPS_KEY-->', gkeyTag));
+        keyed++;
+      }
+    }
+  }
+})(out);
+console.log(`Google Maps key injected into ${keyed} page${keyed === 1 ? '' : 's'}${GKEY ? '' : ' (env GOOGLE_MAPS_KEY empty — Street View disabled)'}`);

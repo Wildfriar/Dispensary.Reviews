@@ -10,6 +10,7 @@
 <meta name="googlebot" content="index, follow">
 <meta name="theme-color" content="#026873">
 <meta name="color-scheme" content="light">
+<!--GMAPS_KEY-->
 <link rel="canonical" href="https://dispensary.reviews/">
 <link rel="alternate" hreflang="en-US" href="https://dispensary.reviews/">
 <link rel="alternate" hreflang="x-default" href="https://dispensary.reviews/">
@@ -555,7 +556,7 @@ const ico={pin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 
  chev:'<svg viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'};
 let D,S={},byId={},UI={state:'',type:'',amen:'',q:'',page:1,sort:'rel'};
 const img=n=>'img/'+n+'.jpg';
-let GKEY=(()=>{try{return localStorage.getItem('dr_gkey')||''}catch(e){return ''}})()||window.GMAPS_KEY||'';
+const GKEY=window.GMAPS_KEY||'';
 const fullAddr=l=>`${l.a}, ${l.c}, ${l.s}${l.z?' '+l.z:''}`;
 const initials=n=>n.replace(/[^A-Za-z0-9 ]/g,'').split(/\s+/).filter(w=>w&&!/^(the|of|and|co|llc)$/i.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const CLOUD='ubydg0t9';
@@ -763,7 +764,6 @@ function reviewModal(lid){let picked=0;const l=byId[lid];
 // ---------- street view (interactive panorama, faces the storefront) ----------
 let mapsP;function loadMaps(){if(mapsP)return mapsP;mapsP=new Promise((res,rej)=>{window.__gmcb=res;const sc=document.createElement('script');sc.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(GKEY)+'&callback=__gmcb&v=weekly';sc.onerror=rej;document.head.appendChild(sc)});return mapsP}
 function pano(l){if(!GKEY)return;loadMaps().then(()=>{const g=google.maps;new g.Geocoder().geocode({address:fullAddr(l)},(r,st)=>{if(st!=='OK'||!r[0])return;const tgt=r[0].geometry.location;new g.StreetViewService().getPanorama({location:tgt,radius:60,source:g.StreetViewSource.OUTDOOR},(p,ok)=>{if(ok!=='OK')return;const el=$('#pano');if(!el)return;el.innerHTML='';const head=g.geometry?g.geometry.spherical.computeHeading(p.location.latLng,tgt):0;new g.StreetViewPanorama(el,{pano:p.location.pano,pov:{heading:head,pitch:4},zoom:0,addressControl:false,fullscreenControl:true,motionTracking:false})})})}).catch(()=>{})}
-function keyModal(){$('#mbox').innerHTML=`<h3>Google Street View key</h3><p style="font-size:14px;color:#555;margin:0">Paste a Google Maps Platform API key with the Street View Static API, Maps JavaScript API and Geocoding API enabled. It is saved only in this browser.</p><form id="kf"><label>API key</label><input id="kv" value="${esc(GKEY)}" autocomplete="off"><div style="display:flex;gap:10px;margin-top:20px"><button class="btn-tl" type="submit">Save &amp; reload</button><button class="btn-ot" type="button" id="kc">Clear</button></div></form>`;$('#modal').classList.add('on');$('#kf').onsubmit=e=>{e.preventDefault();try{localStorage.setItem('dr_gkey',$('#kv').value.trim())}catch(x){}location.reload()};$('#kc').onclick=()=>{try{localStorage.removeItem('dr_gkey')}catch(x){}location.reload()}}
 // ---------- quiz ----------
 let Q={i:-1,a:{}};
 const QS=[{k:'state',t:'Which state?',s:'We only show dispensaries that are legal where you shop.',o:()=>D.states.map(s=>[s.c,s.n])},
@@ -905,7 +905,7 @@ function foot(){const g=(t,a)=>`<div class="fblk"><h2>${t}</h2><div class="fgrid
  return g('Navigation',`<div><h4>How it Works</h4>${lk('#how-it-works','Dispensary Types Explained')}${lk('#how-it-works','Choosing the Right Dispensary')}</div><div><h4>Explore</h4>${lk('#explore','Explore All Dispensaries')}${lk('#state-laws','Explore by State')}</div><div><h4>Resources</h4>${lk('#faqs','FAQs')}${lk('#state-laws','Cannabis Laws by State')}${lk('#how-it-works','How It Works')}${lk('#quiz','Dispensary Match Quiz')}</div><div><h4>About</h4>${lk('#about','Our Mission')}${lk('#about','What is Dispensary.Reviews?')}</div><div><h4>Contact</h4>${lk('#for-dispensaries','Plans & Pricing')}${lk('#checkout/free/m','Claim Your Listing')}<a href="javascript:void(0)" data-modal="contact">Contact us</a></div>`)
  +g('States',D.states.map(s=>lk('#explore-'+s.c.toLowerCase(),s.n)).join(''))
  +g('Dispensary Types',Object.entries(TYPES).map(([k,v])=>lk('#type-'+TSLUG[k],v)).join(''))
- +`<div class="fbot"><div style="display:flex;align-items:center;gap:14px"><a href="#home" class="logo">${$('.logo').innerHTML}</a><span>© 2026</span></div><nav><a href="#" data-key="1">Street View key</a><a href="/legal/privacy/">Privacy Policy</a><a href="/legal/terms/">Terms &amp; Conditions</a></nav></div><p class="fdis">For adults 21+ and registered patients. Listings are compiled from public records and may change; confirm details with the dispensary before visiting. Cannabis remains federally illegal outside state-legal programs. Storefront imagery: Google Street View. Banner photos: Unsplash. Addresses compiled from state regulators, license records and store locators; each profile shows its source.</p>`}
+ +`<div class="fbot"><div style="display:flex;align-items:center;gap:14px"><a href="#home" class="logo">${$('.logo').innerHTML}</a><span>© 2026</span></div><nav><a href="/legal/privacy/">Privacy Policy</a><a href="/legal/terms/">Terms &amp; Conditions</a></nav></div><p class="fdis">For adults 21+ and registered patients. Listings are compiled from public records and may change; confirm details with the dispensary before visiting. Cannabis remains federally illegal outside state-legal programs. Storefront imagery: Google Street View. Banner photos: Unsplash. Addresses compiled from state regulators, license records and store locators; each profile shows its source.</p>`}
 // ---------- modal & chat ----------
 function modal(kind,id){const l=id&&byId[id];const t={claim:'Claim this listing',call:'Schedule a call',contact:l?'Contact '+l.n:'Contact us'}[kind];
  $('#mbox').innerHTML=`<h3>${esc(t)}</h3><p style="font-size:14px;color:#555;margin:0">${l?esc(l.n+' · '+l.c+', '+ST(l.s).n):'We usually reply within one business day.'}${l&&l.ph?`<br>Prefer to talk? Call <a class="dtel" href="${telH(l)}">${esc(l.ph)}</a>`:''}</p><form id="mf"><label>Your name</label><input required autocomplete="name"><label>Email</label><input type="email" required autocomplete="email">${kind==='contact'?'<label>Message</label><input>':'<label>Role</label><select><option>Owner</option><option>Manager</option><option>Marketing</option></select>'}<div style="display:flex;gap:10px;margin-top:20px"><button class="btn-tl" type="submit">Submit</button><button class="btn-ot" type="button" id="mc">Cancel</button></div><div class="ok" id="mok">Thanks! This prototype isn't connected to an inbox yet, so nothing was sent. Hook this form to your CRM before launch.</div></form>`;
@@ -982,7 +982,6 @@ function renderRes(){$('#app').innerHTML=results();requestAnimationFrame(()=>dra
 function bindHome(){const t=$('#hft'),s=$('#hfs'),b=$('#hfb');if(!t)return;const up=()=>b.classList.toggle('off',!(t.value||s.value));t.onchange=s.onchange=up;
  $('#hf').onsubmit=e=>{e.preventDefault();setF({state:s.value,type:t.value==='all'?'':t.value});UI._keep=1;if(location.hash==='#explore')renderRes();else location.hash='explore'}}
 document.addEventListener('click',e=>{const sc=e.target.closest('[data-sc]');if(sc){const r=document.getElementById(sc.dataset.sc);r.scrollBy({left:+sc.dataset.d*r.clientWidth*.75,behavior:'smooth'});r.__pz=1;clearTimeout(r.__pzT);r.__pzT=setTimeout(()=>r.__pz=0,6000)}
- const kk=e.target.closest('[data-key]');if(kk){e.preventDefault();keyModal();return}
  const md=e.target.closest('[data-modal]');if(md){e.preventDefault();modal(md.dataset.modal,md.dataset.for)}
  const qa=e.target.closest('[data-qa]');if(qa&&Q.i>=0&&Q.i<QS.length){const k=QS[Q.i].k;Q.a[k]=qa.dataset.qa;qa.classList.add('on');setTimeout(()=>{Q.i++;$('#app').innerHTML=quiz();scrollTo(0,0)},180)}
  const qb=e.target.closest('[data-q]');if(qb){const a=qb.dataset.q;if(a==='start')Q.i=0;else if(a==='next')Q.i++;else if(a==='back')Q.i=Math.max(-1,Q.i-1);else if(a==='restart'){Q={i:0,a:{}}}$('#app').innerHTML=quiz();scrollTo(0,0)}});
