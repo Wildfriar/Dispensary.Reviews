@@ -1,7 +1,11 @@
-// GET   /api/admin/claims            → list pending claims
-// PATCH /api/admin/claims { id, status, reason } → verify/reject
-// On verify: creates a listing_ownership row and promotes the user to 'owner'.
-const { requireAdmin, json, syncOwnerRole } = require('../_session.js');
+// GET    /api/admin/claims                                        → list pending claims
+// GET    /api/admin/claims?ownership=<listingId>                   → look up who owns a listing
+// PATCH  /api/admin/claims { id, status, reason }                  → verify/reject a claim
+// DELETE /api/admin/claims { listingId }                           → revoke ownership
+//
+// Ownership + claims live in one route because they share a domain and the
+// Hobby plan caps us at 12 Serverless Functions per deployment.
+const { requireAdmin, requireFreshSession, json, syncOwnerRole } = require('../_session.js');
 const { db } = require('../_db.js');
 const { ObjectId } = require('mongodb');
 const { readJson } = require('../_body.js');
@@ -12,6 +16,11 @@ module.exports = async (req, res) => {
 
   if (req.method === 'GET') {
     const url = new URL(req.url, 'http://x');
+    const ownershipSlug = url.searchParams.get('ownership');
+    if (ownershipSlug) {
+      const own = await d.collection('listing_ownership').findOne({ listingId: String(ownershipSlug).slice(0, 200) });
+      return json(res, 200, { ownership: own });
+    }
     const status = url.searchParams.get('status') || 'pending';
     const rows = await d.collection('listing_claims')
       .find({ status })
@@ -62,6 +71,24 @@ module.exports = async (req, res) => {
     });
 
     return json(res, 200, { ok: true, id, status });
+  }
+
+  if (req.method === 'DELETE') {
+    if (!(await requireFreshSession(req, res, ctx, 10))) return;
+    let body; try { body = await readJson(req); } catch { return json(res, 400, { error: 'bad json' }); }
+    const listingId = String(body.listingId || '').trim();
+    if (!listingId) return json(res, 400, { error: 'listingId required' });
+    const own = await d.collection('listing_ownership').findOne({ listingId });
+    if (!own) return json(res, 404, { error: 'no ownership' });
+    await d.collection('listing_ownership').deleteOne({ listingId });
+    await syncOwnerRole(own.userId);
+    await d.collection('audit_log').insertOne({
+      actor: ctx.user.id, actorEmail: ctx.profile.email,
+      action: 'ownership.revoke',
+      target: { listingId, userId: own.userId },
+      at: new Date(),
+    });
+    return json(res, 200, { ok: true });
   }
 
   res.statusCode = 405; res.end();
