@@ -610,10 +610,20 @@ function geoRow(st){
 }
 function featRow(list,where){return rowSec('Featured Dispensaries',list.map(l=>card(l,1)).join('')+promo(where||'your state',1),'<span class="ads">Ads<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span>')}
 async function renderFeatured(){const box=document.getElementById('featrow');if(!box)return;const st=await userState();if(!st||!S[st])return;const list=D.listings.filter(l=>l.prem&&l.s===st).slice(0,3);if(!list.length)return;box.innerHTML=featRow(list,ST(st).n);}
-let _geoInt;
-function geoAuto(){clearInterval(_geoInt);const r=document.querySelector('#georow .row');if(!r)return;
- if(!r.__fa){r.__fa=1;r.addEventListener('mouseenter',()=>r.__pz=1);r.addEventListener('mouseleave',()=>r.__pz=0);r.addEventListener('wheel',()=>{r.__pz=1;clearTimeout(r.__pt);r.__pt=setTimeout(()=>r.__pz=0,4000)},{passive:true});}
- _geoInt=setInterval(()=>{if(r.__pz||document.hidden||!document.body.contains(r))return;const c=r.firstElementChild;if(!c)return;const step=c.offsetWidth+parseFloat(getComputedStyle(r).columnGap)||c.offsetWidth+24;const max=r.scrollWidth-r.clientWidth;if(max<=8)return;if(r.scrollLeft>=max-8)r.scrollTo({left:0,behavior:'smooth'});else r.scrollBy({left:step,behavior:'smooth'})},6000);}
+let _geoGen=0;
+function geoAuto(){
+ const gen=++_geoGen;
+ if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const r=document.querySelector('#georow .row');if(!r)return;
+ if(r.scrollWidth<=r.clientWidth+4)return;
+ if(!r.__fa){r.__fa=1;r.addEventListener('mouseenter',()=>r.__pz=1);r.addEventListener('mouseleave',()=>r.__pz=0);r.addEventListener('wheel',()=>{r.__pz=1;clearTimeout(r.__pt);r.__pt=setTimeout(()=>r.__pz=0,2500)},{passive:true});}
+ if(!r.__clone){r.style.scrollSnapType='none';for(const c of [...r.children]){const d=c.cloneNode(true);d.setAttribute('aria-hidden','true');d.setAttribute('tabindex','-1');r.appendChild(d);}r.__clone=1;}
+ r.__half=r.scrollWidth/2;r.__pos=r.scrollLeft;let last=performance.now();const SPEED=32;
+ const step=now=>{if(gen!==_geoGen)return;const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!r.__pz&&!document.hidden){r.__pos+=SPEED*dt;if(r.__half&&r.__pos>=r.__half)r.__pos-=r.__half;r.scrollLeft=r.__pos}
+  else{r.__pos=r.scrollLeft}
+  requestAnimationFrame(step)};
+ requestAnimationFrame(step);}
 async function renderGeoRow(){const box=document.getElementById('georow');if(!box)return;
  const st=await userState();if(!st||!S[st])return;
  box.outerHTML=`<section id="georow">${geoRow(st)}</section>`;
