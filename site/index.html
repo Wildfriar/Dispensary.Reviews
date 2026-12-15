@@ -610,9 +610,14 @@ function geoRow(st){
 }
 function featRow(list,where){return rowSec('Featured Dispensaries',list.map(l=>card(l,1)).join('')+promo(where||'your state',1),'<span class="ads">Ads<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span>')}
 async function renderFeatured(){const box=document.getElementById('featrow');if(!box)return;const st=await userState();if(!st||!S[st])return;const list=D.listings.filter(l=>l.prem&&l.s===st).slice(0,3);if(!list.length)return;box.innerHTML=featRow(list,ST(st).n);}
+let _geoInt;
+function geoAuto(){clearInterval(_geoInt);const r=document.querySelector('#georow .row');if(!r)return;
+ if(!r.__fa){r.__fa=1;r.addEventListener('mouseenter',()=>r.__pz=1);r.addEventListener('mouseleave',()=>r.__pz=0);r.addEventListener('wheel',()=>{r.__pz=1;clearTimeout(r.__pt);r.__pt=setTimeout(()=>r.__pz=0,4000)},{passive:true});}
+ _geoInt=setInterval(()=>{if(r.__pz||document.hidden||!document.body.contains(r))return;const c=r.firstElementChild;if(!c)return;const step=c.offsetWidth+parseFloat(getComputedStyle(r).columnGap)||c.offsetWidth+24;const max=r.scrollWidth-r.clientWidth;if(max<=8)return;if(r.scrollLeft>=max-8)r.scrollTo({left:0,behavior:'smooth'});else r.scrollBy({left:step,behavior:'smooth'})},6000);}
 async function renderGeoRow(){const box=document.getElementById('georow');if(!box)return;
  const st=await userState();if(!st||!S[st])return;
  box.outerHTML=`<section id="georow">${geoRow(st)}</section>`;
+ geoAuto();
 }
 // --- SEO: title, description and per-route structured data ---
 const SEO_SITE='Dispensary.Reviews';
