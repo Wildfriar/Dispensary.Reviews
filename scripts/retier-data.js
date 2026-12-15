@@ -1,6 +1,8 @@
 // Display-layer re-tier of site/data.js (does NOT touch Mongo/ownership).
-// Reset every listing to free, then per state pick 3 premium + 5 select,
-// each from a DISTINCT brand so the featured/geo rows show variety.
+// Reset every listing to free, then per state pick 3 premium + 5 select.
+// Premium is distinct-brand (variety in the featured row). Select prefers
+// distinct brands too, but falls back to the best remaining listings so it
+// always reaches 5 where the state has enough listings.
 // Selection order: rating desc, review-count desc, name asc.
 const fs = require('fs');
 const path = require('path');
@@ -36,14 +38,25 @@ for (const st of Object.keys(byState)) {
     (b.r || 0) - (a.r || 0) || (b.rc || 0) - (a.rc || 0) || String(a.n).localeCompare(String(b.n)));
   const usedBrands = new Set();
   let p = 0, s = 0;
+  // Pass 1: distinct-brand picks (premium first, then select).
   for (const l of ranked) {
+    if (p >= PREMIUM_PER_STATE && s >= SELECT_PER_STATE) break;
     const bk = brandKey(l.n);
     if (usedBrands.has(bk)) continue;
     if (p < PREMIUM_PER_STATE) {
       l.tier = 'premium'; l.prem = 1; l.sel = 1; usedBrands.add(bk); p++; prem++;
-    } else if (s < SELECT_PER_STATE) {
+    } else {
       l.tier = 'select'; l.sel = 1; usedBrands.add(bk); s++; sel++;
-    } else break;
+    }
+  }
+  // Pass 2: fill select to 5 from the best remaining (brand may repeat),
+  // skipping anything already tiered.
+  if (s < SELECT_PER_STATE) {
+    for (const l of ranked) {
+      if (s >= SELECT_PER_STATE) break;
+      if (l.tier) continue;
+      l.tier = 'select'; l.sel = 1; s++; sel++;
+    }
   }
   if (p === PREMIUM_PER_STATE) statesFullPrem++;
   if (s === SELECT_PER_STATE) statesFullSel++;
