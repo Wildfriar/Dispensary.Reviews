@@ -925,14 +925,14 @@ $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarge
 function startAutoScroll(){
   const prefersReduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(prefersReduced)return;
-  for(const r of document.querySelectorAll('.row')){
+  for(const r of document.querySelectorAll('.row[data-ft]')){
     if(r.__asInit)continue; r.__asInit=1;
     const pause=d=>{r.__pz=1;clearTimeout(r.__pzT);r.__pzT=setTimeout(()=>r.__pz=0,d||3500)};
     r.addEventListener('mouseenter',()=>r.__pz=1);
     r.addEventListener('mouseleave',()=>r.__pz=0);
     r.addEventListener('touchstart',()=>pause(5000),{passive:true});
     r.addEventListener('pointerdown',()=>pause(5000));
-    r.addEventListener('scroll',()=>{if(r.__self)return;pause(3500)});
+    r.addEventListener('wheel',()=>pause(3500),{passive:true});
     const trySetup=()=>{
       if(r.__asReady)return true;
       if(r.scrollWidth<=r.clientWidth+4)return false;
@@ -948,10 +948,8 @@ function startAutoScroll(){
     const tick=()=>{
       if(r.__pz||document.hidden)return;
       if(!trySetup())return; // keep polling until row overflows
-      r.__self=1;
       if(r.scrollLeft>=r.__halfW)r.scrollLeft-=r.__halfW;
       else r.scrollLeft+=1;
-      requestAnimationFrame(()=>{r.__self=0});
     };
     r.__asInt=setInterval(tick,45);
     // Recompute halfW on viewport changes (orientation, font-load, late images)
