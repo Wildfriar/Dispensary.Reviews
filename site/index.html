@@ -110,6 +110,7 @@ nav.main{display:flex;align-items:center;gap:2px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){.row{scroll-behavior:auto}}
 .row::-webkit-scrollbar{display:none}
 .row>*{scroll-snap-align:start}
+@media(min-width:1181px){#georow .row{grid-auto-columns:calc((100% - 96px)/5)}}
 .carr{display:flex;gap:8px}
 .carr button{width:36px;height:36px;border-radius:50%;border:1px solid #d1d5db;display:grid;place-items:center;background:#fff}
 .carr button:hover{border-color:var(--teal);color:var(--teal)}
@@ -185,6 +186,11 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 0}
 .res .lft{padding:22px clamp(16px,1.75vw,28px) 40px}
 .res h2.t{font:700 20px/28px var(--sora);color:var(--ink);margin:0}
 .rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px;margin:16px 0 30px}
+.featwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,270px);gap:16px;align-items:stretch;margin:16px 0 30px}
+.featscroll{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 16px)/2);gap:16px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none}
+.featscroll::-webkit-scrollbar{display:none}
+.featpromo .promo{height:100%}
+@media(max-width:760px){.featwrap{grid-template-columns:1fr}.featscroll{grid-auto-columns:76%}}
 .rcard .im{aspect-ratio:1;border-radius:16px;overflow:hidden}
 .rcard .im img{width:100%;height:100%;object-fit:cover;transition:filter .3s}
 .rcard:hover .im img{filter:brightness(.88)}
@@ -597,9 +603,9 @@ async function userState(){
   const st=(j.region_code||'').toUpperCase().slice(0,2);if(!st||!S[st])throw 0;
   localStorage.setItem(k,st);return st}catch(e){try{localStorage.setItem('dr_us','?')}catch{}return ''}}
 function geoRow(st){
- const sNm=ST(st).n;const L=D.listings.filter(l=>l.s===st).sort((a,b)=>(b.prem||0)-(a.prem||0)||(b.sel||0)-(a.sel||0));
+ const sNm=ST(st).n;const L=D.listings.filter(l=>l.s===st&&!l.prem).sort((a,b)=>(b.sel||0)-(a.sel||0)||String(a.n).localeCompare(String(b.n)));
  if(!L.length)return '';
- const items=L.slice(0,12).map(l=>card(l)).join('');
+ const items=L.slice(0,15).map(l=>card(l)).join('');
  return rowSec('Dispensaries in '+sNm,items,`<a class="seeall" href="#explore-${st.toLowerCase()}">See All</a>`);
 }
 function featRow(list,where){return rowSec('Featured Dispensaries',list.map(l=>card(l,1)).join('')+promo(where||'your state',1),'<span class="ads">Ads<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span>')}
@@ -661,7 +667,7 @@ function results(){const base=scope();const ads=base.filter(l=>l.prem).slice(0,3
  const title=UI.q?`Results for “${esc(UI.q)}”`:'Dispensary Options';
  return `<div class="fbar"><div class="in">${pill('fs','State',D.states.map(s=>[s.c,s.n]),UI.state)}${pill('ft','Dispensary Type',Object.entries(TYPES),UI.type)}<button class="reset" id="freset">Reset</button><button class="reset mapt" id="mapt">Map</button>
  <div class="sortw">Sort: ${pill('fo','Relevance (default)',[['az','Name A–Z'],['city','Location']],UI.sort==='rel'?'':UI.sort).replace('fpill on','fpill')}</div></div></div>
- <div class="res" id="res"><div class="lft">${`<div class="shead" style="margin:0"><h2 class="t">Featured Dispensaries</h2><span class="ads">Ads <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span></div><div class="rgrid">${ads.map(rcard).join('')}${ads.length<3?promo(UI.state?ST(UI.state).n:'your area'):''}</div>`}
+ <div class="res" id="res"><div class="lft">${`<div class="shead" style="margin:0"><h2 class="t">Featured Dispensaries</h2><span class="ads">Ads <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span></div><div class="featwrap"><div class="featscroll">${ads.map(rcard).join('')}</div><div class="featpromo">${promo(UI.state?ST(UI.state).n:'your area')}</div></div>`}
  <h2 class="t">${title} (${L.length?((UI.page-1)*per+1)+'-'+((UI.page-1)*per+pg.length):'0'} of ${L.length})</h2>${note}
  ${L.length?`<div class="rgrid">${pg.map(rcard).join('')}</div>`:`<p class="empty">No dispensaries match these filters. <button class="seeall" id="freset2">Reset filters</button></p>`}
  ${pages>1?`<div class="pag"><button data-pg="${UI.page-1}" ${UI.page<2?'disabled':''} aria-label="Previous page">‹</button>${Array.from({length:pages},(_,i)=>i+1).filter(i=>i<3||i>pages-2||Math.abs(i-UI.page)<2).map((i,k,a)=>(k&&i-a[k-1]>1?'<span style="align-self:center">…</span>':'')+`<button data-pg="${i}" class="${i===UI.page?'on':''}">${i}</button>`).join('')}<button data-pg="${UI.page+1}" ${UI.page>=pages?'disabled':''} aria-label="Next page">›</button></div>`:''}
@@ -940,7 +946,11 @@ function route(){const h=(location.hash||'#home').slice(1);updateSeo(h);$('#mnav
  else if(h==='state-laws')app.innerHTML=laws();else if(h==='how-it-works')app.innerHTML=how();else if(h==='faqs')app.innerHTML=faqs();else if(h==='about')app.innerHTML=about();else if(h==='for-dispensaries')app.innerHTML=forD();else if(h.startsWith('checkout')){const q=h.split('/');app.innerHTML=checkout(q[1],q[2],q[3]);ckInit()}
  else {app.innerHTML=home();if(window.requestIdleCallback){requestIdleCallback(renderGeoRow,{timeout:1500})}else{setTimeout(renderGeoRow,800)}renderFeatured()}
  scrollTo(0,0);bindHome()}
-function renderRes(){$('#app').innerHTML=results();const fit=UI.state?D.listings.filter(l=>l.s===UI.state&&l.lt!=null&&l.ln!=null):null;requestAnimationFrame(()=>drawMap($("#mapc"),UI._pg||scope(),null,fit&&fit.length?fit:null));
+let _featInt;
+function featAuto(){clearInterval(_featInt);const r=document.querySelector('.featscroll');if(!r)return;
+ if(!r.__fa){r.__fa=1;r.addEventListener('mouseenter',()=>r.__pz=1);r.addEventListener('mouseleave',()=>r.__pz=0);r.addEventListener('wheel',()=>{r.__pz=1;clearTimeout(r.__pt);r.__pt=setTimeout(()=>r.__pz=0,4000)},{passive:true});}
+ _featInt=setInterval(()=>{if(r.__pz||document.hidden||!document.body.contains(r))return;const c=r.firstElementChild;if(!c)return;const step=c.offsetWidth+16;const max=r.scrollWidth-r.clientWidth;if(max<=8)return;if(r.scrollLeft>=max-8)r.scrollTo({left:0,behavior:'smooth'});else r.scrollBy({left:step,behavior:'smooth'})},6000);}
+function renderRes(){$('#app').innerHTML=results();const fit=UI.state?D.listings.filter(l=>l.s===UI.state&&l.lt!=null&&l.ln!=null):null;requestAnimationFrame(()=>{drawMap($("#mapc"),UI._pg||scope(),null,fit&&fit.length?fit:null);featAuto()});
  const on=(id,k)=>{const el=$('#'+id);if(el)el.onchange=()=>{UI[k]=el.value;UI.page=1;renderRes()}};
  on('fs','state');on('ft','type');const fo=$('#fo');fo.onchange=()=>{UI.sort=fo.value||'rel';renderRes()};
  [$('#freset'),$('#freset2')].forEach(b=>b&&(b.onclick=()=>{setF({});renderRes()}));const fab=$('#mapfab');fab.onclick=()=>{const on=$('#res').classList.toggle('showmap');fab.querySelector('span').textContent=on?'List':'Map';if(on){scrollTo(0,0);requestAnimationFrame(()=>drawMap($("#mapc"),UI._pg||scope(),null))}};
