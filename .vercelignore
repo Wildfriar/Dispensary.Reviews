@@ -1,0 +1,24 @@
+# Keep the deployment slim — only dist/ and api/ should ship.
+# @vercel/nft traces api/*.js requires; everything below is either dev-only
+# or already baked into dist/ at build time.
+
+.claude/
+.vscode/
+.git/
+node_modules/.cache/
+
+# Build scripts + raw input data (used only by `npm run build`, not at runtime)
+scripts/
+source-data/
+*.progress.log
+*.failures.json
+leafly-dispensaries-us-*.csv*
+
+# Hand-authored site sources — all rendered into dist/ by build.js
+site/
+
+# Local tooling
+.env*
+*.local
+*.md
+!README.md
