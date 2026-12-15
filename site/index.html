@@ -202,6 +202,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 0}
 .drpop .pa,.drpop .pc,.drpop .pt{padding:0 12px;color:var(--gray7);margin-top:2px}
 .drpop .pt{padding-bottom:10px;color:#026873;font-weight:600}
 .drpop .pph{padding:6px 12px 10px;color:#026873;font-weight:600;border-top:1px solid #eee;margin-top:6px}
+.drpop .drbtn{display:inline-block;margin:4px 12px 12px;padding:8px 14px;background:#026873;color:#fff;border-radius:8px;font:600 12px var(--inter)}
 .mz{position:absolute;right:14px;bottom:20px;display:flex;flex-direction:column;background:#fff;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .mz button{width:40px;height:40px;font-size:22px;color:#666}
 .mz button+button{border-top:1px solid #e5e5e5}
@@ -648,7 +649,7 @@ return rowSec('Explore Our City Guidebooks',
  <div class="split"><img src="img/s9.jpg" alt="Two people at a dispensary counter, a budtender helping a customer"><div class="pn" style="background:#023E73;border-radius:0 24px 24px 0"><h2 style="font-size:26px">Run a dispensary?<br>It's free to be listed!</h2><p>We offer a free, comprehensive listing service for licensed dispensaries and hemp retailers, complemented by premium advertising designed to accelerate customer acquisition and store growth.</p><a class="btn-white" href="#for-dispensaries">Claim Your Listing</a></div></div></div>`}
 // ---------- results ----------
 function scope(){return D.listings.filter(l=>(!UI.state||l.s===UI.state)&&(!UI.type||l.cats.includes(UI.type))&&(!UI.amen||(l.sel&&l._am.includes(UI.amen)))&&(!UI.q||(l.n+' '+l.c+' '+ST(l.s).n+' '+l.s).toLowerCase().includes(UI.q.toLowerCase())))}
-function sorted(L){const a=[...L];const tier=(x,y)=>((y.prem|0)-(x.prem|0))||((y.sel|0)-(x.sel|0));if(UI.sort==='az')a.sort((x,y)=>tier(x,y)||x.n.localeCompare(y.n));else if(UI.sort==='city')a.sort((x,y)=>tier(x,y)||(x.s+x.c).localeCompare(y.s+y.c));else a.sort((x,y)=>tier(x,y)||(x.s+x.c).localeCompare(y.s+y.c));return a}
+function sorted(L){const a=[...L];const tier=(x,y)=>((y.prem|0)-(x.prem|0))||((y.sel|0)-(x.sel|0));if(UI.sort==='az')a.sort((x,y)=>tier(x,y)||x.n.localeCompare(y.n));else if(UI.sort==='city')a.sort((x,y)=>tier(x,y)||(x.s+x.c).localeCompare(y.s+y.c));else a.sort((x,y)=>tier(x,y)||x.n.localeCompare(y.n));return a}
 function pill(id,label,opts,val){return `<label class="fpill ${val?'on':''}"><select id="${id}" aria-label="${label}"><option value="">${label}</option>${opts.map(o=>`<option value="${esc(o[0])}" ${o[0]===val?'selected':''}>${esc(o[1])}</option>`).join('')}</select>${ico.chev}</label>`}
 function results(){const base=scope();const ads=base.filter(l=>l.prem).slice(0,3);const L=sorted(base.filter(l=>!l.prem));const per=15,pages=Math.max(1,Math.ceil(L.length/per));UI.page=Math.min(UI.page,pages);const pg=L.slice((UI.page-1)*per,UI.page*per);UI._pg=ads.concat(pg);
  const st=UI.state&&ST(UI.state);
@@ -678,7 +679,7 @@ function pinIcon(L,sel){
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -32 24 32" width="30" height="40"><path d="M0 0C-1.5-6-11-10-11-20A11 11 0 0 1 11-20C11-10 1.5-6 0 0Z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>${star}</svg>`;
  return L.divIcon({html:svg,className:'drmk',iconSize:[30,40],iconAnchor:[15,40],popupAnchor:[0,-38]});
 }
-function popupHtml(l){return `<a class="drpop" href="#d-${l.id}">${pimg(l,320,200)}<b>${esc(l.n)} ${l.sel?'<span class="chk">✓</span>':''}</b><div class="pa">${esc(l.a)}</div><div class="pc">${esc(l.c)}, ${esc(ST(l.s).n)}${l.z?' '+esc(l.z):''}</div><div class="pt">${l.cats.map(c=>TYPES[c]).join(' · ')}</div>${l.sel&&l.ph?`<div class="pph">${PHI}${esc(l.ph)}</div>`:''}</a>`}
+function popupHtml(l){return `<a class="drpop" href="#d-${l.id}">${pimg(l,320,200)}<b>${esc(l.n)} ${l.sel?'<span class="chk">✓</span>':''}</b><div class="pa">${esc(l.a)}</div><div class="pc">${esc(l.c)}, ${esc(ST(l.s).n)}${l.z?' '+esc(l.z):''}</div><div class="pt">${l.cats.map(c=>TYPES[c]).join(' · ')}</div>${l.sel&&l.ph?`<div class="pph">${PHI}${esc(l.ph)}</div>`:''}<span class="drbtn">View dispensary →</span></a>`}
 async function drawMap(el,listings,focus){
  if(!el)return;
  const L=await loadLeaflet();
@@ -692,7 +693,8 @@ async function drawMap(el,listings,focus){
  const sorted=[...pts].sort((a,b)=>(a.sel|0)-(b.sel|0));
  const markers=sorted.map(l=>{
   const mk=L.marker([l.lt,l.ln],{icon:pinIcon(L,l.sel),riseOnHover:true,title:l.n});
-  mk.bindPopup(()=>popupHtml(l),{maxWidth:280,className:'drpopw'});
+  mk.bindPopup(()=>popupHtml(l),{maxWidth:280,className:'drpopw',autoPan:false});
+  mk.on('mouseover',()=>mk.openPopup());
   mk.on('click',()=>mk.openPopup());
   return mk;
  });
