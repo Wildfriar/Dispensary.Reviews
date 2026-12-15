@@ -56,7 +56,7 @@
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:96px}@media(max-width:760px){html{scroll-padding-top:76px}}
-body{margin:0;background:#fff;color:oklch(.145 0 0);font:16px/1.5 var(--inter);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:oklch(.145 0 0);font:16px/1.5 var(--inter);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 img{display:block;max-width:100%}
@@ -317,7 +317,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 0}
  .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dtop{flex-direction:column;align-items:flex-start}.dhero{aspect-ratio:1.6}.chatb .lb{display:none}.shead h2{font-size:22px;line-height:30px}.dtop h1{font-size:26px}.qopts{grid-template-columns:1fr}.sbar .dact span{display:none}.hero h1{font-size:38px;line-height:1.08}.hero p{font-size:15px}.tile.rtile{aspect-ratio:1.2}.tile.rtile .rc{padding:12px 12px}.tile.rtile h3{font-size:15px;line-height:1.1}.tile.rtile small{font-size:11px;max-width:none}.tile.rtile .arr{font-size:11px}.tile h3{font-size:14px;margin-top:8px}.tile small{font-size:11px}
 }
 @media(max-width:420px){.hero h1{font-size:30px}.hero{padding:28px 0 32px}.fbox{padding:16px}.wrap{padding:0 14px}}
-html,body{overflow-x:hidden}
+html{overflow-x:hidden}
 .mnav{display:none;position:fixed;inset:82px 0 0;background:#fff;z-index:49;padding:20px;overflow:auto}
 .mnav.on{display:block}
 .mnav a{display:block;padding:14px 4px;border-bottom:1px solid var(--line);font:500 16px var(--inter);color:var(--gray7)}
@@ -650,8 +650,8 @@ return rowSec('Explore Our City Guidebooks',
 function scope(){return D.listings.filter(l=>(!UI.state||l.s===UI.state)&&(!UI.type||l.cats.includes(UI.type))&&(!UI.amen||(l.sel&&l._am.includes(UI.amen)))&&(!UI.q||(l.n+' '+l.c+' '+ST(l.s).n+' '+l.s).toLowerCase().includes(UI.q.toLowerCase())))}
 function sorted(L){const a=[...L];const tier=(x,y)=>((y.prem|0)-(x.prem|0))||((y.sel|0)-(x.sel|0));if(UI.sort==='az')a.sort((x,y)=>tier(x,y)||x.n.localeCompare(y.n));else if(UI.sort==='city')a.sort((x,y)=>tier(x,y)||(x.s+x.c).localeCompare(y.s+y.c));else a.sort((x,y)=>tier(x,y)||(x.s+x.c).localeCompare(y.s+y.c));return a}
 function pill(id,label,opts,val){return `<label class="fpill ${val?'on':''}"><select id="${id}" aria-label="${label}"><option value="">${label}</option>${opts.map(o=>`<option value="${esc(o[0])}" ${o[0]===val?'selected':''}>${esc(o[1])}</option>`).join('')}</select>${ico.chev}</label>`}
-function results(){const L=sorted(scope());const per=15,pages=Math.max(1,Math.ceil(L.length/per));UI.page=Math.min(UI.page,pages);const pg=L.slice((UI.page-1)*per,UI.page*per);UI._pg=pg;
- const ads=L.filter(l=>l.prem).slice(0,3);const st=UI.state&&ST(UI.state);
+function results(){const base=scope();const ads=base.filter(l=>l.prem).slice(0,3);const L=sorted(base.filter(l=>!l.prem));const per=15,pages=Math.max(1,Math.ceil(L.length/per));UI.page=Math.min(UI.page,pages);const pg=L.slice((UI.page-1)*per,UI.page*per);UI._pg=ads.concat(pg);
+ const st=UI.state&&ST(UI.state);
  let note='';if(st&&legal(st).some(t=>!D.listings.some(l=>l.s===st.c&&l.cats.includes(t))))note+=`<div class="note">We're still verifying ${esc(st.n)} ${legal(st).filter(t=>!D.listings.some(l=>l.s===st.c&&l.cats.includes(t))).map(t=>TYPES[t]).join(' and ')} listings. Only dispensaries confirmed against an official source are shown.</div>`;if(st)note+=`<div class="note"><b>${esc(st.n)}:</b> ${legal(st).map(t=>`<span class="pill p-${t}">${TYPES[t]}</span>`).join('')} ${esc(st.note||'Recreational and medical sales are both legal.')}</div>`;
  if(UI.type==='hemp')note+=`<div class="note">Federal hemp rules change on December 11, 2026: most intoxicating hemp-THC products fall outside the legal definition of hemp. Non-intoxicating CBD remains available.</div>`;
  if(UI.amen)note+=`<div class="note">Amenities are shown for verified dispensaries only. Unverified listings appear once they claim their profile.</div>`;
