@@ -680,7 +680,7 @@ function pinIcon(L,sel){
  return L.divIcon({html:svg,className:'drmk',iconSize:[30,40],iconAnchor:[15,40],popupAnchor:[0,-38]});
 }
 function popupHtml(l){return `<a class="drpop" href="#d-${l.id}">${pimg(l,320,200)}<b>${esc(l.n)} ${l.sel?'<span class="chk">✓</span>':''}</b><div class="pa">${esc(l.a)}</div><div class="pc">${esc(l.c)}, ${esc(ST(l.s).n)}${l.z?' '+esc(l.z):''}</div><div class="pt">${l.cats.map(c=>TYPES[c]).join(' · ')}</div>${l.sel&&l.ph?`<div class="pph">${PHI}${esc(l.ph)}</div>`:''}<span class="drbtn">View dispensary →</span></a>`}
-async function drawMap(el,listings,focus){
+async function drawMap(el,listings,focus,fitPts){
  if(!el)return;
  const L=await loadLeaflet();
  const pts=(listings||[]).filter(l=>l.lt!=null&&l.ln!=null);
@@ -700,7 +700,8 @@ async function drawMap(el,listings,focus){
  });
  const grp=L.layerGroup(markers).addTo(m);
  el._lgrp=grp;
- if(pts.length===1){m.setView([pts[0].lt,pts[0].ln],13)}
+ if(fitPts&&fitPts.length){const b=L.latLngBounds(fitPts.map(p=>[p.lt,p.ln]));m.fitBounds(b,{padding:[20,20]})}
+ else if(pts.length===1){m.setView([pts[0].lt,pts[0].ln],13)}
  else{const b=L.latLngBounds(pts.map(p=>[p.lt,p.ln]));m.fitBounds(b,{padding:[28,28],maxZoom:14})}
  requestAnimationFrame(()=>m.invalidateSize());
 }
@@ -977,7 +978,7 @@ function route(){const h=(location.hash||'#home').slice(1);updateSeo(h);$('#mnav
  else if(h==='state-laws')app.innerHTML=laws();else if(h==='how-it-works')app.innerHTML=how();else if(h==='faqs')app.innerHTML=faqs();else if(h==='about')app.innerHTML=about();else if(h==='for-dispensaries')app.innerHTML=forD();else if(h.startsWith('checkout')){const q=h.split('/');app.innerHTML=checkout(q[1],q[2],q[3]);ckInit()}
  else {app.innerHTML=home();if(window.requestIdleCallback){requestIdleCallback(renderGeoRow,{timeout:1500})}else{setTimeout(renderGeoRow,800)}setTimeout(startAutoScroll,100)}
  scrollTo(0,0);bindHome()}
-function renderRes(){$('#app').innerHTML=results();requestAnimationFrame(()=>drawMap($("#mapc"),UI._pg||scope(),null));
+function renderRes(){$('#app').innerHTML=results();const fit=UI.state?D.listings.filter(l=>l.s===UI.state&&l.lt!=null&&l.ln!=null):null;requestAnimationFrame(()=>drawMap($("#mapc"),UI._pg||scope(),null,fit&&fit.length?fit:null));
  const on=(id,k)=>{const el=$('#'+id);if(el)el.onchange=()=>{UI[k]=el.value;UI.page=1;renderRes()}};
  on('fs','state');on('ft','type');const fo=$('#fo');fo.onchange=()=>{UI.sort=fo.value||'rel';renderRes()};
  [$('#freset'),$('#freset2')].forEach(b=>b&&(b.onclick=()=>{setF({});renderRes()}));const fab=$('#mapfab');fab.onclick=()=>{const on=$('#res').classList.toggle('showmap');fab.querySelector('span').textContent=on?'List':'Map';if(on){scrollTo(0,0);requestAnimationFrame(()=>drawMap($("#mapc"),UI._pg||scope(),null))}};
