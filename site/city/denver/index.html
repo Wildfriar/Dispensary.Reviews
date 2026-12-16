@@ -128,6 +128,9 @@ ul,ol{padding-left:22px;margin:0 0 14px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .stat .lbl{font:600 11px Inter;letter-spacing:.12em;color:var(--gray7);text-transform:uppercase;margin:0 0 6px}
 .stat .v{font:800 26px Inter;color:var(--teal);margin:0}
+.glance{grid-template-columns:repeat(6,1fr)}
+@media(max-width:1040px){.glance{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.glance{grid-template-columns:repeat(2,1fr)}}
 
 /* Profile cards (dispensary listings) */
 .profs{display:grid;gap:14px;margin:14px 0 0;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
@@ -434,7 +437,7 @@ Download PDF
 <section class="sec">
 <p class="kick">Denver Cannabis · At a Glance</p>
 <div style="background:linear-gradient(135deg,#eef6f7,#fff);border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin:12px 0 0">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px 24px;font-size:14px">
+<div class="glance" style="display:grid;gap:16px 24px;font-size:14px">
 <div><p style="font:700 11px Inter;letter-spacing:.1em;color:var(--teal);text-transform:uppercase;margin:0 0 4px">Licensed stores</p><p style="margin:0;font:800 22px Inter;color:var(--ink)">206 adult-use · 158 medical</p></div>
 <div><p style="font:700 11px Inter;letter-spacing:.1em;color:var(--teal);text-transform:uppercase;margin:0 0 4px">First license</p><p style="margin:0;font:800 22px Inter;color:var(--ink)">October 2009</p></div>
 <div><p style="font:700 11px Inter;letter-spacing:.1em;color:var(--teal);text-transform:uppercase;margin:0 0 4px">2025 statewide sales</p><p style="margin:0;font:800 22px Inter;color:var(--ink)">$1.32B</p></div>
