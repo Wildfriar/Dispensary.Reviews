@@ -30,6 +30,12 @@
       ]
     },
     {
+      "source": "/((?!.*\\.(?:js|css|mjs|map|txt|xml|json|woff2?|ttf|otf|eot|jpg|jpeg|png|gif|webp|avif|svg|ico|pdf)).*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
       "source": "/(.*\\.html)",
       "headers": [
         { "key": "Access-Control-Allow-Origin", "value": "same-origin" },
