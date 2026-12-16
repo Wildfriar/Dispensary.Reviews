@@ -330,7 +330,9 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 0}
  .row:not([data-ft])>*{min-width:0;scroll-snap-align:start}
  /* Featured row keeps horizontal single-row scroll, one tile per screen */
  .row[data-ft]{grid-auto-columns:100%;gap:12px;padding:0}
- .row[data-ft] .promo{position:static;box-shadow:none}
+ .row[data-ft] .promo{position:static;box-shadow:none;min-width:0;justify-content:space-between;gap:14px;padding:22px 20px}
+ .row[data-ft] .promo .ads{margin-bottom:2px}
+ .row[data-ft] .promo em{align-self:flex-start;margin-top:4px}
  .carr{display:none}
  .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dtop{flex-direction:column;align-items:flex-start}.dhero{aspect-ratio:1.6}.chatb .lb{display:none}.shead h2{font-size:22px;line-height:30px}.dtop h1{font-size:26px}.qopts{grid-template-columns:1fr}.sbar .dact span{display:none}.hero h1{font-size:38px;line-height:1.08}.hero p{font-size:15px}.row.rmarq{grid-template-rows:auto;grid-auto-columns:82%;align-items:start}.tile.rtile{aspect-ratio:1000/680}.tile.rtile .rc{padding:12px 12px}.tile.rtile h3{font-size:15px;line-height:1.1}.tile.rtile small{font-size:11px;max-width:none}.tile.rtile .arr{font-size:11px}.tile h3{font-size:14px;margin-top:8px}.tile small{font-size:11px}
 }
