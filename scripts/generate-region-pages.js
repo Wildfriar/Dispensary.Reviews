@@ -200,6 +200,10 @@ h1{font:800 clamp(34px,4.4vw,52px)/1.05 Inter;margin:0 0 14px;color:var(--ink);l
 .st .cta{position:relative;margin-top:2.6cqw;font:700 2.9cqw Inter;color:var(--ink);z-index:2}
 .st .badge{position:relative;align-self:flex-start;margin-bottom:2.2cqw;background:#fff;color:#1a1a1a;font:700 2.1cqw Inter;letter-spacing:.08em;text-transform:uppercase;padding:.55cqw 1.2cqw;border-radius:999px;z-index:3}
 .st.photo-tile .name,.st.photo-tile .sub,.st.photo-tile .cta{color:#fff}
+.st.soon{cursor:default;opacity:.72}
+.st.soon:hover{transform:none;box-shadow:0 5px 12px #172c231c}
+.st .badge-soon{background:#fff;color:#555}
+.st.soon .cta{opacity:.6}
 /* Region (no state outline) tiles on hub pages */
 .rt{position:relative;aspect-ratio:1000/520;border-radius:22px;overflow:hidden;text-decoration:none;display:block;background:var(--teal);transition:transform .15s,box-shadow .15s;container-type:inline-size}
 .rt:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.18)}
@@ -272,6 +276,23 @@ function render(outDir, D) {
   const stateName = {}; for (const s of D.states) stateName[s.c] = s.n;
   let count = 0;
 
+  // Which Annual City Guidebooks are actually PUBLISHED = the committed
+  // site/city/<slug>/ pages. Deriving availability from disk means region cards
+  // flip from "Coming Soon" to "Click to Read" automatically as new books ship,
+  // with no hand-maintained list. A few card slugs differ from the published slug.
+  const GUIDE_ALIAS = { 'ME:portland': 'portland-me', 'MO:saint-louis': 'st-louis' };
+  const publishedGuides = new Set();
+  try {
+    for (const d of fs.readdirSync(path.join(rootDir, 'site', 'city'), { withFileTypes: true })) {
+      if (d.isDirectory() && fs.existsSync(path.join(rootDir, 'site', 'city', d.name, 'index.html'))) publishedGuides.add(d.name);
+    }
+  } catch (e) { /* no committed guides on disk */ }
+  const guideTarget = (code, citySlug) => {
+    const t = GUIDE_ALIAS[`${code}:${citySlug}`] || citySlug;
+    return publishedGuides.has(t) ? t : null;
+  };
+  const GUIDE_HAVE = Object.fromEntries(Object.entries(CITIES_BY_STATE).map(([code, cs]) => [code, cs.filter(c => guideTarget(code, c))]));
+
   // Also emit per-region outline SVGs as static files so the homepage SPA
   // and anything else can <img>-reference them without inlining markup.
   const outlineDir = path.join(outDir, 'img', 'region-outlines');
@@ -282,7 +303,7 @@ function render(outDir, D) {
 
   for (const flow of ['guides','trails']) {
     const flowLabel = flow==='guides' ? 'City Guidebooks' : 'Cannabis Trails';
-    const have = flow==='guides' ? HAVE_GUIDE : HAVE_TRAIL;
+    const have = flow==='guides' ? GUIDE_HAVE : HAVE_TRAIL;
 
     // Root hub page listing all regions
     const hubTiles = Object.entries(REGIONS).map(([slug,r])=>{
@@ -344,23 +365,20 @@ function render(outDir, D) {
         const [a,b,ink] = style;
         const cityCoords = CITY_COORDS[code] || {};
         const cityTiles = cities.map(citySlug=>{
-          const has = haveList.includes(citySlug);
-          const planned = flow==='guides' && PLANNED_GUIDE.has(`${code}:${citySlug}`);
+          const target = flow==='guides' ? guideTarget(code, citySlug) : (haveList.includes(citySlug) ? citySlug : null);
           const cName = titleCase(citySlug);
           const coord = cityCoords[citySlug] || null;
           const svg = cityTileSvg(code, coord, ink);
           const outline = svg ? `<span class="outline" style="color:${ink}">${svg}</span>` : '';
-          if (has) {
-            const href = flow==='guides' ? `/city/${citySlug}/` : `/trail/${citySlug}/`;
-            return `<a class="st" href="${href}" style="--a:${a};--b:${b};--ink:${ink}"><span class="bg"></span>${outline}<span class="badge">Available</span><div class="name">${cName}</div><div class="sub">${flow==='guides'?'Annual City Guidebook':'Cannabis Trail'}</div><div class="cta">Open &rsaquo;</div></a>`;
+          const sub = flow==='guides' ? 'Annual City Guidebook' : 'Cannabis Trail';
+          if (target) {
+            // Published: a real, clickable "Click to Read" card.
+            const href = flow==='guides' ? `/city/${target}/` : `/trail/${target}/`;
+            return `<a class="st" href="${href}" style="--a:${a};--b:${b};--ink:${ink}"><span class="bg"></span>${outline}<span class="badge">Available</span><div class="name">${cName}</div><div class="sub">${sub}</div><div class="cta">Click to Read &rsaquo;</div></a>`;
           }
-          const badge = planned
-            ? `<span class="badge" style="background:#FFBE0B;color:#1a1300">Planned · 2027</span>`
-            : `<span class="badge" style="background:#fff;color:#555">Coming soon</span>`;
-          const sub = planned
-            ? `In the Annual Guide Series lineup`
-            : (flow==='guides'?'Guide in development':'Trail in development');
-          return `<a class="st" href="#" style="--a:${a};--b:${b};--ink:${ink};opacity:${planned?'.9':'.78'}"><span class="bg"></span>${outline}${badge}<div class="name">${cName}</div><div class="sub">${sub}</div><div class="cta">&nbsp;</div></a>`;
+          // Not yet published: a non-clickable "Coming Soon" card (rendered as a
+          // <div>, not a link, so there's nothing to click through to).
+          return `<div class="st soon" style="--a:${a};--b:${b};--ink:${ink}"><span class="bg"></span>${outline}<span class="badge badge-soon">Coming Soon</span><div class="name">${cName}</div><div class="sub">${sub}</div><div class="cta">Coming soon</div></div>`;
         }).join('') || `<p style="color:var(--gray7)">No cities tracked yet in ${name}. Check back soon.</p>`;
         const stateHtml = HEAD(`${name} ${flowLabel} | Dispensary.Reviews`,
           `${name} ${flowLabel.toLowerCase()} by city. ${haveList.length>0?`${haveList.length} available today.`:'More coming soon.'}`,
