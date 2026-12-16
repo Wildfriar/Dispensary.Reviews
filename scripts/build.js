@@ -315,3 +315,38 @@ let keyed = 0;
   }
 })(out);
 console.log(`Google Maps key injected into ${keyed} page${keyed === 1 ? '' : 's'}${GKEY ? '' : ' (env GOOGLE_MAPS_KEY empty — Street View disabled)'}`);
+
+// ---- Standardized horizontal spacing across every City Guide + Cannabis Trail ----
+// The 64 hand-built guide/trail pages span two layout generations: older pages run
+// plain `.sec` prose the full 1140px parent-wrap width, newer pages run `.wrap`
+// prose at 1140px too. Either way, long-form body text stretches to ~130 characters
+// per line and the left/right rhythm reads ragged next to the 860–900px bands.
+// This injects ONE rule that caps TOP-LEVEL prose (section intros, paragraphs, lists,
+// headings) to a single ~860px reading measure — the column the bands and the newer
+// pages already use — so every page has consistent left-to-right spacing. Card grids,
+// tables, charts, stat panels and the Leaflet maps are divs/tables nested deeper (or
+// not matched), so they keep the full container width untouched. Appended at build
+// time (source bytes, Denver-parity checks and section counts are unaffected) and
+// scoped to /city/** and /trail/**. Fully reversible — delete this block.
+const LAYOUT_STD = '<style id="dr-layout-std">' +
+  '.sec>p,.sec>ul,.sec>ol,.sec>h2,.sec>h3,.sec>h4,.sec>.lede,.sec>.kick,.sec>blockquote,' +
+  'section>.wrap>p,section>.wrap>ul,section>.wrap>ol,section>.wrap>h2,section>.wrap>h3,' +
+  'section>.wrap>h4,section>.wrap>.lede,section>.wrap>.kick,section>.wrap>blockquote,' +
+  'section>.narrow>p,section>.narrow>ul,section>.narrow>ol{max-width:860px}' +
+  '</style>';
+let spaced = 0;
+(function standardize(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) standardize(p);
+    else if (e.name.endsWith('.html')) {
+      const rel = path.relative(out, p).split(path.sep).join('/');
+      if (!/^(city|trail)\//.test(rel)) continue;
+      const html = fs.readFileSync(p, 'utf8');
+      if (html.includes('id="dr-layout-std"') || !html.includes('</head>')) continue;
+      fs.writeFileSync(p, html.replace('</head>', LAYOUT_STD + '</head>'));
+      spaced++;
+    }
+  }
+})(out);
+console.log(`Layout standardization: capped prose measure on ${spaced} guide/trail page${spaced === 1 ? '' : 's'}`);
