@@ -669,7 +669,8 @@ function home(){const sel=D.listings.filter(l=>l.prem);const _cs=(()=>{try{retur
   {s:'california-coast',t:'California Coast',d:'LA, San Francisco, San Diego'},
   {s:'alaska-hawaii',t:'Alaska & Hawaiʻi',d:'Anchorage, Honolulu'},
 ];const colors=['teal','gold','navy','ink'];
-const rimg=s=>'/img/regions/'+s+(s==='southeast'?'.webp':'.jpg');
+const RIMG={'new-england':'v1797424359/New_England.jpg','mid-atlantic':'v1797424361/Mid_Atlanic.jpg','southeast':'v1797424361/South_East.webp','florida-gulf-coast':'v1797424358/Florida_Gulf_Coast.jpg','midwest-great-lakes':'v1797424361/Midwest_Great_Lakes.jpg','great-plains':'v1797424358/Great_Plains.jpg','southwest':'v1797424358/Southwest.jpg','rocky-mountains':'v1797424358/Rocky_Mountains.avif','pacific-northwest':'v1797424359/Pacific_Northwest.jxl','california-coast':'v1797424366/California_Coast.jpg','alaska-hawaii':'v1797369409/WhatsApp_Image_2026-12-16_at_2.14.12_AM.jpg'};
+const rimg=s=>RIMG[s]?'https://res.cloudinary.com/ubydg0t9/image/upload/f_auto,q_auto,w_1000/'+RIMG[s]:'/img/regions/'+s+'.jpg';
 const tileHtml=(href,r,fallback)=>`<a class="tile sq rtile photo ${fallback}" style="background-image:url(${rimg(r.s)})" href="${href}"><span class="shade"></span><span class="rc"><div><h3>${r.t}</h3><small>${r.d}</small></div><span class="arr">Explore &rsaquo;</span></span></a>`;
 return rowSec('Explore Our City Guidebooks',
   R.map((r,i)=>tileHtml(`/guides/${r.s}/`,r,colors[i%4])).join(''),

@@ -233,7 +233,21 @@ h1{font:800 clamp(34px,4.4vw,52px)/1.05 Inter;margin:0 0 14px;color:var(--ink);l
 
 const FOOT = `<footer class="foot"><p><a href="/">Dispensary.Reviews</a> &bull; <a href="/legal/terms/">Terms</a> &bull; <a href="/legal/privacy/">Privacy</a></p><p>&copy; 2027 Mystic Ventures, LLC &bull; Adult readers 21+</p></footer></body></html>`;
 
+// Region hero photos live on the site's Cloudinary account. f_auto,q_auto lets
+// Cloudinary transcode odd source formats (.jxl, .avif) to whatever the browser
+// supports and compress them; w_1000 is plenty for a retina card. Falls back to
+// a local /img/regions/<slug> file if a slug isn't mapped.
+const REGION_CLOUD = {
+  'new-england':'v1797424359/New_England.jpg','mid-atlantic':'v1797424361/Mid_Atlanic.jpg',
+  'southeast':'v1797424361/South_East.webp','florida-gulf-coast':'v1797424358/Florida_Gulf_Coast.jpg',
+  'midwest-great-lakes':'v1797424361/Midwest_Great_Lakes.jpg','great-plains':'v1797424358/Great_Plains.jpg',
+  'southwest':'v1797424358/Southwest.jpg','rocky-mountains':'v1797424358/Rocky_Mountains.avif',
+  'pacific-northwest':'v1797424359/Pacific_Northwest.jxl','california-coast':'v1797424366/California_Coast.jpg',
+  'alaska-hawaii':'v1797369409/WhatsApp_Image_2026-12-16_at_2.14.12_AM.jpg'
+};
+const REGION_CLOUD_BASE = 'https://res.cloudinary.com/ubydg0t9/image/upload/f_auto,q_auto,w_1000/';
 function regionImg(rootDir, slug){
+  if (REGION_CLOUD[slug]) return REGION_CLOUD_BASE + REGION_CLOUD[slug];
   for (const ext of ['webp','jpg','png']) {
     if (fs.existsSync(path.join(rootDir,'site','img','regions',`${slug}.${ext}`))) return `/img/regions/${slug}.${ext}`;
   }
