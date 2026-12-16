@@ -276,22 +276,32 @@ function render(outDir, D) {
   const stateName = {}; for (const s of D.states) stateName[s.c] = s.n;
   let count = 0;
 
-  // Which Annual City Guidebooks are actually PUBLISHED = the committed
-  // site/city/<slug>/ pages. Deriving availability from disk means region cards
-  // flip from "Coming Soon" to "Click to Read" automatically as new books ship,
-  // with no hand-maintained list. A few card slugs differ from the published slug.
-  const GUIDE_ALIAS = { 'ME:portland': 'portland-me', 'MO:saint-louis': 'st-louis' };
-  const publishedGuides = new Set();
-  try {
-    for (const d of fs.readdirSync(path.join(rootDir, 'site', 'city'), { withFileTypes: true })) {
-      if (d.isDirectory() && fs.existsSync(path.join(rootDir, 'site', 'city', d.name, 'index.html'))) publishedGuides.add(d.name);
-    }
-  } catch (e) { /* no committed guides on disk */ }
-  const guideTarget = (code, citySlug) => {
-    const t = GUIDE_ALIAS[`${code}:${citySlug}`] || citySlug;
-    return publishedGuides.has(t) ? t : null;
+  // Which pages are actually PUBLISHED = the committed site/city/<slug>/ (guides)
+  // and site/trail/<slug>/ (trails) pages. Deriving availability from disk means
+  // region cards flip from "Coming Soon" to "Click to Read" automatically as new
+  // guides/trails ship, with no hand-maintained list. A few card slugs differ
+  // from the published slug.
+  const CITY_ALIAS = { 'ME:portland': 'portland-me', 'MO:saint-louis': 'st-louis' };
+  const readPublished = (dir) => {
+    const set = new Set();
+    try {
+      for (const d of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (d.isDirectory() && fs.existsSync(path.join(dir, d.name, 'index.html'))) set.add(d.name);
+      }
+    } catch (e) { /* nothing committed on disk */ }
+    return set;
   };
-  const GUIDE_HAVE = Object.fromEntries(Object.entries(CITIES_BY_STATE).map(([code, cs]) => [code, cs.filter(c => guideTarget(code, c))]));
+  const published = {
+    guides: readPublished(path.join(rootDir, 'site', 'city')),
+    trails: readPublished(path.join(rootDir, 'site', 'trail')),
+  };
+  // Returns the published slug to link to, or null if not published yet.
+  const cityTarget = (flow, code, citySlug) => {
+    const t = CITY_ALIAS[`${code}:${citySlug}`] || citySlug;
+    return published[flow].has(t) ? t : null;
+  };
+  const haveFor = (flow) => Object.fromEntries(Object.entries(CITIES_BY_STATE).map(([code, cs]) => [code, cs.filter(c => cityTarget(flow, code, c))]));
+  const HAVE_BY_FLOW = { guides: haveFor('guides'), trails: haveFor('trails') };
 
   // Also emit per-region outline SVGs as static files so the homepage SPA
   // and anything else can <img>-reference them without inlining markup.
@@ -303,7 +313,7 @@ function render(outDir, D) {
 
   for (const flow of ['guides','trails']) {
     const flowLabel = flow==='guides' ? 'City Guidebooks' : 'Cannabis Trails';
-    const have = flow==='guides' ? GUIDE_HAVE : HAVE_TRAIL;
+    const have = HAVE_BY_FLOW[flow];
 
     // Root hub page listing all regions
     const hubTiles = Object.entries(REGIONS).map(([slug,r])=>{
@@ -365,7 +375,7 @@ function render(outDir, D) {
         const [a,b,ink] = style;
         const cityCoords = CITY_COORDS[code] || {};
         const cityTiles = cities.map(citySlug=>{
-          const target = flow==='guides' ? guideTarget(code, citySlug) : (haveList.includes(citySlug) ? citySlug : null);
+          const target = cityTarget(flow, code, citySlug);
           const cName = titleCase(citySlug);
           const coord = cityCoords[citySlug] || null;
           const svg = cityTileSvg(code, coord, ink);
