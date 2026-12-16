@@ -213,6 +213,8 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 0}
 .drpop .pt{padding-bottom:10px;color:#026873;font-weight:600}
 .drpop .pph{padding:6px 12px 10px;color:#026873;font-weight:600;border-top:1px solid #eee;margin-top:6px}
 .drpop .drbtn{display:inline-block;margin:4px 12px 12px;padding:8px 14px;background:#026873;color:#fff;border-radius:8px;font:600 12px var(--inter)}
+.drpopw.drpop-below .leaflet-popup-tip-container{display:none}
+.drpopw.drpop-below .leaflet-popup-content-wrapper{box-shadow:0 10px 28px rgba(0,0,0,.22)}
 .mz{position:absolute;right:14px;bottom:20px;display:flex;flex-direction:column;background:#fff;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .mz button{width:40px;height:40px;font-size:22px;color:#666}
 .mz button+button{border-top:1px solid #e5e5e5}
@@ -710,6 +712,21 @@ function pinIcon(L,l){
  return L.divIcon({html:svg,className:'drmk',iconSize:[30,40],iconAnchor:[15,40],popupAnchor:[0,-38]});
 }
 function popupHtml(l){return `<a class="drpop" href="#d-${l.id}">${pimg(l,320,200)}<b>${esc(l.n)} ${l.sel?'<span class="chk">✓</span>':''}</b><div class="pa">${esc(l.a)}</div><div class="pc">${esc(l.c)}, ${esc(ST(l.s).n)}${l.z?' '+esc(l.z):''}</div><div class="pt">${l.cats.map(c=>TYPES[c]).join(' · ')}</div>${l.sel&&l.ph?`<div class="pph">${PHI}${esc(l.ph)}</div>`:''}<span class="drbtn">View dispensary →</span></a>`}
+// Reposition a hover popup so it never clips: if there isn't room above the
+// pin, flip the card to open BELOW it; autoPan (below) nudges the map on the
+// rare case it would still run off a left/right/bottom edge.
+function placePopup(m,mk,pop){
+ const el=pop.getElement();if(!el)return;
+ const h=el.offsetHeight||0;
+ const pt=m.latLngToContainerPoint(mk.getLatLng());
+ const below=(pt.y-h-50)<0;
+ const wasBelow=el.classList.contains('drpop-below');
+ el.classList.toggle('drpop-below',below);
+ const off=below?[0,h+54]:[0,7];
+ const cur=pop.options.offset||[0,7];
+ const ax=Array.isArray(cur)?cur[0]:cur.x,ay=Array.isArray(cur)?cur[1]:cur.y;
+ if(below!==wasBelow||ax!==off[0]||ay!==off[1]){pop.options.offset=off;pop.update();}
+}
 async function drawMap(el,listings,focus,fitPts){
  if(!el)return;
  const L=await loadLeaflet();
@@ -723,7 +740,8 @@ async function drawMap(el,listings,focus,fitPts){
  const rank=x=>x.prem?2:x.sel?1:0;const sorted=[...pts].sort((a,b)=>rank(a)-rank(b));
  const markers=sorted.map(l=>{
   const mk=L.marker([l.lt,l.ln],{icon:pinIcon(L,l),riseOnHover:true,title:l.n});
-  mk.bindPopup(()=>popupHtml(l),{maxWidth:280,className:'drpopw',autoPan:false});
+  mk.bindPopup(()=>popupHtml(l),{maxWidth:280,className:'drpopw',autoPan:true,autoPanPadding:L.point(24,24)});
+  mk.on('popupopen',e=>placePopup(m,mk,e.popup));
   mk.on('mouseover',()=>mk.openPopup());
   mk.on('click',()=>mk.openPopup());
   return mk;

@@ -269,6 +269,30 @@ let files = 0, bytes = 0;
 console.log(`Built dist/ — ${files} files, ${(bytes / 1048576).toFixed(1)} MB`);
 console.log(`SEO: robots.txt, sitemap.xml (${urls.length} urls), llms.txt, llms-full.txt`);
 
+// ---- Cache-busting ----
+// data.js / payment-config.js / spa-auth.js etc. are served with a one-year
+// `immutable` Cache-Control (see vercel.json), so without this a browser keeps
+// the old copy forever after a deploy. Stamp every first-party .js/.css
+// reference in the built HTML with ?v=<build id>; a new deploy = a new URL =
+// an automatic cache miss, no manual history-clearing. Absolute URLs (CDN,
+// unpkg) are skipped because the pattern forbids ':'. Refs that already carry a
+// query (?, #) are left alone.
+const BUILD_ID = (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 8) || Date.now().toString(36);
+let versioned = 0;
+(function bust(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) bust(p);
+    else if (e.name.endsWith('.html')) {
+      const html = fs.readFileSync(p, 'utf8');
+      const next = html.replace(/\b(src|href)="(\/?[^":?#]+\.(?:js|css|mjs))"/g,
+        (m, attr, ref) => `${attr}="${ref}?v=${BUILD_ID}"`);
+      if (next !== html) { fs.writeFileSync(p, next); versioned++; }
+    }
+  }
+})(out);
+console.log(`Cache-bust: stamped asset refs in ${versioned} HTML file${versioned === 1 ? '' : 's'} (build ${BUILD_ID})`);
+
 // Inject the Google Maps key from env into every HTML page that opts in with
 // the <!--GMAPS_KEY--> placeholder, exposing it as window.GMAPS_KEY. Runs
 // LAST so prerendered + generated pages all get it. If the env var is unset
