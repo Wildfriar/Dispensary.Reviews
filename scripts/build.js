@@ -332,7 +332,12 @@ const LAYOUT_STD = '<style id="dr-layout-std">' +
   '.sec>p,.sec>ul,.sec>ol,.sec>h2,.sec>h3,.sec>h4,.sec>.lede,.sec>.kick,.sec>blockquote,' +
   'section>.wrap>p,section>.wrap>ul,section>.wrap>ol,section>.wrap>h2,section>.wrap>h3,' +
   'section>.wrap>h4,section>.wrap>.lede,section>.wrap>.kick,section>.wrap>blockquote,' +
-  'section>.narrow>p,section>.narrow>ul,section>.narrow>ol{max-width:860px}' +
+  'section>.narrow>p,section>.narrow>ul,section>.narrow>ol{max-width:860px;margin-inline:auto}' +
+  // Equal-height cards: make grid children share the tallest card height so rows
+  // align at the bottom (grid stretch is the default, declared here for safety and
+  // to cover any flex context across the two layout generations).
+  '.timeline,.cards,.profs{align-items:stretch}' +
+  '.timeline>.tev,.cards>.card,.profs>.prof{height:100%}' +
   '</style>';
 let spaced = 0;
 (function standardize(dir) {
