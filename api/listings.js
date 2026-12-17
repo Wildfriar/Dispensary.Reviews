@@ -16,6 +16,8 @@ const { db } = require('./_db.js');
 function toInt(v, d) { const n = parseInt(v, 10); return Number.isFinite(n) ? n : d; }
 
 module.exports = async (req, res) => {
+  // /api/leads is rewritten here (vercel.json) to stay under the Hobby 12-function cap.
+  if (new URL(req.url, 'http://x').searchParams.get('op') === 'leads') return require('./_leads.js')(req, res);
   if (req.method !== 'GET') { res.statusCode = 405; return res.end(); }
   const url = new URL(req.url, 'http://x');
   const p = url.searchParams;
