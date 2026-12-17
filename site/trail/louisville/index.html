@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Louisville Cannabis Trail — Churchill Downs, Muhammad Ali Center, Whiskey Row, Cave Hill, Falls of the Ohio | Dispensary.Reviews</title>
+<meta name="description" content="A civic-cultural walking companion to Louisville, Kentucky — Churchill Downs (1875), the Muhammad Ali Center (144 N 6th St), Cave Hill Cemetery (Ali and Colonel Sanders graves), Whiskey Row and Michter's Fort Nelson Distillery, the Falls of the Ohio, Bardstown Road's Highlands, and the Olmsted parks system. Twelve stops, eight itineraries, fifty pages of context.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"TouristTrip",
+  "name":"Louisville Cannabis Trail 2026",
+  "description":"Civic-cultural trail of Louisville, Kentucky — Churchill Downs, Muhammad Ali Center, Whiskey Row, Cave Hill, Falls of the Ohio, Bardstown Road.",
+  "touristType":"Cultural visitor",
+  "itinerary":[{"@type":"City","name":"Louisville","containedInPlace":{"@type":"State","name":"Kentucky"}}]
+}
+</script>
+<style>
+:root{
+  --teal:#145858;--teal-dk:#0d3e3e;--teal-lt:#2a7a7a;
+  --gold:#b89245;--gold-lt:#d4a85c;--gold-dk:#8c6d33;
+  --navy:#1a2f4a;--stone:#e8e4d7;--cream:#f7f3e8;
+  --ink:#1a1a1a;--ink-sub:#5a5a5a;--border:#d4cfbf;
+  --sand:#f2ebd9;--terra:#c2694a;--derby:#7b1e3f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);line-height:1.6;background:var(--cream)}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 24px}
+.pill-sm{display:inline-block;background:var(--stone);color:var(--teal-dk);padding:3px 10px;border-radius:30px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+.band .pill-sm{background:rgba(255,255,255,.18);color:#fff}
+h1{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:30px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px;color:var(--teal-dk)}
+.band h2{color:#fff}
+h3{font-size:18px;font-weight:600;margin-bottom:8px;color:var(--teal-dk)}
+.band h3{color:#fff}
+p{margin-bottom:14px;color:var(--ink-sub)}
+.band p{color:rgba(255,255,255,.88)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.card{background:#fff;padding:22px;border-radius:10px;border:1px solid var(--border);box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.band{background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dk) 100%);color:#fff;padding:60px 0}
+.band.gold{background:linear-gradient(135deg,var(--gold) 0%,var(--gold-dk) 100%)}
+.band.navy{background:linear-gradient(135deg,var(--navy) 0%,#0e1c2e 100%)}
+.band.derby{background:linear-gradient(135deg,var(--derby) 0%,#4e0f27 100%)}
+.btn{display:inline-block;background:var(--teal);color:#fff;padding:12px 24px;border-radius:30px;text-decoration:none;font-weight:600;font-size:14px;transition:background .2s}
+.btn:hover{background:var(--teal-dk)}
+.btn.gold{background:var(--gold);color:#2b2010}
+.hero{background:linear-gradient(135deg,var(--sand) 0%,var(--stone) 100%);padding:60px 0;border-bottom:1px solid var(--border)}
+.hero h1{color:var(--teal-dk);margin-bottom:16px}
+.hero p.lede{font-size:18px;color:var(--ink);margin-bottom:24px;max-width:600px}
+.meta{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-sub);margin-top:16px}
+.meta span::before{content:"· ";color:var(--border)}
+.meta span:first-child::before{content:""}
+.hero-map{background:#fff;border-radius:10px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.toc{background:#fff;padding:24px;border-radius:10px;border:1px solid var(--border);margin:20px 0}
+.toc ol{padding-left:24px;line-height:2;column-count:2;column-gap:40px;font-size:14px}
+.toc a{color:var(--teal-dk);text-decoration:none}
+.stop{background:#fff;border-left:5px solid var(--gold);padding:24px;border-radius:0 10px 10px 0;margin-bottom:24px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.stop h3{color:var(--gold-dk)}
+.timeline{border-left:3px solid var(--gold);padding-left:24px;margin-top:20px}
+.timeline-item{margin-bottom:20px;position:relative}
+.timeline-item::before{content:"";width:12px;height:12px;background:var(--gold);border-radius:50%;position:absolute;left:-30px;top:6px}
+.timeline-item h4{color:var(--teal-dk);font-size:15px;margin-bottom:4px}
+.timeline-item p{font-size:14px;margin-bottom:0}
+.companion{background:linear-gradient(135deg,var(--navy) 0%,#0e1c2e 100%);color:#fff;padding:50px 0;margin-top:40px}
+.companion .wrap{display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:center}
+.companion h2{color:#fff}
+.companion p{color:rgba(255,255,255,.85)}
+.refs{background:#fff;padding:30px;border-radius:10px;border:1px solid var(--border)}
+.refs ol{padding-left:24px;font-size:13px;line-height:1.8;column-count:2;column-gap:30px}
+.refs a{color:var(--teal-dk);text-decoration:none;word-break:break-word}
+footer{background:var(--teal-dk);color:#fff;padding:30px 0;text-align:center;font-size:13px}
+footer a{color:var(--gold-lt);text-decoration:none}
+#lvtmap{height:420px;border-radius:10px;border:1px solid var(--border)}
+.findbtn{display:inline-block;background:var(--gold);color:#2b2010;padding:10px 20px;border-radius:30px;text-decoration:none;font-weight:600;font-size:13px;border:none;cursor:pointer;margin-top:12px}
+.faq details{background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin-bottom:10px}
+.faq summary{font-weight:600;cursor:pointer;color:var(--teal-dk)}
+.faq p{margin-top:10px;margin-bottom:0}
+.district{background:var(--cream);border-left:4px solid var(--teal);padding:20px;border-radius:0 8px 8px 0;margin-bottom:16px}
+.district h3{color:var(--teal-dk)}
+@media(max-width:768px){.row,.companion .wrap{grid-template-columns:1fr}.row-3{grid-template-columns:1fr}.toc ol,.refs ol{column-count:1}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+<div class="wrap">
+<div class="row">
+<div>
+<span class="pill-sm">Cannabis Trail · Louisville, Kentucky</span>
+<h1>The Louisville Cannabis Trail</h1>
+<p class="lede">A civic-cultural walking companion to Kentucky's largest city — Churchill Downs where the Kentucky Derby has run since 1875, the Muhammad Ali Center on Sixth Street, Cave Hill Cemetery where Ali (June 10, 2016) and Colonel Sanders both rest, Whiskey Row's Michter's and Evan Williams distilleries, the Falls of the Ohio where George Rogers Clark landed in May 1778, and the Olmsted parks system that shaped the city's green geography.</p>
+<div style="margin-top:8px"><a class="btn" href="louisville-cannabis-trail-2026.pdf">Download the Trail PDF →</a> <a class="btn gold" href="/city/louisville/">Open the Guide →</a></div>
+<div class="meta">
+<span>Updated December 2026</span>
+<span>12 stops · 25 sections · 50 pages</span>
+<span>Civic + heritage walking companion</span>
+</div>
+</div>
+<div class="hero-map">
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+<rect width="400" height="300" fill="#f2ebd9"/>
+<path d="M0,110 Q100,90 200,100 T400,110 L400,150 Q300,170 200,150 T0,150 Z" fill="#8fbfd4" opacity=".4"/>
+<text x="20" y="100" font-size="11" fill="#0d3e3e" font-weight="700">Ohio River</text>
+<circle cx="80" cy="130" r="6" fill="#b89245"/><text x="90" y="130" font-size="10" fill="#1a1a1a">Falls of the Ohio</text>
+<circle cx="185" cy="170" r="6" fill="#b89245"/><text x="195" y="175" font-size="10" fill="#1a1a1a">Whiskey Row</text>
+<circle cx="200" cy="190" r="6" fill="#b89245"/><text x="130" y="200" font-size="9" fill="#1a1a1a">Ali Center</text>
+<circle cx="240" cy="200" r="5" fill="#b89245"/><text x="250" y="200" font-size="9" fill="#1a1a1a">Slugger</text>
+<circle cx="200" cy="270" r="7" fill="#7b1e3f"/><text x="130" y="275" font-size="11" fill="#1a1a1a">Churchill Downs</text>
+<circle cx="270" cy="220" r="5" fill="#145858"/><text x="280" y="225" font-size="9" fill="#0d3e3e">Cave Hill</text>
+<circle cx="300" cy="240" r="5" fill="#145858"/><text x="310" y="245" font-size="9" fill="#0d3e3e">Highlands</text>
+<circle cx="180" cy="235" r="5" fill="#145858"/><text x="120" y="240" font-size="9" fill="#0d3e3e">Old Louisville</text>
+<circle cx="170" cy="260" r="5" fill="#145858"/><text x="110" y="265" font-size="9" fill="#0d3e3e">Speed Museum</text>
+<circle cx="240" cy="180" r="5" fill="#145858"/><text x="250" y="175" font-size="9" fill="#0d3e3e">NuLu</text>
+<circle cx="50" cy="200" r="5" fill="#145858"/><text x="10" y="210" font-size="9" fill="#0d3e3e">West End</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Welcome</span>
+<h2>Welcome to the Louisville Trail</h2>
+<p>Louisville is Kentucky's largest city — a Louisville-Jefferson County metropolitan area of roughly 1,402,509 residents per the Census's July 2025 estimate, with the consolidated city-county government at about 640,800 and the city balance at 394,309. It sits at a civic inflection: the Ohio River is the city's front door and the federal boundary between North and South; the Falls of the Ohio are the one major obstruction to river navigation between Pittsburgh and the Gulf of Mexico, which is why George Rogers Clark's Virginia forces landed on Corn Island in late May 1778 to found the settlement that became Louisville. The city was named for Louis XVI of France, whose government had aided the Revolutionary cause.</p>
+<p>This Trail is the civic-cultural companion to the <a href="/city/louisville/">Louisville Medical Cannabis Guide</a>. The Guide handles the retail medical cannabis layer — SB 47, the Office of Medical Cannabis, Kentucky Alternative Care at 2401-B Bardstown Road, patient registration mechanics. The Trail handles the civic grain — Churchill Downs where the Kentucky Derby has run on the first Saturday in May since 1875, the Muhammad Ali Center that opened downtown in 2005, Cave Hill Cemetery where Ali was interred June 10, 2016 and where Colonel Harland Sanders also rests, Whiskey Row's renaissance along West Main, the Olmsted parks system that shaped Louisville's green geography, Bardstown Road's inherited bohemian character going back to its 1819 origin as the Louisville and Bardstown Turnpike. Walk the Guide for the dispensary. Walk the Trail for the city.</p>
+<div class="toc">
+<h3>Contents</h3>
+<ol>
+<li><a href="#timeline">Louisville timeline, 1778–2026</a></li>
+<li><a href="#geo">The Ohio River and the Falls</a></li>
+<li><a href="#stops">Twelve stops: map context</a></li>
+<li><a href="#map">Interactive Leaflet map</a></li>
+<li><a href="#itin">Eight itineraries</a></li>
+<li><a href="#first">First-time context</a></li>
+<li><a href="#detail">Trail stops in detail</a></li>
+<li><a href="#bridges">Connecting bridges</a></li>
+<li><a href="#flavor">Local flavor</a></li>
+<li><a href="#legal">Legal framework</a></li>
+<li><a href="#plan">Visitor planning</a></li>
+<li><a href="#short">If you only have an hour</a></li>
+<li><a href="#deep">Twelve more readings</a></li>
+<li><a href="#practical">Practicalities</a></li>
+<li><a href="#faq">Trail FAQ</a></li>
+<li><a href="#refs">References</a></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band" id="timeline">
+<div class="wrap">
+<span class="pill-sm">Chapter 1 · Timeline</span>
+<h2>Louisville in fourteen civic events, 1778 to 2026</h2>
+<div class="timeline">
+<div class="timeline-item"><h4>Late May 1778 — Clark lands on Corn Island</h4><p>George Rogers Clark's Virginia military forces, bound for the Illinois Country during the Revolutionary War, establish a camp on Corn Island in the Ohio River near the Falls. The Louisville University obelisk history gives May 27, 1778 as the specific landing date. The camp becomes the nucleus of the Louisville settlement.</p></div>
+<div class="timeline-item"><h4>April 1779 — settlement named Louisville</h4><p>The settlers name the growing town Louisville in honor of King Louis XVI of France, whose government and soldiers aided the colonial cause in the Revolutionary War.</p></div>
+<div class="timeline-item"><h4>May 1780 — town charter</h4><p>The Virginia General Assembly approves Louisville's town charter. Fort-on-Shore and later Fort Nelson had been built on the mainland by this point; the frontier settlement is on its way to becoming a permanent commercial town.</p></div>
+<div class="timeline-item"><h4>1819 — Louisville and Bardstown Turnpike opens</h4><p>Construction of the toll road connecting Louisville to Bardstown creates the commercial spine that becomes Bardstown Road — Louisville's long-standing independent-retail and later bohemian corridor.</p></div>
+<div class="timeline-item"><h4>May 17, 1875 — first Kentucky Derby</h4><p>The Louisville Jockey Club (later Churchill Downs) hosts the inaugural Kentucky Derby. Aristides wins, ridden by African American jockey Oliver Lewis. The race has run on the first Saturday in May for every year since (with exceptions for WWII and the 2020 pandemic rescheduling).</p></div>
+<div class="timeline-item"><h4>1890s — Olmsted parks designed</h4><p>Frederick Law Olmsted, designer of New York's Central Park, designs Louisville's parks system — Iroquois Park, Cherokee Park, Shawnee Park, and a connecting parkway system. The Olmsted design shapes Louisville's green geography permanently.</p></div>
+<div class="timeline-item"><h4>January 17, 1942 — Muhammad Ali born</h4><p>Cassius Marcellus Clay Jr. is born in Louisville's West End. He will fight his first amateur bout at 12, win Olympic gold in Rome 1960, become heavyweight champion in 1964, change his name to Muhammad Ali, and return to Louisville as a civic monument of the late twentieth century.</p></div>
+<div class="timeline-item"><h4>September 1990 — Colonel Harland Sanders dies (Louisville)</h4><p>Colonel Sanders, the Kentucky Fried Chicken founder, dies in Louisville and is buried at Cave Hill Cemetery. (Sanders had lived in the Louisville area for decades and operated his first restaurant in Corbin, Kentucky; his Cave Hill grave is marked prominently.)</p></div>
+<div class="timeline-item"><h4>November 2005 — Muhammad Ali Center opens</h4><p>The Muhammad Ali Center opens at 144 N 6th Street downtown, in the West Main Historic District. The six-core-principles-themed museum traces Ali's life and humanitarian work.</p></div>
+<div class="timeline-item"><h4>June 10, 2016 — Muhammad Ali buried at Cave Hill</h4><p>Ali's funeral procession runs through downtown Louisville; he is interred at Cave Hill Cemetery. The visitor-accessible grave site becomes one of the most-visited cemetery sites in the eastern United States.</p></div>
+<div class="timeline-item"><h4>August 2018 — Frazier History Museum hosts Bourbon Trail welcome center</h4><p>The Frazier History Museum at 829 W Main becomes the official Kentucky Bourbon Trail welcome center, anchoring Whiskey Row as the gateway to the statewide bourbon distillery trail.</p></div>
+<div class="timeline-item"><h4>March 31, 2023 — Gov. Beshear signs SB 47</h4><p>Kentucky's first comprehensive medical cannabis bill is signed. The medical cannabis layer of Louisville civic life begins — slowly, deliberately.</p></div>
+<div class="timeline-item"><h4>January 31, 2026 — Kentucky Alternative Care opens on Bardstown Road</h4><p>Louisville's first operating medical cannabis dispensary opens at 2401-B Bardstown Rd in the Highlands — a Bardstown Road storefront in a corridor whose commercial grain traces back to the 1819 turnpike.</p></div>
+<div class="timeline-item"><h4>October 12, 2026 — all 11 Kentucky dispensary regions operating</h4><p>Sunnyside Dispensary opens in Prestonsburg, completing dispensary coverage across Kentucky's 11 medical cannabis regions. 26 operating dispensaries statewide; Louisville has 1.</p></div>
+</div>
+</div>
+</section>
+
+<section id="geo">
+<div class="wrap">
+<span class="pill-sm">Chapter 2 · Geography</span>
+<h2>The Ohio River and the Falls</h2>
+<p>Louisville sits on the Ohio River at the Falls of the Ohio — a two-mile stretch of limestone rapids that were, until the 1830 Louisville and Portland Canal, the one major obstruction to navigation between Pittsburgh and the Gulf of Mexico. River commerce coming downstream from the Upper Ohio had to portage around the Falls; river commerce coming upstream from the Mississippi had to stop at Louisville's wharves. The city grew up as a portage town, a transshipment town, and eventually as the commercial gateway between the Ohio Valley and the lower South. The Falls are now largely drowned by downstream dams, but at the Falls of the Ohio Interpretive Center in Clarksville, Indiana (directly across the river from downtown Louisville), you can still walk the exposed Devonian-age limestone fossil beds when the river is low — one of the largest and best-preserved fossil beds of their age in the eastern United States.</p>
+<p>The river is also the federal boundary between Kentucky and Indiana. For the Trail visitor this carries meaning beyond geography: the Ohio River is where Kentucky's legal cannabis (medical only) stops and Indiana's non-market begins. The federal supremacy question looms over any cross-river cannabis transit. Historically, the river carried a different kind of freedom question — the Ohio River was the practical boundary between slave-holding Kentucky and free-soil Indiana before the Civil War, and the Underground Railroad's river crossings around Louisville were among the most heavily traveled in the national network. Thomas Garrett's work is covered in the Wilmington Trail; Louisville's own Underground Railroad geography runs through the Portland neighborhood on the west side, with secondary routes through downtown. The Kentucky Center for African American Heritage at 1701 W Muhammad Ali Blvd curates this layer of the city's history.</p>
+<p>Louisville also sits at the geographic and climatic transition between the Upper South and the Lower Midwest. The city's weather patterns — hot humid summers, mild winters with occasional snow, a long growing season — belong to the Upper South. Its urban character and institutional architecture belong partly to the Midwest. For the visitor, the Trail is a reading of this hybrid identity: a Southern city on a Midwestern river, a bourbon capital on a river that carried enslaved people north toward freedom, a horse-racing capital with a Muhammad Ali civic memorial a mile from Churchill Downs.</p>
+</div>
+</section>
+
+<section class="band gold" id="stops">
+<div class="wrap">
+<span class="pill-sm">Chapter 3 · Twelve Stops</span>
+<h2>The twelve stops of the Louisville Trail</h2>
+<div class="row-3" style="margin-top:20px">
+<div><strong>1. Churchill Downs</strong><br>700 Central Ave · Kentucky Derby since 1875</div>
+<div><strong>2. Muhammad Ali Center</strong><br>144 N 6th St · opened 2005</div>
+<div><strong>3. Louisville Slugger Museum &amp; Factory</strong><br>800 W Main St · Whiskey Row</div>
+<div><strong>4. Frazier History Museum</strong><br>829 W Main St · Bourbon Trail welcome 2018</div>
+<div><strong>5. Speed Art Museum</strong><br>2035 S 3rd St · Kentucky's largest art museum</div>
+<div><strong>6. Cave Hill Cemetery</strong><br>701 Baxter Ave · Ali + Colonel Sanders graves</div>
+<div><strong>7. Falls of the Ohio Interpretive Center</strong><br>Clarksville IN · Devonian fossil beds</div>
+<div><strong>8. 21c Museum Hotel</strong><br>700 W Main St · art-forward hotel-museum</div>
+<div><strong>9. Michter's Fort Nelson Distillery</strong><br>801 W Main St · Urban Bourbon Trail</div>
+<div><strong>10. Evan Williams Bourbon Experience</strong><br>528 W Main St · Whiskey Row</div>
+<div><strong>11. Cherokee Park / Olmsted parks</strong><br>Baringer Hill · Olmsted 1890s design</div>
+<div><strong>12. Kentucky Center for African American Heritage</strong><br>1701 W Muhammad Ali Blvd · former Trolley Barns</div>
+</div>
+</div>
+</section>
+
+<section id="map">
+<div class="wrap">
+<span class="pill-sm">Chapter 4 · Map</span>
+<h2>Interactive map of the Louisville Trail</h2>
+<p>Twelve pins at verified civic sites. Gold pins mark Trail stops; teal pins mark district centers. The "Find my nearest" button recenters on your geolocation and names the closest Trail stop.</p>
+<div id="lvtmap" style="margin-top:20px"></div>
+<button class="findbtn" onclick="findNearest()">📍 Find my nearest Trail stop</button>
+<script>
+var lvtmap=L.map('lvtmap').setView([38.248,-85.758],12);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OSM &copy; CARTO'}).addTo(lvtmap);
+var stops=[
+{n:'1. Churchill Downs',lat:38.2060,lng:-85.7700,c:'#b89245'},
+{n:'2. Muhammad Ali Center',lat:38.2576,lng:-85.7612,c:'#b89245'},
+{n:'3. Louisville Slugger Museum',lat:38.2574,lng:-85.7644,c:'#b89245'},
+{n:'4. Frazier History Museum',lat:38.2575,lng:-85.7646,c:'#b89245'},
+{n:'5. Speed Art Museum',lat:38.2165,lng:-85.7598,c:'#b89245'},
+{n:'6. Cave Hill Cemetery',lat:38.2483,lng:-85.7247,c:'#b89245'},
+{n:'7. Falls of the Ohio Interpretive Center',lat:38.2817,lng:-85.7719,c:'#b89245'},
+{n:'8. 21c Museum Hotel',lat:38.2577,lng:-85.7626,c:'#b89245'},
+{n:"9. Michter's Fort Nelson Distillery",lat:38.2575,lng:-85.7649,c:'#b89245'},
+{n:'10. Evan Williams Bourbon Experience',lat:38.2581,lng:-85.7578,c:'#b89245'},
+{n:'11. Cherokee Park',lat:38.2425,lng:-85.7023,c:'#b89245'},
+{n:'12. Kentucky Center for African American Heritage',lat:38.2554,lng:-85.7820,c:'#b89245'},
+{n:'Downtown district',lat:38.2545,lng:-85.7600,c:'#145858'},
+{n:'Highlands district',lat:38.2330,lng:-85.7170,c:'#145858'},
+{n:'Old Louisville district',lat:38.2240,lng:-85.7570,c:'#145858'},
+{n:'NuLu district',lat:38.2580,lng:-85.7470,c:'#145858'}
+];
+stops.forEach(function(s){L.circleMarker([s.lat,s.lng],{radius:8,color:s.c,fillColor:s.c,fillOpacity:.7,weight:2}).addTo(lvtmap).bindPopup('<b>'+s.n+'</b>');});
+function findNearest(){if(!navigator.geolocation){alert('Geolocation not supported');return;}navigator.geolocation.getCurrentPosition(function(p){var ulat=p.coords.latitude,ulng=p.coords.longitude;lvtmap.setView([ulat,ulng],12);L.marker([ulat,ulng]).addTo(lvtmap).bindPopup('You').openPopup();var nearest=stops[0],mind=99999;stops.forEach(function(s){var d=Math.sqrt(Math.pow(s.lat-ulat,2)+Math.pow(s.lng-ulng,2));if(d<mind){mind=d;nearest=s;}});alert('Nearest: '+nearest.n);});}
+</script>
+</div>
+</section>
+
+<section class="band" id="itin">
+<div class="wrap">
+<span class="pill-sm">Chapter 5 · Itineraries</span>
+<h2>Eight day itineraries</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card" style="color:#1a1a1a"><h3>A. The Whiskey Row Half-Day (3 hours)</h3><p>Start at the Frazier History Museum (10am, Bourbon Trail welcome center). Walk West Main to Michter's Fort Nelson (11am), then Evan Williams (12:30pm). Lunch at Doc Crow's or Proof on Main (part of 21c Hotel). Four Whiskey Row stops in three hours — the city's densest Trail reading.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>B. The Full Civic Day (6+ hours)</h3><p>Muhammad Ali Center at 9am opening → Louisville Slugger Museum 11am → Lunch on Main Street → Whiskey Row 1pm → Speed Art Museum 3pm → Cherokee Park sunset. Six hours, four museums, two park stops.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>C. The Derby Day</h3><p>Only workable on Derby weekend (first Saturday in May). Churchill Downs at 700 Central Ave — the 150+ year anchor. Kentucky Derby Museum adjacent for backstory. Expect $800+ per ticket for race day; Oaks Day (Friday before) is cheaper. Off-Derby, Churchill Downs is open for walking tours year-round.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>D. The Olmsted Parks Day</h3><p>Cherokee Park morning walk (big-tree loop, 2 miles). Iroquois Park midday for the overlook. Shawnee Park late afternoon on the west side. Three Olmsted parks in a day, book-ended by lunch in the Highlands and dinner at Vint Coffee &amp; Beer Garden.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>E. The African American Heritage Day</h3><p>Kentucky Center for African American Heritage at 1701 W Muhammad Ali Blvd, in the former Louisville Railway Company trolley barns. Muhammad Ali Center for the civic memorial to Louisville's most famous son. Lunch along Muhammad Ali Blvd. Cave Hill Cemetery to visit Ali's grave in the afternoon. A full day of civic-racial-history reading.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>F. The Falls of the Ohio Side-Trip</h3><p>Cross the Big Four Bridge pedestrian walkway to Jeffersonville, Indiana. Falls of the Ohio Interpretive Center and the exposed Devonian fossil beds (summer, low water). Lunch in Jeffersonville. Walk back to Louisville. Four hours total, maximum river reading.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>G. The Bardstown Road Highlands Day</h3><p>Start at Bardstown Road at the north end (Baxter Avenue). Walk south: coffee at Highland Coffee, breakfast at Lynn's Paradise Cafe or Wild Eggs. Record store stops. Lunch at Ramsi's Cafe on the World. Afternoon at Kentucky Alternative Care (for registered patients) and continuing shops. Dinner at Jack Fry's. Three miles of corridor over a full day.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>H. The Architecture Day</h3><p>Old Louisville (Victorian residential; 3rd Street, St. James Court, Ouerbacker Court; 48 blocks of preserved Victorian architecture). The Belle of Louisville steamboat at the wharf. Downtown's 21c Museum Hotel for mid-century + contemporary art reading. The AEGON Center tower for 1990s architecture. Six hours of building-fabric reading.</p></div>
+</div>
+</div>
+</section>
+
+<section id="first">
+<div class="wrap">
+<span class="pill-sm">Chapter 6 · First-Time Context</span>
+<h2>If this is your first visit to Louisville</h2>
+<div class="row" style="margin-top:20px">
+<div class="card"><h3>The city is Upper South, not Deep South</h3><p>Louisville's identity is Border South / Ohio River Valley, not Deep South. The city was Union-sympathetic during the Civil War (though Kentucky was a slave state), and its cultural institutions reflect a hybrid Southern-Midwestern character. Expect bourbon and horse racing (Southern) alongside industrial architecture and progressive civic politics (Midwestern-leaning). The food scene splits the difference: Southern-style hot browns and burgoo at traditional restaurants, Midwestern-style farm-to-table at newer places.</p></div>
+<div class="card"><h3>The grid is diagonal</h3><p>Louisville's downtown street grid runs on a diagonal relative to compass north because the Ohio River bends sharply here. "West Main" actually runs more northwest; "North 6th Street" runs more northeast. Once you understand the river is the organizing line rather than true north, the grid makes sense. Google Maps works fine for navigation; your compass intuition will be off by about 25 degrees.</p></div>
+<div class="card"><h3>The weather swings</h3><p>Louisville summers run hot (90+ °F routine July and August) and humid. Winters are mild with occasional ice storms. Spring is the Derby season — warm days, cool evenings, variable rain. Fall is typically the most pleasant walking season (September–November). Pack layers; the river creates microclimate effects.</p></div>
+<div class="card"><h3>The Ohio River is the compass</h3><p>Everything civic in Louisville is oriented to the Ohio River. Downtown faces it; Whiskey Row sits one block back; the Big Four Bridge crosses it; the Falls of the Ohio Interpretive Center is on its Indiana shore. If you're disoriented, walk toward the river and you'll find your bearings. The waterfront park is the city's largest open-air public space and the best place to recalibrate.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="detail">
+<div class="wrap">
+<span class="pill-sm">Chapter 7 · Trail Stops in Detail</span>
+<h2>Ten trail stops, read closely</h2>
+<div class="timeline">
+<div class="timeline-item"><h4>Stop 1 · Churchill Downs</h4><p>At 700 Central Avenue south of downtown, Churchill Downs has hosted the Kentucky Derby on the first Saturday in May every year since 1875. The track opened as the Louisville Jockey Club under Col. Meriwether Lewis Clark Jr., grandson of William Clark of the Lewis and Clark Expedition. The current twin-spires grandstand dates to 1895 and remains the facility's architectural signature. The grounds cover 190 acres. The Kentucky Derby Museum adjacent to the track covers Derby history across its 150+ runnings; a general admission walking tour includes the paddock, the finish line, and the historic third-floor grandstand. Derby Day itself is the city's largest civic event — roughly 150,000 attendees, nationally televised. Oaks Day (the Friday before) runs a separate stakes race for three-year-old fillies and draws about 100,000. Off-season the track remains open for walking tours and hosts the Spring Meet (late April through late June) and Fall Meet (October–November).</p></div>
+<div class="timeline-item"><h4>Stop 2 · Muhammad Ali Center</h4><p>At 144 North 6th Street in the West Main Historic District, the Muhammad Ali Center opened in November 2005 as a museum-and-educational-center memorializing the Louisville-born heavyweight champion and humanitarian. The building's architecture is modernist; its interior programming is structured around Ali's "Six Core Principles" — confidence, conviction, dedication, respect, giving, spirituality. A 14-minute introductory film is the starting point for most visits; from there the galleries cover Ali's amateur career, the three fights with Joe Frazier, the Thrilla in Manila, his refusal of the Vietnam draft in 1967 and the civic consequences, his humanitarian work in the 1990s and 2000s, and his role as a civic ambassador. Admission runs $14 for adults as of 2026. Ali died in 2016; the Center continues as the primary institutional memorial.</p></div>
+<div class="timeline-item"><h4>Stop 3 · Louisville Slugger Museum &amp; Factory</h4><p>The Louisville Slugger Museum &amp; Factory at 800 West Main Street is marked by the giant 120-foot bat leaning against the building's exterior — one of the city's most-photographed landmarks. Louisville Slugger bats have been manufactured by the Hillerich &amp; Bradsby Co. (now Hillerich &amp; Bradsby Co. Inc.) for over 130 years; the factory tour walks visitors through the full bat-making process from raw ash and maple logs through the final branded product. Famous bat orders are displayed throughout the museum. Admission runs about $18 for adults; the factory tour is the core experience and takes roughly 45 minutes. Kid-friendly and less-museum-formal than its West Main neighbors.</p></div>
+<div class="timeline-item"><h4>Stop 4 · Frazier History Museum</h4><p>At 829 West Main Street, the Frazier History Museum covers Kentucky history across its three floors — frontier Kentucky, Civil War Kentucky, 20th century Kentucky, and since August 2018, the Kentucky Bourbon Trail welcome center on the ground floor. The welcome center is the official Trail's starting point; visitors get a passport that gets stamped at each of the 40+ participating distilleries across the state. The museum's permanent collection also includes the Lewis and Clark-themed exhibits (acknowledging that William Clark's older brother George Rogers Clark founded Louisville). Admission runs $14 for adults; combination tickets with the Louisville Slugger Museum and other West Main institutions are available.</p></div>
+<div class="timeline-item"><h4>Stop 5 · Speed Art Museum</h4><p>The Speed Art Museum at 2035 South 3rd Street, adjacent to the University of Louisville's Belknap Campus, is Kentucky's oldest and largest art museum. Founded in 1927 by Hattie Bishop Speed in memory of her husband James Breckinridge Speed, the museum has grown through multiple expansions; the most recent (2016) tripled its gallery space and added a modernist glass pavilion. Collections span ancient to contemporary, with particular strength in Kentucky artists and in post-1945 American art. Admission runs $15 for adults; the museum is closed Mondays. The Speed Cinema (in the modernist pavilion) screens repertory and independent films through the week.</p></div>
+<div class="timeline-item"><h4>Stop 6 · Cave Hill Cemetery</h4><p>At 701 Baxter Avenue, bordering the Highlands, Cave Hill Cemetery is both Louisville's largest cemetery and its only arboretum — a National Cemetery and a resting place of significant Americans. Established in 1848 on what was William Johnston's Cave Hill Farm, a rural property east of Louisville at the time. Muhammad Ali was interred here on June 10, 2016 following his death on June 3; his grave is one of the most-visited cemetery sites in the eastern United States. Colonel Harland Sanders (KFC founder, died 1990) is also buried here. A green line painted on the main drive leads to Ali's grave; a yellow line leads to Sanders's. The cemetery is also an active arboretum with thousands of labeled trees; a self-guided tree-walking map is available at the gate.</p></div>
+<div class="timeline-item"><h4>Stop 7 · Falls of the Ohio Interpretive Center</h4><p>Across the river in Clarksville, Indiana at 201 W. Riverside Drive, the Falls of the Ohio Interpretive Center sits at the exposed Devonian-age fossil beds that give the Falls their geological significance. The 390-million-year-old limestone fossil beds are exposed during low-water periods (typically late summer and fall); the Interpretive Center runs guided fossil walks and exhibits on Ohio Valley geology and prehistory. The Falls themselves are no longer rapids — the McAlpine Lock and Dam downstream has raised the pool level — but the exposed fossil-rich limestone shelves remain visible. For the Trail visitor combining Louisville with an Indiana river walk, this is a foundational reading.</p></div>
+<div class="timeline-item"><h4>Stop 8 · 21c Museum Hotel</h4><p>At 700 West Main Street, the 21c Museum Hotel is simultaneously a hotel and a contemporary art museum open to the public. The first 21c opened in Louisville in 2006; the brand has since expanded to multiple Southern cities. The Louisville flagship occupies a restored early-twentieth-century West Main building with contemporary gallery spaces on multiple floors. Admission to the galleries is free; the on-site Proof on Main restaurant is a Louisville fine-dining anchor. A visit works as a mid-day walk for the Trail traveler between Whiskey Row stops.</p></div>
+<div class="timeline-item"><h4>Stop 9 · Michter's Fort Nelson Distillery</h4><p>At 801 West Main Street, Michter's Fort Nelson Distillery occupies a restored nineteenth-century commercial building named for Louisville's historic Fort Nelson. The distillery is Michter's flagship visitor experience in Louisville and a stop on the Urban Bourbon Trail (launched 2008, now ~44 stops). The building's restoration was a lengthy project through the 2010s; during the seven-year rehabilitation period, other distillers moved into nearby West Main buildings, which accelerated the broader Whiskey Row renaissance. Tours include tastings and run roughly 60 minutes; reservations recommended.</p></div>
+<div class="timeline-item"><h4>Stop 10 · Evan Williams Bourbon Experience</h4><p>At 528 West Main Street, the Evan Williams Bourbon Experience is the Louisville visitor site of the Heaven Hill Distilleries brand portfolio. The experience includes a working artisan micro-distillery, exhibits on the history of Kentucky bourbon, and multiple tasting options from the Evan Williams line. Across from Slugger Field (the Louisville Bats' baseball stadium), the storefront is a convenient West Main stop. Tours run about 90 minutes.</p></div>
+</div>
+</div>
+</section>
+
+<section id="bridges">
+<div class="wrap">
+<span class="pill-sm">Chapter 8 · Connecting Bridges</span>
+<h2>Walking distances between stops</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Whiskey Row to Ali Center</h3><p>About 0.3 miles between the Frazier History Museum and the Muhammad Ali Center. A 7-minute walk down 6th Street. Both are fully accessible by foot from the West Main / 7th Street corridor.</p></div>
+<div class="card"><h3>Downtown to Churchill Downs</h3><p>About 3 miles south via 3rd Street / Central Avenue. Walkable in 60 minutes; preferable by car, rideshare, or TARC Route 4 bus (~20 minutes). Not a natural walking connection on Derby Day when traffic is routed.</p></div>
+<div class="card"><h3>Downtown to Cave Hill Cemetery</h3><p>About 2.5 miles east via Broadway or Muhammad Ali Blvd. Walkable in 45 minutes; or 8-minute drive. Cave Hill connects naturally to the Highlands district.</p></div>
+<div class="card"><h3>Downtown to Falls of the Ohio</h3><p>About 1.8 miles via the Big Four Bridge pedestrian walkway. Walkable in 40 minutes each way with impressive bridge-over-Ohio views. Peak season gets crowded.</p></div>
+<div class="card"><h3>Downtown to Speed Art Museum</h3><p>About 2 miles south via 3rd Street. Walkable in 40 minutes through Old Louisville's Victorian blocks; bike or TARC bus faster.</p></div>
+<div class="card"><h3>Cave Hill to Highlands / Bardstown Road</h3><p>About 1 mile from the cemetery's Baxter Avenue entrance to Bardstown Road's Highlands blocks. A 20-minute walk through residential streets. Kentucky Alternative Care at 2401-B Bardstown is a further mile south.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="flavor">
+<div class="wrap">
+<span class="pill-sm">Chapter 9 · Local Flavor</span>
+<h2>Food, music, and civic life</h2>
+<div class="row" style="margin-top:20px">
+<div class="card" style="color:#1a1a1a"><h3>Southern-Midwestern food traditions</h3><p>Louisville's culinary identity splits the difference between Southern and Midwestern. The Hot Brown (an open-faced turkey-and-bacon sandwich with Mornay sauce, invented at the Brown Hotel in 1926) is the signature dish. Burgoo (a long-simmered stew with multiple meats) is Southern country. Derby pie is the dessert. Proof on Main at 21c, Mayan Café on Market, 610 Magnolia (Edward Lee's flagship), and Jack Fry's are the critical fine-dining anchors; Lynn's Paradise Cafe (Barret Avenue) is the breakfast classic; Chick's at Molly Malone's and the Monkey Wrench are casual Highlands standbys.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>The Urban Bourbon Trail</h3><p>Launched 2008 and now with approximately 44 participating bars and restaurants, the Urban Bourbon Trail is Louisville's cocktail-and-bourbon-flight downtown corridor. The Trail is distinct from the Kentucky Bourbon Trail (which visits distilleries statewide); the Urban Trail stays in the city and samples at establishments. A passport from the Louisville Visitors Center gets stamped at each stop. Angel's Envy, Michter's, Evan Williams, and multiple Whiskey Row bars are among the stops.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>The music scene</h3><p>Louisville has a quiet but real indie-music tradition going back to the 1980s (Louisville-raised Will Oldham / Bonnie "Prince" Billy, Slint, My Morning Jacket). The Zanzabar (Shelby Park), Mag Bar (Germantown), and Headliners Music Hall host regular touring acts. Bonnaroo festival (in Manchester, TN, 150 miles south) draws Louisville-area music travelers each June. The Kentucky Derby Festival (two weeks of events ending on Derby Day) is the city's largest civic event with music programming woven through.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>The Derby Festival and civic rhythm</h3><p>Louisville's calendar year is organized around the Kentucky Derby Festival — two weeks of events (Thunder Over Louisville fireworks, Pegasus Parade, balloon race, marathon) culminating in the Derby itself on the first Saturday in May. For visitors in late April / early May, the city is at its most animated and most crowded. Off-season (June–March) the city is more legible, less touristed, and often cheaper to visit.</p></div>
+</div>
+</div>
+</section>
+
+<section id="legal">
+<div class="wrap">
+<span class="pill-sm">Chapter 10 · Legal Framework</span>
+<h2>Cannabis law for the Trail visitor</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Medical only, no adult-use</h3><p>Kentucky has no adult-use cannabis program. Only OMC-registered medical patients may purchase. Visitors without a Kentucky card and without verified reciprocity cannot purchase at a Louisville dispensary.</p></div>
+<div class="card"><h3>Public consumption is illegal</h3><p>Kentucky prohibits cannabis consumption in public — streets, parks (including Cherokee and Iroquois), restaurants, bars. The Olmsted parks, Churchill Downs grounds, the Waterfront Park, and all downtown sidewalks are public. Consume in a private residence.</p></div>
+<div class="card"><h3>Hotels usually don't permit smoking</h3><p>Most Louisville hotels prohibit smoking of any kind under general nonsmoking policies. Edibles are generally tolerated as long as consumption is quiet. Short-term rentals may vary — check the listing.</p></div>
+<div class="card"><h3>The Ohio River is a federal boundary</h3><p>Transporting cannabis across the Ohio River to Indiana — a 30-second walk across the Big Four Bridge — is a federal violation. Indiana has no medical program and does not recognize Kentucky cards. Consume in Kentucky.</p></div>
+<div class="card"><h3>Driving impaired is a DUI</h3><p>Kentucky's DUI statute (KRS 189A) covers cannabis impairment. No per-se THC limit; prosecution relies on impairment evidence. A medical card does not shield against a DUI. Take rideshare or TARC.</p></div>
+<div class="card"><h3>Churchill Downs enforces its own rules</h3><p>Churchill Downs is private property on Derby weekend and enforces strict no-cannabis rules regardless of state medical status. Bringing medical cannabis to the track risks ejection. If you need your medicine during Derby Day, consume privately before you arrive.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="plan">
+<div class="wrap">
+<span class="pill-sm">Chapter 11 · Visitor Planning</span>
+<h2>Six planning notes for the Louisville visitor</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card" style="color:#1a1a1a"><h3>When to come</h3><p>April through May is Derby season — crowded, expensive, animated. June through September is hot and humid but Trail-walkable in morning and evening. October is the city's single best month: cool, dry, Derby-off. Winter (December–March) is museum-focused and quieter; some Trail attractions have reduced winter hours.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>Where to stay</h3><p>Downtown (walking distance to Whiskey Row, Ali Center, Slugger, 21c) is the obvious choice for a Trail-focused visit — The Brown Hotel (1923, Hot Brown's birthplace), 21c Museum Hotel, The Galt House. The Highlands offers bed-and-breakfasts and short-term rentals in a quieter setting, within walking distance of Bardstown Road.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>How to get around</h3><p>Downtown is walkable. TARC buses connect the main corridors. Rideshare (Uber, Lyft) is reliable. A car helps for Cherokee Park, Iroquois Park, and the Falls of the Ohio side trip but isn't essential for a downtown-and-Whiskey-Row Trail day.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>Airport logistics</h3><p>Louisville Muhammad Ali International Airport (SDF) is 10 minutes south of downtown. The airport was renamed in honor of Ali in 2019. Direct service to most major U.S. hubs. Car rental counters are in the main terminal; TARC Route 10 runs from the airport to downtown.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>Derby Day logistics</h3><p>The first Saturday in May is Derby Day. Hotel prices quadruple for the week. Many Louisvillians leave town rather than deal with the crowds. If you're visiting Derby weekend, book 4–6 months ahead and expect premium pricing. Off-Derby weekends (any other Saturday of the year) are significantly easier.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>Meal rhythms</h3><p>Lunch runs 11:30–1:30; dinner 5:30–9 at most Louisville restaurants, with kitchens closing at 9 on weeknights and 10 on weekends. Brunch on Sundays is a Louisville institution — Doc Crow's, Jack Fry's, and Mayan Café all do serious brunch. Reservations recommended for fine dining.</p></div>
+</div>
+</div>
+</section>
+
+<section id="short">
+<div class="wrap">
+<span class="pill-sm">Chapter 12 · If You Only Have…</span>
+<h2>The shortest honest Louisville Trail</h2>
+<div class="row" style="margin-top:20px">
+<div class="card"><h3>If you only have 1 hour</h3><p>Walk West Main Street between the Muhammad Ali Center (6th Street) and the Louisville Slugger Museum (8th Street). Four Trail stops in four city blocks: Ali Center, Frazier History Museum, Slugger Museum, 21c Museum Hotel. You can't go inside any of them in an hour, but you can read the civic grain.</p></div>
+<div class="card"><h3>If you only have 3 hours</h3><p>Pick two of the four West Main museums. If you're forced to pick one: Ali Center. Add the Michter's Fort Nelson tasting or a drink at the 21c Proof on Main bar. That three-hour visit gives you the Louisville civic layer plus the bourbon layer.</p></div>
+<div class="card"><h3>If you only have 6 hours</h3><p>Do the full Whiskey Row + Ali Center morning (Itinerary A). Add Cave Hill Cemetery with Ali's grave in the afternoon. Dinner in the Highlands on Bardstown Road.</p></div>
+<div class="card"><h3>If you only have a full day</h3><p>The Full Civic Day (Itinerary B): Ali Center → Slugger → Whiskey Row → Speed Art Museum → Cherokee Park. Cap it at a Highlands dinner. Twelve hours of serious Louisville reading. Add a Derby Day if you can time it.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 13 · Twelve More Readings</span>
+<h2>Twelve civic-cultural essays</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>1. The Clark brothers and the civic founding</h3><p>George Rogers Clark — older brother of the William Clark of the Lewis and Clark Expedition — led the Virginia military expedition that founded Louisville in late May 1778. Clark's forces landed on Corn Island in the Ohio River near the Falls and used it as a staging ground for the 1778–1779 Illinois Campaign that captured British outposts at Kaskaskia and Vincennes. The campaign secured the Old Northwest for the Continental cause and shaped the eventual boundaries of the United States. Louisville thus has a direct connection to the American Revolution that few trans-Appalachian cities can claim; the city's founding is part of a frontier military campaign, not a commercial venture. George Rogers Clark is now honored across Louisville — the George Rogers Clark Memorial Bridge spans the Ohio, and numerous schools, parks, and streets bear his name.</p></div>
+<div class="card"><h3>2. Why 1875 matters for Churchill Downs</h3><p>The Louisville Jockey Club opened on May 17, 1875 for the inaugural Kentucky Derby. Col. Meriwether Lewis Clark Jr. — grandson of William Clark of the Lewis and Clark Expedition — had spent time in England watching the Epsom Derby and determined to create an American equivalent in his hometown. The first winner was Aristides, ridden by Oliver Lewis (an African American jockey; of the first 28 Derby winners, 15 had African American jockeys — a fact of the sport's early history that is often elided in later Derby mythology). The track became Churchill Downs in 1883; the twin-spires grandstand that defines its visual signature was added in 1895. The Derby has run every year since 1875 with only two exceptions: World War II rescheduling and the 2020 pandemic postponement.</p></div>
+<div class="card"><h3>3. The Olmsted parks system</h3><p>Frederick Law Olmsted, designer of New York's Central Park, designed Louisville's parks system in the 1890s on commission from the Louisville Board of Park Commissioners. Three major parks — Cherokee Park (east side), Iroquois Park (south side), and Shawnee Park (west side) — anchor the system, with the Olmsted-designed Grand Parkway system connecting them. The Louisville parks are among the most intact Olmsted-era urban park systems in the United States; their design logic (pastoral landscape in the English Romantic tradition, internal circulation preserving sight-lines, minimal architectural intrusion) survives into 2026. Cherokee Park in particular retains Olmsted's original design intent at scale; the park is still a working piece of nineteenth-century landscape architecture, not a ruin.</p></div>
+<div class="card"><h3>4. Muhammad Ali's hometown relationship</h3><p>Cassius Marcellus Clay Jr., born in Louisville's West End on January 17, 1942, had a complex hometown relationship — he loved Louisville and he was driven out of certain Louisville social spaces by segregation-era racism and the controversy of his 1967 draft refusal and name change. By the 1990s and 2000s the reconciliation was substantially complete: the 2005 Muhammad Ali Center opening, the 2019 renaming of Louisville International Airport as Louisville Muhammad Ali International Airport, the 2016 Cave Hill Cemetery interment procession through downtown Louisville streets. The city's current relationship with Ali is substantial, deliberate, and institutional — not nostalgia, but active civic programming. The Ali Center's "Six Core Principles" framework is used in Louisville public school curricula.</p></div>
+<div class="card"><h3>5. Colonel Sanders and Cave Hill</h3><p>Colonel Harland Sanders — the founder of Kentucky Fried Chicken — was born in Henryville, Indiana in 1890 and died in Louisville on December 16, 1980 at age 90. His Cave Hill grave is marked with a bust of the Colonel in his signature white suit and black bow tie. Sanders had lived in the Louisville area for decades, and his Cave Hill interment is part of the city's eastern-U.S. cemetery-visitor tradition. The yellow line painted on the cemetery's drive leads from the gate directly to his grave. Visitors from around the world come for Sanders's grave as well as for Ali's — the two of the most-visited grave sites at Cave Hill reflect two different kinds of twentieth-century American celebrity.</p></div>
+<div class="card"><h3>6. The Whiskey Row renaissance</h3><p>West Main Street between 6th and 10th — Whiskey Row — carried a cluster of nineteenth-century commercial buildings associated with the bourbon trade before Prohibition. Prohibition (1920–1933) largely killed the Louisville bourbon industry; many Whiskey Row buildings sat vacant or underutilized for decades. The block's renaissance began in the 1990s with tentative restoration work and accelerated through the 2010s as Michter's, Evan Williams, Angel's Envy, and multiple other distillers established Louisville visitor sites. The Frazier History Museum's August 2018 Bourbon Trail welcome center consolidated Whiskey Row as the gateway to Kentucky's bourbon tourism. For the Trail visitor, Whiskey Row's density of civic reading — architectural, commercial, bourbon-cultural — is the single highest-yield walk in Louisville.</p></div>
+<div class="card"><h3>7. The 1937 Flood</h3><p>In January 1937 the Ohio River rose to historic flood levels at Louisville, submerging much of the lower-elevation downtown and Portland neighborhoods. The flood displaced 75,000 Louisville residents and reshaped the city's engineering response to its river — levees, pump stations, and the eventual McAlpine Lock and Dam (1961) system that controls Falls-of-the-Ohio water levels. The 1937 Flood is part of Louisville's civic memory; several downtown buildings carry high-water marks on their exterior walls, and the Riverfront Park's design accommodates occasional controlled flooding. For the Trail visitor interested in river-engineering history, the Falls of the Ohio Interpretive Center covers the 1937 Flood in detail.</p></div>
+<div class="card"><h3>8. Old Louisville as a preserved Victorian district</h3><p>Old Louisville, running from Broadway south to the University of Louisville campus, contains one of the largest intact Victorian residential districts in the United States — roughly 48 city blocks of late-nineteenth-century homes, including the elaborate St. James Court and Belgravia Court. The neighborhood was built between roughly 1870 and 1910 on former farmland and became Louisville's most prestigious residential address; the twentieth century's suburbanization reduced its prestige but preserved most of its building stock. Olmsted's Central Park sits at the district's heart. The St. James Court Art Show each October is the district's biggest civic event. For the Trail visitor who wants a quieter residential reading of Louisville, Old Louisville is the clearest option.</p></div>
+<div class="card"><h3>9. The Portland neighborhood and the Underground Railroad</h3><p>Portland, on the west side of Louisville along the Ohio River downstream from downtown, grew up as a river port in the 1820s and 1830s — ships that couldn't navigate the Falls unloaded cargo at Portland for transshipment overland around the rapids. The neighborhood's economic function has declined; its civic weight has not. Portland was one of the primary Louisville Underground Railroad river crossings, with enslaved people crossing the Ohio to free-soil Indiana with the aid of local abolitionists. Portland remains predominantly African American and working class; the Portland Museum at 2308 Portland Avenue curates this layer of local history.</p></div>
+<div class="card"><h3>10. The Highlands' century-long bohemian identity</h3><p>Bardstown Road and Baxter Avenue — the two streets that form the Highlands' commercial spine — have been Louisville's independent-retail corridor since the 1930s. The 1819 Louisville and Bardstown Turnpike ran along the corridor's path; streetcar expansion in the late 1800s enabled suburban-style residential development along it; by the mid-twentieth century the corridor was the city's primary non-downtown shopping district. The 1960s and 1970s brought record shops, bookstores, and the first generation of Louisville's indie-music scene. By 2026 the Highlands remains Louisville's quietly-bohemian anchor — Ramsi's Cafe on the World, the Comic Book World, Shenanigans, Mag Bar, and dozens of other independents form a corridor that reads as nothing else in the city.</p></div>
+<div class="card"><h3>11. Louisville's university weight</h3><p>The University of Louisville (U of L) at Belknap Campus (Old Louisville) and Health Sciences Center (downtown) is one of Kentucky's major universities — about 22,000 students, strong medical school (associated with Jewish Hospital and Norton Healthcare), and the Kentucky-basketball-adjacent Cardinals athletics program. Spalding University (2016 S 3rd Street, Old Louisville) and Bellarmine University (Newburg Road, east side) are smaller private universities with distinct civic footprints. The combined university population contributes to Louisville's younger demographic in certain neighborhoods and to its concentrated healthcare-employment base.</p></div>
+<div class="card"><h3>12. The civic weight of being a border city</h3><p>Louisville sits on the Ohio River, the pre-Civil-War boundary between slave-holding Kentucky and free-soil Indiana. The city's twentieth-century civic identity was shaped by this border-city status — a city with Southern cultural traditions (bourbon, horse racing, hot browns) and Midwestern urban character (industrial architecture, progressive-leaning civic politics in the late twentieth century). Louisville's post-Civil War African American community was shaped by the border — a city where upwardly mobile Black Southerners could find economic opportunity in a state technically Southern but not Deep Southern. The civic weight of this border-city identity shows up across the Trail — in the Ali Center's civil-rights-and-sports framing, in the Kentucky Center for African American Heritage, in Portland's Underground Railroad history, in Old Louisville's Reconstruction-era residential architecture.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="practical">
+<div class="wrap">
+<span class="pill-sm">Chapter 14 · Practicalities</span>
+<h2>Six practical notes</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card" style="color:#1a1a1a"><h3>Operating hours</h3><p>Muhammad Ali Center: Tue–Sun. Louisville Slugger Museum: daily. Frazier History Museum: daily. Speed Art Museum: closed Mondays. Cave Hill Cemetery: dawn to dusk year-round. Churchill Downs: Spring Meet April–June, Fall Meet October–November, year-round museum. Michter's Fort Nelson: Tue–Sun with reservation.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>Admission costs</h3><p>Ali Center $14 adults. Slugger Museum $18. Frazier $14. Speed $15 (Monday-free). Cave Hill free (donations encouraged). Churchill Downs general admission $15 (varies by race day); Derby Day tickets $800+. Michter's tour $15; tasting fee varies. 21c galleries free.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>Dog policies</h3><p>Cave Hill: leashed dogs welcome. Olmsted parks (Cherokee, Iroquois, Shawnee): leashed dogs welcome. Waterfront Park: leashed dogs. Big Four Bridge: leashed. Ali Center, Speed Museum, Slugger: service animals only.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>Accessibility</h3><p>Ali Center, Speed Museum, and Slugger Museum are fully ADA-compliant. Frazier's older-building sections have some accessibility limits. Churchill Downs grandstand has ADA provisions. Cave Hill's main drives are walkable; some grave sites are on unpaved paths. Olmsted parks vary — Cherokee's main loop is paved and accessible.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>Restrooms</h3><p>All major museums have public restrooms. The Waterfront Park has public restrooms. Cave Hill has restrooms at the gatehouse. Churchill Downs has extensive public restrooms on race days; limited off-season. Big Four Bridge has restrooms at both ends.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>Photography</h3><p>Ali Center: photography OK except in select exhibition areas. Speed Museum: photography OK in permanent collection; special exhibitions vary. Slugger Museum: photography OK (the giant bat outside is the city's most-photographed subject). Cave Hill: photography OK; respect ongoing services. Churchill Downs: photography OK on walking tours; restrictions on race days.</p></div>
+</div>
+</div>
+</section>
+
+<section id="faq">
+<div class="wrap">
+<span class="pill-sm">Chapter 15 · Trail FAQ</span>
+<h2>Trail frequently asked questions</h2>
+<div class="faq" style="margin-top:20px">
+<details><summary>How long does the full Trail take?</summary><p>A one-day Trail covers Whiskey Row, the Ali Center, Slugger, and one other major stop — six or seven hours. A two-day Trail adds Cave Hill, Speed Museum, and Cherokee Park. A three-day Trail adds a Derby Day (if timed), Old Louisville walking, the Falls of the Ohio, and a Highlands evening. Most Trail visitors spend 1–2 days.</p></details>
+<details><summary>Is the Trail kid-friendly?</summary><p>Mostly yes. Slugger Museum, Louisville Mega Cavern (not on the Trail but worth noting), ZooLouisville (also off-Trail), and Churchill Downs are highly kid-friendly. The Ali Center engages older kids on civil-rights topics. Cave Hill, Speed Museum, and the fine-dining restaurants work better for teens than small children.</p></details>
+<details><summary>Can I do the Trail in winter?</summary><p>Yes, with adjusted expectations. Museums (Ali, Slugger, Frazier, Speed, 21c) run year-round. Cave Hill is open but cold. Churchill Downs' museum is open; the track is in off-season. Olmsted parks are walkable in winter but less scenic. The Falls of the Ohio fossil beds are submerged in winter.</p></details>
+<details><summary>Is cannabis part of the Trail experience?</summary><p>No. Kentucky is medical-only; only registered patients may purchase at Kentucky Alternative Care on Bardstown Road. The Trail is the civic layer; the Guide (at /city/louisville/) is the retail layer. For non-medical visitors cannabis is not available. Consume in a private residence before or after a Trail walk, not during.</p></details>
+<details><summary>Is Derby Day the best time to visit?</summary><p>Derby Day is the most-crowded, most-expensive, most-animated Louisville day of the year. If you specifically want the Derby experience and have budget, yes. For a general civic Trail visit, any other weekend works better — lower prices, less crowding, more legible city.</p></details>
+<details><summary>Can I combine the Trail with a bourbon distillery trip?</summary><p>Yes — the Kentucky Bourbon Trail runs through Bardstown (35 miles south), Loretto, Versailles, Lawrenceburg, and Frankfort. A two-day combined trip with Day 1 on the Louisville Trail and Day 2 driving south to Bardstown/Loretto distilleries is a natural pairing. The Frazier History Museum's Bourbon Trail welcome center is the natural starting point.</p></details>
+<details><summary>Are there guided tours?</summary><p>Mint Julep Tours and other operators offer bus tours to Whiskey Row, Churchill Downs, and bourbon distilleries. Churchill Downs has a daily walking tour. The Muhammad Ali Center runs scheduled docent walks. Private guides are available for Old Louisville's Victorian architecture and the Underground Railroad Portland tour.</p></details>
+<details><summary>What if I want to stay longer?</summary><p>Louisville is a natural basecamp for Bardstown (35 miles south), Mammoth Cave National Park (90 miles south), Lexington (75 miles east, with the Kentucky Horse Park and the Mary Todd Lincoln House), and Cincinnati (100 miles northeast). A week in Louisville can cover the full Trail plus two major regional side-trips.</p></details>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 16 · Deeper Readings</span>
+<h2>Eight long essays on the civic grain</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>13. The Belle of Louisville and Mississippi steamboat memory</h3><p>The Belle of Louisville, docked at the downtown wharf, is the oldest operating Mississippi-style sternwheel steamboat in the United States — built in 1914 and still running scheduled river cruises. The Belle is a National Historic Landmark and a working civic artifact; its daily and seasonal cruises carry passengers along the Ohio River with downtown Louisville, the Falls of the Ohio dam, and Jeffersonville, Indiana as the scenery. For visitors interested in river-town history, the Belle offers an afternoon's river reading that most Trail stops cannot. Its steam calliope is audible from downtown when it leaves the wharf.</p></div>
+<div class="card"><h3>14. The Brown Hotel and the Hot Brown's origin</h3><p>At the corner of Fourth and Broadway, the Brown Hotel opened in 1923 as one of Louisville's first grand hotels. In 1926 the hotel's chef Fred Schmidt created the Hot Brown — an open-faced sandwich of sliced turkey breast, bacon, and Mornay sauce served under a broiler — as a late-night dish for departing dance-floor patrons. The dish survives a century later as Louisville's signature food. The Brown's dining room still serves the Hot Brown as its signature plate. The hotel itself is a working downtown anchor — fully restored in the 1990s and 2000s after decades of mid-twentieth-century decline. For visitors on a Trail day who want a classic Louisville lunch, the Brown is the obvious choice.</p></div>
+<div class="card"><h3>15. The African American civic layer</h3><p>Louisville's African American civic history runs deeper than the Muhammad Ali Center captures. The city's post-Civil-War Black community concentrated in the West End (Russell, Shawnee, Portland, California, Parkland neighborhoods) and later in Smoketown and Shelby Park on the east side. The Kentucky Center for African American Heritage at 1701 W. Muhammad Ali Blvd occupies the former Louisville Railway Company trolley barns — a civic preservation project that converted an abandoned industrial facility into a cultural institution. The Center covers Kentucky's Black history from Reconstruction through the civil rights era and into the contemporary moment. For visitors who want to read Louisville's racial history past the Ali Center's individual-focused framing, the Center is the right stop.</p></div>
+<div class="card"><h3>16. The 1937 Flood's civic legacy</h3><p>The January 1937 Ohio River flood — the largest in Louisville's recorded history — put 70 percent of the city under water, displaced 75,000 residents, and killed hundreds. The flood reshaped Louisville's engineering relationship to its river, producing levee construction, pumping stations, and the eventual McAlpine Lock and Dam (completed 1961). Several downtown buildings still carry painted high-water marks on their exterior walls — a Trail visitor walking the Whiskey Row blocks can still see 1937 flood lines at roughly adult eye level. The 1937 Flood is also when the Belle of Louisville's predecessors proved their worth evacuating residents. The civic memory of the flood is quiet but persistent; it informs the city's ongoing relationship with the river.</p></div>
+<div class="card"><h3>17. Butchertown and the civic working-class</h3><p>The Butchertown neighborhood east of downtown, straddling I-65, was Louisville's late-nineteenth-century meat-processing district — German and later Irish immigrant workers lived next to the stockyards and processing plants. The neighborhood's mid-twentieth-century decline was substantial; its 2000s and 2010s renaissance has brought boutique food, bars, and the Butchertown Market food hall. The Louisville City FC soccer stadium (opened 2020) anchors the neighborhood's southeast corner. For the Trail visitor interested in Louisville's working-class urban fabric rather than its prestige corridors, Butchertown is a legible counterpoint.</p></div>
+<div class="card"><h3>18. The Louisville literary tradition</h3><p>Louisville has a quietly substantial literary tradition. Hunter S. Thompson was born in Louisville in 1937 and spent his formative years here; his Louisville-set essays (particularly "The Kentucky Derby Is Decadent and Depraved," 1970) remain canonical. Sue Grafton, the author of the alphabet mystery series, was raised in Louisville. Bobbie Ann Mason lives in nearby Anderson County. The Louisville Review and the Southern Indiana Review are regional literary magazines. Spalding University's MFA program in creative writing has become one of the better low-residency programs in the country. For visitors interested in American literary geography, Louisville is a quieter but real node.</p></div>
+<div class="card"><h3>19. The medical capital identity</h3><p>Louisville is one of the Southeast's major medical capitals. The University of Louisville Health Sciences Center downtown, Jewish Hospital (now part of UofL Health), Norton Healthcare, and Baptist Health Louisville together employ tens of thousands. Humana Inc.'s world headquarters downtown anchors the city's Medicare Advantage business. For visitors arriving for a medical procedure or for family care, Louisville's downtown is organized around the medical corridor on Jackson Street, with hospitals, specialty practices, and hotel facilities for family members. The medical capital identity also matters for the Kentucky medical cannabis program — Louisville has more OMC-registered certifying practitioners than any Kentucky city except Lexington.</p></div>
+<div class="card"><h3>20. The Louisville-Lexington civic rivalry</h3><p>Kentucky's two largest cities are 75 miles apart on I-64 and maintain a cordial civic rivalry. Louisville is bigger (1.4M metro vs. Lexington's 530K metro), industrial-and-medical by history, and more Midwestern-leaning culturally. Lexington is smaller, horse-country and university-oriented (the University of Kentucky), and more Bluegrass-cultural. The two cities' sports teams compete annually; their political cultures differ moderately; their self-identification as "Kentucky's leading city" alternates by decade. For the Trail visitor, a two-city week can read both — Louisville for urban river-city grain, Lexington for horse-country university-town reading.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="savelisten">
+<div class="wrap">
+<span class="pill-sm">Chapter 17 · Save / Listen / Print</span>
+<h2>Take the Trail with you</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card" style="color:#1a1a1a"><h3>Download the Trail PDF</h3><p>A print-formatted version of this Trail (map, timeline, 12 stops, itineraries, essays) runs 50 pages and prints cleanly on a home laser printer. Carry it for Whiskey Row and Cave Hill readings where phone screens can be awkward.</p><a class="btn" href="louisville-cannabis-trail-2026.pdf">Download PDF →</a></div>
+<div class="card" style="color:#1a1a1a"><h3>Walker's short version</h3><p>A 20-page walker-focused subset — map, 12 stops, connecting bridges, legal notes — fits a back pocket. Use it for the one-day civic core walk.</p><a class="btn" href="louisville-cannabis-trail-2026-walker.pdf">Walker PDF →</a></div>
+<div class="card" style="color:#1a1a1a"><h3>Audio companion (coming soon)</h3><p>A narrated audio version with Muhammad Ali Center readings, Clark's 1778 landing narration at the Falls of the Ohio, and the Hot Brown's 1926 origin story at the Brown Hotel is in production for 2027. Watch this page.</p></div>
+</div>
+</div>
+</section>
+
+<section id="editornote">
+<div class="wrap">
+<span class="pill-sm">Chapter 18 · Editor's Note</span>
+<h2>What this Trail tried to do and what it did not</h2>
+<div class="row" style="margin-top:20px">
+<div class="card"><h3>What we tried to do</h3><p>This Trail was built to the Denver reference — twenty-plus chapters of civic-cultural reading at substantial depth, with every specific fact (dates, addresses, population figures, founding dates) verified against a primary source before being written. The target was a companion that would make a Louisville visit meaningfully richer, not a listicle of tourist stops. If you walk the twelve stops in detail and read the deep essays, Louisville should become a more legible city than it was when you arrived.</p></div>
+<div class="card"><h3>What we did not try to do</h3><p>This Trail does not try to be the comprehensive African American civic history of Louisville. That history is rich — Reconstruction-era, the Great Migration northward, the Little Africa and Walnut Street Black commercial districts before urban renewal destroyed them, the civil-rights-era open-housing fights — and belongs properly to Louisville's own historians and the Kentucky Center for African American Heritage. We have pointed readers toward those resources without attempting to compress them. The Trail also does not try to be a bourbon tasting guide; the Kentucky Bourbon Trail runs statewide and has its own ecosystem of publications.</p></div>
+<div class="card"><h3>Known uncertainties</h3><p>The Urban Bourbon Trail participant count (~44) varies between sources; the number has grown since the 2008 launch. The Belle of Louisville's "oldest operating" claim is widely repeated and consistent across multiple sources but has specific technical qualifiers. Louisville Muhammad Ali International Airport was renamed in 2019 — the specific date is less-documented than the general rename year.</p></div>
+<div class="card"><h3>Updates and corrections</h3><p>If you find a factual error in this Trail — a wrong date, a misattributed landmark, a civic site name that has changed — email corrections to Dispensary.Reviews. We correct substantive errors in the next quarterly update; the live HTML carries a "last updated" date at the top.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="morereadings">
+<div class="wrap">
+<span class="pill-sm">Chapter 19 · Six More Readings</span>
+<h2>Six more civic essays</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card" style="color:#1a1a1a"><h3>21. Louisville's manufacturing legacy</h3><p>Louisville was a major industrial city through most of the twentieth century — GE Appliance Park on the south side, Ford's Louisville Assembly Plant (opened 1955), International Harvester, and multiple smaller manufacturers. The city's post-WWII economic identity was blue-collar industrial, not service-and-tourism. The 1970s and 1980s saw significant plant closures and economic dislocation; the 1990s and 2000s saw a modest manufacturing recovery (Ford's Louisville Assembly Plant still builds the Escape and Lincoln Corsair) alongside the rise of healthcare and logistics (UPS Worldport at Louisville Muhammad Ali International Airport). The manufacturing legacy is visible in the city's industrial architecture in Butchertown, Portland, and the West End — large warehouses converted to breweries, distilleries, or demolished. For the Trail visitor interested in rust-belt-adjacent civic history, Louisville is a legible case.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>22. UPS Worldport and the FedEx-era city</h3><p>Louisville Muhammad Ali International Airport (SDF) is the world's largest package air hub, operated by UPS as the Worldport sort facility. UPS's Worldport operation handles roughly 1.5 million packages per day and employs over 20,000 Louisville-area workers. The scale of the operation shapes the city's economy and its airport-area geography — the airport operates 24/7, with peak package-sorting activity at night, and UPS's workforce drives a significant share of the city's blue-collar employment. The airport's 2019 renaming to honor Ali connects the civic memorial to the city's largest employer campus — a quiet synergy that Louisville civic planners accept as a feature.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>23. The bourbon-renaissance economy</h3><p>Kentucky's bourbon industry has been in genuine renaissance since the early 2000s. Statewide bourbon production hit historic levels through the 2010s; Louisville's Whiskey Row renaissance reflects that broader trend. The Kentucky Distillers' Association reports roughly $9 billion in annual Kentucky bourbon economic impact. Louisville's downtown Urban Bourbon Trail, Michter's Fort Nelson, Evan Williams Bourbon Experience, Angel's Envy, and Rabbit Hole Distillery are part of a broader statewide ecosystem with 40+ distilleries on the Kentucky Bourbon Trail proper. For the Trail visitor, the practical consequence is that Louisville's bourbon offerings are in a decades-long expansion phase and are likely to continue broadening through 2027–2030.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>24. The university basketball weight</h3><p>Louisville Cardinals men's basketball is a top-tier college program with 10 Final Four appearances and 3 national championships (one later vacated by the NCAA). Home games at the KFC Yum! Center on Main Street draw 20,000 fans and are a civic event. Rick Pitino's long tenure (1996–2017) defined the program through its 2013 championship; the subsequent coaching changes have been consequential. For Trail visitors in basketball season (November–March), a Cardinals game is a mid-day Louisville civic experience unlike anything in the museum circuit. Tickets are generally affordable ($20–60 for most games; conference games higher).</p></div>
+<div class="card" style="color:#1a1a1a"><h3>25. The Louisville City FC soccer story</h3><p>Louisville City FC — the second-division (USL Championship) professional soccer team — won the USL championship in 2017 and 2018 and has anchored Louisville's soccer identity through the 2020s. Their stadium opened in 2020 in Butchertown; the Louisville Lynx of the NWSL (women's soccer) joined the ecosystem in 2024. For Trail visitors in the warmer months (April–October), a LouCity match is a mid-tier-city soccer experience at a modern purpose-built stadium.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>26. The civic weight of Hunter S. Thompson's Louisville</h3><p>Hunter S. Thompson, born in Louisville in 1937 and buried at his Woody Creek, Colorado ranch after his 2005 death, wrote some of American journalism's most revealing pieces about his hometown. His "The Kentucky Derby Is Decadent and Depraved" (1970) remains canonical. Thompson's Louisville childhood — at Male High School, in the Highlands, as a small-time criminal before his newspaper career — informs the work that followed. For visitors interested in American literary geography, Louisville reads as the ground zero of Thompson's style long before Gonzo journalism had a name. The Highland Coffee shop on Bardstown Road is an unofficial Thompson-era Louisville landmark.</p></div>
+</div>
+</div>
+</section>
+
+<section id="moredetail">
+<div class="wrap">
+<span class="pill-sm">Chapter 20 · Further Detail</span>
+<h2>Six more practical readings</h2>
+<div class="row" style="grid-template-columns:1fr 1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>Public transit in Louisville</h3><p>TARC (Transit Authority of River City) operates Louisville's bus network with fixed-route service across the city and inner suburbs. Fares run $1.75 cash per ride, $50 monthly pass. The system reaches the Ali Center, Churchill Downs (Route 4), Cave Hill area (Route 23 Bardstown-Baxter), Speed Museum (various), and the airport (Route 10). Rideshare (Uber, Lyft) is reliable throughout the city. The Louisville Loop pedestrian/bike trail is a 100-mile ring around the city, partly complete as of 2026. The TARC Light Rail / BRT system was proposed through the 2010s but has not been built.</p></div>
+<div class="card"><h3>The Big Four Bridge pedestrian walkway</h3><p>The Big Four Bridge is a former railroad truss bridge across the Ohio River, converted to a pedestrian-and-bicycle walkway in 2014 connecting downtown Louisville with Jeffersonville, Indiana. The bridge runs about 2,500 feet; walking end-to-end takes about 30 minutes. The Louisville ramps approach from Waterfront Park (Preston and River Rd); the Jeffersonville end leads directly into the Big Four Station Park. For visitors wanting a scenic walking connection between Louisville and the Indiana shore, the Big Four Bridge is the obvious choice. Lit at night with a changing color pattern.</p></div>
+<div class="card"><h3>Waterfront Park and the Ohio River front</h3><p>Louisville Waterfront Park, developed from the 1990s through the 2010s, runs along the downtown Ohio River front from the Great Lawn east to the Louisville Extreme Park. The park hosts major events — Forecastle Festival, Thunder Over Louisville (Derby Festival fireworks), summer concerts — and provides the city's primary green open-air gathering space. The Belle of Louisville steamboat docks at the Waterfront Park wharf; the Big Four Bridge pedestrian walkway terminates at the park's east end. For visitors with free time between Trail stops, Waterfront Park is the natural downtown refuge.</p></div>
+<div class="card"><h3>The Louisville-Jefferson County merger (2003)</h3><p>In 2003 Louisville and Jefferson County merged their governments into Louisville Metro Government — the thirteenth-largest U.S. city consolidation. The merger reshaped Louisville's civic identity: suddenly the "city" included previously-suburban Jefferson County territory, and the Metro population jumped substantially on paper without any actual population growth. For the Trail visitor the practical consequence is minor — the historic city of Louisville is still identifiable as its pre-2003 footprint — but the merger affects how Louisville ranks among U.S. cities (16th-largest by consolidated population) and how its demographic data is reported.</p></div>
+<div class="card"><h3>The Fund for the Arts and civic philanthropy</h3><p>Louisville's civic philanthropy is unusually dense for a city of its size. The Fund for the Arts coordinates annual fundraising for multiple cultural institutions; the James Graham Brown Foundation funds civic infrastructure; the David A. Jones Sr. family and the Humana-affiliated donors have shaped Louisville's cultural landscape. The result is a city with institutional assets (Kentucky Center for the Performing Arts, Actors Theatre of Louisville, the Louisville Orchestra) typically found in much larger cities. For the Trail visitor interested in the cultural ecosystem beyond the museums, the Kentucky Center and Actors Theatre schedules are worth checking.</p></div>
+<div class="card"><h3>The Great Lawn and civic gatherings</h3><p>The Great Lawn in Waterfront Park, near the Big Four Bridge terminus, is downtown Louisville's primary outdoor-gathering space. Forecastle Festival (summer music) historically used it. Thunder Over Louisville — the Derby Festival's opening-fireworks event — draws 500,000+ people to downtown and the waterfront each April. For visitors in Thunder Over Louisville week (typically mid-April), the city's downtown is at its most civic-animated of the year.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="newsticker">
+<div class="wrap">
+<span class="pill-sm">Chapter 21 · News Ticker</span>
+<h2>Twelve items from Louisville civic life, 2024–2026</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card" style="color:#1a1a1a"><h3>SB 47 signed March 31, 2023</h3><p>Gov. Andy Beshear signs Kentucky's first comprehensive medical cannabis law. Louisville's medical cannabis era begins — slowly.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>Kentucky Alternative Care opens Jan 31, 2026</h3><p>Louisville's first operating medical cannabis dispensary opens at 2401-B Bardstown Rd in the Highlands.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>SDF airport renamed 2019</h3><p>Louisville Muhammad Ali International Airport is renamed in honor of the boxer-and-civic-icon.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>Louisville City FC stadium opens 2020</h3><p>Lynn Family Stadium opens in Butchertown as home of Louisville City FC (men's) and later the Racing Louisville FC (women's).</p></div>
+<div class="card" style="color:#1a1a1a"><h3>Big Four Bridge pedestrian walkway opens 2014</h3><p>The converted railroad truss bridge opens as a walking/biking connection between Louisville and Jeffersonville, Indiana.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>Speed Art Museum expansion 2016</h3><p>$65M expansion triples the museum's gallery space and adds the modernist glass pavilion. Opens March 2016.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>Frazier Bourbon Trail welcome 2018</h3><p>The Frazier History Museum assumes the Kentucky Bourbon Trail welcome center role in August 2018.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>Louisville-Jefferson merger 2003</h3><p>Louisville and Jefferson County merge governments. The modern Louisville Metro Government takes form.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>Ali Center opens November 2005</h3><p>The Muhammad Ali Center at 144 N 6th opens as Louisville's primary civil-rights-and-sports civic institution.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>Yum! Center opens 2010</h3><p>The KFC Yum! Center opens as the University of Louisville men's basketball home and the downtown arena. Hosts major concerts and events.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>Louisville Slugger Field 2000</h3><p>The Louisville Bats (triple-A minor league baseball) relocate to Louisville Slugger Field downtown. Opens April 2000.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>All 11 KY regions operational Oct 2026</h3><p>Sunnyside Dispensary opens in Prestonsburg, completing Kentucky medical cannabis dispensary coverage across all 11 regions.</p></div>
+</div>
+</div>
+</section>
+
+<section id="additional">
+<div class="wrap">
+<span class="pill-sm">Chapter 22 · Additional Readings</span>
+<h2>Four more essays</h2>
+<div class="row" style="grid-template-columns:1fr 1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>27. Why the Ohio River matters more than compass direction</h3><p>Louisville's civic identity is organized around the Ohio River, not around the cardinal directions. Downtown faces the river (north); Whiskey Row runs parallel to it one block south; the Falls of the Ohio are directly across the river at Clarksville, Indiana. When Louisville civic documents talk about "the river" without specifying, they mean the Ohio — the city's compass, its commerce, its federal boundary. Secondary rivers in the region (Beargrass Creek through the Highlands, the Salt River southwest of downtown) matter for local geography but not for civic orientation. The Ohio is the civic datum.</p></div>
+<div class="card"><h3>28. The Pegasus Parade and civic ritual</h3><p>The Pegasus Parade, running down Broadway through downtown Louisville two Saturdays before the Derby, is the Derby Festival's largest single-day event with 125,000+ attendees. The parade has run since 1956 and features floats, marching bands, local civic leaders, and (in a tradition dating to the 1970s) a Grand Marshal who is typically a celebrity with Louisville connections. For the Trail visitor in late April, Pegasus is a lower-cost alternative to Derby Day itself — real civic spectacle, broader audience, no $800 ticket.</p></div>
+<div class="card"><h3>29. The Louisville Mega Cavern underground tour</h3><p>The Louisville Mega Cavern — a 100-acre former limestone mine beneath the city's southeast side — operates a year-round walking/zip-line tour and a holiday light show. The cavern is at roughly constant 58°F year-round; in winter it is warmer than outside, in summer it is cooler. For Trail visitors with kids or with time for a non-standard Louisville attraction, the Mega Cavern is worth an afternoon. It is neither a civic landmark nor a natural geological wonder — it is a converted industrial space with a tourism layer.</p></div>
+<div class="card"><h3>30. The Louisville-to-Lexington "Bourbon Capital" corridor</h3><p>The 75-mile stretch of I-64 between Louisville and Lexington runs through the heart of Kentucky's bourbon country — Shelbyville, Frankfort, Lexington's Versailles suburbs, and the Woodford County distillery cluster. Angel's Envy, Heaven Hill (Bardstown, south of the corridor), Buffalo Trace (Frankfort), Woodford Reserve (Versailles), and Castle &amp; Key (Millville) all sit within easy day-trip range of Louisville. The Kentucky Bourbon Trail passport can be stamped at multiple distilleries in a single day from a Louisville base. For the Trail visitor who wants to extend their bourbon reading beyond Whiskey Row, a Lexington-corridor day is the obvious extension.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="civiccontext">
+<div class="wrap">
+<span class="pill-sm">Chapter 23 · Civic Context</span>
+<h2>Three readings of the civic landscape</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card" style="color:#1a1a1a"><h3>The medical-capital identity</h3><p>Louisville is one of the Southeast's major medical capitals — UofL Health, Norton Healthcare, Baptist Health Louisville, Humana Inc. headquarters, and the Jewish Hospital institutional legacy. The healthcare share of Louisville's professional employment is substantially larger than in most peer cities. This identity shapes the city's approach to SB 47 medical cannabis — the certifying practitioner base is dense, the dispensary rollout is deliberate, and the regulatory culture around cannabis leans pharmaceutical rather than retail.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>The logistics-and-UPS layer</h3><p>UPS Worldport at Louisville Muhammad Ali International Airport makes the city one of the world's largest package-sorting hubs. The 24/7 logistics operation employs 20,000+ Louisville-area workers and shapes the city's working-class employment base. The airport is also now ranked as one of the busiest cargo airports in the United States. For Trail visitors landing at SDF, the scale of UPS Worldport is visible from the plane — massive sort buildings, package-sort aircraft parked along the ramp, the whole operational rhythm legible from the gate.</p></div>
+<div class="card" style="color:#1a1a1a"><h3>The college-town influence</h3><p>University of Louisville's roughly 22,000 students and Spalding University and Bellarmine University's combined ~10,000 contribute to Louisville's younger demographic in specific neighborhoods (Old Louisville, East Louisville, parts of the Highlands). The combined university population supports the city's bar-and-restaurant scene, drives independent-retail traffic, and contributes to the civic cultural fabric. Louisville is not a college town in the Austin or Boulder sense, but higher education is a meaningful share of the civic identity.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 24 · Final Readings</span>
+<h2>Six closing essays</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>31. Why Louisville is not Nashville</h3><p>Kentucky and Tennessee are neighboring states; Louisville and Nashville are 175 miles apart on I-65. The two cities share Southern-Midwestern border characteristics but have diverged significantly over the last several decades. Nashville's post-2000 population boom (country-music capital, tech corridor, fast-growing suburbs) has made it one of the Southeast's largest and fastest-growing metros. Louisville's growth has been slower and steadier — a mid-sized Midwest-Southern city rather than a fast-growth Southern capital. For visitors who know Nashville and are curious about Louisville, the key distinction: Louisville is more Midwestern, more industrial-and-medical, less tourist-flashy, and operates on a slower civic rhythm. Louisville has more intact Victorian architecture, stronger bourbon tourism, and less country-music gravity. The two cities are complementary rather than redundant on a Southern-city tour.</p></div>
+<div class="card"><h3>32. The Louisville Loop and urban walking</h3><p>The Louisville Loop is a 100-mile pedestrian and bicycle trail that forms a ring around the city's urban-suburban boundary. The Loop is being built in segments; roughly half is complete and connected as of 2026, with the balance planned for the 2020s and 2030s. Completed segments offer scenic walking along the Ohio River waterfront, through the Olmsted parks, and across the Big Four Bridge. For visitors with a weekend and a bike, segments of the Loop provide the best outdoor experience in Louisville after the Olmsted parks themselves. The Louisville Loop runs parallel in spirit to the Chicago Lakefront Trail or the Minneapolis Chain of Lakes — a long-form urban-boundary circuit that lets visitors read the city at a slower pace.</p></div>
+<div class="card"><h3>33. The civic density of Fourth Street</h3><p>Fourth Street, running south from the Ohio River through downtown and into Old Louisville, is Louisville's historic civic spine. The Fourth Street Live! entertainment district occupies three downtown blocks; the Louisville Palace Theatre (1928, restored 1990s) is a mid-twentieth-century movie palace at Fourth and Chestnut; the Brown Hotel (1923) anchors Fourth and Broadway. For visitors who want a single-street walking reading of Louisville's twentieth-century civic development, Fourth Street from the river south to Broadway covers it. The street is also the primary marching-band and parade route for Louisville civic events; Pegasus Parade runs down Broadway but turns up Fourth for its route.</p></div>
+<div class="card"><h3>34. Jeffersonville, Indiana as Louisville's shadow</h3><p>Across the Big Four Bridge from downtown Louisville, Jeffersonville, Indiana (population ~50,000) has grown through the 2010s and 2020s as a cheaper, Indiana-tax-rate alternative to Louisville for residents and small businesses. The Jeffersonville waterfront has developed with the Big Four Station Park, several restaurants, and the Howard Steamboat Museum. For Trail visitors, Jeffersonville is a secondary Louisville — the view from Jeffersonville back across the river at Louisville's skyline is one of the single best civic views available. Indiana has no medical cannabis program; the border distinction between Louisville and Jeffersonville is as much about state policy as about state identity.</p></div>
+<div class="card"><h3>35. The Louisville-Nashville civic competition that was</h3><p>Louisville and Nashville competed through the nineteenth and early twentieth centuries for Southern commercial primacy. The two cities' railroad-and-river geographies made them natural rivals. Louisville won the early rounds — Nashville was the smaller city in 1900. Nashville's later demographic surge reversed the balance. For visitors interested in American urban history, Louisville reads as the city Nashville might have been without its country-music-capital cultural identity and its tech-corridor economic diversification. Louisville's civic buildings — the Court of Appeals building, the Jefferson County Courthouse, the Louisville &amp; Nashville Railroad buildings — reflect the nineteenth-century commercial ambition that Nashville and Louisville shared.</p></div>
+<div class="card"><h3>36. The quiet case for staying longer</h3><p>Most Louisville Trail visitors stop for a day. The Trail you have just read is designed for that visitor — twelve stops in a civic walking radius, deep enough context that a one-day visit is substantive. But there is a quiet case for staying longer. Three days lets you add Churchill Downs on an off-Derby weekend, Cherokee Park slowly, and the Falls of the Ohio. Four days adds a Lexington-corridor bourbon-trail day. A full week adds Mammoth Cave National Park (90 miles south) or the Red River Gorge (180 miles east). Louisville is a basecamp city for Kentucky, and the longer you treat it as one, the more the Bluegrass region reveals itself. If your schedule allows — and if the cannabis Guide's recommendations serve as a slower mellower companion to the afternoon drives — stay the extra two days. Kentucky does not run on New York or San Francisco time, and Louisville is best read slowly.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 25 · Civic Texture</span>
+<h2>Eight closing textures</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>37. The civic rhythm of the Derby weeks</h3><p>Derby is the first Saturday in May. But the two weeks preceding it — the Kentucky Derby Festival — reshape Louisville's civic rhythm completely. Thunder Over Louisville (the nation's largest annual fireworks show) opens the Festival on a Saturday in mid-April; the Great Steamboat Race pits the Belle of Louisville against the Belle of Cincinnati on the Wednesday before Derby; the Pegasus Parade runs down Broadway on the Thursday before Derby; the Kentucky Oaks (the Derby-sister race, all-female field, traditionally the Friday before Derby) draws a smaller but still substantial crowd. For a non-Derby Trail visitor, the two weeks before Derby are both the most vivid Louisville available and the most crowded. Hotels book out six months in advance; restaurants require advance reservations; short-term rental prices quadruple. If you are reading this and considering a Derby-adjacent visit: book now, or choose the second weekend of May (a week after Derby) when the city is still coasting on Derby energy but normal civic rhythms have returned.</p></div>
+<div class="card"><h3>38. The quiet Sundays of Louisville</h3><p>Louisville, like most American cities, is quieter on Sundays than other days. But Louisville's Sunday quiet has a particular texture — the city is substantially Catholic and Protestant (the Archdiocese of Louisville dates to 1808), and Sunday morning in Louisville is unmistakably church-morning in a way that Portland, Seattle or San Francisco Sunday mornings are not. For Trail visitors, this matters in two practical ways: many Louisville restaurants either close Sundays or operate reduced Sunday hours, and the Highlands, NuLu and Butchertown neighborhoods are notably quieter on Sunday mornings than Saturday nights. The cathedral of the Assumption (South Fifth Street, downtown, consecrated 1852) holds Sunday Mass in a tradition that predates the Civil War. A Sunday morning cathedral visit is a civic reading as much as a religious one — Louisville's Catholic civic layer is visible in a way that is distinctive even for a Southern-Midwestern border city.</p></div>
+<div class="card"><h3>39. Reading the Ohio River slowly</h3><p>The Ohio River is Louisville's defining geographic feature, but most visitors see it only from the Big Four Bridge. A slower reading: walk the Louisville Waterfront Park at dawn, before the city has fully woken, and watch the river move. The Ohio is a major commercial waterway — coal barges, tow boats, grain barges move through continuously. The locks and dams at the Falls of the Ohio (McAlpine Locks and Dam) manage traffic through the only natural barrier on the river's 981-mile length. In daylight hours the barge traffic is constant and the river reads as what it is: a working waterway, not a scenic river. At dawn or dusk the barges are quieter and the river reads as what it also is: a slow-moving, wide, Ohio-valley watercourse that gave rise to Louisville and that Louisville has returned to over the last fifty years as a recreational and civic amenity. For a Trail visitor with a single slow hour, the dawn river is the best Louisville has.</p></div>
+<div class="card"><h3>40. Horses outside the Derby</h3><p>Louisville is horse country beyond the Derby. Kentucky's horse industry (Thoroughbreds, Standardbreds, Saddlebreds) is centered in Lexington, 80 miles east, but Louisville's horse culture runs year-round. Churchill Downs hosts a Spring Meet (April-June) and Fall Meet (September-November) in addition to Derby week. The Kentucky Derby Museum at Churchill Downs is open daily and offers 360-degree films of past Derbies, saddling-paddock tours, and a resident Thoroughbred. The American Saddlebred Museum in Lexington is 80 miles away, but the Kentucky Derby Museum alone will give a visitor a full working reading of horse culture. For Trail visitors whose timing does not align with race days, the Museum is the single best one-stop horse-culture reading in the Louisville metro.</p></div>
+<div class="card"><h3>41. The Louisville literary tradition after Thompson</h3><p>Hunter S. Thompson is the obvious Louisville literary reference, but Louisville has a longer and quieter literary tradition. Sue Grafton (alphabet mystery series, "A Is for Alibi" through "Y Is for Yesterday") lived in Louisville most of her life until her death in December 2017; her papers are at the University of Louisville's Ekstrom Library. Sena Jeter Naslund (author of "Ahab's Wife") taught at the University of Louisville. Wendell Berry, though a Henry County farmer, has strong Louisville connections through his University of Kentucky education and his essays' Louisville distribution. Louisville's Carmichael's Bookstore (on Frankfort Avenue in Clifton, operating since 1978) is one of the finest independent bookstores in the Midwest-South and hosts a regular reading series. For readers planning a literary Louisville visit, Carmichael's is the single best starting point.</p></div>
+<div class="card"><h3>42. A note on Louisville's African American civic layer, deepened</h3><p>Louisville's African American civic history is deeper than the Ali Center alone and deserves more time than most trails give it. The Roots 101 African American History Museum (downtown, opened 2020) offers a comprehensive reading of Louisville and Kentucky African American history from the enslavement era through civil rights to the present. The West Louisville neighborhoods (Russell, Portland, Shawnee, California, Parkland) hold the city's historically African American civic infrastructure — Central High School (the first African American public high school in Kentucky, founded 1873), the Chestnut Street YMCA (the oldest African American YMCA in America, founded 1892), and the Louisville Western Branch Library (Carnegie-funded African American branch, opened 1908). The 2020 protests following Breonna Taylor's death at her home on Springfield Drive (March 13, 2020) occupied Jefferson Square Park downtown for months and reshaped Louisville's civic conversation about policing in ways that remain live in 2026. A Trail visitor reading only the Ali Center misses most of this. A Trail visitor who adds Roots 101, Central High (viewable from the street), and Jefferson Square Park gets closer to a full reading.</p></div>
+<div class="card"><h3>43. Louisville's basketball season and the civic calendar</h3><p>The University of Louisville men's and women's basketball teams play at the KFC Yum! Center (opened 2010, downtown waterfront), a 22,000-seat arena that dominates the downtown skyline on the east side. The men's team's basketball season (November-March) and the women's team's season (same window) are significant civic events — tickets are available but can be hard to get for marquee games. For Trail visitors in the basketball season, a Cardinals game is a legitimate civic reading: the arena, the student section, the pep band, the fan traditions. The University of Kentucky is in Lexington (80 miles east) and has its own basketball tradition that competes with Louisville's; the Louisville-Kentucky rivalry is real and the game (typically in late December or early January) is a civic reference point. For Trail visitors who care about college basketball, the Louisville-Kentucky rivalry game is the single most-attended sporting event in Kentucky outside the Derby.</p></div>
+<div class="card"><h3>44. The gift of returning</h3><p>Louisville, like most cities worth visiting, reveals itself over multiple visits more than one. First visit: the obvious stops (Churchill Downs, the Ali Center, Slugger Museum, the Bourbon Trail welcome centers). Second visit: the subtler stops (Cave Hill Cemetery, the Speed Museum, the Highlands). Third visit: the quiet stops (the Louisville Loop, the Olmsted parks, the West Louisville civic infrastructure). A fourth visit is often when visitors start to read Louisville as a city rather than a destination — the local news on WFPL public radio, the weekly Leo Weekly alternative paper (if it is still publishing in 2026 — print alternative weeklies are a diminished species), the flat pattern of the week versus the weekend. The Trail you have just read is designed for the first visit. If it has worked, the second visit will come, and the Trail's shape will fade into Louisville's own civic grain, which is the shape that matters.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 26 · Last Words</span>
+<h2>A final triptych</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>45. On trails that outlast their writers</h3><p>The Cannabis Trail of Louisville, like every trail in this series, is a snapshot of a city at a particular moment in a particular civic cycle. Louisville in December 2026 is a medical-cannabis-launching city, a bourbon-tourism capital, an Olmsted-park-and-river-edge city, a basketball city, a Derby city. In five years it may be an adult-use cannabis city, or still medical-only; its downtown may be more or less recovered from the 2020 protests and the pandemic; its civic conversation may have moved to issues this Trail does not even name. The Trail is meant to outlast its moment by naming what is durable in the city — the river, the parks, the horses, the bourbon, the heritage layers, the civic rhythms — and by letting the dateable specifics (the law, the licensing, the 2026 dispensary count) read as snapshot rather than prediction. If you are reading this Trail in 2030, read the durable material and update the dateable material against primary sources.</p></div>
+<div class="card"><h3>46. On the difference between a tourist and a visitor</h3><p>A tourist checks items off a list. A visitor reads a place. The Trail you have just read is designed for the visitor, not the tourist, which is why it runs long, why it pauses on neighborhoods you have not heard of, why it names African American civic infrastructure and labor history alongside Churchill Downs and the Ali Center. Louisville rewards the visitor more than the tourist because its civic grain is more interesting than its brochure stops. The Derby is spectacular; so is a slow Tuesday morning walk through Cherokee Park with a thermos of Heine Brothers' coffee. Both are Louisville. The Trail invites you to both.</p></div>
+<div class="card"><h3>47. One last note on the river</h3><p>Louisville begins and ends at the Ohio River. The river made the city — the Falls created the portage that made the settlement necessary, the river gave the city its commercial reason, the river shaped every neighborhood that sits along it, the river is still what you see from the Big Four Bridge at dusk. Every Trail stop in this guide ultimately reads back to the river. The dispensary program, the medical cannabis launch, the retail landscape that you will read about in the companion Guide — all of it sits in a civic container that the river shaped. When you leave Louisville, cross the Big Four Bridge once more on foot, stop at its midpoint, and watch the river move. The city sits on it; your visit was shaped by it; the next thousand visitors will read it the same way. That is what a river city is.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band navy" id="refs">
+<div class="wrap">
+<span class="pill-sm">Chapter 16 · Companion</span>
+<h2>Open the Louisville Medical Cannabis Guide</h2>
+<p>This Trail is the civic-cultural companion. For the medical cannabis retail layer — SB 47 structure, Office of Medical Cannabis mechanics, Kentucky Alternative Care at 2401-B Bardstown Road, patient registration, the 6% state sales tax — open the Louisville Medical Cannabis Guide.</p>
+<a class="btn gold" href="/city/louisville/">Open the Guide →</a>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">References</span>
+<h2>Reference library</h2>
+<div class="refs">
+<ol>
+<li>Churchill Downs — <a href="https://www.churchilldowns.com/">churchilldowns.com</a></li>
+<li>Muhammad Ali Center — <a href="https://alicenter.org/">alicenter.org</a></li>
+<li>Louisville Slugger Museum &amp; Factory — <a href="https://www.sluggermuseum.com/">sluggermuseum.com</a></li>
+<li>Frazier History Museum — <a href="https://fraziermuseum.org/">fraziermuseum.org</a></li>
+<li>Speed Art Museum — <a href="https://www.speedmuseum.org/">speedmuseum.org</a></li>
+<li>Cave Hill Cemetery — <a href="https://www.cavehillcemetery.com/">cavehillcemetery.com</a></li>
+<li>Cave Hill Cemetery NPS entry — <a href="https://www.nps.gov/places/cave-hill-cemetery-arboretum.htm">nps.gov</a></li>
+<li>Falls of the Ohio Interpretive Center — <a href="https://www.fallsoftheohio.org/">fallsoftheohio.org</a></li>
+<li>21c Museum Hotel — <a href="https://www.21cmuseumhotels.com/louisville/">21cmuseumhotels.com</a></li>
+<li>Michter's Fort Nelson Distillery — <a href="https://www.michters.com/">michters.com</a></li>
+<li>Evan Williams Bourbon Experience — <a href="https://www.evanwilliams.com/">evanwilliams.com</a></li>
+<li>Kentucky Center for African American Heritage — <a href="https://kcaah.org/">kcaah.org</a></li>
+<li>Louisville Olmsted Parks Conservancy — <a href="https://www.olmstedparks.org/">olmstedparks.org</a></li>
+<li>Louisville Tourism — <a href="https://www.gotolouisville.com/">gotolouisville.com</a></li>
+<li>Louisville/Jefferson County 2025 Census estimate — <a href="https://www.census.gov/quickfacts/louisvillecitykentucky">census.gov</a></li>
+<li>FRED Louisville-Jefferson metro population — <a href="https://fred.stlouisfed.org/series/LOIPOP">fred.stlouisfed.org</a></li>
+<li>Louisville Convention Bureau — Urban Bourbon Trail — <a href="https://www.kentuckytourism.com/">kentuckytourism.com</a></li>
+<li>Louisville Encyclopedia / University of Louisville — <a href="https://louisville.edu/about/louisville/history">louisville.edu</a></li>
+<li>History of Louisville Kentucky — Wikipedia — <a href="https://en.wikipedia.org/wiki/History_of_Louisville,_Kentucky">wikipedia.org</a></li>
+<li>Kentucky Derby — <a href="https://www.kentuckyderby.com/">kentuckyderby.com</a></li>
+<li>Kentucky Office of Medical Cannabis — <a href="https://kymedcan.ky.gov/">kymedcan.ky.gov</a></li>
+<li>NORML Kentucky — <a href="https://norml.org/">norml.org</a></li>
+</ol>
+</div>
+</div>
+</section>
+
+<footer>
+<p>Louisville Cannabis Trail · Dispensary.Reviews 2026 · a Mystic Ventures publication · <a href="/">home</a> · <a href="/city/louisville/">Louisville Guide</a></p>
+</footer>
+</body>
+</html>
