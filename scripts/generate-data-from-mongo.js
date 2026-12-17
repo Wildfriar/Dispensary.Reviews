@@ -11,6 +11,7 @@ const path = require('path');
 const vm = require('vm');
 const d3 = require('d3-geo');
 const { MongoClient } = require('mongodb');
+const { toSpaFields, DETAIL_PROJECTION } = require('./lib/listing-details.js');
 
 const root = path.join(__dirname, '..');
 const dataFile = path.join(root, 'site', 'data.js');
@@ -50,7 +51,7 @@ function catsFromListing(l) {
     { projection: { slug: 1, name: 1, city: 1, state: 1, address1: 1, zip: 1,
       lat: 1, lon: 1, phone: 1, website: 1, featuredImage: 1, isMedical: 1,
       isRecreational: 1, mainTag: 1, featureTier: 1, rating: 1, reviewCount: 1,
-      description: 1 } },
+      description: 1, ...DETAIL_PROJECTION } },
   ).toArray();
 
   console.log(`[gen] read ${listings.length} listings from Mongo`);
@@ -76,7 +77,9 @@ function catsFromListing(l) {
     if (l.featureTier === 'premium') o.tier = 'premium';
     else if (l.featureTier === 'select') o.tier = 'select';
     if (o.tier) { o.sel = 1; if (o.tier === 'premium') o.prem = 1; }
-    // Detail fields (desc, phone, website) stay out of the SPA payload; a
+    // Select / Premium profiles render their detail fields from data.js.
+    if (o.tier) Object.assign(o, toSpaFields(l));
+    // Detail fields (desc, phone, website) stay out of the SPA payload for free listings; a
     // Cloudinary image suffix is included so list/card renders can show the
     // real storefront. Placeholders are omitted (SPA falls back to local stock).
     if (l.featuredImage && !l.featuredImageIsPlaceholder) {
