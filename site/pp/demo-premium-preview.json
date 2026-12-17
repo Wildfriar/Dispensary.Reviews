@@ -1,0 +1,29 @@
+{
+ "logo": null,
+ "photos": [
+  {"u":"img/L/s4.jpg","c":"Storefront (sample)","k":"storefront"},
+  {"u":"img/L/s1.jpg","c":"Showroom (sample)","k":"interior"},
+  {"u":"img/L/s2.jpg","c":"Product displays (sample)","k":"interior"},
+  {"u":"img/L/s3.jpg","c":"Checkout counter (sample)","k":"brand"},
+  {"u":"img/L/s5.jpg","c":"Entrance (sample)","k":"other"},
+  {"u":"img/L/s6.jpg","c":"Lounge area (sample)","k":"other"}
+ ],
+ "storyTitle": "Your story goes here",
+ "story": ["This sample section is where a Premium dispensary tells its own story: who founded it, when it opened and what makes the shop different.", "Premium members can add their history, team, cultivation partners and community work, along with photos of the store."],
+ "hl": [
+  {"t":"Flagship location","x":"Highlight what makes your store worth the trip."},
+  {"t":"Expert budtenders","x":"Show off staff training and product education."},
+  {"t":"Easy parking","x":"Tell first-time visitors exactly where to go."},
+  {"t":"Member rewards","x":"Promote your loyalty program and deals."}
+ ],
+ "visit": {"parking":"On-site lot (sample)","walkIns":"Walk-ins welcome (sample)","idPolicy":"21+ with valid government photo ID","pickup":"Express pickup counter (sample)"},
+ "lic": {"n":"SAMPLE-0000","reg":"State cannabis regulator","url":null},
+ "social": {},
+ "founded": null,
+ "video": null,
+ "faqs": [{"q":"Is this a real dispensary?","a":"No. This is a demo of the Premium listing layout on Dispensary.Reviews."}],
+ "hw": {"mon":"09:00-21:00","tue":"09:00-21:00","wed":"09:00-21:00","thu":"09:00-21:00","fri":"09:00-21:00","sat":"09:00-21:00","sun":"10:00-19:00"},
+ "hnote": null,
+ "src": [],
+ "at": "December 2026"
+}
