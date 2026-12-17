@@ -327,19 +327,32 @@ console.log(`Google Maps key injected into ${keyed} page${keyed === 1 ? '' : 's'
 // Appended at build time, scoped to /city/** and /trail/**; source bytes, parity
 // checks and section counts are unaffected. Fully reversible — delete this block.
 const LAYOUT_STD = '<style id="dr-layout-std">' +
-  // Unify horizontal spacing. These pages mix section containers: some sections sit
-  // inside <div class="wrap"> (1140px), some are bare <section> at body level (were
-  // full-bleed, edge to edge), some wrap their own content, and colored bands are
-  // full-bleed with an inner .narrow. Normalize ALL of them to the SAME centered
-  // 1140px content column (matching .wrap / the hero), so every section shares the
-  // same left/right spacing. (box-sizing:border-box is set globally, so 1140 − 48
-  // padding = 1092 content everywhere.)
-  // 1) Bare body-level sections -> behave like .wrap (centered 1140, 24px gutters).
-  'body>.sec,body>.split{max-width:1140px;margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px}' +
-  // 2) A .wrap nested INSIDE a section must not double up — its parent now controls width.
-  '.sec>.wrap{max-width:none;padding-left:0;padding-right:0}' +
-  // 3) The narrow reading column (section-level and band-inner) matches the wrap width.
-  '.narrow{max-width:1140px}' +
+  // Unify horizontal spacing across both layout generations. These pages mix section
+  // containers at varying nesting depth: a section may be a direct <body> child or sit
+  // inside one or even two <div class="wrap">; colored bands may be full-bleed at body
+  // level OR nested inside a .wrap; and the reading column (.narrow) appears at several
+  // depths. Any padded ancestor stacks, so text landed on three different left edges
+  // (134 / 158 / 182 px at 1440). The model below forces ONE 1140-centered column
+  // (1140 − 48 = 1092 content, box-sizing:border-box is global) by giving the 24px
+  // gutter to exactly the OUTERMOST block and collapsing everything nested below it.
+  // This is an override layer sitting on top of two hand-authored CSS generations, some
+  // of whose own selectors (e.g. newer-gen `.sec.narrow{padding:52px 0}`, specificity
+  // 0,0,2,0) out-rank a plain `body>.sec`. The horizontal gutter / width declarations
+  // below therefore carry !important so the one-column model wins everywhere; vertical
+  // padding, colors and the two-column splits' internals are left untouched.
+  // A) The single gutter + centered 1140 column: the outermost block of each section,
+  //    a direct child of <body> — a .wrap, a bare .sec, or a two-column .split.
+  'body>.wrap,body>.sec,body>.split{max-width:1140px!important;margin-left:auto!important;margin-right:auto!important;padding-left:24px!important;padding-right:24px!important}' +
+  // B) Full-bleed body-level bands keep their edge-to-edge background; the gutter moves
+  //    to the band's inner block so its text aligns to the SAME column as everything else.
+  'body>.band{max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}' +
+  'body>.band>.narrow,body>.band>.wrap{max-width:1140px!important;margin-left:auto!important;margin-right:auto!important;padding-left:24px!important;padding-right:24px!important}' +
+  // C) Any wrap / narrow / sec / band nested BELOW the outermost gutter adds no further
+  //    horizontal space and fills its parent — so double-nested wraps, inner reading
+  //    columns and bands-inside-a-wrap never double- or triple-indent the text.
+  //    (Band selectors target only depths BELOW the band's direct child, so they never
+  //    cancel rule B's gutter on a body-level band's own inner .narrow / .wrap.)
+  'body>.wrap .wrap,body>.wrap .narrow,body>.wrap .sec,body>.wrap .band,body>.sec .narrow,body>.sec .wrap,body>.split .wrap,body>.split .narrow,body>.band>.wrap .narrow,body>.band>.narrow .narrow{max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}' +
   // Equal-height cards: grid children share the tallest card's height so rows align.
   '.timeline,.cards,.profs{align-items:stretch}' +
   '.timeline>.tev,.cards>.card,.profs>.prof{height:100%}' +
