@@ -356,6 +356,13 @@ const LAYOUT_STD = '<style id="dr-layout-std">' +
   // Equal-height cards: grid children share the tallest card's height so rows align.
   '.timeline,.cards,.profs{align-items:stretch}' +
   '.timeline>.tev,.cards>.card,.profs>.prof{height:100%}' +
+  // D) Vertical rhythm. Every .sec / .band carries a 56px bottom margin. Between two
+  //    full-bleed same-color bands (e.g. Denver History + Deep Dive, both #eef6f7) that
+  //    margin is a strip of white PAGE background between two colored blocks — it reads
+  //    as a glitch. Collapse the gap so consecutive bands sit flush, and tighten the
+  //    inter-section gap overall so the page breathes without large white voids.
+  'body>.sec,body>.band{margin-bottom:34px}' +
+  'body>.band:has(+.band){margin-bottom:0!important}' +
   '</style>';
 let spaced = 0;
 (function standardize(dir) {
