@@ -327,10 +327,18 @@ console.log(`Google Maps key injected into ${keyed} page${keyed === 1 ? '' : 's'
 // Appended at build time, scoped to /city/** and /trail/**; source bytes, parity
 // checks and section counts are unaffected. Fully reversible — delete this block.
 const LAYOUT_STD = '<style id="dr-layout-std">' +
-  // Full-width sections: widen the narrow reading column to the hero/.wrap width so
-  // EVERY section shares the same left/right spacing as the first (hero) section and
-  // body sentences fill the line. .sec.narrow sections fill the wrap; .band .narrow
-  // text centers to the same 1140 column inside the full-bleed colored bands.
+  // Unify horizontal spacing. These pages mix section containers: some sections sit
+  // inside <div class="wrap"> (1140px), some are bare <section> at body level (were
+  // full-bleed, edge to edge), some wrap their own content, and colored bands are
+  // full-bleed with an inner .narrow. Normalize ALL of them to the SAME centered
+  // 1140px content column (matching .wrap / the hero), so every section shares the
+  // same left/right spacing. (box-sizing:border-box is set globally, so 1140 − 48
+  // padding = 1092 content everywhere.)
+  // 1) Bare body-level sections -> behave like .wrap (centered 1140, 24px gutters).
+  'body>.sec,body>.split{max-width:1140px;margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px}' +
+  // 2) A .wrap nested INSIDE a section must not double up — its parent now controls width.
+  '.sec>.wrap{max-width:none;padding-left:0;padding-right:0}' +
+  // 3) The narrow reading column (section-level and band-inner) matches the wrap width.
   '.narrow{max-width:1140px}' +
   // Equal-height cards: grid children share the tallest card's height so rows align.
   '.timeline,.cards,.profs{align-items:stretch}' +
