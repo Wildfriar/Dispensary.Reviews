@@ -15,7 +15,8 @@
 //   enrichment                        {at, status, sources, notes, previous, researched}
 //
 // Dry run by default. Pass --apply to write.
-// Usage: node scripts/apply-enrichment.js <dir> [--apply] [--report <file>]
+// Usage: node scripts/apply-enrichment.js <dir> [--apply] [--report <file>] [--only slug1,slug2]
+// --only limits the run to those slugs (e.g. newly tiered listings), leaving the rest untouched.
 require('dotenv').config({ quiet: true });
 const fs = require('fs');
 const path = require('path');
@@ -69,7 +70,11 @@ const hostPath = u => { try { const x = new URL(L.normUrl(u)); return (x.host.re
   const c = new MongoClient(process.env.MONGODB_URI);
   await c.connect();
   const col = c.db(process.env.MONGODB_DB || 'dispensary_reviews').collection('listings');
-  const docs = await col.find({ featureTier: { $in: ['premium', 'select'] } }).toArray();
+  const oi = args.indexOf('--only');
+  const only = oi >= 0 ? String(args[oi + 1] || '').split(',').filter(Boolean) : null;
+  const q = { featureTier: { $in: ['premium', 'select'] } };
+  if (only) q.slug = { $in: only };
+  const docs = await col.find(q).toArray();
   console.log(`[enrich] ${docs.length} tiered listings in Mongo`);
 
   const now = new Date();
