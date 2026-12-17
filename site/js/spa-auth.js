@@ -60,29 +60,36 @@
     }
 
     // Insert description if the SPA printed the fallback template.
+    // Replace the description only when the SPA printed a short generated fallback.
     const descEl = document.querySelector('.desc');
-    if (descEl && l.description && l.description.length > 20) {
-      // Replace only if the current text looks like the generated fallback.
+    if (descEl && l.description && l.description.length > 20 && descEl.textContent.trim().length < 160) {
       descEl.textContent = l.description;
     }
 
-    // Build a contact strip if phone/website were missing from data.js.
-    if (l.phone || l.website || l.email) {
-      let strip = document.getElementById('api-contact-strip');
+    // Contact strip: only for details the SPA page did not already show.
+    // It sits ABOVE the .dbody grid, never inside it (inside, it takes over a grid cell).
+    const page = document.querySelector('.dtop') ? document : null;
+    const hasTel = page && document.querySelector('.dtop a[href^="tel:"], .dbody a[href^="tel:"]');
+    const hasWeb = page && document.querySelector('.dbody .extras a[target="_blank"], .dbody a[rel~="noopener"][href^="http"]');
+    const ownEmail = l.email && /@dispensary\.reviews$/i.test(l.email);
+    const bits = [];
+    if (l.phone && !hasTel) bits.push(`📞 <a href="tel:${esc(l.phone.replace(/[^0-9+]/g,''))}" style="color:#026873">${esc(l.phone)}</a>`);
+    if (l.website && !hasWeb) {
+      const href = l.website.startsWith('http') ? l.website : 'https://' + l.website;
+      bits.push(`🌐 <a href="${esc(href)}" target="_blank" rel="noopener" style="color:#026873">${esc(l.website.replace(/^https?:\/\//,'').replace(/\/$/,''))}</a>`);
+    }
+    if (l.email && !ownEmail) bits.push(`✉️ <a href="mailto:${esc(l.email)}" style="color:#026873">${esc(l.email)}</a>`);
+    let strip = document.getElementById('api-contact-strip');
+    if (!bits.length) { if (strip) strip.remove(); }
+    else {
       if (!strip) {
         strip = document.createElement('div');
         strip.id = 'api-contact-strip';
         strip.style.cssText = 'display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:12px 0 18px;padding:12px 14px;background:#f6f7f5;border-radius:10px';
-        const anchor = document.querySelector('.dbody') || document.querySelector('#app');
-        if (anchor) anchor.prepend(strip);
+        const grid = document.querySelector('.dbody');
+        if (grid) grid.before(strip);
+        else { const app = document.querySelector('#app'); if (app) app.prepend(strip); }
       }
-      const bits = [];
-      if (l.phone) bits.push(`📞 <a href="tel:${esc(l.phone.replace(/[^0-9+]/g,''))}" style="color:#026873">${esc(l.phone)}</a>`);
-      if (l.website) {
-        const href = l.website.startsWith('http') ? l.website : 'https://' + l.website;
-        bits.push(`🌐 <a href="${esc(href)}" target="_blank" rel="noopener" style="color:#026873">${esc(l.website.replace(/^https?:\/\//,'').replace(/\/$/,''))}</a>`);
-      }
-      if (l.email) bits.push(`✉️ <a href="mailto:${esc(l.email)}" style="color:#026873">${esc(l.email)}</a>`);
       strip.innerHTML = bits.join(' ');
     }
 
