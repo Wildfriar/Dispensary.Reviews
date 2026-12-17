@@ -353,6 +353,19 @@ const LAYOUT_STD = '<style id="dr-layout-std">' +
   //    (Band selectors target only depths BELOW the band's direct child, so they never
   //    cancel rule B's gutter on a body-level band's own inner .narrow / .wrap.)
   'body>.wrap .wrap,body>.wrap .narrow,body>.wrap .sec,body>.wrap .band,body>.sec .narrow,body>.sec .wrap,body>.split .wrap,body>.split .narrow,body>.band>.wrap .narrow,body>.band>.narrow .narrow{max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}' +
+  // E) A third primitive (billings, wilmington) puts the column in a .wrap nested one
+  //    level inside a body-level <section> (plain, .band or .band-gold) at 1180px/28px
+  //    (guide) or 1100px (trail) — rules A/B/C miss it because the .wrap is not a direct
+  //    body child. Normalize that inner column to the standard 1140/24. (More specific
+  //    B/C rules keep winning on the other generations, e.g. Denver map body>.sec>.wrap.)
+  'body>section>.wrap{max-width:1140px!important;margin-left:auto!important;margin-right:auto!important;padding-left:24px!important;padding-right:24px!important}' +
+  // F) Content fills the column — no sub-column reading cap that leaves a right-hand
+  //    gutter. .lede intro lines are capped at 720px (540 on billings/wilmington) and
+  //    some content boxes carry an inline max-width:720px (e.g. the pre-trip checklist
+  //    card); both left-align and strand ~370px of white on the right. Let them fill the
+  //    1092px column like the hero. (Grid CELLS keep their width — they have no such cap.)
+  '.lede,.sub{max-width:none!important}' +
+  '[style*="max-width:720px"],[style*="max-width: 720px"]{max-width:none!important}' +
   // Equal-height cards: grid children share the tallest card's height so rows align.
   '.timeline,.cards,.profs{align-items:stretch}' +
   '.timeline>.tev,.cards>.card,.profs>.prof{height:100%}' +
@@ -362,7 +375,11 @@ const LAYOUT_STD = '<style id="dr-layout-std">' +
   //    as a glitch. Collapse the gap so consecutive bands sit flush, and tighten the
   //    inter-section gap overall so the page breathes without large white voids.
   'body>.sec,body>.band{margin-bottom:34px}' +
-  'body>.band:has(+.band){margin-bottom:0!important}' +
+  //    Flush ANY band immediately followed by a band — at any nesting depth and across
+  //    both color-class conventions (.band / .band.gold / .band-gold) — so two full-bleed
+  //    color blocks never show a white page stripe between them (covers Denver History+
+  //    Deep Dive, billings band->band-gold, the nested new-haven trail bands).
+  '.band:has(+.band),.band:has(+.band-gold),.band-gold:has(+.band),.band-gold:has(+.band-gold){margin-bottom:0!important}' +
   '</style>';
 let spaced = 0;
 (function standardize(dir) {
