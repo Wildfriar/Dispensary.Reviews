@@ -173,11 +173,18 @@ ${(() => {
   catch { return ''; }
   return `<dt>Website</dt><dd><a href="${esc(raw)}" target="_blank" rel="noopener noreferrer nofollow">${esc(l.website)}</a></dd>`;
 })()}
+${l.hours ? `<dt>Hours</dt><dd>${esc(l.hours)}${l.hoursNote ? ' · ' + esc(l.hoursNote) : ''}</dd>` : ''}
 </dl>
 <p style="margin-top:20px"><a class="cta" href="${SITE}/#d-${esc(l._id)}">See on interactive map →</a> <a class="cta ghost" href="${SITE}/state/${stateCode.toLowerCase()}/">All ${esc(stateName)} dispensaries</a></p>
 </div>
 </div>
 ${l.description ? `<div class="card"><h2>About ${esc(l.name)}</h2><p>${esc(l.description)}</p></div>` : ''}
+${(() => {
+  const rows = [['Products', l.productCategories], ['Amenities', l.amenities], ['Payment accepted', l.paymentMethods]]
+    .filter(([, v]) => Array.isArray(v) && v.length);
+  if (!rows.length) return '';
+  return `<div class="card"><h2>Products, amenities &amp; payment</h2>${rows.map(([k, v]) => `<p><b>${k}:</b> ${v.map(esc).join(', ')}</p>`).join('')}</div>`;
+})()}
 <div class="card">
 <h2>Visiting this dispensary</h2>
 <p>${esc(l.name)} is a licensed ${esc(typesLabel)} cannabis retailer in ${esc(l.city)}, ${esc(stateName)}. Call ahead to confirm hours, ID requirements and current menu availability before visiting. Cannabis remains federally illegal outside state-legal programs; purchases are limited to in-state sales.</p>
