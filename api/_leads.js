@@ -1,4 +1,4 @@
-// POST /api/leads  { listingId, name, email, phone?, message, website? (honeypot) }
+// POST /api/leads (rewritten to api/listings.js?op=leads; underscore file = not its own function)  { listingId, name, email, phone?, message, website? (honeypot) }
 // Saves a "Contact Now" message for a Premium listing into the `leads`
 // collection (status 'new'), for the listing owner / admin to follow up.
 // Public endpoint: guarded by an origin check, a per-IP rate limit, a
