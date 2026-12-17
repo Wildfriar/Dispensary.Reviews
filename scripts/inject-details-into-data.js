@@ -27,10 +27,14 @@ const { toSpaFields, SPA_KEYS, DETAIL_PROJECTION } = require('./lib/listing-deta
   await client.close();
   const bySlug = Object.fromEntries(rows.map(r => [r.slug, r]));
 
-  let updated = 0, verified = 0, withHours = 0;
+  let updated = 0, verified = 0, withHours = 0, stripped = 0;
   for (const l of data.listings) {
     const doc = bySlug[l.id];
-    if (!doc || !(l.tier === 'select' || l.tier === 'premium')) continue;
+    if (!doc || !(l.tier === 'select' || l.tier === 'premium')) {
+      // Untiered listings carry no researched details (e.g. after losing a tier).
+      if (l.v) { for (const k of SPA_KEYS) delete l[k]; stripped++; }
+      continue;
+    }
     for (const k of SPA_KEYS) delete l[k];
     Object.assign(l, toSpaFields(doc));
     updated++;
@@ -40,6 +44,6 @@ const { toSpaFields, SPA_KEYS, DETAIL_PROJECTION } = require('./lib/listing-deta
 
   const js = 'window.__DATA=' + JSON.stringify(data) + ';\n';
   fs.writeFileSync(dataFile, js);
-  console.log(`[details] tiered in mongo=${rows.length} updated in data.js=${updated} verified=${verified} with hours=${withHours}`);
+  console.log(`[details] tiered in mongo=${rows.length} updated in data.js=${updated} verified=${verified} with hours=${withHours} stripped=${stripped}`);
   console.log(`[details] data.js ${(before / 1048576).toFixed(2)} MB -> ${(js.length / 1048576).toFixed(2)} MB`);
 })().catch(e => { console.error(e); process.exit(1); });

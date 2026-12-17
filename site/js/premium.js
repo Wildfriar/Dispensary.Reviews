@@ -167,7 +167,6 @@ ${vid || soc.length ? `<section class="pm-card"><div class="pm-k">More from ${es
  ${lic ? `<div class="pm-row"><span>State license</span>${lic.url && safeUrl(lic.url) ? `<a href="${esc(lic.url)}" target="_blank" rel="noopener nofollow">${esc(lic.n)}</a>` : esc(lic.n)}${lic.reg ? `<small> · ${esc(lic.reg)}</small>` : ''}</div>` : ''}
  ${vis.parking ? `<div class="pm-row"><span>Parking</span>${esc(vis.parking)}</div>` : ''}
  <p class="pm-fine">Holiday hours may differ.</p></section>
- <section class="pm-card pm-cta"><div class="pm-k">Get in touch</div><h3>Questions for ${esc(l.n)}?</h3><p class="pm-fine">Send a message straight to the dispensary, or call during opening hours.</p><div class="pm-acts">${l.ph ? `<a class="btn-tl" href="${telH(l)}" style="text-decoration:none">Call</a>` : ''}<button class="btn-gd" data-modal="contact" data-for="${l.id}">Contact Now</button></div></section>
 </aside></div>
 <div class="nearby"><div><div class="shead" style="margin-bottom:6px"><div><h2 style="font:600 22px/1.3 var(--sora);color:var(--ink);margin:0">Other nearby dispensaries</h2></div><a class="btn-ot" style="padding:8px 14px;font-size:13px;border-color:#999;color:#111" href="#explore-${l.s.toLowerCase()}">See All</a></div><div class="rgrid">${near.map(rcard).join('')}</div></div><div class="mapc" id="nmap"></div></div>
 <dialog class="pm-lb" id="pm-lb"><div class="pm-lbh"><b id="pm-lbt"></b><button class="btn-ot" id="pm-lbx">Close ×</button></div><img id="pm-lbi" alt=""></dialog>
@@ -208,6 +207,52 @@ ${vid || soc.length ? `<section class="pm-card"><div class="pm-k">More from ${es
       drawMap($('#nmap'), D.listings.filter(x => x.s === l.s));
       const lm = $('#lmap'); if (lm) drawMap(lm, [l]);
     });
+  };
+
+  // ---------- Contact popup (replaces the generic modal for listings) ----------
+  window.openContact = async function (l) {
+    bind();
+    const P = (l.id in cache) ? cache[l.id] : await Promise.race([load(l.id), new Promise(r => setTimeout(() => r(null), 1500))]);
+    const tz = tzFor(l), st = P ? status(P.hw, tz) : null;
+    const addr = `${l.a}, ${l.c}, ${l.s} ${l.z || ''}`.trim();
+    const dir = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(`${l.n}, ${addr}`);
+    const web = l.web ? (l.web.startsWith('http') ? l.web : 'https://' + l.web) : '';
+    const today = P && P.hw ? dayText(P.hw[DK[now(tz).d]]) : null;
+    const soc = Object.entries((P && P.social) || {}).filter(([, u]) => safeUrl(u));
+    const box = $('#mbox');
+    box.classList.add('ct');
+    box.innerHTML = `<button class="ct-x" type="button" aria-label="Close">×</button>
+<div class="ct-h">${P && P.logo ? `<img class="ct-logo${P.logoDark ? ' dark' : ''}" src="${esc(P.logo)}" alt="" onerror="this.remove()">` : ''}<div><h3>Contact ${esc(l.n)}</h3><p>${esc(addr)}</p></div></div>
+${st ? `<div class="pm-open ${st.open ? 'on' : ''}" style="margin:2px 0 10px">${esc(st.text)}${today ? ' · today ' + esc(today) : ''}</div>` : (l.hrs ? `<p class="pm-fine" style="margin:0 0 10px">Hours: ${esc(l.hrs)}</p>` : '')}
+<div class="ct-acts">${l.ph ? `<a class="btn-tl" href="${telH(l)}">Call ${esc(fph(l.ph))}</a>` : ''}<a class="btn-ot" href="${dir}" target="_blank" rel="noopener">Directions</a>${web ? `<a class="btn-ot" href="${esc(web)}" target="_blank" rel="noopener">Website</a>` : ''}</div>
+${soc.length ? `<div class="ct-soc">${soc.map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${({ instagram: 'Instagram', facebook: 'Facebook', x: 'X', youtube: 'YouTube' })[k] || k} ↗</a>`).join('')}</div>` : ''}
+<form id="ctf" novalidate><div class="ct-k">Send a message</div>
+<div class="ct-row"><div><label for="ct-n">Your name</label><input id="ct-n" name="name" required autocomplete="name" maxlength="100"></div><div><label for="ct-e">Email</label><input id="ct-e" name="email" type="email" required autocomplete="email" maxlength="254"></div></div>
+<label for="ct-p">Phone <span>(optional)</span></label><input id="ct-p" name="phone" type="tel" autocomplete="tel" maxlength="30">
+<label for="ct-m">Message</label><textarea id="ct-m" name="message" required maxlength="2000" rows="4" placeholder="Ask about products, hours, parking or anything else."></textarea>
+<input class="ct-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="ct-err" id="ct-err" role="alert"></p>
+<button class="btn-gd" type="submit" id="ct-s">Send message</button>
+<p class="pm-fine">Sent through Dispensary.Reviews. Please don't include medical or payment details. For anything urgent, call the store.</p></form>
+<div class="ct-ok" id="ct-ok" hidden><b>Message sent.</b><p>Thanks, we've received your message for ${esc(l.n)}. Replies go to the email you provided.</p><button class="btn-ot" type="button" id="ct-done">Close</button></div>`;
+    const m = $('#modal'); m.classList.add('on');
+    const close = () => { m.classList.remove('on'); box.classList.remove('ct'); };
+    box.querySelector('.ct-x').onclick = close;
+    const f = document.getElementById('ctf'), err = document.getElementById('ct-err'), btn = document.getElementById('ct-s');
+    f.onsubmit = async e => {
+      e.preventDefault(); err.textContent = '';
+      const fd = Object.fromEntries(new FormData(f));
+      if (!f.checkValidity()) { err.textContent = 'Please fill in your name, a valid email and a message.'; return; }
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const r = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ listingId: l.id, ...fd }) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(d.error || (r.status === 429 ? 'Too many messages. Please try again later.' : 'Could not send your message. Please call instead.'));
+        f.hidden = true; const ok = document.getElementById('ct-ok'); ok.hidden = false;
+        document.getElementById('ct-done').onclick = close;
+      } catch (x) { err.textContent = x.message; btn.disabled = false; btn.textContent = 'Send message'; }
+    };
+    setTimeout(() => { const n = document.getElementById('ct-n'); if (n) n.focus(); }, 50);
   };
   // exported for tests
   window.__pmStatus = status; window.__pmTz = tzFor;
