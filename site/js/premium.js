@@ -120,12 +120,11 @@
     $('#sbar').className = 'sbar s';
     $('#sbar').innerHTML = `<div class="in"><div><h3>${esc(l.n)} ${tierChk(l)}</h3><div class="dmeta" style="font-size:11px"><span>${esc(addr)}</span></div></div><div class="dact">${acts}</div></div>`;
 
-    const menuBox = l.dutchie || l.jane ? (() => {
-      const d = !!l.dutchie, src = d ? 'Dutchie' : 'Jane';
-      const f = d ? `https://dutchie.com/embedded-menu/${esc(l.dutchie)}` : `https://www.iheartjane.com/stores/${esc(l.jane)}?embedded=true`;
-      const o = d ? `https://dutchie.com/dispensary/${esc(l.dutchie)}` : `https://www.iheartjane.com/stores/${esc(l.jane)}`;
-      return `<div class="menuembed"><iframe src="${f}" loading="lazy" allow="payment" title="${esc(l.n)} menu"></iframe></div><p class="pm-fine"><a href="${o}" target="_blank" rel="noopener">Open full menu on ${src} →</a> Menu, prices and deals are provided by the dispensary via ${src}; Dispensary.Reviews does not verify them. Confirm at the register.</p>`;
-    })() : (l.menu && /^https:\/\//.test(l.menu) ? `<p><a class="btn-ot" style="display:inline-block;text-decoration:none" href="${esc(l.menu)}" target="_blank" rel="noopener">View the online menu →</a></p>` : '');
+    // Dutchie/Jane menus sit behind a bot check that cannot complete inside a
+    // third-party iframe (it renders blank), so link out to the live menu instead.
+    const menuUrl = l.dutchie ? `https://dutchie.com/dispensary/${esc(l.dutchie)}` : l.jane ? `https://www.iheartjane.com/stores/${esc(l.jane)}` : (l.menu && /^https:\/\//.test(l.menu) ? esc(l.menu) : '');
+    const menuSrc = l.dutchie ? 'Dutchie' : l.jane ? 'Jane' : '';
+    const menuBox = menuUrl ? `<div class="pm-menucard"><div><b>${menuSrc ? 'Live menu &amp; online ordering' : 'Online menu'}</b><p>See today's products, prices and deals${menuSrc ? ` on ${menuSrc}, and order ahead for pickup` : ' on the dispensary\'s own site'}.</p></div><a class="btn-gd" href="${menuUrl}" target="_blank" rel="noopener">Browse the menu ↗</a></div><p class="pm-fine">Menu, prices and deals are provided by the dispensary${menuSrc ? ` via ${menuSrc}` : ''}; Dispensary.Reviews does not verify them. Confirm at the register.</p>` : '';
 
     const near = D.listings.filter(x => x.s === l.s && x.id !== l.id).sort((a, b) => ((a.x - l.x) ** 2 + (a.y - l.y) ** 2) - ((b.x - l.x) ** 2 + (b.y - l.y) ** 2)).slice(0, 6);
 
