@@ -316,26 +316,23 @@ let keyed = 0;
 })(out);
 console.log(`Google Maps key injected into ${keyed} page${keyed === 1 ? '' : 's'}${GKEY ? '' : ' (env GOOGLE_MAPS_KEY empty — Street View disabled)'}`);
 
-// ---- Standardized horizontal spacing across every City Guide + Cannabis Trail ----
-// The 64 hand-built guide/trail pages span two layout generations: older pages run
-// plain `.sec` prose the full 1140px parent-wrap width, newer pages run `.wrap`
-// prose at 1140px too. Either way, long-form body text stretches to ~130 characters
-// per line and the left/right rhythm reads ragged next to the 860–900px bands.
-// This injects ONE rule that caps TOP-LEVEL prose (section intros, paragraphs, lists,
-// headings) to a single ~860px reading measure — the column the bands and the newer
-// pages already use — so every page has consistent left-to-right spacing. Card grids,
-// tables, charts, stat panels and the Leaflet maps are divs/tables nested deeper (or
-// not matched), so they keep the full container width untouched. Appended at build
-// time (source bytes, Denver-parity checks and section counts are unaffected) and
-// scoped to /city/** and /trail/**. Fully reversible — delete this block.
+// ---- Shared layout normalization across every City Guide + Cannabis Trail ----
+// Every section's content uses the full content-column width (same left/right
+// spacing as the hero / first section) — no artificial reading-measure cap, so
+// body sentences fill the line instead of wrapping early with a right-hand gutter.
+// This injection keeps ONLY the cross-cutting equal-height rule: grid children
+// (timeline events, card grids, dispensary-profile cards) share the tallest card's
+// height so rows align at the bottom. (Grid stretch is the default; declared here
+// for safety and to cover any flex context across the two layout generations.)
+// Appended at build time, scoped to /city/** and /trail/**; source bytes, parity
+// checks and section counts are unaffected. Fully reversible — delete this block.
 const LAYOUT_STD = '<style id="dr-layout-std">' +
-  '.sec>p,.sec>ul,.sec>ol,.sec>h2,.sec>h3,.sec>h4,.sec>.lede,.sec>.kick,.sec>blockquote,' +
-  'section>.wrap>p,section>.wrap>ul,section>.wrap>ol,section>.wrap>h2,section>.wrap>h3,' +
-  'section>.wrap>h4,section>.wrap>.lede,section>.wrap>.kick,section>.wrap>blockquote,' +
-  'section>.narrow>p,section>.narrow>ul,section>.narrow>ol{max-width:860px;margin-inline:auto}' +
-  // Equal-height cards: make grid children share the tallest card height so rows
-  // align at the bottom (grid stretch is the default, declared here for safety and
-  // to cover any flex context across the two layout generations).
+  // Full-width sections: widen the narrow reading column to the hero/.wrap width so
+  // EVERY section shares the same left/right spacing as the first (hero) section and
+  // body sentences fill the line. .sec.narrow sections fill the wrap; .band .narrow
+  // text centers to the same 1140 column inside the full-bleed colored bands.
+  '.narrow{max-width:1140px}' +
+  // Equal-height cards: grid children share the tallest card's height so rows align.
   '.timeline,.cards,.profs{align-items:stretch}' +
   '.timeline>.tev,.cards>.card,.profs>.prof{height:100%}' +
   '</style>';
@@ -354,4 +351,4 @@ let spaced = 0;
     }
   }
 })(out);
-console.log(`Layout standardization: capped prose measure on ${spaced} guide/trail page${spaced === 1 ? '' : 's'}`);
+console.log(`Layout normalization: equal-height rules on ${spaced} guide/trail page${spaced === 1 ? '' : 's'}`);
