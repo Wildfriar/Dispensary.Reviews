@@ -154,6 +154,8 @@ function toSpaFields(doc) {
   const desc = cleanText(doc.description);
   if (desc) o.desc = desc.length > 900 ? desc.slice(0, 897).replace(/\s+\S*$/, '') + '…' : desc;
   if (doc.hours) o.hrs = doc.hours + (doc.hoursNote ? ' · ' + doc.hoursNote : '');
+  const hw = cleanWeekly(doc.hoursWeekly);
+  if (hw) o.hw = hw; // per-day hours for the Select/Premium hours table and open-now status
   if (Array.isArray(doc.paymentMethods)) o.pay = doc.paymentMethods;
   if (Array.isArray(doc.amenities)) o.am = doc.amenities;
   if (Array.isArray(doc.productCategories) && doc.productCategories.length) o.prod = doc.productCategories;
@@ -166,11 +168,11 @@ function toSpaFields(doc) {
 
 // Keys toSpaFields manages (dutchie/jane are left alone when Mongo has none,
 // because the menu matchers may have set them).
-const SPA_KEYS = ['ph', 'web', 'desc', 'hrs', 'pay', 'am', 'prod', 'menu', 'src', 'v'];
+const SPA_KEYS = ['ph', 'web', 'desc', 'hrs', 'hw', 'pay', 'am', 'prod', 'menu', 'src', 'v'];
 
 // Projection for the Mongo fields toSpaFields reads.
 const DETAIL_PROJECTION = {
-  phone: 1, website: 1, description: 1, hours: 1, hoursNote: 1, paymentMethods: 1,
+  phone: 1, website: 1, description: 1, hours: 1, hoursNote: 1, hoursWeekly: 1, paymentMethods: 1,
   amenities: 1, productCategories: 1, dutchieSlug: 1, janeId: 1, menuUrl: 1, 'enrichment.at': 1,
 };
 

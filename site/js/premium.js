@@ -257,6 +257,90 @@ ${soc.length ? `<div class="ct-soc">${soc.map(([k, u]) => `<a href="${esc(u)}" t
     };
     setTimeout(() => { const n = document.getElementById('ct-n'); if (n) n.focus(); }, 50);
   };
+  // ---------- Select listing page (layout from the Select template) ----------
+  // Uses only data.js fields (no profile fetch): desc, img, hw/hrs, pay, am, prod, menu.
+  const TZN = { 'America/New_York': 'Eastern', 'America/Detroit': 'Eastern', 'America/Indiana/Indianapolis': 'Eastern', 'America/Chicago': 'Central', 'America/Denver': 'Mountain', 'America/Boise': 'Mountain', 'America/Phoenix': 'Arizona', 'America/Los_Angeles': 'Pacific', 'America/Anchorage': 'Alaska', 'Pacific/Honolulu': 'Hawaii', 'America/Puerto_Rico': 'Atlantic' };
+  const ICO = {
+    pin: '<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>',
+    ph: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.6 2.8a2 2 0 0 1-.6 2.1L7.8 10a16 16 0 0 0 6.2 6.2l1.4-1.3a2 2 0 0 1 2.1-.6l2.8.6a2 2 0 0 1 1.7 2Z"/>',
+    web: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+    cash: '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/>',
+    card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+  };
+  const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+
+  // Group consecutive days with the same hours: "Monday – Wednesday  9 AM – 8 PM".
+  function hoursRows(hw, today) {
+    const order = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'], rows = [];
+    for (const d of order) { const v = hw[d], last = rows[rows.length - 1]; if (last && last.v === v) last.to = d; else rows.push({ from: d, to: d, v }); }
+    return rows.map(r => { const on = order.indexOf(today) >= order.indexOf(r.from) && order.indexOf(today) <= order.indexOf(r.to);
+      return `<span class="${on ? 'ps-today' : ''}">${DN[r.from]}${r.to !== r.from ? ' – ' + DN[r.to] : ''}</span><b class="${on ? 'ps-today' : ''}">${esc(dayText(r.v))}</b>`; }).join('');
+  }
+
+  function selectHtml(l) {
+    const s = ST(l.s), tz = tzFor(l), rec = l.cats.includes('rec'), med = l.cats.includes('med');
+    const addr = `${l.a}, ${l.c}, ${l.s} ${l.z || ''}`.trim();
+    const dir = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(`${l.n}, ${addr}`);
+    const web = l.web ? (l.web.startsWith('http') ? l.web : 'https://' + l.web) : '';
+    const initials = l.n.replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(w => w && !/^(the|of|and|dispensary|cannabis|co)$/i.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join('') || l.n[0];
+    const typeLine = rec && med ? 'Adult-use &amp; medical dispensary · 21+' : rec ? 'Adult-use recreational dispensary · 21+' : 'Medical dispensary · medical card required';
+    const stars = n => '★★★★★'.slice(0, Math.round(n)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(n));
+    const photoSrc = l.img && l.img.indexOf('/') > 0 ? `https://res.cloudinary.com/${window.__dr.CLOUD || 'ubydg0t9'}/image/upload/c_fill,w_1200,h_620,q_auto,f_auto/${l.img}` : '';
+    const st = l.hw ? status(l.hw, tz) : null, today = DK[now(tz).d];
+    const pay = l.pay || [], am = l.am || [], prod = l.prod || [];
+    const menuUrl = l.dutchie ? `https://dutchie.com/dispensary/${esc(l.dutchie)}` : l.jane ? `https://www.iheartjane.com/stores/${esc(l.jane)}` : (l.menu && /^https:\/\//.test(l.menu) ? esc(l.menu) : '');
+    const menuEmbed = l.dutchie ? `https://dutchie.com/embedded-menu/${esc(l.dutchie)}` : l.jane ? `https://www.iheartjane.com/stores/${esc(l.jane)}?embedded=true` : '';
+    const menuSrc = l.dutchie ? 'Dutchie' : l.jane ? 'Jane' : '';
+    const near = window.__dr.nearList(l);
+    const tag = x => `<span class="pm-tag">${esc(x)}</span>`;
+    return `<div class="wrap ps">
+${l.demo ? demoBanner(l) : ''}
+<nav class="ps-crumb"><a href="#home">Home</a> / <a href="#explore-${l.s.toLowerCase()}">${esc(s.n)}</a> / ${esc(l.c)} / ${esc(l.n)}</nav>
+<div class="ps-grid"><div class="ps-main">
+<article class="ps-card ps-head" id="dtop"><div class="ps-badge">✦ SELECT LISTING</div>
+<div class="ps-id"><div class="ps-logo" aria-hidden="true">${esc(initials)}</div><div><h1>${esc(l.n)} ${tierChk(l)}</h1><div class="ps-loc">${esc(l.c)}, ${esc(s.n)}</div>
+${l.r ? `<div class="ps-rate"><span class="ps-stars" aria-label="${Number(l.r).toFixed(1)} stars">${stars(l.r)}</span><b>${Number(l.r).toFixed(1)}</b><span class="ps-mut">(${l.rc || 0} review${l.rc === 1 ? '' : 's'})</span></div>` : ''}</div></div>
+<div class="ps-type">${typeLine}</div><p class="ps-addr">${esc(addr)}</p></article>
+${l.desc ? `<section class="ps-card"><h2>About ${esc(l.n)}</h2><p>${esc(l.desc)}</p></section>` : ''}
+${photoSrc ? `<section class="ps-card"><h2>Photos</h2><div class="ps-gal one"><button type="button" class="ps-photo pm-ph" data-ph="0" aria-label="View photo"><img src="${esc(photoSrc)}" alt="${esc(l.n)}" loading="lazy" onerror="this.closest('.ps-card').remove()"></button></div><p class="ps-fine">Photography from the dispensary's public listing.</p></section>` : ''}
+${(prod.length || am.length) ? `<section class="ps-card"><h2>Products &amp; amenities</h2>${prod.length ? `<p class="ps-sub">Product categories on this dispensary's menu.</p><div class="pm-tags">${prod.map(tag).join('')}</div>` : ''}${am.length ? `<p class="ps-sub">Amenities &amp; services</p><div class="pm-tags">${am.map(tag).join('')}</div>` : ''}</section>` : ''}
+${menuUrl ? `<section class="ps-card"><h2>Menu</h2>${menuEmbed ? `<div class="menuembed"><iframe src="${menuEmbed}" loading="lazy" allow="payment" title="${esc(l.n)} menu"></iframe><button class="me-btn" type="button" data-menu-expand aria-label="Expand menu">⤢ Expand menu</button></div><p class="ps-fine"><a href="${menuUrl}" target="_blank" rel="noopener">Open full menu on ${menuSrc} →</a> Menu and prices are provided by the dispensary; confirm at the register.</p>` : `<p><a class="btn-ot" style="display:inline-block;text-decoration:none" href="${menuUrl}" target="_blank" rel="noopener">View the online menu ↗</a></p>`}</section>` : ''}
+<section class="ps-card"><h2>Location &amp; map</h2><p class="ps-addr" style="margin-top:0">${esc(addr)} · <a href="${dir}" target="_blank" rel="noopener">Get directions →</a></p><div class="locmap mapc ps-map" id="lmap" style="position:relative;top:0"></div></section>
+${l.demo ? '' : `<section class="ps-card"><h2>Ratings &amp; reviews</h2>${l.r ? `<div class="ps-rate" style="margin-top:0"><span class="ps-stars">${stars(l.r)}</span><b>${Number(l.r).toFixed(1)} out of 5</b><span class="ps-mut">${l.rc || 0} review${l.rc === 1 ? '' : 's'}</span></div>` : ''}<section class="revsec" id="revs" data-listing="${l.id}" style="margin:10px 0 0;padding:0;border:0"><div id="revwrap"><p class="sub">Loading reviews…</p></div></section><p class="ps-fine">Paid placement does not influence customer ratings.</p></section>`}
+</div>
+<aside class="ps-side"><section class="ps-card ps-info"><h2>Business information</h2>
+<div class="ps-fact">${svg('pin')}<div><small>Address</small><p>${esc(l.a)}<br>${esc(l.c)}, ${esc(l.s)} ${esc(l.z || '')}</p></div></div>
+${l.ph ? `<div class="ps-fact">${svg('ph')}<div><small>Telephone</small><p><a href="${telH(l)}">${esc(fph(l.ph))}</a></p></div></div>` : ''}
+${web ? `<div class="ps-fact">${svg('web')}<div><small>Website</small><p><a href="${esc(web)}" target="_blank" rel="noopener">${esc(host(web))}</a></p></div></div>` : ''}
+${(l.hw || l.hrs) ? `<hr class="ps-rule"><div class="ps-fact" style="margin-bottom:6px">${svg('clock')}<div><small>Business hours${l.hw ? ' · ' + (TZN[tz] || 'local') + ' time' : ''}</small>${st ? `<div class="pm-open ${st.open ? 'on' : ''}" style="margin:2px 0 0">${esc(st.text)}</div>` : ''}</div></div>${l.hw ? `<div class="ps-hours">${hoursRows(l.hw, today)}</div>` : `<p class="ps-fine" style="margin:4px 0 8px">${esc(l.hrs)}</p>`}<p class="ps-fine">Published hours may vary on holidays.</p>` : ''}
+${pay.length ? `<hr class="ps-rule"><h3 class="ps-h3">Payment methods accepted</h3><div class="ps-pay">${pay.map(p => `<span>${svg(/cash/i.test(p) ? 'cash' : 'card')}${esc(p)}</span>`).join('')}</div>` : ''}
+<button type="button" class="btn-gd ps-btn" data-modal="contact" data-for="${l.id}">Business inquiry</button>
+${l.ph ? `<a class="btn-ot ps-btn" href="${telH(l)}">Call ${esc(fph(l.ph))}</a>` : ''}</section>
+<section class="ps-card ps-up"><div class="ps-eye">For business owners</div><h2>Make your brand the destination.</h2><p>Upgrade from Select to Premium for a dedicated, expanded business profile.</p><ul><li>Full-width hero photography</li><li>Expanded brand story and photo gallery</li><li>Multimedia and company updates</li><li>Highest directory placement</li><li>No competitor advertising</li></ul><a class="btn-gd ps-btn" href="#for-dispensaries">Explore Premium</a></section>
+<section class="ps-card ps-ad" aria-label="Reserved sponsored directory placement"><b>Sponsored placement</b><p>Reserved for eligible featured listings.</p></section>
+</aside></div>
+<div class="nearby"><div><div class="shead" style="margin-bottom:6px"><div><h2 style="font:600 22px/1.3 var(--sora);color:var(--ink);margin:0">Other nearby dispensaries</h2></div><a class="btn-ot" style="padding:8px 14px;font-size:13px;border-color:#999;color:#111" href="#explore-${l.s.toLowerCase()}">See All</a></div><div class="rgrid">${near.map(rcard).join('')}</div></div><div class="mapc" id="nmap"></div></div>
+<dialog class="pm-lb" id="pm-lb"><button class="pm-lbx" id="pm-lbx" aria-label="Close">×</button><img id="pm-lbi" alt=""><p id="pm-lbt"></p></dialog>
+</div>`;
+  }
+
+  window.renderSelect = function (l, app) {
+    bind();
+    app.innerHTML = selectHtml(l);
+    const photoSrc = l.img && l.img.indexOf('/') > 0 ? `https://res.cloudinary.com/${window.__dr.CLOUD || 'ubydg0t9'}/image/upload/q_auto,f_auto/${l.img}` : '';
+    wire(l, { photos: photoSrc ? [{ u: photoSrc, c: l.n }] : [] });
+    if (!l.demo) loadReviews();
+    const acts = `${l.ph ? `<a class="btn-tl" href="${telH(l)}" style="text-decoration:none">Call<span class="cn"> ${esc(fph(l.ph))}</span></a>` : ''}<button class="btn-gd" data-modal="contact" data-for="${l.id}">Business inquiry</button>`;
+    $('#sbar').className = 'sbar s';
+    $('#sbar').innerHTML = `<div class="in"><div><h3>${esc(l.n)} ${tierChk(l)}</h3><div class="dmeta" style="font-size:11px"><span>${esc(`${l.a}, ${l.c}, ${l.s}`)}</span></div></div><div class="dact">${acts}</div></div>`;
+    requestAnimationFrame(() => {
+      const nm = $('#nmap'); if (nm) nm.dataset.allpins = '1';
+      drawMap(nm, window.__dr.nearList(l));
+      const lm = $('#lmap'); if (lm) drawMap(lm, [l]);
+    });
+  };
+
   // exported for tests
   window.__pmStatus = status; window.__pmTz = tzFor;
 })();
