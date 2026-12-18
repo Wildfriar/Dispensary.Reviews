@@ -77,13 +77,15 @@
     const hasTel = page && document.querySelector('.dtop a[href^="tel:"], .dbody a[href^="tel:"]');
     const hasWeb = page && document.querySelector('.dbody .extras a[target="_blank"], .dbody a[rel~="noopener"][href^="http"]');
     const ownEmail = l.email && /@dispensary\.reviews$/i.test(l.email);
+    // Free listing page (js/premium.js renderFree) shows directory basics only: no contact strip.
+    const freePage = !!document.querySelector('.pf');
     const bits = [];
-    if (l.phone && !hasTel) bits.push(`📞 <a href="tel:${esc(l.phone.replace(/[^0-9+]/g,''))}" style="color:#026873">${esc(l.phone)}</a>`);
-    if (l.website && !hasWeb) {
+    if (!freePage && l.phone && !hasTel) bits.push(`📞 <a href="tel:${esc(l.phone.replace(/[^0-9+]/g,''))}" style="color:#026873">${esc(l.phone)}</a>`);
+    if (!freePage && l.website && !hasWeb) {
       const href = l.website.startsWith('http') ? l.website : 'https://' + l.website;
       bits.push(`🌐 <a href="${esc(href)}" target="_blank" rel="noopener" style="color:#026873">${esc(l.website.replace(/^https?:\/\//,'').replace(/\/$/,''))}</a>`);
     }
-    if (l.email && !ownEmail) bits.push(`✉️ <a href="mailto:${esc(l.email)}" style="color:#026873">${esc(l.email)}</a>`);
+    if (!freePage && l.email && !ownEmail) bits.push(`✉️ <a href="mailto:${esc(l.email)}" style="color:#026873">${esc(l.email)}</a>`);
     let strip = document.getElementById('api-contact-strip');
     if (!bits.length) { if (strip) strip.remove(); }
     else {
@@ -100,7 +102,7 @@
 
     // Claim this listing button
     if (!l.isClaimed) {
-      const dact = document.querySelector('.dtop .dact') || document.querySelector('.dact');
+      const dact = document.querySelector('.pf-claim') || document.querySelector('.dtop .dact') || document.querySelector('.dact');
       if (dact && !document.getElementById('api-claim-btn')) {
         const btn = document.createElement('button');
         btn.id = 'api-claim-btn';

@@ -347,6 +347,71 @@ ${l.ph ? `<a class="btn-ot ps-btn" href="${telH(l)}">Call ${esc(fph(l.ph))}</a>`
     });
   };
 
+  // ---------- Free listing page (layout from the Basic/free listing template) ----------
+  // Directory basics only: name, location, rating, address, business type. No contact details.
+  function freeHtml(l) {
+    const s = ST(l.s), rec = l.cats.includes('rec'), med = l.cats.includes('med');
+    const type = rec && med ? 'Adult-use &amp; medical dispensary' : rec ? 'Adult-use recreational dispensary' : med ? 'Medical dispensary' : esc(l.cats.map(c => TYPES[c]).join(', '));
+    const stars = n => '★★★★★'.slice(0, Math.round(n)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(n));
+    const near = window.__dr.nearList(l);
+    return `<div class="wrap ps pf">
+${l.demo ? demoBanner(l) : ''}
+<nav class="ps-crumb"><a href="#home">Home</a> / <a href="#explore-${l.s.toLowerCase()}">${esc(s.n)}</a> / ${esc(l.c)} / ${esc(l.n)}</nav>
+<div class="ps-grid">
+<article class="ps-card ps-head pf-card" id="dtop" aria-label="Basic directory listing"><div class="pf-type">Basic directory listing</div>
+<div class="ps-id"><div class="ps-logo pf-pin" aria-hidden="true">${svg('pin')}</div><div><h1>${esc(l.n)}</h1><div class="ps-loc">${esc(l.c)}, ${esc(s.n)}</div></div></div>
+${l.r ? `<div class="ps-rate" style="margin-top:18px"><span class="ps-stars" aria-label="${Number(l.r).toFixed(1)} stars">${stars(l.r)}</span><b>${Number(l.r).toFixed(1)}</b><span class="ps-mut">(${l.rc || 0} review${l.rc === 1 ? '' : 's'})</span></div>` : ''}
+<hr class="ps-rule">
+<div class="ps-fact">${svg('pin')}<div><small>Address</small><p>${esc(l.a)}<br>${esc(l.c)}, ${esc(l.s)} ${esc(l.z || '')}</p></div></div>
+<div class="ps-fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v12H3zM2 9l3-6h14l3 6M9 21v-7h6v7"/></svg><div><small>Business type</small><p>${type}</p></div></div>
+<p class="ps-fine" style="margin-top:20px!important">Basic directory information. Details may change; owners can claim this listing to verify and update it.</p></article>
+<aside class="ps-card ps-up pf-owner"><div class="ps-eye">For business owners</div><h2>Make your listing stand out.</h2><p>Give visitors a more complete picture of your business with an enhanced profile.</p><ul><li>Business logo and photo gallery</li><li>Expanded business information</li><li>Enhanced visibility and branding</li></ul>
+<a class="btn-gd ps-btn" href="#for-dispensaries">Explore paid listings</a>
+<div class="dact pf-claim"></div>
+<button type="button" class="pf-link" data-correction="${l.id}">Request a listing correction</button></aside>
+</div>
+<div class="nearby"><div><div class="shead" style="margin-bottom:6px"><div><h2 style="font:600 22px/1.3 var(--sora);color:var(--ink);margin:0">Other nearby dispensaries</h2></div><a class="btn-ot" style="padding:8px 14px;font-size:13px;border-color:#999;color:#111" href="#explore-${l.s.toLowerCase()}">See All</a></div><div class="rgrid">${near.map(rcard).join('')}</div></div><div class="mapc" id="nmap"></div></div>
+</div>`;
+  }
+
+  // Listing-correction form (any tier) -> /api/leads with kind "correction".
+  function openCorrection(l) {
+    const box = $('#mbox'); box.classList.add('ct');
+    box.innerHTML = `<button class="ct-x" type="button" aria-label="Close">×</button><h3 style="margin:0 0 6px">Request a correction</h3><p class="pm-fine" style="margin:0 0 6px">${esc(l.n)} · ${esc(l.c)}, ${esc(l.s)}. Tell us what is wrong or out of date; our team reviews every request.</p>
+<form id="ctf" novalidate><div class="ct-row"><div><label for="ct-n">Your name</label><input id="ct-n" name="name" required maxlength="100" autocomplete="name"></div><div><label for="ct-e">Email</label><input id="ct-e" name="email" type="email" required maxlength="254" autocomplete="email"></div></div>
+<label for="ct-m">What needs correcting?</label><textarea id="ct-m" name="message" required maxlength="2000" rows="4" placeholder="e.g. the store moved, new name, wrong hours or type, permanently closed…"></textarea>
+<input class="ct-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="ct-err" id="ct-err" role="alert"></p><button class="btn-gd" type="submit" id="ct-s">Send request</button></form>
+<div class="ct-ok" id="ct-ok" hidden><b>Request received.</b><p>Thanks, we'll review the listing for ${esc(l.n)}.</p><button class="btn-ot" type="button" id="ct-done">Close</button></div>`;
+    const m = $('#modal'); m.classList.add('on');
+    const close = () => { m.classList.remove('on'); box.classList.remove('ct'); };
+    box.querySelector('.ct-x').onclick = close;
+    const f = document.getElementById('ctf'), err = document.getElementById('ct-err'), btn = document.getElementById('ct-s');
+    f.onsubmit = async e => {
+      e.preventDefault(); err.textContent = '';
+      if (!f.checkValidity()) { err.textContent = 'Please fill in your name, a valid email and what needs correcting.'; return; }
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const r = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ listingId: l.id, kind: 'correction', ...Object.fromEntries(new FormData(f)) }) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(d.error || (r.status === 429 ? 'Too many requests. Please try again later.' : 'Could not send your request.'));
+        f.hidden = true; document.getElementById('ct-ok').hidden = false; document.getElementById('ct-done').onclick = close;
+      } catch (x) { err.textContent = x.message; btn.disabled = false; btn.textContent = 'Send request'; }
+    };
+    setTimeout(() => { const n = document.getElementById('ct-n'); if (n) n.focus(); }, 50);
+  }
+
+  window.renderFree = function (l, app) {
+    bind();
+    app.innerHTML = freeHtml(l);
+    const cb = app.querySelector('[data-correction]'); if (cb) cb.onclick = () => openCorrection(l);
+    $('#sbar').className = 'sbar';
+    $('#sbar').innerHTML = '';
+    requestAnimationFrame(() => {
+      const nm = $('#nmap'); if (nm) nm.dataset.allpins = '1';
+      drawMap(nm, window.__dr.nearList(l));
+    });
+  };
+
   // exported for tests
   window.__pmStatus = status; window.__pmTz = tzFor;
 })();
