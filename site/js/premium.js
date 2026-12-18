@@ -206,7 +206,8 @@ ${vid || soc.length ? `<section class="pm-card"><div class="pm-k">More from ${es
     wire(l, P);
     loadReviews();
     requestAnimationFrame(() => {
-      drawMap($('#nmap'), D.listings.filter(x => x.s === l.s));
+      const nm = $('#nmap'); if (nm) nm.dataset.allpins = '1'; // nearby map mirrors the 6 cards, so all their pins show
+      drawMap(nm, window.__dr.nearList(l));
       const lm = $('#lmap'); if (lm) drawMap(lm, [l]);
     });
   };

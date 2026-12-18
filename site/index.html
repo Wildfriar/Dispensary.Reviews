@@ -207,7 +207,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 0}
 .rcard h3{font:600 15px/22px var(--sora);color:#000;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mapc{position:sticky;top:150px;align-self:start;height:calc(100vh - 150px);background:#eceae6;overflow:hidden}
 .mapc,.locmap,.nearby .mapc{z-index:0}
-.drmk{background:transparent;border:none}
+.drmk{background:transparent;border:none}.drmk-prem{filter:drop-shadow(0 3px 5px #0004)}.leaflet-container .drmk-free{display:none}.leaflet-container.z-local .drmk-free{display:block}.drlbl{display:none!important;background:#fff;border:1.5px solid #E0A800;border-radius:999px;padding:3px 9px;font:700 12px var(--inter);color:#333121;box-shadow:0 2px 8px #0002;white-space:nowrap}.drlbl::before{display:none}.leaflet-container.z-lbl .drlbl{display:block!important}.drpop .prt{padding:2px 12px 0;font-weight:700;color:var(--ink)}.drpop .prt .st{color:#E0A800}.drpop .prt span:last-child{color:var(--gray7);font-weight:500}.drpop-prem{position:relative}.drpop-prem .pbadge{position:absolute;top:10px;left:10px;background:#FFBE0B;color:#333121;font:700 11px var(--inter);padding:4px 9px;border-radius:999px}.drpop-sel .psel{display:flex;gap:10px;align-items:flex-start;padding:12px 12px 0}.drpop-sel .psel img{width:64px!important;height:64px!important;border-radius:10px;flex:none}.drpop-sel .psel b,.drpop-sel .psel .prt,.drpop-sel .psel .pa,.drpop-sel .psel .pc{padding-left:0;padding-right:0}.drpop-sel .psel b{padding-top:0}.drpop-sel .drbtn{margin-top:10px}.drpop-free{padding:10px 0}.drpop-free b{padding-top:0}.drpop-free .plink{display:block;padding:8px 12px 0;color:#026873;font-weight:600}
 .leaflet-popup-content-wrapper{border-radius:10px;padding:0;overflow:hidden}
 .leaflet-popup-content{margin:0;width:260px!important}
 .drpop{display:block;text-decoration:none;color:var(--ink);font:500 12px/1.3 var(--inter)}
@@ -716,13 +716,21 @@ function loadLeaflet(){
  });
  return _leaflet;
 }
+// Map pins by tier: Premium = large gold + white star (priority, name label when zoomed in);
+// Select = green + white dot; Free = small gray, shown only when zoomed into a local area.
+function pinTier(l){return l&&l.prem?'prem':l&&l.sel?'sel':'free'}
 function pinIcon(L,l){
- const prem=!!(l&&l.prem),sel=!!(l&&l.sel);
- const fill=prem?'#FFBE0B':sel?'#16A34A':'#03707a',stroke=prem?'#C98F00':sel?'#0E7A3C':'#024a52',star=(prem||sel)?'<path d="M0 -22l1.8 3.6 4 .6-2.9 2.8.7 4L0 -12.9l-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#fff"/>':'<circle cy="-16" r="3" fill="#014a52"/>';
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -32 24 32" width="30" height="40"><path d="M0 0C-1.5-6-11-10-11-20A11 11 0 0 1 11-20C11-10 1.5-6 0 0Z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>${star}</svg>`;
- return L.divIcon({html:svg,className:'drmk',iconSize:[30,40],iconAnchor:[15,40],popupAnchor:[0,-38]});
+ const t=pinTier(l);
+ const P={prem:{fill:'#E0A800',stroke:'#A87A00',w:40,h:53},sel:{fill:'#1E7A4C',stroke:'#145C38',w:30,h:40},free:{fill:'#9AA0A6',stroke:'#6F757B',w:20,h:27}}[t];
+ const mark=t==='prem'?'<path d="M0 -26.5l2.4 4.9 5.4.8-3.9 3.8.9 5.4L0 -14.1l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z" fill="#fff"/>':t==='sel'?'<circle cy="-20" r="4.2" fill="#fff"/>':'<circle cy="-20" r="3.6" fill="#fff"/>';
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -32 24 32" width="${P.w}" height="${P.h}"><path d="M0 0C-1.5-6-11-10-11-20A11 11 0 0 1 11-20C11-10 1.5-6 0 0Z" fill="${P.fill}" stroke="${P.stroke}" stroke-width="1.5"/>${mark}</svg>`;
+ return L.divIcon({html:svg,className:'drmk drmk-'+t,iconSize:[P.w,P.h],iconAnchor:[P.w/2,P.h],popupAnchor:[0,-P.h+2]});
 }
-function popupHtml(l){return `<a class="drpop" href="#d-${l.id}">${pimg(l,320,200)}<b>${esc(l.n)} ${l.sel?'<span class="chk">✓</span>':''}</b><div class="pa">${esc(l.a)}</div><div class="pc">${esc(l.c)}, ${esc(ST(l.s).n)}${l.z?' '+esc(l.z):''}</div><div class="pt">${l.cats.map(c=>TYPES[c]).join(' · ')}</div>${l.sel&&l.ph?`<div class="pph">${PHI}${esc(l.ph)}</div>`:''}<span class="drbtn">View dispensary →</span></a>`}
+const rateH=l=>l.r?`<div class="prt"><span class="st">★</span> ${(+l.r).toFixed(1)}${l.rc?` <span>(${l.rc})</span>`:''}</div>`:'';
+function popupHtml(l){const t=pinTier(l),addr=`<div class="pa">${esc(l.a)}</div><div class="pc">${esc(l.c)}, ${esc(ST(l.s).n)}${l.z?' '+esc(l.z):''}</div>`;
+ if(t==='prem')return `<a class="drpop drpop-prem" href="#d-${l.id}">${pimg(l,320,200)}<span class="pbadge">★ Premium</span><b>${esc(l.n)} <span class="chk">✓</span></b>${rateH(l)}${addr}<div class="pt">${l.cats.map(c=>TYPES[c]).join(' · ')}</div>${l.ph?`<div class="pph">${PHI}${esc(l.ph)}</div>`:''}<span class="drbtn">View dispensary →</span></a>`;
+ if(t==='sel')return `<a class="drpop drpop-sel" href="#d-${l.id}"><div class="psel">${pimg(l,128,128)}<div><b>${esc(l.n)} <span class="chk">✓</span></b>${rateH(l)}${addr}</div></div><span class="drbtn">View listing →</span></a>`;
+ return `<a class="drpop drpop-free" href="#d-${l.id}"><b>${esc(l.n)}</b>${addr}<span class="plink">View listing →</span></a>`}
 // Reposition a hover popup so it never clips: if there isn't room above the
 // pin, flip the card to open BELOW it; autoPan (below) nudges the map on the
 // rare case it would still run off a left/right/bottom edge.
@@ -750,7 +758,9 @@ async function drawMap(el,listings,focus,fitPts){
  if(!pts.length)return;
  const rank=x=>x.prem?2:x.sel?1:0;const sorted=[...pts].sort((a,b)=>rank(a)-rank(b));
  const markers=sorted.map(l=>{
-  const mk=L.marker([l.lt,l.ln],{icon:pinIcon(L,l),riseOnHover:true,title:l.n});
+  const t=pinTier(l);
+  const mk=L.marker([l.lt,l.ln],{icon:pinIcon(L,l),riseOnHover:true,title:l.n,zIndexOffset:t==='prem'?2000:t==='sel'?1000:0});
+  if(t==='prem')mk.bindTooltip(esc(l.n),{permanent:true,direction:'right',offset:[14,-34],className:'drlbl'});
   mk.bindPopup(()=>popupHtml(l),{maxWidth:280,className:'drpopw',autoPan:true,autoPanPadding:L.point(24,24)});
   mk.on('popupopen',e=>placePopup(m,mk,e.popup));
   mk.on('mouseover',()=>mk.openPopup());
@@ -759,9 +769,15 @@ async function drawMap(el,listings,focus,fitPts){
  });
  const grp=L.layerGroup(markers).addTo(m);
  el._lgrp=grp;
+ // Zoom gates: Premium names from city level (11+), Free pins only at local level (12+),
+ // unless every pin is Free (e.g. a single free listing) so the map is never empty.
+ const allFree=el.dataset.allpins==='1'||pts.every(p=>pinTier(p)==='free');
+ const zc=()=>{const z=m.getZoom();el.classList.toggle('z-lbl',z>=11);el.classList.toggle('z-local',z>=12||allFree)};
+ m.on('zoomend',zc);
  if(fitPts&&fitPts.length){const b=L.latLngBounds(fitPts.map(p=>[p.lt,p.ln]));m.fitBounds(b,{padding:[20,20]})}
  else if(pts.length===1){m.setView([pts[0].lt,pts[0].ln],13)}
  else{const b=L.latLngBounds(pts.map(p=>[p.lt,p.ln]));m.fitBounds(b,{padding:[28,28],maxZoom:14})}
+ zc();
  requestAnimationFrame(()=>m.invalidateSize());
 }
 // ---------- demo preview listings (site/demo.js; link-only, never listed) ----------
@@ -770,7 +786,9 @@ const DEMO_INC={claimed:['Listing on the map & in search','Claim & correct your 
 function demoBanner(l){const k=DEMO_TIER[l.demoTier]?l.demoTier:'select',t=DEMO_TIER[k];
  return `<div class="demob"><div><span class="demotag">Demo preview · ${t} listing</span><p>This sample profile shows what a <b>${t}</b> listing looks like on Dispensary.Reviews. It is not a real dispensary and does not appear in search, on the map or in featured spots.</p><ul>${DEMO_INC[k].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="demoa"><a class="btn-ot" href="#for-dispensaries" style="text-decoration:none">See all plans</a><a class="${k==='premium'?'btn-gd':'btn-tl'}" href="#checkout/${k==='claimed'?'free':k}/m" style="text-decoration:none">${k==='claimed'?'Claim your listing':'Choose '+t} →</a></div></div>`}
 // ---------- detail ----------
-function detail(l){const s=ST(l.s);const near=D.listings.filter(x=>x.s===l.s&&x.id!==l.id).sort((a,b)=>((a.x-l.x)**2+(a.y-l.y)**2)-((b.x-l.x)**2+(b.y-l.y)**2)).slice(0,6);
+// The 6 nearest listings in the same state: shown as cards AND as the only pins on the nearby map.
+function nearList(l){return D.listings.filter(x=>x.s===l.s&&x.id!==l.id).sort((a,b)=>((a.x-l.x)**2+(a.y-l.y)**2)-((b.x-l.x)**2+(b.y-l.y)**2)).slice(0,6)}
+function detail(l){const s=ST(l.s);const near=nearList(l);
  const types=l.cats.map(c=>TYPES[c]).join(', ');
  const acts=l.sel?`${l.ph?`<a class="btn-tl" href="${telH(l)}" style="text-decoration:none">${PHI.replace('stroke="currentColor"','stroke="#fff" width="14" height="14"')}Call<span class="cn"> ${esc(l.ph)}</span></a>`:''}${l.dutchie?`<a class="btn-gd" href="https://dutchie.com/dispensary/${esc(l.dutchie)}" target="_blank" rel="noopener" style="text-decoration:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Shop Menu</a>`:''}${l.prem?`<button class="btn-gd" data-modal="contact" data-for="${l.id}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>Contact Now</button>`:""}`:`<span>Is this your dispensary?</span><a class="btn-ot" href="#checkout/free/m${l.demo?'':'/'+l.id}" style="text-decoration:none">Claim Free Listing</a><a class="btn-tl" href="#checkout/select/y${l.demo?'':'/'+l.id}" style="text-decoration:none">Upgrade to Select <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`;
  const head=`<div class="wrap" style="padding-top:0">${l.demo?demoBanner(l):''}<div class="dhero" id="pano"><img src="${GKEY&&!l.demo?sv(l,640,400):stock(l,1)}" data-ph="${l.id}" data-w="1" alt="${esc(l.n)} storefront"></div><div class="dtop" id="dtop"><div><h1>${esc(l.n)} ${tierChk(l)}</h1><div class="dmeta"><span>${esc(fullAddr(l))}</span><i>•</i><span>Dispensary Type: ${types}</span>${l.ph?`<i>•</i><a class="dtel" href="${telH(l)}">${esc(l.ph)}</a>`:''}</div>${l.src?`<div class="src">Source: ${esc(l.src)}</div>`:''}</div><div class="dact">${acts}</div></div>`;
@@ -800,7 +818,7 @@ function detail(l){const s=ST(l.s);const near=D.listings.filter(x=>x.s===l.s&&x.
  ${P.am.length?`<div class="dsec"><h2>Special offerings &amp; amenities</h2><p class="sub">Conveniences, services and on-site features that improve your visit.</p>${box(P.am)}</div>`:''}
  ${P.pay.length?`<div class="dsec"><h2>Payment</h2><p class="sub">Payment Accepted</p>${box(P.pay)}</div>`:''}${l.demo?'':`<section class="revsec" id="revs" data-listing="${l.id}"><h2 style="margin:0 0 10px">Reviews</h2><div id="revwrap"><p class="sub">Loading reviews…</p></div></section>`}</div>
  <aside class="side"><div class="badge"><div class="b">STATE<br>LICENSED</div><span>${esc(s.n)} licensed</span></div><h4>Dispensary type</h4><ul>${l.cats.map(c=>`<li>${TYPES[c]}</li>`).join('')}</ul>${[['Products',P.prod],['Amenities',P.am],['Payment',P.pay]].filter(g=>g[1].length).map(g=>`<h4>${g[0]}</h4><ul>${g[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</aside></div>${nearB}</div>`}
-window.__dr={ST,TYPES,PHI,esc,telH,stock,drawMap,tierChk,rcard,loadReviews:()=>loadReviews(),$,demoBanner,get D(){return D}};
+window.__dr={nearList,ST,TYPES,PHI,esc,telH,stock,drawMap,tierChk,rcard,loadReviews:()=>loadReviews(),$,demoBanner,get D(){return D}};
 // --- Reviews (uses /api/reviews; gracefully hides if backend not configured) ---
 async function loadReviews(){const sec=document.getElementById('revs');if(!sec)return;const lid=sec.dataset.listing;const wrap=document.getElementById('revwrap');
  try{const r=await fetch('/api/reviews?listing='+encodeURIComponent(lid));if(!r.ok)throw 0;const d=await r.json();if(!d.enabled){sec.style.display='none';return}renderReviews(wrap,d,lid)}catch(e){sec.style.display='none'}}
@@ -1005,7 +1023,7 @@ function route(){const h=(location.hash||'#home').slice(1);updateSeo(h);$('#mnav
  else if(h==='explore'||h==='search'||(m=h.match(/^explore-([a-z]{2})(?:-(recreational|medical|hemp))?$/))||(m=h.match(/^(type|amenity)-(.+)$/))){
   if(m&&m[1]==='type')setF({type:TFROM[m[2]]||''});else if(m&&m[1]==='amenity')setF({amen:(AMEN.find(a=>rs(a[0])===m[2])||[''])[0]});else if(m)setF({state:m[1].toUpperCase(),type:TFROM[m[2]]||''});else if(h==='explore'&&!UI._keep)setF({});UI._keep=0;
   renderRes();scrollTo({top:0,behavior:'smooth'});return}
- else if(h.startsWith('d-')&&byId[h.slice(2)]){const l=byId[h.slice(2)];const std=()=>{app.innerHTML=detail(l);loadReviews();requestAnimationFrame(()=>{pano(l);drawMap($('#nmap'),D.listings.filter(x=>x.s===l.s));const lm=$('#lmap');if(lm)drawMap(lm,[l])})};if(l.prem&&window.renderPremium){app.innerHTML='<div class="wrap" style="min-height:70vh"></div>';renderPremium(l,app,std)}else std()}
+ else if(h.startsWith('d-')&&byId[h.slice(2)]){const l=byId[h.slice(2)];const std=()=>{app.innerHTML=detail(l);loadReviews();requestAnimationFrame(()=>{pano(l);{const nm=$('#nmap');if(nm)nm.dataset.allpins='1';drawMap(nm,nearList(l))}const lm=$('#lmap');if(lm)drawMap(lm,[l])})};if(l.prem&&window.renderPremium){app.innerHTML='<div class="wrap" style="min-height:70vh"></div>';renderPremium(l,app,std)}else std()}
  else if(h==='quiz'){Q={i:-1,a:{}};app.innerHTML=quiz()}
  else if(h==='custom-quote'){app.innerHTML=customQuote()}
  else if(h==='custom-quote-sent'){app.innerHTML='<div class="page" style="text-align:center;padding:80px 20px;max-width:720px"><p class="kick">Request received</p><h1>Thanks — we\'ll be in touch.</h1><p class="lede">We received your custom pricing request. A member of our team will reply within one business day with a tailored quote.</p><a class="btn-tl" href="#for-dispensaries">Back to Plans &amp; Pricing</a></div>'}
