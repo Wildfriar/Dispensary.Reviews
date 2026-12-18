@@ -278,6 +278,13 @@ ${soc.length ? `<div class="ct-soc">${soc.map(([k, u]) => `<a href="${esc(u)}" t
       return `<span class="${on ? 'ps-today' : ''}">${DN[r.from]}${r.to !== r.from ? ' – ' + DN[r.to] : ''}</span><b class="${on ? 'ps-today' : ''}">${esc(dayText(r.v))}</b>`; }).join('');
   }
 
+  // Select photos: researched gallery (pics, up to 3) or the single listing photo.
+  function selPhotos(l) {
+    const pics = (l.pics || []).filter(x => safeUrl(x.u)).slice(0, 3);
+    if (pics.length) return pics.map(x => ({ u: x.u, c: x.c || '' }));
+    return l.img && l.img.indexOf('/') > 0 ? [{ u: `https://res.cloudinary.com/${window.__dr.CLOUD || 'ubydg0t9'}/image/upload/c_fill,w_1200,h_620,q_auto,f_auto/${l.img}`, c: '' }] : [];
+  }
+
   function selectHtml(l) {
     const s = ST(l.s), tz = tzFor(l), rec = l.cats.includes('rec'), med = l.cats.includes('med');
     const addr = `${l.a}, ${l.c}, ${l.s} ${l.z || ''}`.trim();
@@ -286,7 +293,7 @@ ${soc.length ? `<div class="ct-soc">${soc.map(([k, u]) => `<a href="${esc(u)}" t
     const initials = l.n.replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(w => w && !/^(the|of|and|dispensary|cannabis|co)$/i.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join('') || l.n[0];
     const typeLine = rec && med ? 'Adult-use &amp; medical dispensary · 21+' : rec ? 'Adult-use recreational dispensary · 21+' : 'Medical dispensary · medical card required';
     const stars = n => '★★★★★'.slice(0, Math.round(n)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(n));
-    const photoSrc = l.img && l.img.indexOf('/') > 0 ? `https://res.cloudinary.com/${window.__dr.CLOUD || 'ubydg0t9'}/image/upload/c_fill,w_1200,h_620,q_auto,f_auto/${l.img}` : '';
+    const photos = selPhotos(l);
     const st = l.hw ? status(l.hw, tz) : null, today = DK[now(tz).d];
     const pay = l.pay || [], am = l.am || [], prod = l.prod || [];
     const menuUrl = l.dutchie ? `https://dutchie.com/dispensary/${esc(l.dutchie)}` : l.jane ? `https://www.iheartjane.com/stores/${esc(l.jane)}` : (l.menu && /^https:\/\//.test(l.menu) ? esc(l.menu) : '');
@@ -299,11 +306,11 @@ ${l.demo ? demoBanner(l) : ''}
 <nav class="ps-crumb"><a href="#home">Home</a> / <a href="#explore-${l.s.toLowerCase()}">${esc(s.n)}</a> / ${esc(l.c)} / ${esc(l.n)}</nav>
 <div class="ps-grid"><div class="ps-main">
 <article class="ps-card ps-head" id="dtop"><div class="ps-badge">✦ SELECT LISTING</div>
-<div class="ps-id"><div class="ps-logo" aria-hidden="true">${esc(initials)}</div><div><h1>${esc(l.n)} ${tierChk(l)}</h1><div class="ps-loc">${esc(l.c)}, ${esc(s.n)}</div>
+<div class="ps-id"><div class="ps-logo${l.logo && l.lgd ? ' dark' : ''}" aria-hidden="true">${l.logo && safeUrl(l.logo) ? `<img src="${esc(l.logo)}" alt="" onerror="this.remove()">` : ''}<span>${esc(initials)}</span></div><div><h1>${esc(l.n)} ${tierChk(l)}</h1><div class="ps-loc">${esc(l.c)}, ${esc(s.n)}</div>
 ${l.r ? `<div class="ps-rate"><span class="ps-stars" aria-label="${Number(l.r).toFixed(1)} stars">${stars(l.r)}</span><b>${Number(l.r).toFixed(1)}</b><span class="ps-mut">(${l.rc || 0} review${l.rc === 1 ? '' : 's'})</span></div>` : ''}</div></div>
 <div class="ps-type">${typeLine}</div><p class="ps-addr">${esc(addr)}</p></article>
 ${l.desc ? `<section class="ps-card"><h2>About ${esc(l.n)}</h2><p>${esc(l.desc)}</p></section>` : ''}
-${photoSrc ? `<section class="ps-card"><h2>Photos</h2><div class="ps-gal one"><button type="button" class="ps-photo pm-ph" data-ph="0" aria-label="View photo"><img src="${esc(photoSrc)}" alt="${esc(l.n)}" loading="lazy" onerror="this.closest('.ps-card').remove()"></button></div><p class="ps-fine">Photography from the dispensary's public listing.</p></section>` : ''}
+${photos.length ? `<section class="ps-card"><h2>Photos</h2><div class="ps-gal${photos.length === 1 ? ' one' : ''}">${photos.map((x, i) => `<button type="button" class="ps-photo pm-ph" data-ph="${i}" aria-label="View ${esc(x.c || 'photo')}"><img src="${esc(x.u)}" alt="${esc(x.c || l.n)}" loading="lazy" onerror="this.closest('.ps-photo').remove()">${x.c ? `<span class="ps-cap">${esc(x.c)}</span>` : ''}</button>`).join('')}</div><p class="ps-fine">${l.pics && l.pics.length ? `Photography courtesy of ${esc(l.n)}.` : 'Photography from the dispensary\'s public listing.'}</p></section>` : ''}
 ${(prod.length || am.length) ? `<section class="ps-card"><h2>Products &amp; amenities</h2>${prod.length ? `<p class="ps-sub">Product categories on this dispensary's menu.</p><div class="pm-tags">${prod.map(tag).join('')}</div>` : ''}${am.length ? `<p class="ps-sub">Amenities &amp; services</p><div class="pm-tags">${am.map(tag).join('')}</div>` : ''}</section>` : ''}
 ${menuUrl ? `<section class="ps-card"><h2>Menu</h2>${menuEmbed ? `<div class="menuembed"><iframe src="${menuEmbed}" loading="lazy" allow="payment" title="${esc(l.n)} menu"></iframe><button class="me-btn" type="button" data-menu-expand aria-label="Expand menu">⤢ Expand menu</button></div><p class="ps-fine"><a href="${menuUrl}" target="_blank" rel="noopener">Open full menu on ${menuSrc} →</a> Menu and prices are provided by the dispensary; confirm at the register.</p>` : `<p><a class="btn-ot" style="display:inline-block;text-decoration:none" href="${menuUrl}" target="_blank" rel="noopener">View the online menu ↗</a></p>`}</section>` : ''}
 <section class="ps-card"><h2>Location &amp; map</h2><p class="ps-addr" style="margin-top:0">${esc(addr)} · <a href="${dir}" target="_blank" rel="noopener">Get directions →</a></p><div class="locmap mapc ps-map" id="lmap" style="position:relative;top:0"></div></section>
@@ -328,8 +335,7 @@ ${l.ph ? `<a class="btn-ot ps-btn" href="${telH(l)}">Call ${esc(fph(l.ph))}</a>`
   window.renderSelect = function (l, app) {
     bind();
     app.innerHTML = selectHtml(l);
-    const photoSrc = l.img && l.img.indexOf('/') > 0 ? `https://res.cloudinary.com/${window.__dr.CLOUD || 'ubydg0t9'}/image/upload/q_auto,f_auto/${l.img}` : '';
-    wire(l, { photos: photoSrc ? [{ u: photoSrc, c: l.n }] : [] });
+    wire(l, { photos: selPhotos(l) });
     if (!l.demo) loadReviews();
     const acts = `${l.ph ? `<a class="btn-tl" href="${telH(l)}" style="text-decoration:none">Call<span class="cn"> ${esc(fph(l.ph))}</span></a>` : ''}<button class="btn-gd" data-modal="contact" data-for="${l.id}">Business inquiry</button>`;
     $('#sbar').className = 'sbar s';
