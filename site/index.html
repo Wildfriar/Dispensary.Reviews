@@ -772,10 +772,10 @@ async function drawMap(el,listings,focus,fitPts){
  });
  const grp=L.layerGroup(markers).addTo(m);
  el._lgrp=grp;
- // Zoom gates (pin spec): Premium names from city level (11+); Free pins only when zoomed into
- // a local area (12+) on every map. Exception: a map whose pins are ALL Free (e.g. a free
- // listing's own location map) shows them, so it is never empty.
- const allFree=pts.every(p=>pinTier(p)==='free');
+ // Zoom gates: Premium names from city level (11+). Free pins show at every zoom on maps that
+ // mirror a list (Explore results, nearby dispensaries: data-allpins) so every listed card has its
+ // pin; elsewhere they appear only when zoomed into a local area (12+), or when all pins are Free.
+ const allFree=el.dataset.allpins==='1'||pts.every(p=>pinTier(p)==='free');
  const zc=()=>{const z=m.getZoom();el.classList.toggle('z-lbl',z>=11);el.classList.toggle('z-local',z>=12||allFree)};
  m.on('zoomend',zc);
  if(fitPts&&fitPts.length){const b=L.latLngBounds(fitPts.map(p=>[p.lt,p.ln]));m.fitBounds(b,{padding:[28,28],maxZoom:14})}
