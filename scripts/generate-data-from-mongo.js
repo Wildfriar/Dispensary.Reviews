@@ -47,7 +47,7 @@ function catsFromListing(l) {
   const db = client.db(process.env.MONGODB_DB || 'dispensary_reviews');
 
   const listings = await db.collection('listings').find(
-    {},
+    { closedAt: { $exists: false } }, // closed stores stay in Mongo (audit trail) but leave the directory
     { projection: { slug: 1, name: 1, city: 1, state: 1, address1: 1, zip: 1,
       lat: 1, lon: 1, phone: 1, website: 1, featuredImage: 1, isMedical: 1,
       isRecreational: 1, mainTag: 1, featureTier: 1, rating: 1, reviewCount: 1,
