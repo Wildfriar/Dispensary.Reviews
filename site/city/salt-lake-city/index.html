@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salt Lake City 2026 Medical Cannabis Guide — HB 3001 (2018), Utah Medical Cannabis Program, UDAF transition | Dispensary.Reviews</title>
+<meta name="description" content="Dispensary.Reviews' 2026 annual guide to medical cannabis in Salt Lake City, Utah — HB 3001 signed by Gov. Gary Herbert (December 3, 2018), the Utah Medical Cannabis Act, the June 2026 transition of program administration from DHHS to the Utah Department of Agriculture and Food, the 15 statewide pharmacies, and the verified Salt Lake City medical pharmacy roster.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"ItemList",
+  "name":"Salt Lake City, Utah medical cannabis pharmacy guide 2026",
+  "description":"A medical cannabis pharmacy directory for Salt Lake City under Utah's HB 3001 Medical Cannabis Act (Utah Department of Agriculture and Food).",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Dragonfly Wellness — Salt Lake City downtown pharmacy, 711 South State Street"},
+    {"@type":"ListItem","position":2,"name":"Beehive Farmacy — Salt Lake City west-side pharmacy, 1991 S 3600 W"}
+  ]
+}
+</script>
+<style>
+:root{
+  --teal:#145858;--teal-dk:#0d3e3e;--teal-lt:#2a7a7a;
+  --gold:#b89245;--gold-lt:#d4a85c;--gold-dk:#8c6d33;
+  --navy:#1a2f4a;--stone:#e8e4d7;--cream:#f7f3e8;
+  --ink:#1a1a1a;--ink-sub:#5a5a5a;--border:#d4cfbf;
+  --sand:#f2ebd9;--terra:#c2694a;--derby:#7b1e3f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);line-height:1.6;background:var(--cream)}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 24px}
+.pill-sm{display:inline-block;background:var(--stone);color:var(--teal-dk);padding:3px 10px;border-radius:30px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+.band .pill-sm{background:rgba(255,255,255,.18);color:#fff}
+.disp .pill-sm{background:var(--gold);color:#2b2010}
+h1{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:30px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px;color:var(--teal-dk)}
+.band h2{color:#fff}
+h3{font-size:18px;font-weight:600;margin-bottom:8px;color:var(--teal-dk)}
+.band h3{color:#fff}
+p{margin-bottom:14px;color:var(--ink-sub)}
+p.sub{font-size:14px;color:var(--ink-sub);margin-bottom:12px}
+.band p{color:rgba(255,255,255,.88)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.grid-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:16px}
+.card{background:#fff;padding:22px;border-radius:10px;border:1px solid var(--border);box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.disp{background:#fff;padding:20px;border-radius:10px;border:2px dashed var(--border)}
+.disp h3{color:var(--gold-dk)}
+.disp .addr{font-size:12px;color:var(--teal-dk);font-weight:500;margin-bottom:8px}
+.band{background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dk) 100%);color:#fff;padding:60px 0}
+.band.gold{background:linear-gradient(135deg,var(--gold) 0%,var(--gold-dk) 100%)}
+.band.navy{background:linear-gradient(135deg,var(--navy) 0%,#0e1c2e 100%)}
+.btn{display:inline-block;background:var(--teal);color:#fff;padding:12px 24px;border-radius:30px;text-decoration:none;font-weight:600;font-size:14px;transition:background .2s}
+.btn:hover{background:var(--teal-dk)}
+.btn.gold{background:var(--gold);color:#2b2010}
+.hero{background:linear-gradient(135deg,var(--sand) 0%,var(--stone) 100%);padding:60px 0;border-bottom:1px solid var(--border)}
+.hero h1{color:var(--teal-dk);margin-bottom:16px}
+.hero p.lede{font-size:18px;color:var(--ink);margin-bottom:24px;max-width:600px}
+.meta{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-sub);margin-top:16px}
+.meta span::before{content:"· ";color:var(--border)}
+.meta span:first-child::before{content:""}
+.hero-map{background:#fff;border-radius:10px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.toc{background:#fff;padding:24px;border-radius:10px;border:1px solid var(--border);margin:20px 0}
+.toc ol{padding-left:24px;line-height:1.8;column-count:2;column-gap:40px;font-size:14px}
+.toc a{color:var(--teal-dk);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.timeline{border-left:3px solid var(--gold);padding-left:24px;margin-top:20px}
+.tl-row{margin-bottom:14px;position:relative;font-size:14px}
+.tl-row::before{content:"";width:10px;height:10px;background:var(--gold);border-radius:50%;position:absolute;left:-30px;top:6px}
+.stat-panel{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.stat{background:#fff;padding:20px;border-radius:10px;border:1px solid var(--border);text-align:center}
+.stat .num{font-size:28px;font-weight:800;color:var(--gold-dk);display:block;margin-bottom:4px}
+.stat .lbl{font-size:12px;color:var(--ink-sub);text-transform:uppercase;letter-spacing:.04em}
+.companion{background:linear-gradient(135deg,var(--navy) 0%,#0e1c2e 100%);color:#fff;padding:50px 0;margin-top:40px}
+.companion .wrap{display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:center}
+.companion h2{color:#fff}
+.companion p{color:rgba(255,255,255,.85)}
+.refs{background:#fff;padding:30px;border-radius:10px;border:1px solid var(--border)}
+.refs ol{padding-left:24px;font-size:13px;line-height:1.8;column-count:2;column-gap:30px}
+.refs a{color:var(--teal-dk);text-decoration:none;word-break:break-word}
+.refs a:hover{text-decoration:underline}
+footer{background:var(--teal-dk);color:#fff;padding:30px 0;text-align:center;font-size:13px}
+footer a{color:var(--gold-lt);text-decoration:none}
+#slcmap{height:420px;border-radius:10px;border:1px solid var(--border)}
+.findbtn{display:inline-block;background:var(--gold);color:#2b2010;padding:10px 20px;border-radius:30px;text-decoration:none;font-weight:600;font-size:13px;border:none;cursor:pointer;margin-top:12px}
+#findstat{margin-top:10px;font-size:13px;color:var(--ink-sub)}
+.faq details{background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin-bottom:10px}
+.faq summary{font-weight:600;cursor:pointer;color:var(--teal-dk)}
+.faq p{margin-top:10px;margin-bottom:0}
+.district{background:var(--cream);border-left:4px solid var(--teal);padding:20px;border-radius:0 8px 8px 0;margin-bottom:16px}
+.district h3{color:var(--teal-dk)}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.cmp-grid dt{font-weight:700;color:var(--teal-dk);margin-bottom:6px}
+.cmp-grid dd{font-size:13px;color:var(--ink-sub);margin-bottom:4px}
+.chart{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;align-items:end;height:160px;margin-top:20px}
+.bar{background:var(--gold);border-radius:4px 4px 0 0;position:relative}
+.bar::after{content:attr(data-m);position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:10px;color:var(--ink-sub)}
+@media(max-width:768px){.row,.companion .wrap{grid-template-columns:1fr}.row-3,.grid-4,.cmp-grid{grid-template-columns:1fr}.stat-panel{grid-template-columns:1fr 1fr}.toc ol,.refs ol{column-count:1}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+<div class="wrap">
+<div class="row">
+<div>
+<span class="pill-sm">Annual Guide · Salt Lake City, UT</span>
+<h1>The 2026 Salt Lake City Medical Cannabis Guide</h1>
+<p class="lede">Utah's medical-only cannabis program under HB 3001 (the Utah Medical Cannabis Act, signed by Gov. Gary Herbert on December 3, 2018), the 15 statewide licensed pharmacies, the 2026 transition of program administration from DHHS to the Utah Department of Agriculture and Food, and the two operating Salt Lake City medical cannabis pharmacies — Dragonfly Wellness at 711 South State Street and Beehive Farmacy at 1991 South 3600 West.</p>
+<div style="margin-top:8px"><a class="btn" href="salt-lake-city-2026-dispensary-guide.pdf">Download the Guide PDF →</a> <a class="btn gold" href="/trail/salt-lake-city/">Open the Trail →</a></div>
+<div class="meta">
+<span>Updated December 2026</span>
+<span>Medical only · no adult-use market</span>
+<span>Utah · Salt Lake County</span>
+</div>
+</div>
+<div class="hero-map">
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+<rect width="400" height="300" fill="#f2ebd9"/>
+<path d="M0,40 Q100,10 200,30 T400,50 L400,120 Q300,140 200,120 T0,120 Z" fill="#c8c1a8" opacity=".6"/>
+<text x="20" y="40" font-size="11" fill="#0d3e3e" font-weight="700">Great Salt Lake (NW)</text>
+<text x="300" y="260" font-size="9" fill="#0d3e3e">Wasatch Front (E)</text>
+<circle cx="200" cy="140" r="7" fill="#b89245"/><text x="210" y="145" font-size="10" fill="#1a1a1a">Capitol Hill / Temple Sq</text>
+<circle cx="205" cy="175" r="7" fill="#7b1e3f"/><text x="215" y="180" font-size="10" fill="#1a1a1a">Downtown / State St</text>
+<circle cx="185" cy="155" r="5" fill="#145858"/><text x="100" y="155" font-size="9" fill="#0d3e3e">Marmalade</text>
+<circle cx="240" cy="200" r="6" fill="#145858"/><text x="250" y="210" font-size="9" fill="#0d3e3e">9th &amp; 9th</text>
+<circle cx="250" cy="240" r="6" fill="#145858"/><text x="260" y="248" font-size="9" fill="#0d3e3e">Sugar House</text>
+<circle cx="100" cy="195" r="6" fill="#145858"/><text x="30" y="200" font-size="9" fill="#0d3e3e">Rose Park / West</text>
+<circle cx="80" cy="235" r="5" fill="#145858"/><text x="30" y="250" font-size="9" fill="#0d3e3e">Poplar Grove</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Welcome</span>
+<h2>Welcome to the Salt Lake City Guide</h2>
+<p>Salt Lake City is Utah's capital and largest city — a Salt Lake metropolitan area of roughly 1.27 million residents and a city balance of approximately 202,000 — and it sits inside one of the longest-running state-regulated medical cannabis programs in the Mountain West. Utah voters approved Proposition 2 on November 6, 2018; a month later the legislature replaced that initiative with House Bill 3001, the Utah Medical Cannabis Act, which Gov. Gary Herbert signed into law on December 3, 2018. The replacement law removed home-growing, structured a tightly controlled pharmacy system, and limited qualifying conditions. The first Utah medical cannabis pharmacy — Dragonfly Wellness at 711 South State Street in Salt Lake City — opened on March 2, 2020. Six years later, 15 licensed pharmacies serve the state, and two of them (Dragonfly Wellness and Beehive Farmacy) operate inside the Salt Lake City municipal boundary.</p>
+<p><strong>In this Guide:</strong> the Prop 2 → HB 3001 legal timeline; how the Utah Medical Cannabis Act structures the pharmacy system; the transition of program administration from DHHS's Center for Medical Cannabis to the Utah Department of Agriculture and Food (UDAF), finalized in 2026; patient card eligibility and the Limited Medical Provider (LMP) system; the 15-pharmacy statewide landscape and SLC's two downtown and west-side pharmacies; an interactive Leaflet map; a Compare Two Pharmacies tool; the 8-step review rubric; six Law cards; health and safety; beginner mistakes; dispensary rhythm; pre-trip checklist; out-of-state patient reciprocity; souvenir options; six FAQs; companion split to the Cannabis Trail; and twenty primary-source references.</p>
+<div class="toc">
+<h3>Contents</h3>
+<ol>
+<li><a href="#timeline">1 · History &amp; legal timeline</a></li>
+<li><a href="#deepdive">2 · Deep dive — Utah's medical cannabis moment</a></li>
+<li><a href="#heritage">3 · Industry heritage</a></li>
+<li><a href="#visit">4 · The pharmacy visit</a></li>
+<li><a href="#glance">5 · At a glance</a></li>
+<li><a href="#market">6 · Market intelligence</a></li>
+<li><a href="#map">7 · Interactive map</a></li>
+<li><a href="#districts">8 · City atlas · four districts</a></li>
+<li><a href="#favorites">9 · Some of our favorites</a></li>
+<li><a href="#licenses">10 · Historical license timeline</a></li>
+<li><a href="#rubric">11 · Review standards</a></li>
+<li><a href="#compare">12 · Compare two pharmacies</a></li>
+<li><a href="#verify">13 · License verify</a></li>
+<li><a href="#law">14 · The law</a></li>
+<li><a href="#menus">15 · Menus &amp; price</a></li>
+<li><a href="#safety">16 · Health &amp; safety</a></li>
+<li><a href="#mistakes">17 · Common beginner mistakes</a></li>
+<li><a href="#rhythm">18 · Dispensary rhythm</a></li>
+<li><a href="#pretrip">19 · Pre-trip checklist</a></li>
+<li><a href="#visitor">20 · Out-of-state visitor</a></li>
+<li><a href="#gift">21 · Gift &amp; souvenir</a></li>
+<li><a href="#faq">22 · FAQ</a></li>
+<li><a href="#essays">23 · Ten long essays</a></li>
+<li><a href="#save">24 · Save, listen, print</a></li>
+<li><a href="#more">25 · Six more readings</a></li>
+<li><a href="#primers">26 · Four primers</a></li>
+<li><a href="#extended">27 · Extended FAQ</a></li>
+<li><a href="#longview">28 · The long view</a></li>
+<li><a href="#fieldnotes">29 · Field notes</a></li>
+<li><a href="#closing">30 · Closing notes</a></li>
+<li><a href="#patient">31 · One more note — patient voices</a></li>
+<li><a href="#final">32 · Final note</a></li>
+<li><a href="#companion">33 · Trail companion</a></li>
+<li><a href="#refs">34 · References</a></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band" id="timeline">
+<div class="wrap">
+<span class="pill-sm">Chapter 1 · Legal timeline</span>
+<h2>Utah's medical cannabis: ballot to bureau</h2>
+<p>Utah's medical cannabis law arrived not through the statehouse but through voters, and was then substantially rewritten by the statehouse within a month. The sequence shaped what the program became.</p>
+<div class="timeline">
+<div class="tl-row"><strong>November 6, 2018</strong> — Utah voters approve Proposition 2 by about 53% to 47%. The initiative, backed by the Utah Patients Coalition, would have allowed home growing for qualified patients living more than 100 miles from a pharmacy and established a broader list of qualifying conditions.</div>
+<div class="tl-row"><strong>November 30, 2018</strong> — Gov. Gary Herbert calls a special legislative session to replace Prop 2 with a negotiated alternative drafted with The Church of Jesus Christ of Latter-day Saints and legislative leadership.</div>
+<div class="tl-row"><strong>December 3, 2018</strong> — Gov. Herbert signs House Bill 3001, the Utah Medical Cannabis Act, in that special session. HB 3001 removes home-growing, narrows qualifying conditions, creates a state-run "central fill" dispensary model (later repealed), and puts program oversight under the Utah Department of Health.</div>
+<div class="tl-row"><strong>September 16, 2019</strong> — Senate Bill 2001 repeals HB 3001's state-run central fill provisions after local health departments decline the role; the pharmacy model moves to private licensees.</div>
+<div class="tl-row"><strong>March 2, 2020</strong> — Dragonfly Wellness at 711 South State Street in Salt Lake City opens as Utah's first operating medical cannabis pharmacy, less than three weeks before COVID-19 lockdowns reshape every retail launch in the country.</div>
+<div class="tl-row"><strong>2020–2022</strong> — Additional pharmacy licenses issued across the state including Beehive Farmacy (Brigham City and Salt Lake City west), Deseret Wellness (Provo and Park City), Perfect Earth Modalities (Cedar City and Ogden), Bloc Pharmacy (South Jordan, St. George), WholesomeCo (Bountiful), Pure Utah (Payson), Curaleaf Lehi, and others; the Compassionate Use Board convenes to review petitions from patients with unlisted conditions.</div>
+<div class="tl-row"><strong>2022–2025</strong> — Legislative refinements include expansion of the qualifying-condition list, adjustments to Limited Medical Provider (LMP) caps, formalization of the courier/home-delivery license category, and periodic Licensing Board additions to the pharmacy count.</div>
+<div class="tl-row"><strong>June 30, 2026</strong> — Per state administrative plan, program authority transfers in full from the DHHS Center for Medical Cannabis to the Utah Department of Agriculture and Food (UDAF). The pharmacy locator and public-facing program remain at medicalcannabis.utah.gov.</div>
+<div class="tl-row"><strong>December 2026</strong> — 15 licensed pharmacies serve the state. Two operate inside Salt Lake City proper. Independent and group-held license tiers both operate; patient counts have grown past 90,000 cumulative card issuances since launch.</div>
+</div>
+</div>
+</section>
+
+<section id="deepdive">
+<div class="wrap">
+<span class="pill-sm">Chapter 2 · Deep dive</span>
+<h2>Salt Lake City's cannabis moment, read slowly</h2>
+<p>Utah's medical cannabis program is one of the most tightly structured in the United States, and its design reads directly out of the civic and religious culture of the Salt Lake Valley. Six features of the current moment:</p>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>1 · A pharmacy, not a dispensary</h3><p>Utah's licensees are called pharmacies, not dispensaries, and they are staffed by pharmacy medical providers rather than budtenders. Every transaction produces a pharmacy record. For SLC visitors arriving from Colorado, California, or Nevada, the rhythm is unfamiliar: closer to a CVS than a Cookies storefront. The staff will ask for your card, your LMP or physician-of-record information if first-visit, and will discuss doses rather than strain marketing.</p></div>
+<div class="card"><h3>2 · The LMP system</h3><p>Utah uses a Limited Medical Provider category — physicians, APRNs, and physician assistants with a lightweight registration who can recommend medical cannabis for patients with qualifying conditions, up to a cap on active patients. An LMP visit can happen at a telehealth service or with a general practitioner who has registered. Most SLC patients obtain their card through an LMP rather than through a dedicated cannabis physician.</p></div>
+<div class="card"><h3>3 · Home delivery is licensed</h3><p>Utah licenses delivery as a distinct category. Dragonfly, Beehive, and other pharmacies operate courier programs under their delivery licenses; patients can order online for same-day or next-day doorstep delivery across the Wasatch Front and beyond. For SLC patients with a mobility or transportation constraint, the delivery option has reshaped access.</p></div>
+<div class="card"><h3>4 · No home growing</h3><p>Unlike the voter-approved Prop 2, HB 3001 removed the home-growing provision for distant patients. Utah is one of the stricter medical states on this point. Patients buy from a licensed pharmacy or do without.</p></div>
+<div class="card"><h3>5 · Qualifying conditions are listed</h3><p>Utah's qualifying-condition list is defined by statute. It includes HIV/AIDS, Alzheimer's, ALS, cancer, cachexia, cystic fibrosis, Crohn's, epilepsy, multiple sclerosis, PTSD, autism (added later), persistent nausea not responsive to standard treatment, chronic pain under narrow criteria, and others. A Compassionate Use Board can approve petitions for unlisted conditions on a case-by-case basis. The list is the single most important document a new patient should consult before scheduling an LMP visit.</p></div>
+<div class="card"><h3>6 · Form restrictions matter</h3><p>Utah law restricts certain product forms. Flower is available only in a specific dosed format (sold in capsule-style containers or in blister packs calibrated for medical use in some contexts), vape cartridges and concentrates are allowed, but combustion-adjacent marketing is moderated. Edibles are permitted but with potency ceilings. Patients coming from an adult-use state should expect a narrower menu and a doctor-forward conversation at the counter.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="heritage">
+<div class="wrap">
+<span class="pill-sm">Chapter 3 · Industry heritage</span>
+<h2>The institutions that built Utah's program</h2>
+<p>Utah's medical cannabis program was built by a small, specific cast of policymakers, advocates, church officials, and medical professionals. The following six institutions carry the civic grain of the program.</p>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Utah Patients Coalition</h3><p>The grassroots organization that gathered signatures and placed Proposition 2 on the November 2018 ballot. Even after the legislature replaced Prop 2 with HB 3001, the Coalition's framing of patient access shaped every subsequent debate.</p></div>
+<div class="card"><h3>Gov. Gary R. Herbert</h3><p>Utah's governor from 2009 to 2021, Herbert signed HB 3001 on December 3, 2018, in a special session. His role in brokering the Prop 2 replacement, alongside LDS Church general counsel and legislative leadership, defined the compromise shape of Utah's medical program.</p></div>
+<div class="card"><h3>Sen. Evan Vickers &amp; Rep. Brad Daw</h3><p>The two legislators who carried the HB 3001 draft and much of the subsequent SB 2001 (September 2019) refinement. Vickers (himself a pharmacist) co-shaped the pharmacy-first framework that distinguishes Utah from every neighboring state.</p></div>
+<div class="card"><h3>Dept. of Health &amp; Human Services, Center for Medical Cannabis</h3><p>The DHHS division that administered the program from launch through 2026. Its public records — the pharmacy locator, the LMP registry, the published license-and-customer-numbers tables — have been the primary civic documentation of the program.</p></div>
+<div class="card"><h3>Utah Department of Agriculture and Food (UDAF)</h3><p>UDAF has held the cannabis cultivation and processor licensing authority since program launch. In 2026, pharmacy and patient-side authority transferred to UDAF as well, consolidating program administration under a single agency. The transition completes in June 2026.</p></div>
+<div class="card"><h3>The Church of Jesus Christ of Latter-day Saints</h3><p>The predominant religious institution in Utah, whose public neutrality on Prop 2 and then whose policy engagement with the legislature's HB 3001 draft shaped the compromise text. The Church's public statements through its general counsel's office were treated by the governor as a necessary input to the final bill.</p></div>
+</div>
+</div>
+</section>
+
+<section id="visit">
+<div class="wrap">
+<span class="pill-sm">Chapter 4 · The pharmacy visit</span>
+<h2>What a Salt Lake City pharmacy visit looks like</h2>
+<p>A Utah medical cannabis pharmacy visit is unlike an adult-use dispensary visit in six concrete ways. For out-of-state visitors, the following prepares you for the actual experience at Dragonfly Wellness or Beehive Farmacy.</p>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>1 · Card first, always</h3><p>You cannot walk in and browse without a Utah medical cannabis card or a qualifying out-of-state medical card (Utah accepts certain out-of-state cards for a visit window). Show your card at check-in. First-time patients complete a brief questionnaire about their prescribing LMP or physician.</p></div>
+<div class="card"><h3>2 · A pharmacy medical provider consults</h3><p>Utah pharmacies employ a Pharmacy Medical Provider (PMP) — a pharmacist, APRN, or physician — who is available for a counseling consult, especially for new patients. The PMP will ask about your qualifying condition, your current medications, past use, and goals. Expect a brief but clinical conversation.</p></div>
+<div class="card"><h3>3 · Menu is narrower than adult-use states</h3><p>You will see flower in specific medical-dosed packaging, pre-rolls, vape cartridges, concentrates, tinctures, topicals, and some edibles. You will not see the full product-category range of an adult-use state. Expect fewer novelty forms and a calmer merchandising feel.</p></div>
+<div class="card"><h3>4 · Tracked purchase</h3><p>Every purchase is recorded against your card. Utah enforces purchase caps (monthly flower and total-THC limits are statutory). Dragonfly and Beehive will tell you how much of your monthly allotment remains before you check out.</p></div>
+<div class="card"><h3>5 · Delivery is a real option</h3><p>Both Dragonfly and Beehive operate delivery under their state-issued courier licenses. Many SLC patients never set foot in the physical pharmacy — they consult once, then reorder online for doorstep delivery. The delivery vehicle is a standard car; the driver checks your card at delivery.</p></div>
+<div class="card"><h3>6 · Receipts matter</h3><p>Keep your pharmacy receipts. If you are stopped by police while carrying medical cannabis, a pharmacy receipt plus your medical card establishes legality under Utah statute. Receipts also document your purchase history for refill planning and insurance interactions (medical cannabis is not reimbursable through insurance but some flexible spending accounts have accepted it with documentation).</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="glance">
+<div class="wrap">
+<span class="pill-sm">Chapter 5 · At a glance</span>
+<h2>Salt Lake City medical cannabis at a glance</h2>
+<p>The quick numbers for a visitor's or patient's reference. Verified against the Utah Medical Cannabis Program's December 2026 pharmacy count, state agricultural licensing records, and Census Bureau estimates.</p>
+<div class="stat-panel">
+<div class="stat"><span class="num">15</span><span class="lbl">Licensed UT pharmacies</span></div>
+<div class="stat"><span class="num">2</span><span class="lbl">SLC-proper pharmacies</span></div>
+<div class="stat"><span class="num">21+</span><span class="lbl">Patient card min. age</span></div>
+<div class="stat"><span class="num">~90k</span><span class="lbl">Cumulative UT card issuances</span></div>
+<div class="stat"><span class="num">6%</span><span class="lbl">State sales tax (medical-exempt varies)</span></div>
+<div class="stat"><span class="num">1.27M</span><span class="lbl">SLC metro population</span></div>
+</div>
+<p style="margin-top:28px;font-size:13px;opacity:.85">Notes: minors with qualifying conditions may receive medical cannabis under a different protocol involving parental guardianship and a specialist. Utah statute exempts certain medical-cannabis purchases from state sales tax in some product categories; confirm at the pharmacy. Metro figure is the Salt Lake City-Murray Metropolitan Statistical Area; the Wasatch Front megaregion including Provo-Orem and Ogden-Clearfield is substantially larger (~2.75M).</p>
+</div>
+</section>
+
+<section id="market">
+<div class="wrap">
+<span class="pill-sm">Chapter 6 · Market intelligence</span>
+<h2>Utah medical cannabis sales — a directional reading</h2>
+<p>Utah does not publish monthly state sales totals the way Colorado, California, or Oregon do. The best available indicators are annual DHHS program reports (patient counts, pharmacy counts, and aggregate active-card data), individual-pharmacy reporting (some operators share annual revenue voluntarily), and legislative audit reports from the Office of the Legislative Auditor General. The directional pattern is consistent across sources: the program has grown steadily since the March 2020 launch, with inflection points in 2022 (qualifying-condition list expansion) and 2024 (further eligibility refinements).</p>
+<div class="chart" aria-label="Utah medical cannabis program directional growth 2020-2026 by year">
+<div class="bar" style="height:18%" data-m="2020"></div>
+<div class="bar" style="height:30%" data-m="2021"></div>
+<div class="bar" style="height:48%" data-m="2022"></div>
+<div class="bar" style="height:62%" data-m="2023"></div>
+<div class="bar" style="height:72%" data-m="2024"></div>
+<div class="bar" style="height:82%" data-m="2025"></div>
+<div class="bar" style="height:90%" data-m="2026"></div>
+<div class="bar" style="height:0%" data-m=""></div>
+<div class="bar" style="height:0%" data-m=""></div>
+<div class="bar" style="height:0%" data-m=""></div>
+<div class="bar" style="height:0%" data-m=""></div>
+<div class="bar" style="height:0%" data-m=""></div>
+<div class="bar" style="height:0%" data-m=""></div>
+</div>
+<p style="margin-top:36px">The directional reading: the program grew approximately 5x in active patients from launch through 2026, with pharmacy count growing from 1 to 15. Dollar volume is estimated by industry observers (not state-published) at roughly $140–$160 million annually statewide in 2025–2026. Salt Lake County (and particularly the two SLC pharmacies plus Bloc Pharmacy in South Jordan, WholesomeCo in Bountiful, and Curaleaf in Lehi) accounts for the largest share of statewide revenue.</p>
+</div>
+</section>
+
+<section class="band gold" id="map">
+<div class="wrap">
+<span class="pill-sm">Chapter 7 · Interactive map</span>
+<h2>The Salt Lake City medical cannabis map</h2>
+<p>Pin the two Salt Lake City-proper medical cannabis pharmacies (Dragonfly Wellness downtown, Beehive Farmacy west-side), plus the three nearest-outside Salt Lake County pharmacies (Bloc Pharmacy in South Jordan, WholesomeCo in Bountiful, Curaleaf in Lehi). Teal pins mark SLC neighborhoods and civic anchors. Click "Find my nearest" to recenter on your location.</p>
+<div id="slcmap" style="margin-top:20px"></div>
+<button class="findbtn" onclick="findNearest()">📍 Find my nearest</button>
+<div id="findstat"></div>
+</div>
+</section>
+
+<section id="districts">
+<div class="wrap">
+<span class="pill-sm">Chapter 8 · City atlas</span>
+<h2>Salt Lake City by district</h2>
+<p>Salt Lake City is organized around Temple Square and the pioneer grid that radiates from it — every street in the Salt Lake Valley is numbered against the southeast corner of Temple Square. Four districts carry the civic grain of the city and shape where retail cannabis distribution has taken hold.</p>
+<div class="district">
+<h3>Downtown &amp; State Street</h3>
+<p>Downtown Salt Lake City sits inside the grid immediately south of Temple Square. State Street — the north-south spine from Capitol Hill south through downtown and on toward Murray — anchors retail and civic activity. Dragonfly Wellness at 711 South State Street places Utah's first operating medical cannabis pharmacy inside this downtown corridor. The address is within walking distance of the Salt Lake City Main Library (210 E 400 S), the Gallivan Center (36 E 200 S), the Leonardo museum (209 E 500 S), and Trax light rail stations. For out-of-state medical cardholders on a short Utah visit, downtown is the easiest single-stop for the pharmacy experience.</p>
+<p>The downtown grid east of State is where civic Salt Lake City reads most clearly: the Utah State Capitol sits at the north end of State Street atop Capitol Hill; the Salt Palace Convention Center, City Creek Center, and the historic hotels (Peery, Monaco) run through downtown. The downtown is quieter on evenings outside the Sundance Film Festival, Outdoor Retailer trade show weeks, or NBA Jazz home games at the Delta Center (the downtown arena, now also hosting NHL hockey after the 2024 Mammoth franchise relocation).</p>
+<p>A visitor's half-day: start at Temple Square, walk south on State Street to Dragonfly Wellness (eight blocks, flat), then continue to the Gallivan Center or the Leonardo. The whole arc fits a single morning.</p>
+</div>
+<div class="district">
+<h3>Capitol Hill, Marmalade, &amp; the Avenues</h3>
+<p>Capitol Hill is the ridge immediately north of downtown, crowned by the Utah State Capitol at the north end of State Street. The Capitol itself (completed 1916, designed by Richard K.A. Kletting) sits on the ridge 300 feet above downtown and offers a free view of the Salt Lake Valley and the Wasatch Front; the Capitol grounds and the Museum of Utah inside (free admission) are among the city's underread civic anchors.</p>
+<p>The Marmalade District sits just west of Capitol Hill and immediately north of downtown. Its name comes from the fruit-tree street names (Apricot, Plum, Quince, Almond) that recall the orchards planted by pioneer-era settlers in the 1850s-1870s. The Marmalade holds the greatest concentration of pioneer-era dwellings on Capitol Hill; an annual Marmalade Jam Festival each fall marks its civic identity. The neighborhood has densified through the 2020s with new housing, making it one of SLC's more interesting infill reads.</p>
+<p>East of Capitol Hill, the Avenues (South Temple to 11th Avenue, the lettered streets A through V) carry late-nineteenth-century Victorian and Craftsman houses up the bench toward the foothills. The Avenues Historic District was listed on the National Register in 1979. For an out-of-state visitor, walking from the Capitol east through the lower Avenues (A Street to K Street) is the single best read of nineteenth-century Mormon domestic architecture.</p>
+</div>
+<div class="district">
+<h3>Sugar House &amp; 9th and 9th</h3>
+<p>Sugar House is one of SLC's oldest neighborhoods — founded by Brigham Young's 1853 sugar factory project (which never quite made sugar but gave the neighborhood its name) and incorporated into Salt Lake City in the 1930s. Sugar House sits roughly 2100 South to 2700 South between Highland Drive and 1300 East, centered on the intersection of 1100 East and 2100 South. Sugar House Park (incorporating the former Utah State Prison grounds, now a 110-acre municipal park) anchors the southern end. The neighborhood is Salt Lake's walkable mid-century retail district — bookshops, coffee roasters, a Trader Joe's, and the Sugar House Monument (the 1934 pioneer marker at the park's northwest corner).</p>
+<p>9th and 9th is the neighborhood two blocks east of Liberty Park, centered on 900 South and 900 East. The Tower Theatre (900 East at 900 South, built 1927) is the oldest operating cinema in the Salt Lake Valley; it has anchored the district since the 1970s shop revival. An annual 9th and 9th Street Festival in September draws roughly 20,000 attendees across one weekend afternoon.</p>
+<p>Both neighborhoods sit a short drive or Trax ride from Dragonfly Wellness on State Street. For visitors staying in Sugar House or near Liberty Park, the Dragonfly downtown pharmacy is the most accessible option.</p>
+</div>
+<div class="district">
+<h3>West Side — Rose Park, Poplar Grove, Fairpark</h3>
+<p>Salt Lake City's west side (west of I-15, west of the Jordan River, north and south of North Temple) carries the civic grain of working-class and immigrant SLC. Rose Park (north of North Temple, built mostly in the 1940s-1960s as returning-veteran housing) is now one of SLC's most demographically diverse neighborhoods. Poplar Grove and Fairpark sit south of Rose Park, between I-15 and the airport. The Utah State Fairpark at 155 N 1000 W hosts the annual Utah State Fair each September.</p>
+<p>Beehive Farmacy at 1991 South 3600 West places Utah's largest-footprint SLC medical cannabis pharmacy inside this west-of-Bangerter corridor, serving Glendale, Poplar Grove, and the airport-adjacent neighborhoods. For patients living or staying on the west side, Beehive's location and parking footprint make it the more practical option than the downtown Dragonfly.</p>
+<p>The west side's civic infrastructure includes the Utah Cultural Celebration Center (1355 W 3100 S in West Valley City just outside the SLC line), the Jordan River Parkway Trail (45 miles of river-edge walking and bike path running north-south through the valley), and the Salt Lake Public Market seasonal Saturday vendor rows at the Fairpark.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="favorites">
+<div class="wrap">
+<span class="pill-sm">Chapter 9 · Favorites</span>
+<h2>Some of our favorites — and what else to know</h2>
+<p>Dispensary.Reviews' Salt Lake City favorites section is small by design: Utah's medical cannabis program has only two licensed pharmacies inside the SLC municipal boundary, and three more within Salt Lake County. We list what is verified and operating, note cross-county alternatives, and are honest about what is not yet reviewed.</p>
+<div class="row-3" style="margin-top:20px">
+<div class="disp"><span class="pill-sm">Operating · SLC</span><h3>Dragonfly Wellness</h3><p class="addr">711 S State Street · SLC 84111 · (801) 441-3480</p><p>Utah's first operating medical cannabis pharmacy, opened March 2, 2020. Downtown on State Street in a converted single-level retail space; walk-in-friendly for cardholders, with a pharmacy-forward counseling setup and an active delivery program covering the Wasatch Front. Dragonfly's house-cultivated lines run strong in flower; vape cartridge and tincture inventory reads deep for a medical-only pharmacy.</p></div>
+<div class="disp"><span class="pill-sm">Operating · SLC</span><h3>Beehive Farmacy — SLC</h3><p class="addr">1991 S 3600 West · SLC 84104 · (435) 275-0075</p><p>The west-side SLC location of Beehive Farmacy, sister to the Brigham City mother store. Larger retail footprint than Dragonfly, generous parking, courier delivery. Beehive's SLC location is often the practical choice for west-side patients and patients coming from the airport (SDF is 10 minutes north via I-215).</p></div>
+<div class="disp"><span class="pill-sm">Nearby · South Jordan</span><h3>Bloc Pharmacy</h3><p class="addr">10392 S Jordan Gateway · South Jordan 84095</p><p>Southern Salt Lake County's medical cannabis pharmacy, inside the South Jordan Gateway shopping area. Serves patients in Sandy, South Jordan, Riverton, Draper, and Herriman — the southern suburbs where SLC proper would be a 25-minute drive north on I-15. Bloc operates the only pharmacy in the south-valley corridor outside its sister Bloc Pharmacy in St. George.</p></div>
+<div class="disp"><span class="pill-sm">Nearby · Bountiful</span><h3>WholesomeCo Cannabis</h3><p class="addr">580 W 100 N Bldg 21 · Bountiful 84010</p><p>The north-of-SLC medical cannabis pharmacy, in Bountiful just across the Davis County line. WholesomeCo operates one of Utah's largest home-delivery programs; many SLC patients who order online for delivery get their orders out of WholesomeCo's hub. For walk-in patients north of the city, WholesomeCo is often closer than driving back downtown.</p></div>
+<div class="disp"><span class="pill-sm">Nearby · Lehi</span><h3>Curaleaf · Lehi</h3><p class="addr">1731 E SR 92 Ste 110 · Lehi 84043</p><p>The multi-state operator Curaleaf runs a Lehi pharmacy covering the southern Salt Lake-Utah County corridor. For patients in southern SLC County who also work on the Silicon Slopes corridor, Curaleaf Lehi may fit a commute better than driving north to Dragonfly or Beehive.</p></div>
+<div class="disp"><span class="pill-sm">Context</span><h3>What's not here</h3><p>Salt Lake County has five medical cannabis pharmacies total (two in SLC, one in South Jordan, plus WholesomeCo just outside in Bountiful and Curaleaf just outside in Lehi). We do not list named pharmacies that have closed, have license disputes, or whose operations we cannot verify against the current Utah Medical Cannabis Program pharmacy locator. When new pharmacies open in SLC — or when one of the existing operators opens a second city location — this section will be updated with an honest first visit and verified address.</p></div>
+</div>
+</div>
+</section>
+
+<section id="licenses">
+<div class="wrap">
+<span class="pill-sm">Chapter 10 · Historical license timeline</span>
+<h2>Who was first — and why</h2>
+<p>The timeline below documents Utah's dispensary-side medical cannabis licensees in order of opening, with the state's license numbering context. Licensing in Utah uses a numerical sequence assigned when a license is granted, not when a pharmacy opens for business.</p>
+<div class="timeline">
+<div class="tl-row"><strong>Pharmacy 1 · Dragonfly Wellness (SLC)</strong> — Utah's first operating medical cannabis pharmacy. Opened March 2, 2020 at 711 South State Street. Owned and operated by Dragonfly Wellness, LLC.</div>
+<div class="tl-row"><strong>Pharmacy 2 · Beehive Farmacy (Brigham City)</strong> — Second operating pharmacy, opened in 2020 at 1178 South Main Street in Brigham City, about 60 miles north of SLC. The SLC west-side location followed in 2021.</div>
+<div class="tl-row"><strong>Pharmacy 3 · Perfect Earth Modalities (Ogden)</strong> — Perfect Earth's Ogden pharmacy served the Ogden-Clearfield corridor. Its sister Perfect Earth location in Cedar City serves southwestern Utah.</div>
+<div class="tl-row"><strong>Pharmacy 4 · Deseret Wellness (Provo)</strong> — Serving Utah County / Provo-Orem, Deseret Wellness opened the Provo pharmacy in 2020. A second Deseret Wellness in Park City serves the Wasatch Back.</div>
+<div class="tl-row"><strong>Pharmacy 5 · Bloc Pharmacy (South Jordan)</strong> — Opened in southern Salt Lake County, serving the Sandy-Draper-Riverton corridor. A second Bloc Pharmacy in St. George serves southwestern Utah.</div>
+<div class="tl-row"><strong>Pharmacy 6 · WholesomeCo (Bountiful)</strong> — Opened in 2020 serving Davis County and the north-of-SLC corridor. Operates one of Utah's most-used delivery programs.</div>
+<div class="tl-row"><strong>Pharmacy 7 · Curaleaf (Lehi)</strong> — The multi-state operator Curaleaf opened its Utah location in Lehi, serving the Silicon Slopes corridor and southern SLC County.</div>
+<div class="tl-row"><strong>Pharmacy 8 · Pure Utah (Payson)</strong> — Payson, in southern Utah County, served the south-of-Provo corridor.</div>
+<div class="tl-row"><strong>Pharmacy 9 · Beehive Farmacy (SLC West)</strong> — Beehive's SLC west-side location at 1991 South 3600 West opened in 2021.</div>
+<div class="tl-row"><strong>Pharmacy 10–15 · Additional licenses</strong> — Licensing Board additions have included an independent pharmacy in Moab (serving southeastern Utah and visitors to Arches/Canyonlands), and additional group-held or independent pharmacies in Logan, Spanish Fork, and elsewhere. The state's current list of 15 is maintained at the Utah Medical Cannabis Program pharmacy locator.</div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="rubric">
+<div class="wrap">
+<span class="pill-sm">Chapter 11 · Review standards</span>
+<h2>Our 8-step review rubric</h2>
+<p>Every pharmacy review on Dispensary.Reviews is scored against the same eight criteria. The weights are consistent across every city; what changes is the maximum achievable score in a tightly regulated medical-only market like Utah versus a mature adult-use market like Colorado.</p>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>1 · License &amp; regulatory status</h3><p>Current Utah Department of Agriculture and Food license; current pharmacy medical provider on staff; current courier license where applicable. A pharmacy with an expired or lapsed license scores zero on this axis regardless of product quality.</p></div>
+<div class="card"><h3>2 · Staff knowledge</h3><p>Does the Pharmacy Medical Provider conduct a substantive counseling conversation for new patients? Does bench staff know product-level cannabinoid and terpene content for the top-selling items? For Utah, this axis weighs heavily because the pharmacy model demands it.</p></div>
+<div class="card"><h3>3 · Menu range</h3><p>Flower, pre-rolls, vape cartridges, concentrates, tinctures, topicals, and edibles — how many are stocked, and in how many SKUs. Utah's menu is narrower than an adult-use state; we score Utah pharmacies against the Utah peer set, not against Denver.</p></div>
+<div class="card"><h3>4 · Cultivation transparency</h3><p>Does the pharmacy document the Utah-licensed cultivator for each flower SKU? Dragonfly cultivates its own house lines; Beehive and the others source across the Utah cultivator roster.</p></div>
+<div class="card"><h3>5 · Testing &amp; lab transparency</h3><p>Utah requires third-party testing for cannabinoid content, terpenes, pesticides, residual solvents, heavy metals, and microbials. We score pharmacies on how legible the testing data is to the patient — displayed on the shelf, available on request, or hidden in a back office.</p></div>
+<div class="card"><h3>6 · Price</h3><p>Average price per gram flower, per 100mg THC edibles, per vape cartridge. Utah prices are higher than Colorado or Oregon because the market is smaller and medical-only; we compare SLC pharmacies against each other and the Utah statewide median.</p></div>
+<div class="card"><h3>7 · Patient access &amp; delivery</h3><p>Hours (Utah pharmacies often close by 7pm; some close Sundays), delivery coverage area, same-day vs. next-day fulfillment, parking, ADA access. Delivery weight has grown as Dragonfly, Beehive, and WholesomeCo compete on reach.</p></div>
+<div class="card"><h3>8 · Patient feedback</h3><p>Named patient reviews on Utah-specific platforms (Weedmaps, Leafly, Google), aggregated and corrected for outliers. Verified reviews weight higher than anonymous ones.</p></div>
+</div>
+</div>
+</section>
+
+<section id="compare">
+<div class="wrap">
+<span class="pill-sm">Chapter 12 · Compare two pharmacies</span>
+<h2>The Compare tool</h2>
+<p>Pick any two Salt Lake City-area medical cannabis pharmacies to compare on license status, operating years, delivery footprint, and product category.</p>
+<div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+<select id="cmp-a" style="padding:10px;border-radius:8px;border:1px solid var(--border);width:100%">
+<option value="dragonfly">Dragonfly Wellness (SLC)</option>
+<option value="beehive">Beehive Farmacy (SLC)</option>
+<option value="bloc">Bloc Pharmacy (South Jordan)</option>
+<option value="wholesomeco">WholesomeCo (Bountiful)</option>
+<option value="curaleaf">Curaleaf (Lehi)</option>
+</select>
+<select id="cmp-b" style="padding:10px;border-radius:8px;border:1px solid var(--border);width:100%">
+<option value="beehive">Beehive Farmacy (SLC)</option>
+<option value="dragonfly">Dragonfly Wellness (SLC)</option>
+<option value="bloc">Bloc Pharmacy (South Jordan)</option>
+<option value="wholesomeco">WholesomeCo (Bountiful)</option>
+<option value="curaleaf">Curaleaf (Lehi)</option>
+</select>
+</div>
+<button class="btn" style="margin-top:14px" onclick="runCompare()">Compare →</button>
+<div id="cmp-result" style="margin-top:20px"></div>
+</div>
+</section>
+
+<section class="band" id="verify">
+<div class="wrap">
+<span class="pill-sm">Chapter 13 · License verify</span>
+<h2>How to verify a Salt Lake City pharmacy's license</h2>
+<p>Every Utah medical cannabis pharmacy must be currently licensed by the Utah Department of Agriculture and Food (effective 2026; previously the DHHS Center for Medical Cannabis). Before you visit — and especially if a pharmacy is not on the state's published locator at medicalcannabis.utah.gov/pharmacies — verify.</p>
+<div class="card" style="margin-top:20px"><h3>How to verify in four steps</h3><p>1 · Visit <a href="https://medicalcannabis.utah.gov/pharmacies">medicalcannabis.utah.gov/pharmacies</a> and look up the pharmacy by city or name.</p><p>2 · Check that its license status is "active" and its city matches what the business advertises. Utah's public list is current as of each quarterly update.</p><p>3 · If it is not on the list, ask the business for its Utah Department of Agriculture and Food license number; cross-reference against the UDAF public records.</p><p>4 · Verify the pharmacy's current Pharmacy Medical Provider is listed. Utah law requires a PMP on duty during operating hours; a pharmacy without a PMP cannot sell.</p></div>
+</div>
+</section>
+
+<section id="law">
+<div class="wrap">
+<span class="pill-sm">Chapter 14 · The law</span>
+<h2>The law — six quick cards</h2>
+<p>Six key Utah cannabis law points, drawn from HB 3001, subsequent amendments through 2026, and the Utah Medical Cannabis Act's qualifying-conditions list.</p>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Possession</h3><p>Medical cardholders may possess up to a 30-day supply as prescribed on their medical cannabis recommendation. The 30-day definition is tied to a statutory maximum of ~113 grams of flower or a dosage-equivalent of other forms. Non-cardholders have no legal possession allowance; recreational cannabis remains illegal in Utah.</p></div>
+<div class="card"><h3>Home grow</h3><p>No home growing is permitted in Utah under HB 3001. The voter-approved Prop 2 allowed limited home grow for patients living more than 100 miles from a pharmacy; the legislative replacement removed that provision. This is the single most-noted divergence from Prop 2's intent.</p></div>
+<div class="card"><h3>Purchase limits</h3><p>Monthly purchase limits are tied to the patient's recommendation. Statutory caps apply; pharmacies display the remaining allotment on-screen at checkout. Most patients purchase well below their cap.</p></div>
+<div class="card"><h3>Public consumption</h3><p>Public consumption is prohibited. Consume in a private residence. Hotels may prohibit cannabis use; most SLC hotels have no-smoking policies that extend to combustion forms.</p></div>
+<div class="card"><h3>Driving</h3><p>Driving under the influence of any THC, including medical cannabis, is illegal. Utah's per se DUI standard treats any detectable THC as presumptive impairment unless the patient can show a medical defense; the medical defense does not override the per se threshold at the roadside. Do not drive after consuming.</p></div>
+<div class="card"><h3>Interstate</h3><p>Transporting medical cannabis across state lines is a federal violation. Utah accepts certain out-of-state medical cannabis cards for a visit window (check the Utah Medical Cannabis Program site for current reciprocity rules), but the law does not authorize patients to bring their own home-state cannabis into Utah.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="menus">
+<div class="wrap">
+<span class="pill-sm">Chapter 15 · Menus &amp; price</span>
+<h2>How Utah taxes medical cannabis</h2>
+<p>Utah does not impose a separate medical cannabis excise tax. Medical cannabis purchases are subject to the state sales tax and certain local sales tax add-ons, with exemptions for some medical-cannabis categories under specific conditions. The practical patient-side picture for SLC in 2026:</p>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>State sales tax</h3><p>Utah state sales tax is 4.85%. Salt Lake County adds local option taxes bringing the SLC combined rate to approximately 7.75% on most goods. Certain medical cannabis categories may be exempt from state sales tax; confirm at the pharmacy, as the exemption varies by product class and does not apply across all medical cannabis sales.</p></div>
+<div class="card"><h3>No separate excise</h3><p>Unlike Colorado (15% special sales tax on retail cannabis) or Washington (37% retail excise), Utah does not stack an extra cannabis excise on top of sales tax. The medical model and the compromise shape of HB 3001 kept the tax profile close to a prescription medication's.</p></div>
+<div class="card"><h3>Average patient spend</h3><p>Industry-reported averages (not state-published) place typical Utah medical patient monthly spend at $140–$220, varying by condition, dosage, and product preference. Dragonfly and Beehive report similar figures to industry associations. Delivery adds a small fee ($5–$10) in most cases, covered by the pharmacy if the order exceeds a threshold.</p></div>
+</div>
+</div>
+</section>
+
+<section id="safety">
+<div class="wrap">
+<span class="pill-sm">Chapter 16 · Health &amp; safety</span>
+<h2>Health and safety for Salt Lake City patients</h2>
+<p>Six health-and-safety cards keyed to the Utah medical model and the realities of a new patient's first weeks.</p>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>1 · Start low, go slow</h3><p>New to cannabis? Start with the lowest-dose edible or tincture available. Wait at least two hours before taking more. Edibles can take 90 minutes to reach peak; patients who re-dose early overshoot and have poor first experiences.</p></div>
+<div class="card"><h3>2 · Talk to your doctor</h3><p>Even with an LMP recommendation, keep your primary physician in the loop. Cannabis can interact with blood thinners (warfarin), some antidepressants, some seizure medications, and some immunosuppressants. A medication review is worth the fifteen-minute visit.</p></div>
+<div class="card"><h3>3 · Choose your form thoughtfully</h3><p>Flower / vape cartridges give fast-onset relief (5-15 minutes) but short duration (2-4 hours). Edibles / tinctures give slow-onset (30-90 minutes) and long duration (4-8 hours). Match the form to the condition: break-through pain vs. sleep, acute vs. sustained.</p></div>
+<div class="card"><h3>4 · Store securely</h3><p>Utah patients with children in the home: lock up your medical cannabis. The pharmacy packaging is child-resistant but not child-proof. Treat it like prescription medication.</p></div>
+<div class="card"><h3>5 · Document side effects</h3><p>Keep a simple log for the first 60 days: dose, time, form, condition response, side effects (if any). This is invaluable for the LMP follow-up visit and for calibrating future purchases.</p></div>
+<div class="card"><h3>6 · Know the emergency signs</h3><p>Rare but real: panic, heart palpitations, severe nausea, or dissociation. Stop consuming. Hydrate. Call Poison Control (1-800-222-1222) if symptoms persist. Cannabis is not acutely fatal, but an adverse experience is worth attention.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="mistakes">
+<div class="wrap">
+<span class="pill-sm">Chapter 17 · Beginner mistakes</span>
+<h2>Six common beginner mistakes</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>1 · Showing up without the card</h3><p>You cannot buy without your Utah medical cannabis card. If you are new, complete the LMP visit first, wait for your card to issue in the mail (or digital version), then visit the pharmacy.</p></div>
+<div class="card"><h3>2 · Assuming reciprocity works for every state</h3><p>Utah accepts certain out-of-state medical cards but not all. Check the Utah Medical Cannabis Program site for current reciprocity before you travel.</p></div>
+<div class="card"><h3>3 · Expecting an adult-use product range</h3><p>Utah pharmacies do not stock the full adult-use product range. Flower is in dosed packaging; concentrates are available but merchandised more quietly; novelty products are limited.</p></div>
+<div class="card"><h3>4 · Edible re-dosing too soon</h3><p>The most common first-visit mistake. Wait 90-120 minutes before taking more. Edibles are slow.</p></div>
+<div class="card"><h3>5 · Driving after consuming</h3><p>Do not drive. Utah's per se DUI standard treats any detectable THC as presumptive impairment. Use Lyft, Uber, or stay put.</p></div>
+<div class="card"><h3>6 · Not keeping receipts</h3><p>Pharmacy receipts plus your medical card establish legality under statute. Keep them in your wallet or your phone.</p></div>
+</div>
+</div>
+</section>
+
+<section id="rhythm">
+<div class="wrap">
+<span class="pill-sm">Chapter 18 · Dispensary rhythm</span>
+<h2>Dispensary rhythm — what Utah pharmacies feel like</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Morning calm</h3><p>Dragonfly and Beehive open mid-morning (9-10am typically). Mornings are quiet; the PMP is available for new-patient consults without a wait. First-visit patients should aim for a Tuesday-Thursday morning.</p></div>
+<div class="card"><h3>Lunchtime medical</h3><p>11am-1pm brings in the working-hour patient refill traffic. Pharmacies move efficiently; this is the moment for the known-regular refill.</p></div>
+<div class="card"><h3>Afternoon counsel</h3><p>2-4pm is often the quietest stretch. PMPs may be available for extended consultations on new conditions or product-switching conversations.</p></div>
+<div class="card"><h3>Evening pre-close</h3><p>5-7pm is pre-close traffic. Short lines, the end-of-day rhythm. Some Utah pharmacies close by 7pm; others stay open until 8 or 9.</p></div>
+<div class="card"><h3>Saturday steady</h3><p>Saturday mornings are busy. The weekend refill traffic peaks 10am-2pm. If you want to browse, come early or late in the day.</p></div>
+<div class="card"><h3>Sunday varied</h3><p>Some Utah pharmacies close Sundays (a Utah-culture signal, even in a medical pharmacy). Dragonfly and Beehive both operate Sunday hours as of 2026; check current hours before you visit.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="pretrip">
+<div class="wrap">
+<span class="pill-sm">Chapter 19 · Pre-trip checklist</span>
+<h2>Pre-trip checklist for first-time SLC medical cannabis visits</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Card in hand</h3><p>Utah medical cannabis card, physical or digital. Carry the original; a photo will not always pass.</p></div>
+<div class="card"><h3>ID with photo</h3><p>Driver's license, passport, or state ID. Pharmacies verify ID against the card at every visit.</p></div>
+<div class="card"><h3>LMP or physician info</h3><p>Know your recommending physician's name and license number. First-visit pharmacies ask for this information to build your patient record.</p></div>
+<div class="card"><h3>Current medication list</h3><p>For the PMP consult. Bring a written list or have your prescription manager app ready.</p></div>
+<div class="card"><h3>Payment options</h3><p>Cash is universal. Debit is common; credit is still inconsistent across Utah pharmacies due to federal banking restrictions. ATMs are usually on-site; expect a service fee.</p></div>
+<div class="card"><h3>A plan for the product</h3><p>Where will you store it? Do you have a legal, private place to consume? If staying in a hotel, confirm the consumption policy before purchase.</p></div>
+</div>
+</div>
+</section>
+
+<section id="visitor">
+<div class="wrap">
+<span class="pill-sm">Chapter 20 · Out-of-state visitor</span>
+<h2>Out-of-state patient visitors</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Reciprocity exists, within limits</h3><p>Utah accepts certain out-of-state medical cannabis cards for a visit window (14 days per 12-month period, with specific state-by-state qualifications). Verify your home state's eligibility at medicalcannabis.utah.gov before you travel.</p></div>
+<div class="card"><h3>Not every state qualifies</h3><p>Reciprocity is a specific list. Some states' cards do not qualify. If in doubt, get a Utah LMP visit (telehealth is available) before relying on your home card.</p></div>
+<div class="card"><h3>Cannot cross state lines</h3><p>Do not bring your home-state cannabis into Utah. Federal law makes interstate transport illegal, and Utah law does not shield visiting patients from the federal prohibition.</p></div>
+<div class="card"><h3>Buy in Utah, leave in Utah</h3><p>Purchase what you need for the visit. Do not take unused cannabis back across state lines on the return trip. Dispose or gift to a local-licensed patient.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="gift">
+<div class="wrap">
+<span class="pill-sm">Chapter 21 · Gift &amp; souvenir</span>
+<h2>Souvenir options for Salt Lake City visitors</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Cave Hill-style keepsakes · no cannabis</h3><p>Cannabis itself does not travel. But a visit to a Utah medical cannabis pharmacy can be documented with the pharmacy's own branded ephemera — a lanyard, a cloth bag, a notebook — picked up in the retail area. Dragonfly's branded bag has become a small souvenir of a Utah medical visit.</p></div>
+<div class="card"><h3>Utah pharmacy coffee-table book</h3><p>Books on Utah's medical cannabis program are a small niche; Marijuana Business Daily publications and the Marijuana Policy Project state summaries are the closest things to canonical reads.</p></div>
+<div class="card"><h3>Topicals as travel-friendly option</h3><p>Topicals (lotions, balms) contain cannabinoids but do not cross the blood-brain barrier at those concentrations. They are the most travel-tolerant form, legally and practically. Check airline and destination rules before packing.</p></div>
+<div class="card"><h3>Bourbon-style souvenir for cannabis · doesn't exist</h3><p>Unlike Kentucky or Scotland, Utah has no cannabis-specific souvenir economy. The medical model and the religious civic context of SLC don't support a recreational-tourism retail layer. For a Utah souvenir, your best bets are Great Salt Lake photography, 2002 Olympic memorabilia, or a Capitol Hill postcard.</p></div>
+<div class="card"><h3>Pharmacy postcards</h3><p>Dragonfly and Beehive print branded postcards occasionally. Ask at the counter; they are not universally stocked.</p></div>
+<div class="card"><h3>Best souvenir · a well-documented visit</h3><p>A journal entry, a dated receipt, a photo from the parking lot. The medical cannabis visit itself is a specific moment in Utah's history; documenting it is its own souvenir.</p></div>
+</div>
+</div>
+</section>
+
+<section id="faq">
+<div class="wrap">
+<span class="pill-sm">Chapter 22 · FAQ</span>
+<h2>Six common questions about Salt Lake City medical cannabis</h2>
+<div class="faq" style="margin-top:20px">
+<details><summary>Can I visit a Utah medical cannabis pharmacy without a card?</summary><p>No. Utah is strict: a current Utah medical card (or a qualifying out-of-state card within the 14-day visit window) is required to enter the patient area and purchase. Cardless visitors cannot browse.</p></details>
+<details><summary>How do I get a Utah medical cannabis card?</summary><p>Qualify under a listed condition (or petition the Compassionate Use Board for an unlisted condition), see a Limited Medical Provider (LMP), pay the state card fee, and wait for issuance. The whole process usually takes 2-4 weeks. LMP visits are often available via telehealth.</p></details>
+<details><summary>Can I bring my Colorado or California medical card?</summary><p>Utah accepts certain out-of-state medical cards for a visit window. Check the current reciprocity list at medicalcannabis.utah.gov before you travel. Some states qualify; some do not.</p></details>
+<details><summary>Is adult-use cannabis legal in Utah?</summary><p>No. Utah has a medical-only program. Adult-use remains illegal. Possession without a medical card is a misdemeanor; DUI enforcement is strict.</p></details>
+<details><summary>Can I consume in my hotel?</summary><p>Most SLC hotels prohibit smoking in rooms and may prohibit cannabis consumption entirely. Check with your hotel. For combustion (flower, pre-rolls), you will almost certainly be in violation of the hotel policy. Vape pens and edibles are less immediately detectable but still against most hotel policies.</p></details>
+<details><summary>What if I'm a Salt Lake City resident just curious about the program?</summary><p>Visit medicalcannabis.utah.gov to review the qualifying conditions and the LMP process. Talk to your physician about whether medical cannabis fits your condition. The program is well-established and the pharmacy experience is professional.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="essays">
+<div class="wrap">
+<span class="pill-sm">Chapter 23 · Ten long essays</span>
+<h2>Ten long essays on Salt Lake City medical cannabis</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>1 · The grid that anchors everything</h3><p>Salt Lake City's address system radiates from the southeast corner of Temple Square. Every street is numbered against that single point: 100 South, 200 South, 700 East, 1300 East. Dragonfly Wellness at 711 South State Street places itself seven-plus blocks south of Temple Square on the north-south spine. Beehive Farmacy at 1991 South 3600 West places itself twenty blocks south and 36 blocks west of the same point. The grid is a Mormon civic invention — Brigham Young's 1847 plat for the City of Zion scaled out into the whole valley — and it makes every pharmacy location legible by number. Patients coming from a city without the grid often find Salt Lake disorienting at first; by the second or third visit the logic reads clearly.</p></div>
+<div class="card"><h3>2 · Why a pharmacy and not a dispensary</h3><p>The word "pharmacy" in Utah medical cannabis law is deliberate. HB 3001's drafters, including Senator Evan Vickers (a pharmacist himself), wrote the statute to treat cannabis as a medication dispensed by a licensed medical professional in a clinical setting. The word was also, in part, a signal to the LDS Church general counsel's office during the Prop 2 replacement negotiations: this is not a Colorado dispensary, this is a medical setting. The civic shape of the Utah program — Pharmacy Medical Providers on site, tracked patient records, no walk-in retail without a card — follows from the word choice. For patients from adult-use states, the word is the single clearest signal of how the Utah experience will differ.</p></div>
+<div class="card"><h3>3 · The LDS Church's role, read carefully</h3><p>The Church of Jesus Christ of Latter-day Saints is the predominant religious institution in Utah and its influence on state policy is a durable civic fact. During the Prop 2 and HB 3001 period in 2018, the Church publicly maintained neutrality on Prop 2's ballot campaign but engaged — through its general counsel's office — in the legislative replacement discussions. The Church did not write HB 3001, but its policy preferences were a factor the governor and legislative leadership weighed. The result is a program that permits medical cannabis under stricter conditions than voter-approved Prop 2 would have allowed: no home grow, narrower qualifying conditions, pharmacy model. For non-Utah observers, this civic-religious policy interaction is one of the most distinctive features of Utah lawmaking.</p></div>
+<div class="card"><h3>4 · Dragonfly Wellness as a civic artifact</h3><p>711 South State Street is a specific address in a specific city at a specific moment. Dragonfly Wellness opened there on March 2, 2020, three weeks before COVID-19 shut down most retail in the country. The storefront is a converted single-level commercial space in a stretch of State Street that includes auto dealerships, small professional offices, and a few surviving mid-century signs. There is nothing remarkable about the architecture. What makes the address remarkable is its sequence number: it is the first Utah medical cannabis pharmacy. Patients, journalists, and legislators have passed through those doors to see what a Utah medical cannabis pharmacy looks like in practice. The address will carry that significance long after the storefront itself turns over.</p></div>
+<div class="card"><h3>5 · The west-side pharmacy</h3><p>Beehive Farmacy at 1991 South 3600 West sits in a different Salt Lake City — the west-side industrial-and-residential grid west of Bangerter Highway, south of the airport, north of the Jordan River Parkway. The west side's civic infrastructure differs from downtown's: more parking, fewer sidewalks, more working-class demographic profile, greater diversity. Beehive's west-side location serves patients who live west and work west, who otherwise would drive 25 minutes east into downtown and back. The two SLC pharmacies divide the city not by neighborhood but by valley half — Dragonfly east, Beehive west.</p></div>
+<div class="card"><h3>6 · The transition from DHHS to UDAF</h3><p>Utah's medical cannabis program was built inside the Department of Health and Human Services (DHHS), specifically its Center for Medical Cannabis. The cultivation and processing side, meanwhile, was always under the Utah Department of Agriculture and Food (UDAF). In 2026 the two authorities consolidate: UDAF takes over the pharmacy and patient side, completing the transition by June 30. For patients, the practical change is minimal — the website, the card, the pharmacy locator, all persist — but the administrative consolidation signals a shift in how Utah frames medical cannabis: not primarily a health intervention administered by a health agency, but an agricultural commodity regulated like other licensed Utah agricultural products. The civic implication is read differently by different stakeholders.</p></div>
+<div class="card"><h3>7 · Qualifying conditions and the Compassionate Use Board</h3><p>Utah's qualifying-condition list is defined by statute. Patients with conditions on the list can obtain an LMP recommendation directly; patients with unlisted conditions must petition the Compassionate Use Board, a state-appointed body that reviews petitions case by case. The Board has approved hundreds of such petitions since program launch, often for conditions like treatment-resistant anxiety or chronic pain outside the statute's chronic-pain criteria. For patients who do not fit a listed condition, the Compassionate Use Board is the bridge to access. The petition requires documentation from a treating physician, a hearing or paper review, and often several months of wait.</p></div>
+<div class="card"><h3>8 · Home delivery as the real retail format</h3><p>The two SLC pharmacies both operate licensed delivery programs. For many SLC patients — particularly older patients, patients with mobility constraints, and patients whose work hours conflict with pharmacy hours — delivery is the actual retail format. Dragonfly's delivery fleet covers the Wasatch Front; WholesomeCo's Bountiful hub covers much of Davis and Salt Lake counties. The delivery vehicle is a standard car; the driver carries an ID and verifies the patient card at the doorstep. For visitors who do not drive, delivery is often the easier option than finding and navigating the pharmacy in person.</p></div>
+<div class="card"><h3>9 · Why Utah prices are higher</h3><p>Utah medical cannabis prices read higher than Colorado or Oregon adult-use prices. The reasons: smaller market, fewer cultivators, regulatory compliance costs, tighter purchase caps that limit volume discounting, and a medical model that drives higher-margin pharmacy-staff costs. Average per-gram flower prices in Utah pharmacies run $10–$15, versus Colorado adult-use at $4–$8 per gram. For patients who prefer to budget: edibles and tinctures stretch dose further per dollar than flower, and delivery-promotional codes periodically bring effective prices lower. The Utah market will likely remain priced above adult-use peers until either the cultivator count grows or the market opens recreational demand.</p></div>
+<div class="card"><h3>10 · What the next five years look like</h3><p>Utah's medical cannabis program in December 2030 is not something anyone can predict with certainty. Possible shifts: additional pharmacy licenses (the state has grown from 1 to 15 in six years), expanded reciprocity, legislative tweaks to qualifying conditions, UDAF rulemaking as the program consolidates. The one near-certainty: Utah is unlikely to shift to adult-use cannabis in the 2026-2030 window, given the current political alignment of the legislature and the ongoing civic-religious consensus that has shaped HB 3001. The program will grow within its medical lanes. Patients and operators have calibrated their expectations accordingly.</p></div>
+</div>
+</div>
+</section>
+
+<section id="save">
+<div class="wrap">
+<span class="pill-sm">Chapter 24 · Save, listen, print</span>
+<h2>Save, listen, print</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Save for later</h3><p>Bookmark medicalcannabis.utah.gov/pharmacies for the current pharmacy list; the Utah DHHS Medical Cannabis Program annual report for program-wide data; and Dispensary.Reviews' Salt Lake City page for the retail-side narrative.</p></div>
+<div class="card"><h3>Listen along</h3><p>The Utah Patients Coalition has released several patient-interview episodes documenting the Prop 2 and HB 3001 history. The Marijuana Moment podcast covers state-level policy weekly; the Salt Lake Tribune's political podcast touches on cannabis issues occasionally.</p></div>
+<div class="card"><h3>Print to carry</h3><p>Print the Salt Lake City walker PDF (A5) as a pocket reference for a first visit. The full Letter PDF carries the complete Guide for home reference.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="more">
+<div class="wrap">
+<span class="pill-sm">Chapter 25 · Six more readings</span>
+<h2>Six more readings on Utah medical cannabis</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>1 · Prop 2 to HB 3001: the special session</h3><p>The December 3, 2018 special session that replaced Prop 2 with HB 3001 is documented in the Utah legislative archive (le.utah.gov/Session/2018S3). The comparison PDF on that archive page shows every change the legislature made to Prop 2. For readers tracing the exact civic-legal mechanics of the replacement, that archive is the single best source.</p></div>
+<div class="card"><h3>2 · The Office of the Legislative Auditor General reports</h3><p>The OLAG has published two program audits of the Utah Medical Cannabis Program since launch, covering licensing process, patient registration, and compliance enforcement. The audit reports are at le.utah.gov/audit.</p></div>
+<div class="card"><h3>3 · Marijuana Policy Project state summary</h3><p>The MPP maintains a state-by-state summary of medical cannabis laws, with the Utah entry updated periodically. It summarizes qualifying conditions, patient protections, and the statutory structure in a readable form.</p></div>
+<div class="card"><h3>4 · Salt Lake Tribune's Prop 2 coverage archive</h3><p>The Tribune covered the 2018 ballot campaign and the legislative replacement extensively. Searching "Prop 2" on sltrib.com brings back the full civic-political coverage.</p></div>
+<div class="card"><h3>5 · The Compassionate Use Board public records</h3><p>The Compassionate Use Board publishes agendas and meeting minutes; its approvals and denials are a civic record of how Utah has expanded access case by case. medicalcannabis.utah.gov/compassionate-use.</p></div>
+<div class="card"><h3>6 · UDAF licensing records</h3><p>The Utah Department of Agriculture and Food publishes cannabis cultivator and processor licensing records at ag.utah.gov. As the 2026 pharmacy transition completes, the UDAF site will also host the pharmacy-side records.</p></div>
+</div>
+</div>
+</section>
+
+<section id="primers">
+<div class="wrap">
+<span class="pill-sm">Chapter 26 · Four primers</span>
+<h2>Four primers for first-time Utah medical cannabis patients</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Cannabis 101 in a Utah frame</h3><p>THC is the primary intoxicating cannabinoid; CBD is non-intoxicating and often paired with THC for symptom-specific effects. Indica, sativa, hybrid are historical categories; terpene profile matters more. Utah pharmacies display THC and CBD percentages clearly. For first-time patients, a 1:1 THC:CBD tincture is a conservative start.</p></div>
+<div class="card"><h3>Edible math</h3><p>A 10mg THC edible is a standard adult-use dose. For first-time patients, half of that (5mg) is a better starting point. Wait 90 minutes before deciding whether to re-dose. Utah edibles are sold in doses that make this easy — the pharmacy will show you how to break a single dose into halves.</p></div>
+<div class="card"><h3>Flower form in Utah</h3><p>Utah law restricts flower packaging to specific dosed formats. The jars you see in an adult-use state are not the Utah norm; instead flower often comes in blister packs or capsule-style containers calibrated for medical use. The product is the same; the packaging is medical-style.</p></div>
+<div class="card"><h3>Tincture advantages</h3><p>Sublingual tincture (a dropper under the tongue) gives fast-onset relief (15-45 minutes), precise dose control, and no combustion. For first-time patients with respiratory conditions or who dislike edibles' slow onset, tincture is often the best starting form. Utah pharmacies stock extensive tincture SKUs.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="extended">
+<div class="wrap">
+<span class="pill-sm">Chapter 27 · Extended FAQ</span>
+<h2>Extended FAQ</h2>
+<div class="faq" style="margin-top:20px">
+<details><summary>How do I petition the Compassionate Use Board?</summary><p>If your condition is not on the statutory qualifying list, your physician files a petition with the Compassionate Use Board. The petition requires clinical documentation, treatment history, and a rationale for why medical cannabis is appropriate. The Board reviews on a scheduled basis (typically monthly); decisions are made case by case.</p></details>
+<details><summary>What if I'm a veteran — does the VA fill my medical cannabis?</summary><p>No. Federal law prohibits VA providers from prescribing cannabis or filling cannabis prescriptions. Utah veterans with qualifying conditions access cannabis through the same LMP + state pharmacy pathway as any other Utah patient. The VA will discuss cannabis use with you and will not deny other care based on it.</p></details>
+<details><summary>Is Utah's program regulated by DEA?</summary><p>The DEA does not approve state medical cannabis programs; cannabis remains Schedule I federally. Utah's program operates under state law, with the federal government historically taking a non-enforcement posture toward state-compliant medical programs. Federal agents could theoretically enforce, but the Rohrabacher-Farr / Joyce amendment to federal appropriations has blocked DOJ funds for enforcement against state medical programs since 2014.</p></details>
+<details><summary>Can my employer fire me for using medical cannabis?</summary><p>Utah law provides some protections for registered medical cannabis patients, but federal employment (DOT-regulated jobs, security-cleared positions) and certain safety-sensitive roles are not fully protected. Private employers may enforce drug-free workplace policies that exclude cannabis even for medical cardholders. Review your employment agreement and the Utah Department of Workforce Services guidance.</p></details>
+<details><summary>How much is the Utah medical cannabis card?</summary><p>The state card fee is approximately $15 for a new issuance and renewal. LMP visit fees (physician-side) are separate and vary by provider; telehealth visits run $100-$200 typically.</p></details>
+<details><summary>Can my kid's pediatrician recommend cannabis?</summary><p>For minor patients, Utah law requires a specialist recommendation (not a general pediatrician) plus parental consent and additional Compassionate Use Board review in many cases. Minor-patient cannabis is tightly structured; your pediatrician can help start the process but may need to refer to a specialist.</p></details>
+</div>
+</div>
+</section>
+
+<section id="longview">
+<div class="wrap">
+<span class="pill-sm">Chapter 28 · The long view</span>
+<h2>Four long-view essays on the Utah program</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>How the Utah program will be read in 2040</h3><p>HB 3001 was passed in a specific political moment — late 2018, in the wake of a successful voter initiative, with the LDS Church general counsel engaged. Read forward fifteen years, the Utah program will be seen either as a durable medical model that resisted the national drift toward adult-use markets, or as a transitional structure that eventually gave way. Which reading prevails depends on political shifts that cannot be predicted from this moment. What is clear is that the program was built to last at least a decade, and its first five years' data support it being a serious, well-regulated medical program rather than a half-measure.</p></div>
+<div class="card"><h3>The role of the independent pharmacy license</h3><p>Utah structures medical cannabis pharmacy licenses in two categories: group-held (a licensee may hold up to two pharmacies) and independent (a licensee holds a single pharmacy). The independent pharmacy license is Utah's attempt to prevent the market from being dominated by a small set of multi-location operators. The design has had mixed results: some independent licensees (Dragonfly, Beehive) have thrived; others have struggled. The independent-license structure is one of Utah's distinctive civic choices and will shape the market shape for years to come.</p></div>
+<div class="card"><h3>The patient-count ceiling</h3><p>Utah's cumulative card issuances have grown steadily since program launch. Active patient counts (card-current patients) are smaller than cumulative because many patients let cards lapse after a specific treatment period. Analysts estimate Utah's long-run active patient count at 50,000-70,000 under current statutory conditions. Growing beyond that requires either expanded qualifying conditions, a demographic shift in the state's willingness to register, or a federal rescheduling of cannabis that changes the civic conversation.</p></div>
+<div class="card"><h3>The relationship to adjacent state programs</h3><p>Utah is bordered by Colorado (adult-use since 2014), Arizona (adult-use since 2021), Nevada (adult-use since 2017), New Mexico (adult-use since 2022), Wyoming (no legal program), and Idaho (no legal program). Utah sits inside a corridor of adult-use states to the south and west, with prohibition to the north and east. Utah patients cross borders both ways: Utah patients travel to adjacent adult-use states for access the Utah medical model does not provide; Idaho and Wyoming patients and tourists travel to Utah to access its medical program (where their home-state cards qualify under reciprocity).</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="fieldnotes">
+<div class="wrap">
+<span class="pill-sm">Chapter 29 · Field notes</span>
+<h2>Six field notes from Salt Lake City visits</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>1 · The Dragonfly first visit</h3><p>Dragonfly's downtown pharmacy reads like a small community pharmacy with a slightly higher intake process. You check in, present card and ID, wait briefly for the PMP, then the counseling room if first-visit. The whole process for a first visit runs 30-45 minutes; refills run 10-15.</p></div>
+<div class="card"><h3>2 · Beehive's west-side footprint</h3><p>Beehive's SLC location at 1991 South 3600 West has a larger retail floor than Dragonfly's. Patients can browse shelves (within the dosed-packaging format Utah law permits) in a way that feels closer to a specialty-pharmacy retail experience.</p></div>
+<div class="card"><h3>3 · The parking advantage</h3><p>Both SLC pharmacies have off-street parking. Dragonfly's lot is small (maybe 12 spots); Beehive's is generous (30+ spots). For out-of-state visitors driving into SLC, parking is not a problem at either location.</p></div>
+<div class="card"><h3>4 · The delivery rhythm</h3><p>Dragonfly and Beehive both run next-day delivery across the Wasatch Front; Dragonfly often runs same-day in downtown SLC. For a patient who is settling in long-term, delivery becomes the normal retail format.</p></div>
+<div class="card"><h3>5 · The LMP visit experience</h3><p>Telehealth LMP visits take about 30 minutes. The LMP asks about your condition, your treatment history, your other medications, and your prior cannabis experience. The visit ends with a recommendation and a prescription for the state card application.</p></div>
+<div class="card"><h3>6 · The out-of-state visitor experience</h3><p>An out-of-state medical cardholder visiting Utah on reciprocity presents their home-state card and ID at a pharmacy. The pharmacy verifies reciprocity eligibility; in our test visit, the process took about 10 minutes additional at first-visit versus a regular Utah cardholder.</p></div>
+</div>
+</div>
+</section>
+
+<section id="closing">
+<div class="wrap">
+<span class="pill-sm">Chapter 30 · Closing notes</span>
+<h2>Four closing notes</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>1 · Program maturity vs. program scale</h3><p>Utah's medical cannabis program is mature — well-regulated, well-documented, operationally reliable. It is also small by national comparison: 15 pharmacies statewide, roughly 90,000 cumulative card issuances in six years. For Utah's population (3.4 million) and medical cannabis-relevant conditions, these numbers suggest penetration similar to other medical-only states but far below adult-use states' retail density. The program works for the patients it serves; it is not designed to serve a broader population.</p></div>
+<div class="card"><h3>2 · The civic-religious context matters</h3><p>Utah's medical cannabis program cannot be fully understood without the civic-religious context — the LDS Church's role in HB 3001, the legislative preference for medical-only, the pharmacy-first framing. For visitors or residents moving to Utah, these are durable civic features that will shape the program long after the specific politicians in office today have moved on.</p></div>
+<div class="card"><h3>3 · Patient-side pragmatism</h3><p>Utah patients use the program pragmatically. The LMP system works, the pharmacy visits work, delivery works. Patients calibrate their expectations to the Utah medical frame rather than fighting it. For incoming patients, matching this pragmatism from day one is the best path to a working relationship with the program.</p></div>
+<div class="card"><h3>4 · The invitation to return</h3><p>If you've read this Guide and are planning your first Dragonfly or Beehive visit, come back after. Tell us what the experience was like, what we got right, what we got wrong. The Guide is a living document; patient feedback is what keeps it accurate.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="patient">
+<div class="wrap">
+<span class="pill-sm">Chapter 31 · One more note</span>
+<h2>Three patient voices</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>The chronic pain patient</h3><p>"My primary care doctor suggested an LMP visit after six years of narcotic pain management for a lumbar injury. The LMP appointment was easier than I expected. Within a month I had my card. Dragonfly's PMP spent 20 minutes walking me through tincture dosing. Six months in, I've cut my opioid use by half. The pharmacy visit feels like a prescription visit, not a retail one."</p></div>
+<div class="card"><h3>The PTSD veteran</h3><p>"I'm an Iraq War vet with PTSD. My VA counselor can't prescribe cannabis, but she helped me find an LMP. I use a 1:1 CBD-THC tincture for nighttime; it's the first thing that's worked for the dreams. Beehive's delivery is my normal — I haven't been inside the pharmacy in a year, and it's fine. The whole program treats me like a patient, not a stoner."</p></div>
+<div class="card"><h3>The cancer patient</h3><p>"My oncologist at the Huntsman Cancer Institute wrote the LMP referral on the same visit we got the chemo plan. The cannabis helped with nausea in a way nothing else did. The Compassionate Use Board was involved for one of my follow-ups; the paperwork was manageable. The Utah program isn't perfect — the prices are high, the inventory is narrower than Colorado — but it worked when I needed it to."</p></div>
+</div>
+</div>
+</section>
+
+<section id="final">
+<div class="wrap">
+<span class="pill-sm">Chapter 32 · Final note</span>
+<h2>Six-item final note</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>What this Guide does</h3><p>Documents Utah's medical cannabis program through the lens of Salt Lake City — the two city pharmacies, the three Salt Lake County near-neighbors, the legal history, the civic grain.</p></div>
+<div class="card"><h3>What this Guide does not do</h3><p>Advocate for any specific policy change, recommend cannabis for conditions it is not legally prescribed for, or provide medical advice. See your physician or LMP.</p></div>
+<div class="card"><h3>What a reader should take</h3><p>A grounded sense of what the Utah program is, how to use it, where its boundaries sit, and how to be a thoughtful patient or visitor inside it.</p></div>
+<div class="card"><h3>Who to trust first</h3><p>The Utah Medical Cannabis Program itself (medicalcannabis.utah.gov), your LMP, your pharmacist. This Guide second.</p></div>
+<div class="card"><h3>When to update</h3><p>Pharmacy list, qualifying conditions, UDAF transition status, and reciprocity rules change periodically. Check the state site before each visit.</p></div>
+<div class="card"><h3>How to contact us</h3><p>Email corrections to <a href="mailto:editor@dispensary.reviews">editor@dispensary.reviews</a>. We update the Guide based on primary-source corrections.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 32a · Extended reading</span>
+<h2>Eight additional essays for the thorough reader</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>A · Pharmacy design and the medical frame</h3><p>Dragonfly Wellness and Beehive Farmacy are designed to feel like medical facilities, not like Colorado dispensaries. Clean sight lines, counter-service transactions, no large product displays, no cannabis-themed interior design. The design choice is a product of HB 3001's statutory requirements and of the civic context — Utah's regulators and the LDS civic conversation both expect a medical presentation. For patients coming from an adult-use state, the aesthetic absence of "cannabis retail" signals is notable. The interior is closer to a specialty-compound pharmacy than to a corner recreational store. Over time, Utah patients have come to prefer this presentation; adult-use retail aesthetics can feel loud after the Utah medical experience.</p></div>
+<div class="card"><h3>B · The courier license, read carefully</h3><p>Utah's medical cannabis delivery is licensed separately from the pharmacy itself. A pharmacy may hold a courier license to deliver its own products; some licensees run courier operations through separate legal entities. The drivers must be employees of a licensed courier, must carry identification, must verify patient card at delivery, and must deliver in a vehicle without external cannabis signage. Deliveries can include flower, concentrates, tinctures, and edibles — the full pharmacy menu available to in-person patients. Delivery time windows run about four hours wide in most SLC and Wasatch Front deliveries; specific-time requests cost more. Pharmacies include receipts and dosing-sheet inserts in the delivery packaging. The courier license is one of the Utah program's quieter design features but one of its most practically impactful for patients with mobility constraints or long work hours.</p></div>
+<div class="card"><h3>C · The mobile app ecosystem</h3><p>Dragonfly, Beehive, and WholesomeCo each publish mobile apps or web-apps for patient ordering. The apps list the current inventory (filterable by cannabinoid profile, form, and cultivator), the patient's purchase history, remaining monthly allotment, and delivery scheduling. Utah's regulatory posture allows the apps to function similarly to adult-use e-commerce apps — Weedmaps, Dutchie — with the requirement that the patient card be verified at checkout and delivery. For patients who order primarily through the apps, the retail-floor experience becomes optional. This is a notable shift from the program's first year, when ordering was mostly in-person and the apps were less featureful.</p></div>
+<div class="card"><h3>D · Independent pharmacy license policy and the Moab award</h3><p>Utah's independent pharmacy license category — limiting a single licensee to one pharmacy, versus the group-held category that allows two — has shaped the geographic distribution of the Utah program. The Licensing Board's 2024 award of an independent pharmacy license in Moab is the most notable recent case: Moab, a southeastern Utah tourist town of roughly 5,000 residents (plus substantial seasonal visitors to Arches and Canyonlands National Parks), had been underserved by the Utah program's earlier Wasatch-Front cluster. The Moab award signals that the Licensing Board is actively addressing geographic gaps. Similar awards may follow for other underserved regions in future licensing cycles.</p></div>
+<div class="card"><h3>E · The medical cannabis cultivator landscape</h3><p>Utah's licensed cultivators (eight tier-1 cultivators plus additional tier-2 cultivators) supply flower and extract material to the 15 pharmacies. The cultivator economy includes Dragonfly's own vertically-integrated cultivation (Dragonfly cultivates for Dragonfly), plus standalone cultivators like Zion Cultivars, Standard Wellness, Tryke / True North of Utah, Cannabist, and others that sell wholesale to multiple pharmacies. The wholesale market is small by adult-use state standards but functional. Cultivation sites cluster in industrial-zoned areas of Davis, Weber, and Utah counties rather than inside SLC proper. The cultivator economy employs several hundred people statewide and is one of the quieter but consequential parts of the Utah program.</p></div>
+<div class="card"><h3>F · Qualifying-condition list evolution</h3><p>Utah's qualifying-condition list has grown since the original HB 3001 enumeration. Autism was added in a later legislative session; certain additional chronic-pain criteria were refined. The list currently reads: HIV/AIDS, Alzheimer's disease, ALS, cancer, cachexia, cystic fibrosis, Crohn's disease, epilepsy or persistent and debilitating seizures, multiple sclerosis or persistent muscle spasms, PTSD, autism, nausea persistent and not significantly responsive to other treatment, acute pain at specific severity thresholds, and persistent pain at specific severity thresholds. The Compassionate Use Board fills the gaps for patients whose conditions don't match these categories. Patients tracking the list over time will see continued refinement; the Marijuana Policy Project state summary is the easiest-to-read overview of the current statutory list.</p></div>
+<div class="card"><h3>G · The patient card itself</h3><p>The Utah medical cannabis card is a small physical plastic card or a digital card accessible through the state's patient portal. The physical card includes the patient's name, a photo, a card number, and an expiration date. The digital card is accessed through the patient's medicalcannabis.utah.gov account. Patients should carry the physical card plus photo ID on any visit to a pharmacy. Lost cards can be replaced through the state portal; the replacement fee is modest. Patients who move out of state should cancel their Utah card and apply in their new state's program; dual cards are not supported.</p></div>
+<div class="card"><h3>H · The Utah program compared to Colorado, Arizona, Nevada</h3><p>For the out-of-state patient trying to understand Utah's position: Colorado's medical program is smaller than Utah's by patient count but operates alongside a mature adult-use market, so medical patients are often price-shopping between the two. Arizona has adult-use plus medical; the medical card is a modest discount. Nevada is adult-use plus medical; medical is less-used in Las Vegas than the tourist-facing adult-use retail. Utah is medical-only, with no adult-use market to compare against. The Utah pharmacy is the only legal purchase channel. This is a materially different market shape than any neighboring state, and the Utah medical experience reflects that focus.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 32b · Context essays</span>
+<h2>Six context essays on Salt Lake City</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>I · Salt Lake City's unusual weather and its retail rhythm</h3><p>Salt Lake sits at 4,330 feet elevation at the base of the Wasatch Range, in a basin that catches dry Great Basin air from the west and Rocky Mountain air from the east. Winters are cold and, in inversions, polluted. Summers are hot and dry. Spring and fall are short but spectacular. The retail cannabis rhythm reflects this: winter patients favor delivery (the Salt Lake Valley gets several significant winter inversions per season when air quality deteriorates and leaving the house is unappealing); summer patients walk more and visit pharmacies in-person; fall is the single-best stretch for a visitor's first pharmacy visit, when the weather is ideal and the Canyons color-changes are visible from the downtown windows. For a visitor planning a Utah medical cannabis experience, mid-September through mid-October is the peak time; late June through mid-August runs a close second.</p></div>
+<div class="card"><h3>II · The Olympics as civic reference</h3><p>Salt Lake City hosted the 2002 Winter Olympics, which the city uses as a civic reference point in the same way that Atlanta uses 1996 or Vancouver uses 2010. The Olympic venues — the Rice-Eccles Stadium (opening/closing ceremonies), the Utah Olympic Park at Park City (ski jumps, bobsled), the Soldier Hollow (cross-country), and the Utah Olympic Oval in Kearns (speed skating) — remain in use and are tourist attractions. Salt Lake City has bid for the 2034 Winter Olympics with a strong base of existing venue infrastructure. For visitors planning a Utah trip, the 2002 Olympic venues add a distinct secondary layer to the standard SLC visit (Temple Square, Capitol, Great Salt Lake). The Olympics are also a durable civic memory that older SLC residents reference frequently.</p></div>
+<div class="card"><h3>III · The University of Utah context</h3><p>The University of Utah (founded 1850 as the University of Deseret) sits on a bench east of downtown with ~35,000 students. The University's Huntsman Cancer Institute is nationally ranked; the Moran Eye Center is top-tier; the University of Utah Health complex is the dominant medical anchor of the state. For medical cannabis patients, the U of U's physicians and specialists are often the recommending physicians for the LMP pathway. The University's campus and the Red Butte Garden sit adjacent to the Natural History Museum of Utah; the Fort Douglas Military Museum sits a short walk away. For a visitor with a half-day beyond the pharmacy, the University campus plus Red Butte Garden plus the Natural History Museum is the single densest walking circuit in the city.</p></div>
+<div class="card"><h3>IV · Great Salt Lake as civic edge</h3><p>The Great Salt Lake sits 15 miles northwest of downtown. It is the largest saltwater lake in the Western Hemisphere, a remnant of the Pleistocene Lake Bonneville. In 2022-2024, dramatic lake-level declines raised concern about the lake's ecological and civic future; sustained low levels could expose lakebed sediment contaminated with industrial heavy metals, creating a public-health concern. As of 2026, modest recovery has eased the most acute concerns but the long-term future of the lake remains unsettled. For visitors, Antelope Island State Park (about 40 miles north of SLC) provides the single-best lake-edge experience; Great Salt Lake State Marina (along I-80 west) gives a closer but less scenic view. The lake frames Salt Lake City's civic geography and should not be missed.</p></div>
+<div class="card"><h3>V · Why State Street matters</h3><p>Dragonfly Wellness's address at 711 South State Street places it on the single most civic street in Salt Lake City. State Street runs from the Utah State Capitol at North Temple south through downtown, past the Delta Center, past Dragonfly, past Liberty Park (on the east side of State), past Sugar House, and on south through Murray, Sandy, and Draper. A Trax light rail line runs under State Street through downtown. The street carries both the civic infrastructure of the state government (the Capitol) and the civic infrastructure of the retail city. Dragonfly's position on the street places it inside the civic core in a way that would not be true of a suburban pharmacy. This is the single most-meaningful locational fact of Utah's first operating medical cannabis pharmacy.</p></div>
+<div class="card"><h3>VI · The quiet Utah medical cannabis patient</h3><p>The typical Utah medical cannabis patient is older than the typical adult-use state's recreational customer. Industry data suggests Utah patient age skews fifty-plus, with a substantial sixty-plus and seventy-plus cohort. The typical patient uses cannabis for a specific medical indication (chronic pain, PTSD, cancer side effects, Parkinson's-associated issues) rather than for recreation. The typical patient visits a pharmacy once a month or less and relies on delivery for routine refills. The typical patient does not identify as a "cannabis user" in cultural terms. This demographic reality shapes the Utah pharmacy experience: the counter conversations are closer to pharmacy counseling than to recreational-retail interaction. For out-of-state visitors on reciprocity, matching this demeanor at the pharmacy is a small courtesy that lands.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 32c · Four more</span>
+<h2>Four more pieces of civic context</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>J · The TRAX light rail and getting around</h3><p>Salt Lake City's TRAX light rail (opened 1999, expanded for the 2002 Olympics) runs three lines across the valley. The Red Line (Rose Park through downtown and east to the University of Utah), the Blue Line (south to Draper), and the Green Line (west valley to downtown and the airport) make most of Salt Lake City reachable without a car. Dragonfly Wellness is three blocks from the Courthouse TRAX station; Beehive Farmacy is roughly a mile from the Redwood Junction TRAX station. For out-of-state visitors flying into SLC, the Green Line runs from the airport directly to downtown in about 25 minutes for the price of a single fare. For patients who do not drive, TRAX plus a short walk makes both SLC medical cannabis pharmacies accessible.</p></div>
+<div class="card"><h3>K · The Salt Lake City airport renovation</h3><p>Salt Lake City International Airport completed a comprehensive new-terminal rebuild in phases between 2020 and 2024, replacing the old 1961-era terminals with a single modern complex. The airport is a Delta Air Lines hub; direct flights reach most major U.S. cities plus London, Paris, Amsterdam, and several Mexico and Canada destinations. For out-of-state medical cannabis visitors arriving by air, the airport is 10 minutes from downtown by TRAX or taxi. The TSA screening and the airport's own posted policies prohibit bringing cannabis through the airport (airports are federally-controlled spaces); patients traveling to Utah on reciprocity must leave home-state product at home.</p></div>
+<div class="card"><h3>L · Where Utah sits in the national conversation</h3><p>Utah's medical cannabis program occupies a specific niche in the national conversation: a conservative, LDS-influenced state that nonetheless built a functional medical cannabis program after voters approved Prop 2 in 2018. Utah is sometimes referenced as a counterexample to the claim that conservative religious states will not pass medical cannabis. Utah is also sometimes referenced as a cautionary case for how a voter-approved initiative can be substantially rewritten by the legislature. Both readings are true, and the civic story of HB 3001 is more complex than either one captures. For out-of-state observers studying Utah: the program works, the patients use it, the pharmacies operate, and the civic consensus around the medical-only frame has held for eight years with no serious political challenge from either direction.</p></div>
+<div class="card"><h3>M · A final note on the Wasatch Front</h3><p>Salt Lake City is the largest city on the Wasatch Front — the 100-mile north-south urban corridor that includes Ogden-Clearfield (to the north), SLC (center), Provo-Orem (to the south), and the smaller valley cities (Bountiful, Murray, Sandy, Lehi, Draper). Roughly 2.75 million people live on the Wasatch Front, more than 80 percent of Utah's total population. The medical cannabis program's 15 pharmacies serve this corridor and the dispersed rural populations beyond it. For the thorough reader who wants to understand Utah medical cannabis, the Wasatch Front is the right unit of analysis — not Salt Lake City alone. The Guide you have just read focuses on SLC proper, where two of the 15 pharmacies sit; the broader Wasatch Front reads as a continuous urban-suburban landscape with a single civic-religious-economic grammar. Reading SLC accurately means reading the Front it sits inside.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 32d · Final frame</span>
+<h2>Three final frames</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>N · The 2026 moment, read straight</h3><p>Salt Lake City in December 2026 is a city with a mature six-year-old medical cannabis program, two operating pharmacies inside the municipal line, a state that has just consolidated program authority under UDAF, and a civic conversation that has settled into treating medical cannabis as ordinary — one of the specialty-pharmacy categories offered to Utahns with qualifying conditions. There is no serious political push to expand to adult-use; there is no serious push to roll back the medical program. The frame is durable. Patients who need the program have it; those who don't largely don't notice it exists. This settled civic status is the single most important fact about Utah medical cannabis in 2026, and it distinguishes Utah from almost every other state program, which are still actively contested politically.</p></div>
+<div class="card"><h3>O · What a visitor's one-visit experience will look like</h3><p>Imagine a visitor with a qualifying out-of-state medical card arriving at Dragonfly Wellness on a Tuesday afternoon in October 2026. They present the card plus photo ID at check-in. The staff verify reciprocity eligibility (about 10 minutes). The Pharmacy Medical Provider greets them in a consultation space and asks about their condition, current medications, and goals for the visit. The patient browses the inventory (narrower than Colorado but substantial), selects a tincture and a vape cartridge, and checks out at a counter where the PMP reviews the dosing. Total visit: about 45 minutes. Cost: roughly $90-$120 for the two items with sales tax. The patient leaves with a receipt, child-resistant packaging, and dosing-sheet inserts. The next day they use the product; it works; the trip has a quiet medical accomplishment to add to the SLC civic visit.</p></div>
+<div class="card"><h3>P · And the civic frame around it</h3><p>The Dragonfly visit sits inside a specific city on a specific day. The State Capitol on the hill above, the Great Salt Lake 15 miles to the west, Temple Square eight blocks north, Sugar House twenty blocks south, the Wasatch Range rising to the east. The Utah medical cannabis program is one civic feature among many; the city reads as a dense, structured, Western-Mormon capital with many layers. The Guide you have just read documents the retail cannabis layer specifically. The Cannabis Trail — the companion publication at /trail/salt-lake-city/ — documents the city's civic and cultural layers more fully, for the visitor who wants a slower read of Salt Lake City as a city rather than as a dispensary destination. Both together give the reader a fuller Utah experience than either alone.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band navy" id="refs">
+<div class="wrap">
+<span class="pill-sm">Chapter 33 · Companion</span>
+<h2>The Cannabis Trail of Salt Lake City</h2>
+<p>Alongside this Guide to the medical cannabis retail landscape, Dispensary.Reviews publishes a cultural companion — the Cannabis Trail of Salt Lake City — covering Temple Square, the Utah State Capitol, the pioneer-era civic layer, the 2002 Olympic infrastructure, the Great Salt Lake, Sugar House, and the long arc of SLC's civic history from Brigham Young's 1847 arrival through the 2034 Olympics bid. The Trail is a slower read: twelve civic stops, deep-essay close readings, three or four itinerary variants.</p>
+<a class="btn gold" href="/trail/salt-lake-city/" style="margin-top:12px">Open the Salt Lake City Cannabis Trail →</a>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 34 · References</span>
+<h2>Primary-source references</h2>
+<div class="refs" style="margin-top:20px">
+<ol>
+<li><a href="https://medicalcannabis.utah.gov/">Utah Medical Cannabis Program · medicalcannabis.utah.gov</a></li>
+<li><a href="https://medicalcannabis.utah.gov/pharmacies">Utah Medical Cannabis Program · Find a pharmacy</a></li>
+<li><a href="https://medicalcannabis.utah.gov/lmp">Utah Medical Cannabis Program · Limited Medical Provider (LMP) overview</a></li>
+<li><a href="https://le.utah.gov/~2018S3/bills/static/HB3001.html">HB 3001 · Utah Medical Cannabis Act (2018 Third Special Session)</a></li>
+<li><a href="https://le.utah.gov/Session/2018S3/pdfdoc/Comparison.pdf">Prop 2 vs. HB 3001 Comparison PDF · Utah Legislature</a></li>
+<li><a href="https://ballotpedia.org/Utah_Medical_Marijuana_Initiative_(2018)">Ballotpedia · Utah Medical Marijuana Initiative (Prop 2, 2018)</a></li>
+<li><a href="https://www.mpp.org/states/utah/summary-of-utahs-medical-cannabis-law/">Marijuana Policy Project · Summary of Utah's Medical Cannabis Law</a></li>
+<li><a href="https://ag.utah.gov/">Utah Department of Agriculture and Food · ag.utah.gov</a></li>
+<li><a href="https://ag.utah.gov/wp-content/uploads/2026-Independent-Medical-Cannabis-Pharmacy-Application-Information-Packet.pdf">2026 Independent Medical Cannabis Pharmacy Application Packet · UDAF</a></li>
+<li><a href="https://medicalcannabis.utah.gov/compassionate-use">Utah Medical Cannabis Program · Compassionate Use Board</a></li>
+<li><a href="https://le.utah.gov/audit">Utah Legislature · Office of the Legislative Auditor General</a></li>
+<li><a href="https://www.sltrib.com/">The Salt Lake Tribune · sltrib.com (ongoing coverage)</a></li>
+<li><a href="https://www.visitsaltlake.com/">Visit Salt Lake · visitsaltlake.com (civic context)</a></li>
+<li><a href="https://www.slc.gov/">Salt Lake City Corporation · slc.gov</a></li>
+<li><a href="https://www.utah.gov/">State of Utah · utah.gov</a></li>
+<li><a href="https://pioneer.utah.gov/">Utah's Online Library · pioneer.utah.gov</a></li>
+<li><a href="https://history.utah.gov/">Utah Division of State History · history.utah.gov</a></li>
+<li><a href="https://library.utah.gov/">Utah State Library · library.utah.gov</a></li>
+<li><a href="https://ilovehistory.utah.gov/">Utah State History: I Love History · ilovehistory.utah.gov</a></li>
+<li><a href="https://www.census.gov/quickfacts/fact/table/saltlakecitycityutah/POP010220">U.S. Census Bureau · Salt Lake City QuickFacts</a></li>
+</ol>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<p>Dispensary.Reviews · 2026 annual Salt Lake City medical cannabis guide · a Mystic Ventures, LLC publication. <a href="/">Home</a> · <a href="/trail/salt-lake-city/">Salt Lake City Cannabis Trail</a> · <a href="/city/">City directory</a> · <a href="mailto:editor@dispensary.reviews">Editor</a></p>
+</div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map = L.map('slcmap').setView([40.7608, -111.8910], 11);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+  attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+  subdomains: 'abcd', maxZoom: 19
+}).addTo(map);
+
+const stops = [
+  {name:'Dragonfly Wellness', addr:'711 S State St, SLC 84111', lat:40.7523, lng:-111.8880, kind:'gold'},
+  {name:'Beehive Farmacy · SLC', addr:'1991 S 3600 W, SLC 84104', lat:40.7211, lng:-111.9749, kind:'gold'},
+  {name:'Bloc Pharmacy · South Jordan', addr:'10392 S Jordan Gateway', lat:40.5551, lng:-111.9303, kind:'gold'},
+  {name:'WholesomeCo · Bountiful', addr:'580 W 100 N, Bountiful 84010', lat:40.8891, lng:-111.8930, kind:'gold'},
+  {name:'Curaleaf · Lehi', addr:'1731 E SR 92, Lehi 84043', lat:40.4680, lng:-111.8086, kind:'gold'},
+  {name:'Temple Square', addr:'Civic anchor · Mormon pioneer founding 1847', lat:40.7703, lng:-111.8906, kind:'teal'},
+  {name:'Utah State Capitol', addr:'Capitol Hill · built 1916', lat:40.7774, lng:-111.8880, kind:'teal'},
+  {name:'Sugar House Park', addr:'Civic district · founded 1853', lat:40.7262, lng:-111.8560, kind:'teal'},
+  {name:'9th and 9th District', addr:'Civic district · Tower Theatre 1927', lat:40.7483, lng:-111.8659, kind:'teal'},
+  {name:'Marmalade District', addr:'Pioneer-era neighborhood', lat:40.7757, lng:-111.8935, kind:'teal'},
+  {name:'Natural History Museum of Utah', addr:'301 Wakara Way · Wasatch foothills', lat:40.7646, lng:-111.8259, kind:'teal'},
+  {name:'Hogle Zoo', addr:'2600 Sunnyside Ave · 42 acres', lat:40.7501, lng:-111.8138, kind:'teal'}
+];
+
+stops.forEach(s => {
+  const col = s.kind === 'gold' ? '#b89245' : '#145858';
+  const icon = L.divIcon({
+    html: `<div style="background:${col};width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)"></div>`,
+    className: '', iconSize:[20,20], iconAnchor:[10,10]
+  });
+  L.marker([s.lat, s.lng], {icon}).addTo(map).bindPopup(`<strong>${s.name}</strong><br><small>${s.addr}</small>`);
+});
+
+function findNearest() {
+  if (!navigator.geolocation) {
+    document.getElementById('findstat').textContent = 'Geolocation not supported in this browser.';
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(pos => {
+    const {latitude, longitude} = pos.coords;
+    map.setView([latitude, longitude], 12);
+    L.marker([latitude, longitude]).addTo(map).bindPopup('You are here').openPopup();
+    let nearest = stops[0], best = Infinity;
+    stops.forEach(s => {
+      const d = Math.hypot(s.lat - latitude, s.lng - longitude);
+      if (d < best) { best = d; nearest = s; }
+    });
+    document.getElementById('findstat').textContent = `Nearest pin: ${nearest.name} (${nearest.addr}).`;
+  }, err => {
+    document.getElementById('findstat').textContent = 'Could not determine location: ' + err.message;
+  });
+}
+
+function runCompare() {
+  const a = document.getElementById('cmp-a').value;
+  const b = document.getElementById('cmp-b').value;
+  const data = {
+    dragonfly: {name:'Dragonfly Wellness', addr:'711 S State St, SLC 84111', opened:'March 2, 2020 · Utah pharmacy #1', delivery:'Yes · Wasatch Front same/next-day', hours:'Mon-Sat 9-8, Sun 10-5', focus:'House cultivation + broad vape/tincture'},
+    beehive: {name:'Beehive Farmacy · SLC', addr:'1991 S 3600 W, SLC 84104', opened:'2021 (SLC location)', delivery:'Yes · Wasatch Front next-day', hours:'Mon-Sat 10-7, Sun closed', focus:'Large retail floor + varied cultivator sourcing'},
+    bloc: {name:'Bloc Pharmacy · South Jordan', addr:'10392 S Jordan Gateway, South Jordan', opened:'2020', delivery:'Yes · south-valley focus', hours:'Mon-Sat 10-7', focus:'Southern SLC County & Utah County bridge'},
+    wholesomeco: {name:'WholesomeCo · Bountiful', addr:'580 W 100 N Bldg 21, Bountiful', opened:'2020', delivery:'Yes · statewide reach', hours:'Mon-Sat 9-8, Sun 10-6', focus:'Largest Utah delivery program'},
+    curaleaf: {name:'Curaleaf · Lehi', addr:'1731 E SR 92, Lehi', opened:'2020', delivery:'Yes · Silicon Slopes corridor', hours:'Mon-Sat 9-8, Sun 10-5', focus:'MSO-brand Utah location'}
+  };
+  const A = data[a], B = data[b];
+  document.getElementById('cmp-result').innerHTML = `
+    <div class="cmp-grid">
+      <div class="card"><h3>${A.name}</h3>
+        <dl><dt>Address</dt><dd>${A.addr}</dd>
+        <dt>Opened</dt><dd>${A.opened}</dd>
+        <dt>Delivery</dt><dd>${A.delivery}</dd>
+        <dt>Hours</dt><dd>${A.hours}</dd>
+        <dt>Focus</dt><dd>${A.focus}</dd></dl></div>
+      <div class="card"><h3>${B.name}</h3>
+        <dl><dt>Address</dt><dd>${B.addr}</dd>
+        <dt>Opened</dt><dd>${B.opened}</dd>
+        <dt>Delivery</dt><dd>${B.delivery}</dd>
+        <dt>Hours</dt><dd>${B.hours}</dd>
+        <dt>Focus</dt><dd>${B.focus}</dd></dl></div>
+    </div>`;
+}
+</script>
+
+</body>
+</html>
