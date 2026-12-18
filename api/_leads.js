@@ -1,5 +1,5 @@
 // POST /api/leads (rewritten to api/listings.js?op=leads; underscore file = not its own function)  { listingId, name, email, phone?, message, website? (honeypot) }
-// Saves a "Contact Now" message for a Premium listing into the `leads`
+// Saves a "Contact Now" message for a Premium or Select listing into the `leads`
 // collection (status 'new'), for the listing owner / admin to follow up.
 // Public endpoint: guarded by an origin check, a per-IP rate limit, a
 // honeypot field and strict length/format validation. No IP is stored.
@@ -48,7 +48,7 @@ module.exports = async (req, res) => {
 
   const d = await db();
   const listing = await d.collection('listings').findOne({ slug: listingId }, { projection: { featureTier: 1, name: 1 } });
-  if (!listing || listing.featureTier !== 'premium') return json(res, 404, { error: 'This dispensary does not accept messages here.' });
+  if (!listing || !['premium', 'select'].includes(listing.featureTier)) return json(res, 404, { error: 'This dispensary does not accept messages here.' });
 
   await d.collection('leads').insertOne({
     listingId, listingName: listing.name || null,
