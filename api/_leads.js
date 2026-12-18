@@ -39,6 +39,9 @@ module.exports = async (req, res) => {
   const email = clean(body.email, 254).toLowerCase();
   const phone = clean(body.phone, 30).replace(/[^\d+()\-.\s]/g, '');
   const message = clean(body.message, 2000);
+  // "correction" = listing-correction request (any listing, reviewed by the directory team);
+  // otherwise a contact message to a Premium/Select dispensary.
+  const correction = body.kind === 'correction';
 
   if (!listingId) return json(res, 400, { error: 'Missing listing.' });
   if (name.length < 2) return json(res, 400, { error: 'Please enter your name.' });
@@ -48,12 +51,12 @@ module.exports = async (req, res) => {
 
   const d = await db();
   const listing = await d.collection('listings').findOne({ slug: listingId }, { projection: { featureTier: 1, name: 1 } });
-  if (!listing || !['premium', 'select'].includes(listing.featureTier)) return json(res, 404, { error: 'This dispensary does not accept messages here.' });
+  if (!listing || (!correction && !['premium', 'select'].includes(listing.featureTier))) return json(res, 404, { error: 'This dispensary does not accept messages here.' });
 
   await d.collection('leads').insertOne({
     listingId, listingName: listing.name || null,
     name, email, phone: phone || null, message,
-    status: 'new', source: 'contact-now',
+    status: 'new', source: correction ? 'correction' : 'contact-now',
     createdAt: new Date(),
   });
   return json(res, 201, { ok: true });
