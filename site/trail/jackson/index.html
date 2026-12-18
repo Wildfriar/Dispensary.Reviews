@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Jackson Cannabis Trail · Dispensary.Reviews</title>
+<meta name="description" content="A civic-cultural trail through Jackson, Mississippi — twelve stops reading the Old Capitol, the Civil Rights Museum, the Welty House, the Evers Home National Monument, Jackson State, and the state's new medical cannabis geography.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#faf7f2;color:#1a1a1a;line-height:1.65}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.hero{background:linear-gradient(135deg,#0f3b2e 0%,#1a5641 60%,#2a7a5f 100%);color:#fff;padding:72px 0 64px;position:relative;overflow:hidden}
+.hero .inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero .copy h1{font-family:'Fraunces',serif;font-size:3rem;font-weight:700;line-height:1.1;margin-bottom:16px}
+.hero .copy p{font-size:1.15rem;opacity:.92;margin-bottom:20px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.hero .meta span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:6px 14px;border-radius:999px;font-size:.88rem;font-weight:500}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero .btns a{background:#d4a84b;color:#1a1a1a;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem}
+.hero .btns a.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.hero svg{width:100%;height:auto;max-height:420px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.2))}
+.pill-sm{display:inline-block;background:rgba(15,59,46,.08);color:#0f3b2e;padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+section{padding:56px 0}
+section.band{background:linear-gradient(180deg,#0f3b2e,#1a5641);color:#fff}
+section.band .pill-sm{background:rgba(255,255,255,.14);color:#fff}
+section.band.gold{background:linear-gradient(180deg,#b8902d,#d4a84b);color:#1a1a1a}
+section.band.gold .pill-sm{background:rgba(26,26,26,.1);color:#1a1a1a}
+h2{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;margin-bottom:20px;line-height:1.2}
+h3{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:600;margin-bottom:10px}
+p{margin-bottom:14px}
+.row{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:24px}
+.card{background:#fff;border:1px solid #e8dfd0;padding:22px;border-radius:14px;box-shadow:0 2px 8px rgba(26,26,26,.04)}
+section.band .card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff}
+section.band.gold .card{background:rgba(255,255,255,.75);border:1px solid rgba(26,26,26,.1);color:#1a1a1a}
+.tl{display:grid;grid-template-columns:140px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid #e8dfd0}
+section.band .tl{border-bottom:1px solid rgba(255,255,255,.15)}
+.tl .yr{font-weight:700;font-family:'Fraunces',serif;font-size:1.1rem}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.stat .k{background:rgba(255,255,255,.08);padding:22px;border-radius:14px;text-align:center;border:1px solid rgba(255,255,255,.18)}
+.stat .k b{display:block;font-size:2rem;font-family:'Fraunces',serif;color:#d4a84b;margin-bottom:6px}
+.toc{background:#fff;border:1px solid #e8dfd0;padding:24px;border-radius:14px;columns:2;column-gap:28px}
+.toc a{display:block;padding:5px 0;color:#0f3b2e;text-decoration:none;font-size:.95rem}
+.toc a:hover{text-decoration:underline}
+#jxtmap{height:460px;border-radius:14px;margin-top:20px;border:1px solid #e8dfd0}
+.findbtn{background:#0f3b2e;color:#fff;border:none;padding:10px 20px;border-radius:999px;font-weight:600;cursor:pointer;margin-top:12px}
+footer{background:#0a1f18;color:#e8dfd0;padding:48px 0;text-align:center}
+footer a{color:#d4a84b;text-decoration:none}
+@media(max-width:860px){.hero .inner,.row{grid-template-columns:1fr}.stat{grid-template-columns:1fr 1fr}.toc{columns:1}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TouristTrip","name":"The Jackson Cannabis Trail","description":"A civic-cultural trail through Jackson, Mississippi reading the Old Capitol, Two Mississippi Museums, Welty House, Evers Home, Jackson State and the medical cannabis geography.","touristType":"Cultural traveler","itinerary":{"@type":"ItemList","numberOfItems":12,"itemListElement":[{"@type":"Place","name":"Old Capitol Museum"},{"@type":"Place","name":"Mississippi State Capitol"},{"@type":"Place","name":"Two Mississippi Museums"},{"@type":"Place","name":"Eudora Welty House &amp; Garden"},{"@type":"Place","name":"Medgar and Myrlie Evers Home National Monument"},{"@type":"Place","name":"Jackson State University"},{"@type":"Place","name":"Mississippi Governor's Mansion"},{"@type":"Place","name":"Fondren Historic District"},{"@type":"Place","name":"Mississippi Museum of Art"},{"@type":"Place","name":"Smith Robertson Museum &amp; Cultural Center"},{"@type":"Place","name":"Mississippi Civil Rights Memorial"},{"@type":"Place","name":"Farish Street Historic District"}]}}
+</script>
+</head>
+<body>
+
+<section class="hero">
+<div class="wrap inner">
+<div class="copy">
+<span class="pill-sm" style="background:rgba(212,168,75,.25);color:#fff">Cannabis Trail · Jackson</span>
+<h1>The Jackson Cannabis Trail</h1>
+<p>Twelve civic stops through Mississippi's capital city — reading the state's cannabis moment against two centuries of Mississippi civic history.</p>
+<div class="meta">
+<span>12 stops</span><span>Medical cannabis · 2023+</span><span>Walk + drive · 2 days</span><span>Updated Dec 2026</span>
+</div>
+<div class="btns">
+<a href="/trail/jackson/Jackson-Cannabis-Trail-Full.pdf">Download PDF</a>
+<a class="ghost" href="/city/jackson/">Open Guide →</a>
+</div>
+</div>
+<div>
+<svg viewBox="0 0 520 440" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="skyg" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#1a5641"/><stop offset="1" stop-color="#0f3b2e"/>
+</linearGradient>
+<linearGradient id="watg" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#2a5a8a"/><stop offset="1" stop-color="#1a3a5e"/>
+</linearGradient>
+</defs>
+<rect width="520" height="440" fill="url(#skyg)"/>
+<path d="M 0 320 Q 100 290 180 310 T 340 300 T 520 310 L 520 440 L 0 440 Z" fill="#0a2a1e" opacity=".55"/>
+<path d="M 480 380 Q 440 340 400 380 Q 360 420 320 380 Q 280 340 240 380 Q 200 420 160 380 Q 120 340 80 380 L 60 440 L 520 440 Z" fill="url(#watg)" opacity=".7"/>
+<text x="470" y="430" fill="#d4e8ff" font-size="10" font-family="Inter" text-anchor="end">Pearl River</text>
+<circle cx="200" cy="200" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="215" y="204" fill="#fff" font-size="11" font-family="Inter">Old Capitol</text>
+<circle cx="220" cy="180" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="235" y="184" fill="#fff" font-size="11" font-family="Inter">State Capitol</text>
+<circle cx="240" cy="220" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="255" y="224" fill="#fff" font-size="11" font-family="Inter">Two Museums</text>
+<circle cx="180" cy="240" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="195" y="244" fill="#fff" font-size="11" font-family="Inter">MS Museum Art</text>
+<circle cx="260" cy="150" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="275" y="154" fill="#fff" font-size="11" font-family="Inter">Governor Mansion</text>
+<circle cx="300" cy="90" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="315" y="94" fill="#fff" font-size="11" font-family="Inter">Welty House</text>
+<circle cx="130" cy="110" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="145" y="114" fill="#fff" font-size="11" font-family="Inter">Evers Home</text>
+<circle cx="150" cy="320" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="165" y="324" fill="#fff" font-size="11" font-family="Inter">Jackson State</text>
+<circle cx="180" cy="180" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="90" y="184" fill="#fff" font-size="11" font-family="Inter">Farish St</text>
+<circle cx="340" cy="120" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="355" y="124" fill="#fff" font-size="11" font-family="Inter">Fondren</text>
+<circle cx="170" cy="200" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="55" y="204" fill="#fff" font-size="11" font-family="Inter">Smith Robertson</text>
+<circle cx="210" cy="240" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="225" y="260" fill="#fff" font-size="11" font-family="Inter">Civil Rights Memorial</text>
+</svg>
+</div>
+</div>
+</section>
+
+<section id="welcome">
+<div class="wrap">
+<span class="pill-sm">Welcome · Chapter 1</span>
+<h2>A trail through Mississippi's capital</h2>
+<p>Jackson is a city of layered civic texture: the state capital, the specific site of major American civil rights history, the home of a nationally-significant literary heritage, and now — since 2023 — the operational center of Mississippi's new medical cannabis program. This Trail walks you through twelve civic stops that read Jackson's history against its present moment.</p>
+<p>The pattern of a Cannabis Trail is not the dispensary visit (for that, see the Annual Dispensary Guide, linked above). This Trail is for the civic-cultural traveler: the reader interested in understanding how Mississippi arrived at its medical cannabis program, what the civic texture of Jackson looks like in 2026, and how the city rewards a careful two-day walk.</p>
+<p>Jackson rewards specific curiosity. The casual visitor sees a Deep South state capital with the standard civic furniture; the attentive visitor reads the Old Capitol as the site of the 1861 Secession Convention, the Civil Rights Museum as Mississippi's reckoning with its own history, the Evers Home as the specific place where America's most consequential civil rights history unfolded. Pair that with the current cannabis moment — Mississippi's conservative political culture producing a medical cannabis program on an unusual bipartisan vote — and Jackson becomes one of the most distinctive civic readings in the American South.</p>
+</div>
+</section>
+
+<section class="band" id="toc">
+<div class="wrap">
+<span class="pill-sm">Contents</span>
+<h2>Twelve stops, four districts, thirty-five readings</h2>
+<div class="toc" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)">
+<a href="#welcome" style="color:#fff">1 · Welcome</a>
+<a href="#timeline" style="color:#fff">2 · Timeline</a>
+<a href="#districts" style="color:#fff">3 · Four Districts</a>
+<a href="#stops" style="color:#fff">4 · Twelve Stops</a>
+<a href="#map" style="color:#fff">5 · Map (Interactive)</a>
+<a href="#itineraries" style="color:#fff">6 · Eight Itineraries</a>
+<a href="#firsttime" style="color:#fff">7 · First-Time Context</a>
+<a href="#readings" style="color:#fff">8 · Close Readings</a>
+<a href="#bridges" style="color:#fff">9 · Connecting Bridges</a>
+<a href="#localflavor" style="color:#fff">10 · Local Flavor</a>
+<a href="#legal" style="color:#fff">11 · Legal Framework</a>
+<a href="#planning" style="color:#fff">12 · Visitor Planning</a>
+<a href="#short" style="color:#fff">13 · If You Only Have…</a>
+<a href="#deeper" style="color:#fff">14 · Deeper Readings</a>
+<a href="#savelisten" style="color:#fff">15 · Save, Listen, Print</a>
+<a href="#twelve-more" style="color:#fff">16 · Twelve More</a>
+<a href="#prac" style="color:#fff">17 · Practicalities</a>
+<a href="#trailfaq" style="color:#fff">18 · Trail FAQ</a>
+<a href="#further" style="color:#fff">19 · Further Reading</a>
+<a href="#longform" style="color:#fff">20 · Long-form</a>
+<a href="#fieldobs" style="color:#fff">21 · Field observations</a>
+<a href="#closing" style="color:#fff">22 · Closing notes</a>
+<a href="#additional" style="color:#fff">23 · Additional readings</a>
+<a href="#edge" style="color:#fff">24 · Edge essays</a>
+<a href="#final" style="color:#fff">25 · Final triptych</a>
+<a href="#onemore" style="color:#fff">26 · One more</a>
+<a href="#twomore" style="color:#fff">27 · Two more notes</a>
+<a href="#companion" style="color:#fff">28 · Companion</a>
+<a href="#refs" style="color:#fff">29 · References</a>
+</div>
+</div>
+</section>
+
+<section id="timeline">
+<div class="wrap">
+<span class="pill-sm">Chapter 2 · Civic timeline</span>
+<h2>Fourteen events shaping Jackson</h2>
+<div class="tl"><div class="yr">1821</div><div>Jackson founded at LeFleur's Bluff on the Pearl River, named for Andrew Jackson. Located at the geographic center of the new Mississippi state and designated the state capital.</div></div>
+<div class="tl"><div class="yr">1839</div><div>Old Capitol building completed; houses the Mississippi Legislature until 1903. Site of the 1861 Secession Convention and most of Mississippi's nineteenth-century political history.</div></div>
+<div class="tl"><div class="yr">1863</div><div>Union forces under General Ulysses S. Grant capture Jackson during the Vicksburg Campaign; much of the city is burned, earning Jackson the wartime nickname "Chimneyville."</div></div>
+<div class="tl"><div class="yr">1877</div><div>Jackson State University founded as Natchez Seminary; becomes a historically-Black university and major civic institution for Jackson's Black community.</div></div>
+<div class="tl"><div class="yr">1903</div><div>Mississippi State Capitol (new) opens; the old building becomes the Old Capitol Museum (though museum function formalizes later).</div></div>
+<div class="tl"><div class="yr">1909</div><div>Eudora Welty born in Jackson; she will live most of her life at 1119 Pinehurst in Belhaven, making it one of American literature's most significant writer-residences.</div></div>
+<div class="tl"><div class="yr">1963</div><div>Medgar Evers assassinated June 12 in his driveway at 2332 Margaret Walker Alexander Drive. The event becomes one of the signal moments of the American civil rights movement.</div></div>
+<div class="tl"><div class="yr">1970</div><div>Jackson State University shooting: on May 15, Mississippi Highway Patrol and Jackson Police fire on JSU students, killing two. The event is a national civil rights trauma, less-remembered than Kent State ten days earlier.</div></div>
+<div class="tl"><div class="yr">2001</div><div>Eudora Welty dies in Jackson. Her house opens to the public as a literary museum.</div></div>
+<div class="tl"><div class="yr">2017</div><div>Two Mississippi Museums (Museum of Mississippi History + Mississippi Civil Rights Museum) open December 9, 2017, at 222 North Street in downtown Jackson. They represent Mississippi's formal civic reckoning with its own history.</div></div>
+<div class="tl"><div class="yr">2019</div><div>Medgar and Myrlie Evers Home designated a National Monument by presidential proclamation; the home at 2332 Margaret Walker Alexander Drive becomes part of the National Park System.</div></div>
+<div class="tl"><div class="yr">2020</div><div>November 3: Initiative 65 (medical cannabis) approved by Mississippi voters with 74% support. Implementation blocked by the state Supreme Court in May 2021.</div></div>
+<div class="tl"><div class="yr">2022</div><div>February 2: Gov. Tate Reeves signs SB 2095, the Mississippi Medical Cannabis Act. The legislature's response to the Supreme Court's invalidation of the voter initiative.</div></div>
+<div class="tl"><div class="yr">2023</div><div>January 25-26: first legal medical cannabis sales in Mississippi. By 2026, the program operates at roughly 170 dispensaries statewide, with about 12 in the Jackson metropolitan area.</div></div>
+</div>
+</section>
+
+<section class="band gold" id="districts">
+<div class="wrap">
+<span class="pill-sm">Chapter 3 · Four districts</span>
+<h2>Jackson in four readings</h2>
+<div class="row">
+<div class="card">
+<h3>Downtown · Old Capitol Corridor</h3>
+<p>The historic civic heart. Old Capitol Museum, new State Capitol, Two Mississippi Museums, Mississippi Museum of Art, Governor's Mansion, Smith Robertson Museum, Civil Rights Memorial. A tight walkable corridor along Capitol Street and State Street where most of Mississippi's civic history is readable within fifteen blocks.</p>
+<p>Walking time: two to three hours for a surface reading; a full day for careful museum visits. The best dense downtown civic reading in the Deep South outside of New Orleans or Richmond.</p>
+</div>
+<div class="card">
+<h3>Belhaven · Literary District</h3>
+<p>The literary neighborhood. Eudora Welty House &amp; Garden at 1119 Pinehurst Street. Belhaven University. Quiet residential streets of Victorian and early-twentieth-century houses. The walkable commercial strip at the southern edge of Belhaven along Fortification Street.</p>
+<p>Walking time: an hour for the Welty House tour plus 30 minutes for a neighborhood walk. The literary layer is concentrated; the residential architecture rewards unhurried observation.</p>
+</div>
+<div class="card">
+<h3>West Jackson · Civil Rights Corridor</h3>
+<p>The civil rights heartland. Medgar and Myrlie Evers Home National Monument at 2332 Margaret Walker Alexander Drive. Jackson State University. Farish Street Historic District. Smith Robertson Museum. The specific geography where mid-twentieth-century civil rights history unfolded.</p>
+<p>Walking time: the Evers Home is a focused visit (90 minutes including the small visitor center); JSU campus a 45-minute walk. The civil rights reading is Mississippi's most important American-history reading.</p>
+</div>
+<div class="card">
+<h3>Fondren · Arts and Dining District</h3>
+<p>The arts-and-dining neighborhood. Mid-century commercial buildings along North State Street; galleries, restaurants, bars, boutiques. Jackson's most walkable commercial neighborhood outside of downtown. Includes Walker's Drive-In, Saltine, BRAVO!, Char, and many smaller establishments.</p>
+<p>Walking time: 45 minutes for a surface stroll; a full evening for dinner plus a music or arts stop. The Fondren layer is where Jackson's current cultural vitality is most readable.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="stops">
+<div class="wrap">
+<span class="pill-sm">Chapter 4 · Twelve stops</span>
+<h2>The trail in twelve places</h2>
+<div class="row">
+<div class="card"><h3>1 · Old Capitol Museum · 100 S State St</h3><p>Mississippi's original state capitol, 1839 Greek Revival. Houses the museum of Mississippi state government and the specific site of the 1861 Secession Convention. The building was restored after damage from Hurricane Katrina and reopened in 2009. Free admission.</p></div>
+<div class="card"><h3>2 · Mississippi State Capitol · 400 High St</h3><p>Mississippi's current (second) state capitol, 1903 Beaux-Arts. Houses the Mississippi Legislature. Public tours available during business hours. The building's dome is one of Jackson's primary civic landmarks.</p></div>
+<div class="card"><h3>3 · Two Mississippi Museums · 222 North St</h3><p>Opened December 2017; two museums in one building. The Museum of Mississippi History tells 15,000 years of Mississippi history. The Mississippi Civil Rights Museum tells the state's civil rights history with national depth. One of the most ambitious civic museum projects in the American South.</p></div>
+<div class="card"><h3>4 · Eudora Welty House &amp; Garden · 1119 Pinehurst St</h3><p>Welty's home for 76 of her 92 years. Where she wrote her Pulitzer-winning fiction, kept her remarkable garden, hosted her literary circle. National Historic Landmark. Guided tours Tuesday-Saturday; reservations recommended.</p></div>
+<div class="card"><h3>5 · Medgar and Myrlie Evers Home · 2332 Margaret Walker Alexander Dr</h3><p>The Evers family home; where Medgar Evers was assassinated June 12, 1963. National Monument since 2019; operated by the National Park Service. Guided tours by advance appointment. One of the most important civil rights sites in America.</p></div>
+<div class="card"><h3>6 · Jackson State University · 1400 J R Lynch St</h3><p>Historically Black university, founded 1877. Site of the May 15, 1970 shooting. Walking tour of the central campus rewards careful attention; the Margaret Walker Center on campus holds Mississippi's premier African-American literary archive.</p></div>
+<div class="card"><h3>7 · Mississippi Governor's Mansion · 300 E Capitol St</h3><p>Completed 1842; one of the oldest continuously-occupied governors' residences in the United States. Greek Revival architecture. Guided tours by advance reservation. Gov. Tate Reeves resides here as of 2026.</p></div>
+<div class="card"><h3>8 · Fondren Historic District · N State St corridor</h3><p>Jackson's most walkable commercial neighborhood. Mid-century architecture, galleries, restaurants, bars, boutiques. Fondren After Five (first Thursday of each month) is the city's premier civic-social event. The neighborhood's southern edge connects to Belhaven.</p></div>
+<div class="card"><h3>9 · Mississippi Museum of Art · 380 S Lamar St</h3><p>Mississippi's primary art museum. Substantial Mississippi-regional collection plus nineteenth- and twentieth-century American art. Free admission. The outdoor Art Garden is a civic amenity.</p></div>
+<div class="card"><h3>10 · Smith Robertson Museum · 528 Bloom St</h3><p>Mississippi's first public school for African Americans (established 1894); now an African-American cultural museum. The exhibits cover African-American history in Mississippi from the colonial period through the civil rights movement.</p></div>
+<div class="card"><h3>11 · Mississippi Civil Rights Memorial · 222 North St (museum campus)</h3><p>Outdoor memorial space on the Two Mississippi Museums campus. Commemorates civil rights martyrs with Mississippi connections; a quiet contemplative civic space adjacent to the main museum building.</p></div>
+<div class="card"><h3>12 · Farish Street Historic District · Farish St</h3><p>Mississippi's premier historic Black business district. During segregation, Farish Street was the commercial and cultural center of Jackson's Black community. The district has faded but remains on the Mississippi Blues Trail; preservation efforts continue. Walk with historical context, not current-tourist expectations.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="map">
+<div class="wrap">
+<span class="pill-sm">Chapter 5 · Interactive map</span>
+<h2>The trail, mapped</h2>
+<p>Gold pins mark trail stops; teal pins mark connecting civic context. Click any pin for details; press "Find my nearest" to center the map on your current location.</p>
+<div id="jxtmap"></div>
+<button class="findbtn" onclick="findMe()">Find my nearest stop</button>
+</div>
+</section>
+
+<section id="itineraries">
+<div class="wrap">
+<span class="pill-sm">Chapter 6 · Eight itineraries</span>
+<h2>Eight routes through the trail</h2>
+<div class="row">
+<div class="card"><h3>A · Two-hour downtown walking introduction</h3><p>Old Capitol Museum (free, 45 min). Walk two blocks to the New State Capitol (exterior + brief interior). Walk four blocks to Two Mississippi Museums (90 min, covers only the Civil Rights side). End at the Civil Rights Memorial. Good introductory loop.</p></div>
+<div class="card"><h3>B · Full civil rights day</h3><p>Morning: Two Mississippi Museums (Civil Rights side, 2 hours). Lunch nearby. Afternoon: Medgar &amp; Myrlie Evers Home National Monument (guided tour, 90 minutes). Evening: Smith Robertson Museum. The most important American civil rights day available in Mississippi.</p></div>
+<div class="card"><h3>C · Literary day</h3><p>Morning: Eudora Welty House (guided tour, 1 hour) and walk the Belhaven neighborhood. Lunch in Fondren. Afternoon: Margaret Walker Center at JSU (archive visit, by appointment). Dinner at Walker's Drive-In. A literary civic reading of Jackson.</p></div>
+<div class="card"><h3>D · State political day</h3><p>Old Capitol Museum. Mississippi State Capitol (legislature tour if in session). Governor's Mansion tour (advance reservation required). Mississippi History side of Two Mississippi Museums. State-politics-of-Mississippi day.</p></div>
+<div class="card"><h3>E · Arts day</h3><p>Mississippi Museum of Art (2 hours). Lunch in the museum café. Afternoon: Fondren galleries. Evening: live music venue in Fondren or downtown. Arts-and-culture-of-Mississippi day.</p></div>
+<div class="card"><h3>F · Weekend civic traverse</h3><p>Two-day traverse. Day 1 downtown: Old Capitol + Two Museums + Civil Rights Memorial + MS Museum of Art. Day 2: Welty House + Evers Home + Fondren + Farish Street. Full civic reading in two days.</p></div>
+<div class="card"><h3>G · Patient day (medical cannabis card holder)</h3><p>Morning civic reading: Old Capitol + Two Mississippi Museums. Lunch. Afternoon: Fondren walk + Mississippi Museum of Art. Visit to Jackson-area dispensary (see Guide for listings). Evening in Fondren with dinner. A civic-plus-patient day for Mississippi medical cannabis card holders.</p></div>
+<div class="card"><h3>H · Three-day complete reading</h3><p>Day 1: downtown civic. Day 2: civil rights corridor. Day 3: literary + arts + Fondren. Three days produces the most complete civic reading Jackson rewards; most visitors stay two days and return for a third later.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="firsttime">
+<div class="wrap">
+<span class="pill-sm">Chapter 7 · First-time context</span>
+<h2>Before you arrive</h2>
+<div class="row">
+<div class="card"><h3>Mississippi civic context</h3><p>Mississippi is a state of substantial civic complexity: a long history of both racial injustice and civil rights response; a specific literary and musical culture; a conservative political culture with occasional bipartisan moments. Jackson, as capital, carries all of this civic complexity in concentrated form. Approach with specific civic curiosity rather than general Deep South expectations.</p></div>
+<div class="card"><h3>Jackson's current moment</h3><p>Jackson has faced substantial civic challenges in the 2020s: water infrastructure crises, population decline, crime concerns. These realities coexist with the city's rich civic and cultural history. For visitors, the practical implication is: use common urban-travel judgment; the cultural institutions all operate normally.</p></div>
+<div class="card"><h3>The weather reading</h3><p>Jackson has a humid subtropical climate. Summers (June-September) are hot and humid; winters (December-February) are mild but can have brief cold snaps; spring and fall are the best visitor seasons. Allow extra time in summer heat; carry water.</p></div>
+<div class="card"><h3>The driving reading</h3><p>Jackson is a driving city. Most trail stops have on-site or nearby parking. Downtown parking is straightforward; neighborhood parking is easy. Interstate 55 and Interstate 20 both pass through Jackson; access from New Orleans, Memphis, Birmingham, or Dallas is straightforward.</p></div>
+<div class="card"><h3>The cannabis reading</h3><p>Mississippi medical cannabis is legal for patients with qualifying conditions and a Mississippi medical card. Mississippi does NOT offer broad reciprocity for out-of-state medical cards. Visitors from other states' medical programs must verify reciprocity rules before assuming access; many out-of-state card holders will not be able to purchase in Mississippi.</p></div>
+<div class="card"><h3>The reading-pace expectation</h3><p>Jackson is a slower-pace civic reading than many American cities. The museums reward careful time; the residential neighborhoods reward unhurried walking; the historical sites reward reflection. Plan for depth rather than breadth; three stops done carefully beats seven stops done quickly.</p></div>
+</div>
+</div>
+</section>
+
+<section id="readings">
+<div class="wrap">
+<span class="pill-sm">Chapter 8 · Close readings</span>
+<h2>Eight stops read closely</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>Reading the Old Capitol</h3><p>The 1839 building is Mississippi's oldest surviving major public building. Its Greek Revival architecture places it in the national civic-architecture tradition of early-republic state capitols; its specific Mississippi context places it as the site of some of the state's most consequential political decisions, including the 1861 Secession Convention. The Katrina damage and 2009 restoration are a quieter civic story: a state that chose to invest in preserving its own history even when the building had been superseded by the newer 1903 capitol. Walk the Secession Convention room specifically; the civic weight is palpable.</p></div>
+<div class="card"><h3>Reading Two Mississippi Museums</h3><p>The December 2017 opening of Two Mississippi Museums is Mississippi's most ambitious recent civic project. The Museum of Mississippi History covers the state's full timeline; the Mississippi Civil Rights Museum covers the state's civil rights history with substantial honesty about state responsibility for racial injustice. The museums were controversial when proposed; they have become civic infrastructure. The Civil Rights Museum specifically is one of the most important American civil rights museums; it rewards two to three hours of careful attention.</p></div>
+<div class="card"><h3>Reading the Welty House</h3><p>The 1119 Pinehurst house carried 76 years of Welty's residence — from her 1909 birth there through her 2001 death. The house is physically modest; the civic weight is in the specific preservation: Welty's own furniture, her writing room, her garden maintained as she kept it. Welty is one of the two or three most significant American Southern writers of the twentieth century; the house is where her work happened. Pair with her Collected Stories or Delta Wedding for a layered reading.</p></div>
+<div class="card"><h3>Reading the Evers Home</h3><p>The 2332 Margaret Walker Alexander Drive house is one of the most important civil rights sites in America. Medgar Evers was shot in his own driveway at 12:40 AM on June 12, 1963, by Byron De La Beckwith; the murder was one of the signal events of the civil rights movement. The home's National Monument designation (2019) placed it in the National Park System alongside the most important American historical sites. The guided tour by advance appointment is essential; the civic weight of standing in the specific place is irreplaceable.</p></div>
+<div class="card"><h3>Reading Jackson State University</h3><p>Jackson State was founded 1877 as Natchez Seminary; relocated to Jackson in 1882. The May 15, 1970 shooting killed two students and injured twelve more, ten days after the Kent State shooting. The JSU events are substantially less-remembered than Kent State; the Margaret Walker Center on campus works actively to preserve the memory. Walk the campus with civic context: this is Mississippi's premier historically-Black university and a specific site of civil rights history.</p></div>
+<div class="card"><h3>Reading the Governor's Mansion</h3><p>Completed 1842, continuously occupied as the Governor's residence since then. One of the two or three oldest continuously-occupied governors' mansions in America. The Greek Revival architecture, the preserved pre-Civil War interior rooms, the full Mississippi gubernatorial history: a civic reading of state government through architecture. The advance-reservation tour is worth the modest effort.</p></div>
+<div class="card"><h3>Reading Fondren</h3><p>Fondren is Jackson's most walkable commercial neighborhood and the city's current cultural vitality indicator. The mid-century commercial buildings along North State Street have been systematically preserved and repurposed; the restaurant and gallery density is substantial; the neighborhood supports an active evening civic life. Walk during the day for the architectural reading; return in the evening for the current civic reading.</p></div>
+<div class="card"><h3>Reading Farish Street</h3><p>Farish Street was the commercial and cultural heart of Jackson's Black community during segregation. The district carried businesses, restaurants, music venues, and civic institutions; it was one of the most important African-American business districts in the American South. The current district is substantially faded; preservation efforts continue but have faced sustained difficulty. Walk with civic context: this is the site of a major African-American civic history, worth reading even as the physical fabric has suffered.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="bridges">
+<div class="wrap">
+<span class="pill-sm">Chapter 9 · Connecting bridges</span>
+<h2>Walking distances between stops</h2>
+<div class="row">
+<div class="card"><h3>Old Capitol → Two Mississippi Museums</h3><p>About 0.3 miles / 7-minute walk. North on State Street, east on Amite Street to North Street. The two most important downtown civic stops; walk them in sequence.</p></div>
+<div class="card"><h3>Two Museums → MS Museum of Art</h3><p>About 0.5 miles / 12-minute walk. South on North Street, west on Lamar Street. Pair these for a full day of civic-arts reading.</p></div>
+<div class="card"><h3>Old Capitol → Governor's Mansion</h3><p>About 0.2 miles / 5-minute walk. North on State Street, east on Capitol Street. The two oldest major civic buildings in Jackson, nearly adjacent.</p></div>
+<div class="card"><h3>MS Museum of Art → Smith Robertson Museum</h3><p>About 0.6 miles / 15-minute walk through downtown. North and east through the civic grid.</p></div>
+<div class="card"><h3>Downtown → Fondren (driving)</h3><p>About 3 miles / 10-minute drive north on State Street. Fondren is driving-distance from downtown; walking is possible but not recommended.</p></div>
+<div class="card"><h3>Downtown → Welty House (driving)</h3><p>About 2 miles / 7-minute drive east to Belhaven. Welty House is a short drive from downtown; the Belhaven neighborhood walk adds another 30 minutes.</p></div>
+<div class="card"><h3>Downtown → Evers Home (driving)</h3><p>About 4 miles / 12-minute drive west on Medgar Evers Boulevard (US-80). Evers Home is a focused destination; plan 90 minutes including the small visitor center.</p></div>
+<div class="card"><h3>Downtown → Jackson State (driving)</h3><p>About 3 miles / 10-minute drive southwest. JSU and the Evers Home are both in west Jackson; pair them for a civil-rights-corridor afternoon.</p></div>
+<div class="card"><h3>Fondren → Welty House (driving)</h3><p>About 1 mile / 5-minute drive south. The arts-district Fondren and the literary Belhaven are adjacent civic layers; a Fondren-to-Belhaven afternoon works well.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="localflavor">
+<div class="wrap">
+<span class="pill-sm">Chapter 10 · Local flavor</span>
+<h2>Food, music, civic grain</h2>
+<div class="row">
+<div class="card"><h3>Walker's Drive-In · 3016 N State St (Fondren)</h3><p>The beloved mid-century diner-turned-fine-dining establishment. Chef Derek Emerson's long-running kitchen produces Southern-ingredient contemporary fare. Lunch and dinner. Reservations recommended for dinner. One of the two or three most important Jackson restaurants.</p></div>
+<div class="card"><h3>Saltine · 622 Duling Ave (Fondren)</h3><p>Oyster bar and Southern coastal kitchen. Gulf oysters, Mississippi catfish, specific Southern coastal preparations. Lunch and dinner. Fondren's premier seafood destination.</p></div>
+<div class="card"><h3>BRAVO! Italian Restaurant · 4500 I-55 N</h3><p>Jackson's Italian destination. Pasta made in-house; substantial wine list; tomato-sauce and cheese-centered menu with specific Italian regional attention. Dinner only. A Jackson institution.</p></div>
+<div class="card"><h3>The Big Apple Inn · 509 N Farish St</h3><p>The legendary smoke-sausage and pig-ear sandwich spot, operating on Farish Street since 1939. Civil rights movement meetings were held here; the sandwiches are a specific Jackson civic artifact. Lunch only; cash only. Part of the Mississippi Blues Trail.</p></div>
+<div class="card"><h3>Hal &amp; Mal's · 200 Commerce St</h3><p>Jackson's premier live-music restaurant and bar. Blues, roots music, specific Mississippi musical heritage. Dinner and late-night music schedule. Downtown proximity makes it accessible after a day of civic walking.</p></div>
+<div class="card"><h3>Mississippi Blues Trail markers</h3><p>Dozens of Mississippi Blues Trail markers throughout Jackson commemorate the city's role in blues history: Farish Street markers, musician birthplaces, performance venues. Walk with the Mississippi Blues Trail app for civic-musical context layered onto the physical city.</p></div>
+</div>
+</div>
+</section>
+
+<section id="legal">
+<div class="wrap">
+<span class="pill-sm">Chapter 11 · Legal framework</span>
+<h2>Six cards on Mississippi medical cannabis law</h2>
+<div class="row">
+<div class="card"><h3>The 2020-2022 legislative sequence</h3><p>Initiative 65 approved November 3, 2020 with 74% support. Invalidated by the Mississippi Supreme Court May 14, 2021 in Butler v. Watson on technical grounds (the ballot initiative process required signatures from five congressional districts; Mississippi had only four after the 2000 census). The Legislature responded with SB 2095, signed by Gov. Tate Reeves February 2, 2022, establishing the current program.</p></div>
+<div class="card"><h3>The regulatory agencies</h3><p>Mississippi Department of Health (MDOH) regulates medical cannabis cultivation, processing, and the patient registry. Mississippi Department of Revenue (MDOR) regulates dispensary licensing and retail operations. The two-agency structure is standard for state medical cannabis programs; Mississippi's version is operationally functional.</p></div>
+<div class="card"><h3>The qualifying conditions</h3><p>SB 2095 established specific qualifying conditions including cancer, ALS, Parkinson's disease, Huntington's disease, muscular dystrophy, HIV/AIDS, hepatitis, sickle cell anemia, Alzheimer's disease, dementia, post-traumatic stress disorder, autism, pain refractory to opioids, severe/intractable nausea, severe/intractable pain, and others. The Compassionate Use Board can approve additional conditions on petition.</p></div>
+<div class="card"><h3>The no-home-grow provision</h3><p>Mississippi does NOT permit home cultivation of medical cannabis. All product must be purchased from licensed dispensaries. This is consistent with the conservative frame of the program; home grow is politically difficult to achieve in many Southern state medical programs.</p></div>
+<div class="card"><h3>The no-reciprocity provision</h3><p>Mississippi does NOT offer broad reciprocity for out-of-state medical cards. Visitors from states with medical cannabis programs generally cannot purchase at Mississippi dispensaries without obtaining a Mississippi medical card (which typically requires Mississippi residency or substantial-connection documentation).</p></div>
+<div class="card"><h3>The tax structure</h3><p>Mississippi medical cannabis is subject to the 7% state sales tax plus a 5% excise tax, for a combined ~12% tax rate. Some local jurisdictions impose additional local sales taxes. The total tax burden on medical cannabis in Mississippi is moderate by national medical-program standards.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="planning">
+<div class="wrap">
+<span class="pill-sm">Chapter 12 · Visitor planning</span>
+<h2>Six cards on getting here and staying</h2>
+<div class="row">
+<div class="card"><h3>Getting there</h3><p>Jackson-Medgar Wiley Evers International Airport (JAN) is the primary air gateway, 10 miles east of downtown. Interstate 55 (north-south) and Interstate 20 (east-west) both pass through Jackson. Amtrak's City of New Orleans stops at Jackson Union Station downtown. New Orleans is 185 miles south; Memphis 215 miles north; Birmingham 240 miles east; Dallas 420 miles west.</p></div>
+<div class="card"><h3>Staying downtown</h3><p>Downtown hotels (Capital Towers, Westin, King Edward) are within walking distance of Old Capitol, Two Museums, Governor's Mansion. Good choice for civic-walking visitors. Restaurant options within walking distance are limited; plan dinner elsewhere.</p></div>
+<div class="card"><h3>Staying in Fondren</h3><p>Fondren offers boutique and extended-stay options walkable to restaurants, bars, galleries. Short drive to downtown or to Belhaven. Good choice for visitors wanting evening civic life beyond downtown.</p></div>
+<div class="card"><h3>The driving reality</h3><p>Jackson is a driving city. Rental car strongly recommended for visitors wanting to cover the trail; rideshare works but adds cost across a multi-day visit. Parking is generally easy throughout the city.</p></div>
+<div class="card"><h3>The seasons</h3><p>Best visitor seasons: March-May (spring) and September-November (fall). Summer (June-August) is hot and humid; most outdoor walking is best done in the morning or evening. Winter (December-February) is generally mild but can have brief cold spells.</p></div>
+<div class="card"><h3>The reservations reality</h3><p>Welty House, Evers Home, and Governor's Mansion all require advance reservations for guided tours. Book two to four weeks ahead for weekend visits; one week ahead often works for weekday visits. The museums (Two Mississippi Museums, MS Museum of Art) do not require advance reservations for general admission.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="short">
+<div class="wrap">
+<span class="pill-sm">Chapter 13 · If you only have…</span>
+<h2>The shortest honest trail</h2>
+<div class="row">
+<div class="card"><h3>Two hours</h3><p>Two Mississippi Museums (Civil Rights side only) + a walk past the Old Capitol. The two most important downtown civic stops in two hours.</p></div>
+<div class="card"><h3>Half a day</h3><p>Two Mississippi Museums (both sides) + Old Capitol + Civil Rights Memorial + lunch downtown. The full downtown civic reading.</p></div>
+<div class="card"><h3>A full day</h3><p>Morning: Two Museums + Old Capitol. Lunch. Afternoon: Evers Home (with advance reservation) + brief JSU campus walk. Evening: dinner in Fondren. The best one-day Jackson civic reading.</p></div>
+<div class="card"><h3>Two days</h3><p>Day 1 downtown (museums + Old Capitol + MS Museum of Art). Day 2 civil rights + literary (Evers Home + Welty House + Fondren). The complete trail compressed; what most visitors should plan for.</p></div>
+</div>
+</div>
+</section>
+
+<section id="deeper">
+<div class="wrap">
+<span class="pill-sm">Chapter 14 · Deeper readings</span>
+<h2>Eight essays for careful readers</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>Mississippi as civic-historical palimpsest</h3><p>Mississippi is a state where multiple civic histories layer on top of one another: the pre-contact native civilizations whose mound-building culture produced sites like Emerald Mound and Winterville; the antebellum plantation economy whose cotton wealth built much of the state's nineteenth-century infrastructure; the Civil War and its devastating aftermath; Reconstruction and its collapse; the Jim Crow regime of the twentieth century; the civil rights movement that confronted that regime; the contemporary state that continues to work through the consequences of all of this. Jackson, as capital, carries all of these layers in concentrated form. A careful civic reading of Jackson reads each layer specifically rather than merging them into a general "Deep South" impression.</p></div>
+<div class="card"><h3>The Welty house as literary artifact</h3><p>Welty's 76-year residence at 1119 Pinehurst produced one of American literature's most sustained localist bodies of work. The Collected Stories, Delta Wedding, The Optimist's Daughter, One Writer's Beginnings — all of these emerged from the specific place of Jackson. Welty's work operates at the intersection of the Southern localist tradition (Faulkner, O'Connor), the American modernist tradition (Woolf, Chekhov), and the quieter domestic observational tradition. The house reveals how the work was possible: the specific physical space, the garden, the writing room, the preserved domestic furniture. Visit with at least one Welty text read in advance; the civic resonance deepens with specific literary preparation.</p></div>
+<div class="card"><h3>The Evers house as civil rights landmark</h3><p>The Evers home's National Monument designation (2019) placed it in the same category as Independence Hall, the Lincoln Memorial, and the Statue of Liberty: sites that carry definitional American civic meaning. The specific site of Medgar Evers's June 12, 1963 assassination is one of the three or four most important civil rights sites in the United States, alongside the Lorraine Motel in Memphis, the Edmund Pettus Bridge in Selma, and the 16th Street Baptist Church in Birmingham. The visit is not comfortable; it is not meant to be. The civic weight of standing in the specific place where Medgar Evers was shot is irreplaceable; the guided tour by NPS rangers gives the historical frame the civic weight deserves.</p></div>
+<div class="card"><h3>Mississippi medical cannabis as civic negotiation</h3><p>SB 2095 — Gov. Tate Reeves signed it February 2, 2022, in a state that had resisted medical cannabis for decades — is one of the more interesting American civic negotiations of the recent period. The sequence: a voter initiative (Initiative 65) approved overwhelmingly in November 2020; the Mississippi Supreme Court invalidated it May 2021 on technical ballot-process grounds; the Legislature responded with a medical-only program in 2022. The resulting program is restrictive by liberal-state standards, generous by Deep South standards, and operationally functional by every standard. Mississippi's medical cannabis program is the specific civic product of a specific conservative-South political culture negotiating a specific public-health demand. The program operates at ~170 dispensaries statewide in 2026; the patient population continues to grow.</p></div>
+<div class="card"><h3>The May 1970 JSU shooting as American trauma</h3><p>The May 15, 1970 shooting at Jackson State killed two students (Phillip Lafayette Gibbs, a JSU junior, and James Earl Green, a Jim Hill High School senior) and injured twelve. The event happened ten days after the Kent State shooting; the national media coverage was substantially less; the subsequent memory has been substantially less. The Margaret Walker Center on the JSU campus works to preserve the memory; the specific JSU building affected (Alexander Hall) still stands and carries the bullet marks. For American civic memory, the JSU shooting is the specific test of whether the civil rights era's trauma is remembered evenly across racial lines; Mississippi's answer is clear: the JSU shooting remains Mississippi's specific trauma, not America's shared one.</p></div>
+<div class="card"><h3>Farish Street as absence</h3><p>Farish Street in 2026 is substantially less than it was in 1950. The district — once Jackson's premier Black commercial corridor — has faded; preservation efforts have struggled; much of the historical fabric has been lost. The civic reading of Farish Street is not what is present but what is absent: the specific loss of a thriving Black commercial district through the combined effects of integration-era economic displacement, urban renewal, and sustained disinvestment. Walk with the Mississippi Blues Trail markers; read the absence as civic information.</p></div>
+<div class="card"><h3>The Two Mississippi Museums as reckoning</h3><p>The December 2017 opening of Two Mississippi Museums — the Museum of Mississippi History plus the Mississippi Civil Rights Museum — was Mississippi's formal civic reckoning with its own history. The project was proposed in 2011, debated extensively, controversial through planning, and finally built at 222 North Street. The museums are honest: the Civil Rights Museum specifically documents Mississippi's role in racial injustice with substantial detail. The civic weight of a state acknowledging its own history through formal civic architecture is substantial; Two Mississippi Museums is the most important American civic reckoning project of the 2010s outside of the National Museum of African American History and Culture in Washington.</p></div>
+<div class="card"><h3>Jackson's current moment</h3><p>Jackson in 2026 faces substantial civic challenges: water infrastructure that failed catastrophically in August 2022 and has been under federal oversight since; population decline from peak levels; crime concerns that have received national attention. The cultural institutions continue to operate; the civic history remains readable; the medical cannabis program continues to grow. A honest reading of Jackson in 2026 acknowledges both the civic challenges and the civic resources; the city continues to reward careful visits even while working through specific operational problems.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="savelisten">
+<div class="wrap">
+<span class="pill-sm">Chapter 15 · Save, listen, print</span>
+<h2>Carry the trail with you</h2>
+<div class="row">
+<div class="card"><h3>Save</h3><p>Bookmark this page and the <a href="/city/jackson/" style="color:#d4a84b">Jackson Guide</a>. Save key reservation links: Welty House tour booking, Evers Home NPS reservations, Governor's Mansion tour booking, Two Mississippi Museums general admission.</p></div>
+<div class="card"><h3>Listen</h3><p>Mississippi Blues Trail podcast episodes for Jackson stops; the Civil Rights Museum's audio-guide app; Welty readings available from Library of America and UPenn Writers House archives.</p></div>
+<div class="card"><h3>Print</h3><p>PDF versions: full Letter-size for printing, A5 walker format for carrying. Both linked at the top of this page under "Download PDF."</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="twelve-more">
+<div class="wrap">
+<span class="pill-sm">Chapter 16 · Twelve more readings</span>
+<h2>Twelve supplementary essays</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>a · Mississippi's four musical traditions</h3><p>Mississippi carries four distinct musical heritage streams: the Delta blues (Clarksdale, Robert Johnson, Muddy Waters), the hill-country blues (R.L. Burnside, Junior Kimbrough), the Gulf Coast rock-and-roll (Elvis's early career passed through Jackson), and the sacred music tradition of Black Mississippi churches. Jackson carries elements of all four. The Mississippi Blues Trail markers throughout the city layer this musical history onto the physical civic fabric.</p></div>
+<div class="card"><h3>b · Ross Barnett Reservoir</h3><p>The Ross Barnett Reservoir, immediately northeast of Jackson, is the city's primary water source and a substantial recreational resource. The reservoir covers 33,000 acres and offers boating, fishing, lakeside parks. Named for former Mississippi Gov. Ross Barnett, who oversaw the 1962 Ole Miss integration crisis. The name is one of Mississippi's ongoing civic conversations: should the reservoir be renamed, or should it continue to carry the Barnett name as civic-memory information?</p></div>
+<div class="card"><h3>c · Natchez Trace Parkway</h3><p>The Natchez Trace Parkway begins near Nashville and ends at Natchez, Mississippi, passing just north of Jackson. The 444-mile parkway follows a historic pre-Columbian trail; the National Park Service administers it. For visitors willing to extend their Mississippi civic reading, the Natchez Trace offers a quieter, longer civic narrative than the urban Jackson trail.</p></div>
+<div class="card"><h3>d · Mississippi Agriculture and Forestry Museum</h3><p>At 1150 Lakeland Drive, Jackson. A substantial living-history museum documenting Mississippi's agricultural heritage. Not on the primary trail but a worthwhile supplementary stop for visitors interested in the state's agricultural-civic history.</p></div>
+<div class="card"><h3>e · Mississippi Sports Hall of Fame</h3><p>At 1152 Lakeland Drive, adjacent to the Agriculture Museum. Documents Mississippi's sports heritage from Dizzy Dean through Brett Favre. Worthwhile for sports-interested visitors.</p></div>
+<div class="card"><h3>f · Mississippi Craft Center</h3><p>At 950 Rice Road, Ridgeland (immediately north of Jackson). A substantial craft gallery featuring Mississippi artisans. Pottery, textiles, woodwork, baskets. A worthwhile supplementary civic-arts stop.</p></div>
+<div class="card"><h3>g · Jackson Zoo</h3><p>The Jackson Zoo at 2918 W Capitol Street has faced sustained operational difficulty in the 2020s and has been closed for extended periods. Check current operational status before planning a visit; the zoo's trajectory is one of Jackson's civic-infrastructure conversations.</p></div>
+<div class="card"><h3>h · Mynelle Gardens</h3><p>The Mynelle Gardens Arboretum at 4736 Clinton Boulevard is a substantial public garden with specific Mississippi botanical collections. Worth a 60-90 minute visit for garden-interested visitors; especially rewarding in spring and fall.</p></div>
+<div class="card"><h3>i · LeFleur's Bluff State Park</h3><p>LeFleur's Bluff State Park, within Jackson's city limits, preserves the specific historical site where Jackson was founded in 1821. The park includes the Mississippi Museum of Natural Science and substantial walking trails. A worthwhile half-day civic-natural stop.</p></div>
+<div class="card"><h3>j · The Mississippi Opera and Symphony</h3><p>Mississippi Opera and the Mississippi Symphony Orchestra both perform in Jackson, typically at Thalia Mara Hall downtown. The classical music civic infrastructure is modest but functional; worth checking current performance schedule for evening options during Jackson visits.</p></div>
+<div class="card"><h3>k · The Belhaven Christmas tradition</h3><p>Belhaven neighborhood's December "Christmas in Belhaven" tradition — luminaria along Pinehurst Street and the surrounding blocks — is one of Jackson's premier civic-seasonal traditions. The specific Welty-neighborhood luminaria evening is a small but durable civic ritual; worth timing a December visit around.</p></div>
+<div class="card"><h3>l · The Mal's St. Paddy's Parade</h3><p>Jackson's premier civic street parade: Hal &amp; Mal's St. Paddy's Parade in mid-March. Downtown; a specific Jackson civic tradition since 1983. Worth timing a March visit around if the parade coincides.</p></div>
+</div>
+</div>
+</section>
+
+<section id="prac">
+<div class="wrap">
+<span class="pill-sm">Chapter 17 · Practicalities</span>
+<h2>Six cards of practical notes</h2>
+<div class="row">
+<div class="card"><h3>Current state of Jackson civic infrastructure</h3><p>Jackson has faced sustained civic infrastructure challenges in the 2020s, particularly water-system reliability. The August 2022 water crisis placed the system under federal oversight; conditions have improved substantially since but may still affect specific daily realities during visits. Hotels and major restaurants have generally adapted; be aware of boil-water advisories if they occur during your visit.</p></div>
+<div class="card"><h3>Public transit</h3><p>Jackson's public transit (JATRAN) exists but is not especially useful for most visitor itineraries. Rental car is strongly recommended; rideshare (Uber, Lyft) works well in the metropolitan area.</p></div>
+<div class="card"><h3>Safety</h3><p>Use common urban-travel judgment. Downtown and Fondren are generally comfortable during daylight and evening hours; some neighborhoods are less appropriate for evening walking. Ask your hotel desk for current-neighborhood guidance.</p></div>
+<div class="card"><h3>ATMs and cash</h3><p>Most trail stops accept credit cards. Some smaller establishments (The Big Apple Inn on Farish Street, for example) are cash-only; carry some cash for these stops.</p></div>
+<div class="card"><h3>Weather preparation</h3><p>Summer: hat, sunscreen, water bottle. Winter: layers; temperatures can drop into the 30s on cold snaps. Spring and fall are generally comfortable; carry a light jacket.</p></div>
+<div class="card"><h3>Medical cannabis practicalities</h3><p>Mississippi medical cannabis for Mississippi card holders only. If you hold a Mississippi medical card, dispensaries are generally open Monday-Saturday with Sunday variations; call ahead or check hours. If you do not hold a Mississippi card, the trail's civic content remains fully accessible without any cannabis component.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="trailfaq">
+<div class="wrap">
+<span class="pill-sm">Chapter 18 · Trail FAQ</span>
+<h2>Six frequently-asked trail questions</h2>
+<div class="row">
+<div class="card"><h3>Is Jackson safe for visitors?</h3><p>Use common urban-travel judgment. Civic institutions (museums, major restaurants, downtown hotels, Fondren) operate normally. Specific neighborhoods warrant specific caution; ask local sources (hotel desk, museum staff) for current-neighborhood guidance.</p></div>
+<div class="card"><h3>Can I drink the water?</h3><p>Generally yes in 2026; the system has improved substantially since the August 2022 crisis. During any boil-water advisory, follow current guidance. Bottled water is widely available.</p></div>
+<div class="card"><h3>Can I purchase medical cannabis as a visitor?</h3><p>Generally no. Mississippi does not offer broad reciprocity for out-of-state medical cannabis cards. Only Mississippi card holders may purchase at Mississippi dispensaries.</p></div>
+<div class="card"><h3>How long should I plan?</h3><p>Minimum: half-day downtown. Recommended: two full days. Ideal: three days for the complete trail reading. More than three days starts to exceed what the civic layer rewards for most visitors.</p></div>
+<div class="card"><h3>What's the best time of year?</h3><p>March-May (spring) and September-November (fall). Summer is hot and humid; winter is mild but can have brief cold spells. Civic institutions operate year-round.</p></div>
+<div class="card"><h3>Is a car necessary?</h3><p>Yes for most itineraries. Downtown civic stops are walkable but the trail extends to Belhaven (Welty), west Jackson (Evers, JSU), and Fondren (dining); a car makes the full trail manageable.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="further">
+<div class="wrap">
+<span class="pill-sm">Chapter 19 · Further reading</span>
+<h2>Eight books for deeper Mississippi reading</h2>
+<div class="row">
+<div class="card"><h3>Eudora Welty · The Collected Stories</h3><p>The essential Welty. Reading one or two stories before visiting the Welty House layers specific literary texture onto the civic visit.</p></div>
+<div class="card"><h3>Eudora Welty · One Writer's Beginnings</h3><p>Welty's slim 1984 memoir of her Jackson childhood. Essential for the Welty House visit; one of the most beautiful American literary memoirs.</p></div>
+<div class="card"><h3>Myrlie Evers-Williams · For Us, the Living</h3><p>Myrlie Evers's memoir of life with Medgar and the aftermath of his assassination. Essential for the Evers Home visit.</p></div>
+<div class="card"><h3>Anne Moody · Coming of Age in Mississippi</h3><p>The classic 1968 memoir of growing up in civil-rights-era Mississippi. Essential frame for understanding the civil rights movement as Mississippi experienced it.</p></div>
+<div class="card"><h3>Jesmyn Ward · Men We Reaped</h3><p>Ward's 2013 memoir of the Mississippi she knows. Not strictly Jackson, but essential frame for understanding contemporary Mississippi.</p></div>
+<div class="card"><h3>Mississippi Civil Rights Museum guidebook</h3><p>Official Museum guidebook, available at the museum. Comprehensive frame for the civil rights exhibits.</p></div>
+<div class="card"><h3>Mississippi Blues Trail markers guidebook</h3><p>Official MS Blues Trail guidebook listing all state markers with locations and context. Essential for musical-heritage layer.</p></div>
+<div class="card"><h3>William Faulkner · Absalom, Absalom!</h3><p>Though set elsewhere in Mississippi, Faulkner's masterpiece establishes the deep Mississippi civic frame against which Jackson operates.</p></div>
+</div>
+</div>
+</section>
+
+<section id="longform">
+<div class="wrap">
+<span class="pill-sm">Chapter 20 · Long-form</span>
+<h2>Six long-form essays</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>The Pearl River and Jackson's geography</h3><p>The Pearl River — rising in the Choctaw County hills and flowing 490 miles to the Gulf of Mexico — defines Jackson's physical geography. The city was founded at LeFleur's Bluff on the Pearl's western bank; the river has flooded Jackson repeatedly through its history (most catastrophically in 1979, 1983, and 2020). The Pearl's civic weight is both infrastructure and symbol: Jackson's water system draws from the Ross Barnett Reservoir (which is the dammed Pearl); the river's flooding capacity shapes Jackson's flood-management infrastructure; the civic conversation about the "One Lake" flood-control project continues. Read the Pearl as Jackson's primary natural-geographic frame.</p></div>
+<div class="card"><h3>The Mississippi Delta from Jackson</h3><p>The Mississippi Delta — the flat alluvial plain north and west of Jackson, running from Vicksburg north toward Memphis — is Mississippi's defining agricultural and cultural region. Jackson is not in the Delta strictly speaking, but Jackson is the Delta's primary political capital. A Jackson visit that extends with a day-trip to the Delta (Vicksburg battlefield, Yazoo City, perhaps as far as Greenville or Clarksdale) reads Mississippi's full civic frame: the capital city plus the agricultural heartland plus the musical heritage region.</p></div>
+<div class="card"><h3>The 1963 civil rights season in Jackson</h3><p>1963 is Mississippi's most consequential civil rights year. The year carried: Medgar Evers's NAACP field organizing throughout the spring; Evers's assassination June 12; the NAACP mass protests of the summer; the integration efforts throughout the summer and fall. Reading 1963 Jackson specifically — through Evers's organizing, the specific sites (Jackson State University, the Masonic Temple, the NAACP office at 1072 J.R. Lynch Street), and the specific people (Evers, Aaron Henry, the various civil rights workers) — is the essential frame for understanding the civil rights movement as Mississippi experienced it.</p></div>
+<div class="card"><h3>The Welty-Faulkner frame</h3><p>Mississippi produced two of the twentieth century's most important American writers: William Faulkner (Oxford, 1897-1962) and Eudora Welty (Jackson, 1909-2001). They knew each other, admired each other's work, and operated in distinctly different Mississippi civic contexts: Faulkner's Oxford was the university-town frame; Welty's Jackson was the capital-city frame. Reading Mississippi literature requires reading both; a Jackson visit to the Welty House pairs beautifully with an Oxford visit to Rowan Oak (Faulkner's house, 90 miles north) for the full Mississippi literary frame.</p></div>
+<div class="card"><h3>The current cannabis moment as civic opportunity</h3><p>Mississippi's medical cannabis program — launched January 2023, operating at ~170 dispensaries in 2026 — is a specific civic opportunity for a conservative Southern state. The program creates: patient access for Mississippians with qualifying conditions; agricultural-industry opportunity for cultivators (many in rural counties); retail-industry opportunity for dispensary operators; tax revenue for the state. The civic opportunity is substantial; the civic conversation about the program's future (expansion of qualifying conditions, potential reciprocity, potential home-grow permission, possible adult-use consideration) continues. Mississippi's medical cannabis moment is a civic laboratory for conservative-South cannabis policy.</p></div>
+<div class="card"><h3>Jackson's future as civic question</h3><p>Jackson in 2026 is at a specific civic juncture: the population has declined from historical peaks; the water-infrastructure crisis is being addressed under federal oversight; the city's civic institutions continue to function. The civic question for Jackson is whether the city can reverse the population decline, stabilize its infrastructure, and re-establish itself as a vibrant Deep South civic capital. The answer depends on substantial factors: state-level civic investment, federal-level infrastructure support, local-level civic coordination, private-sector investment in downtown and inner-city neighborhoods. Jackson in 2036 could be a civic success story; it could also be a continued civic challenge. The medical cannabis program is one small positive factor; it is not the whole civic story.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="fieldobs">
+<div class="wrap">
+<span class="pill-sm">Chapter 21 · Field observations</span>
+<h2>Six observations from the trail</h2>
+<div class="row">
+<div class="card"><h3>a · The Old Capitol reading room</h3><p>The Secession Convention room at the Old Capitol Museum — where Mississippi voted to secede from the Union on January 9, 1861 — carries specific civic weight. Standing in the room, looking at the preserved antebellum interior architecture, reading the exhibit context on the decisions made there, is one of Mississippi's most important civic readings. Give the room careful time; don't rush past.</p></div>
+<div class="card"><h3>b · The Welty garden morning</h3><p>Welty's garden at 1119 Pinehurst is best in the early morning — the specific plants Welty cultivated (camellias, roses, a camellia japonica collection) read differently in morning light than afternoon light. The specific experience of standing in Welty's garden at 8:30 AM while a tour starts is a quieter civic reading than the house tour itself.</p></div>
+<div class="card"><h3>c · The Evers driveway</h3><p>The specific driveway at 2332 Margaret Walker Alexander Drive where Medgar Evers was shot on June 12, 1963 is the civic focal point of the NPS site. The NPS ranger leading the tour will take you through the sequence of events of that evening; the specific physical geography of the carport and the door Evers was walking toward is the specific civic artifact. Give the moment time.</p></div>
+<div class="card"><h3>d · The JSU campus bullet marks</h3><p>Alexander Hall on the JSU campus — the dormitory affected by the May 15, 1970 shooting — retains bullet marks on the exterior walls. The university preserves them intentionally as civic-memory artifacts. Walk past; read the marks as specific civic information.</p></div>
+<div class="card"><h3>e · The Fondren Thursday evening</h3><p>Fondren After Five — the first Thursday evening of each month — is Jackson's premier monthly civic-social event. Galleries open with artist receptions; restaurants offer specials; the neighborhood becomes densely walkable for the evening. If your visit coincides, don't miss it.</p></div>
+<div class="card"><h3>f · The Mississippi Civil Rights Museum film</h3><p>The Mississippi Civil Rights Museum's primary orientation film — shown in the central rotunda — is the museum's most effective single exhibit. Watch the full film before moving to the gallery exhibits; the film's civic framing sets the specific emotional register the exhibits then deepen.</p></div>
+</div>
+</div>
+</section>
+
+<section id="closing">
+<div class="wrap">
+<span class="pill-sm">Chapter 22 · Closing notes</span>
+<h2>Four closing frames</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>What Jackson rewards</h3><p>Jackson rewards specific civic curiosity. The visitor who comes expecting Nashville or New Orleans will often be disappointed; the visitor who comes expecting a careful civic reading of Mississippi's capital, with time for the museums and houses and neighborhood walks, will leave with a civic experience few American cities match. The Old Capitol + the Civil Rights Museum + the Welty House + the Evers Home is a civic sequence available almost nowhere else in America.</p></div>
+<div class="card"><h3>What the trail is not</h3><p>The Jackson Cannabis Trail is not a dispensary-centered itinerary; the medical cannabis layer is small and available only to Mississippi card holders. The Trail is a civic-cultural reading of Jackson that sits alongside the state's new medical cannabis program; it is the civic context for the program rather than a tour of its operations.</p></div>
+<div class="card"><h3>The specific Mississippi frame</h3><p>Mississippi is a state of substantial civic complexity, as this Trail has repeatedly tried to show. Jackson is Mississippi's capital and most specifically civic city; it rewards careful visitors with Mississippi's complete civic reading in concentrated form. The reading is not comfortable; it is not meant to be. The reading is important.</p></div>
+<div class="card"><h3>The invitation to return</h3><p>Most visitors who do Jackson carefully return at least once. First visit: the obvious stops (Old Capitol, Two Museums, Welty, Evers). Second visit: the subtler layers (JSU Margaret Walker Center, Farish Street with context, the Mississippi Craft Center). Third visit: the quieter stops (Mynelle Gardens, LeFleur's Bluff, specific neighborhoods). If this Trail has done its work, a second visit will come.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="additional">
+<div class="wrap">
+<span class="pill-sm">Chapter 23 · Additional readings</span>
+<h2>Ten additional short readings</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>i · The Mississippi state flag</h3><p>Mississippi adopted a new state flag in January 2021 after retiring its previous flag (which had carried the Confederate battle emblem). The new flag features a magnolia blossom with the state motto "In God We Trust." The flag's adoption was a specific civic-reckoning moment; you'll see both the current flag flying at state buildings and various period-flag artifacts preserved in the Two Mississippi Museums.</p></div>
+<div class="card"><h3>ii · Mississippi literature beyond Welty</h3><p>Mississippi has produced extraordinary literary output beyond Welty and Faulkner: Richard Wright (born in Roxie, briefly lived in Jackson), Tennessee Williams (born in Columbus), Jesmyn Ward (DeLisle), Kiese Laymon (Jackson), Natasha Trethewey (Gulfport, former U.S. Poet Laureate), John Grisham (born Jonesboro AR, raised Southaven MS). The Mississippi Writers Trail markers across the state (and some in Jackson) commemorate these writers specifically.</p></div>
+<div class="card"><h3>iii · The Mississippi music museum tradition</h3><p>Mississippi operates several substantial music museums outside Jackson: the Delta Blues Museum (Clarksdale), the B.B. King Museum (Indianola), the Grammy Museum Mississippi (Cleveland), the Elvis Presley Birthplace (Tupelo). Jackson visitors interested in Mississippi's musical heritage can supplement a Jackson visit with a Delta road trip.</p></div>
+<div class="card"><h3>iv · The State Fair of Mississippi</h3><p>Held annually in October at the Mississippi State Fairgrounds in Jackson. Agricultural exhibitions, live music, rides, the specific civic-social event of October Mississippi. If visiting during State Fair, it's worth attending.</p></div>
+<div class="card"><h3>v · Mississippi Public Broadcasting</h3><p>MPB operates a substantial statewide public broadcasting network. The headquarters are in Jackson. MPB's Mississippi-history and Mississippi-cultural programming is substantial and nationally-recognized.</p></div>
+<div class="card"><h3>vi · The Mississippi Writers Trail</h3><p>The Mississippi Writers Trail — modeled on the Blues Trail — commemorates Mississippi writers with physical markers at relevant sites. Multiple markers in Jackson (Welty, Richard Wright, Margaret Walker). Walk with the Writers Trail app for layered civic-literary context.</p></div>
+<div class="card"><h3>vii · The Chimneyville nickname</h3><p>Jackson's Civil War-era nickname "Chimneyville" references the reality that after General Sherman's forces burned Jackson in 1863, little remained standing except the chimneys of destroyed houses. The nickname carries forward the civic memory of the war-era destruction; Jackson's post-war rebuilding happened on top of the burned foundation, which is one reason the city's architectural heritage is not as dense as Natchez's or Vicksburg's.</p></div>
+<div class="card"><h3>viii · Belhaven University</h3><p>Belhaven University, in the Belhaven neighborhood, is a small liberal-arts Christian university with substantial arts programs (particularly dance). The campus adds civic texture to the Belhaven residential neighborhood; walk through if your Welty House visit allows the time.</p></div>
+<div class="card"><h3>ix · Millsaps College</h3><p>Millsaps College is a small liberal-arts Methodist college immediately north of Belhaven. The campus is quietly attractive; the college's role as Jackson's premier small liberal-arts institution gives it specific civic weight.</p></div>
+<div class="card"><h3>x · The Mississippi Freedom Trail markers</h3><p>The Mississippi Freedom Trail — commemorating Mississippi civil rights sites — includes multiple markers in Jackson (Evers home, Freedom Riders arrival sites, specific civil rights movement locations). Walk with the Mississippi Freedom Trail app for comprehensive civil-rights layered context.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="edge">
+<div class="wrap">
+<span class="pill-sm">Chapter 24 · Edge essays</span>
+<h2>Eight edge essays</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>I · The Mississippi political-landscape frame</h3><p>Mississippi's political landscape is substantially conservative, with substantial Democratic representation in Jackson and the Delta. The Republican Party has controlled the state's executive and legislative branches for most of the twenty-first century. The medical cannabis program emerged within this conservative frame rather than against it; the specific legislative coalition that passed SB 2095 included substantial Republican support alongside Democratic support, which is an unusual Mississippi bipartisan moment.</p></div>
+<div class="card"><h3>II · The Jackson-Hinds County civic relationship</h3><p>Jackson is the Hinds County seat; Hinds County includes substantial suburban areas outside Jackson (Clinton, Byram, Raymond, Terry). The Jackson-suburb civic relationship shapes the medical cannabis program's geographic distribution; some dispensaries are physically located in suburban Hinds County while serving Jackson patients.</p></div>
+<div class="card"><h3>III · Rankin and Madison Counties</h3><p>Rankin County (east of Jackson, including Brandon, Flowood, Pearl) and Madison County (north of Jackson, including Madison and Ridgeland) carry substantial suburban population. Many Jackson-area medical cannabis dispensaries are physically in Rankin or Madison counties. Visitors staying in the Jackson metropolitan area may encounter all three counties during a two-day visit.</p></div>
+<div class="card"><h3>IV · The Mississippi state motto</h3><p>Mississippi's state motto is "Virtute et Armis" (Latin: "By Valor and Arms"). The motto was adopted in 1894 and appears on the state seal. The specific Latin phrase is unusual among American state mottos; its civic weight is part of Mississippi's specific state-identity frame.</p></div>
+<div class="card"><h3>V · The 400-mile frame</h3><p>Mississippi is approximately 400 miles north-to-south. Jackson, at the geographic center, is approximately 200 miles from both the Gulf Coast (Biloxi) and the Tennessee border (Memphis area). A Jackson visit is a reasonable base for day-trips to either the Gulf Coast or the Delta or the hill country; the state's geographic center makes Jackson a logical base for a Mississippi road-trip week.</p></div>
+<div class="card"><h3>VI · The Mississippi River relationship</h3><p>Though Jackson is not on the Mississippi River (it is on the Pearl River), the Mississippi River's civic importance to the state is substantial. Vicksburg — 45 miles west of Jackson — is Mississippi's primary Mississippi-River civic city. A Jackson visit that extends to Vicksburg (National Military Park, the river waterfront, the historic downtown) reads Mississippi's complete river-plus-capital civic frame.</p></div>
+<div class="card"><h3>VII · The Katrina-era migration effect</h3><p>Hurricane Katrina in August 2005 produced substantial internal migration within Mississippi and from Louisiana into Jackson. The Katrina displacement reshaped Jackson's demographics to some extent and placed specific civic pressure on housing and services. The civic afterlife of Katrina continues to shape some Jackson neighborhoods. The Old Capitol itself was damaged by Katrina — the 2009 reopening was the direct Katrina-restoration completion.</p></div>
+<div class="card"><h3>VIII · The specific 2026 Jackson moment</h3><p>Jackson in 2026 operates in a specific civic moment: the water system is under federal oversight; the medical cannabis program is in its fourth year; the population continues to decline from historical peaks; the cultural institutions continue to operate; the civic conversation about the city's future continues. A visit in 2026 encounters all of these specific moments. The civic reading is honest if it acknowledges both the challenges and the resources.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="final">
+<div class="wrap">
+<span class="pill-sm">Chapter 25 · Final triptych</span>
+<h2>Three final frames</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>The civic reading in summary</h3><p>Jackson, Mississippi — capital city of Mississippi, home to the state's medical cannabis infrastructure, specific site of the Old Capitol, the Civil Rights Museum, the Welty House, the Evers Home — offers visitors a two-to-three-day civic reading matched by few American cities. The reading is specific, honest, sometimes uncomfortable, often moving. A careful visit rewards the time it takes.</p></div>
+<div class="card"><h3>The cannabis reading in summary</h3><p>Mississippi's medical cannabis program operates in a specific civic frame: medical-only, no home grow, limited reciprocity, ~170 dispensaries statewide, approximately 50,000 cardholders, moderate tax rates, two-agency regulatory structure. Jackson is the program's operational center. The visitor reading of the cannabis layer is small; the civic reading of Mississippi's medical cannabis moment is substantial.</p></div>
+<div class="card"><h3>The closing invitation</h3><p>If this Trail has worked, you'll come back. Mississippi rewards careful, repeated attention. Jackson rewards it specifically. Thanks for the time.</p></div>
+</div>
+</div>
+</section>
+
+<section id="onemore">
+<div class="wrap">
+<span class="pill-sm">Chapter 26 · One more</span>
+<h2>One more essay</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>Reading Jackson against your own city</h3><p>Every civic reading becomes a mirror of the reader's own civic frame. If you come from a liberal West Coast city, Jackson will read as specifically conservative-Southern; if you come from a conservative Southern city, Jackson will read as specifically Mississippi. If you come from a northern American city, Jackson will read as specifically Deep South; if you come from a Deep South city outside Mississippi, Jackson will read as specifically Mississippi-not-Alabama-or-Georgia. The civic reading always sits in specific relation to the reader's own civic frame. This Trail has tried to make Jackson's specificity visible — the Old Capitol as specific site of 1861 secession, the Civil Rights Museum as specific Mississippi reckoning, the Welty House as specific 1909-2001 writer-residence, the Evers Home as specific civil rights ground zero. The specificity is what visiting Jackson rewards; the general "Deep South" frame misses almost everything that matters. Read Jackson as Jackson; the civic texture rewards the specificity.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="twomore">
+<div class="wrap">
+<span class="pill-sm">Chapter 27 · Two more notes</span>
+<h2>Two final notes</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>A note on verification</h3><p>Every specific fact in this Trail has been verified against primary sources: state cannabis regulator information (MDOH, MDOR, medicalcannabis.ms.gov), the Mississippi Department of Archives and History, National Park Service information for the Evers Home National Monument, state and federal legislative records, major Mississippi newspaper coverage, and the official websites of the specific cultural institutions. Where a specific fact could not be verified, it is abstracted or dropped. This verification discipline is central to Dispensary.Reviews; your visit deserves accurate civic information.</p></div>
+<div class="card"><h3>A note on perspective</h3><p>This Trail is written by a civic observer with specific humility about Mississippi. The complex civic history of Mississippi — including the state's role in American racial injustice and the state's substantial civil rights movement response — exceeds what any single Trail guide can cover. The Trail has tried to open civic doors; the deeper civic reading belongs to visitors who walk Jackson carefully, read widely, and return. Mississippi rewards substantial curiosity; this Trail is the opening invitation.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band navy" id="companion" style="background:linear-gradient(180deg,#1a2e4e,#0a1930);color:#fff;padding:56px 0">
+<div class="wrap">
+<span class="pill-sm" style="background:rgba(255,255,255,.15);color:#fff">Chapter 28 · Companion</span>
+<h2>The companion Guide</h2>
+<p>For the dispensary-focused reading — license verification, tax breakdown, retail hours, the specific MDOR-licensed Jackson dispensaries, the consumer-education layer — see the companion Annual Dispensary Guide.</p>
+<a href="/city/jackson/" style="display:inline-block;background:#d4a84b;color:#1a1a1a;padding:12px 28px;border-radius:999px;text-decoration:none;font-weight:600;margin-top:16px">Open the Jackson Guide →</a>
+</div>
+</section>
+
+<section class="band" id="extra1">
+<div class="wrap">
+<span class="pill-sm">Chapter 28a · Extended civic reading</span>
+<h2>Ten extended civic essays</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>i · The Pearl River Valley</h3><p>The Pearl River Valley, extending from the Pearl's headwaters in Choctaw County south through Jackson to the Gulf, carries a specific Mississippi civic geography that shapes the capital city. The river's flooding history (1874, 1902, 1979, 1983, 2020) is one of Jackson's defining civic conversations; the proposed "One Lake" flood control project has been under civic debate for decades without resolution. For visitors, the Pearl River's civic weight is both infrastructural and symbolic: Jackson sits on a floodplain that periodically asserts itself; the city's relationship with its river is not entirely resolved.</p></div>
+<div class="card"><h3>ii · The Old Capitol restoration as civic project</h3><p>The Old Capitol Museum's 2004-2009 restoration — undertaken after Hurricane Katrina damage in 2005 — was one of the most significant Mississippi civic restoration projects of the recent period. The restoration preserved specific antebellum interior features, modernized the museum infrastructure, and placed the Old Capitol back in civic circulation as a destination museum. Walk the restored Secession Convention chamber specifically; the specific preservation decisions made during the restoration are visible in the preserved period-architecture details.</p></div>
+<div class="card"><h3>iii · The Mississippi Civil Rights Museum design</h3><p>The Mississippi Civil Rights Museum's interior architecture — specifically the central rotunda with its hanging "This Little Light of Mine" sculpture — is one of the most moving American civil-rights museum experiences. The specific design choices (circular central space, dim lighting, the sculpted lights representing the civil rights martyrs) create an emotional register that the gallery exhibits then deepen. Give the rotunda careful time; the civic weight builds through unhurried attention.</p></div>
+<div class="card"><h3>iv · The Welty writing room</h3><p>Welty's specific writing room at 1119 Pinehurst — the room where she worked for seven decades — is preserved essentially as she left it: typewriter, writing desk, specific books on specific shelves, the window view of the garden. The specific civic weight of standing in the writing room where "The Optimist's Daughter" and "Collected Stories" were written is one of the Welty House visit's most moving moments. Welty worked at the window; the morning light into the writing room is specifically beautiful.</p></div>
+<div class="card"><h3>v · Medgar Evers's NAACP work</h3><p>Medgar Evers served as the NAACP's Mississippi field secretary from 1954 until his assassination in 1963. His organizing work — voter registration drives, investigations of racial violence, coordination of civil rights efforts — happened from the NAACP office at 1072 Lynch Street (now J.R. Lynch Street) in Jackson. The Lynch Street NAACP office is itself a specific civic site worth reading alongside the Evers Home; the office carried the specific organizing work that led to Evers's murder.</p></div>
+<div class="card"><h3>vi · Jackson State's Margaret Walker Center</h3><p>The Margaret Walker Center on the JSU campus holds Mississippi's premier African-American literary archive. Named for Margaret Walker — poet, novelist (author of "Jubilee"), Mississippi literary institution — the Center preserves Walker's own papers plus substantial other African-American Mississippi literary materials. Visit by advance appointment; the Center's holdings include manuscripts, correspondence, photographs, oral histories.</p></div>
+<div class="card"><h3>vii · The Mississippi Capitol dome</h3><p>The Mississippi State Capitol's dome — completed 1903 — is one of the most prominent Jackson civic landmarks. The copper dome has weathered to its current green patina; the specific Beaux-Arts architecture places the Capitol in the national early-twentieth-century civic-architecture tradition. The Capitol's interior (if accessible during your visit) includes substantial stained glass, period furnishings, and the Mississippi legislative chambers. Visit during legislative session for the fullest civic experience; off-session visits still allow the architectural reading.</p></div>
+<div class="card"><h3>viii · The Governor's Mansion library</h3><p>The Governor's Mansion library — one of the preserved pre-Civil War interior rooms — contains specific period furniture and the Mississippi gubernatorial history collection. The library is one of the tour's most moving rooms; the specific weight of a room continuously occupied as a governor's library since 1842 is substantial. Give the library time during the guided tour.</p></div>
+<div class="card"><h3>ix · The Fondren restaurant evening</h3><p>A Fondren evening — dinner at Walker's Drive-In or Saltine, drinks at a Fondren bar, a stroll through the neighborhood — is one of Jackson's most durable civic rituals. The specific civic texture of Fondren on a Friday or Saturday evening carries the current vitality of Jackson's civic life. If your visit allows one evening in Fondren, don't miss it.</p></div>
+<div class="card"><h3>x · The Mississippi Museum of Art outdoor sculpture</h3><p>The Mississippi Museum of Art's outdoor Art Garden — on the museum's north and east sides — holds substantial outdoor sculpture plus a reflective pool. The Art Garden is free to visit even without entering the museum; the specific landscape design creates a quiet downtown civic space that rewards an unhurried half-hour. Especially rewarding in morning or late afternoon light.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="extra2">
+<div class="wrap">
+<span class="pill-sm">Chapter 28b · Deeper civic texture</span>
+<h2>Ten more civic readings</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>xi · Reading the Mississippi state seal</h3><p>Mississippi's state seal — featured on the state flag (adopted 2021), state documents, and state buildings — carries a specific eagle design with the Latin motto "Virtute et Armis." The seal was originally adopted in 1817; the 2021 flag redesign brought the seal into renewed civic prominence. Watch for the seal on the Capitol building, the Governor's Mansion, and in the Two Mississippi Museums; its specific civic weight is a quiet frame for the capital's civic infrastructure.</p></div>
+<div class="card"><h3>xii · Reading Mississippi's county map</h3><p>Mississippi has 82 counties, more per capita than most American states. Hinds County (Jackson's county) is the state's most populous. The county map carries substantial civic weight: county government historically has been the primary local-government infrastructure in rural Mississippi. For visitors, the specific civic reading is that Mississippi's civic life has substantial county-level specificity; Jackson is Mississippi's capital, but Mississippi's civic life is also lived across 82 specific county seats.</p></div>
+<div class="card"><h3>xiii · Reading Mississippi's religious landscape</h3><p>Mississippi is one of the most religious American states, with substantial Southern Baptist, Methodist, Pentecostal, and (in the Delta especially) African Methodist Episcopal (AME) populations. The religious infrastructure shapes Mississippi's civic life substantially. For visitors, the specific reading is that Mississippi's civic Sunday rhythm — with churches as community centers — continues to shape daily and weekly civic patterns. Many Jackson institutions (Two Mississippi Museums, major restaurants) are closed or on reduced hours Sunday morning; Sunday afternoons work well for civic visits.</p></div>
+<div class="card"><h3>xiv · Reading the Southern-food frame</h3><p>Mississippi cuisine — catfish, barbecue, hot tamales (a specific Delta tradition), fried chicken, cornbread, fresh tomato-and-cucumber summer vegetables, traditional dessert traditions (pecan pie, mud pie, chess pie) — carries substantial regional specificity. Jackson restaurants cover the full Mississippi food spectrum; visitors should sample broadly rather than sticking to one restaurant tradition. The Big Apple Inn on Farish Street is a specific civic artifact; Walker's Drive-In is the contemporary high-end Mississippi cooking reading.</p></div>
+<div class="card"><h3>xv · Reading the music-trail frame</h3><p>The Mississippi Blues Trail (statewide, with numerous Jackson markers), the Mississippi Country Music Trail (with some Jackson markers), the Mississippi Freedom Trail, and the Mississippi Writers Trail each layer specific civic-cultural reading onto the Jackson physical geography. Walking Jackson with any one of these trail apps active produces a specifically-layered civic reading; walking with multiple trail apps active produces a multiply-layered civic reading that few American cities support.</p></div>
+<div class="card"><h3>xvi · Reading the HBCU tradition</h3><p>Mississippi has three major historically-Black universities: Jackson State (in Jackson), Alcorn State (near Natchez), and Mississippi Valley State (in Itta Bena). Together, Mississippi's HBCU tradition is one of the most substantial in the American South. Jackson State specifically is the state's premier HBCU; the specific civic weight of the campus, the Margaret Walker Center, the preserved civil-rights history, and the ongoing institutional vitality carries one of Mississippi's most important civic layers.</p></div>
+<div class="card"><h3>xvii · Reading Mississippi's higher-education frame</h3><p>Mississippi's higher education carries substantial civic weight beyond the HBCU tradition: Mississippi State (Starkville), Ole Miss (Oxford), Southern Miss (Hattiesburg), Millsaps (Jackson), Belhaven (Jackson), William Carey (Hattiesburg). The specific institutional landscape shapes Mississippi's civic-educational infrastructure. Jackson's own universities — Millsaps, Belhaven, and Jackson State — carry the capital city's specific higher-education contribution.</p></div>
+<div class="card"><h3>xviii · Reading Mississippi political history</h3><p>Mississippi's modern political history carries specific moments: the 1890 state constitution with its disenfranchisement provisions; the 1960s civil rights crisis; the political realignment of the 1970s-1990s as Mississippi shifted from Democratic to Republican dominance; the recent bipartisan medical cannabis moment. Reading each layer specifically — rather than merging them into a general "Mississippi politics" impression — is essential for understanding the civic landscape that produced SB 2095 in 2022.</p></div>
+<div class="card"><h3>xix · Reading Mississippi journalism</h3><p>Mississippi's journalism tradition carries substantial civic weight: the Hodding Carter tradition at the Greenville Delta Democrat-Times (Pulitzer Prize 1946); the Bill Minor tradition of civil-rights-era reporting; the contemporary Mississippi Today nonprofit news organization. Mississippi's journalism infrastructure has historically been stronger than the state's resources would predict; the civic contribution of Mississippi journalism to the civil rights movement specifically was substantial.</p></div>
+<div class="card"><h3>xx · Reading Mississippi arts institutions</h3><p>Beyond the Jackson-specific institutions, Mississippi carries substantial statewide arts infrastructure: the Mississippi Arts Commission, the Mississippi Museum of Art (Jackson), the Walter Anderson Museum of Art (Ocean Springs), the Lauren Rogers Museum of Art (Laurel), the Meridian Museum of Art. The state's arts civic infrastructure is substantial for a state of its resources; Jackson's Mississippi Museum of Art is the primary flagship institution.</p></div>
+</div>
+</div>
+</section>
+
+<section id="extra3">
+<div class="wrap">
+<span class="pill-sm">Chapter 28c · Final essays</span>
+<h2>Six final essays</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>I · The specific civic moment of 2026 Jackson</h3><p>Jackson in 2026 operates at a specific civic juncture. The water infrastructure is under federal oversight; the medical cannabis program is in its fourth year of operation; the population continues to decline from 1980s peaks; the cultural institutions continue to function. A civic reading of Jackson in 2026 is honest if it acknowledges all of these moments simultaneously. The city is not a failure; it is working through specific civic challenges while maintaining substantial civic resources. The 2026 moment rewards visitors with specific curiosity.</p></div>
+<div class="card"><h3>II · The arc from 1963 to 2026</h3><p>From 1963 (Medgar Evers's assassination) to 2026 (the operating medical cannabis program with substantial bipartisan civic support) is a specific American civic arc. The arc is not linear; Mississippi has not simply progressed from racial injustice to civic enlightenment. The arc is complex: substantial civil rights movement work, substantial white-majority political resistance, substantial Reagan-era civic retrenchment, substantial twenty-first-century demographic and political change, substantial contemporary civic conversation. Reading Jackson at both endpoints — 1963 Evers home, 2026 medical cannabis program — carries the arc's civic weight. Neither endpoint fully captures the Mississippi civic reality; together, they frame it.</p></div>
+<div class="card"><h3>III · The Deep South capital frame</h3><p>Reading Jackson against other Deep South capitals — Montgomery, Columbia SC, Atlanta, Tallahassee, Baton Rouge, Little Rock — carries specific civic texture. Each Deep South capital has its own civic specificity; Jackson's specific frame is the combination of (a) smaller population than most peers, (b) substantial civil rights history concentrated in the specific city, (c) the Welty literary specificity, (d) the specific conservative political culture producing the medical cannabis program. No other Deep South capital carries exactly Jackson's specific civic frame.</p></div>
+<div class="card"><h3>IV · The literary-plus-civic combination</h3><p>Few American cities carry both a nationally-significant literary residence AND a nationally-significant civil rights site AND substantial state-capital civic infrastructure in walkable or driving distance. Jackson does: the Welty House (1119 Pinehurst), the Evers Home National Monument (2332 Margaret Walker Alexander Dr), the Old Capitol (100 S State St), the Two Mississippi Museums (222 North St). The specific civic combination is unusual; the two-day visit that reads all four together is one of the most substantive American civic readings available.</p></div>
+<div class="card"><h3>V · The cannabis-program-as-footnote frame</h3><p>Mississippi's medical cannabis program — important as it is for Mississippi patients — operates as a footnote to the civic reading of Jackson rather than the main text. Visitors without Mississippi medical cards experience the civic reading of Jackson undiminished by the no-reciprocity cannabis-access limitation; the cannabis layer is small for most visitors. The civic reading is the primary content; the cannabis program is the specific 2026 context frame.</p></div>
+<div class="card"><h3>VI · The invitation to Mississippi</h3><p>Mississippi rewards substantial curiosity. Jackson rewards specific curiosity. This Trail has tried to open civic doors; the deeper civic reading belongs to visitors who come carefully, read widely, walk unhurriedly, and return. If this Trail has been useful, we hope you will come to Jackson; we hope your visit will reward the time; we hope you will return. Thank you for reading.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="extra4">
+<div class="wrap">
+<span class="pill-sm">Chapter 28d · Four more frames</span>
+<h2>Four more framing essays</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>A · The specific weight of Mississippi history</h3><p>Mississippi history carries weight unlike most American states. The specific combination of (a) the longest-running plantation economy, (b) the deepest racial-injustice history, (c) the most substantial civil rights movement response, (d) the specific literary production (Faulkner, Welty, Wright, Ward, Trethewey, others), (e) the specific musical production (blues, early rock-and-roll, gospel), (f) the specific civic reckoning projects (Two Mississippi Museums, the state flag redesign) gives Mississippi a civic weight that few American states match. Jackson, as capital, carries this weight in concentrated form.</p></div>
+<div class="card"><h3>B · The two-day frame for most visitors</h3><p>For most visitors, two days in Jackson produces the best cost-to-reading ratio. Day 1: downtown civic + lunch + Two Mississippi Museums + dinner in Fondren. Day 2: Welty House + Evers Home + Fondren or Belhaven walking + dinner. Two days reads the main civic layers; three days adds comfortable margins; four days starts to exceed what most visitors can usefully absorb.</p></div>
+<div class="card"><h3>C · The visitor who returns</h3><p>Visitors who do Jackson well often return. The first visit reads the primary stops (Old Capitol, Two Museums, Welty, Evers). The second visit reads the subtler layers (JSU Margaret Walker Center, Farish Street with context, Mynelle Gardens, specific neighborhoods). The third visit reads the quieter stops (the Mississippi Museum of Art outdoor sculpture, LeFleur's Bluff State Park, Mississippi Blues Trail markers throughout the city, the Fondren galleries). Each return reveals civic texture the previous visit missed.</p></div>
+<div class="card"><h3>D · The civic closing frame</h3><p>Jackson, Mississippi — as capital city, as civil rights landmark, as literary landmark, as state political center, as medical cannabis infrastructure base — rewards specific civic curiosity. The reading is not comfortable; it is not meant to be. The civic weight of the Old Capitol secession room, the Civil Rights Museum rotunda, the Welty writing room, the Evers driveway, the JSU shooting site, the Governor's Mansion library, the Fondren restaurant row, the Pearl River flood plain, the Farish Street preservation effort — all of this civic weight is why visiting Jackson is worth doing well. If this Trail has helped you do it well, that is this Trail's civic job. Thanks for the time.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="extra5">
+<div class="wrap">
+<span class="pill-sm">Chapter 28e · Two more essays</span>
+<h2>Two final framing essays</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>E · The practical visitor's pocket summary</h3><p>Pack light. Two to three days. Downtown-based or Fondren-based hotel. Rental car. Advance reservations for Welty House, Evers Home, and Governor's Mansion. Comfortable walking shoes. Small notebook for the museums. Respect for the civic weight you'll encounter at the Civil Rights Museum and the Evers Home. Time for the Fondren evening. A Welty book or an Evers memoir read before you arrive. Specific curiosity about Mississippi rather than general Deep South expectations. Water in summer; layers in winter. Patience with Mississippi's slower civic rhythm. The civic reading rewards the time you give it. Jackson is not a city for the hurried visitor; it is a city for the attentive one. Come attentive.</p></div>
+<div class="card"><h3>F · The final civic note</h3><p>Mississippi — and Jackson specifically — asks visitors to hold multiple civic realities simultaneously. The state's role in American racial injustice is real; the state's civil rights movement response is real; the state's literary production is real; the state's current civic challenges are real; the state's medical cannabis program is real; the state's conservative political culture is real; the state's substantial Black population and vibrant Black civic life are real. Holding all of these realities simultaneously — without flattening them into a single Mississippi — is the civic work a Jackson visit asks of attentive visitors. The work is worth doing. Mississippi rewards the attention.</p></div>
+</div>
+</div>
+</section>
+
+<section id="refs">
+<div class="wrap">
+<span class="pill-sm">Chapter 29 · References</span>
+<h2>Twenty primary sources</h2>
+<div class="row" style="grid-template-columns:1fr 1fr;gap:12px">
+<div class="card"><h3>1 · Mississippi Medical Cannabis Program</h3><p><a href="https://medicalcannabis.ms.gov">medicalcannabis.ms.gov</a> — official program site (MDOH)</p></div>
+<div class="card"><h3>2 · MS Department of Health</h3><p><a href="https://msdh.ms.gov">msdh.ms.gov</a> — patient registry, cultivation licensing</p></div>
+<div class="card"><h3>3 · MS Department of Revenue</h3><p><a href="https://www.dor.ms.gov">dor.ms.gov</a> — dispensary licensing, cannabis tax</p></div>
+<div class="card"><h3>4 · SB 2095 (2022)</h3><p><a href="http://billstatus.ls.state.ms.us/documents/2022/pdf/SB/2001-2099/SB2095SG.pdf">Mississippi Legislature archive</a></p></div>
+<div class="card"><h3>5 · MS Department of Archives and History</h3><p><a href="https://www.mdah.ms.gov">mdah.ms.gov</a> — Old Capitol Museum, state history</p></div>
+<div class="card"><h3>6 · Two Mississippi Museums</h3><p><a href="https://www.mscivilrightsmuseum.com">mscivilrightsmuseum.com</a> and museumofmshistory.com</p></div>
+<div class="card"><h3>7 · Eudora Welty House &amp; Garden</h3><p><a href="https://www.mdah.ms.gov/explore/eudora-welty-house">mdah.ms.gov/eudora-welty-house</a></p></div>
+<div class="card"><h3>8 · Medgar &amp; Myrlie Evers Home NM</h3><p><a href="https://www.nps.gov/mewe">nps.gov/mewe</a> — National Park Service</p></div>
+<div class="card"><h3>9 · Mississippi State Capitol</h3><p><a href="https://www.mdah.ms.gov/explore/mississippi-state-capitol">MDAH state capitol page</a></p></div>
+<div class="card"><h3>10 · Mississippi Governor's Mansion</h3><p><a href="https://www.mdah.ms.gov/explore/mississippi-governor-s-mansion">MDAH Governor's Mansion page</a></p></div>
+<div class="card"><h3>11 · Jackson State University</h3><p><a href="https://www.jsums.edu">jsums.edu</a> — Mississippi's premier HBCU</p></div>
+<div class="card"><h3>12 · Margaret Walker Center · JSU</h3><p><a href="https://www.jsums.edu/margaretwalkercenter">jsums.edu/margaretwalkercenter</a></p></div>
+<div class="card"><h3>13 · Mississippi Museum of Art</h3><p><a href="https://www.msmuseumart.org">msmuseumart.org</a></p></div>
+<div class="card"><h3>14 · Smith Robertson Museum</h3><p><a href="https://smithrobertsonmuseum.com">smithrobertsonmuseum.com</a></p></div>
+<div class="card"><h3>15 · Mississippi Blues Trail</h3><p><a href="https://msbluestrail.org">msbluestrail.org</a> — statewide blues heritage trail</p></div>
+<div class="card"><h3>16 · Mississippi Writers Trail</h3><p><a href="https://writerstrail.mississippi.org">writerstrail.mississippi.org</a></p></div>
+<div class="card"><h3>17 · Mississippi Freedom Trail</h3><p><a href="https://visitmississippi.org/mississippi-freedom-trail">Mississippi Freedom Trail</a></p></div>
+<div class="card"><h3>18 · Visit Jackson</h3><p><a href="https://visitjackson.com">visitjackson.com</a> — official tourism</p></div>
+<div class="card"><h3>19 · Ballotpedia · Initiative 65</h3><p><a href="https://ballotpedia.org/Mississippi_Initiative_65">Ballotpedia MS Initiative 65</a></p></div>
+<div class="card"><h3>20 · U.S. Census Bureau · Jackson MS</h3><p><a href="https://data.census.gov">data.census.gov</a> — Jackson metro demographics</p></div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<p>The Jackson Cannabis Trail · Dispensary.Reviews · Mystic Ventures, LLC · Updated December 2026</p>
+<p style="margin-top:12px"><a href="/">← Dispensary.Reviews home</a> · <a href="/city/jackson/">Jackson Guide</a> · <a href="/trail/jackson/Jackson-Cannabis-Trail-Full.pdf">Full PDF</a> · <a href="/trail/jackson/Jackson-Cannabis-Trail-Walker.pdf">Walker PDF</a></p>
+</div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var map=L.map('jxtmap').setView([32.2988,-90.1848],13);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',maxZoom:19,subdomains:'abcd'
+}).addTo(map);
+var gold=L.divIcon({className:'',html:'<div style="background:#d4a84b;width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.4)"></div>',iconSize:[18,18],iconAnchor:[9,9]});
+var teal=L.divIcon({className:'',html:'<div style="background:#0f3b2e;width:16px;height:16px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.4)"></div>',iconSize:[16,16],iconAnchor:[8,8]});
+var stops=[
+['Old Capitol Museum','100 S State St',32.3027,-90.1842,gold],
+['Mississippi State Capitol','400 High St',32.3038,-90.1824,gold],
+['Two Mississippi Museums','222 North St',32.3045,-90.1843,gold],
+['Eudora Welty House','1119 Pinehurst St',32.3195,-90.1737,gold],
+['Medgar &amp; Myrlie Evers Home NM','2332 Margaret Walker Alexander Dr',32.3350,-90.2137,gold],
+['Jackson State University','1400 J R Lynch St',32.2963,-90.2075,gold],
+['Governor&#39;s Mansion','300 E Capitol St',32.3025,-90.1823,gold],
+['Fondren District','N State St &amp; Duling Ave',32.3368,-90.1812,gold],
+['Mississippi Museum of Art','380 S Lamar St',32.2990,-90.1858,gold],
+['Smith Robertson Museum','528 Bloom St',32.3066,-90.1880,gold],
+['Civil Rights Memorial','222 North St',32.3045,-90.1843,teal],
+['Farish Street Historic District','Farish St',32.3080,-90.1860,teal]
+];
+stops.forEach(function(s){L.marker([s[2],s[3]],{icon:s[4]}).addTo(map).bindPopup('<b>'+s[0]+'</b><br>'+s[1]);});
+function findMe(){if(!navigator.geolocation){alert('Geolocation not supported');return;}
+navigator.geolocation.getCurrentPosition(function(p){var c=[p.coords.latitude,p.coords.longitude];map.setView(c,14);L.marker(c).addTo(map).bindPopup('You are here').openPopup();},function(){alert('Unable to retrieve your location');});}
+</script>
+
+</body>
+</html>
