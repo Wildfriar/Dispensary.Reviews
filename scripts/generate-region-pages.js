@@ -281,7 +281,13 @@ function render(outDir, D) {
   // region cards flip from "Coming Soon" to "Click to Read" automatically as new
   // guides/trails ship, with no hand-maintained list. A few card slugs differ
   // from the published slug.
-  const CITY_ALIAS = { 'ME:portland': 'portland-me', 'MO:saint-louis': 'st-louis' };
+  // Cities whose names repeat across states get a state-suffixed folder (site/city/<alias>/, site/trail/<alias>/).
+  const CITY_ALIAS = { 'ME:portland': 'portland-me', 'MO:saint-louis': 'st-louis',
+    'GA:augusta': 'augusta-ga', 'ME:augusta': 'augusta-me',
+    'IL:springfield': 'springfield-il', 'MA:springfield': 'springfield-ma', 'MO:springfield': 'springfield-mo',
+    'KS:kansas-city': 'kansas-city-ks', 'MO:kansas-city': 'kansas-city-mo',
+    'SC:charleston': 'charleston-sc', 'WV:charleston': 'charleston-wv',
+    'MA:salem': 'salem-ma', 'OR:salem': 'salem-or' };
   const readPublished = (dir) => {
     const set = new Set();
     try {
