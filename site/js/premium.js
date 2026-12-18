@@ -140,7 +140,7 @@
   ${l.r ? `<div class="pm-rate"><span class="pm-stars">${stars(l.r)}</span><b>${Number(l.r).toFixed(1)}</b><a href="#d-${l.id}" data-jump="reviews">${l.rc || 0} review${l.rc === 1 ? '' : 's'}</a></div>` : ''}
   <div class="pm-chips">${chips.map(c => `<span>${esc(c)}</span>`).join('')}</div>
  </div>
- <div class="pm-hero-m"><img src="${esc(heroSrc)}" alt="${esc(l.n)} ${heroP ? esc(heroP.c || 'storefront') : 'storefront'}" onerror="this.src='${stock(l, 1)}'"></div>
+ <div class="pm-hero-m"><img fetchpriority="high" loading="eager" src="${esc(heroSrc)}" alt="${esc(l.n)} ${heroP ? esc(heroP.c || 'storefront') : 'storefront'}" onerror="this.src='${stock(l, 1)}'"></div>
 </section>
 <div class="pm-bar"><div><b>${esc(addr)}</b>${lic ? `<span class="pm-fine">State license ${esc(lic.n)}</span>` : ''}${st ? `<span class="pm-open ${st.open ? 'on' : ''}">${esc(st.text)}</span>` : ''}</div><div class="pm-acts">${acts}<a class="btn-ot" href="${dir}" target="_blank" rel="noopener" style="text-decoration:none">Directions</a>${web ? `<a class="btn-ot" href="${esc(web)}" target="_blank" rel="noopener" style="text-decoration:none">Website</a>` : ''}<button class="btn-ot" id="pm-share">↗ Share</button></div></div>
 <nav class="pm-nav">${nav.map(([id, t]) => `<a href="#d-${l.id}" data-jump="${id}">${t}</a>`).join('')}</nav>

@@ -30,7 +30,7 @@ const { MongoClient } = require('mongodb');
     const t = bySlug[l.id];
     if (t === 'premium') { l.tier = 'premium'; l.sel = 1; l.prem = 1; premium++; }
     else if (t === 'select') { l.tier = 'select'; l.sel = 1; delete l.prem; select++; }
-    else { delete l.tier; l.sel = 0; delete l.prem; }
+    else { delete l.tier; delete l.sel; delete l.prem; } // sel is recomputed in the browser; omitting 0 saves ~80KB
   }
   console.log(`[tiers] applied: premium=${premium} select=${select}`);
 
