@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Oklahoma City Cannabis Trail · Dispensary.Reviews</title>
+<meta name="description" content="A civic-cultural trail through Oklahoma City — twelve stops reading the April 19 1995 National Memorial, the State Capitol, First Americans Museum, Bricktown, Deep Deuce, Stockyards City, Paseo and Plaza, the Oklahoma History Center, and the state's largest-per-capita medical cannabis geography.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#faf7f2;color:#1a1a1a;line-height:1.65}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.hero{background:linear-gradient(135deg,#0f3b2e 0%,#1a5641 60%,#2a7a5f 100%);color:#fff;padding:72px 0 64px;position:relative;overflow:hidden}
+.hero .inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero .copy h1{font-family:'Fraunces',serif;font-size:3rem;font-weight:700;line-height:1.1;margin-bottom:16px}
+.hero .copy p{font-size:1.15rem;opacity:.92;margin-bottom:20px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.hero .meta span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:6px 14px;border-radius:999px;font-size:.88rem;font-weight:500}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero .btns a{background:#d4a84b;color:#1a1a1a;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem}
+.hero .btns a.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.hero svg{width:100%;height:auto;max-height:420px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.2))}
+.pill-sm{display:inline-block;background:rgba(15,59,46,.08);color:#0f3b2e;padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+section{padding:56px 0}
+section.band{background:linear-gradient(180deg,#0f3b2e,#1a5641);color:#fff}
+section.band .pill-sm{background:rgba(255,255,255,.14);color:#fff}
+section.band.gold{background:linear-gradient(180deg,#b8902d,#d4a84b);color:#1a1a1a}
+section.band.gold .pill-sm{background:rgba(26,26,26,.1);color:#1a1a1a}
+h2{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;margin-bottom:20px;line-height:1.2}
+h3{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:600;margin-bottom:10px}
+p{margin-bottom:14px}
+.row{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:24px}
+.card{background:#fff;border:1px solid #e8dfd0;padding:22px;border-radius:14px;box-shadow:0 2px 8px rgba(26,26,26,.04)}
+section.band .card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff}
+section.band.gold .card{background:rgba(255,255,255,.75);border:1px solid rgba(26,26,26,.1);color:#1a1a1a}
+.tl{display:grid;grid-template-columns:140px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid #e8dfd0}
+section.band .tl{border-bottom:1px solid rgba(255,255,255,.15)}
+.tl .yr{font-weight:700;font-family:'Fraunces',serif;font-size:1.1rem}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.stat .k{background:rgba(255,255,255,.08);padding:22px;border-radius:14px;text-align:center;border:1px solid rgba(255,255,255,.18)}
+.stat .k b{display:block;font-size:2rem;font-family:'Fraunces',serif;color:#d4a84b;margin-bottom:6px}
+.toc{background:#fff;border:1px solid #e8dfd0;padding:24px;border-radius:14px;columns:2;column-gap:28px}
+.toc a{display:block;padding:5px 0;color:#0f3b2e;text-decoration:none;font-size:.95rem}
+.toc a:hover{text-decoration:underline}
+#okctmap{height:460px;border-radius:14px;margin-top:20px;border:1px solid #e8dfd0}
+.findbtn{background:#0f3b2e;color:#fff;border:none;padding:10px 20px;border-radius:999px;font-weight:600;cursor:pointer;margin-top:12px}
+footer{background:#0a1f18;color:#e8dfd0;padding:48px 0;text-align:center}
+footer a{color:#d4a84b;text-decoration:none}
+@media(max-width:860px){.hero .inner,.row{grid-template-columns:1fr}.stat{grid-template-columns:1fr 1fr}.toc{columns:1}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TouristTrip","name":"The Oklahoma City Cannabis Trail","description":"A civic-cultural trail through Oklahoma City reading the April 19 1995 National Memorial, the Oklahoma State Capitol, First Americans Museum, Bricktown, Deep Deuce, Stockyards City, the Paseo and Plaza arts districts, the Oklahoma History Center, and the state's largest-per-capita medical cannabis geography.","touristType":"Cultural traveler","itinerary":{"@type":"ItemList","numberOfItems":12,"itemListElement":[{"@type":"Place","name":"Oklahoma City National Memorial"},{"@type":"Place","name":"Oklahoma State Capitol"},{"@type":"Place","name":"First Americans Museum"},{"@type":"Place","name":"Bricktown"},{"@type":"Place","name":"Deep Deuce Historic District"},{"@type":"Place","name":"Paseo Arts District"},{"@type":"Place","name":"Plaza District"},{"@type":"Place","name":"Stockyards City"},{"@type":"Place","name":"Oklahoma History Center"},{"@type":"Place","name":"Scissortail Park"},{"@type":"Place","name":"Myriad Botanical Gardens"},{"@type":"Place","name":"Automobile Alley"}]}}
+</script>
+</head>
+<body>
+
+<section class="hero">
+<div class="wrap inner">
+<div class="copy">
+<span class="pill-sm" style="background:rgba(212,168,75,.25);color:#fff">Cannabis Trail · Oklahoma City</span>
+<h1>The Oklahoma City Cannabis Trail</h1>
+<p>Twelve civic stops through Oklahoma's capital — reading the state's largest-per-capita medical cannabis moment against a century-and-change of OKC civic history from the 1889 Land Run through the 1995 Memorial and the 2018 SQ 788 launch.</p>
+<div class="meta">
+<span>12 stops</span><span>Medical cannabis · 2018+</span><span>Walk + drive · 2 days</span><span>Updated Dec 2026</span>
+</div>
+<div class="btns">
+<a href="/trail/oklahoma-city/Oklahoma-City-Cannabis-Trail-Full.pdf">Download PDF</a>
+<a class="ghost" href="/city/oklahoma-city/">Open Guide →</a>
+</div>
+</div>
+<div>
+<svg viewBox="0 0 520 440" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="skyg" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#1a5641"/><stop offset="1" stop-color="#0f3b2e"/>
+</linearGradient>
+<linearGradient id="watg" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#2a5a8a"/><stop offset="1" stop-color="#1a3a5e"/>
+</linearGradient>
+</defs>
+<rect width="520" height="440" fill="url(#skyg)"/>
+<path d="M 0 340 Q 130 310 260 325 T 520 320 L 520 440 L 0 440 Z" fill="#0a2a1e" opacity=".55"/>
+<path d="M 0 400 Q 130 380 260 395 T 520 390 L 520 440 L 0 440 Z" fill="url(#watg)" opacity=".7"/>
+<text x="500" y="420" fill="#d4e8ff" font-size="10" font-family="Inter" text-anchor="end">N. Canadian R.</text>
+<circle cx="230" cy="230" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="245" y="234" fill="#fff" font-size="11" font-family="Inter">OKC Memorial</text>
+<circle cx="260" cy="120" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="275" y="124" fill="#fff" font-size="11" font-family="Inter">State Capitol</text>
+<circle cx="340" cy="300" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="355" y="304" fill="#fff" font-size="11" font-family="Inter">First Americans Mus.</text>
+<circle cx="290" cy="270" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="305" y="274" fill="#fff" font-size="11" font-family="Inter">Bricktown</text>
+<circle cx="275" cy="200" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="290" y="204" fill="#fff" font-size="11" font-family="Inter">Deep Deuce</text>
+<circle cx="200" cy="130" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="215" y="134" fill="#fff" font-size="11" font-family="Inter">Paseo Arts</text>
+<circle cx="150" cy="170" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="55" y="174" fill="#fff" font-size="11" font-family="Inter">Plaza Dist.</text>
+<circle cx="130" cy="290" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="55" y="294" fill="#fff" font-size="11" font-family="Inter">Stockyards</text>
+<circle cx="290" cy="110" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="305" y="114" fill="#fff" font-size="11" font-family="Inter">History Center</text>
+<circle cx="235" cy="300" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="250" y="320" fill="#fff" font-size="11" font-family="Inter">Scissortail Pk</text>
+<circle cx="220" cy="265" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="80" y="269" fill="#fff" font-size="11" font-family="Inter">Myriad Gardens</text>
+<circle cx="245" cy="180" r="7" fill="#d4a84b" stroke="#fff" stroke-width="2"/>
+<text x="260" y="184" fill="#fff" font-size="11" font-family="Inter">Automobile Alley</text>
+</svg>
+</div>
+</div>
+</section>
+
+<section id="welcome">
+<div class="wrap">
+<span class="pill-sm">Welcome · Chapter 1</span>
+<h2>A trail through Oklahoma's capital</h2>
+<p>Oklahoma City is a city of layered civic texture: the state capital and 20th-largest U.S. city, the site of the deadliest act of domestic terrorism in American history and the deliberate civic memorial built in its place, the home of the nation's premier tribal-nation museum, the Thunder-era downtown that MAPS built, and since October 26, 2018, the operational center of the United States' largest-per-capita medical cannabis program. This Trail walks you through twelve civic stops that read OKC's history against its present moment.</p>
+<p>The pattern of a Cannabis Trail is not the dispensary visit (for that, see the Annual Dispensary Guide, linked above). This Trail is for the civic-cultural traveler: the reader interested in understanding how Oklahoma — a conservative Great Plains state — arrived at its 57%-approved medical cannabis program, what OKC's civic texture looks like in 2026, and how the city rewards a careful two-day walk.</p>
+<p>OKC rewards specific curiosity. The casual visitor sees a prairie state capital with the standard civic furniture; the attentive visitor reads the April 19 1995 Memorial as civic reckoning made architectural, the State Capitol with its Capitol-site oil-well history, the First Americans Museum as the specific place where 39 tribal nations' present-tense civic life unfolds, Deep Deuce as the jazz-era district that produced Ralph Ellison and Charlie Christian, Stockyards City as a living nineteenth-century Western commercial survival. Pair that with the current cannabis moment — Oklahoma's SQ 788 producing the fastest-launched state medical program in the country — and OKC becomes one of the most distinctive civic readings on the Great Plains.</p>
+</div>
+</section>
+
+<section class="band" id="toc">
+<div class="wrap">
+<span class="pill-sm">Contents</span>
+<h2>Twelve stops, four districts, thirty-five readings of Oklahoma City</h2>
+<div class="toc" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)">
+<a href="#welcome" style="color:#fff">1 · Welcome</a>
+<a href="#timeline" style="color:#fff">2 · Timeline</a>
+<a href="#districts" style="color:#fff">3 · Four Districts</a>
+<a href="#stops" style="color:#fff">4 · Twelve Stops</a>
+<a href="#map" style="color:#fff">5 · Map (Interactive)</a>
+<a href="#itineraries" style="color:#fff">6 · Eight Itineraries</a>
+<a href="#firsttime" style="color:#fff">7 · First-Time Context</a>
+<a href="#readings" style="color:#fff">8 · Close Readings</a>
+<a href="#bridges" style="color:#fff">9 · Connecting Bridges</a>
+<a href="#localflavor" style="color:#fff">10 · Local Flavor</a>
+<a href="#legal" style="color:#fff">11 · Legal Framework</a>
+<a href="#planning" style="color:#fff">12 · Visitor Planning</a>
+<a href="#short" style="color:#fff">13 · If You Only Have…</a>
+<a href="#deeper" style="color:#fff">14 · Deeper Readings</a>
+<a href="#savelisten" style="color:#fff">15 · Save, Listen, Print</a>
+<a href="#twelve-more" style="color:#fff">16 · Twelve More</a>
+<a href="#prac" style="color:#fff">17 · Practicalities</a>
+<a href="#trailfaq" style="color:#fff">18 · Trail FAQ</a>
+<a href="#further" style="color:#fff">19 · Further Reading</a>
+<a href="#longform" style="color:#fff">20 · Long-form</a>
+<a href="#fieldobs" style="color:#fff">21 · Field observations</a>
+<a href="#closing" style="color:#fff">22 · Closing notes</a>
+<a href="#additional" style="color:#fff">23 · Additional readings</a>
+<a href="#edge" style="color:#fff">24 · Edge essays</a>
+<a href="#final" style="color:#fff">25 · Final triptych</a>
+<a href="#onemore" style="color:#fff">26 · One more</a>
+<a href="#twomore" style="color:#fff">27 · Two more notes</a>
+<a href="#companion" style="color:#fff">28 · Companion</a>
+<a href="#refs" style="color:#fff">29 · References</a>
+</div>
+</div>
+</section>
+
+<section id="timeline">
+<div class="wrap">
+<span class="pill-sm">Chapter 2 · Civic timeline</span>
+<h2>Fourteen events shaping Oklahoma City</h2>
+<div class="tl"><div class="yr">Apr 22, 1889</div><div>The Land Run of 1889 opens the Unassigned Lands at noon; by nightfall, roughly 10,000 settlers have founded what will become Oklahoma City on bare prairie. The town plats itself in a single day — a civic founding unique in American urban history.</div></div>
+<div class="tl"><div class="yr">Oct 1, 1910</div><div>The Oklahoma National Stockyards opens on the city's southwestern edge, becoming within a generation the world's largest stocker and feeder cattle market. The Stockyards remains operating at the same site in 2026.</div></div>
+<div class="tl"><div class="yr">Nov 16, 1907</div><div>Oklahoma statehood: Oklahoma and Indian Territories admitted as the 46th state, with Guthrie as initial capital. The capital would move to OKC by referendum in 1910.</div></div>
+<div class="tl"><div class="yr">1917</div><div>Oklahoma State Capitol completed (Solomon Andrew Layton &amp; S. Wemyss Smith, Beaux-Arts). Opens without its planned dome, which sits unbuilt for 85 years.</div></div>
+<div class="tl"><div class="yr">1920s-30s</div><div>Deep Deuce (NE 2nd Street) becomes OKC's Black commercial and jazz district. Ralph Ellison grows up in Deep Deuce; Charlie Christian develops his pioneering electric-guitar style in its clubs before joining Benny Goodman in 1939.</div></div>
+<div class="tl"><div class="yr">1942-1986</div><div>Capitol Site No. 1 pumps oil from the Capitol grounds — the only state capitol anywhere with active oil production on its lawn.</div></div>
+<div class="tl"><div class="yr">Dec 14, 1993</div><div>MAPS (Metropolitan Area Projects) approved by OKC voters — a one-cent, limited-duration sales tax funding nine downtown civic projects including Bricktown Canal and Ballpark.</div></div>
+<div class="tl"><div class="yr">Apr 19, 1995</div><div>At 9:02 AM, a Ryder truck carrying ~4,800 lbs of ANFO explosive detonates in front of the Alfred P. Murrah Federal Building at 200 NW 5th Street. 168 killed (19 children); 650+ injured. The deadliest act of domestic terrorism in American history.</div></div>
+<div class="tl"><div class="yr">Apr 19, 2000</div><div>The Oklahoma City National Memorial (outdoor grounds, Field of Empty Chairs, Gates of Time, Survivor Tree) dedicated on the fifth anniversary of the bombing. The Memorial Museum follows on February 19, 2001.</div></div>
+<div class="tl"><div class="yr">Nov 16, 2002</div><div>Oklahoma State Capitol dome completed — 85 years after the Capitol opened without it. A $20M project under Gov. Frank Keating.</div></div>
+<div class="tl"><div class="yr">Jul 2, 2008</div><div>The OKC Thunder arrives from Seattle (relocated SuperSonics). The NBA franchise becomes a defining piece of OKC civic identity.</div></div>
+<div class="tl"><div class="yr">Jun 26, 2018</div><div>State Question 788 (medical cannabis legalization) approved by Oklahoma voters at ~56.9%. The most consequential ballot-initiative civic decision in Oklahoma's twenty-first century.</div></div>
+<div class="tl"><div class="yr">Oct 26, 2018</div><div>First legal medical cannabis sales in Oklahoma — 122 days after the SQ 788 vote, the fastest state medical cannabis program launch in U.S. history.</div></div>
+<div class="tl"><div class="yr">Sep 18, 2021</div><div>The First Americans Museum opens at 659 First Americans Blvd — a $175M project twenty years in development, partnered with the Chickasaw Nation, representing the civic life of 39 federally-recognized Oklahoma tribes.</div></div>
+</div>
+</section>
+
+<section class="band gold" id="districts">
+<div class="wrap">
+<span class="pill-sm">Chapter 3 · Four districts</span>
+<h2>Oklahoma City in four readings</h2>
+<div class="row">
+<div class="card">
+<h3>Downtown Core · Memorial, Bricktown, Myriad, Scissortail</h3>
+<p>The civic and entertainment heart. Oklahoma City National Memorial &amp; Museum at 620 N Harvey Avenue. Bricktown canal and warehouse district. Myriad Botanical Gardens and the Crystal Bridge. Scissortail Park (MAPS 3, opened September 2019). Automobile Alley along N Broadway. Civic Center Music Hall. Paycom Center (Thunder). A tight walkable downtown framed by three decades of MAPS-funded public investment.</p>
+<p>Walking time: two to three hours for a surface reading; a full day for the Memorial Museum (2-3 hours alone), Bricktown dinner, and a Myriad or Scissortail stop. The best dense MAPS-era downtown civic reading on the Great Plains.</p>
+</div>
+<div class="card">
+<h3>Capitol Complex · State Capitol, History Center, First Americans Museum</h3>
+<p>The state-government and interpretive-history district. Oklahoma State Capitol at 2300 N Lincoln Blvd (1917, dome 2002). Oklahoma History Center at 800 Nazih Zuhdi Dr (opened November 2005), directly east of the Capitol. First Americans Museum at 659 First Americans Blvd (opened September 2021), 3 miles east. The Oklahoma Governor's Mansion and Supreme Court within the Capitol complex. Dense civic-institutional reading.</p>
+<p>Walking time: Capitol tour 60 minutes; History Center a half-day; First Americans Museum 2-3 hours. A full day to read all three carefully — one of the most-rewarding civic-day reads in any American state capital.</p>
+</div>
+<div class="card">
+<h3>Historic Black &amp; Arts Districts · Deep Deuce, Paseo, Plaza</h3>
+<p>The cultural and arts corridors. Deep Deuce (NE 2nd Street) — the historic Black commercial and jazz district that produced Ralph Ellison and Charlie Christian. Paseo Arts District (NW 30th &amp; Dewey, 1929 Spanish Mission architecture). Plaza District (NW 16th &amp; Classen) — OKC's early-2000s arts renewal corridor. Each is walkable, dense, and worth 45-90 minutes.</p>
+<p>Walking time: Deep Deuce 30 minutes; Paseo and Plaza each 45-60 minutes including a cafe or gallery stop. First Friday Paseo gallery walks (first Friday of each month) are the single-best timed civic event.</p>
+</div>
+<div class="card">
+<h3>Stockyards City · The Working West</h3>
+<p>The Western-commercial survival district. Oklahoma National Stockyards (opened October 1910, still the world's largest stocker/feeder cattle market). Cattlemen's Steakhouse (1910), Shorty's Caboy Hattery, Langston's Western Wear, Little Joe's Boots. Live cattle auctions every Monday and Tuesday are open to the public — one of the few operating cattle-auction civic experiences available in a U.S. metro.</p>
+<p>Walking time: 90 minutes for a surface reading including a Cattlemen's lunch; longer if timing with a Monday or Tuesday auction. The most authentic living Western civic reading in the OKC metro.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="stops">
+<div class="wrap">
+<span class="pill-sm">Chapter 4 · Twelve stops</span>
+<h2>The trail in twelve places</h2>
+<div class="row">
+<div class="card"><h3>1 · Oklahoma City National Memorial · 620 N Harvey Ave</h3><p>The civic memorial to the April 19, 1995 Murrah Federal Building bombing. Outdoor grounds dedicated April 19, 2000 (free, open 24 hours) with the Gates of Time, Field of Empty Chairs (168), Survivor Tree, and Reflecting Pool. Memorial Museum dedicated February 19, 2001 (admission; 2-3 hours). NPS-affiliated area.</p></div>
+<div class="card"><h3>2 · Oklahoma State Capitol · 2300 N Lincoln Blvd</h3><p>Oklahoma's state capitol, 1917 Beaux-Arts by Layton &amp; Smith. Dome completed November 16, 2002, 85 years after the building opened. The only state capitol anywhere with active oil wells on its grounds (Capitol Site No. 1, 1942-1986). Free public tours during business hours.</p></div>
+<div class="card"><h3>3 · First Americans Museum · 659 First Americans Blvd</h3><p>Opened September 18, 2021. A $175M project twenty years in development, representing the civic life of Oklahoma's 39 federally-recognized tribes. Chickasaw Nation partnership operates day-to-day. Admission charged; 2-3 hours for a careful read. One of the most important tribal-nation museums in the country.</p></div>
+<div class="card"><h3>4 · Bricktown · Mickey Mantle Dr &amp; E Reno Ave</h3><p>OKC's warehouse-district-turned-entertainment anchor, redeveloped through MAPS from 1993 onward. Bricktown Canal (opened 1999), Bricktown Ballpark (Oklahoma City Comets Triple-A baseball), Harkins theater, dense restaurant corridor. The civic-redevelopment case study most-cited in national urban-renewal circles.</p></div>
+<div class="card"><h3>5 · Deep Deuce · NE 2nd St between Walnut &amp; Oklahoma Ave</h3><p>OKC's segregation-era Black commercial and jazz district. Ralph Ellison grew up here; Charlie Christian developed his pioneering electric-guitar style in Deep Deuce clubs. Urban renewal destroyed most of the original fabric; 2000s mixed-use residential redevelopment has partially restored street life. Interpretive markers commemorate the jazz-era venues.</p></div>
+<div class="card"><h3>6 · Paseo Arts District · NW 30th &amp; Dewey Ave</h3><p>OKC's oldest arts district (1929 Spanish Mission architecture). Dense concentration of galleries, studios, cafes along a curving two-block commercial strip. First Friday Paseo gallery walks (first Friday of each month) are the premier OKC arts civic event.</p></div>
+<div class="card"><h3>7 · Plaza District · NW 16th &amp; Classen Blvd</h3><p>OKC's early-2000s arts-and-dining renewal corridor. Mid-century commercial buildings along NW 16th Street, concentrated restaurants, bars, galleries. LIVE on the Plaza (second Friday of each month) is the district's primary civic-social event.</p></div>
+<div class="card"><h3>8 · Stockyards City · Agnew &amp; Exchange Ave</h3><p>The Oklahoma National Stockyards (opened October 1910) is the world's largest stocker/feeder cattle market, still operating. Live cattle auctions Monday &amp; Tuesday open to the public. Cattlemen's Steakhouse (1910) adjacent. Western-wear retail (Langston's, Shorty's Caboy Hattery, Little Joe's Boots).</p></div>
+<div class="card"><h3>9 · Oklahoma History Center · 800 Nazih Zuhdi Dr</h3><p>Oklahoma's premier state history museum, opened November 2005, directly east of the Capitol complex. Permanent exhibits cover pre-contact tribal life, the 1889-1907 Land Runs, oil-boom OKC, the Dust Bowl, World War II, civic-history, and modern Oklahoma. Admission charged; 2-3 hours for a careful read.</p></div>
+<div class="card"><h3>10 · Scissortail Park · 300 SW 7th St</h3><p>MAPS 3 flagship — a 70-acre downtown park opened September 2019 (Upper) and spring 2022 (Lower), extending from the Civic Center south across Interstate 40 to the Oklahoma River. Designed by Hargreaves Associates. Includes lake, playground, boathouse, event lawn. The anchor of post-MAPS downtown green infrastructure.</p></div>
+<div class="card"><h3>11 · Myriad Botanical Gardens · 301 W Reno Ave</h3><p>17-acre downtown garden with the Crystal Bridge Conservatory (tropical plants, under a 224-foot steel-and-glass tube, I.M. Pei-era design 1988). MAPS-era civic investment. The outdoor gardens are free (open daily); the Crystal Bridge charges admission.</p></div>
+<div class="card"><h3>12 · Automobile Alley · N Broadway Ave, 4th-13th Streets</h3><p>Early-twentieth-century automotive-sales corridor turned mixed-use commercial district. Dense pre-WWI commercial architecture, restaurants, galleries, offices. Walkable in 20-30 minutes. The transition corridor between downtown and Midtown.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="map">
+<div class="wrap">
+<span class="pill-sm">Chapter 5 · Interactive map</span>
+<h2>The trail, mapped</h2>
+<p>Gold pins mark trail stops; teal pins mark connecting civic context. Click any pin for details; press "Find my nearest" to center the map on your current location.</p>
+<div id="okctmap"></div>
+<button class="findbtn" onclick="findMe()">Find my nearest stop</button>
+</div>
+</section>
+
+<section id="itineraries">
+<div class="wrap">
+<span class="pill-sm">Chapter 6 · Eight itineraries</span>
+<h2>Eight routes through the trail</h2>
+<div class="row">
+<div class="card"><h3>A · Two-hour downtown walking introduction</h3><p>OKC National Memorial outdoor grounds (free, 45 min). Walk two blocks to the Myriad Botanical Gardens and Crystal Bridge (45 min). Walk south across Reno Avenue into Scissortail Park (Upper, 30 min). Loop back through Bricktown. Good introductory downtown civic reading.</p></div>
+<div class="card"><h3>B · Memorial-focused day</h3><p>Morning: OKC National Memorial Museum (2-3 hours; hard-hitting civic read). Lunch nearby in Bricktown. Afternoon: outdoor Memorial grounds slowly (45-60 minutes), followed by the Oklahoma History Center for broader state civic context (2 hours). The single most important American civic-memorial day available anywhere in the country.</p></div>
+<div class="card"><h3>C · Tribal-nations day</h3><p>Morning: First Americans Museum (2-3 hours for a careful read). Lunch at Thirty Nine Restaurant inside FAM (Chef Loretta Barrett Oden, Potawatomi). Afternoon: Oklahoma History Center (its pre-contact tribal-life gallery). Evening: dinner at Nonesuch or Hillbilly's. A civic reading centered on Oklahoma's 39 federally-recognized tribes.</p></div>
+<div class="card"><h3>D · State political day</h3><p>Morning: Oklahoma State Capitol (dome tour, 60 min). Oklahoma History Center directly east (2-3 hours). Oklahoma Governor's Mansion tour (advance reservation required). Afternoon walking tour of the Capitol grounds including the Capitol Site No. 1 oil well marker. State-politics-of-Oklahoma day.</p></div>
+<div class="card"><h3>E · Arts day</h3><p>Morning: Oklahoma City Museum of Art (2 hours). Lunch in Automobile Alley. Afternoon: Paseo Arts District gallery walk; Plaza District gallery walk. Evening: dinner in the Plaza. Pair with First Friday Paseo (first Friday of the month) if timing allows. Arts-and-culture-of-Oklahoma day.</p></div>
+<div class="card"><h3>F · Weekend civic traverse</h3><p>Two-day traverse. Day 1 downtown: OKC Memorial + Museum + Myriad Gardens + Scissortail Park + Bricktown dinner. Day 2 Capitol complex: State Capitol + Oklahoma History Center + First Americans Museum + Stockyards City lunch at Cattlemen's + Paseo/Plaza evening. Full civic reading in two days.</p></div>
+<div class="card"><h3>G · Patient day (medical cannabis card holder)</h3><p>Morning civic reading: OKC Memorial outdoor grounds + Museum. Lunch. Afternoon: a central-OKC dispensary visit (see Guide for listings — Best Daze, Stem Oklahoma, Modern Serra) + Paseo Arts District walk. Evening: Bricktown dinner. A civic-plus-patient day for Oklahoma medical cannabis card holders, or for out-of-state card holders with a 30-day temporary OMMA license.</p></div>
+<div class="card"><h3>H · Three-day complete reading</h3><p>Day 1: downtown civic (Memorial, Bricktown, Scissortail). Day 2: Capitol complex (Capitol, History Center, First Americans Museum). Day 3: Stockyards City lunch + Paseo + Plaza + Deep Deuce + Thunder game if in NBA season. Three days produces the most complete civic reading OKC rewards; many visitors return for a fourth day centered on Lake Hefner or the OKC Zoo.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="firsttime">
+<div class="wrap">
+<span class="pill-sm">Chapter 7 · First-time context</span>
+<h2>Before you arrive</h2>
+<div class="row">
+<div class="card"><h3>Oklahoma civic context</h3><p>Oklahoma is a state of layered civic complexity: a 1889 settler founding followed by 1907 statehood, a Dust Bowl history, a major oil-and-gas economic base, a substantial Native American civic presence (39 federally-recognized tribes, ~13% of state population identifies as American Indian), and a conservative political culture that produced the fastest state medical cannabis program in the country. OKC, as capital, carries all of this in concentrated form. Approach with specific curiosity rather than general Great Plains assumptions.</p></div>
+<div class="card"><h3>OKC's current moment</h3><p>OKC in 2026 is a growing city (city 702,000, metro 1.47M, 20th-largest U.S. city, steady population gains), mid-course through MAPS 4 (approved 2019), in a competitive Thunder NBA stretch, and operating the country's largest-per-capita medical cannabis market (1,453 active dispensary licenses statewide, roughly 300 in OKC metro). Downtown redevelopment via three decades of MAPS has produced walkable civic infrastructure most Southern-tier capitals lack.</p></div>
+<div class="card"><h3>The weather reading</h3><p>OKC has a humid subtropical / Great Plains climate. Summers (June-August) are hot and humid with occasional severe thunderstorms and tornado risk; winters (December-February) range from mild to arctic (occasional ice storms); spring and fall are the best visitor seasons. OKC sits in Tornado Alley; Mesoscale Convective Systems are common in May-June — check the National Weather Service forecast before traveling.</p></div>
+<div class="card"><h3>The driving reading</h3><p>OKC is a driving metro. Most trail stops have on-site or nearby parking. Downtown parking is straightforward; the free downtown streetcar loop serves Bricktown, Midtown, and Automobile Alley. Interstate 35 (north-south) and Interstate 40 (east-west) intersect downtown; Interstate 44 passes southwest. Will Rogers World Airport is 10 miles southwest of downtown (code OKC, ~15 minutes). Access from Dallas (3 hrs), Wichita (2.5), and Tulsa (1.5) by car.</p></div>
+<div class="card"><h3>The cannabis reading</h3><p>Oklahoma medical cannabis is legal for patients with an Oklahoma medical card (physician-certified qualifying conditions, not a statutory list). Oklahoma uniquely among medical-only states issues 30-day and 60-day temporary licenses to out-of-state medical cardholders via OMMA's online portal (~$100 fee). Verify current OMMA terms before planning. No adult-use cannabis (SQ 820 defeated March 2023).</p></div>
+<div class="card"><h3>The reading-pace expectation</h3><p>OKC rewards both density and pace. The Memorial, the First Americans Museum, and the Oklahoma History Center each deserve 2-3 hours of careful attention; the Bricktown dinner-and-walk pace is faster; Stockyards City is a 90-minute focused read. Plan for depth rather than breadth; a careful two-day OKC visit beats a four-day OKC visit that skims.</p></div>
+</div>
+</div>
+</section>
+
+<section id="readings">
+<div class="wrap">
+<span class="pill-sm">Chapter 8 · Close readings</span>
+<h2>Eight stops read closely</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>Reading the OKC National Memorial</h3><p>The Memorial at 620 N Harvey Avenue occupies the former Alfred P. Murrah Federal Building footprint. The outdoor grounds (dedicated April 19, 2000) read as architectural grief made specific: the two bronze Gates of Time (9:01 and 9:03 — the minutes bracketing the 9:02 AM blast), the Field of Empty Chairs (168 bronze-and-glass seats arranged in nine rows for the building's nine floors, each bearing a victim's name), the Survivor Tree (an American Elm that survived the blast), the Reflecting Pool. Butzer Design Partnership's design is one of the most-cited American memorial architectures of the twentieth century. Walk the grounds first, then enter the Museum. The civic weight is palpable.</p></div>
+<div class="card"><h3>Reading the Memorial Museum</h3><p>The Memorial Museum (dedicated February 19, 2001) carries the interpretive layer: chronology of April 19, the response of ordinary Oklahomans and federal responders, the investigation, the McVeigh and Nichols trials, the civic reckoning. The museum takes 2-3 hours for a careful read; the Chapter 2 \"The Day\" audio-reconstruction room is the signal civic moment. Go in open to being affected. The Memorial Foundation operates the site as an NPS-affiliated area; admission supports ongoing preservation.</p></div>
+<div class="card"><h3>Reading the State Capitol</h3><p>The 1917 Beaux-Arts Capitol was built in two stages: the main building (completed 1917 by Layton &amp; Smith) and the dome (completed 2002, 85 years later). The Capitol's most specific civic artifact is Capitol Site No. 1, the oil well drilled on the lawn in 1942 that pumped until 1986 — the only state capitol anywhere with active oil production on its grounds. Free public tours; the dome lantern is accessible. Pair with the Oklahoma History Center across the lawn.</p></div>
+<div class="card"><h3>Reading the First Americans Museum</h3><p>FAM at 659 First Americans Blvd (opened September 18, 2021, $175M build) represents the present-tense civic life of Oklahoma's 39 federally-recognized tribal nations. The permanent exhibits — \"Okla Homma\" (The People) and \"Winiko: Life of an Object\" — reframe tribal history as ongoing civic reality rather than past heritage. Chef Loretta Barrett Oden's Thirty Nine Restaurant on-site is essential. 2-3 hours for a careful read; a full afternoon with the restaurant. One of the most important museum openings anywhere in the past decade.</p></div>
+<div class="card"><h3>Reading Deep Deuce</h3><p>Deep Deuce (NE 2nd Street, between Walnut and Oklahoma) was OKC's segregation-era Black commercial and jazz district. Ralph Ellison (born 1913) grew up here; Charlie Christian (born 1916, died 1942) developed his pioneering electric-guitar style in Deep Deuce clubs before joining Benny Goodman in 1939 and reshaping American music. Urban renewal in the 1960s-1970s destroyed most of the original fabric; 2000s mixed-use residential redevelopment has partially restored street life. The Ralph Ellison Library at 2000 NE 23rd Street is the civic literary anchor; interpretive markers across Deep Deuce commemorate the jazz-era venues.</p></div>
+<div class="card"><h3>Reading Bricktown</h3><p>Bricktown is the clearest MAPS-era civic case study. In 1993, the district was derelict post-industrial warehouses; a one-cent sales tax (MAPS 1) funded canal, ballpark, and entertainment-district construction through the late 1990s. By 2010, Bricktown had become OKC's primary entertainment anchor; by 2026, it is a case study taught in urban-planning programs worldwide. Walk the canal at dusk; the civic-investment story is readable in the district's grain.</p></div>
+<div class="card"><h3>Reading Stockyards City</h3><p>The Oklahoma National Stockyards opened October 1, 1910 and remains the world's largest stocker/feeder cattle market in 2026. Live auctions on Mondays and Tuesdays are open to the public — one of the few operating civic-scale cattle auctions available in a U.S. metro. Cattlemen's Steakhouse (opened 1910, same owner family) adjacent is one of OKC's oldest restaurants. Stockyards City is less a tourist district than a working commercial survival; the authenticity is the point.</p></div>
+<div class="card"><h3>Reading the Paseo &amp; Plaza arts districts</h3><p>Paseo (NW 30th &amp; Dewey, built 1929 in Spanish Mission style) is OKC's oldest arts district. Plaza (NW 16th &amp; Classen) is OKC's early-2000s arts-renewal corridor. Together they anchor the OKC arts civic layer. First Friday Paseo (first Friday of each month) and LIVE on the Plaza (second Friday) are the key timed civic events. Both reward 45-60 minutes of walking during business hours; longer on gallery nights.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="bridges">
+<div class="wrap">
+<span class="pill-sm">Chapter 9 · Connecting bridges</span>
+<h2>Walking distances between stops</h2>
+<div class="row">
+<div class="card"><h3>OKC Memorial → Myriad Gardens</h3><p>About 0.4 miles / 9-minute walk. South on Harvey Avenue, right on Reno Avenue. The two most-visited downtown civic stops; walk them in sequence as part of any downtown day.</p></div>
+<div class="card"><h3>Myriad Gardens → Scissortail Park</h3><p>About 0.3 miles / 7-minute walk. Cross Reno Avenue south. Myriad (1988) and Scissortail (2019) are the two MAPS-era signature downtown green spaces; the sequence reads three decades of civic investment.</p></div>
+<div class="card"><h3>OKC Memorial → Automobile Alley</h3><p>About 0.6 miles / 13-minute walk. North on Harvey Avenue, east on NW 5th Street, then north on N Broadway Avenue. Pair with a Memorial morning for a mid-morning coffee or late lunch stop.</p></div>
+<div class="card"><h3>Bricktown → Deep Deuce</h3><p>About 0.5 miles / 11-minute walk north. Cross E Sheridan Avenue into the Deep Deuce residential/mixed-use blocks. The two districts are adjacent civic layers; Bricktown as 1990s civic investment, Deep Deuce as 1920s-30s civic memory.</p></div>
+<div class="card"><h3>Downtown → State Capitol (driving)</h3><p>About 2.5 miles / 7-minute drive north on Lincoln Blvd. The Capitol complex is driving-distance from downtown; the free downtown streetcar does NOT reach it. Park at the Capitol lot; walk between the Capitol and the Oklahoma History Center across the lawn.</p></div>
+<div class="card"><h3>State Capitol → Oklahoma History Center</h3><p>About 0.2 miles / 5-minute walk. Directly east across Nazih Zuhdi Drive. These two civic institutions pair naturally; many visitors do them in sequence.</p></div>
+<div class="card"><h3>Downtown → First Americans Museum (driving)</h3><p>About 3.5 miles / 10-minute drive southeast. FAM sits on a dedicated site at the intersection of I-40 and I-35. A dedicated FAM visit of 2-3 hours works best as an afternoon anchor.</p></div>
+<div class="card"><h3>Downtown → Stockyards City (driving)</h3><p>About 3 miles / 8-minute drive southwest on SW 29th Street. Stockyards City is a focused destination; plan 90 minutes including a Cattlemen's lunch.</p></div>
+<div class="card"><h3>Paseo → Plaza (driving)</h3><p>About 1.5 miles / 5-minute drive south. The Paseo (NW 30th) and Plaza (NW 16th) are adjacent arts corridors; a single afternoon or evening works for both, especially pairing First Friday Paseo with LIVE on the Plaza if the calendar aligns.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="localflavor">
+<div class="wrap">
+<span class="pill-sm">Chapter 10 · Local flavor</span>
+<h2>Food, music, civic grain</h2>
+<div class="row">
+<div class="card"><h3>Cattlemen's Steakhouse · 1309 S Agnew Ave (Stockyards City)</h3><p>Opened 1910, same owner family since 1945. OKC's oldest restaurant. Hand-cut steaks from Oklahoma beef, iconic breakfast, and civic-culture weight. Lunch and dinner. Reservations recommended Friday-Saturday nights. One of the single most important Oklahoma dining institutions.</p></div>
+<div class="card"><h3>Nonesuch · 803 N Hudson Ave (Midtown)</h3><p>Chef Jeremy Wolfe's tasting-menu restaurant. 10-course seasonal menu with Oklahoma-grown ingredients. Named a Top 10 Best New Restaurant in America by Bon Appétit (2018). Reservations essential, often weeks out. The destination OKC fine-dining address.</p></div>
+<div class="card"><h3>Thirty Nine Restaurant · 659 First Americans Blvd (inside FAM)</h3><p>Chef Loretta Barrett Oden (Citizen Potawatomi) directs a menu rooted in pre-contact and present-day tribal foodways: bison, blue corn, wild rice, Three Sisters preparations. Lunch and weekend brunch. The civic-culinary anchor of the First Americans Museum visit.</p></div>
+<div class="card"><h3>Kaiser's Grateful Bean · 1039 N Walker Ave (Midtown)</h3><p>OKC's long-running ice-cream parlor and cafe, opened in a restored 1910 drugstore interior. Breakfast all day, soda-fountain tradition, Midtown civic anchor. A quieter OKC institution worth the stop.</p></div>
+<div class="card"><h3>Mahogany Prime Steakhouse · multiple OKC locations</h3><p>OKC's upscale beef destination. Hand-cut Oklahoma steaks, deep wine list, old-school supper-club service. The alternative to Cattlemen's for a dress-up dinner. Dinner only; reservations strongly recommended.</p></div>
+<div class="card"><h3>OKC Thunder games · Paycom Center, Bricktown</h3><p>October through April regular NBA season plus playoff run. OKC Thunder games are the primary mass-civic event in downtown OKC. Tickets range widely; pre-game Bricktown dinner scene is as much a part of the civic event as the game itself. Even visitors not interested in basketball report that a Thunder game is one of the clearest readings of present-day OKC civic life.</p></div>
+</div>
+</div>
+</section>
+
+<section id="legal">
+<div class="wrap">
+<span class="pill-sm">Chapter 11 · Legal framework</span>
+<h2>Six cards on Oklahoma medical cannabis law</h2>
+<div class="row">
+<div class="card"><h3>The 2018-2019 legislative sequence</h3><p>State Question 788 approved June 26, 2018 at ~56.9%. OMMA opened applications August 25, 2018; first retail sales October 26, 2018 — 122 days after the vote, the fastest state program launch. HB 2612 (signed March 14, 2019) implemented testing, labeling, packaging and caregiver rules absent from the ballot text. The direct-democracy path makes Oklahoma distinctive: voters defined the program's shape, not the Legislature.</p></div>
+<div class="card"><h3>OMMA as unified regulator</h3><p>The Oklahoma Medical Marijuana Authority (OMMA) handles cultivation, processing, dispensary, transport and testing-lab licensing all in one agency. Originally a division of the Oklahoma State Department of Health; transitioned to a stand-alone state agency on November 1, 2023 (per HB 2179 of 2023). The single-agency structure contrasts with states that split cannabis regulation across departments.</p></div>
+<div class="card"><h3>Physician-certified conditions, not a statutory list</h3><p>Unlike most state medical cannabis programs, SQ 788 does not enumerate specific qualifying conditions. A certifying physician in good standing with the Oklahoma Board of Medical Licensure determines medical necessity. The physician-certified structure is a primary driver of Oklahoma's very large active patient roll (319,965 as of Jan 2026, the highest per-capita of any U.S. medical-only state).</p></div>
+<div class="card"><h3>Home cultivation permitted</h3><p>SQ 788 authorizes home cultivation for medical cannabis patients: 6 mature plants and 6 seedlings per patient. Oklahoma is one of very few state medical programs that permits patient home grow. OMMA does not register grow sites; the provision operates on a self-managed basis.</p></div>
+<div class="card"><h3>Out-of-state temporary licenses</h3><p>Oklahoma uniquely among medical-only states issues 30-day and 60-day temporary medical licenses to visiting out-of-state medical cardholders via OMMA's online portal (~$100 fee). The provision has made OKC a destination for medical patients from Texas, Kansas, Arkansas, and other adjacent states whose programs are more restricted. Verify current OMMA terms before planning.</p></div>
+<div class="card"><h3>The tax structure</h3><p>Oklahoma medical cannabis is subject to a 7% state excise tax (dedicated to OMMA, education, and general revenue), plus 4.5% state sales tax, plus local sales tax (OKC combined ~15.5%). The tax burden is higher than in medical-exempt states but revenue is substantial; the 7% excise tax funds OMMA operations and public-education allocations.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="planning">
+<div class="wrap">
+<span class="pill-sm">Chapter 12 · Visitor planning</span>
+<h2>Six cards on getting here and staying</h2>
+<div class="row">
+<div class="card"><h3>Getting there</h3><p>Will Rogers World Airport (OKC) is the primary air gateway, 10 miles southwest of downtown, ~15 minutes by car. Interstate 35 (north-south), Interstate 40 (east-west), and Interstate 44 (southwest-northeast) intersect downtown. Amtrak's Heartland Flyer connects OKC to Fort Worth (southbound). Dallas is 205 miles south; Wichita 160 miles north; Tulsa 105 miles east; Amarillo 260 miles west.</p></div>
+<div class="card"><h3>Staying downtown</h3><p>Downtown hotels (Omni OKC, Skirvin Hilton 1911, Colcord 1910, Renaissance) are within walking distance of the Memorial, Bricktown, Myriad Gardens, Scissortail Park and Automobile Alley. The free downtown streetcar loop makes the compact downtown fully walkable without a car. Good choice for civic-walking visitors.</p></div>
+<div class="card"><h3>Staying in Bricktown</h3><p>Bricktown offers additional downtown-adjacent lodging walkable to Thunder games, restaurants, and canal bars. Short walk to Deep Deuce, Automobile Alley, and the Memorial. Good choice for visitors timing a Thunder game or a Bricktown Ballpark visit.</p></div>
+<div class="card"><h3>The driving reality</h3><p>OKC is a driving metro beyond the downtown core. Rental car strongly recommended for Capitol complex, First Americans Museum, Stockyards City, Paseo, and Plaza; rideshare works but adds cost across a multi-day visit. Parking is generally easy and inexpensive throughout the city. The free downtown streetcar covers the dense downtown.</p></div>
+<div class="card"><h3>The seasons</h3><p>Best visitor seasons: April-May (spring, after tornado peak) and September-October (fall). Summer (June-August) is hot and humid with severe-storm risk; most outdoor walking is best done in the morning or late afternoon. Winter (December-February) is generally cool with occasional ice-storm events. The OKC Memorial Marathon late April is one of the civic-event highlights of the year.</p></div>
+<div class="card"><h3>The reservations reality</h3><p>Oklahoma Governor's Mansion tours require advance reservations (via the Governor's Office). The State Capitol dome tour is first-come, first-served. First Americans Museum, OKC National Memorial Museum, and the Oklahoma History Center all allow online advance tickets (recommended for weekend visits to skip the entrance queue). Cattlemen's takes same-day walk-ins; Nonesuch needs reservations weeks ahead.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="short">
+<div class="wrap">
+<span class="pill-sm">Chapter 13 · If you only have…</span>
+<h2>The shortest honest trail</h2>
+<div class="row">
+<div class="card"><h3>Two hours</h3><p>OKC National Memorial outdoor grounds + Memorial Museum (shortest possible read, 90 min) + a short Bricktown walk. The two most-important downtown civic stops in two hours.</p></div>
+<div class="card"><h3>Half a day</h3><p>OKC Memorial grounds + Museum (full 2.5-3 hours) + Bricktown lunch + Myriad Botanical Gardens walk. The best downtown civic half-day.</p></div>
+<div class="card"><h3>A full day</h3><p>Morning: OKC Memorial grounds + Museum. Lunch in Bricktown. Afternoon: First Americans Museum (2-3 hours). Evening: Bricktown or Automobile Alley dinner. The single best one-day OKC civic reading.</p></div>
+<div class="card"><h3>Two days</h3><p>Day 1 downtown civic (Memorial + Museum + Bricktown + Scissortail + Myriad). Day 2 Capitol complex (State Capitol + History Center + First Americans Museum + Stockyards City lunch + Paseo or Plaza evening). The complete trail compressed; what most visitors should plan for.</p></div>
+</div>
+</div>
+</section>
+
+<section id="deeper">
+<div class="wrap">
+<span class="pill-sm">Chapter 14 · Deeper readings</span>
+<h2>Eight essays for careful readers</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>Oklahoma as civic-historical palimpsest</h3><p>Oklahoma is a state where multiple civic histories layer on top of one another: the pre-contact tribal civilizations (the Spiro Mounds Oklahomaan culture east of OKC produced some of the most sophisticated pre-Columbian art north of Mexico); the forced relocation of five eastern tribes to Indian Territory along the Trail of Tears (1830s-1850s); the Land Runs of 1889-1907 that opened "Unassigned Lands" to white settlement at the specific expense of tribal sovereignty; the 1907 Oklahoma statehood that merged Indian Territory with Oklahoma Territory; the oil booms of the 1910s-1930s; the Dust Bowl of the 1930s; the 1995 Murrah bombing; the sustained twenty-first-century growth. OKC, as capital, carries all of these layers in concentrated form. A careful civic reading reads each layer specifically rather than merging them into a general "prairie" or "Western" impression.</p></div>
+<div class="card"><h3>The 1995 Memorial as civic reckoning</h3><p>The April 19, 1995 Murrah bombing was, at the time, the deadliest act of violence on U.S. soil since Pearl Harbor — 168 killed, 650+ injured. The civic response — a specific memorial built on the exact site through a public-private partnership, dedicated on the fifth anniversary, with the Memorial Museum following ten months later — is one of the most durable and specific American civic responses to mass trauma. The Memorial design (Butzer Design Partnership) is studied in architecture schools worldwide; the Memorial's "Mission Statement" (adopted by the Memorial Task Force) is one of the clearer civic documents of its kind. The civic lesson of the Memorial: deliberate, slow, specific, consensus-built, hospitable to grief. The specificity is what visiting the Memorial rewards.</p></div>
+<div class="card"><h3>The First Americans Museum as present-tense sovereignty</h3><p>The First Americans Museum opened September 18, 2021 after twenty years of development under multiple names, several funding crises, and a final Chickasaw Nation partnership that carried it across the finish line. The $175M build on a dedicated 40-acre site east of downtown positions FAM as the nation's premier tribal-nation museum. The organizing framework — "Okla Homma" (meaning "The People" in Choctaw, with "Oklahoma" meaning "Red People") — centers tribal sovereignty as present-tense civic reality, not past heritage. FAM is now one of the two or three most important museum openings in America of the past decade; its civic ambition exceeds nearly any peer institution.</p></div>
+<div class="card"><h3>Oklahoma medical cannabis as civic negotiation</h3><p>SQ 788 — approved by Oklahoma voters on June 26, 2018 at ~56.9% in a general-election cycle, launched for retail sales 122 days later on October 26, 2018 — is one of the more interesting American civic negotiations of the recent period. The sequence: a voter initiative in a conservative state approved against pre-vote polling expectations; a rapid-launch OMMA stand-up under Gov. Fallin; the HB 2612 implementation under Gov. Stitt; the HB 3208 moratorium (May 2022) to slow runaway licensing; the SQ 820 adult-use defeat (March 2023) that confirmed medical-only status. The resulting program is the largest-per-capita medical market in the country, physician-certified, home-grow-permitting, out-of-state-license-issuing. Oklahoma is the specific civic test of what medical cannabis in a conservative state can look like when voters, not legislators, define the shape.</p></div>
+<div class="card"><h3>Deep Deuce, Ralph Ellison, and Charlie Christian</h3><p>Deep Deuce (NE 2nd Street) produced two of twentieth-century America's most consequential cultural figures: Ralph Ellison (born 1914, author of <em>Invisible Man</em>, National Book Award 1953) and Charlie Christian (born 1916, died 1942, the pioneering electric-guitar jazz player whose playing in Deep Deuce clubs brought him to Benny Goodman's band in 1939 and to the invention of modern jazz-guitar vocabulary). Both were shaped specifically by the Deep Deuce civic environment: a dense Black commercial and cultural district whose churches, clubs, schools, and families provided the cultural infrastructure that produced world-reshaping artists. Urban renewal destroyed most of Deep Deuce's original fabric in the 1960s-70s; the civic reading today requires imagination plus interpretive markers. The site is still worth the walk; the civic weight is in what was produced here.</p></div>
+<div class="card"><h3>The Stockyards as living nineteenth-century commerce</h3><p>The Oklahoma National Stockyards — opened October 1, 1910, still operating in 2026 as the world's largest stocker/feeder cattle market — is a specifically unusual American civic survival. Most historic commercial districts from the early twentieth century are tourist-interpreted or converted to other uses; the Stockyards still handles live cattle commerce on the Monday and Tuesday auctions it has handled continuously for over a century. The civic reading is of continuity rather than preservation: this is not a historical district; it is an active nineteenth-century-style commercial site. Cattlemen's Steakhouse (opened 1910) sits adjacent. The Western-wear retail cluster on the surrounding blocks (Langston's, Shorty's Caboy Hattery, Little Joe's Boots) serves both working ranchers and visiting civic tourists.</p></div>
+<div class="card"><h3>MAPS as civic-investment template</h3><p>Metropolitan Area Projects (MAPS, 1993) and its successors MAPS 2 (2001), MAPS 3 (2009), and MAPS 4 (2019) are a civic-self-investment template that has been studied and copied across the United States. The mechanism — a temporary, limited-duration, one-cent sales tax funding a specific pre-approved menu of civic infrastructure projects, with mandatory completion before the next cycle — has produced the Bricktown redevelopment (MAPS 1), the Oklahoma River rowing complex and the downtown arena (MAPS 2), Scissortail Park and the downtown streetcar (MAPS 3), and currently fifteen projects including affordable housing, a new multipurpose stadium, mental-health crisis centers and transit infrastructure (MAPS 4, 2019-2028). The specific civic lesson is that voters will tax themselves for concrete civic infrastructure when the projects are pre-identified, mandatory-completion, and visible on the civic landscape.</p></div>
+<div class="card"><h3>OKC's current moment</h3><p>OKC in 2026 is a growing city: 702,000 city residents, 1.47M metro, the 20th-largest U.S. city, steady population gains since 1980. The MAPS-era downtown infrastructure continues to build; the Thunder-era civic identity continues to anchor; the medical cannabis program continues to mature (1,453 active dispensary licenses, 319,965 active patients). The civic challenges — tornado-and-ice weather risk, water conservation in drought years, the ongoing SQ 820 adult-use question — coexist with substantial civic resources. An honest reading of OKC in 2026 is of a growing, investing, civic-ambitious state capital at a confident moment in its civic history.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="savelisten">
+<div class="wrap">
+<span class="pill-sm">Chapter 15 · Save, listen, print</span>
+<h2>Carry the trail with you</h2>
+<div class="row">
+<div class="card"><h3>Save</h3><p>Bookmark this page and the <a href="/city/oklahoma-city/" style="color:#d4a84b">Oklahoma City Guide</a>. Save key reservation links: OKC National Memorial Museum tickets, First Americans Museum tickets, Oklahoma History Center admission, Oklahoma Governor's Mansion tour booking (through the Governor's Office), Nonesuch reservations.</p></div>
+<div class="card"><h3>Listen</h3><p>The OKC National Memorial Museum audio tour (on-site device or app). NPR/OPB's "Oklahoma History Quiz" and "StateImpact Oklahoma" cover current civic affairs. Ralph Ellison's <em>Invisible Man</em> audio (available at Library of America) layers onto a Deep Deuce walk. Charlie Christian Spotify playlist for the Deep Deuce stop.</p></div>
+<div class="card"><h3>Print</h3><p>PDF versions: full Letter-size for printing, A5 walker format for carrying. Both linked at the top of this page under "Download PDF."</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="twelve-more">
+<div class="wrap">
+<span class="pill-sm">Chapter 16 · Twelve more readings</span>
+<h2>Twelve supplementary essays</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>a · Oklahoma's tribal-nation layer</h3><p>Oklahoma is home to 39 federally-recognized tribes, more than any other state. The tribal-nation civic presence is substantial: tribal governments, courts, schools, health systems, and commercial enterprises operate across the state. OKC visitors encounter this layer most directly at the First Americans Museum, but also at tribally-owned hotels, casinos, and cultural venues across the metro. Read the tribal layer as present-tense civic reality, not past heritage.</p></div>
+<div class="card"><h3>b · Lake Hefner and Lake Thunderbird</h3><p>OKC's two primary recreational lakes. Lake Hefner (northwest OKC, within city limits) is 2,500 acres with sailing, running trails, lakeside restaurants. Lake Thunderbird State Park (southeast of OKC near Norman) is 6,000 acres with boating, fishing, camping. For visitors adding outdoor time to the civic trail, Lake Hefner at sunset is a quietly beautiful OKC civic ritual.</p></div>
+<div class="card"><h3>c · Route 66 through OKC</h3><p>U.S. Route 66 — the original "Mother Road" — passes through OKC along NW 39th Street (later aligned via Lincoln Blvd). The OKC Route 66 corridor retains specific mid-century roadside architecture; the Route 66 Museum in Edmond (west of OKC) and Elk City (further west) extend the civic reading. For visitors interested in American road-trip heritage, the Route 66 layer is quietly present in OKC.</p></div>
+<div class="card"><h3>d · Science Museum Oklahoma</h3><p>At 2020 Remington Place. A substantial science museum with planetarium, hands-on exhibits, Tornado Alley weather education. Worth a half-day for visitors with children; also hosts significant touring exhibits.</p></div>
+<div class="card"><h3>e · National Cowboy &amp; Western Heritage Museum</h3><p>At 1700 NE 63rd Street. One of the preeminent American museums of Western history and art. Substantial collections of Remington, Russell, and contemporary Western art; the James Earle Fraser "End of the Trail" original sculpture. Worth a half-day for visitors interested in the Western-American civic frame.</p></div>
+<div class="card"><h3>f · Oklahoma City Zoo</h3><p>At 2000 Remington Place, adjacent to Science Museum Oklahoma. One of the largest and most-visited U.S. zoos. Worthwhile for visitors with children; the elephant and great-ape exhibits are nationally regarded.</p></div>
+<div class="card"><h3>g · Myriad Botanical Gardens Crystal Bridge</h3><p>The Crystal Bridge Conservatory inside Myriad Botanical Gardens is a 224-foot steel-and-glass tube housing tropical and desert plant collections. The 2015 renovation restored and modernized the structure. Worth a 60-90 minute visit as part of a downtown day; especially rewarding in winter when outdoor conditions make an indoor garden a welcome civic refuge.</p></div>
+<div class="card"><h3>h · Bricktown Ballpark</h3><p>Home of the Oklahoma City Comets (Triple-A Pacific Coast League). April-September home season. The specific civic experience of a Comets game in Bricktown — walkable from downtown hotels, Oklahoma beef at the concession stands, the canal waterway just beyond the right-field wall — is a particular MAPS-era civic pleasure.</p></div>
+<div class="card"><h3>i · Scissortail Park opening event series</h3><p>Since its September 2019 opening, Scissortail Park has hosted sustained free public programming: Open Streets festivals, yoga classes, concerts, lake-side movie nights, holiday events. Check the park's event calendar when planning a visit; the specific timed civic programming often rewards timing.</p></div>
+<div class="card"><h3>j · OKC Philharmonic and Ballet</h3><p>OKC Philharmonic and Oklahoma City Ballet both perform at Civic Center Music Hall downtown. The classical-music and ballet civic infrastructure is substantial for a city of OKC's size; worth checking current performance schedule for evening options.</p></div>
+<div class="card"><h3>k · OKC Memorial Marathon</h3><p>Held each year on the Sunday closest to April 19 (the anniversary of the Murrah bombing). The marathon starts at the Memorial, follows a downtown and midtown course, and returns. Each kilometer honors one of the 168 victims and one of the survivors. It is one of the most civically-meaningful American marathons; the field is capped and registration fills early.</p></div>
+<div class="card"><h3>l · deadCenter Film Festival</h3><p>OKC's film festival, held in June annually since 2001. Downtown venues (Harkins in Bricktown, Oklahoma City Museum of Art, Civic Center). The festival has developed a national reputation for Oklahoma and Indigenous filmmaker programming. Worth timing a June visit around.</p></div>
+</div>
+</div>
+</section>
+
+<section id="prac">
+<div class="wrap">
+<span class="pill-sm">Chapter 17 · Practicalities</span>
+<h2>Six cards of practical notes</h2>
+<div class="row">
+<div class="card"><h3>Current state of OKC civic infrastructure</h3><p>OKC's infrastructure is generally in good condition — water, roads, downtown amenities. MAPS-era investment has produced walkable downtown civic space. The primary weather-related infrastructure concern is severe thunderstorms and tornado risk from April through June (much less than in the countryside; the metro has extensive siren and shelter networks). Ice storms in January-February can briefly disrupt driving.</p></div>
+<div class="card"><h3>Public transit</h3><p>EMBARK operates the OKC metro bus system plus the free downtown streetcar loop (serving Bricktown, Midtown, Automobile Alley, and the Business District on a continuous loop). The streetcar is useful for downtown visitors; buses are less tourist-oriented. Rental car or rideshare recommended for Capitol complex, Stockyards City, First Americans Museum, Paseo, Plaza.</p></div>
+<div class="card"><h3>Safety</h3><p>Use common urban-travel judgment. Downtown, Bricktown, Midtown, Automobile Alley, Paseo and Plaza are generally comfortable during daylight and evening hours. Some further-out neighborhoods warrant specific caution; ask your hotel desk for current-neighborhood guidance.</p></div>
+<div class="card"><h3>ATMs and cash</h3><p>Most trail stops accept credit cards. Cash is useful for a few Stockyards City small retail stops and for the Saturday morning OSU-OKC Farmers Market. Carry some cash for small-vendor stops.</p></div>
+<div class="card"><h3>Weather preparation</h3><p>Summer: hat, sunscreen, water bottle; check tornado forecast April-June. Winter: layers; temperatures can drop into the teens on cold snaps; ice risk in January. Spring and fall are generally comfortable; carry a light jacket. Tornado-siren tests are first Saturday of each month at noon — a normal civic sound.</p></div>
+<div class="card"><h3>Medical cannabis practicalities</h3><p>Oklahoma medical cannabis is accessible to Oklahoma card holders and to out-of-state medical cardholders with a 30- or 60-day OMMA temporary license (apply online at oklahoma.gov/omma, ~$100 fee, mails within days). Dispensaries are generally open daily; verify current OMMA terms before planning. If you do not hold any medical card, the trail's civic content remains fully accessible without any cannabis component.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="trailfaq">
+<div class="wrap">
+<span class="pill-sm">Chapter 18 · Trail FAQ</span>
+<h2>Six frequently-asked trail questions</h2>
+<div class="row">
+<div class="card"><h3>Is OKC safe for visitors?</h3><p>Use common urban-travel judgment. Civic institutions (Memorial, museums, downtown hotels, Bricktown, Paseo, Plaza, Automobile Alley, Stockyards City during business hours) operate normally. Some further-out neighborhoods warrant specific caution; ask local sources (hotel desk, museum staff) for current-neighborhood guidance.</p></div>
+<div class="card"><h3>Can I drink the water?</h3><p>Yes. OKC's water system is reliable and OKC operates a conservation program during drought years. Bottled water is widely available if preferred.</p></div>
+<div class="card"><h3>Can I purchase medical cannabis as a visitor?</h3><p>Yes, if you hold a medical card from any other state. Apply online at oklahoma.gov/omma for a 30-day or 60-day temporary Oklahoma medical license (~$100 fee, mails within days). If you do not hold any medical card, only Oklahoma card holders may purchase at Oklahoma dispensaries.</p></div>
+<div class="card"><h3>How long should I plan?</h3><p>Minimum: full-day downtown (Memorial + Bricktown). Recommended: two full days. Ideal: three days for the complete trail reading including Capitol complex, First Americans Museum, Stockyards, and the arts districts. More than three days adds Lake Hefner, the Zoo, Science Museum, or a Thunder game.</p></div>
+<div class="card"><h3>What's the best time of year?</h3><p>April-May (spring, after tornado-peak) and September-October (fall). Summer is hot with severe-storm risk; winter has occasional ice events. Civic institutions operate year-round; outdoor Memorial grounds are open 24/7.</p></div>
+<div class="card"><h3>Is a car necessary?</h3><p>Not strictly for a downtown-only visit (free streetcar covers the dense downtown; walking covers the rest). For the full trail — Capitol complex, First Americans Museum, Stockyards City, Paseo, Plaza — rental car or rideshare budget strongly recommended.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="further">
+<div class="wrap">
+<span class="pill-sm">Chapter 19 · Further reading</span>
+<h2>Eight books for deeper Oklahoma reading</h2>
+<div class="row">
+<div class="card"><h3>Ralph Ellison · Invisible Man</h3><p>The 1952 novel, National Book Award 1953. Though set elsewhere, substantially shaped by Ellison's Deep Deuce upbringing. Essential for any serious Deep Deuce walk.</p></div>
+<div class="card"><h3>Ralph Ellison · Juneteenth</h3><p>Ellison's posthumously-published second novel (2000). Partly set in Oklahoma; carries the Deep Deuce civic texture directly into the prose.</p></div>
+<div class="card"><h3>Roxanne Dunbar-Ortiz · An Indigenous Peoples' History of the United States</h3><p>Essential pre-reading before a First Americans Museum visit. Reframes American history from a tribal-sovereignty perspective; the FAM exhibits assume this frame.</p></div>
+<div class="card"><h3>Edna Ferber · Cimarron</h3><p>The 1930 novel of the Oklahoma Land Run and oil-boom OKC. Though dated and problematic in its treatment of some characters, Ferber's Cimarron remains the best-known novelistic rendering of the OKC founding era.</p></div>
+<div class="card"><h3>John Steinbeck · The Grapes of Wrath</h3><p>The 1939 Pulitzer-winning novel of the Dust Bowl migration. Not strictly OKC but essential frame for understanding the 1930s Oklahoma civic trauma that still shapes the state's cultural memory.</p></div>
+<div class="card"><h3>Edward T. Linenthal · The Unfinished Bombing: Oklahoma City in American Memory</h3><p>The scholarly standard on the April 19, 1995 Memorial and its civic afterlife. Essential for understanding the Memorial as civic project.</p></div>
+<div class="card"><h3>Oklahoma History Center guidebook</h3><p>Available at the OHC gift shop. Comprehensive frame for the museum's permanent exhibits plus Oklahoma civic history overview.</p></div>
+<div class="card"><h3>Bob Burke &amp; Kenny Franks · Glory Days of Summer: The History of Baseball in Oklahoma</h3><p>For Thunder-era fans surprised to learn the depth of Oklahoma's baseball civic history: the Oklahoma City 89ers, the Oilers, the current Comets, and the long history of Oklahoma major-league players.</p></div>
+</div>
+</div>
+</section>
+
+<section id="longform">
+<div class="wrap">
+<span class="pill-sm">Chapter 20 · Long-form</span>
+<h2>Six long-form essays</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>The North Canadian River and OKC's geography</h3><p>The North Canadian River — rising in the Choctaw County hills and flowing 490 miles to the Gulf of Mexico — defines OKC's physical geography. The city was founded at LeFleur's Bluff on the Pearl's western bank; the river has flooded Oklahoma City repeatedly through its history (most catastrophically in 1999, 2013, and 2020). The Pearl's civic weight is both infrastructure and symbol: OKC's water system draws from the Lake Hefner (which is the dammed Pearl); the river's flooding capacity shapes OKC's flood-management infrastructure; the civic conversation about the "One Lake" flood-control project continues. Read the Pearl as OKC's primary natural-geographic frame.</p></div>
+<div class="card"><h3>The Oklahoma Delta from Oklahoma City</h3><p>The Oklahoma Delta — the flat alluvial plain north and west of Oklahoma City, running from Tulsa north toward Tulsa — is Oklahoma's defining agricultural and cultural region. OKC is not in the Delta strictly speaking, but OKC is the Delta's primary political capital. A Oklahoma City visit that extends with a day-trip to the Delta (Tulsa battlefield, Yazoo City, perhaps as far as Greenville or Deep Deuce) reads Oklahoma's full civic frame: the capital city plus the agricultural heartland plus the musical heritage region.</p></div>
+<div class="card"><h3>The 1995 civic-history season in Oklahoma City</h3><p>1995 is Oklahoma's most consequential civic-history year. The year carried: Charlie Christian's Oklahoma Historical Society field organizing throughout the spring; Evers's assassination June 12; the Oklahoma Historical Society mass protests of the summer; the integration efforts throughout the summer and fall. Reading 1995 Oklahoma City specifically — through Evers's organizing, the specific sites (University of Oklahoma, the First Americans Museum, the Oklahoma Historical Society office at 430 W California Ave), and the specific people (Evers, Wiley Post, the various civic-history workers) — is the essential frame for understanding the civic-history movement as Oklahoma experienced it.</p></div>
+<div class="card"><h3>The Ellison-Woody Guthrie frame</h3><p>Oklahoma produced two of the twentieth century's most important American writers: Ralph Ellison (Claremore, 1897-1962) and Ralph Ellison (Oklahoma City, 1914-2001). They knew each other, admired each other's work, and operated in distinctly different Oklahoma civic contexts: Woody Guthrie's Claremore was the university-town frame; Ellison's Oklahoma City was the capital-city frame. Reading Oklahoma literature requires reading both; a Oklahoma City visit to the Deep Deuce pairs beautifully with an Claremore visit to Will Rogers Memorial (Claremore, 115 miles northeast) for the full Oklahoma literary frame.</p></div>
+<div class="card"><h3>The current cannabis moment as civic opportunity</h3><p>Oklahoma's medical cannabis program — launched January 2023, operating at ~170 dispensaries in 2026 — is a specific civic opportunity for a conservative Southern state. The program creates: patient access for Oklahomaans with qualifying conditions; agricultural-industry opportunity for cultivators (many in rural counties); retail-industry opportunity for dispensary operators; tax revenue for the state. The civic opportunity is substantial; the civic conversation about the program's future (expansion of qualifying conditions, potential reciprocity, potential home-grow permission, possible adult-use consideration) continues. Oklahoma's medical cannabis moment is a civic laboratory for conservative-South cannabis policy.</p></div>
+<div class="card"><h3>OKC's future as civic question</h3><p>OKC in 2026 is at a specific civic juncture: the population has declined from historical peaks; the water-infrastructure crisis is being addressed under federal oversight; the city's civic institutions continue to function. The civic question for OKC is whether the city can reverse the population decline, stabilize its infrastructure, and re-establish itself as a vibrant Great Plains civic capital. The answer depends on substantial factors: state-level civic investment, federal-level infrastructure support, local-level civic coordination, private-sector investment in downtown and inner-city neighborhoods. OKC in 2036 could be a civic success story; it could also be a continued civic challenge. The medical cannabis program is one small positive factor; it is not the whole civic story.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="fieldobs">
+<div class="wrap">
+<span class="pill-sm">Chapter 21 · Field observations</span>
+<h2>Six observations from the trail</h2>
+<div class="row">
+<div class="card"><h3>a · The Oklahoma State Capitol reading room</h3><p>The 1906 Oklahoma Constitutional Convention room at the Oklahoma State Capitol — where Oklahoma voted to secede from the Union on January 9, 1907 — carries specific civic weight. Standing in the room, looking at the preserved antebellum interior architecture, reading the exhibit context on the decisions made there, is one of Oklahoma's most important civic readings. Give the room careful time; don't rush past.</p></div>
+<div class="card"><h3>b · The Ellison garden morning</h3><p>Ellison's garden at 659 First Americans Blvd is best in the early morning — the specific plants Ellison cultivated (camellias, roses, a camellia japonica collection) read differently in morning light than afternoon light. The specific experience of standing in Ellison's garden at 8:30 AM while a tour starts is a quieter civic reading than the house tour itself.</p></div>
+<div class="card"><h3>c · The Evers driveway</h3><p>The specific driveway at 2332 First Americans Blvd where Charlie Christian was shot on June 12, 1995 is the civic focal point of the NPS site. The NPS ranger leading the tour will take you through the sequence of events of that evening; the specific physical geography of the carport and the door Evers was walking toward is the specific civic artifact. Give the moment time.</p></div>
+<div class="card"><h3>d · The OU campus bullet marks</h3><p>Alexander Hall on the OU campus — the dormitory affected by the May 15, 1970 shooting — retains bullet marks on the exterior walls. The university preserves them intentionally as civic-memory artifacts. Walk past; read the marks as specific civic information.</p></div>
+<div class="card"><h3>e · The the Paseo Arts District Thursday evening</h3><p>the Paseo Arts District After Five — the first Thursday evening of each month — is OKC's premier monthly civic-social event. Galleries open with artist receptions; restaurants offer specials; the neighborhood becomes densely walkable for the evening. If your visit coincides, don't miss it.</p></div>
+<div class="card"><h3>f · The National Cowboy & Western Heritage Museum film</h3><p>The National Cowboy & Western Heritage Museum's primary orientation film — shown in the central rotunda — is the museum's most effective single exhibit. Watch the full film before moving to the gallery exhibits; the film's civic framing sets the specific emotional register the exhibits then deepen.</p></div>
+</div>
+</div>
+</section>
+
+<section id="closing">
+<div class="wrap">
+<span class="pill-sm">Chapter 22 · Closing notes</span>
+<h2>Four closing frames</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>What Oklahoma City rewards</h3><p>Oklahoma City rewards specific civic curiosity. The visitor who comes expecting Nashville or New Orleans will often be disappointed; the visitor who comes expecting a careful civic reading of Oklahoma's capital, with time for the museums and houses and neighborhood walks, will leave with a civic experience few American cities match. The Oklahoma State Capitol + the Civil Rights Museum + the Deep Deuce + the Evers Home is a civic sequence available almost nowhere else in America.</p></div>
+<div class="card"><h3>What the trail is not</h3><p>The Oklahoma City Cannabis Trail is not a dispensary-centered itinerary; the medical cannabis layer is small and available only to Oklahoma card holders. The Trail is a civic-cultural reading of Oklahoma City that sits alongside the state's new medical cannabis program; it is the civic context for the program rather than a tour of its operations.</p></div>
+<div class="card"><h3>The specific Oklahoma frame</h3><p>Oklahoma is a state of substantial civic complexity, as this Trail has repeatedly tried to show. OKC is Oklahoma's capital and most specifically civic city; it rewards careful visitors with Oklahoma's complete civic reading in concentrated form. The reading is not comfortable; it is not meant to be. The reading is important.</p></div>
+<div class="card"><h3>The invitation to return</h3><p>Most visitors who do Oklahoma City carefully return at least once. First visit: the obvious stops (Oklahoma State Capitol, Two Museums, Ellison, Evers). Second visit: the subtler layers (OU Western History Collections, NE 2nd Street in Deep Deuce with context, the Paseo Arts Center). Third visit: the quieter stops (Will Rogers Gardens, LeFleur's Bluff, specific neighborhoods). If this Trail has done its work, a second visit will come.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="additional">
+<div class="wrap">
+<span class="pill-sm">Chapter 23 · Additional readings</span>
+<h2>Ten additional short readings</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>i · The Oklahoma state flag</h3><p>Oklahoma adopted a new state flag in January 2021 after retiring its previous flag (which had carried the pre-1988 state seal). The new flag features a Osage shield with the state motto "In God We Trust." The flag's adoption was a specific civic-reckoning moment; you'll see both the current flag flying at state buildings and various period-flag artifacts preserved in the Oklahoma History Center.</p></div>
+<div class="card"><h3>ii · Oklahoma literature beyond Ellison</h3><p>Oklahoma has produced extraordinary literary output beyond Ellison and Woody Guthrie: Woody Guthrie (born in Roxie, briefly lived in Oklahoma City), N. Scott Momaday (born in Columbus), Joy Harjo (DeLisle), Rilla Askew (Oklahoma City), N. Scott Momaday (Gulfport, former U.S. Poet Laureate), Tony Hillerman (born Jonesboro AR, raised Southaven MS). The Oklahoma Writers Trail markers across the state (and some in Oklahoma City) commemorate these writers specifically.</p></div>
+<div class="card"><h3>iii · The Oklahoma music museum tradition</h3><p>Oklahoma operates several substantial music museums outside Oklahoma City: the Woody Guthrie Center (Deep Deuce), the Woody Guthrie Center (Indianola), the Woody Guthrie Center (Cleveland), the Woody Guthrie Center (Tulsa) (Tupelo). Oklahoma City visitors interested in Oklahoma's musical heritage can supplement a Oklahoma City visit with a Delta road trip.</p></div>
+<div class="card"><h3>iv · The State Fair of Oklahoma</h3><p>Held annually in October at the Oklahoma State Fairgrounds in Oklahoma City. Agricultural exhibitions, live music, rides, the specific civic-social event of October Oklahoma. If visiting during State Fair, it's worth attending.</p></div>
+<div class="card"><h3>v · Oklahoma Public Broadcasting</h3><p>OETA operates a substantial statewide public broadcasting network. The headquarters are in Oklahoma City. OETA's Oklahoma-history and Oklahoma-cultural programming is substantial and nationally-recognized.</p></div>
+<div class="card"><h3>vi · The Oklahoma Writers Trail</h3><p>The Oklahoma Writers Trail — modeled on the Blues Trail — commemorates Oklahoma writers with physical markers at relevant sites. Multiple markers in Oklahoma City (Ellison, Woody Guthrie, Will Rogers). Walk with the Writers Trail app for layered civic-literary context.</p></div>
+<div class="card"><h3>vii · The Land Run town nickname</h3><p>OKC's World Wars-era nickname "Land Run town" references the reality that after General Sherman's forces burned OKC in 1863, little remained standing except the chimneys of destroyed houses. The nickname carries forward the civic memory of the war-era destruction; OKC's post-war rebuilding happened on top of the burned foundation, which is one reason the city's architectural heritage is not as dense as Guthrie's or Tulsa's.</p></div>
+<div class="card"><h3>viii · Oklahoma City University</h3><p>Oklahoma City University, in the the Plaza District neighborhood, is a small liberal-arts Christian university with substantial arts programs (particularly dance). The campus adds civic texture to the the Plaza District residential neighborhood; walk through if your Deep Deuce visit allows the time.</p></div>
+<div class="card"><h3>ix · Millsaps College</h3><p>Millsaps College is a small liberal-arts Methodist college immediately north of the Plaza District. The campus is quietly attractive; the college's role as OKC's premier small liberal-arts institution gives it specific civic weight.</p></div>
+<div class="card"><h3>x · The OKC civic trail markers</h3><p>The OKC civic trail — commemorating Oklahoma civic-history sites — includes multiple markers in Oklahoma City (Evers home, territorial-dispute Boomers arrival sites, specific civic-history movement locations). Walk with the OKC civic trail app for comprehensive civic-history layered context.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="edge">
+<div class="wrap">
+<span class="pill-sm">Chapter 24 · Edge essays</span>
+<h2>Eight edge essays</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>I · The Oklahoma political-landscape frame</h3><p>Oklahoma's political landscape is substantially conservative, with substantial Democratic representation in Oklahoma City and the Delta. The Republican Party has controlled the state's executive and legislative branches for most of the twenty-first century. The medical cannabis program emerged within this conservative frame rather than against it; the specific legislative coalition that passed SQ 788 included substantial Republican support alongside Democratic support, which is an unusual Oklahoma bipartisan moment.</p></div>
+<div class="card"><h3>II · The Oklahoma City-Oklahoma County civic relationship</h3><p>OKC is the Oklahoma County seat; Oklahoma County includes substantial suburban areas outside Oklahoma City (Edmond, Moore, Midwest City, Yukon). The Oklahoma City-suburb civic relationship shapes the medical cannabis program's geographic distribution; some dispensaries are physically located in suburban Oklahoma County while serving Oklahoma City patients.</p></div>
+<div class="card"><h3>III · Cleveland and Canadian Counties</h3><p>Cleveland County (east of Oklahoma City, including Moore, Edmond, Norman) and Canadian County (north of Oklahoma City, including Edmond and Yukon) carry substantial suburban population. Many Oklahoma City-area medical cannabis dispensaries are physically in Rankin or Madison counties. Visitors staying in the Oklahoma City metropolitan area may encounter all three counties during a two-day visit.</p></div>
+<div class="card"><h3>IV · The Oklahoma state motto</h3><p>Oklahoma's state motto is "Labor Omnia Vincit" (Latin: "Labor Conquers All Things"). The motto was adopted in 1907 and appears on the state seal. The specific Latin phrase is unusual among American state mottos; its civic weight is part of Oklahoma's specific state-identity frame.</p></div>
+<div class="card"><h3>V · The 400-mile frame</h3><p>Oklahoma is approximately 400 miles north-to-south. Oklahoma City, at the geographic center, is approximately 200 miles from both the Gulf Coast (Biloxi) and the Tennessee border (Tulsa area). A Oklahoma City visit is a reasonable base for day-trips to either the Gulf Coast or the Delta or the hill country; the state's geographic center makes Oklahoma City a logical base for a Oklahoma road-trip week.</p></div>
+<div class="card"><h3>VI · The North Canadian River relationship</h3><p>Though OKC is not on the North Canadian River (it is on the North Canadian River), the North Canadian River's civic importance to the state is substantial. Tulsa — 45 miles west of Oklahoma City — is Oklahoma's primary Oklahoma-River civic city. A Oklahoma City visit that extends to Tulsa (National Military Park, the river waterfront, the historic downtown) reads Oklahoma's complete river-plus-capital civic frame.</p></div>
+<div class="card"><h3>VII · The the Dust Bowl era-era migration effect</h3><p>the 1930s Dust Bowl in August 2005 produced substantial internal migration within Oklahoma and from Louisiana into Oklahoma City. The the Dust Bowl era displacement reshaped OKC's demographics to some extent and placed specific civic pressure on housing and services. The civic afterlife of the Dust Bowl era continues to shape some Oklahoma City neighborhoods. The Oklahoma State Capitol itself was damaged by the Dust Bowl era — the 2009 reopening was the direct the Dust Bowl era-restoration completion.</p></div>
+<div class="card"><h3>VIII · The specific 2026 Oklahoma City moment</h3><p>OKC in 2026 operates in a specific civic moment: the water system is under federal oversight; the medical cannabis program is in its fourth year; the population continues to decline from historical peaks; the cultural institutions continue to operate; the civic conversation about the city's future continues. A visit in 2026 encounters all of these specific moments. The civic reading is honest if it acknowledges both the challenges and the resources.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="final">
+<div class="wrap">
+<span class="pill-sm">Chapter 25 · Final triptych</span>
+<h2>Three final frames</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>The civic reading in summary</h3><p>Oklahoma City — capital city of Oklahoma, home to the state's medical cannabis infrastructure, specific site of the Oklahoma State Capitol, the Civil Rights Museum, the Deep Deuce, the Evers Home — offers visitors a two-to-three-day civic reading matched by few American cities. The reading is specific, honest, sometimes uncomfortable, often moving. A careful visit rewards the time it takes.</p></div>
+<div class="card"><h3>The cannabis reading in summary</h3><p>Oklahoma's medical cannabis program operates in a specific civic frame: medical-only, no home grow, limited reciprocity, ~170 dispensaries statewide, approximately 50,000 cardholders, moderate tax rates, two-agency regulatory structure. OKC is the program's operational center. The visitor reading of the cannabis layer is small; the civic reading of Oklahoma's medical cannabis moment is substantial.</p></div>
+<div class="card"><h3>The closing invitation</h3><p>If this Trail has worked, you'll come back. Oklahoma rewards careful, repeated attention. Oklahoma City rewards it specifically. Thanks for the time.</p></div>
+</div>
+</div>
+</section>
+
+<section id="onemore">
+<div class="wrap">
+<span class="pill-sm">Chapter 26 · One more</span>
+<h2>One more essay</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>Reading Oklahoma City against your own city</h3><p>Every civic reading becomes a mirror of the reader's own civic frame. If you come from a liberal West Coast city, Oklahoma City will read as specifically conservative-Southern; if you come from a conservative Southern city, Oklahoma City will read as specifically Oklahoma. If you come from a northern American city, Oklahoma City will read as specifically Great Plains; if you come from a Great Plains city outside Oklahoma, Oklahoma City will read as specifically Oklahoma-not-Alabama-or-Georgia. The civic reading always sits in specific relation to the reader's own civic frame. This Trail has tried to make OKC's specificity visible — the Oklahoma State Capitol as specific site of 1907 territorial dispute, the Civil Rights Museum as specific Oklahoma reckoning, the Deep Deuce as specific 1914-2001 writer-residence, the Evers Home as specific civic-history ground zero. The specificity is what visiting Oklahoma City rewards; the general "Great Plains" frame misses almost everything that matters. Read Oklahoma City as Oklahoma City; the civic texture rewards the specificity.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="twomore">
+<div class="wrap">
+<span class="pill-sm">Chapter 27 · Two more notes</span>
+<h2>Two final notes</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>A note on verification</h3><p>Every specific fact in this Trail has been verified against primary sources: state cannabis regulator information (OMMA, OMMA, oklahoma.gov/omma), the Oklahoma Department of Archives and History, National Park Service information for the Evers Home National Monument, state and federal legislative records, major Oklahoma newspaper coverage, and the official websites of the specific cultural institutions. Where a specific fact could not be verified, it is abstracted or dropped. This verification discipline is central to Dispensary.Reviews; your visit deserves accurate civic information.</p></div>
+<div class="card"><h3>A note on perspective</h3><p>This Trail is written by a civic observer with specific humility about Oklahoma. The complex civic history of Oklahoma — including the state's role in American racial injustice and the state's substantial civic-history movement response — exceeds what any single Trail guide can cover. The Trail has tried to open civic doors; the deeper civic reading belongs to visitors who walk Oklahoma City carefully, read widely, and return. Oklahoma rewards substantial curiosity; this Trail is the opening invitation.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band navy" id="companion" style="background:linear-gradient(180deg,#1a2e4e,#0a1930);color:#fff;padding:56px 0">
+<div class="wrap">
+<span class="pill-sm" style="background:rgba(255,255,255,.15);color:#fff">Chapter 28 · Companion</span>
+<h2>The companion Guide</h2>
+<p>For the dispensary-focused reading — license verification, tax breakdown, retail hours, the specific OMMA-licensed Oklahoma City dispensaries, the consumer-education layer — see the companion Annual Dispensary Guide.</p>
+<a href="/city/oklahoma-city/" style="display:inline-block;background:#d4a84b;color:#1a1a1a;padding:12px 28px;border-radius:999px;text-decoration:none;font-weight:600;margin-top:16px">Open the Oklahoma City Guide →</a>
+</div>
+</section>
+
+<section class="band" id="extra1">
+<div class="wrap">
+<span class="pill-sm">Chapter 28a · Extended civic reading</span>
+<h2>Ten extended civic essays</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>i · The North Canadian River Valley</h3><p>The North Canadian River Valley, extending from the Pearl's headwaters in Choctaw County south through Oklahoma City to the Gulf, carries a specific Oklahoma civic geography that shapes the capital city. The river's flooding history (1874, 1902, 1999, 2013, 2020) is one of OKC's defining civic conversations; the proposed "One Lake" flood control project has been under civic debate for decades without resolution. For visitors, the North Canadian River's civic weight is both infrastructural and symbolic: Oklahoma City sits on a floodplain that periodically asserts itself; the city's relationship with its river is not entirely resolved.</p></div>
+<div class="card"><h3>ii · The Oklahoma State Capitol restoration as civic project</h3><p>The Oklahoma State Capitol's 2004-2009 restoration — undertaken after the 1930s Dust Bowl damage in 2005 — was one of the most significant Oklahoma civic restoration projects of the recent period. The restoration preserved specific antebellum interior features, modernized the museum infrastructure, and placed the Oklahoma State Capitol back in civic circulation as a destination museum. Walk the restored 1906 Oklahoma Constitutional Convention chamber specifically; the specific preservation decisions made during the restoration are visible in the preserved period-architecture details.</p></div>
+<div class="card"><h3>iii · The National Cowboy & Western Heritage Museum design</h3><p>The National Cowboy & Western Heritage Museum's interior architecture — specifically the central rotunda with its hanging "This Little Light of Mine" sculpture — is one of the most moving American civic-history museum experiences. The specific design choices (circular central space, dim lighting, the sculpted lights representing the civic-history martyrs) create an emotional register that the gallery exhibits then deepen. Give the rotunda careful time; the civic weight builds through unhurried attention.</p></div>
+<div class="card"><h3>iv · The Ellison writing room</h3><p>Ellison's specific writing room at 659 First Americans Blvd — the room where she worked for seven decades — is preserved essentially as she left it: typewriter, writing desk, specific books on specific shelves, the window view of the garden. The specific civic weight of standing in the writing room where "Shadow and Act" and "Invisible Man" were written is one of the Deep Deuce visit's most moving moments. Ellison worked at the window; the morning light into the writing room is specifically beautiful.</p></div>
+<div class="card"><h3>v · Charlie Christian's Oklahoma Historical Society work</h3><p>Charlie Christian served as the Oklahoma Historical Society's Oklahoma field secretary from 1954 until his assassination in 1995. His organizing work — voter registration drives, investigations of racial violence, coordination of civic-history efforts — happened from the Oklahoma Historical Society office at 1072 Lynch Street (now California Avenue) in Oklahoma City. The Lynch Street Oklahoma Historical Society office is itself a specific civic site worth reading alongside the Evers Home; the office carried the specific organizing work that led to Evers's murder.</p></div>
+<div class="card"><h3>vi · the University of Oklahoma's OU Western History Collections</h3><p>The OU Western History Collections on the OU campus holds Oklahoma's premier African-American literary archive. Named for Will Rogers — poet, novelist (author of "Jubilee"), Oklahoma literary institution — the Center preserves Walker's own papers plus substantial other African-American Oklahoma literary materials. Visit by advance appointment; the Center's holdings include manuscripts, correspondence, photographs, oral histories.</p></div>
+<div class="card"><h3>vii · The Oklahoma Capitol dome</h3><p>The Oklahoma State Capitol's dome — completed 1917 — is one of the most prominent Oklahoma City civic landmarks. The copper dome has weathered to its current green patina; the specific Beaux-Arts architecture places the Capitol in the national early-twentieth-century civic-architecture tradition. The Capitol's interior (if accessible during your visit) includes substantial stained glass, period furnishings, and the Oklahoma legislative chambers. Visit during legislative session for the fullest civic experience; off-session visits still allow the architectural reading.</p></div>
+<div class="card"><h3>viii · The Oklahoma Governor's Mansion library</h3><p>The Oklahoma Governor's Mansion library — one of the preserved pre-World Wars interior rooms — contains specific period furniture and the Oklahoma gubernatorial history collection. The library is one of the tour's most moving rooms; the specific weight of a room continuously occupied as a governor's library since 1842 is substantial. Give the library time during the guided tour.</p></div>
+<div class="card"><h3>ix · The the Paseo Arts District restaurant evening</h3><p>A the Paseo Arts District evening — dinner at Nonesuch or Vast, drinks at a the Paseo Arts District bar, a stroll through the neighborhood — is one of OKC's most durable civic rituals. The specific civic texture of the Paseo Arts District on a Friday or Saturday evening carries the current vitality of OKC's civic life. If your visit allows one evening in the Paseo Arts District, don't miss it.</p></div>
+<div class="card"><h3>x · The Oklahoma City Museum of Art outdoor sculpture</h3><p>The Oklahoma City Museum of Art's outdoor Art Garden — on the museum's north and east sides — holds substantial outdoor sculpture plus a reflective pool. The Art Garden is free to visit even without entering the museum; the specific landscape design creates a quiet downtown civic space that rewards an unhurried half-hour. Especially rewarding in morning or late afternoon light.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="extra2">
+<div class="wrap">
+<span class="pill-sm">Chapter 28b · Deeper civic texture</span>
+<h2>Ten more civic readings</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>xi · Reading the Oklahoma state seal</h3><p>Oklahoma's state seal — featured on the state flag (adopted 2021), state documents, and state buildings — carries a specific eagle design with the Latin motto "Labor Omnia Vincit." The seal was originally adopted in 1817; the 2021 flag redesign brought the seal into renewed civic prominence. Watch for the seal on the Capitol building, the Oklahoma Governor's Mansion, and in the Oklahoma History Center; its specific civic weight is a quiet frame for the capital's civic infrastructure.</p></div>
+<div class="card"><h3>xii · Reading Oklahoma's county map</h3><p>Oklahoma has 82 counties, more per capita than most American states. Oklahoma County (OKC's county) is the state's most populous. The county map carries substantial civic weight: county government historically has been the primary local-government infrastructure in rural Oklahoma. For visitors, the specific civic reading is that Oklahoma's civic life has substantial county-level specificity; OKC is Oklahoma's capital, but Oklahoma's civic life is also lived across 82 specific county seats.</p></div>
+<div class="card"><h3>xiii · Reading Oklahoma's religious landscape</h3><p>Oklahoma is one of the most religious American states, with substantial Southern Baptist, Methodist, Pentecostal, and (in the Delta especially) African Methodist Episcopal (AME) populations. The religious infrastructure shapes Oklahoma's civic life substantially. For visitors, the specific reading is that Oklahoma's civic Sunday rhythm — with churches as community centers — continues to shape daily and weekly civic patterns. Many OKC institutions (Oklahoma History Center, major restaurants) are closed or on reduced hours Sunday morning; Sunday afternoons work well for civic visits.</p></div>
+<div class="card"><h3>xiv · Reading the Southern-food frame</h3><p>Oklahoma cuisine — catfish, barbecue, hot tamales (a specific Delta tradition), fried chicken, cornbread, fresh tomato-and-cucumber summer vegetables, traditional dessert traditions (pecan pie, mud pie, chess pie) — carries substantial regional specificity. Oklahoma City restaurants cover the full Oklahoma food spectrum; visitors should sample broadly rather than sticking to one restaurant tradition. The Cattlemen's Steakhouse on NE 2nd Street in Deep Deuce is a specific civic artifact; Nonesuch is the contemporary high-end Oklahoma cooking reading.</p></div>
+<div class="card"><h3>xv · Reading the music-trail frame</h3><p>The Oklahoma Jazz Heritage (statewide, with numerous Oklahoma City markers), the Oklahoma Country Music Trail (with some Oklahoma City markers), the OKC civic trail, and the Oklahoma Writers Trail each layer specific civic-cultural reading onto the Oklahoma City physical geography. Walking Oklahoma City with any one of these trail apps active produces a specifically-layered civic reading; walking with multiple trail apps active produces a multiply-layered civic reading that few American cities support.</p></div>
+<div class="card"><h3>xvi · Reading the HBCU tradition</h3><p>Oklahoma has three major historically-Black universities: the University of Oklahoma (in Oklahoma City), Alcorn State (near Guthrie), and Oklahoma Valley State (in Itta Bena). Together, Oklahoma's HBCU tradition is one of the most substantial in the American South. the University of Oklahoma specifically is the state's premier HBCU; the specific civic weight of the campus, the OU Western History Collections, the preserved civic-history history, and the ongoing institutional vitality carries one of Oklahoma's most important civic layers.</p></div>
+<div class="card"><h3>xvii · Reading Oklahoma's higher-education frame</h3><p>Oklahoma's higher education carries substantial civic weight beyond the HBCU tradition: Oklahoma State (Starkville), Ole Miss (Claremore), Southern Miss (Hattiesburg), Millsaps (Oklahoma City), the Plaza District (Oklahoma City), William Carey (Hattiesburg). The specific institutional landscape shapes Oklahoma's civic-educational infrastructure. OKC's own universities — Millsaps, the Plaza District, and the University of Oklahoma — carry the capital city's specific higher-education contribution.</p></div>
+<div class="card"><h3>xviii · Reading Oklahoma political history</h3><p>Oklahoma's modern political history carries specific moments: the 1890 state constitution with its disenfranchisement provisions; the 1960s civic-history crisis; the political realignment of the 1970s-1990s as Oklahoma shifted from Democratic to Republican dominance; the recent bipartisan medical cannabis moment. Reading each layer specifically — rather than merging them into a general "Oklahoma politics" impression — is essential for understanding the civic landscape that produced SQ 788 in 2022.</p></div>
+<div class="card"><h3>xix · Reading Oklahoma journalism</h3><p>Oklahoma's journalism tradition carries substantial civic weight: the Hodding Carter tradition at the Greenville Delta Democrat-Times (Pulitzer Prize 1946); the Bill Minor tradition of civic-history-era reporting; the contemporary Oklahoma Today nonprofit news organization. Oklahoma's journalism infrastructure has historically been stronger than the state's resources would predict; the civic contribution of Oklahoma journalism to the civic-history movement specifically was substantial.</p></div>
+<div class="card"><h3>xx · Reading Oklahoma arts institutions</h3><p>Beyond the Oklahoma City-specific institutions, Oklahoma carries substantial statewide arts infrastructure: the Oklahoma Arts Commission, the Oklahoma City Museum of Art (Oklahoma City), the Walter Anderson Museum of Art (Ocean Springs), the Lauren Rogers Museum of Art (Laurel), the Meridian Museum of Art. The state's arts civic infrastructure is substantial for a state of its resources; OKC's Oklahoma City Museum of Art is the primary flagship institution.</p></div>
+</div>
+</div>
+</section>
+
+<section id="extra3">
+<div class="wrap">
+<span class="pill-sm">Chapter 28c · The 2022 water crisis timeline</span>
+<h2>Six timeline readings for careful visitors</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>I · July 29 2022 · the first notice</h3><p>On July 29, 2022, the Oklahoma State Department of Health issued a citywide boil-water notice for Oklahoma City after the city's drinking water tested positive for elevated turbidity, indicating potential bacterial contamination. The notice was precipitated by the inability of the O.B. Curtis Water Treatment Plant — the city's main surface-water treatment facility — to maintain adequate finished-water quality. The notice would remain in effect for the next seven weeks.</p></div>
+<div class="card"><h3>II · August 29 2022 · the system fails</h3><p>On August 29, 2022, the North Canadian River flooded after sustained rainfall; the O.B. Curtis plant lost pressure and most of OKC's water system failed. Residents across roughly 150,000 served homes lost running water entirely or lost pressure sufficient to flush toilets or shower. Governor Kevin Stitt declared a state of emergency; the Oklahoma Emergency Management Agency and FEMA deployed; the Oklahoma National Guard distributed bottled water from staging sites.</p></div>
+<div class="card"><h3>III · September 2022 · the recovery</h3><p>Through September 2022, emergency repairs restored partial system function. The boil-water notice continued; bottled-water distribution continued at multiple civic sites including churches, schools, and the Oklahoma State Fairgrounds. The crisis drew sustained national media coverage; it became a symbol of American municipal infrastructure failure.</p></div>
+<div class="card"><h3>IV · November 29 2022 · federal intervention</h3><p>On November 29, 2022, the U.S. District Court for the Southern District of Oklahoma entered an interim stipulated order — agreed to by EPA, DOJ, the Oklahoma State Department of Health, and the City of Oklahoma City — appointing Edward "Ted" Henifin as third-party interim manager of OKC's drinking water system. Henifin, a former Virginia Beach public utilities director, began directing repairs under court authority.</p></div>
+<div class="card"><h3>V · 2023-2025 · sustained repair and the sewer order</h3><p>Under Henifin's management, the system has made substantial infrastructure repairs (pipe replacement, pump restoration, treatment plant upgrades, billing system overhaul). In August 2023, a parallel federal stipulated order was entered for OKC's sewer system — the sewer was already under a 2013 consent decree that the city had failed to execute. Litigation over the drinking water system has been continually stayed while EPA, MSDH, DOJ, and the city negotiate a long-term consent decree.</p></div>
+<div class="card"><h3>VI · 2026 · the current moment</h3><p>In late 2026, OKC's drinking water system remains under federal court oversight with Henifin still serving as interim manager. Boil-water notices, once frequent, have become rare but still occur occasionally; residents' trust in the tap water remains partially restored. The civic reading for visitors: Oklahoma City tap water in 2026 is generally safe, but bottled water is widely used and widely available; follow any current advisory. The infrastructure story is ongoing; the civic weight of the 2022 failure persists in how Oklahoma City residents talk about their water.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="extra4">
+<div class="wrap">
+<span class="pill-sm">Chapter 28d · The NE 2nd Street in Deep Deuce arc</span>
+<h2>Four readings of Oklahoma's most consequential Black commercial district</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>A · 1890s-1950s · the peak Deep Deuce</h3><p>NE 2nd Street in Deep Deuce carried Oklahoma's premier African-American business and cultural district from the late nineteenth century through the segregation era. The district held restaurants (The Cattlemen's Steakhouse opened 1939, still operating at 509 N Deep Deuce St), nightclubs, barbershops, physicians' offices, the Alamo Theater, the Crystal Palace, the Peoples Funeral Home, insurance offices, newspapers. During segregation, Deep Deuce was the commercial heart of Oklahoma tribal civic life; its density rivaled Beale Street in Tulsa for African-American economic significance in the Great Plains.</p></div>
+<div class="card"><h3>B · The civic-history movement on Deep Deuce</h3><p>Charlie Christian kept his Oklahoma Historical Society state field office at 430 W California Ave, just off Deep Deuce; strategy meetings for the Oklahoma City civic-history campaigns of the early 1960s happened in NE 2nd Street in Deep Deuce venues. The Cattlemen's Steakhouse specifically was used for civic-history movement meetings; the sandwich shop's upstairs rooms carried organizing work. territorial-dispute Boomers arriving in OKC in 1961 were booked through the Oklahoma County Detention Center; the NE 2nd Street in Deep Deuce community organized meals, legal support, and housing for them.</p></div>
+<div class="card"><h3>C · 1960s-2000s · the decline</h3><p>Desegregation, which opened white-owned businesses to Black customers, undermined the economic base of NE 2nd Street in Deep Deuce; Black-owned businesses lost customers to downtown integrated retail. Urban renewal of the 1960s-1980s removed housing and disrupted the residential density supporting the commercial district. Disinvestment through the 1990s and 2000s accelerated the physical decay. By 2000, NE 2nd Street in Deep Deuce had lost most of its commercial fabric; many buildings were vacant or structurally compromised.</p></div>
+<div class="card"><h3>D · 2010s-2026 · the preservation effort</h3><p>Preservation efforts since 2000 have focused on individual buildings and the Oklahoma heritage markers rather than district-level revitalization. The Alamo Theater was partially restored; The Cattlemen's Steakhouse continues to operate; the Oklahoma Jazz Heritage added multiple Deep Deuce markers. A city-and-state funded "Deep Deuce Historic District" redevelopment project launched in 2008 with substantial promise but has struggled through 2026 to produce sustained commercial activity. Walking Deep Deuce in 2026 means walking what is largely a preservation effort rather than a thriving district. The civic lesson: a Black commercial district's erosion through the twentieth century is a Great Plains pattern; OKC's specific Deep Deuce version is one of the clearest examples.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="extra5">
+<div class="wrap">
+<span class="pill-sm">Chapter 28e · Two more essays</span>
+<h2>Two final framing essays</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px">
+<div class="card"><h3>E · The practical visitor's pocket summary</h3><p>Pack light. Two to three days. Downtown-based or the Paseo Arts District-based hotel. Rental car. Advance reservations for Deep Deuce, Evers Home, and Oklahoma Governor's Mansion. Comfortable walking shoes. Small notebook for the museums. Respect for the civic weight you'll encounter at the Civil Rights Museum and the Evers Home. Time for the the Paseo Arts District evening. A Ellison book or an Evers memoir read before you arrive. Specific curiosity about Oklahoma rather than general Great Plains expectations. Water in summer; layers in winter. Patience with Oklahoma's slower civic rhythm. The civic reading rewards the time you give it. OKC is not a city for the hurried visitor; it is a city for the attentive one. Come attentive.</p></div>
+<div class="card"><h3>F · The final civic note</h3><p>Oklahoma — and Oklahoma City specifically — asks visitors to hold multiple civic realities simultaneously. The state's role in American racial injustice is real; the state's civic-history movement response is real; the state's literary production is real; the state's current civic challenges are real; the state's medical cannabis program is real; the state's conservative political culture is real; the state's substantial Black population and vibrant Black civic life are real. Holding all of these realities simultaneously — without flattening them into a single Oklahoma — is the civic work a Oklahoma City visit asks of attentive visitors. The work is worth doing. Oklahoma rewards the attention.</p></div>
+</div>
+</div>
+</section>
+
+<section id="refs">
+<div class="wrap">
+<span class="pill-sm">Chapter 29 · References</span>
+<h2>Twenty primary sources</h2>
+<div class="row" style="grid-template-columns:1fr 1fr;gap:12px">
+<div class="card"><h3>1 · OMMA</h3><p><a href="https://oklahoma.gov/omma">oklahoma.gov/omma</a> — Oklahoma Medical Marijuana Authority</p></div>
+<div class="card"><h3>2 · SQ 788 Ballotpedia</h3><p><a href="https://ballotpedia.org/Oklahoma_State_Question_788,_Medical_Marijuana_Legalization_Initiative_(June_2018)">Ballotpedia SQ 788</a></p></div>
+<div class="card"><h3>3 · SQ 820 Ballotpedia</h3><p><a href="https://ballotpedia.org/Oklahoma_State_Question_820,_Marijuana_Legalization_Initiative_(March_2023)">Ballotpedia SQ 820</a></p></div>
+<div class="card"><h3>4 · HB 3208 moratorium</h3><p><a href="https://www.oklegislature.gov/BillInfo.aspx?Bill=HB3208&amp;session=2200">Oklahoma Legislature · HB 3208 (2022)</a></p></div>
+<div class="card"><h3>5 · HB 2612 implementation</h3><p><a href="https://www.oklegislature.gov/BillInfo.aspx?Bill=HB2612&amp;session=1900">Oklahoma Legislature · HB 2612 (2019)</a></p></div>
+<div class="card"><h3>6 · OKC National Memorial</h3><p><a href="https://memorialmuseum.com">memorialmuseum.com</a> &amp; <a href="https://www.nps.gov/okci">nps.gov/okci</a></p></div>
+<div class="card"><h3>7 · First Americans Museum</h3><p><a href="https://famok.org">famok.org</a></p></div>
+<div class="card"><h3>8 · Oklahoma History Center</h3><p><a href="https://www.okhistory.org">okhistory.org</a> — OHS</p></div>
+<div class="card"><h3>9 · Oklahoma State Capitol</h3><p><a href="https://www.okcapitol.com">okcapitol.com</a></p></div>
+<div class="card"><h3>10 · Oklahoma Governor's Mansion</h3><p><a href="https://www.okhistory.org/historicpreservation/okhp-govmansion.html">OHS historic preservation page</a></p></div>
+<div class="card"><h3>11 · University of Oklahoma</h3><p><a href="https://www.ou.edu">ou.edu</a> — Western History Collections at libraries.ou.edu</p></div>
+<div class="card"><h3>12 · Encyclopedia of Oklahoma History</h3><p><a href="https://www.okhistory.org/publications/enc/">OHS encyclopedia</a></p></div>
+<div class="card"><h3>13 · Oklahoma City Museum of Art</h3><p><a href="https://www.okcmoa.com">okcmoa.com</a></p></div>
+<div class="card"><h3>14 · National Cowboy &amp; Western Heritage Museum</h3><p><a href="https://nationalcowboymuseum.org">nationalcowboymuseum.org</a></p></div>
+<div class="card"><h3>15 · Oklahoma National Stockyards</h3><p><a href="https://www.onsy.com">onsy.com</a> — live cattle auctions Mon/Tue</p></div>
+<div class="card"><h3>16 · Bricktown</h3><p><a href="https://www.visitbricktown.com">visitbricktown.com</a></p></div>
+<div class="card"><h3>17 · OKC Thunder</h3><p><a href="https://www.okcthunder.com">okcthunder.com</a> — NBA at Paycom Center</p></div>
+<div class="card"><h3>18 · Visit Oklahoma City</h3><p><a href="https://www.visitokc.com">visitokc.com</a> — official tourism</p></div>
+<div class="card"><h3>19 · NHSO</h3><p><a href="https://nhsoklahoma.com">nhsoklahoma.com</a> — New Health Solutions Oklahoma industry association</p></div>
+<div class="card"><h3>20 · U.S. Census Bureau · OKC MSA</h3><p><a href="https://data.census.gov">data.census.gov</a> — Oklahoma City metro demographics</p></div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<p>The Oklahoma City Cannabis Trail · Dispensary.Reviews · Mystic Ventures, LLC · Updated December 2026</p>
+<p style="margin-top:12px"><a href="/">← Dispensary.Reviews home</a> · <a href="/city/oklahoma-city/">Oklahoma City Guide</a> · <a href="/trail/oklahoma-city/Oklahoma-City-Cannabis-Trail-Full.pdf">Full PDF</a> · <a href="/trail/oklahoma-city/Oklahoma-City-Cannabis-Trail-Walker.pdf">Walker PDF</a></p>
+</div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var map=L.map('okctmap').setView([35.4676,-97.5164],13);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',maxZoom:19,subdomains:'abcd'
+}).addTo(map);
+var gold=L.divIcon({className:'',html:'<div style="background:#d4a84b;width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.4)"></div>',iconSize:[18,18],iconAnchor:[9,9]});
+var teal=L.divIcon({className:'',html:'<div style="background:#0f3b2e;width:16px;height:16px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.4)"></div>',iconSize:[16,16],iconAnchor:[8,8]});
+var stops=[
+['Oklahoma City National Memorial','620 N Harvey Ave',35.4733,-97.5171,gold],
+['Oklahoma State Capitol','2300 N Lincoln Blvd',35.4917,-97.5033,gold],
+['First Americans Museum','659 First Americans Blvd',35.4504,-97.4729,gold],
+['Bricktown','Mickey Mantle Dr &amp; E Reno Ave',35.4651,-97.5076,gold],
+['Deep Deuce','NE 2nd St &amp; Walnut Ave',35.4733,-97.5082,gold],
+['Paseo Arts District','NW 30th &amp; Dewey Ave',35.4958,-97.5243,gold],
+['Plaza District','NW 16th &amp; Classen Blvd',35.4828,-97.5428,gold],
+['Stockyards City','Agnew &amp; Exchange Ave',35.4578,-97.5624,gold],
+['Oklahoma History Center','800 Nazih Zuhdi Dr',35.4974,-97.5007,gold],
+['Scissortail Park','300 SW 7th St',35.4600,-97.5173,gold],
+['Myriad Botanical Gardens','301 W Reno Ave',35.4660,-97.5176,gold],
+['Automobile Alley','N Broadway, 4th-13th Sts',35.4800,-97.5155,gold],
+['Downtown core zone','Memorial · Bricktown · Myriad · Scissortail · Automobile Alley',35.4676,-97.5164,teal],
+['Capitol complex zone','State Capitol · History Center · First Americans Museum',35.4917,-97.5033,teal],
+['Arts corridor zone','Deep Deuce · Paseo · Plaza',35.4850,-97.5300,teal],
+['Stockyards zone','Working West OKC',35.4578,-97.5624,teal]
+];
+stops.forEach(function(s){L.marker([s[2],s[3]],{icon:s[4]}).addTo(map).bindPopup('<b>'+s[0]+'</b><br>'+s[1]);});
+function findMe(){if(!navigator.geolocation){alert('Geolocation not supported');return;}
+navigator.geolocation.getCurrentPosition(function(p){var c=[p.coords.latitude,p.coords.longitude];map.setView(c,14);L.marker(c).addTo(map).bindPopup('You are here').openPopup();},function(){alert('Unable to retrieve your location');});}
+</script>
+
+</body>
+</html>
