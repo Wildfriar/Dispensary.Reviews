@@ -186,7 +186,24 @@ const urls = [
   ...builtCities.map(c => ({ loc: SITE + c.url, prio: '0.75', freq: 'monthly' })),
   // Long-tail lightweight city directory pages
   ...builtCityDirs.map(c => ({ loc: SITE + c.url, prio: '0.5', freq: 'monthly' })),
+  // Hand-researched city Guides and Cannabis Trails (site/city/<slug>/, site/trail/<slug>/) and the
+  // guidebook/trail region hubs. These were missing from the sitemap entirely before.
+  ...['city', 'trail'].flatMap(dir => {
+    const root = path.join(__dirname, '..', 'site', dir);
+    return fs.existsSync(root) ? fs.readdirSync(root, { withFileTypes: true })
+      .filter(e => e.isDirectory() && fs.existsSync(path.join(root, e.name, 'index.html')))
+      .map(e => ({ loc: SITE + '/' + dir + '/' + e.name + '/', prio: dir === 'city' ? '0.8' : '0.75', freq: 'monthly' })) : [];
+  }),
+  ...['guides', 'trails'].flatMap(hub => {
+    const root = path.join(out, hub);
+    const list = [];
+    (function walk(d, rel) { if (!fs.existsSync(d)) return; if (fs.existsSync(path.join(d, 'index.html'))) list.push({ loc: SITE + '/' + hub + '/' + rel, prio: '0.6', freq: 'monthly' });
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) if (e.isDirectory()) walk(path.join(d, e.name), rel + e.name + '/'); })(root, '');
+    return list;
+  }),
 ];
+// One entry per URL (the hand-built guides can overlap builtCities / the hard-coded Denver entry).
+for (let i = urls.length - 1; i >= 0; i--) if (urls.findIndex(u => u.loc === urls[i].loc) !== i) urls.splice(i, 1);
 fs.writeFileSync(path.join(out, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
