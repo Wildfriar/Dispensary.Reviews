@@ -779,7 +779,7 @@ async function drawMap(el,listings,focus,fitPts){
  const allFree=el.dataset.allpins==='1'||pts.every(p=>pinTier(p)==='free');
  const zc=()=>{const z=m.getZoom();el.classList.toggle('z-lbl',z>=11);el.classList.toggle('z-local',z>=12||allFree)};
  m.on('zoomend',zc);
- if(fitPts&&fitPts.length){const b=L.latLngBounds(fitPts.map(p=>[p.lt,p.ln]));m.fitBounds(b,{padding:[20,20]})}
+ if(fitPts&&fitPts.length){const b=L.latLngBounds(fitPts.map(p=>[p.lt,p.ln]));m.fitBounds(b,{padding:[28,28],maxZoom:14})}
  else if(pts.length===1){m.setView([pts[0].lt,pts[0].ln],13)}
  else{const b=L.latLngBounds(pts.map(p=>[p.lt,p.ln]));m.fitBounds(b,{padding:[28,28],maxZoom:14})}
  zc();
@@ -1037,7 +1037,9 @@ function route(){const h=(location.hash||'#home').slice(1);updateSeo(h);$('#mnav
  else {app.innerHTML=home();if(window.requestIdleCallback){requestIdleCallback(renderGeoRow,{timeout:1500})}else{setTimeout(renderGeoRow,800)}renderFeatured()}
  scrollTo(0,0);bindHome();requestAnimationFrame(startRegionMarquees)}
 function featAuto(){marquee(document.querySelector('.featscroll'));}
-function renderRes(){$('#app').innerHTML=results();const fit=UI.state?D.listings.filter(l=>l.s===UI.state&&l.lt!=null&&l.ln!=null):null;const pins=scope().filter(l=>l.sel);requestAnimationFrame(()=>{drawMap($("#mapc"),pins,null,fit&&fit.length?fit:(pins.length?pins:null));featAuto()});
+// Explore map mirrors the list: only the listings shown on the left (featured + current page),
+// all tiers, with the tier pin styles; the map fits to them.
+function renderRes(){$('#app').innerHTML=results();const pins=(UI._pg||[]).filter(l=>l.lt!=null&&l.ln!=null);const fit=pins.length?pins:(UI.state?D.listings.filter(l=>l.s===UI.state&&l.lt!=null&&l.ln!=null):null);requestAnimationFrame(()=>{const mc=$("#mapc");if(mc)mc.dataset.allpins='1';drawMap(mc,pins,null,fit&&fit.length?fit:null);featAuto()});
  const on=(id,k)=>{const el=$('#'+id);if(el)el.onchange=()=>{UI[k]=el.value;UI.page=1;renderRes()}};
  on('fs','state');on('ft','type');const fo=$('#fo');fo.onchange=()=>{UI.sort=fo.value||'rel';renderRes()};
  [$('#freset'),$('#freset2')].forEach(b=>b&&(b.onclick=()=>{setF({});renderRes()}));const fab=$('#mapfab');fab.onclick=()=>{const on=$('#res').classList.toggle('showmap');fab.querySelector('span').textContent=on?'List':'Map';if(on){scrollTo(0,0);requestAnimationFrame(()=>drawMap($("#mapc"),scope().filter(l=>l.sel),null))}};
