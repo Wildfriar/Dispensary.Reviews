@@ -53,10 +53,10 @@
     const l = cache[slug];
     if (!l) return;
 
-    // Premium pages (js/premium.js) already show phone, website and Contact in
+    // Premium and Select pages (js/premium.js) already show phone, website and Contact in
     // their action bar, and are owned listings: no contact strip, no claim button.
     const spa = window.__dr && window.__dr.D && window.__dr.D.listings.find(x => x.id === slug);
-    if (spa && spa.prem) { const s = document.getElementById('api-contact-strip'); if (s) s.remove(); return; }
+    if (spa && (spa.prem || spa.sel)) { const s = document.getElementById('api-contact-strip'); if (s) s.remove(); return; }
 
     // Fill in hero image if the main SPA fell back to placeholder.
     const hero = document.querySelector('#pano img');
