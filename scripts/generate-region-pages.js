@@ -338,7 +338,8 @@ function render(outDir, D) {
 
     // Region pages — state tiles (gradient + state outline, or photo override)
     for (const [rSlug,r] of Object.entries(REGIONS)) {
-      const stateTiles = r.states.map(code=>{
+      // States with published guides/trails first, then the rest (original order within each group).
+      const stateTiles = [...r.states].sort((x,y)=>((have[y]||[]).length>0?1:0)-((have[x]||[]).length>0?1:0)).map(code=>{
         const name = stateName[code] || code;
         const nCities = (CITIES_BY_STATE[code]||[]).length;
         const haveN = (have[code]||[]).length;
@@ -374,7 +375,8 @@ function render(outDir, D) {
         const style = STATE_STYLE[code] || ['#026873','#005560','#ffffff'];
         const [a,b,ink] = style;
         const cityCoords = CITY_COORDS[code] || {};
-        const cityTiles = cities.map(citySlug=>{
+        // Published ("Available") cities first, then Coming soon; original order kept within each group.
+        const cityTiles = [...cities].sort((x,y)=>(cityTarget(flow,code,y)?1:0)-(cityTarget(flow,code,x)?1:0)).map(citySlug=>{
           const target = cityTarget(flow, code, citySlug);
           const cName = titleCase(citySlug);
           const coord = cityCoords[citySlug] || null;
