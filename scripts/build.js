@@ -397,3 +397,29 @@ let spaced = 0;
   }
 })(out);
 console.log(`Layout normalization: equal-height rules on ${spaced} guide/trail page${spaced === 1 ? '' : 's'}`);
+
+// ---------- Mobile fixes for every static page (guides, trails, laws, strains, deals, states, legal, auth) ----------
+// Measured at 390px wide: the city-guide compare dropdowns overflowed (~635px), the law/strain/deal
+// headers' nav row overflowed (~520px), and nav/footer links were 15-17px tall tap targets.
+const MOBILE_STD = '<style id="dr-mobile-std">@media(max-width:760px){' +
+  '#compare-tool select{width:100%!important;max-width:100%!important;box-sizing:border-box}#compare-tool>div{flex-wrap:wrap}' +
+  'select,input,textarea{max-width:100%}' +
+  'header.top{flex-wrap:wrap;gap:6px 14px;padding:12px 16px!important}header.top .nav{flex-wrap:wrap;gap:0 16px}' +
+  'header .nav a,header nav a,footer a,.foot a,.footer a{display:inline-block;padding:10px 0}' +
+  'table{display:block;max-width:100%;overflow-x:auto}' +
+  '}</style>';
+let mobiled = 0;
+(function mobilize(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) { mobilize(p); continue; }
+    if (!e.name.endsWith('.html')) continue;
+    const rel = path.relative(out, p).split(path.sep).join('/');
+    if (rel === 'index.html' || rel.startsWith('_')) continue; // the SPA carries its own mobile CSS
+    const html = fs.readFileSync(p, 'utf8');
+    if (html.includes('id="dr-mobile-std"') || !html.includes('</head>')) continue;
+    fs.writeFileSync(p, html.replace('</head>', MOBILE_STD + '</head>'));
+    mobiled++;
+  }
+})(out);
+console.log(`Mobile fixes injected into ${mobiled} static page${mobiled === 1 ? '' : 's'}`);
