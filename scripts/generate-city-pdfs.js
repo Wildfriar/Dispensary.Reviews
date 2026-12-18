@@ -28,6 +28,10 @@ section,.sec,.band,.wrap{padding-top:8px!important;padding-bottom:8px!important;
 h1{font-size:24px!important}h2{font-size:17px!important;margin:6px 0!important}h3{font-size:13.5px!important;margin:4px 0!important}p,li{margin:3px 0!important}
 .card,.prof,.tev,article{padding:8px 10px!important;box-shadow:none!important}svg:not(.keep){display:none!important}
 section{break-inside:auto}h2,h3{break-after:avoid}
+/* pocket edition: two text columns; the reference library stays in the full edition */
+body{column-count:2;column-gap:16px;column-rule:1px solid #ddd}header,footer,nav,.hero{column-span:all}
+#refs,#references,section.refs,.reflib,[id*="reference"]{display:none!important}
+table{font-size:10px!important}
 </style>`;
 
 const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json', '.pdf': 'application/pdf' };
