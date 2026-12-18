@@ -12,6 +12,10 @@
 // Usage:
 //   node scripts/build-premium-profiles.js import <dir> [--apply] [--concurrency 6]
 //   node scripts/build-premium-profiles.js json
+//   node scripts/build-premium-profiles.js import <dir> --tier select [--apply]
+//       Select mode: logo + up to 3 photos only, uploaded to dispensary/select/<slug>/...,
+//       saved as listings.selectProfile {logo, logoDark, photos, at, siteHost}. data.js picks
+//       them up via scripts/inject-details-into-data.js (fields logo, lgd, pics).
 //
 // Env (from .env via dotenv): MONGODB_URI, MONGODB_DB, CLOUDINARY_CLOUD_NAME,
 // CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET. Values are never printed.
@@ -26,6 +30,8 @@ const flag = (n, d) => { const i = args.indexOf('--' + n); if (i < 0) return d; 
 const APPLY = !!flag('apply', false);
 const CONC = parseInt(flag('concurrency', 6), 10) || 6;
 const OUT_DIR = path.join(__dirname, '..', 'site', 'pp');
+const TIER = flag('tier', 'premium') === 'select' ? 'select' : 'premium';
+const MAXPH = TIER === 'select' ? 3 : 6;
 const BLOCKED_HOSTS = /(^|\.)(localdatacdn\.com|leafly\.com|weedmaps\.com|yelp\.com|googleusercontent\.com|google\.com|gstatic\.com|fbcdn\.net|facebook\.com|instagram\.com|cdninstagram\.com|tripadvisor\.)/i;
 
 const str = (v, max) => (typeof v === 'string' && v.trim()) ? v.trim().replace(/\s+/g, ' ').slice(0, max || 2000) : null;
@@ -118,7 +124,7 @@ async function importCmd(dir) {
 
   const c = new MongoClient(process.env.MONGODB_URI); await c.connect();
   const col = c.db(process.env.MONGODB_DB || 'dispensary_reviews').collection('listings');
-  const docs = await col.find({ featureTier: 'premium', slug: { $in: slugs } }, { projection: { slug: 1, website: 1 } }).toArray();
+  const docs = await col.find({ featureTier: TIER, slug: { $in: slugs } }, { projection: { slug: 1, website: 1 } }).toArray();
   const R = { premiumMatched: docs.length, logos: 0, photos: 0, rejected: [], withStory: 0, withLicense: 0, withHighlights: 0 };
   const ops = [];
 
@@ -134,7 +140,7 @@ async function importCmd(dir) {
         if (!APPLY) logo = '(dry-run)';
         else {
           const f = await fetchImage(r.logo);
-          if (f.buf) { try { const up = await upload(cloudinary, f.buf, f.ct, `dispensary/premium/${doc.slug}/logo`); logo = deliver(up, 240).replace('/upload/f_auto,', '/upload/f_png,'); logoDark = isLight(up); R.logos++; } catch (e) { R.rejected.push({ slug: doc.slug, url: r.logo, why: 'upload: ' + (e.message || '').slice(0, 80) }); } }
+          if (f.buf) { try { const up = await upload(cloudinary, f.buf, f.ct, `dispensary/${TIER}/${doc.slug}/logo`); logo = deliver(up, 240).replace('/upload/f_auto,', '/upload/f_png,'); logoDark = isLight(up); R.logos++; } catch (e) { R.rejected.push({ slug: doc.slug, url: r.logo, why: 'upload: ' + (e.message || '').slice(0, 80) }); } }
           else R.rejected.push({ slug: doc.slug, url: r.logo, why: f.err });
         }
       }
@@ -142,6 +148,7 @@ async function importCmd(dir) {
       const photos = [];
       let n = 0;
       for (const p of (r.photos || []).slice(0, 6)) {
+        if (photos.length >= MAXPH) break;
         const u = https(p && p.url);
         if (!okImg(u)) { if (u) R.rejected.push({ slug: doc.slug, url: u, why: 'blocked host' }); continue; }
         const k = ['storefront', 'interior', 'team', 'brand', 'other'].includes(p.kind) ? p.kind : 'other';
@@ -151,7 +158,7 @@ async function importCmd(dir) {
         if (!f.buf) { R.rejected.push({ slug: doc.slug, url: u, why: f.err }); continue; }
         if (/svg/.test(f.ct)) { R.rejected.push({ slug: doc.slug, url: u, why: 'svg photo' }); continue; }
         try {
-          const up = await upload(cloudinary, f.buf, f.ct, `dispensary/premium/${doc.slug}/photo-${++n}`);
+          const up = await upload(cloudinary, f.buf, f.ct, `dispensary/${TIER}/${doc.slug}/photo-${++n}`);
           if ((up.width || 0) < 400 || (up.height || 0) < 250) { R.rejected.push({ slug: doc.slug, url: u, why: `too small ${up.width}x${up.height}` }); await cloudinary.uploader.destroy(up.public_id).catch(() => {}); n--; continue; }
           photos.push({ u: deliver(up, 1400), c: cap, k, from: u, pageUrl: https(p.pageUrl) });
           R.photos++;
@@ -160,8 +167,10 @@ async function importCmd(dir) {
       if (prof.story.length) R.withStory++;
       if (prof.lic) R.withLicense++;
       if (prof.hl.length) R.withHighlights++;
-      const premiumProfile = { ...prof, logo, logoDark, photos, at: new Date(), siteHost };
-      ops.push({ updateOne: { filter: { _id: doc._id }, update: { $set: { premiumProfile, updatedAt: new Date() } } } });
+      const set = TIER === 'select'
+        ? { selectProfile: { logo, logoDark, photos: photos.map(({ u, c, k, from, pageUrl }) => ({ u, c, k, from, pageUrl })), at: new Date(), siteHost } }
+        : { premiumProfile: { ...prof, logo, logoDark, photos, at: new Date(), siteHost } };
+      ops.push({ updateOne: { filter: { _id: doc._id }, update: { $set: { ...set, updatedAt: new Date() } } } });
       process.stdout.write(`\r[premium] ${ops.length}/${docs.length}`);
     }
   }

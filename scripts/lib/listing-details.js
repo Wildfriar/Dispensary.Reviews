@@ -163,17 +163,23 @@ function toSpaFields(doc) {
   else if (doc.janeId) o.jane = doc.janeId;
   if (doc.menuUrl && !o.dutchie && !o.jane) o.menu = doc.menuUrl;
   if (doc.enrichment && doc.enrichment.at) { o.v = 1; o.src = SRC_LINE; }
+  // Select profile media (Cloudinary URLs from the store's own site); Premium uses /pp/<slug>.json instead.
+  const sp = doc.featureTier === 'select' && doc.selectProfile;
+  if (sp && sp.logo && /^https:\/\/res\.cloudinary\.com\//.test(sp.logo)) { o.logo = sp.logo; if (sp.logoDark) o.lgd = 1; }
+  const pics = sp ? (sp.photos || []).filter(p => p && /^https:\/\/res\.cloudinary\.com\//.test(p.u)).slice(0, 3).map(p => ({ u: p.u, c: p.c || '' })) : [];
+  if (pics.length) o.pics = pics;
   return o;
 }
 
 // Keys toSpaFields manages (dutchie/jane are left alone when Mongo has none,
 // because the menu matchers may have set them).
-const SPA_KEYS = ['ph', 'web', 'desc', 'hrs', 'hw', 'pay', 'am', 'prod', 'menu', 'src', 'v'];
+const SPA_KEYS = ['ph', 'web', 'desc', 'hrs', 'hw', 'logo', 'lgd', 'pics', 'pay', 'am', 'prod', 'menu', 'src', 'v'];
 
 // Projection for the Mongo fields toSpaFields reads.
 const DETAIL_PROJECTION = {
   phone: 1, website: 1, description: 1, hours: 1, hoursNote: 1, hoursWeekly: 1, paymentMethods: 1,
   amenities: 1, productCategories: 1, dutchieSlug: 1, janeId: 1, menuUrl: 1, 'enrichment.at': 1,
+  featureTier: 1, selectProfile: 1,
 };
 
 module.exports = {

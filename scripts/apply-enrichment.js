@@ -16,6 +16,8 @@
 //
 // Dry run by default. Pass --apply to write.
 // Usage: node scripts/apply-enrichment.js <dir> [--apply] [--report <file>] [--only slug1,slug2]
+// --refresh-desc replaces short/boilerplate descriptions with the researched one;
+// --refresh-desc-all replaces every description that has a researched replacement.
 // --only limits the run to those slugs (e.g. newly tiered listings), leaving the rest untouched.
 require('dotenv').config({ quiet: true });
 const fs = require('fs');
@@ -25,6 +27,8 @@ const L = require('./lib/listing-details.js');
 
 const args = process.argv.slice(2);
 const dir = args.find(a => !a.startsWith('--'));
+const REFRESH_DESC = args.includes('--refresh-desc') || args.includes('--refresh-desc-all');
+const REFRESH_DESC_ALL = args.includes('--refresh-desc-all');
 const APPLY = args.includes('--apply');
 const reportIdx = args.indexOf('--report');
 const reportFile = reportIdx > -1 ? args[reportIdx + 1] : null;
@@ -119,9 +123,13 @@ const hostPath = u => { try { const x = new URL(L.normUrl(u)); return (x.host.re
       R.websiteRemoved.push({ slug: doc.slug, website: doc.website, notes: r.notes });
     }
 
-    if (r && r.description && !(doc.description && doc.description.trim())) {
+    // --refresh-desc also replaces a current description that is very short or is a
+    // legal/health warning rather than a store description (old text kept in enrichment.previous).
+    const curDesc = (doc.description || '').trim();
+    const weakDesc = !curDesc || REFRESH_DESC_ALL || (REFRESH_DESC && (curDesc.length < 160 || /keep (out of reach|away from) children|not approved by the fda|for use (only )?by (qualified|registered)|pregnan/i.test(curDesc)));
+    if (r && r.description && weakDesc) {
       const d = L.cleanText(r.description);
-      if (d.length >= 40) { set.description = d; R.descFilled++; }
+      if (d.length >= 40) { set.description = d; if (curDesc) previous.description = curDesc; R.descFilled++; }
     }
 
     const products = r ? L.cleanProducts(r.products) : [];
@@ -143,9 +151,13 @@ const hostPath = u => { try { const x = new URL(L.normUrl(u)); return (x.host.re
     if (status === 'unknown') R.unknownStatus++;
     if (r && r.notes && PROBLEM.test(r.notes)) R.websiteProblems.push({ slug: doc.slug, name: doc.name, website: doc.website || null, notes: r.notes });
 
+    // Keep audit fields from earlier runs (websiteFix, nameFix, older `previous` values, ...).
+    const old = doc.enrichment || {};
     set.enrichment = {
+      ...old,
       at: now, method: 'web-research', researched: !!r, status,
-      sources: (r && r.sources) || {}, notes: (r && r.notes) || null, previous,
+      sources: { ...(old.sources || {}), ...((r && r.sources) || {}) }, notes: (r && r.notes) || old.notes || null,
+      previous: { ...(old.previous || {}), ...previous },
     };
     set.updatedAt = now;
 
