@@ -762,9 +762,14 @@ async function drawMap(el,listings,focus,fitPts){
   const mk=L.marker([l.lt,l.ln],{icon:pinIcon(L,l),riseOnHover:true,title:l.n,zIndexOffset:t==='prem'?2000:t==='sel'?1000:0});
   if(t==='prem')mk.bindTooltip(esc(l.n),{permanent:true,direction:'right',offset:[14,-34],className:'drlbl'});
   mk.bindPopup(()=>popupHtml(l),{maxWidth:280,className:'drpopw',autoPan:true,autoPanPadding:L.point(24,24)});
-  mk.on('popupopen',e=>placePopup(m,mk,e.popup));
-  mk.on('mouseover',()=>mk.openPopup());
-  mk.on('click',()=>mk.openPopup());
+  // Hover popups close 1s after the cursor leaves the pin, unless it moves into the popup
+  // (so its link stays clickable); opening another pin's popup closes this one.
+  const hold=()=>clearTimeout(mk.__t),later=()=>{clearTimeout(mk.__t);mk.__t=setTimeout(()=>mk.closePopup(),1000)};
+  mk.on('popupopen',e=>{placePopup(m,mk,e.popup);const pe=e.popup.getElement();if(pe&&!pe.__hv){pe.__hv=1;pe.addEventListener('mouseenter',hold);pe.addEventListener('mouseleave',later)}});
+  mk.on('popupclose',hold);
+  mk.on('mouseover',()=>{hold();mk.openPopup()});
+  mk.on('mouseout',later);
+  mk.on('click',()=>{hold();mk.openPopup()});
   return mk;
  });
  const grp=L.layerGroup(markers).addTo(m);
