@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salt Lake City Cannabis Trail — Temple Square, Capitol Hill, Great Salt Lake, 2002 Olympic Legacy | Dispensary.Reviews</title>
+<meta name="description" content="A cultural companion to the Salt Lake City medical cannabis Guide — twelve civic trail stops across Temple Square, Capitol Hill, Sugar House, the Great Salt Lake, the 2002 Olympic legacy, and the pioneer-era civic grain. Verified civic facts, deep-reading essays, eight itineraries.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --teal:#145858;--teal-dk:#0d3e3e;--teal-lt:#2a7a7a;
+  --gold:#b89245;--gold-lt:#d4a85c;--gold-dk:#8c6d33;
+  --navy:#1a2f4a;--stone:#e8e4d7;--cream:#f7f3e8;
+  --ink:#1a1a1a;--ink-sub:#5a5a5a;--border:#d4cfbf;
+  --sand:#f2ebd9;--terra:#c2694a;--derby:#7b1e3f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);line-height:1.6;background:var(--cream)}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 24px}
+.pill-sm{display:inline-block;background:var(--stone);color:var(--teal-dk);padding:3px 10px;border-radius:30px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+.band .pill-sm{background:rgba(255,255,255,.18);color:#fff}
+h1{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:30px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px;color:var(--teal-dk)}
+.band h2{color:#fff}
+h3{font-size:18px;font-weight:600;margin-bottom:8px;color:var(--teal-dk)}
+.band h3{color:#fff}
+p{margin-bottom:14px;color:var(--ink-sub)}
+p.sub{font-size:14px;color:var(--ink-sub);margin-bottom:12px}
+.band p{color:rgba(255,255,255,.88)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.card{background:#fff;padding:22px;border-radius:10px;border:1px solid var(--border);box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.band{background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dk) 100%);color:#fff;padding:60px 0}
+.band.gold{background:linear-gradient(135deg,var(--gold) 0%,var(--gold-dk) 100%)}
+.band.navy{background:linear-gradient(135deg,var(--navy) 0%,#0e1c2e 100%)}
+.btn{display:inline-block;background:var(--teal);color:#fff;padding:12px 24px;border-radius:30px;text-decoration:none;font-weight:600;font-size:14px;transition:background .2s}
+.btn:hover{background:var(--teal-dk)}
+.btn.gold{background:var(--gold);color:#2b2010}
+.hero{background:linear-gradient(135deg,var(--sand) 0%,var(--stone) 100%);padding:60px 0;border-bottom:1px solid var(--border)}
+.hero h1{color:var(--teal-dk);margin-bottom:16px}
+.hero p.lede{font-size:18px;color:var(--ink);margin-bottom:24px;max-width:600px}
+.meta{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-sub);margin-top:16px}
+.meta span::before{content:"· ";color:var(--border)}
+.meta span:first-child::before{content:""}
+.hero-map{background:#fff;border-radius:10px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.timeline{border-left:3px solid var(--gold);padding-left:24px;margin-top:20px}
+.tl-row{margin-bottom:14px;position:relative;font-size:14px}
+.tl-row::before{content:"";width:10px;height:10px;background:var(--gold);border-radius:50%;position:absolute;left:-30px;top:6px}
+.stop{background:var(--cream);border-left:4px solid var(--gold);padding:20px;border-radius:0 8px 8px 0;margin-bottom:16px}
+.stop h3{color:var(--teal-dk)}
+.stop .num{display:inline-block;background:var(--gold);color:#2b2010;width:28px;height:28px;border-radius:50%;text-align:center;font-weight:700;line-height:28px;margin-right:8px;font-size:14px}
+#slctmap{height:420px;border-radius:10px;border:1px solid var(--border)}
+.findbtn{display:inline-block;background:var(--gold);color:#2b2010;padding:10px 20px;border-radius:30px;text-decoration:none;font-weight:600;font-size:13px;border:none;cursor:pointer;margin-top:12px}
+#findstat{margin-top:10px;font-size:13px;color:var(--ink-sub)}
+.companion{background:linear-gradient(135deg,var(--navy) 0%,#0e1c2e 100%);color:#fff;padding:50px 0;margin-top:40px}
+.companion .wrap{display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:center}
+.companion h2{color:#fff}
+.companion p{color:rgba(255,255,255,.85)}
+.refs{background:#fff;padding:30px;border-radius:10px;border:1px solid var(--border)}
+.refs ol{padding-left:24px;font-size:13px;line-height:1.8;column-count:2;column-gap:30px}
+.refs a{color:var(--teal-dk);text-decoration:none;word-break:break-word}
+.refs a:hover{text-decoration:underline}
+footer{background:var(--teal-dk);color:#fff;padding:30px 0;text-align:center;font-size:13px}
+footer a{color:var(--gold-lt);text-decoration:none}
+.faq details{background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin-bottom:10px}
+.faq summary{font-weight:600;cursor:pointer;color:var(--teal-dk)}
+.faq p{margin-top:10px;margin-bottom:0}
+@media(max-width:768px){.row,.companion .wrap{grid-template-columns:1fr}.row-3{grid-template-columns:1fr}.refs ol{column-count:1}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+<div class="wrap">
+<div class="row">
+<div>
+<span class="pill-sm">Cannabis Trail · Salt Lake City</span>
+<h1>The Salt Lake City Cannabis Trail</h1>
+<p class="lede">A cultural companion to the medical cannabis Guide — Temple Square, the Utah State Capitol, Sugar House, the Great Salt Lake, the 2002 Olympic infrastructure, and the pioneer-era civic layer. Twelve stops across a city founded by Brigham Young's 148 pioneers on July 24, 1847, and now a mountain-valley capital at the center of one of the longest-running medical cannabis programs in the Mountain West.</p>
+<div style="margin-top:8px"><a class="btn" href="salt-lake-city-cannabis-trail-2026.pdf">Download the Trail PDF →</a> <a class="btn gold" href="/city/salt-lake-city/">Open the Guide →</a></div>
+<div class="meta">
+<span>Updated December 2026</span>
+<span>12 civic stops · 8 itineraries</span>
+<span>Walkable downtown · car for Great Salt Lake</span>
+</div>
+</div>
+<div class="hero-map">
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+<rect width="400" height="300" fill="#f2ebd9"/>
+<path d="M0,30 Q80,10 160,20 T320,30 L380,40 L400,55 L380,90 L300,100 L220,95 L140,90 L80,100 L20,95 L0,80 Z" fill="#a8c0d8" opacity=".55"/>
+<text x="130" y="55" font-size="11" fill="#0d3e3e" font-weight="700">Great Salt Lake</text>
+<path d="M300,90 L340,120 L370,170 L380,220 L360,270 L380,300 L400,300 L400,90 Z" fill="#8a6a3b" opacity=".35"/>
+<text x="335" y="230" font-size="10" fill="#0d3e3e" font-weight="600">Wasatch Range</text>
+<circle cx="195" cy="155" r="7" fill="#b89245"/><text x="205" y="158" font-size="10" fill="#1a1a1a">Temple Sq.</text>
+<circle cx="200" cy="140" r="6" fill="#b89245"/><text x="105" y="140" font-size="9" fill="#0d3e3e">Utah Capitol</text>
+<circle cx="200" cy="175" r="6" fill="#145858"/><text x="208" y="183" font-size="9" fill="#0d3e3e">Downtown/State St</text>
+<circle cx="240" cy="195" r="5" fill="#145858"/><text x="248" y="202" font-size="9" fill="#0d3e3e">9th &amp; 9th</text>
+<circle cx="240" cy="225" r="6" fill="#145858"/><text x="248" y="232" font-size="9" fill="#0d3e3e">Liberty Park</text>
+<circle cx="250" cy="250" r="6" fill="#145858"/><text x="258" y="258" font-size="9" fill="#0d3e3e">Sugar House</text>
+<circle cx="275" cy="170" r="5" fill="#145858"/><text x="283" y="175" font-size="9" fill="#0d3e3e">University of Utah</text>
+<circle cx="295" cy="190" r="5" fill="#145858"/><text x="303" y="195" font-size="9" fill="#0d3e3e">NHMU</text>
+<circle cx="310" cy="210" r="5" fill="#145858"/><text x="318" y="215" font-size="9" fill="#0d3e3e">Hogle Zoo</text>
+<circle cx="185" cy="155" r="5" fill="#145858"/><text x="155" y="130" font-size="9" fill="#0d3e3e">Marmalade</text>
+<circle cx="130" cy="200" r="5" fill="#145858"/><text x="55" y="205" font-size="9" fill="#0d3e3e">Rose Park</text>
+<circle cx="90" cy="265" r="5" fill="#145858"/><text x="30" y="275" font-size="9" fill="#0d3e3e">Utah Olympic Oval</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Welcome</span>
+<h2>The Salt Lake City Cannabis Trail — what and why</h2>
+<p>Salt Lake City is not primarily a cannabis city. It is a pioneer civic capital built on a grid radiating from Temple Square, ringed by the Wasatch Range and the Great Salt Lake, scaled by a medical cannabis program that treats marijuana as a specialty-pharmacy category rather than as a cultural phenomenon. The Trail that follows walks the civic grain of the city — the LDS founding of 1847, the State Capitol, Sugar House and the Marmalade District, the Great Salt Lake, the 2002 Olympic legacy, the University of Utah bench, and the pioneer-era neighborhoods that anchor the city's identity — and alongside each stop traces how medical cannabis sits inside the civic context. The Trail is not an itinerary of dispensaries (that is the companion Guide); it is a reading of a city that happens to host one of the Mountain West's most carefully structured medical cannabis programs.</p>
+<p><strong>In this Trail:</strong> 12 civic stops; a timeline (14 events, 1847 through the 2034 Olympics bid); a four-district geography reading; an interactive Leaflet map; 8 day-itinerary variants; close readings of Temple Square, the Capitol, the Great Salt Lake, Sugar House, Liberty Park, the Utah State Fairpark, the University of Utah, the Natural History Museum of Utah, Hogle Zoo, the 2002 Olympic venues, the Marmalade District, and Antelope Island State Park; local flavor essays on the civic grain; legal framework and visitor-planning cards; deeper reading on the LDS civic layer, the 1930s civic infrastructure, the mid-twentieth-century reshaping, and the Great Salt Lake ecological conversation; a 20+ source reference library.</p>
+</div>
+</section>
+
+<section class="band" id="timeline">
+<div class="wrap">
+<span class="pill-sm">Chapter 1 · Timeline</span>
+<h2>Salt Lake City — fourteen civic dates</h2>
+<div class="timeline">
+<div class="tl-row"><strong>July 24, 1847</strong> — Brigham Young and a vanguard party of 148 Mormon pioneers (143 men, 3 women, 2 children) enter the Salt Lake Valley through Emigration Canyon. Young reportedly declares "this is the right place" from a ridge overlooking the valley. The founding date is marked annually as Utah's Pioneer Day.</div>
+<div class="tl-row"><strong>Four days later · July 28, 1847</strong> — Young designates the building site for the Salt Lake Temple. The grid is laid out around the southeast corner of the temple block; every street in the Salt Lake Valley is numbered against that reference point.</div>
+<div class="tl-row"><strong>1853</strong> — Temple construction begins. The project will take forty years. In the same year, Brigham Young initiates a sugar factory project in what becomes Sugar House neighborhood; the factory never produces usable sugar but gives the district its name.</div>
+<div class="tl-row"><strong>1857</strong> — President James Buchanan declares the Utah territory in rebellion after Brigham Young refuses to step down as governor. The Utah War follows; U.S. Army forces reach Utah in 1858; Young is replaced as governor by a federal appointee.</div>
+<div class="tl-row"><strong>1869</strong> — The Transcontinental Railroad's Golden Spike is driven at Promontory Summit, 75 miles northwest of Salt Lake City. The railroad reshapes Utah's economy and opens the territory to broader American settlement.</div>
+<div class="tl-row"><strong>April 6, 1893</strong> — The Salt Lake Temple is dedicated, forty years after construction began. The building becomes the central architectural reference of the city skyline.</div>
+<div class="tl-row"><strong>1896</strong> — Utah is admitted to the Union as the 45th state, after decades of territorial status and the Church's 1890 Manifesto ending the practice of plural marriage.</div>
+<div class="tl-row"><strong>1916</strong> — The Utah State Capitol is dedicated. Designed by Richard K.A. Kletting, the Capitol sits 300 feet above downtown on Capitol Hill at the north end of State Street.</div>
+<div class="tl-row"><strong>1930s</strong> — Sugar House and the Avenues densify through the Depression era. The Sugar House Monument is erected in 1934 at the northwest corner of what becomes Sugar House Park.</div>
+<div class="tl-row"><strong>1999</strong> — TRAX light rail opens, initially as a single north-south line from Sandy to downtown. The system expands over subsequent years into a three-line network covering the Salt Lake Valley.</div>
+<div class="tl-row"><strong>February 2002</strong> — Salt Lake City hosts the XIX Olympic Winter Games. The Rice-Eccles Stadium, the Utah Olympic Park at Park City, Soldier Hollow, and the Utah Olympic Oval (Kearns) host the events. The Olympics reshape the city's civic self-image and leave durable venue infrastructure in place.</div>
+<div class="tl-row"><strong>November 6, 2018</strong> — Utah voters approve Proposition 2, the Utah Medical Marijuana Initiative. The legislature replaces it with HB 3001 (the Utah Medical Cannabis Act) on December 3, 2018.</div>
+<div class="tl-row"><strong>March 2, 2020</strong> — Dragonfly Wellness at 711 South State Street opens as Utah's first operating medical cannabis pharmacy, three weeks before COVID-19 reshapes every retail launch nationally.</div>
+<div class="tl-row"><strong>2024 → 2034</strong> — The Salt Lake City airport completes its multi-phase terminal renewal (2020-2024). Salt Lake City is awarded the 2034 Winter Olympics, with much of the 2002 venue infrastructure to be reused. The medical cannabis program consolidates under UDAF in June 2026 and continues to mature.</div>
+</div>
+</div>
+</section>
+
+<section id="geography">
+<div class="wrap">
+<span class="pill-sm">Chapter 2 · Geography</span>
+<h2>Four districts and the civic geography</h2>
+<p>Salt Lake City's civic geography is defined by three physical features: the Great Salt Lake 15 miles northwest, the Wasatch Range rising east of downtown, and the Jordan River flowing south-to-north through the west side of the valley. Four districts carry the civic grain of SLC and shape where the Cannabis Trail walks.</p>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Temple Square + Downtown</h3><p>The civic core. Temple Square (10 acres) anchored by the Salt Lake Temple (1853-1893) and surrounded by Church-owned buildings including the Conference Center, the Tabernacle, and the Beehive House. South of Temple Square the downtown grid runs through City Creek Center, the Salt Palace Convention Center, the Delta Center, and the state's largest hotels. The Utah State Capitol sits on the hill to the north.</p></div>
+<div class="card"><h3>Capitol Hill / Marmalade / Avenues</h3><p>The ridge-and-slope neighborhoods north and east of downtown. Capitol Hill crowns the bench; Marmalade (with its fruit-tree street names) carries pioneer-era housing; the Avenues run east from State Street up the foothill with Victorian and Craftsman architecture. The lower Avenues — A through K streets — are the single densest walking read of nineteenth-century SLC.</p></div>
+<div class="card"><h3>Sugar House / Liberty Park / 9th and 9th</h3><p>The mid-city neighborhoods south of downtown. Sugar House (founded 1853 as Brigham Young's sugar-factory experiment) centers on 1100 East and 2100 South. Liberty Park (80 acres, established 1881) is the city's second-largest park. 9th and 9th is the small walkable commercial district two blocks east of Liberty Park, anchored by the Tower Theatre (1927).</p></div>
+<div class="card"><h3>West Side / Fairpark / Great Salt Lake edge</h3><p>West of I-15 and west of the Jordan River — Rose Park, Poplar Grove, Fairpark, and the industrial-residential grid toward the airport and the Great Salt Lake. The Utah State Fairpark anchors the annual September fair. The Jordan River Parkway Trail follows the river through the valley. The Great Salt Lake and Antelope Island State Park are northwest, 15 to 40 miles from downtown.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="stops">
+<div class="wrap">
+<span class="pill-sm">Chapter 3 · The twelve stops</span>
+<h2>Twelve civic Trail stops</h2>
+<p>Twelve specific locations that together read Salt Lake City as a civic whole. Each stop sits at a documented address with a verified civic history. Walking times assume downtown; stops 10-12 require driving or TRAX.</p>
+<div style="margin-top:20px">
+<div class="stop"><h3><span class="num">1</span>Temple Square</h3><p><strong>50 W North Temple · pioneer-era founding 1847, temple dedicated 1893.</strong> The Church of Jesus Christ of Latter-day Saints' central worship and administrative site. The 10-acre square includes the Salt Lake Temple (closed for renovation through the late 2020s), the Tabernacle (1867, home of the Mormon Tabernacle Choir), the Assembly Hall, and the Conference Center (2000, 21,000-seat capacity). Public tours are available of the non-Temple buildings. The square is the single most-visited civic site in Utah and the reference point for the entire Salt Lake Valley grid.</p></div>
+<div class="stop"><h3><span class="num">2</span>Utah State Capitol</h3><p><strong>350 N State Street · dedicated 1916, Richard K.A. Kletting, architect.</strong> The state government's seat sits atop Capitol Hill at the north end of State Street, 300 feet above downtown. The grounds are a public park with free walking access; the Capitol interior (free admission) includes the Museum of Utah, the Senate and House chambers, and a central rotunda with a Minerva Teichert mural. From the Capitol steps, the panoramic view of the Salt Lake Valley reads the city as a whole.</p></div>
+<div class="stop"><h3><span class="num">3</span>Pioneer Memorial Museum</h3><p><strong>300 N Main Street · founded 1950, operated by the Daughters of Utah Pioneers.</strong> Four floors of pioneer-era artifacts documenting the 1847 arrival, the settlement period, and the development of Utah through the territorial period. Free admission. The museum is the single best reading of the pioneer-era civic infrastructure that shaped Salt Lake City's physical and cultural form.</p></div>
+<div class="stop"><h3><span class="num">4</span>Salt Lake City Main Library</h3><p><strong>210 E 400 South · opened 2003, Moshe Safdie, architect.</strong> A six-story wedge-and-curve glass-and-concrete building with a public plaza, a rooftop reading garden, and a 500,000-volume collection. The building won the AIA Honor Award in 2006 and remains Salt Lake City's most prominent civic contemporary architecture. The rooftop view of the Wasatch and downtown is one of SLC's quietly great free panoramas.</p></div>
+<div class="stop"><h3><span class="num">5</span>The Leonardo Museum</h3><p><strong>209 E 500 South · opened 2011 in the former Main Library building (1964).</strong> A science-and-technology museum with rotating exhibits, a children's area, and a small cinema. The museum sits across from the Salt Lake City Main Library and anchors the civic-museum corner of downtown.</p></div>
+<div class="stop"><h3><span class="num">6</span>Utah Museum of Contemporary Art + Rose Wagner</h3><p><strong>UMoCA · 20 S W Temple; Rose Wagner Performing Arts Center · 138 W 300 South.</strong> UMoCA (established 1931 as the Utah Art Center) has rotating contemporary art exhibits and is free. The Rose Wagner anchors Salt Lake's mid-sized performing arts venues — the Jeanné Wagner Theatre, the Leona Wagner Black Box. Both sit on the west edge of downtown and read the civic arts infrastructure.</p></div>
+<div class="stop"><h3><span class="num">7</span>Liberty Park</h3><p><strong>600 E 1300 South · established 1881, 80 acres.</strong> Salt Lake City's second-largest park, after This Is The Place Heritage Park. Liberty Park contains Tracy Aviary (founded 1938, one of the oldest aviaries in the country), the Liberty Park Pond, the Chase Mill (built 1852 by Isaac Chase, the oldest commercial building in Utah still on its original site), and 1,200 trees. The park anchors the eastern edge of the 9th and 9th neighborhood and is the city's single-best walking park.</p></div>
+<div class="stop"><h3><span class="num">8</span>Sugar House Park + Monument</h3><p><strong>1330 E 2100 South · 110 acres on the former Utah State Prison grounds, opened 1947.</strong> The Sugar House neighborhood's anchor park, incorporating the former territorial prison that operated from 1854 to the 1950s. Sugar House Park hosts the city's largest Fourth of July fireworks display annually. The Sugar House Monument (1934) at the park's northwest corner marks the neighborhood's pioneer identity. The surrounding commercial district on 2100 South and 1100 East is SLC's most walkable mid-century retail stretch.</p></div>
+<div class="stop"><h3><span class="num">9</span>University of Utah + Natural History Museum + Red Butte Garden</h3><p><strong>University campus on the east bench; NHMU at 301 Wakara Way; Red Butte at 300 Wakara Way.</strong> The U (founded 1850) sits on the east bench above the city with ~35,000 students. The Natural History Museum of Utah's Rio Tinto Center (opened 2011, LEED Gold) houses regional natural history and paleontology with a dramatic Wasatch-foothill view. Red Butte Garden is Utah's state arboretum, open daily, with 100 acres of trails and summer concert programming. The three sit adjacent and anchor the city's civic-academic east edge.</p></div>
+<div class="stop"><h3><span class="num">10</span>Hogle Zoo</h3><p><strong>2600 Sunnyside Avenue · opened 1931 at current location, 42 acres.</strong> Utah's state zoo, with more than 800 animals in indoor and outdoor exhibits. Hogle Zoo sits at the mouth of Emigration Canyon, adjacent to This Is The Place Heritage Park (documenting the 1847 pioneer arrival). The zoo is one of the most-visited family attractions in the state; for Trail visitors with children, a half-day here combined with Emigration Canyon reads the pioneer-era arrival geography directly.</p></div>
+<div class="stop"><h3><span class="num">11</span>Great Salt Lake State Marina + Antelope Island</h3><p><strong>Great Salt Lake State Park · 13312 W 1075 S, Magna; Antelope Island · 4528 W 1700 S, Syracuse.</strong> Two public access points to the Great Salt Lake. The State Marina along I-80 west offers close lake-edge views and salt flats. Antelope Island State Park (accessible by a seven-mile causeway from Syracuse, about 40 miles north of SLC) offers hiking, a bison herd of roughly 500-600 head, and the single-best lake-landscape experience in Utah. The lake's ecological future is uncertain; a visit in 2026 reads a landscape in flux.</p></div>
+<div class="stop"><h3><span class="num">12</span>2002 Olympic Legacy — Rice-Eccles, Utah Olympic Park, Utah Olympic Oval</h3><p><strong>Rice-Eccles Stadium · 451 S 1400 E (University of Utah campus); Utah Olympic Park · 3419 Olympic Parkway, Park City; Utah Olympic Oval · 5662 Cougar Lane, Kearns.</strong> The three primary 2002 Olympic venues within or near Salt Lake City. Rice-Eccles hosted the opening and closing ceremonies; the Utah Olympic Park (Park City, 30 miles east) housed ski jumping and bobsled; the Utah Olympic Oval (Kearns, 15 miles southwest of downtown) housed speed skating and remains a world-class training facility. The three together form the 2002 Olympic Trail and will anchor the city's 2034 bid infrastructure.</p></div>
+</div>
+</div>
+</section>
+
+<section id="map">
+<div class="wrap">
+<span class="pill-sm">Chapter 4 · Interactive map</span>
+<h2>The Salt Lake City Cannabis Trail map</h2>
+<p>Teal pins mark the twelve civic stops; gold pins mark the city's two medical cannabis pharmacies (Dragonfly Wellness downtown, Beehive Farmacy west side). Click "Find my nearest" to recenter on your location.</p>
+<div id="slctmap" style="margin-top:20px"></div>
+<button class="findbtn" onclick="findNearest()">📍 Find my nearest</button>
+<div id="findstat"></div>
+</div>
+</section>
+
+<section class="band" id="itineraries">
+<div class="wrap">
+<span class="pill-sm">Chapter 5 · Itineraries</span>
+<h2>Eight day-itinerary variants</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Half-day downtown</h3><p>Temple Square (morning) → Pioneer Memorial Museum → Main Library + Leonardo → lunch City Creek Center. A single-morning civic reading of the downtown core.</p></div>
+<div class="card"><h3>Full-day civic core</h3><p>Temple Square → Utah State Capitol (walk up to Capitol Hill) → Pioneer Memorial Museum → lunch → Main Library + Leonardo → UMoCA → dinner Italian or bistro downtown.</p></div>
+<div class="card"><h3>Full-day mid-city</h3><p>Liberty Park (morning, Tracy Aviary) → 9th and 9th (lunch, bookstore, coffee) → Sugar House Park + Monument → Sugar House retail stroll on 2100 South → dinner Sugar House.</p></div>
+<div class="card"><h3>University + foothills</h3><p>University of Utah campus (morning) → Natural History Museum of Utah → Red Butte Garden → lunch Research Park → Hogle Zoo → This Is The Place Heritage Park (afternoon).</p></div>
+<div class="card"><h3>West-side + Great Salt Lake</h3><p>Utah State Fairpark (morning, if September) → Jordan River Parkway walk → Great Salt Lake State Marina (lunch at Saltair if seasonal) → Antelope Island (afternoon, drive + hike or bison-herd view).</p></div>
+<div class="card"><h3>Olympic Legacy</h3><p>Rice-Eccles Stadium (University campus) → Utah Olympic Oval, Kearns (speed-skating training) → drive to Park City → Utah Olympic Park (ski jumps, bobsled, summer programming).</p></div>
+<div class="card"><h3>Pioneer Day Weekend (July 24)</h3><p>July 24 parade (downtown, morning) → Pioneer Memorial Museum → This Is The Place Heritage Park → Sugar House civic reading (evening fireworks). The single best day to be in Salt Lake City for the civic founding.</p></div>
+<div class="card"><h3>Three-day comprehensive</h3><p>Day 1 downtown civic core; Day 2 mid-city + University + foothills; Day 3 Great Salt Lake and Antelope Island. Fills three nights and reads SLC and its civic geography as a whole.</p></div>
+</div>
+</div>
+</section>
+
+<section id="context">
+<div class="wrap">
+<span class="pill-sm">Chapter 6 · First-time context</span>
+<h2>First-time context for Salt Lake City visitors</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>The grid</h3><p>Every SLC address is numbered against the southeast corner of Temple Square. "711 South State Street" means seven blocks south of Temple Square on State. Once the grid logic lands, walking directions become self-explanatory.</p></div>
+<div class="card"><h3>Elevation and weather</h3><p>SLC sits at 4,330 feet. Dehydration, elevation-related headaches, and dry skin are common first-visit experiences. Drink more water than you think you need. Wear sunscreen; the UV at altitude is substantial even in winter.</p></div>
+<div class="card"><h3>Sunday rhythm</h3><p>SLC's Sunday has a distinctive LDS-cultural quietness. Many restaurants close Sundays; retail hours shorten. Dragonfly and Beehive both operate reduced Sunday hours. Plan accordingly if your visit falls on a weekend.</p></div>
+<div class="card"><h3>Non-member visitors</h3><p>You do not need to be LDS or Christian to visit Temple Square. The grounds are public; guided tours are offered in many languages by missionary docents. The Temple itself is closed to non-members, but the Conference Center, Tabernacle, and Assembly Hall are open to all.</p></div>
+<div class="card"><h3>Alcohol rules</h3><p>Utah has distinct liquor laws — 3.2% beer available in grocery stores, higher-ABV liquor and wine through state liquor stores, bars require membership or a simple on-site sign-up in some cases. The rules have loosened over recent years; your SLC server will guide you through.</p></div>
+<div class="card"><h3>Coffee culture</h3><p>Yes, there is a Salt Lake coffee scene — Blue Copper, Three Pines, Charming Beard, Publik, La Barba. LDS members do not drink coffee by custom, but SLC itself has a thriving independent coffee culture. The idea of SLC as "coffee-free" is a visitor misconception.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="closereadings">
+<div class="wrap">
+<span class="pill-sm">Chapter 7 · Trail stops in detail</span>
+<h2>Close readings of eight of the twelve pins</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>Temple Square, read slowly</h3><p>The Salt Lake Temple's construction took forty years because the LDS Church required that the stone (quartz monzonite from Little Cottonwood Canyon, 20 miles south) be moved by hand during the pre-railroad decades. The temple's exterior has six spires; the tallest reaches 210 feet with the Angel Moroni statue at its apex. The interior (closed to non-members) contains ordinance rooms used for sealings, endowments, and other temple ceremonies. The temple is under multi-year renovation through the late 2020s to refit for seismic safety. Even during the renovation, Temple Square's non-temple buildings remain open and the plaza remains visitable. For a non-LDS visitor, reading Temple Square accurately means recognizing both the religious centrality and the civic-architectural significance of the site.</p></div>
+<div class="card"><h3>The Utah State Capitol — building and politics</h3><p>The Capitol's 1916 completion marked Utah's emergence as a fully-featured state. Richard K.A. Kletting's design was consciously neoclassical — a response to the national trend set by the Beaux-Arts movement and by civic capitals across the American West. The Capitol's rotunda includes four allegorical female figures representing Utah virtues; the Senate chamber features a Minerva Teichert mural depicting Utah's founding. The Capitol's political center is active year-round but hosts particular activity during the Legislature's 45-day annual session (mid-January through early March). Civic visitors can tour the chambers when the Legislature is in recess, and committee rooms when hearings are open.</p></div>
+<div class="card"><h3>The Pioneer Memorial Museum</h3><p>The Daughters of Utah Pioneers built the Pioneer Memorial Museum in 1950 adjacent to Capitol Hill to house the organization's collection of 1847-era artifacts. The building includes four floors of covered-wagon pieces, pioneer-era textiles, hand-forged tools, and photographs. The museum is unusual in American civic life: a free, volunteer-staffed museum of the pioneer founding that reads directly as a continuation of the original community's self-documentation. For a visitor who wants to understand Utah's founding culture in a single afternoon, there is no better single place.</p></div>
+<div class="card"><h3>The Salt Lake City Main Library</h3><p>Moshe Safdie's 2003 Library is the most prominent single piece of contemporary civic architecture in Salt Lake City. The six-story wedge-and-curve rises from a public plaza; the interior follows a central atrium with reading galleries spiraling up; the rooftop reading garden sits above with a Wasatch-to-downtown view. The Library hosts the city's most-attended civic programming — author readings, ESL classes, children's programming, and the annual Film Festival auxiliary events. For a visitor who has an hour between other stops, the Library's rooftop and the top floor make a quiet and photogenic civic read.</p></div>
+<div class="card"><h3>Liberty Park and Tracy Aviary</h3><p>Liberty Park dates to 1881, when the city purchased the 80-acre site that had been Isaac Chase's homestead. The park's layout — a central pond, perimeter walking path, interior landscape features — reads as late-nineteenth-century Olmsted-tradition park design though it predates Olmsted's Utah work. Tracy Aviary (1938), housed within the park, is one of the oldest aviaries in the United States and holds more than 400 birds across 135 species. The Chase Mill, built by Isaac Chase in 1852, still stands near the park's entrance — the oldest commercial building in Utah on its original site. Liberty Park is the single best walking park in Salt Lake City and worth an unhurried afternoon.</p></div>
+<div class="card"><h3>Sugar House Park and the Sugar House Monument</h3><p>Sugar House Park opened in 1947 on the former Utah State Prison grounds. The territorial prison operated from 1854 through the mid-twentieth century at this site; its demolition and the park's development were a civic transformation. The Sugar House Monument at the park's northwest corner (completed 1934) features a bas-relief panel depicting the 1853 sugar factory and the pioneer settlers of the neighborhood. The surrounding commercial district on 2100 South and Highland Drive has been the Salt Lake Valley's premier mid-city walkable retail district since the 1970s. Sugar House also hosts the city's largest Fourth of July fireworks display annually at the park's eastern lawn.</p></div>
+<div class="card"><h3>The Natural History Museum of Utah</h3><p>The Rio Tinto Center (opened 2011, LEED Gold) houses the Natural History Museum of Utah on the University of Utah's east bench. The building is a copper-clad architectural landmark; the interior organizes 10 permanent exhibits around Utah's geology, paleontology, Native nations, and natural history. The paleontology collection is one of the strongest in the American West; Utah's Jurassic and Cretaceous dinosaur beds (the Cleveland-Lloyd Dinosaur Quarry, the Dinosaur National Monument, the Grand Staircase-Escalante) have supplied the museum with decades of significant finds. The museum's rooftop and exterior architecture read the Wasatch Front as directly as any civic building in SLC.</p></div>
+<div class="card"><h3>Great Salt Lake and Antelope Island</h3><p>The Great Salt Lake, a remnant of Pleistocene Lake Bonneville, covers roughly 1,700 square miles in a normal year — a scale that makes it the largest saltwater lake in the Western Hemisphere. The lake's salinity varies by location (5% to 27% in different arms), and the North Arm (behind the 1959 Lucin Cutoff causeway) runs nearly saturated. Antelope Island State Park, the largest island in the lake, is accessible by a seven-mile causeway from Syracuse, about 40 miles north of Salt Lake City. The island holds a bison herd of roughly 500-600 head (descended from a small group introduced in 1893), the Fielding Garr Ranch historic site, and 28,000 acres of walking and biking trails. In 2022-2024, the lake's level fell to historic lows, raising concerns about the ecological and public-health implications of exposed dry lakebed. Modest recovery by 2026 has eased the most acute concerns but the long-term future of the lake remains a central Utah environmental conversation. For a visitor, a full-day Antelope Island trip (7 am leave SLC, return by evening) is the single best civic landscape read in Utah.</p></div>
+</div>
+</div>
+</section>
+
+<section id="bridges">
+<div class="wrap">
+<span class="pill-sm">Chapter 8 · Connecting bridges</span>
+<h2>Walking distances between stops</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Temple Square → Capitol</h3><p>Four blocks north on State Street. 10 minutes walking, uphill the final two blocks.</p></div>
+<div class="card"><h3>Capitol → Pioneer Memorial Museum</h3><p>Three blocks south. 5 minutes walking.</p></div>
+<div class="card"><h3>Temple Square → Main Library</h3><p>Four blocks south on Main Street, then two blocks east. 12-15 minutes.</p></div>
+<div class="card"><h3>Main Library → Leonardo → UMoCA</h3><p>One block east, then 3-4 blocks northwest. 10 minutes walking the full loop.</p></div>
+<div class="card"><h3>Downtown → Liberty Park</h3><p>Thirteen blocks south, four blocks east. 25 minutes walking, or a quick Green Line TRAX to 900 South, then walk.</p></div>
+<div class="card"><h3>Liberty Park → 9th and 9th</h3><p>Two blocks east. 5 minutes walking. 9th and 9th is the closest-to-Liberty-Park commercial district.</p></div>
+<div class="card"><h3>Liberty Park → Sugar House</h3><p>Eight blocks south. 20 minutes walking, or drive/TRAX via 1300 East.</p></div>
+<div class="card"><h3>Downtown → University of Utah</h3><p>Three miles east. TRAX Red Line (15 minutes) or drive; not a practical walk.</p></div>
+<div class="card"><h3>University → Natural History Museum</h3><p>Within campus, a half-mile. 10 minutes walking from the main campus to the NHMU.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="flavor">
+<div class="wrap">
+<span class="pill-sm">Chapter 9 · Local flavor</span>
+<h2>Local flavor — food, music, civic rhythm</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Red Iguana</h3><p>Mexican restaurant at 736 W North Temple, famous for its mole poblano (six moles rotate on the menu). Opened 1985 by Ramon and Maria Cardenas; still family-operated. Lines on weekends start forming at 11am; weekday lunches are more manageable. One of SLC's most beloved restaurants.</p></div>
+<div class="card"><h3>The Pie Pizzeria</h3><p>Local pizza chain founded 1980; the original Trolley Square location (U of U-adjacent) is beloved by generations of SLC college students. Thick, substantial pizza; the house red sauce is distinctive. A late-night Pie run is a Salt Lake rite of passage.</p></div>
+<div class="card"><h3>Caputo's Market and Deli</h3><p>Downtown Italian specialty market at 314 W 300 S. Imported cheeses, cured meats, a cooking school, and a well-regarded sandwich counter. The flagship of a small local chain. For a quick civic-flavored lunch or a cheese-and-charcuterie stop before a Rose Wagner show, Caputo's is the single best option.</p></div>
+<div class="card"><h3>The State Room</h3><p>Small music venue at 638 S State Street, in the same block as Dragonfly Wellness. Americana, roots, folk, and indie programming. 200-capacity listening-room setup; the acoustics are strong. Shows a handful of nights per week.</p></div>
+<div class="card"><h3>The Great Saltair + Garfield Beach</h3><p>Historic resort site 15 miles west of SLC on the Great Salt Lake. The current Saltair is the third iteration (the first opened 1893, burned 1925; the second burned 1970; the third opened 1983). Now a concert venue drawing roughly 10 shows per year, mostly Americana and alternative rock. The lake-edge location is dramatic; parking is generous.</p></div>
+<div class="card"><h3>Sundance Film Festival (Park City, late January)</h3><p>The annual Sundance Film Festival runs 10 days in late January in Park City (30 miles east of SLC) and at SLC venues. The festival reshapes Salt Lake's civic life for the duration; hotel prices quadruple, restaurants book out months ahead. For a visitor planning around Sundance, book well ahead; for a visitor avoiding Sundance, late February through December is quieter.</p></div>
+</div>
+</div>
+</section>
+
+<section id="legal">
+<div class="wrap">
+<span class="pill-sm">Chapter 10 · Legal framework</span>
+<h2>Legal framework — Utah medical cannabis and civic consumption</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Possession</h3><p>Medical cardholders may possess a 30-day supply per HB 3001 and subsequent amendments. Non-cardholders have no legal allowance; adult-use cannabis remains illegal in Utah.</p></div>
+<div class="card"><h3>Consumption</h3><p>Private residence only. Hotels may prohibit cannabis use; most SLC hotels have no-smoking policies that extend to combustion forms. The State Parks and public lands prohibit cannabis consumption on their grounds.</p></div>
+<div class="card"><h3>Driving</h3><p>DUI enforcement is strict. Utah's per se standard treats any detectable THC as presumptive impairment. Do not drive after consuming.</p></div>
+<div class="card"><h3>Interstate transport</h3><p>Prohibited under federal law. Utah accepts certain out-of-state medical cards for a visit window; the cards do not authorize bringing home-state cannabis into Utah.</p></div>
+<div class="card"><h3>Public lands</h3><p>National Parks, National Forests, BLM land, and State Parks — all prohibit cannabis consumption. Antelope Island State Park, Great Salt Lake State Park, and the public lands around them are off-limits for consumption regardless of medical status.</p></div>
+<div class="card"><h3>Reservations</h3><p>The Northern Ute Reservation, the Skull Valley Band of Goshute Reservation, and other tribal lands in Utah have their own sovereign authority over cannabis. Check with the specific tribal government before any consumption on reservation land.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="planning">
+<div class="wrap">
+<span class="pill-sm">Chapter 11 · Visitor planning</span>
+<h2>Visitor planning — practical arrangements</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Getting here</h3><p>Salt Lake City International Airport (Delta hub, direct flights from most major U.S. cities) is 10 minutes from downtown by TRAX Green Line or taxi. Driving from Denver is 530 miles; from Las Vegas 420 miles; from Portland 760 miles. Amtrak's California Zephyr (Chicago-Emeryville) stops in Salt Lake City.</p></div>
+<div class="card"><h3>Where to stay</h3><p>Downtown has multiple hotel options: Hotel Monaco, Peery, Grand America, Little America, Hyatt Regency, Marriott. Capitol Hill B&amp;Bs (Inn on the Hill, others) offer smaller-scale options. Sugar House has few hotels but a growing short-term rental market.</p></div>
+<div class="card"><h3>Getting around</h3><p>TRAX light rail covers much of the valley. UTA bus system fills gaps. Lyft and Uber work well. Walking works for downtown and Capitol Hill; for Great Salt Lake and Olympic venues, a car is practical.</p></div>
+<div class="card"><h3>Best time to visit</h3><p>September-October (fall colors, ideal weather) and mid-June through mid-August (summer, hot but dry). Winter (November-February) brings the ski season — SLC is 30 minutes from four major ski resorts (Alta, Snowbird, Brighton, Solitude) — and periodic air inversions when air quality deteriorates.</p></div>
+<div class="card"><h3>Pack for altitude</h3><p>SLC at 4,330 feet affects visitors from sea level. Expect modest dehydration and possible mild headache the first day. Drink more water than you think necessary. Sun protection year-round.</p></div>
+<div class="card"><h3>Pre-trip reading</h3><p>Terry Tempest Williams's "Refuge" (1991, lyric essay on the Great Salt Lake's rising waters and her mother's death) is the single best pre-trip read for the civic landscape. Wallace Stegner's "Mormon Country" (1942) for the historical framework.</p></div>
+</div>
+</div>
+</section>
+
+<section id="shorttrail">
+<div class="wrap">
+<span class="pill-sm">Chapter 12 · Short, honest trail</span>
+<h2>If you only have one day — the shortest honest trail</h2>
+<p>A visitor with a single day in Salt Lake City who wants the civic-and-cannabis reading in compressed form: the morning Temple Square + Capitol walk; the Dragonfly Wellness pharmacy visit at 711 South State Street (if you are an eligible patient); the Main Library and Leonardo as the downtown civic reading; lunch at Red Iguana; the drive west to the Great Salt Lake State Marina as the afternoon civic landscape read; dinner back downtown. The itinerary is compressed but it reads the city fairly. If you have two days, add Sugar House, Liberty Park, and the University's Natural History Museum. If you have three, add Antelope Island.</p>
+</div>
+</section>
+
+<section class="band gold" id="deeper">
+<div class="wrap">
+<span class="pill-sm">Chapter 13 · Deeper readings</span>
+<h2>Eight deeper essays</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>1 · Brigham Young, read civically</h3><p>Brigham Young led the LDS Church from 1844 (after Joseph Smith's murder in Carthage, Illinois) until his death in 1877. The decision to lead the Mormons west to the Great Salt Lake Valley was Young's — made in 1845-1846, planned through the winter of 1846-47 at Winter Quarters in Nebraska, and executed in the summer of 1847. Young was the civic architect of Utah in a direct sense: the 1847 plat of the City of Zion, the hundred-mile-per-side grid that scaled out through the territory, the irrigation ditches that watered the valleys, the colonies planted from Idaho to Southern Utah through the 1850s and 1860s. He was also territorial governor from 1851 to 1858, and shaped Utah's political, economic, and civic institutions through decades of pre-statehood governance. For a visitor reading SLC today, every grid street, every ditch line, every original neighborhood is a Young-era civic choice that has persisted.</p></div>
+<div class="card"><h3>2 · The Salt Lake Temple's forty-year construction</h3><p>Construction on the Salt Lake Temple began in 1853 and continued through 1893. The project took four decades because the LDS Church required that the stone (quartz monzonite, quarried from Little Cottonwood Canyon 20 miles south) be moved by hand and ox cart during the pre-railroad decades. After the Transcontinental Railroad reached Utah in 1869, construction accelerated. The temple's granite exterior was finished in the 1880s; the interior was completed and the temple dedicated on April 6, 1893 — exactly forty years after the groundbreaking. The temple's six-spire silhouette, with the Angel Moroni statue atop the eastern tower, has defined the SLC skyline ever since. The temple's current multi-year renovation (closed through the late 2020s) is a seismic retrofit; the exterior is being restored and the interior reconfigured for structural safety under modern earthquake codes.</p></div>
+<div class="card"><h3>3 · The pioneer-era civic infrastructure, still visible</h3><p>Many pioneer-era civic structures remain visible in Salt Lake City. The Beehive House (1854, Brigham Young's residence) and the Lion House (1856, Young's second home) sit adjacent to Temple Square. The Social Hall (1852, Utah's first theatre) was later replaced; its foundation lies beneath an interpretive site. The Council House (1849, Utah's first territorial capitol) stood at State and South Temple until an 1883 fire; its site is marked. The ZCMI building (1869, the nation's first department store) was preserved through the 2000s City Creek development. For a visitor reading pioneer-era infrastructure, the Beehive House and Lion House (open for tours) plus the Pioneer Memorial Museum give the fullest access.</p></div>
+<div class="card"><h3>4 · The Transcontinental Railroad and SLC's economy</h3><p>The Golden Spike driven at Promontory Summit on May 10, 1869 transformed Utah's economy. Before 1869, Utah's settler-economy relied on overland freight from the Missouri River (four-month journey) or California ports (uncertain, expensive). After 1869, Utah connected to both coasts in days rather than months. The economic consequences reshaped Salt Lake City: mining capital flowed in, retail and manufacturing diversified, Gentile (non-LDS) population grew, and the civic-religious consensus of Young's early decades loosened. By 1900, Salt Lake City was a diverse Western capital with significant non-LDS population — Greek, Italian, Chinese, and Japanese immigrant communities particularly. The Historic Union Pacific Depot (1909) at the west end of downtown preserves the rail era architecturally.</p></div>
+<div class="card"><h3>5 · The Great Salt Lake's ecological moment</h3><p>The Great Salt Lake fell to historic low levels in 2022-2024, reaching its lowest recorded elevation in October 2022. The cause: sustained upstream water diversion for Wasatch Front agriculture and urban growth, combined with multi-year drought. The ecological consequences are significant: the lake's brine shrimp industry (a $25-30 million annual industry supplying aquaculture feed globally), the migratory bird populations (the lake hosts millions of migrating birds annually), and the public-health concerns about exposed dry lakebed sediment contaminated with industrial heavy metals from 150 years of mining and refining. Utah's legislature has debated water policy intensively since 2022; modest recovery by late 2024 and through 2026 eased the most acute concerns but the long-term trajectory remains uncertain. For visitors in 2026, Antelope Island State Park reads the lake's edge clearly and the ecological conversation reads as a durable civic concern.</p></div>
+<div class="card"><h3>6 · The 2002 Olympics as civic reshaping</h3><p>The 2002 Winter Olympics, held February 8-24, 2002, were transformative for Salt Lake City. The Games brought $1.3 billion in Olympic revenue and spending; the city built the Rice-Eccles Stadium, the Utah Olympic Park at Park City, the Utah Olympic Oval at Kearns, and the Soldier Hollow cross-country venue. The TRAX light rail was expanded for the Games. The civic self-image shifted from a regional capital to a city of international competence. The Games were also the subject of significant pre-event controversy: the IOC bidding scandal of 1998-1999 (SLC's bidding committee had made inappropriate payments to IOC members) led to reforms in Olympic selection. For visitors in 2026, the 2002 venues remain active — the Utah Olympic Park offers summer and winter programming, the Oval hosts speed-skating training, the Soldier Hollow hosts cross-country events. The 2034 Olympic bid will largely reuse the 2002 infrastructure.</p></div>
+<div class="card"><h3>7 · The LDS civic layer, read alongside</h3><p>The Church of Jesus Christ of Latter-day Saints remains the predominant religious institution in Utah. Roughly 60% of Utah residents identify as LDS, with somewhat lower percentages in SLC proper (closer to 40%). The civic-religious layer shows up in many domains: the city's grid (Young's 1847 plat), the names of streets and institutions, the state's alcohol regulations, the public-school calendar (accommodating LDS seminary), the June and July civic calendar (Pioneer Day on July 24 is a Utah state holiday equivalent to Independence Day). For non-LDS visitors, understanding the civic-religious layer is a courtesy: SLC is not a "secular" Western city in the mold of Portland or Seattle. Non-LDS visitors can and do live happily in SLC, but the civic-religious reality is present and should be read respectfully.</p></div>
+<div class="card"><h3>8 · The medical cannabis moment, placed civically</h3><p>Utah's medical cannabis program sits inside this civic-religious context with a particular tension: the Church publicly opposed Prop 2 in 2018 and then helped negotiate HB 3001 as the legislative replacement. The result is a medical-only program that excludes home growing, restricts product forms, and treats cannabis as a specialty-pharmacy category. Utah patients and visitors who use the program operate within this civic frame. The Trail you have just walked treats the medical cannabis layer as one civic feature among many — not the primary identity of the city, but a real and durable element of its 2026 civic landscape. The SLC visitor's medical cannabis purchase at Dragonfly Wellness is a small civic act embedded in a larger civic context. Reading the city accurately means reading both layers together.</p></div>
+</div>
+</div>
+</section>
+
+<section id="save">
+<div class="wrap">
+<span class="pill-sm">Chapter 14 · Save, listen, print</span>
+<h2>Save, listen, print</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Save for later</h3><p>Bookmark visitsaltlake.com for current visitor info; history.utah.gov for civic history; Dispensary.Reviews' Salt Lake City page for the medical cannabis retail-side narrative.</p></div>
+<div class="card"><h3>Listen along</h3><p>The Salt Lake Tribune's political podcast covers Utah civic news weekly. KUER (NPR's SLC affiliate) runs daily news and feature programming. Access Utah on Utah Public Radio covers civic issues in depth.</p></div>
+<div class="card"><h3>Print to carry</h3><p>Print the SLC Trail walker PDF (A5) as a pocket companion for the civic stops. The full Letter PDF carries the complete Trail for home reference.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="more">
+<div class="wrap">
+<span class="pill-sm">Chapter 15 · Twelve more readings</span>
+<h2>Twelve additional essays on Salt Lake City</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>9 · This Is The Place Heritage Park</h3><p>Adjacent to Hogle Zoo at the mouth of Emigration Canyon, This Is The Place Heritage Park (reopened 1997 after extensive redevelopment) is a 450-acre park built around the This Is The Place Monument (1947, Mahonri Young, sculptor — Brigham Young's grandson). The monument marks Brigham Young's reported 1847 statement on reaching the valley. The park includes a recreated pioneer village with more than 50 historic buildings relocated or reproduced from pioneer-era Utah, blacksmith and candle-making demonstrations, and seasonal programming. For a visitor interested in the pioneer-era civic reconstruction, the park is the single best immersive experience in Utah.</p></div>
+<div class="card"><h3>10 · The Chinatown that is not there anymore</h3><p>Salt Lake City had a Chinatown in the 1870s-1890s, concentrated on Plum Alley between State Street and Main Street downtown. The population reached several hundred Chinese residents during the peak of transcontinental railroad construction and mining-era labor demand. Discriminatory laws (the Chinese Exclusion Act of 1882, local ordinances) and anti-Chinese violence pushed most residents out by 1900. The Chinatown has not been reconstructed; a modest interpretive marker remains. For a visitor interested in the non-LDS immigrant layers of pioneer-era SLC, the Plum Alley site and the related Greek Town and Japantown sites (also largely vanished) read the civic layers that LDS-focused narratives often omit.</p></div>
+<div class="card"><h3>11 · Red Butte Garden as civic contemplation</h3><p>Red Butte Garden sits adjacent to the University of Utah and the Natural History Museum on the east bench, 100 acres of trails, gardens, and natural amphitheater space. The Garden hosts a summer concert series (late June through September) that draws national touring acts. Outside concert nights, the Garden is Utah's state arboretum: perennial beds, native-plant demonstration gardens, a children's garden, and a Fragrance Garden. For a visitor with an hour of reflection or a half-day of unhurried walking, Red Butte is the quietest civic space in Salt Lake City.</p></div>
+<div class="card"><h3>12 · Fort Douglas and the Union Army in Utah</h3><p>Fort Douglas, on the east bench immediately north of the University of Utah, was established in 1862 by Union Army Colonel Patrick Edward Connor during the Civil War. Connor's assignment: watch Brigham Young and the LDS population, which the federal government distrusted during the Buchanan-era Utah War and the Civil War. The fort operated as an active military post through 1991; its historic buildings (constructed 1862-1900) are preserved as the Fort Douglas Military Museum. For a visitor interested in the federal-LDS tension that shaped nineteenth-century Utah, the Fort Douglas Military Museum reads the material history.</p></div>
+<div class="card"><h3>13 · The Beehive House and the Lion House</h3><p>Brigham Young's two remaining residences, both on South Temple at State Street adjacent to Temple Square. The Beehive House (1854, named for its beehive-shaped cupola) housed Young's first family; the Lion House (1856, with a stone lion at its entrance) housed Young's additional families (he practiced plural marriage until his death in 1877). Both are open for public tours (free) through the LDS Church. The tours are a primary reading of pioneer-era domestic life and Young's role as civic patriarch.</p></div>
+<div class="card"><h3>14 · The Mormon Pioneer Trail from Nauvoo to Salt Lake</h3><p>The 1,300-mile Mormon Pioneer Trail from Nauvoo, Illinois (the Mormon settlement expelled in 1846) to Salt Lake City runs through eastern Nebraska, Wyoming, and northern Utah. The trail was walked, in multiple pioneer parties between 1847 and 1869, by roughly 70,000 Mormon migrants. The trail is now a National Historic Trail with multiple interpretive sites across six states. For a visitor approaching SLC by car from the east, driving portions of the Pioneer Trail (I-80 follows much of the route through Wyoming) adds a civic-historical context that arriving by air cannot provide.</p></div>
+<div class="card"><h3>15 · The polygamy question and its civic legacy</h3><p>The LDS Church practiced plural marriage from the 1840s through 1890, when the Manifesto (issued by Church President Wilford Woodruff) announced the end of the practice. The federal government had pursued anti-polygamy enforcement through the 1870s-1880s (the Edmunds-Tucker Act of 1887 disincorporated the Church and seized many of its assets); the Manifesto was a pragmatic resolution that allowed Utah to achieve statehood in 1896. The Mainstream LDS Church has not practiced polygamy since 1890; small fundamentalist breakaway groups (FLDS, AUB, others) continue the practice outside mainstream Mormonism. For a visitor to Salt Lake City, the mainstream LDS civic reality is monogamous; polygamy is a historical artifact that remains part of the Utah civic conversation at a distance.</p></div>
+<div class="card"><h3>16 · Utah women's suffrage, read forward</h3><p>Utah was among the first jurisdictions in the United States to grant women the vote: the territorial legislature enfranchised women in 1870, decades before the national 19th Amendment. The Edmunds-Tucker Act of 1887 revoked Utah women's suffrage as part of the anti-polygamy enforcement; Utah reinstated women's suffrage in the 1895 state constitution. Utah also elected the first female state senator in the United States, Martha Hughes Cannon, in 1896. A statue of Cannon was added to the U.S. Capitol's National Statuary Hall collection in 2024, representing Utah. For a visitor interested in the civic layer of women's history, the Utah State Capitol and the Pioneer Memorial Museum both document these firsts.</p></div>
+<div class="card"><h3>17 · The Avenues Historic District</h3><p>The Avenues Historic District — the neighborhood of lettered streets (A through V, running east from State Street) and numbered avenues (1st through 11th, running south-to-north up the foothill) — holds Salt Lake City's largest concentration of nineteenth-century residential architecture. The district was listed on the National Register of Historic Places in 1979; walking tours are offered seasonally. The Avenues was Salt Lake's first upper-middle-class residential expansion beyond the original 1847 plat; its Victorian, Queen Anne, Craftsman, and early twentieth-century homes read American residential architecture clearly. For a visitor with an afternoon of walking, starting at the Capitol and descending east through the Avenues to First Avenue is the most legible walk of pioneer-era residential SLC.</p></div>
+<div class="card"><h3>18 · The Cathedral of the Madeleine</h3><p>The Cathedral of the Madeleine (331 E South Temple, consecrated 1909) is the seat of the Roman Catholic Diocese of Salt Lake City. Designed by Carl M. Neuhausen in a Romanesque and Gothic Revival style, the building houses one of the Mountain West's finest Catholic liturgical music programs — the Madeleine Choir School (founded 1996) is the only Catholic choir school in the United States for both boys and girls. For a visitor interested in the non-LDS religious layer of civic SLC, the Cathedral is open daily; the choir programming is worth the specific visit.</p></div>
+<div class="card"><h3>19 · The Trolley Square and the mid-century civic mall</h3><p>Trolley Square (600 S 700 E, opened 1972) is a mid-century civic mall built from the shell of the original Utah Light and Traction trolley barn (1908). The adaptive reuse was a national early example of industrial-building repurposing. The mall today holds restaurants, specialty retail, and civic space; it is also the site of a 2007 mass-shooting tragedy that is part of the civic memory. For a visitor interested in mid-century adaptive reuse and SLC's quieter civic layers, Trolley Square reads clearly in an hour.</p></div>
+<div class="card"><h3>20 · Why Utah's civic year follows an unusual calendar</h3><p>Utah's civic calendar is organized around three annual anchors: Pioneer Day on July 24 (the state's founding commemoration), the LDS General Conference weekends in early April and early October (when 20,000 Church members gather at the downtown Conference Center), and the Sundance Film Festival in late January. Each anchor reshapes civic life in SLC for its window. For a visitor planning a trip, the three anchors are worth knowing: Pioneer Day for the civic pageantry; General Conference for the LDS cultural centrality (though the Conference itself is broadcast and accessible to non-attendees); Sundance for the film-world energy. Avoiding or seeking these windows shapes the visit substantially.</p></div>
+</div>
+</div>
+</section>
+
+<section id="practicalities">
+<div class="wrap">
+<span class="pill-sm">Chapter 16 · Practicalities</span>
+<h2>Practicalities for the thorough reader</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Airport logistics</h3><p>SLC International Airport (Delta hub, terminal renewal completed 2020-2024) sits 10 minutes from downtown by TRAX Green Line or taxi. International flights direct to London, Paris, Amsterdam, Mexico, Canada. Rental cars at the airport. For most visitors, TRAX is sufficient for downtown access; a car becomes necessary for Great Salt Lake and Antelope Island day trips.</p></div>
+<div class="card"><h3>Ski-season logistics</h3><p>November through April, Salt Lake International Airport becomes a ski-destination entry point. Four major resorts — Alta, Snowbird, Brighton, Solitude — sit 30-40 minutes east in the Little and Big Cottonwood Canyons. Park City Mountain and Deer Valley sit 30 minutes east in Summit County. Ski-season visitors book months ahead; non-ski visitors in winter can enjoy quieter civic access.</p></div>
+<div class="card"><h3>Inversion season</h3><p>December through February, Salt Lake Valley's topography (ringed by mountains, floor at 4,330 feet) traps cold air and pollution in periodic temperature-inversion events. Air quality during inversions can be hazardous. For visitors in winter: monitor air.utah.gov; plan indoor activities on inversion days; outdoor exertion should be avoided when the Air Quality Index exceeds 100.</p></div>
+<div class="card"><h3>Summer heat</h3><p>July and August bring hot, dry conditions. Downtown highs reach 95-100°F regularly. Hydrate aggressively at elevation. Mid-day outdoor activities are best replaced with museums or shaded walks; evenings cool substantially and are the best outdoor time.</p></div>
+<div class="card"><h3>Shoulder-season sweet spots</h3><p>Mid-April through early June, and mid-September through October — moderate temperatures, lower hotel prices, fewer tourists, and the full civic programming active. For a thorough Trail-reading visit, shoulder seasons are optimal.</p></div>
+<div class="card"><h3>Pioneer Day on July 24</h3><p>Utah's state holiday commemorating the 1847 arrival. The downtown Pioneer Day parade (morning) is Utah's largest annual civic parade. Fireworks displays at Sugar House Park, Liberty Park, and other venues close the day. For a visitor, Pioneer Day is the single-best-choice day to be in Salt Lake City.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="faq">
+<div class="wrap">
+<span class="pill-sm">Chapter 17 · Trail FAQ</span>
+<h2>Trail FAQ</h2>
+<div class="faq" style="margin-top:20px">
+<details><summary>Can I walk the whole Trail in one day?</summary><p>Stops 1-8 (downtown, mid-city, Liberty Park, Sugar House) can be walked in one long day with TRAX for the mid-city connections. Stops 9-12 (University, Hogle Zoo, Great Salt Lake, Olympic venues) each require their own half-day and a car or TRAX. Three days is the realistic pace for all twelve stops; one day gives you a strong downtown + Capitol + mid-city read.</p></details>
+<details><summary>Do I need to visit Temple Square to understand SLC?</summary><p>Yes. Temple Square is not optional — it is the civic center of Salt Lake City both geographically (the grid radiates from it) and culturally (the LDS civic layer is a durable feature of the city). You do not need to be LDS or religious to visit; the grounds are public and the tours are available in many languages.</p></details>
+<details><summary>Is the Great Salt Lake worth the drive?</summary><p>Yes. Antelope Island State Park is the best lake-edge experience in Utah; the salt flats, bison herd, and panoramic views read Utah's landscape at a scale nothing downtown can match. Plan a half-day. The State Marina along I-80 is a closer and quicker option for a 90-minute view-only visit.</p></details>
+<details><summary>Can I visit a medical cannabis pharmacy as part of the Trail?</summary><p>Only if you are an eligible patient (Utah card or qualifying out-of-state reciprocity). The Trail notes Dragonfly Wellness and Beehive Farmacy as civic locations but does not recommend visiting without a card. For non-patient visitors, the medical cannabis layer is a civic context to understand, not a destination to visit.</p></details>
+<details><summary>Is SLC a cannabis-friendly city?</summary><p>Not in the recreational sense. Utah has a medical-only program; public consumption is prohibited; hotel policies are strict. Compared to Denver or Portland, SLC is not a cannabis-tourism destination. It is a city with a well-structured medical program, which is a distinct thing.</p></details>
+<details><summary>When should I visit?</summary><p>Mid-September through October, or mid-April through early June, for ideal weather and manageable crowds. July 24 (Pioneer Day) for the civic pageantry. Late January for Sundance (if you want the festival energy). Winter for skiing. Avoid the ski-season weekends if you want quiet; seek them if you ski.</p></details>
+</div>
+</div>
+</section>
+
+<section id="futurereading">
+<div class="wrap">
+<span class="pill-sm">Chapter 18 · Further reading</span>
+<h2>Eight recommended books and documents</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>Terry Tempest Williams · "Refuge" (1991)</h3><p>A lyric essay interweaving the rising Great Salt Lake waters of the 1980s with her mother's cancer. The single best book of Salt Lake City environmental writing; read before any Antelope Island visit.</p></div>
+<div class="card"><h3>Wallace Stegner · "Mormon Country" (1942)</h3><p>Stegner's early essays on the LDS civic landscape of the Intermountain West. The historical framing of Utah's distinctive social geography, written before Stegner himself became a more complicated figure in Utah literary history.</p></div>
+<div class="card"><h3>Jon Krakauer · "Under the Banner of Heaven" (2003)</h3><p>A controversial but widely read narrative of LDS history and fundamentalist Mormonism, framed by a 1984 murder case. Balances well with mainstream LDS sources for a non-LDS reader approaching the civic-religious layer.</p></div>
+<div class="card"><h3>Harold Schindler · "In Another Time: Sketches of Utah History" (1998)</h3><p>A Salt Lake Tribune historian's column collection, covering the civic layers that popular histories often miss: Chinatown, Greek Town, labor unrest, mining-era SLC. Out of print but available at Salt Lake libraries.</p></div>
+<div class="card"><h3>Linda Sillitoe and Allen Roberts · "Salamander: The Story of the Mormon Forgery Murders" (1988)</h3><p>The 1985 Mark Hofmann bombing case and the civic-religious culture of document-collecting and faith that it exploited. A Salt Lake crime story that reads Utah civic culture from an unusual angle.</p></div>
+<div class="card"><h3>Edward Geary · "Goodbye to Poplar Haven: Recollections of a Utah Boyhood" (1985)</h3><p>A pastoral memoir of mid-twentieth-century rural Utah childhood. Not SLC-focused but essential for understanding the broader Utah civic landscape from which SLC draws.</p></div>
+<div class="card"><h3>Marianne Perciaccante · "Calling Down the Sacred: Religious Engagement in Mid-20th Century Mormonism" (academic monograph)</h3><p>For readers interested in the religious-civic layer, this and similar academic monographs on twentieth-century Utah Mormonism provide depth beyond the popular literature.</p></div>
+<div class="card"><h3>HB 3001 (Utah Medical Cannabis Act) · 2018 Third Special Session</h3><p>The primary statutory text of the Utah medical cannabis program. Available in full at le.utah.gov. For readers tracing the civic-political mechanics of the Prop 2 replacement, the statute and its subsequent amendments are the primary documents.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="longform">
+<div class="wrap">
+<span class="pill-sm">Chapter 19 · Long-form essays</span>
+<h2>Six long-form essays</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>21 · The Bonneville Salt Flats, west of SLC</h3><p>Ninety miles west of Salt Lake City along I-80 lie the Bonneville Salt Flats — 30,000 acres of flat, hard salt deposits that sit atop the Pleistocene Lake Bonneville's deepest lakebed. The Flats are famous for land-speed-record racing (the FIA-sanctioned Bonneville Speedway hosts annual Speed Week events each August). The Flats are also one of the single most dramatic American landscapes: the absence of relief, the horizon at perceptual infinity, the salt glare. For a visitor with a full day and a car, the Bonneville Salt Flats are 90 minutes west of SLC on I-80 — the longest-distance civic read in the SLC region. A visit requires sturdy shoes, sun protection, and awareness that the surface softens after rain. The Flats are managed by the BLM; no overnight camping, no cannabis consumption on federal land.</p></div>
+<div class="card"><h3>22 · The Jordan River as civic edge</h3><p>The Jordan River runs 51 miles from Utah Lake (south of SLC) through the Salt Lake Valley and empties into the Great Salt Lake. The river's path traverses every major neighborhood west of I-15: through Draper, Riverton, West Jordan, West Valley City, and Salt Lake City's west side. The Jordan River Parkway Trail (completed in segments through the 2000s and 2010s) is a 45-mile paved walking and biking trail following the river for most of its valley course. For visitors who want a civic landscape that is not downtown, the Jordan River Parkway offers one of the most sustained walking experiences in the region. The river's name (chosen by Mormon pioneers for its symbolic connection to the Biblical Jordan flowing to the Dead Sea) is one of the small civic anchors that reads Mormon settler consciousness directly in SLC's geography.</p></div>
+<div class="card"><h3>23 · The Cottonwood Canyons</h3><p>Little Cottonwood Canyon and Big Cottonwood Canyon — two glacier-carved canyons running east from the Salt Lake Valley into the Wasatch Range — are the primary access routes to SLC's ski resorts and summer hiking. Little Cottonwood holds Alta and Snowbird; Big Cottonwood holds Brighton and Solitude. The granite walls of Little Cottonwood (the source of the Temple Square stone) are a rock-climbing destination of international significance. Summer hiking at Cecret Lake (Alta), Catherine Pass (Brighton-Alta), and Mount Timpanogos is among the finest in the Mountain West. For a visitor with an afternoon free of urban stops, either canyon offers a civic landscape that frames SLC's eastern wall directly.</p></div>
+<div class="card"><h3>24 · The Hogle Zoo and This Is The Place arrival geography</h3><p>Hogle Zoo and This Is The Place Heritage Park both sit at the mouth of Emigration Canyon — the canyon through which Brigham Young's 1847 party entered the Salt Lake Valley. The canyon is Interstate 215's route today, but in 1847 it was a hand-cut wagon road that pioneers improved from a Ute trail. Standing at This Is The Place Monument, looking down into the Salt Lake Valley with the Great Salt Lake visible to the west, reads the 1847 arrival moment directly. The Ute, Shoshone, and other Native nations whose territory the Salt Lake Valley had been for centuries are increasingly represented at this monument through updated interpretive plaques added in the 2010s and 2020s. The pioneer arrival narrative has become more complicated in recent decades as Native perspectives are integrated into the civic reading.</p></div>
+<div class="card"><h3>25 · The Kennecott Copper Mine, read from a distance</h3><p>The Kennecott Copper Mine (Bingham Canyon, 20 miles southwest of SLC) is one of the largest human-made excavations on earth — a 2.75-mile-wide, 0.75-mile-deep open-pit copper mine operating continuously since 1906. The mine is visible from most high vantage points on the east bench of SLC. The mine's copper output has been a dominant piece of Utah's economy for more than a century; the Rio Tinto-owned operation also produces significant quantities of gold, silver, and molybdenum. The mine's visitor center (closed temporarily for safety after a 2013 landslide; reopened in phases through the 2020s) explains the mining history. For a visitor with an interest in industrial Utah, the mine's scale is hard to overstate and should be read from the Oquirrh Mountain overlook if visiting hours align.</p></div>
+<div class="card"><h3>26 · Downtown rising — the City Creek development</h3><p>The City Creek Center (opened 2012, developed by the LDS Church-owned Property Reserve) is a $1.5 billion mixed-use development occupying three downtown blocks between South Temple and 100 South. The development includes retail (department stores, specialty retail, restaurants), housing (condominiums), and open civic plazas. The complex was a transformative investment in downtown Salt Lake City during a period when many American downtowns were struggling. The Church's investment through Property Reserve is one of the most-visible pieces of its downtown economic role; the development has reshaped the civic-commercial character of the downtown in the decade-plus since opening.</p></div>
+</div>
+</div>
+</section>
+
+<section id="newsfield">
+<div class="wrap">
+<span class="pill-sm">Chapter 20 · Field observations</span>
+<h2>Six field observations from Trail research</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>The downtown sidewalk width</h3><p>Salt Lake City's downtown streets are unusually wide. The 1847 plat specified 132-foot-wide streets (wide enough to turn an oxen team pulling a wagon). The scale survives: downtown SLC streets feel generous, with wide sidewalks that accommodate street furniture, outdoor dining, and strolling in a way that narrower-grid cities cannot.</p></div>
+<div class="card"><h3>The Capitol's view at dusk</h3><p>The Utah State Capitol steps at dusk offer the single-best panoramic view of downtown SLC and the Wasatch Front. The west-facing view across the valley at sunset is one of the city's quiet signature visuals. Free to access year-round.</p></div>
+<div class="card"><h3>Sugar House's Trader Joe's</h3><p>The Sugar House neighborhood has a Trader Joe's (1200 E 2100 S) that has been a civic anchor since opening. For locals, the Trader Joe's is one of the mid-city neighborhood's most-used retail destinations. For visitors with self-catering accommodations, it is the single-best grocery stop.</p></div>
+<div class="card"><h3>The TRAX Green Line's airport run</h3><p>The TRAX Green Line from the airport to downtown runs every 15-20 minutes and takes about 25 minutes. For arriving visitors with a single bag, the Green Line is cheaper and often faster than a taxi.</p></div>
+<div class="card"><h3>9th and 9th's coffee rotation</h3><p>The 9th and 9th neighborhood supports three independent coffee shops within a two-block walk: Three Pines, Charming Beard, and Publik. For a visitor sampling SLC's independent coffee culture, 9th and 9th is the densest two-block coffee reading in the city.</p></div>
+<div class="card"><h3>The Pioneer Memorial Museum's elevator</h3><p>The Pioneer Memorial Museum's four-floor layout requires climbing. The building has a working elevator at the back; ask at the front desk if you need it. Many first-time visitors miss the elevator and underestimate how much they will want it after two hours of exhibits.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="closing">
+<div class="wrap">
+<span class="pill-sm">Chapter 21 · Closing notes</span>
+<h2>Four closing notes</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>What this Trail is</h3><p>A reading of Salt Lake City's civic grain through twelve verified civic stops, with the medical cannabis program placed as one civic layer among many. Not a dispensary tour; the companion Guide handles that.</p></div>
+<div class="card"><h3>What this Trail is not</h3><p>A complete history of Utah or the LDS Church; a guide to recreational cannabis in SLC (which does not legally exist); a food-and-restaurants guide (though it names a few).</p></div>
+<div class="card"><h3>Who to trust first</h3><p>Primary sources: history.utah.gov, visitsaltlake.com, the Salt Lake Tribune. This Trail second, as an organizing narrative.</p></div>
+<div class="card"><h3>How to contact us</h3><p>Email corrections to <a href="mailto:editor@dispensary.reviews">editor@dispensary.reviews</a>. The Trail is updated based on primary-source corrections.</p></div>
+</div>
+</div>
+</section>
+
+<section id="fullcontext">
+<div class="wrap">
+<span class="pill-sm">Chapter 22 · Final civic frame</span>
+<h2>Four final civic frames</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>27 · Salt Lake City at 4,330 feet</h3><p>The elevation matters. At 4,330 feet above sea level, Salt Lake City sits higher than any other state capital except Santa Fe (7,199) and Denver (5,280). The thinner air affects sea-level visitors in specific ways: dehydration faster, sunburn faster, alcohol stronger per unit, breath shorter on exertion. The elevation also sharpens light; photographers often remark on the clarity of Salt Lake's air on inversion-free days. For a visitor from low elevation, the first day in SLC is best spent at a measured pace with abundant water. By the second day, acclimation is usually complete. The elevation is also a civic fact: it shaped the choice to settle here in 1847 (defensible valley, snowmelt irrigation), and it shapes the civic experience today (cold winters, dry air, solar intensity).</p></div>
+<div class="card"><h3>28 · The Great Salt Lake as civic future</h3><p>The Great Salt Lake's long-term future is the single most-discussed environmental topic in Utah civic life in the 2020s. The 2022 low water level exposed roughly 800 square miles of previously-submerged lakebed. The lakebed sediment contains heavy metals from a century and a half of mining and industrial activity (mercury, arsenic, lead, copper). Wind-driven dust from exposed lakebed could create a public-health crisis affecting the entire Wasatch Front. The Utah legislature has debated water policy intensively since 2022; some progress has been made on diversions and conservation. But the question of whether the Great Salt Lake can be stabilized at a healthy level is unresolved. For a visitor in 2026, Antelope Island reads a landscape in transition — larger-than-normal mudflats, bison herd-counts closely managed, interpretive signage updated to acknowledge the uncertainty. The lake's fate will shape SLC's civic future in ways that cannot be predicted.</p></div>
+<div class="card"><h3>29 · The LDS Church's quiet civic infrastructure</h3><p>The Church of Jesus Christ of Latter-day Saints owns and operates a substantial civic infrastructure in Salt Lake City beyond Temple Square: the Conference Center (21,000-seat auditorium for semi-annual General Conferences and other events), the Church Office Building (26-story tower at 50 E North Temple), the Beehive House and Lion House as historic sites open to public tours, the Church History Library and Museum (free admission), the Family History Library (the world's largest genealogy archive, free to the public), the Joseph Smith Memorial Building (former Hotel Utah, now a Church-owned events venue), and the Welfare Square (a Church-run food bank and employment assistance center on the west side). For a visitor interested in the civic role the Church plays, these institutions are mostly open to the public and read as civic infrastructure rather than purely religious buildings. The Family History Library alone is an extraordinary civic amenity, free to all, with digitized records from most of the world.</p></div>
+<div class="card"><h3>30 · The gift of a slow Salt Lake visit</h3><p>Most Salt Lake Trail visitors stop for a day or two. The Trail you have just read is designed for that visitor — twelve stops in a civic walking radius, deep enough context that a two-day visit is substantive. But there is a quiet case for staying longer. Three days lets you add Antelope Island and the full Great Salt Lake reading, the University of Utah complex and the Natural History Museum, and a slow Sugar House-to-Liberty-Park walking afternoon. Four days adds a Cottonwood Canyons half-day. A full week lets you reach Park City, the Olympic venues, and a Bonneville Salt Flats western day-trip. Salt Lake City rewards the visitor who stays longer; the pioneer civic layer deepens, the Wasatch landscape reveals its moods, the medical cannabis program (if you are an eligible patient) becomes a stable supply rather than a one-off purchase. If your schedule allows, stay the extra days. The city's civic grain is worth the slower reading.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 23 · Additional readings</span>
+<h2>Ten additional essays on the civic landscape</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>31 · The Ensign Peak overlook</h3><p>Ensign Peak (1,100 feet above downtown, 5,417 feet elevation total) rises directly north of the Capitol. Brigham Young climbed it on July 26, 1847, two days after arriving in the valley; the view from the summit framed the territory he and his party would settle. A short trail (0.5 miles each way, moderately steep) reaches the summit from a trailhead in the Avenues. For visitors wanting a brief hike that reads the pioneer-era civic vision directly, Ensign Peak is the single best choice in Salt Lake City proper. The view at sunrise is stunning; parking is modest but adequate.</p></div>
+<div class="card"><h3>32 · The Delta Center and SLC's major-sports layer</h3><p>The Delta Center (301 W South Temple, opened 1991 as the Delta Center; renamed Vivint Smart Home Arena 2015-2023; back to Delta Center 2023) is Salt Lake City's downtown arena. The Utah Jazz (NBA, founded in New Orleans 1974, relocated to Utah 1979) play there; the Utah Mammoth (NHL, relocated from Arizona in 2024) joined in 2024. The 20,000-seat arena also hosts major concerts and NCAA tournament games. For a visitor whose timing aligns with a game, the Delta Center is downtown's premier evening destination. The surrounding District (hotels, restaurants, the Salt Palace Convention Center across the street) carries the city's game-night rhythm.</p></div>
+<div class="card"><h3>33 · The Family History Library</h3><p>The Church of Jesus Christ of Latter-day Saints' Family History Library (35 N West Temple, adjacent to Temple Square, opened 1985) holds the world's largest collection of genealogical records — microfilm, digitized records, printed sources from more than 110 countries. The Library is free and open to the public; staff and volunteers help visitors trace family histories regardless of religious affiliation. For many visitors, an unplanned half-day at the Family History Library turns into one of the most memorable Salt Lake experiences. The Library's international scope is extraordinary — records from Scandinavia, Germany, Ireland, Mexico, China, and many other regions are available to search.</p></div>
+<div class="card"><h3>34 · The downtown farmer's market at Pioneer Park</h3><p>The Downtown Farmers Market (Pioneer Park, 300 S 300 W, mid-June through October, Saturday mornings) is Utah's largest weekly farmer's market. Roughly 150 vendors, 15,000-20,000 weekly attendees, food trucks, live music. The market reads the valley's agricultural production directly: Weber, Davis, and Utah County farms bring produce, Sanpete County brings lamb, Southern Utah brings peaches and sweet corn. For a visitor on a summer Saturday morning, the downtown Farmers Market is the single-best civic morning experience.</p></div>
+<div class="card"><h3>35 · The Church History Museum</h3><p>The Church History Museum (45 N West Temple, opened 1984, redesigned 2016) is the LDS Church's own historical museum, adjacent to Temple Square. Free admission. The museum documents the Restoration movement from Joseph Smith's 1820 First Vision through the 1847 arrival, the Utah settlement period, and the global expansion of the Church through the twentieth and twenty-first centuries. The exhibits include original pioneer artifacts, Church documents, and Temple-furnishing examples. For a non-LDS visitor curious about the Church's self-presentation of its history, the museum is the primary document.</p></div>
+<div class="card"><h3>36 · The Sundance Film Festival's SLC venues</h3><p>While most of Sundance's programming happens in Park City (30 miles east), many films screen at SLC venues: the Broadway Centre Cinemas (111 E 300 S), the Grand Theatre at Salt Lake Community College (1575 S State St), and the Rose Wagner Center for the Arts. For visitors with Sundance tickets but staying in SLC, the SLC venues are substantially easier access than the Park City venues. The Sundance Institute itself (founded 1981 by Robert Redford) is headquartered in Park City; the festival has become one of the most consequential independent film markets globally.</p></div>
+<div class="card"><h3>37 · The Grand America Hotel</h3><p>The Grand America Hotel (555 S Main St, opened 2001 ahead of the 2002 Olympics) is SLC's largest and most elaborate luxury hotel — a 24-floor, 775-room property occupying a full downtown block. Developed by the Holding family (Sinclair Oil, Snowbasin Ski Resort, Little America Hotels), the Grand America is a civic landmark in the way a Waldorf-Astoria is in New York or a Peninsula is in Chicago. For a visitor with budget for a splurge, the Grand America reads mid-twentieth-century American grand-hotel luxury in a late-twentieth-century building. The lobby and the ground-floor breakfast setting at Garden Café are destinations in themselves.</p></div>
+<div class="card"><h3>38 · The Utah Shakespeare Festival connection</h3><p>The Utah Shakespeare Festival is based at Southern Utah University in Cedar City (240 miles south of SLC), not in SLC itself. But the Festival is a significant Utah cultural institution — Tony Award-winning (2000), with a full summer-through-fall season at the Engelstad Shakespeare Theatre. For SLC visitors with a southern-Utah trip extending to Zion or Bryce Canyon, a detour to Cedar City for a Shakespeare performance is a classic combined civic-and-landscape itinerary.</p></div>
+<div class="card"><h3>39 · The Antelope Island causeway drive, read slowly</h3><p>The seven-mile causeway from Syracuse to Antelope Island State Park is one of the most quietly dramatic drives in the West. The road sits inches above the Great Salt Lake's surface, surrounded by water on both sides on normal lake-level days. The drive gives an immersive experience of being in the lake rather than beside it. In recent low-water years, the causeway drive has passed through more mudflat than open water; the dramatic quality is different but still present. For a photographer, the causeway at sunset or sunrise captures Utah light at its most distinctive. Antelope Island State Park access fees apply; the park is open year-round but closes early on short winter days.</p></div>
+<div class="card"><h3>40 · Why Salt Lake rewards return visits</h3><p>Salt Lake City, more than most American cities, reveals itself over multiple visits more than one. First visit: the obvious stops (Temple Square, the Capitol, perhaps Antelope Island). Second visit: the subtler layers (Liberty Park, the Avenues, the Natural History Museum, Red Butte Garden). Third visit: the quieter stops (Ensign Peak at sunrise, the Jordan River Parkway, the Cottonwood Canyons, the Sugar House civic reading). A fourth visit often starts to feel like knowing the city — the local news on KUER, the weekly rhythm of farmers markets and Pioneer Day celebrations, the flat Sunday that distinguishes Salt Lake from Portland or Seattle. If this Trail has worked, the second visit will come, and the Trail's shape will fade into SLC's own civic grain, which is the shape that matters.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold">
+<div class="wrap">
+<span class="pill-sm">Chapter 24 · Edge essays</span>
+<h2>Eight edge essays — the civic reading at its edges</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>41 · Why the grid works</h3><p>Brigham Young's 1847 plat for the City of Zion specified ten-acre blocks, 132-foot-wide streets, and lots of 1.25 acres each. The oversized blocks and street widths — generous for the era, generous today — produce a city that feels larger than its population. A visitor walking downtown passes through a grid that scales in a way most American cities do not: blocks are long, sidewalks are wide, and the spacing between civic buildings is greater than in Eastern seaboard cities of similar population. The grid's generosity is a Young-era vision of civic abundance that persists in the actual walking experience of the city.</p></div>
+<div class="card"><h3>42 · The immigrant waves that shaped SLC</h3><p>Pioneer-era Utah was not just LDS: Greek immigrants came for mining work (particularly to Carbon County, but also SLC's Greek Town on West Temple); Italian immigrants worked the railroads and mines; Japanese immigrants settled Japantown on First South near the railroad depot; Chinese immigrants worked the railroad before being driven out by exclusion laws. Each wave left civic infrastructure that is now partly or fully erased but that shaped the twentieth-century city. Holy Trinity Greek Orthodox Cathedral (279 S 300 W, consecrated 1925) remains the most-visible Greek civic anchor. The Japanese Church of Christ (268 W 100 S) carries Japanese community history. For a visitor interested in the non-LDS layers, these churches and the Pioneer Memorial Museum's immigrant-wave exhibits open the civic reading.</p></div>
+<div class="card"><h3>43 · Wasatch Range as weather maker</h3><p>The Wasatch Range rises 7,000 feet above Salt Lake City to the east, cresting at Mount Timpanogos (11,752 feet) and other peaks that define the city's skyline. The range makes SLC's weather: lake-effect snow when storms track across the Great Salt Lake and lift over the Wasatch, Pacific moisture squeezing out as the storms climb, the famous "Greatest Snow on Earth" powder that makes Alta and Snowbird world-class ski destinations. The Wasatch also traps winter air in the valley during inversions. For a visitor, the Wasatch is the defining east-facing wall of the city; every photograph from downtown includes it, every afternoon the mountains tell the weather, every evening the alpenglow on the peaks is the city's signature light.</p></div>
+<div class="card"><h3>44 · Salt Lake's airport-to-city connection, read historically</h3><p>Salt Lake City International Airport sits on the west edge of the city, built on what was once the Great Salt Lake's edge wetlands. The airport opened in 1911 (then Woodward Field, named for Salt Lake aviator John P. Woodward) and became Salt Lake's commercial air hub through the 1920s-1930s. Terminal construction expanded through the mid-twentieth century; the 2020-2024 renewal replaced the 1960s terminals with a single modern complex. For a visitor arriving by air, the arrival sequence (descent across the Great Salt Lake, approach over the lakebed, landing with the Wasatch Range directly ahead) is one of the most dramatic urban-arrival experiences in the United States. The TRAX Green Line from the airport to downtown traces the historic valley growth from 1911 forward.</p></div>
+<div class="card"><h3>45 · The Pony Express and the pre-telegraph valley</h3><p>Before the Transcontinental Telegraph (completed October 1861) and the Transcontinental Railroad (1869), Salt Lake City was a key stop on the Pony Express (April 1860 to October 1861). The Pony Express route ran from St. Joseph, Missouri to Sacramento, California — 1,966 miles, ten-day service. Salt Lake City was Station 32 of the 184 stations; the route crossed through downtown via what is now West Temple. Pony Express interpretive markers remain downtown; a Pony Express monument sits at 143 S Main Street. For a visitor interested in the pre-railroad communication history that connected Utah to the rest of the United States, the Pony Express markers trace the route directly.</p></div>
+<div class="card"><h3>46 · The 1930s New Deal infrastructure</h3><p>The 1930s Depression brought substantial federal New Deal construction to Salt Lake City. The Civilian Conservation Corps (CCC) built trails and structures in the surrounding canyons; the Works Progress Administration (WPA) built schools, courthouses, and civic buildings. The Salt Lake County Government Building (2001 S State St, built 1936), the Rowland Hall-St. Mark's School (1931), and multiple elementary schools across the valley carry New Deal era construction. For a visitor interested in American civic infrastructure of the 1930s, SLC's quiet layer of WPA and PWA buildings reads clearly to the architectural eye.</p></div>
+<div class="card"><h3>47 · The Mormon Battalion and California connection</h3><p>During the Mexican-American War of 1846-1848, approximately 500 Mormon men from the Mormon pioneer migration enlisted in the U.S. Army as the Mormon Battalion. The Battalion marched from Iowa to San Diego — one of the longest infantry marches in U.S. military history (1,900 miles) — and participated in the American acquisition of California. After discharge in California, many Mormon Battalion veterans made their way to Salt Lake City, bringing California gold (from the 1848 Sutter's Mill discovery) to the new Utah settlement. The Mormon Battalion Monument sits on the Capitol grounds. For visitors interested in Utah's connection to the broader American westward expansion, the monument and the related Pioneer Memorial Museum exhibits read the Battalion's role.</p></div>
+<div class="card"><h3>48 · The one-last-walk suggestion</h3><p>If you have one last civic walk in Salt Lake City before leaving, climb Ensign Peak at sunrise. The trailhead is at the top of 11th Avenue in the Avenues neighborhood; the trail is 0.5 miles each way, moderately steep, well-marked. At the summit (5,417 feet elevation), you stand where Brigham Young stood on July 26, 1847, looking down at the Salt Lake Valley with the Great Salt Lake visible to the west, the Wasatch Range to the east, and the entire pioneer-and-modern city spread out below. It is a free, short, and profoundly specific civic read. The sunrise light on the Wasatch, the quiet at that early hour, the specific 1847 pioneer context all land at once. If you can only do one last thing in Salt Lake City, do this.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 25 · Final triptych</span>
+<h2>Three final frames</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>49 · The civic grammar of a Mormon-founded capital</h3><p>Salt Lake City is one of a small set of American cities founded as a religious civic project — alongside Plymouth, New Haven (both Puritan), and smaller settlements. Unlike those earlier Puritan capitals, SLC's founding religious community still owns substantial civic infrastructure and shapes civic life more than a century and a half later. For visitors who know Protestant-founded New England or Catholic-founded Spanish-colonial cities, SLC's civic grammar reads as an American analog to those earlier civic-religious cities — an American capital founded by a specific religious community with durable civic consequences. Reading SLC requires reading both the civic and the religious layer; neither alone suffices. The medical cannabis program that this Guide and Trail document sits inside that civic-religious frame; pretending otherwise misreads the city.</p></div>
+<div class="card"><h3>50 · Between the mountains and the lake</h3><p>SLC's physical geography — a flat valley between the Wasatch Range (east) and the Great Salt Lake (northwest) — defines the civic experience as much as the grid does. The mountains frame every downtown view; the lake sits at the edge of weekend trips and civic consciousness. The physical setting is unusual in American urban geography: most American cities sit either on a coast, on a river, or on a plain. SLC sits between two natural edges that are both extreme (a 7,000-foot mountain wall, a vast saltwater lake), and the resulting civic landscape is not quite like anywhere else. For a visitor, pausing at Ensign Peak at sunrise, or at the Antelope Island causeway at sunset, reads this between-two-edges geography directly. The city's civic self-understanding is partly a response to its setting.</p></div>
+<div class="card"><h3>51 · The next walk, the next visit</h3><p>The Trail you have just read is one reading of Salt Lake City — the civic grain from Temple Square through the Capitol through Sugar House out to the Great Salt Lake, with the medical cannabis layer placed alongside. Other readings are possible. A Mormon-focused reading would weight the LDS historical sites and institutional centers more heavily. A climbing-and-outdoor reading would weight the Wasatch canyons and public-land trails more. A ski-season reading would weight Alta, Snowbird, Park City. A visiting-patient reading would focus the medical cannabis pharmacy visit and the surrounding one-day context. This Trail does a single-arc civic reading that tries to stay honest to the city's whole shape rather than any single layer. If it has worked — if you have reached the bottom of this reference list with an actual sense of Salt Lake City's civic grain — then the Trail has done its job. Come back to the city, walk the stops in person, correct our readings against what you see, and send us what we got wrong. The Trail is a living document; your visit is how we keep it accurate.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 26 · One more</span>
+<h2>One more essay — on a visit returning home</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>52 · When the Trail ends</h3><p>You have reached the end of the Salt Lake City Cannabis Trail. If you read it before a trip, we hope it maps onto the experience you are about to have — the Temple Square morning, the Capitol walk up State Street, perhaps the Dragonfly Wellness pharmacy visit if you are an eligible patient, the Great Salt Lake late afternoon, the Wasatch Range at dusk. If you read it after a trip, we hope it names what you saw and offers a frame for the return. Salt Lake City in December 2026 is the mid-point of a long civic arc from Brigham Young's 1847 arrival to some future that no one alive today will see. Your visit inserts itself into that arc, and the Trail you have just read is one way to make sense of what the arc contains. We thank you for the time, and we will update the Trail when the next change in the city asks for it — a new pharmacy license, a new civic building, the Great Salt Lake's next chapter, the 2034 Olympics bid, the next administrative transition at UDAF. The city changes slowly in some respects and quickly in others. The pioneer civic grain, the mountain wall, the lake to the west, the grid that scales out to the horizon — these change least. Everything else is subject to revision. Come back.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 27 · Two more</span>
+<h2>Two more notes on reading SLC</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>53 · On the courtesy of quiet curiosity</h3><p>Salt Lake City rewards visitors who approach with quiet curiosity more than with loud opinions. The civic-religious layer is real and present; non-LDS visitors who approach with condescension or amusement often come away with a thinner reading than visitors who approach with a straightforward anthropological interest. Temple Square's missionary docents will answer any respectful question. Capitol Hill's tour guides know the civic history in depth. Pioneer Memorial Museum volunteers can trace family trees. None of this depends on sharing the host culture's beliefs — just on approaching the city with the same curiosity you would bring to Boston's Puritan civic history or Québec's Catholic civic layer. Salt Lake City is one of a handful of distinctively American civic experiments, and reading it well requires taking it seriously.</p></div>
+<div class="card"><h3>54 · On the final reference list</h3><p>The reference library that follows lists primary sources — state agencies, civic institutions, museums, the Church's own historical sources. For a reader going deeper, the Utah State Historical Society and the Marriott Library at the University of Utah hold the research-grade collections. Carmichael's and Weller Book Works (downtown SLC's independent bookstores) carry the current local literature. The Salt Lake Tribune and Deseret News read the current civic conversation daily. Any one of these entry points opens the broader reading; the Trail you have just finished is one condensed path through that larger body of material.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band navy" id="refs">
+<div class="wrap">
+<span class="pill-sm">Chapter 28 · Companion</span>
+<h2>The 2026 Salt Lake City Medical Cannabis Guide</h2>
+<p>Alongside this Trail — the cultural companion to Salt Lake City's civic grain — Dispensary.Reviews publishes a 2026 annual Guide to the city's medical cannabis retail landscape. The Guide covers HB 3001, the Utah Medical Cannabis Act, the two operating SLC medical cannabis pharmacies, the 15 licensed pharmacies statewide, the Pharmacy Medical Provider system, the Compassionate Use Board, qualifying conditions, delivery licensing, the 2026 UDAF transition, and 47 long essays on patient experience and civic context.</p>
+<a class="btn gold" href="/city/salt-lake-city/" style="margin-top:12px">Open the Salt Lake City Medical Cannabis Guide →</a>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Chapter 14 · References</span>
+<h2>Primary-source references</h2>
+<div class="refs" style="margin-top:20px">
+<ol>
+<li><a href="https://medicalcannabis.utah.gov/">Utah Medical Cannabis Program · medicalcannabis.utah.gov</a></li>
+<li><a href="https://ag.utah.gov/">Utah Department of Agriculture and Food · ag.utah.gov</a></li>
+<li><a href="https://le.utah.gov/~2018S3/bills/static/HB3001.html">HB 3001 · Utah Medical Cannabis Act (full statutory text)</a></li>
+<li><a href="https://history.utah.gov/">Utah Division of State History · history.utah.gov</a></li>
+<li><a href="https://ilovehistory.utah.gov/">I Love History (Utah State History) · ilovehistory.utah.gov</a></li>
+<li><a href="https://www.visitsaltlake.com/">Visit Salt Lake · visitsaltlake.com</a></li>
+<li><a href="https://www.slc.gov/">Salt Lake City Corporation · slc.gov</a></li>
+<li><a href="https://www.utah.gov/">State of Utah · utah.gov</a></li>
+<li><a href="https://www.saltlakeinternationalairport.com/">Salt Lake City International Airport · slcairport.com</a></li>
+<li><a href="https://www.sltrib.com/">Salt Lake Tribune · sltrib.com</a></li>
+<li><a href="https://www.deseret.com/">Deseret News · deseret.com</a></li>
+<li><a href="https://history.churchofjesuschrist.org/">The Church of Jesus Christ of Latter-day Saints · history archive</a></li>
+<li><a href="https://nhmu.utah.edu/">Natural History Museum of Utah · nhmu.utah.edu</a></li>
+<li><a href="https://www.hoglezoo.org/">Utah's Hogle Zoo · hoglezoo.org</a></li>
+<li><a href="https://stateparks.utah.gov/parks/antelope-island/">Antelope Island State Park · stateparks.utah.gov</a></li>
+<li><a href="https://parks.slco.org/parks/liberty-park">Liberty Park · Salt Lake County Parks</a></li>
+<li><a href="https://www.redbuttegarden.org/">Red Butte Garden · redbuttegarden.org</a></li>
+<li><a href="https://utaholympiclegacy.org/">Utah Olympic Legacy Foundation</a></li>
+<li><a href="https://utah.gov/governor/">Utah Governor's Office</a></li>
+<li><a href="https://le.utah.gov/">Utah Legislature · le.utah.gov</a></li>
+<li><a href="https://ballotpedia.org/Utah_Medical_Marijuana_Initiative_(2018)">Ballotpedia · Utah Medical Marijuana Initiative</a></li>
+</ol>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<p>Dispensary.Reviews · 2026 Salt Lake City Cannabis Trail · a Mystic Ventures, LLC publication. <a href="/">Home</a> · <a href="/city/salt-lake-city/">Salt Lake City Medical Cannabis Guide</a> · <a href="/trail/">Cannabis Trail directory</a> · <a href="mailto:editor@dispensary.reviews">Editor</a></p>
+</div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map = L.map('slctmap').setView([40.7608, -111.8910], 11);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+  attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+  subdomains: 'abcd', maxZoom: 19
+}).addTo(map);
+
+const stops = [
+  {name:'Temple Square', addr:'50 W North Temple · pioneer founding 1847', lat:40.7703, lng:-111.8906, kind:'teal'},
+  {name:'Utah State Capitol', addr:'350 N State St · dedicated 1916', lat:40.7774, lng:-111.8880, kind:'teal'},
+  {name:'Pioneer Memorial Museum', addr:'300 N Main St · founded 1950', lat:40.7762, lng:-111.8907, kind:'teal'},
+  {name:'Salt Lake City Main Library', addr:'210 E 400 S · opened 2003', lat:40.7591, lng:-111.8785, kind:'teal'},
+  {name:'The Leonardo', addr:'209 E 500 S · science/tech museum', lat:40.7579, lng:-111.8787, kind:'teal'},
+  {name:'UMoCA / Rose Wagner', addr:'20 S West Temple · civic arts', lat:40.7657, lng:-111.8928, kind:'teal'},
+  {name:'Liberty Park', addr:'600 E 1300 S · established 1881', lat:40.7461, lng:-111.8732, kind:'teal'},
+  {name:'Sugar House Park + Monument', addr:'1330 E 2100 S · 110 acres', lat:40.7262, lng:-111.8560, kind:'teal'},
+  {name:'University of Utah + NHMU', addr:'301 Wakara Way', lat:40.7646, lng:-111.8259, kind:'teal'},
+  {name:'Hogle Zoo', addr:'2600 Sunnyside Ave · opened 1931', lat:40.7501, lng:-111.8138, kind:'teal'},
+  {name:'Great Salt Lake / Antelope Island', addr:'Civic landscape · 15-40 mi from SLC', lat:40.9558, lng:-112.2330, kind:'teal'},
+  {name:'2002 Olympic Legacy', addr:'Rice-Eccles / Oval / Park City', lat:40.6598, lng:-111.9150, kind:'teal'},
+  {name:'Dragonfly Wellness (Guide pin)', addr:'711 S State St, SLC 84111', lat:40.7523, lng:-111.8880, kind:'gold'},
+  {name:'Beehive Farmacy · SLC (Guide pin)', addr:'1991 S 3600 W, SLC 84104', lat:40.7211, lng:-111.9749, kind:'gold'},
+  {name:'9th and 9th District', addr:'Tower Theatre 1927', lat:40.7483, lng:-111.8659, kind:'teal'},
+  {name:'Marmalade District', addr:'Pioneer-era fruit-tree streets', lat:40.7757, lng:-111.8935, kind:'teal'}
+];
+
+stops.forEach(s => {
+  const col = s.kind === 'gold' ? '#b89245' : '#145858';
+  const icon = L.divIcon({
+    html: `<div style="background:${col};width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)"></div>`,
+    className: '', iconSize:[20,20], iconAnchor:[10,10]
+  });
+  L.marker([s.lat, s.lng], {icon}).addTo(map).bindPopup(`<strong>${s.name}</strong><br><small>${s.addr}</small>`);
+});
+
+function findNearest() {
+  if (!navigator.geolocation) {
+    document.getElementById('findstat').textContent = 'Geolocation not supported in this browser.';
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(pos => {
+    const {latitude, longitude} = pos.coords;
+    map.setView([latitude, longitude], 12);
+    L.marker([latitude, longitude]).addTo(map).bindPopup('You are here').openPopup();
+    let nearest = stops[0], best = Infinity;
+    stops.forEach(s => {
+      const d = Math.hypot(s.lat - latitude, s.lng - longitude);
+      if (d < best) { best = d; nearest = s; }
+    });
+    document.getElementById('findstat').textContent = `Nearest pin: ${nearest.name} (${nearest.addr}).`;
+  }, err => {
+    document.getElementById('findstat').textContent = 'Could not determine location: ' + err.message;
+  });
+}
+</script>
+
+</body>
+</html>
