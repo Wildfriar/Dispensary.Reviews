@@ -243,9 +243,7 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 </div>
 </section>
 <script>
-window.addEventListener('load',function(){
-  if(typeof L==='undefined'){setTimeout(arguments.callee,200);return;}
-  var map=L.map('minneapolisgmap',{scrollWheelZoom:false,zoomControl:true}).setView([44.98,-93.27],12);
+/* lazy-map-applied */(function(){var _el=document.getElementById('minneapolisgmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;var map=L.map('minneapolisgmap',{scrollWheelZoom:false,zoomControl:true}).setView([44.98,-93.27],12);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
   var pins=[[44.9734,-93.2708,'Green Goods - Minneapolis','207 S. 9th St.'],[44.9914,-93.2507,'Marvin’s Garden','726 Central ave NE'],[44.9876,-93.254,'Wildflower - Northeast','326 Central Ave SE'],[44.985,-93.2706,'Wildflower - North Loop','212 N 2nd St, Suite 103'],[44.9804,-93.2663,'In-Dispensary','250 2nd Ave S #245A'],[44.9897,-93.2801,'Sweetleaves','905 N Washington Ave'],[44.949,-93.2883,'Legacy Cannabis - Minneapolis','2930 Lyndale Avenue South'],[44.9508,-93.298,'Unanimous Cannabis','2835 Hennepin Ave'],[45.0138,-93.2476,'BlooMN Cannabis','2518 Central Ave NE'],[44.9122,-93.3093,'Da Spot Dispensary & Wellness','2313 W 50th St'],[44.9681,-93.2088,'Watchtower Dispensary','3400 University Ave SE'],[44.9809,-93.2362,'Dinky Dope','1319 4th St SE'],[44.8683,-93.2888,'Holy Smokes Cannabis','7424 Lyndale Ave S'],[44.9486,-93.2981,'Cali Cannabis','2945 Hennepin Ave S'],[44.9163,-93.2624,'CannaJoyMN','4753 Chicago Ave'],[44.9375,-93.2909,'Flipside Dispensary','901 W 36th St'],[44.9275,-93.2233,'Levitated Dispensaries','4145 Hiawatha Ave'],[45.1191,-93.2644,'HighRx','8300 University Ave, Ste 200'],[44.9092,-93.2069,'Dabney\'s Cannabis Co.','5152 Hiawatha Ave'],[45.0594,-93.2625,'Canna Gemz','5005 university ave ne']];
   var goldIcon=L.divIcon({className:'dvpin',html:'<div style="width:22px;height:30px"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M11 1 c-5 0 -9 3.6 -9 8.4 0 7 9 19.6 9 19.6 s9 -12.6 9 -19.6 c0 -4.8 -4 -8.4 -9 -8.4z" fill="#FFBE0B" stroke="#1a1300" stroke-width="1.6"/><circle cx="11" cy="10" r="3.2" fill="#1a1300"/></svg></div>',iconSize:[22,30],iconAnchor:[11,29],popupAnchor:[0,-26]});
@@ -272,7 +270,7 @@ window.addEventListener('load',function(){
       }
     },function(){msg.textContent='Could not get location. Check browser permissions.'},{enableHighAccuracy:false,timeout:8000});
   });
-});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 

@@ -260,9 +260,7 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 </div>
 </section>
 <script>
-window.addEventListener('load',function(){
-  if(typeof L==='undefined'){setTimeout(arguments.callee,200);return;}
-  var map=L.map('washingtongmap',{scrollWheelZoom:false,zoomControl:true}).setView([38.9,-77.04],12);
+/* lazy-map-applied */(function(){var _el=document.getElementById('washingtongmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;var map=L.map('washingtongmap',{scrollWheelZoom:false,zoomControl:true}).setView([38.9,-77.04],12);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
   var pins=[[38.9743,-77.0175,'Takoma Wellness Center','6925 Blair Road NW'],[38.906,-77.0392,'Adegoke Dispensary','1710 Rhode Island Avenue NW'],[38.9121,-77.0453,'National Holistic Healing Center','1636 Connecticut Avenue NW'],[38.8659,-76.989,'Anacostia Organics','2022 Martin Luther King Jr Avenue SE'],[38.907,-76.9986,'District Cannabis','513 Morse Street Northeast'],[38.9168,-77.0965,'Green Theory','4828 MacArthur Blvd NW'],[38.8817,-76.9896,'Bud Love DC','1221 Pennsylvania Ave. SE'],[38.8803,-76.9952,'Miel Wellness','727 8th St SE'],[38.9297,-76.9743,'Chillville Wellness','2113 Rhode Island Ave NE'],[38.9052,-77.0242,'Don Fuego','1126B 9th St NW'],[38.9316,-77.0325,'Green Label Dispensary','3401 14th St NW'],[38.9184,-77.0419,'Flower Patch','2116 18th St NW'],[38.9392,-77.0324,'MetroLeaf','3919 14th St NW'],[38.9,-76.9953,'Luxury Soil','775 H Street Northeast'],[38.9159,-77.0217,'The Crank Corner','1915 7th Street NW'],[38.8848,-76.9971,'No Kids Allowed','637 Pennsylvania Ave SE STE B'],[38.9128,-77.0087,'Cloud 9 Medical Cannabis Dispensary','1703 North Capitol St NE'],[38.9457,-77.0648,'MrGreenDc','4302 Connecticut Ave NW'],[38.947,-77.033,'Green Legacy','4630 14th St NW'],[38.9102,-77.0341,'Mr. Nice Guys Dispensaries - Washington','1470 Church St NW']];
   var goldIcon=L.divIcon({className:'dvpin',html:'<div style="width:22px;height:30px"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M11 1 c-5 0 -9 3.6 -9 8.4 0 7 9 19.6 9 19.6 s9 -12.6 9 -19.6 c0 -4.8 -4 -8.4 -9 -8.4z" fill="#FFBE0B" stroke="#1a1300" stroke-width="1.6"/><circle cx="11" cy="10" r="3.2" fill="#1a1300"/></svg></div>',iconSize:[22,30],iconAnchor:[11,29],popupAnchor:[0,-26]});
@@ -289,7 +287,7 @@ window.addEventListener('load',function(){
       }
     },function(){msg.textContent='Could not get location. Check browser permissions.'},{enableHighAccuracy:false,timeout:8000});
   });
-});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 

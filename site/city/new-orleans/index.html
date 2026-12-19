@@ -320,9 +320,7 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 </div>
 </section>
 <script>
-window.addEventListener('load',function(){
-  if(typeof L==='undefined'){setTimeout(arguments.callee,200);return;}
-  var map=L.map('neworleansgmap',{scrollWheelZoom:false,zoomControl:true}).setView([29.95,-90.07],12);
+/* lazy-map-applied */(function(){var _el=document.getElementById('neworleansgmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;var map=L.map('neworleansgmap',{scrollWheelZoom:false,zoomControl:true}).setView([29.95,-90.07],12);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
   var pins=[[29.9294,-90.0671,'H & W Drug Store','1667 Tchoupitoulas St'],[29.9294,-90.0672,'NOLA Cannabis Co. - New Orleans','1667 Tchoupitoulas Street, Suite B.'],[29.9487,-90.1275,'NOLA Cannabis Co. - Carrollton','1407 S Carrollton Ave'],[29.9569,-90.0674,'NOLA Cannabis Co. - Bourbon St.','433 Bourbon St.']];
   var goldIcon=L.divIcon({className:'dvpin',html:'<div style="width:22px;height:30px"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M11 1 c-5 0 -9 3.6 -9 8.4 0 7 9 19.6 9 19.6 s9 -12.6 9 -19.6 c0 -4.8 -4 -8.4 -9 -8.4z" fill="#FFBE0B" stroke="#1a1300" stroke-width="1.6"/><circle cx="11" cy="10" r="3.2" fill="#1a1300"/></svg></div>',iconSize:[22,30],iconAnchor:[11,29],popupAnchor:[0,-26]});
@@ -349,7 +347,7 @@ window.addEventListener('load',function(){
       }
     },function(){msg.textContent='Could not get location. Check browser permissions.'},{enableHighAccuracy:false,timeout:8000});
   });
-});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 

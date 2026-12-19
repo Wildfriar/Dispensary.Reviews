@@ -758,6 +758,8 @@ footer a{color:#d4a84b;text-decoration:none}
 
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
+
+/* lazy-map-applied */(function(){var _el=document.getElementById('jxtmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('jxtmap').setView([32.2988,-90.1848],13);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{
   attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',maxZoom:19,subdomains:'abcd'
@@ -781,6 +783,8 @@ var stops=[
 stops.forEach(function(s){L.marker([s[2],s[3]],{icon:s[4]}).addTo(map).bindPopup('<b>'+s[0]+'</b><br>'+s[1]);});
 function findMe(){if(!navigator.geolocation){alert('Geolocation not supported');return;}
 navigator.geolocation.getCurrentPosition(function(p){var c=[p.coords.latitude,p.coords.longitude];map.setView(c,14);L.marker(c).addTo(map).bindPopup('You are here').openPopup();},function(){alert('Unable to retrieve your location');});}
+
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 </body>

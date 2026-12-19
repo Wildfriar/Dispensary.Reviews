@@ -301,9 +301,7 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 </div>
 </section>
 <script>
-window.addEventListener('load',function(){
-  if(typeof L==='undefined'){setTimeout(arguments.callee,200);return;}
-  var map=L.map('sanfranciscogmap',{scrollWheelZoom:false,zoomControl:true}).setView([37.77,-122.42],12);
+/* lazy-map-applied */(function(){var _el=document.getElementById('sanfranciscogmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;var map=L.map('sanfranciscogmap',{scrollWheelZoom:false,zoomControl:true}).setView([37.77,-122.42],12);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
   var pins=[[37.7929,-122.4213,'SPARC on Polk - San Francisco Dispensary & Delivery','1735 Polk St.'],[37.7684,-122.4275,'The Apothecarium - Castro','2029 Market Street'],[37.7878,-122.3965,'The Apothecarium - SoMa','527 Howard St'],[37.758,-122.4187,'Mission Cannabis Club','2441 Mission Street'],[37.7761,-122.4385,'BASA Collective','1326 Grove Street'],[37.7566,-122.4191,'Purple Star','2520 Mission Street'],[37.7718,-122.4228,'Ketama','14 Valencia St'],[37.7297,-122.4306,'The Green Cross - San Francisco','4218 Mission Street'],[37.7819,-122.4078,'Barbary Coast SF','952 Mission Street'],[37.7866,-122.4194,'Grass Roots SF','1077 Post St.'],[37.7936,-122.3992,'2one2 California Dispensary','212 California Street'],[37.7804,-122.4712,'Urbana-Geary','4811 Geary Blvd.'],[37.7662,-122.4194,'MediThrive','1933 Mission St'],[37.7438,-122.4217,'Urbana-Mission','33 29th ST'],[37.7573,-122.3884,'Dutchman\'s Flat','2544 3rd St'],[37.7993,-122.4414,'The Apothecarium - Marina','2414 Lombard St'],[37.7108,-122.4044,'Elevated San Francisco','2442 Bayshore Blvd'],[37.7694,-122.4503,'Berner\'s on Haight','1685 Haight St'],[37.7316,-122.3745,'Posh Green Cannabis Boutique','828 Innes Ave, Suite #110'],[37.772,-122.4299,'SPARC - Haight','473 Haight St']];
   var goldIcon=L.divIcon({className:'dvpin',html:'<div style="width:22px;height:30px"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M11 1 c-5 0 -9 3.6 -9 8.4 0 7 9 19.6 9 19.6 s9 -12.6 9 -19.6 c0 -4.8 -4 -8.4 -9 -8.4z" fill="#FFBE0B" stroke="#1a1300" stroke-width="1.6"/><circle cx="11" cy="10" r="3.2" fill="#1a1300"/></svg></div>',iconSize:[22,30],iconAnchor:[11,29],popupAnchor:[0,-26]});
@@ -330,7 +328,7 @@ window.addEventListener('load',function(){
       }
     },function(){msg.textContent='Could not get location. Check browser permissions.'},{enableHighAccuracy:false,timeout:8000});
   });
-});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 

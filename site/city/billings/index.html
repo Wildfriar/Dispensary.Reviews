@@ -866,7 +866,9 @@ footer a{color:var(--gold)}
 
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
-const stops=[
+
+/* lazy-map-applied */(function(){var _el=document.getElementById('bimap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
+var stops=[
  {n:'N8V Grown — Billings',a:'7342 Eggebrecht Lane · (406) 231-3396',lat:45.7215,lng:-108.4345,t:'retailer'},
  {n:'Forever Green — East Lane',a:'1416 East Lane, 59101 · (406) 702-2436',lat:45.7822,lng:-108.4552,t:'retailer'},
  {n:'Mountain Organics — Billings',a:'2405 S 70th St W, 59106 · (406) 894-2010',lat:45.7580,lng:-108.6553,t:'retailer'},
@@ -881,42 +883,44 @@ const stops=[
  {n:'Western Heritage Center',a:'2822 Montana Ave',lat:45.783,lng:-108.502,t:'civic'},
  {n:'ZooMontana',a:'2100 S Shiloh Rd',lat:45.753,lng:-108.624,t:'civic'}
 ];
-const map=L.map('bimap').setView([45.787,-108.510],12);
+var map=L.map('bimap').setView([45.787,-108.510],12);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap, © CARTO',maxZoom:19}).addTo(map);
 stops.forEach(s=>{
- const c=s.t==='retailer'?'#d4a84a':'#0a5d5d';
- const m=L.circleMarker([s.lat,s.lng],{radius:s.t==='retailer'?10:7,fillColor:c,color:'#fff',weight:2,fillOpacity:.95});
+ var c=s.t==='retailer'?'#d4a84a':'#0a5d5d';
+ var m=L.circleMarker([s.lat,s.lng],{radius:s.t==='retailer'?10:7,fillColor:c,color:'#fff',weight:2,fillOpacity:.95});
  m.addTo(map).bindPopup(`<b>${s.n}</b><br>${s.a}`);
 });
 document.getElementById('findbtn').addEventListener('click',()=>{
- const stat=document.getElementById('findstat');
+ var stat=document.getElementById('findstat');
  if(!navigator.geolocation){stat.textContent='Geolocation not supported.';return}
  stat.textContent='Locating…';
  navigator.geolocation.getCurrentPosition(p=>{
-  const ux=p.coords.latitude,uy=p.coords.longitude;
-  const rs=stops.filter(s=>s.t==='retailer');
-  let best=rs[0],bd=1e9;
-  rs.forEach(s=>{const dx=(s.lat-ux)*111,dy=(s.lng-uy)*78,d=Math.sqrt(dx*dx+dy*dy);if(d<bd){bd=d;best=s}});
+  var ux=p.coords.latitude,uy=p.coords.longitude;
+  var rs=stops.filter(s=>s.t==='retailer');
+  var best=rs[0],bd=1e9;
+  rs.forEach(s=>{var dx=(s.lat-ux)*111,dy=(s.lng-uy)*78,d=Math.sqrt(dx*dx+dy*dy);if(d<bd){bd=d;best=s}});
   map.setView([best.lat,best.lng],14);
   stat.textContent=`Nearest retailer: ${best.n} (${bd.toFixed(1)} km, straight-line).`;
  },()=>{stat.textContent='Could not get your location.'});
 });
-const info={
+var info={
  lion:{name:'Lionheart Cannabis (Billings)',hours:'See CCD list / call ahead',menu:'Flower, pre-rolls, vapes, edibles, concentrates, topicals',payment:'Cash, debit (PIN)',location:'Two Billings locations per CCD Dec 2026',notes:'Multi-location Montana operator; also Missoula flagship.'},
  home:{name:'Hometree (Erie Drive)',hours:'See CCD list / call ahead',menu:'All six categories',payment:'Cash, debit (PIN)',location:'Erie Drive, Billings',notes:'Mid-market pricing; strong concentrate selection.'},
  z312:{name:'312 Cannabis Zoo',hours:'See CCD list / call ahead',menu:'All six categories',payment:'Cash, debit (PIN)',location:'Billings per CCD list',notes:'On CCD Dec 2026 list. Related 312 Cannabis West on earlier list.'}
 };
 document.getElementById('cmpbtn').addEventListener('click',()=>{
- const a=document.getElementById('a').value,b=document.getElementById('b').value;
+ var a=document.getElementById('a').value,b=document.getElementById('b').value;
  if(!a||!b||a===b){alert('Pick two different retailers.');return}
- const A=info[a],B=info[b];
- const out=document.getElementById('cmpout');
+ var A=info[a],B=info[b];
+ var out=document.getElementById('cmpout');
  out.innerHTML=`<h4>Comparison</h4><div class="cmp-grid">
   <div><dt>${A.name}</dt><dd>Hours: ${A.hours}</dd><dd>Menu: ${A.menu}</dd><dd>Payment: ${A.payment}</dd><dd>Location: ${A.location}</dd><dd>Notes: ${A.notes}</dd></div>
   <div><dt>${B.name}</dt><dd>Hours: ${B.hours}</dd><dd>Menu: ${B.menu}</dd><dd>Payment: ${B.payment}</dd><dd>Location: ${B.location}</dd><dd>Notes: ${B.notes}</dd></div>
  </div>`;
  out.style.display='block';
 });
+
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 </body>
 </html>

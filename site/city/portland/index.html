@@ -318,9 +318,7 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 </div>
 </section>
 <script>
-window.addEventListener('load',function(){
-  if(typeof L==='undefined'){setTimeout(arguments.callee,200);return;}
-  var map=L.map('portlandgmap',{scrollWheelZoom:false,zoomControl:true}).setView([43.66,-70.26],12);
+/* lazy-map-applied */(function(){var _el=document.getElementById('portlandgmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;var map=L.map('portlandgmap',{scrollWheelZoom:false,zoomControl:true}).setView([43.66,-70.26],12);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
   var pins=[[43.6529,-70.2678,'All Kind Bodega','688 Congress Street'],[43.6886,-70.2932,'Sweet Dirt - Portland','1207 Forest Avenue'],[43.6605,-70.25,'OMG Cannabis Co. - Organically Maine Grown','47 India St.'],[43.6868,-70.3176,'Atlantic Farms - Portland','460 Warren Ave.'],[43.6565,-70.2806,'Grass Roots Marijuana Shop','377 St John St'],[43.6601,-70.2669,'SeaWeed Co. - Portland (Recreational)','23 Marginal Way Suite 7'],[43.6566,-70.2598,'Cannabis Cured - Portland (REC)','486 Congress Street'],[43.6742,-70.2858,'HighNorth Mystique of Maine - Portland - Forest Ave.','745 Forest Avenue'],[43.6564,-70.2523,'Meowy Jane (Open Now!!!)','3 Market Street'],[43.654,-70.2634,'Sweetspot','605 Congress st.'],[43.688,-70.3172,'Black Bear Bud','429 Warren Ave #7'],[43.6872,-70.3099,'The Happy Cloud','306 Warren Avenue'],[43.6576,-70.2651,'Schedule 1 Dispensary','92 Portland st'],[43.6537,-70.2794,'Coastal Roots','953 Congress St'],[43.6572,-70.2906,'Cannabis Haven - Portland','1236 Congress St.']];
   var goldIcon=L.divIcon({className:'dvpin',html:'<div style="width:22px;height:30px"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M11 1 c-5 0 -9 3.6 -9 8.4 0 7 9 19.6 9 19.6 s9 -12.6 9 -19.6 c0 -4.8 -4 -8.4 -9 -8.4z" fill="#FFBE0B" stroke="#1a1300" stroke-width="1.6"/><circle cx="11" cy="10" r="3.2" fill="#1a1300"/></svg></div>',iconSize:[22,30],iconAnchor:[11,29],popupAnchor:[0,-26]});
@@ -347,7 +345,7 @@ window.addEventListener('load',function(){
       }
     },function(){msg.textContent='Could not get location. Check browser permissions.'},{enableHighAccuracy:false,timeout:8000});
   });
-});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 

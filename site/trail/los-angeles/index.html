@@ -263,9 +263,7 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 </div>
 </section>
 <script>
-window.addEventListener('load',function(){
-  if(typeof L==='undefined'){setTimeout(arguments.callee,200);return;}
-  var map=L.map('losangelestmap',{scrollWheelZoom:false,zoomControl:true}).setView([34.05,-118.24],12);
+/* lazy-map-applied */(function(){var _el=document.getElementById('losangelestmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;var map=L.map('losangelestmap',{scrollWheelZoom:false,zoomControl:true}).setView([34.05,-118.24],12);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
   var pins=[[34.1799,-118.5351,'The Syndicate - Tarzana (RDC)','18448 Oxnard St.'],[34.2279,-118.5371,'HIGH Dispensary - Northridge','18526 Parthenia street'],[34.0874,-118.3096,'Natural Remedies Caregivers','927 1/2 Western Ave'],[34.1418,-118.388,'Sweet Flower - Studio City','11705 Ventura Blvd'],[34.0428,-118.4237,'Euphoric','10655 W Pico Blvd'],[34.1645,-118.6283,'West Valley Patients Group (WVPG)','23043 Ventura Blvd. '],[34.2082,-118.4839,'Kushism','7555 Woodley Avenue'],[34.1561,-118.3699,'MMD - North Hollywood','4720 Vineland Avenue'],[34.1421,-118.222,'Cornerstone Wellness','2551 Colorado Blvd.'],[33.9876,-118.4705,'Green Goddess Collective - Venice','1716 Main St.'],[34.0985,-118.3298,'MMD - Hollywood','1515 N Cahuenga Blvd'],[34.0503,-118.4377,'Field of Dreams','1787 Westwood Blvd '],[34.0834,-118.3509,'Korea Town Collective','7382 Melrose Ave'],[33.9619,-118.4208,'LAX Cannabis Club - LAXCC','8332 Lincoln Blvd.'],[34.0482,-118.3479,'Tree House (formerly La Brea Collective)','5057 W Pico Blvd.'],[34.0508,-118.363,'The Relief Collective - TRC','5712 W. Pico Blvd.'],[34.1016,-118.3041,'Greenhouse Herbal Center, LLC','5224 Hollywood Blvd'],[34.0298,-118.2465,'Peace of Green','1155 E. Pico Boulevard'],[34.0265,-118.2387,'The Cure Company DTLA','930 S Alameda Street'],[34.0349,-118.2236,'The Cure Company Boyle Heights','2235 E 7th St']];
   var goldIcon=L.divIcon({className:'dvpin',html:'<div style="width:22px;height:30px"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M11 1 c-5 0 -9 3.6 -9 8.4 0 7 9 19.6 9 19.6 s9 -12.6 9 -19.6 c0 -4.8 -4 -8.4 -9 -8.4z" fill="#FFBE0B" stroke="#1a1300" stroke-width="1.6"/><circle cx="11" cy="10" r="3.2" fill="#1a1300"/></svg></div>',iconSize:[22,30],iconAnchor:[11,29],popupAnchor:[0,-26]});
@@ -292,7 +290,7 @@ window.addEventListener('load',function(){
       }
     },function(){msg.textContent='Could not get location. Check browser permissions.'},{enableHighAccuracy:false,timeout:8000});
   });
-});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 

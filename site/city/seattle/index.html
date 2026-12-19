@@ -330,9 +330,7 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 </div>
 </section>
 <script>
-window.addEventListener('load',function(){
-  if(typeof L==='undefined'){setTimeout(arguments.callee,200);return;}
-  var map=L.map('seattlegmap',{scrollWheelZoom:false,zoomControl:true}).setView([47.61,-122.33],12);
+/* lazy-map-applied */(function(){var _el=document.getElementById('seattlegmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;var map=L.map('seattlegmap',{scrollWheelZoom:false,zoomControl:true}).setView([47.61,-122.33],12);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
   var pins=[[47.595,-122.3103,'The Green Door','828 Rainier Ave S'],[47.661,-122.3174,'The Joint - Seattle','4336 Roosevelt Way NE'],[47.6129,-122.3445,'Have a Heart - Belltown','115 Blanchard St'],[47.5371,-122.27,'Seattle Cannabis Company','7266 Rainier Ave S'],[47.6908,-122.3609,'Have a Heart - Greenwood','300 NW 85th St'],[47.6762,-122.3653,'Herbs House','716 NW 65th St'],[47.7465,-122.346,'A Greener Today - Shoreline','16053 Aurora Ave N'],[47.6612,-122.3243,'American Mary - Seattle','321 NE 45th St'],[47.706,-122.3443,'Ocean Greens','10526 Aurora Ave N'],[47.6338,-122.3421,'Pot Shop Seattle','1628 Dexter Ave N'],[47.4867,-122.2579,'Kings Cannabis Dispensary','12927 Martin Luther King Jr Way South'],[47.6134,-122.3023,'Uncle Ike\'s - Central District','2310 E Union St'],[47.4993,-122.221,'Clutch Cannabis - Seattle','11537 Rainier Ave S'],[47.5536,-122.3356,'The Bakeréé - Georgetown','74 S Lucile St'],[47.6173,-122.3263,'Uncle Ike\'s - Olive Way','1411 E Olive Way'],[47.555,-122.2902,'A Greener Today - Seattle','5209 Martin Luther King Jr. Way S'],[47.6472,-122.3516,'Hashtag Cannabis - Fremont','224 Nickerson St'],[47.4877,-122.259,'Have a Heart - Skyway','12833 Martin Luther King Jr Way S'],[47.7091,-122.3015,'Herbn Elements – Lake City, Seattle','11013 Lake City Way NE'],[47.7177,-122.3459,'Seattle Tonics','12059 Aurora Ave N']];
   var goldIcon=L.divIcon({className:'dvpin',html:'<div style="width:22px;height:30px"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M11 1 c-5 0 -9 3.6 -9 8.4 0 7 9 19.6 9 19.6 s9 -12.6 9 -19.6 c0 -4.8 -4 -8.4 -9 -8.4z" fill="#FFBE0B" stroke="#1a1300" stroke-width="1.6"/><circle cx="11" cy="10" r="3.2" fill="#1a1300"/></svg></div>',iconSize:[22,30],iconAnchor:[11,29],popupAnchor:[0,-26]});
@@ -359,7 +357,7 @@ window.addEventListener('load',function(){
       }
     },function(){msg.textContent='Could not get location. Check browser permissions.'},{enableHighAccuracy:false,timeout:8000});
   });
-});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 

@@ -391,7 +391,7 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 </div>
 </section>
 <script>
-window.addEventListener('load',function(){if(typeof L==='undefined')return;
+/* lazy-map-applied */(function(){var _el=document.getElementById('sdmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('sdmap',{scrollWheelZoom:false,zoomControl:true}).setView([32.75,-117.13],11);
 window.__sdMap=map;
 L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
@@ -428,7 +428,7 @@ districts.forEach(function(d){
   L.marker([d[1],d[2]],{icon:tealIcon}).addTo(map).bindPopup(html);
 });
 map.fitBounds([[32.52,-117.25],[32.92,-116.90]],{padding:[20,20]});
-});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 

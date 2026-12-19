@@ -116,11 +116,9 @@ footer a{color:var(--teal)}
 </footer>
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
-document.addEventListener('DOMContentLoaded',function(){
-  if(typeof L==='undefined'){setTimeout(arguments.callee,100);return;}
-  var m=L.map('dmap',{scrollWheelZoom:false}).setView([40.7895,-72.8327],15);
+/* lazy-map-applied */(function(){var _el=document.getElementById('dmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;var m=L.map('dmap',{scrollWheelZoom:false}).setView([40.7895,-72.8327],15);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',maxZoom:19}).addTo(m);
   L.marker([40.7895,-72.8327]).addTo(m).bindPopup('<b>Smokers Depot and Dispensary</b><br>163 Poospatuck Ln C, Mastic, NY 11950').openPopup();
-});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 </body></html>

@@ -639,13 +639,15 @@ footer a{color:var(--gold-lt);text-decoration:none}
 
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const map = L.map('slctmap').setView([40.7608, -111.8910], 11);
+/* lazy-map-applied */(function(){var _el=document.getElementById('slctmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
+
+var map = L.map('slctmap').setView([40.7608, -111.8910], 11);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
   attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
   subdomains: 'abcd', maxZoom: 19
 }).addTo(map);
 
-const stops = [
+var stops = [
   {name:'Temple Square', addr:'50 W North Temple · pioneer founding 1847', lat:40.7703, lng:-111.8906, kind:'teal'},
   {name:'Utah State Capitol', addr:'350 N State St · dedicated 1916', lat:40.7774, lng:-111.8880, kind:'teal'},
   {name:'Pioneer Memorial Museum', addr:'300 N Main St · founded 1950', lat:40.7762, lng:-111.8907, kind:'teal'},
@@ -665,8 +667,8 @@ const stops = [
 ];
 
 stops.forEach(s => {
-  const col = s.kind === 'gold' ? '#b89245' : '#145858';
-  const icon = L.divIcon({
+  var col = s.kind === 'gold' ? '#b89245' : '#145858';
+  var icon = L.divIcon({
     html: `<div style="background:${col};width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)"></div>`,
     className: '', iconSize:[20,20], iconAnchor:[10,10]
   });
@@ -679,12 +681,12 @@ function findNearest() {
     return;
   }
   navigator.geolocation.getCurrentPosition(pos => {
-    const {latitude, longitude} = pos.coords;
+    var {latitude, longitude} = pos.coords;
     map.setView([latitude, longitude], 12);
     L.marker([latitude, longitude]).addTo(map).bindPopup('You are here').openPopup();
     let nearest = stops[0], best = Infinity;
     stops.forEach(s => {
-      const d = Math.hypot(s.lat - latitude, s.lng - longitude);
+      var d = Math.hypot(s.lat - latitude, s.lng - longitude);
       if (d < best) { best = d; nearest = s; }
     });
     document.getElementById('findstat').textContent = `Nearest pin: ${nearest.name} (${nearest.addr}).`;
@@ -692,6 +694,8 @@ function findNearest() {
     document.getElementById('findstat').textContent = 'Could not determine location: ' + err.message;
   });
 }
+
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 </body>

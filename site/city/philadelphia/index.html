@@ -245,9 +245,7 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 </div>
 </section>
 <script>
-window.addEventListener('load',function(){
-  if(typeof L==='undefined'){setTimeout(arguments.callee,200);return;}
-  var map=L.map('philadelphiagmap',{scrollWheelZoom:false,zoomControl:true}).setView([39.95,-75.17],12);
+/* lazy-map-applied */(function(){var _el=document.getElementById('philadelphiagmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;var map=L.map('philadelphiagmap',{scrollWheelZoom:false,zoomControl:true}).setView([39.95,-75.17],12);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
   var pins=[[39.9708,-75.1353,'Curaleaf - Philadelphia Fishtown','1321-23 North Front Street'],[39.9656,-75.1342,'Restore Dispensaries - Fishtown','957 Frankford Ave.'],[40.0831,-75.0498,'Liberty - Philadelphia','8900 Krewstown Road'],[40.0031,-75.2216,'Sunnyside Medical Cannabis Dispensary Philadelphia - City Ave','4502 City Avenue'],[39.9076,-75.1546,'Trulieve  - Philadelphia','300 South Packer Avenue'],[39.9496,-75.1607,'Beyond Hello - Philadelphia (Center City)','1206 Sansom Street'],[39.9602,-75.1467,'Beyond Hello - Philadelphia (N. Liberties)','475 N 5th St.'],[39.9508,-75.161,'Sunnyside Medical Cannabis Dispensary Philadelphia – Chestnut Street','1221 Chestnut Street'],[39.9983,-75.2316,'Curaleaf - Philadelphia - City Ave','5058 City Avenue'],[39.9585,-75.193,'Beyond Hello - Philadelphia (University City)','3519 Lancaster Ave'],[40.073,-75.0351,'Zen Leaf Philadelphia','2504 Welsh Rd'],[39.9445,-75.1648,'Trulieve - Philadelphia Washington Square','501-505 S Broad St'],[39.9536,-75.1608,'Trulieve Philadelphia Center City','1222 Arch St '],[39.9978,-75.0872,'RISE Dispensaries Philadelphia','3903 Aramingo Ave.'],[39.9302,-75.1448,'Verilife - Philadelphia, PA - South Philly','1300 S. Christopher Columbus Blvd']];
   var goldIcon=L.divIcon({className:'dvpin',html:'<div style="width:22px;height:30px"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M11 1 c-5 0 -9 3.6 -9 8.4 0 7 9 19.6 9 19.6 s9 -12.6 9 -19.6 c0 -4.8 -4 -8.4 -9 -8.4z" fill="#FFBE0B" stroke="#1a1300" stroke-width="1.6"/><circle cx="11" cy="10" r="3.2" fill="#1a1300"/></svg></div>',iconSize:[22,30],iconAnchor:[11,29],popupAnchor:[0,-26]});
@@ -274,7 +272,7 @@ window.addEventListener('load',function(){
       }
     },function(){msg.textContent='Could not get location. Check browser permissions.'},{enableHighAccuracy:false,timeout:8000});
   });
-});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 
