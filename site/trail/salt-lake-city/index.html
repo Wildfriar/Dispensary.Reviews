@@ -10,7 +10,8 @@
 <link rel="dns-prefetch" href="https://unpkg.com">
 <link rel="preconnect" href="https://a.basemaps.cartocdn.com" crossorigin>
 <link rel="dns-prefetch" href="https://basemaps.cartocdn.com">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preload" as="style" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onload="this.rel='stylesheet';this.onload=null">
+<noscript><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></noscript>
 <style>/* self-host-inter */@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/Inter-Latin.woff2') format('woff2-variations'),url('/fonts/Inter-Latin.woff2') format('woff2')}
 :root{
   --teal:#145858;--teal-dk:#0d3e3e;--teal-lt:#2a7a7a;

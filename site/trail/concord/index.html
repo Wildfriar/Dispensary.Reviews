@@ -21,7 +21,8 @@
 <link rel="dns-prefetch" href="https://unpkg.com">
 <link rel="preconnect" href="https://a.basemaps.cartocdn.com" crossorigin>
 <link rel="dns-prefetch" href="https://basemaps.cartocdn.com">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="preload" as="style" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" onload="this.rel='stylesheet';this.onload=null">
+<noscript><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""></noscript>
 <script type="application/ld+json">{
  "@context":"https://schema.org","@type":"Article","headline":"Concord New Hampshire Cannabis Trail 2026",
  "description":"Cultural travel reading of Concord NH: 12 civic stops around the 1819 State House, Pierce Manse, McAuliffe-Shepard Discovery Center, Merrimack River, Capitol Historic District, White Park, Beaver Meadow, NHTI, St. Paul's School, Capitol Center for the Arts.",

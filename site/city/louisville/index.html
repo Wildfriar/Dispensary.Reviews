@@ -10,7 +10,8 @@
 <link rel="dns-prefetch" href="https://unpkg.com">
 <link rel="preconnect" href="https://a.basemaps.cartocdn.com" crossorigin>
 <link rel="dns-prefetch" href="https://basemaps.cartocdn.com">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preload" as="style" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onload="this.rel='stylesheet';this.onload=null">
+<noscript><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></noscript>
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
