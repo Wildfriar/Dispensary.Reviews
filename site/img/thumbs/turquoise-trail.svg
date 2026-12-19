@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Turquoise Trail">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b4a1a"/><stop offset="1" stop-color="#c57b3a"/></linearGradient></defs>
+<rect width="400" height="260" fill="url(#g)"/>
+<g><path d="M0 180 L80 80 L160 150 L240 60 L320 130 L400 180 L400 200 L0 200 Z" fill="#8b4a1a" opacity=".85"/><path d="M0 170 L100 120 L180 180 L280 110 L400 175 L400 200 L0 200 Z" fill="#c67a3a" opacity=".55"/><circle cx="340" cy="55" r="20" fill="#ffd060" opacity=".82"/></g>
+<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.42)"/>
+<text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Turquoise Trail</text>
+<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">NM-14 scenic byway</text>
+<rect x="340" y="18" width="42" height="18" rx="4" fill="rgba(255,255,255,.22)"/>
+<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">DR</text>
+</svg>

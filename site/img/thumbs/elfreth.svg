@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Elfreth's Alley">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a3a2a"/><stop offset="1" stop-color="#2a5a4a"/></linearGradient></defs>
+<rect width="400" height="260" fill="url(#g)"/>
+<g fill="#ffffff" opacity=".88">
+<rect x="60" y="105" width="55" height="75"/><polygon points="58,105 117,105 88,80"/>
+<rect x="120" y="100" width="55" height="80"/><polygon points="118,100 177,100 148,75"/>
+<rect x="180" y="110" width="55" height="70"/><polygon points="178,110 237,110 208,85"/>
+<rect x="240" y="100" width="55" height="80"/><polygon points="238,100 297,100 268,75"/>
+<rect x="300" y="110" width="40" height="70"/>
+<g fill="#ffd060" opacity=".8"><rect x="130" y="155" width="16" height="25"/><rect x="250" y="155" width="16" height="25"/></g>
+</g>
+<rect x="0" y="190" width="400" height="70" fill="rgba(0,0,0,.42)"/>
+<text x="24" y="221" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" letter-spacing="-.4">Elfreth's Alley</text>
+<text x="24" y="246" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="rgba(255,255,255,.82)">Oldest residential street in US</text>
+<rect x="340" y="18" width="42" height="18" rx="4" fill="rgba(255,255,255,.22)"/>
+<text x="361" y="31" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1.2">DR</text>
+</svg>

@@ -16,7 +16,7 @@ try { require('./match-jane.js').run(); } catch (e) { console.warn('jane matcher
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(src, out, { recursive: true });
 
-for (const f of ['index.html', 'data.js']) {
+for (const f of ['index.html', 'data.js', 'map.js']) {
   if (!fs.existsSync(path.join(out, f))) {
     console.error(`Build failed: missing ${f}`);
     process.exit(1);
