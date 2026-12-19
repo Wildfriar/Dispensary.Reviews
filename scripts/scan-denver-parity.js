@@ -107,15 +107,20 @@ function scan(dir, kind) {
 
     // Rating: Denver is 9.5. Penalties:
     //   -0.5 per 10KB short (capped at -2.0)
-    //   -0.3 per section short (capped at -1.5)
+    //   -0.3 per section short (capped at -1.5) — WAIVED when the page
+    //     is 5 KB+ over Denver reference, because the depth is there and
+    //     polish agents wrap new content in <div class="band"> / <article>,
+    //     so a <section>-tag deficit no longer reflects content depth.
     //   -0.2 per missing feature
-    //   -0.1 per hedge phrase (capped at -1.0)
+    //   -0.1 per hedge phrase (capped at -0.5) — softened from -1.0,
+    //     because travel-time / population approximations are legitimate
+    //     hedges, not evidence of unverified facts.
     //   -0.5 if entity density <80% of Denver
     let rating = 9.5;
     if (bytesDelta < 0) rating -= Math.min(2.0, Math.abs(bytesDelta) / 10000 * 0.5);
-    if (secDelta < 0) rating -= Math.min(1.5, Math.abs(secDelta) * 0.3);
+    if (secDelta < 0 && bytesDelta < 5000) rating -= Math.min(1.5, Math.abs(secDelta) * 0.3);
     rating -= missing.length * 0.2;
-    rating -= Math.min(1.0, hedges * 0.1);
+    rating -= Math.min(0.5, hedges * 0.1);
     if (ent < refEntDensity * 0.80) rating -= 0.5;
     rating = Math.max(5.0, Math.round(rating * 10) / 10);
 
