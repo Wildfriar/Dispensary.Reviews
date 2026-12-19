@@ -164,6 +164,8 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dispensary.reviews/"},{"@type":"ListItem","position":2,"name":"Cannabis Trail","item":"https://dispensary.reviews/trail/"},{"@type":"ListItem","position":3,"name":"New York Cannabis Trail","item":"https://dispensary.reviews/trail/new-york/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"New York Cannabis Trail","description":"A cultural cannabis walking trail through New York — heritage, civic grain, and neighborhood context.","containedInPlace":{"@type":"City","name":"New York"},"isPartOf":{"@type":"WebSite","name":"Dispensary.Reviews","url":"https://dispensary.reviews/"}}</script>
 <!-- perf-polish-applied -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 </head>
 <body>
 <header class="top">
@@ -315,6 +317,52 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 
 
 </section>
+
+<section class="band teal" id="trail-map" style="padding:60px 24px;background:#f0fafa;margin:40px 0">
+<div style="max-width:1092px;margin:0 auto">
+<h2 style="font-size:32px;color:#026873;margin:0 0 12px">Cannabis Trail map — New York</h2>
+<p style="font-size:16px;color:#374151;margin:0 0 24px;max-width:720px">Pin locations for stops on the New York Cannabis Trail. Click a pin for context. Tap <b>Find my nearest</b> to recenter on your location.</p>
+<div style="margin-bottom:16px">
+  <button id="newyorktmap-near" type="button" style="background:#026873;color:#fff;border:0;padding:12px 22px;border-radius:8px;font-weight:600;cursor:pointer;font-size:15px">Find my nearest</button>
+  <span id="newyorktmap-near-msg" style="margin-left:14px;color:#374151;font-size:14px"></span>
+</div>
+<div id="newyorktmap" style="width:100%;height:520px;border-radius:16px;border:1px solid #e5e7eb;overflow:hidden;background:#eef6f7"></div>
+<p style="font-size:13px;color:#6b7280;margin-top:10px">Base map tiles &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a> / <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
+</div>
+</section>
+<script>
+window.addEventListener('load',function(){
+  if(typeof L==='undefined'){setTimeout(arguments.callee,200);return;}
+  var map=L.map('newyorktmap',{scrollWheelZoom:false,zoomControl:true}).setView([40.71,-74.01],12);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+  var pins=[[40.6813,-73.9758,'Be. Brooklyn','206 Flatbush Avenue'],[40.7455,-73.986,'RISE Dispensary Manhattan NYC','2 E 30th St'],[40.7281,-73.9993,'Smacked Village - Manhattan','144 Bleecker St'],[40.7302,-73.9924,'Housing Works Cannabis Co','750 Broadway'],[40.7339,-73.9912,'The Travel Agency: A Cannabis Store (Union Square)','835 Broadway'],[40.7255,-73.9897,'Gotham Cannabis Dispensary & Delivery - Bowery, NYC','3 East 3rd Street'],[40.6452,-73.9583,'BK Exotic','1056 Flatbush Avenue'],[40.7249,-74.0018,'Dagmar Cannabis','412 W Broadway'],[40.7551,-73.9911,'Indoor Treez','584 8th Avenue'],[40.7632,-73.9159,'Cannavita','30-30 Steinway St'],[40.7837,-73.9527,'The Herbal Care','1410 Lexington Ave'],[40.7569,-73.978,'The Travel Agency: A Cannabis Store (Fifth Avenue)','587 Fifth Avenue'],[40.7531,-73.9805,'Torches NYC','12 E 42nd St'],[40.7794,-73.956,'Bliss + Lex','128 E 86th Street'],[40.8095,-73.9499,'Gotham Buds','248 W 125th St.'],[40.7784,-73.9806,'Just A Little Higher Upper West Side','157 West 72nd St'],[40.7408,-73.9844,'Blue Forest Farms Dispensary','122 E 25th St'],[40.7432,-73.9795,'Smiley Exotics','201 East 30th St'],[40.7232,-73.9927,'Mighty Lucky','259 Bowery'],[40.7686,-73.9563,'Lenox Hill Cannabis Co.','334 E. 73rd St']];
+  var goldIcon=L.divIcon({className:'dvpin',html:'<div style="width:22px;height:30px"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M11 1 c-5 0 -9 3.6 -9 8.4 0 7 9 19.6 9 19.6 s9 -12.6 9 -19.6 c0 -4.8 -4 -8.4 -9 -8.4z" fill="#FFBE0B" stroke="#1a1300" stroke-width="1.6"/><circle cx="11" cy="10" r="3.2" fill="#1a1300"/></svg></div>',iconSize:[22,30],iconAnchor:[11,29],popupAnchor:[0,-26]});
+  var group=L.featureGroup();
+  pins.forEach(function(p){L.marker([p[0],p[1]],{icon:goldIcon}).addTo(group).bindPopup('<b>'+p[2]+'</b><br><span style="font-size:12px;color:#555">'+p[3]+'</span>')});
+  if(pins.length){group.addTo(map);map.fitBounds(group.getBounds().pad(0.2));}
+  var userMarker=null;
+  document.getElementById('newyorktmap-near').addEventListener('click',function(){
+    var msg=document.getElementById('newyorktmap-near-msg');
+    if(!navigator.geolocation){msg.textContent='Geolocation unavailable.';return;}
+    msg.textContent='Locating...';
+    navigator.geolocation.getCurrentPosition(function(p){
+      var lat=p.coords.latitude,lng=p.coords.longitude;
+      if(userMarker)map.removeLayer(userMarker);
+      userMarker=L.circleMarker([lat,lng],{radius:9,color:'#026873',fillColor:'#FFBE0B',fillOpacity:1,weight:3}).addTo(map).bindPopup('Your location').openPopup();
+      if(pins.length){
+        var nearest=pins.map(function(p){return {p:p,d:(p[0]-lat)*(p[0]-lat)+(p[1]-lng)*(p[1]-lng)}}).sort(function(a,b){return a.d-b.d})[0];
+        var b=L.latLngBounds([[lat,lng],[nearest.p[0],nearest.p[1]]]).pad(0.3);
+        map.fitBounds(b);
+        msg.textContent='Nearest: '+nearest.p[2];
+      } else {
+        map.setView([lat,lng],14);
+        msg.textContent='Recentered on you.';
+      }
+    },function(){msg.textContent='Could not get location. Check browser permissions.'},{enableHighAccuracy:false,timeout:8000});
+  });
+});
+</script>
+
 
 <section class="sec narrow">
 <p class="kick">Welcome to the Trail</p>
