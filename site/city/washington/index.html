@@ -153,7 +153,8 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dispensary.reviews/"},{"@type":"ListItem","position":2,"name":"City Guides","item":"https://dispensary.reviews/#cities"},{"@type":"ListItem","position":3,"name":"Washington DC Dispensary Guide","item":"https://dispensary.reviews/city/washington/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Washington DC Dispensary Guide","description":"Annual dispensary directory and licensed-retail guide for Washington DC.","about":{"@type":"Thing","name":"Licensed cannabis retail","sameAs":"https://en.wikipedia.org/wiki/Cannabis_dispensaries_in_the_United_States"},"isPartOf":{"@type":"WebSite","name":"Dispensary.Reviews","url":"https://dispensary.reviews/"}}</script>
 <!-- perf-polish-applied -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="preload" as="style" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" onload="this.rel='stylesheet';this.onload=null">
+<noscript><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""></noscript>
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <link rel="preload" href="/fonts/Inter-Latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>

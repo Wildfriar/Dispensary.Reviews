@@ -21,7 +21,8 @@
 <link rel="dns-prefetch" href="https://unpkg.com">
 <link rel="preconnect" href="https://a.basemaps.cartocdn.com" crossorigin>
 <link rel="dns-prefetch" href="https://basemaps.cartocdn.com">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="preload" as="style" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" onload="this.rel='stylesheet';this.onload=null">
+<noscript><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""></noscript>
 <script type="application/ld+json">{
  "@context":"https://schema.org","@type":"Article","headline":"Richmond Virginia Cannabis Trail — 12 Civic Stops",
  "description":"A cultural travel companion to Richmond, Virginia: Virginia State Capitol (1788 Jefferson + Clérisseau), St. John's Church (1775 Patrick Henry speech), Hollywood Cemetery (1847), Shockoe Bottom, Byrd Theatre (1928), VMFA, Church Hill, 2020-2021 Monument Avenue removals, Virginia Capital Trail.",
