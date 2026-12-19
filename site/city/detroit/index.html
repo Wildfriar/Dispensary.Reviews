@@ -244,9 +244,7 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 </div>
 </section>
 <script>
-window.addEventListener('load',function(){
-  if(typeof L==='undefined'){setTimeout(arguments.callee,200);return;}
-  var map=L.map('detroitgmap',{scrollWheelZoom:false,zoomControl:true}).setView([42.33,-83.05],12);
+/* lazy-map-applied */(function(){var _el=document.getElementById('detroitgmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;var map=L.map('detroitgmap',{scrollWheelZoom:false,zoomControl:true}).setView([42.33,-83.05],12);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
   var pins=[[42.4441,-83.1814,'Shake and Bake','20477 Schaefer HWY'],[42.4469,-83.0702,'House of Dank Recreational Cannabis - 8 Mile','3340 8 Mile Rd'],[42.4457,-83.025,'Helping Hand Holistic Center','20245 Van Dyke Ave.'],[42.3437,-83.2194,'Motown Meds','18334 W. Warren'],[42.343,-83.2323,'THC - Detroit','19533 W Warren Ave'],[42.3869,-82.9518,'House of Zen','14501 Mack Ave'],[42.4237,-83.1087,'Green Cure - Detroit','18002 Woodward Ave'],[42.3513,-83.1895,'Nature\'s Medicines - Detroit','14800  Tireman Ave.'],[42.4435,-83.2408,'Plan B Wellness Center (MED)','20101 M-102 Road'],[42.4472,-83.0423,'Five and Dime - Detroit','20561 Dwyer St'],[42.4317,-83.1872,'House of Mary Jane','19154 James Couzens'],[42.4003,-83.001,'King of Budz','10457 Gratiot Avenue'],[42.4485,-83.0071,'JARS Cannabis - East Detroit','11400 East 8 Mile Road'],[42.3482,-83.1969,'420 Factory - Detroit','7555 GREENFIELD  RD'],[42.4477,-83.0465,'Flavors Detroit','5700 East 8 Mile Rd'],[42.3214,-83.1127,'Southwest Medz','6237 Federal Street'],[42.4448,-83.1867,'Green Cross Detroit - East','14239 w 8 mile rd'],[42.3315,-83.134,'Green Door','7304 Michigan Ave'],[42.3933,-83.1598,'Detroit Herbal Center','14325 Wyoming Ave'],[42.4256,-83.2812,'Ascend Cannabis - Detroit','24363 Grand River Ave.']];
   var goldIcon=L.divIcon({className:'dvpin',html:'<div style="width:22px;height:30px"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M11 1 c-5 0 -9 3.6 -9 8.4 0 7 9 19.6 9 19.6 s9 -12.6 9 -19.6 c0 -4.8 -4 -8.4 -9 -8.4z" fill="#FFBE0B" stroke="#1a1300" stroke-width="1.6"/><circle cx="11" cy="10" r="3.2" fill="#1a1300"/></svg></div>',iconSize:[22,30],iconAnchor:[11,29],popupAnchor:[0,-26]});
@@ -273,7 +271,7 @@ window.addEventListener('load',function(){
       }
     },function(){msg.textContent='Could not get location. Check browser permissions.'},{enableHighAccuracy:false,timeout:8000});
   });
-});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 

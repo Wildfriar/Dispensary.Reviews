@@ -339,9 +339,7 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 </div>
 </section>
 <script>
-window.addEventListener('load',function(){
-  if(typeof L==='undefined'){setTimeout(arguments.callee,200);return;}
-  var map=L.map('bostongmap',{scrollWheelZoom:false,zoomControl:true}).setView([42.36,-71.06],12);
+/* lazy-map-applied */(function(){var _el=document.getElementById('bostongmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;var map=L.map('bostongmap',{scrollWheelZoom:false,zoomControl:true}).setView([42.36,-71.06],12);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
   var pins=[[42.3375,-71.0683,'Affinity Dispensaries Boston','591 Albany St'],[42.3217,-71.1103,'Seed Adult-Use Dispensary and Core Social Justice Cannabis Museum - Boston','401A Centre Street'],[42.3646,-71.0615,'Ascend Cannabis - Boston','272 Friend Street'],[42.3065,-71.0579,'High Profile x Budega - Dorchester','43 Freeport Street'],[42.349,-71.0826,'AYR Cannabis Dispensary - Back Bay','827 Boylston St,'],[42.3488,-71.0864,'Rooted In','331 Newbury Street'],[42.3375,-71.0684,'Rebelle Dispensary - Boston','591 Albany St'],[42.3761,-71.0389,'Berkshire Roots Boston - Medical','253 Meridian St'],[42.3567,-71.0583,'Curaleaf - Boston - Milk St','21 Milk Street']];
   var goldIcon=L.divIcon({className:'dvpin',html:'<div style="width:22px;height:30px"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M11 1 c-5 0 -9 3.6 -9 8.4 0 7 9 19.6 9 19.6 s9 -12.6 9 -19.6 c0 -4.8 -4 -8.4 -9 -8.4z" fill="#FFBE0B" stroke="#1a1300" stroke-width="1.6"/><circle cx="11" cy="10" r="3.2" fill="#1a1300"/></svg></div>',iconSize:[22,30],iconAnchor:[11,29],popupAnchor:[0,-26]});
@@ -368,7 +366,7 @@ window.addEventListener('load',function(){
       }
     },function(){msg.textContent='Could not get location. Check browser permissions.'},{enableHighAccuracy:false,timeout:8000});
   });
-});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 

@@ -344,9 +344,7 @@ Dispensary.Reviews
 
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
-(function(){
- if(!document.getElementById('tucmap')) return;
- var map = L.map('tucmap').setView([32.2226,-110.9747],11);
+/* lazy-map-applied */(function(){var _el=document.getElementById('tucmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;var map = L.map('tucmap').setView([32.2226,-110.9747],11);
  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{
   attribution:'&copy; OpenStreetMap, &copy; CARTO',maxZoom:19
  }).addTo(map);
@@ -394,7 +392,7 @@ Dispensary.Reviews
    });
   });
  }
-})();
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 <!-- CITY ATLAS -->

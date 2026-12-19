@@ -273,8 +273,7 @@ footer.site .fine{border-top:1px solid rgba(255,255,255,.14);padding-top:18px;co
 </section>
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
-(function(){
- var map = L.map('actmap',{scrollWheelZoom:false}).setView([39.3550,-74.4400],13);
+/* lazy-map-applied */(function(){var _el=document.getElementById('actmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;var map = L.map('actmap',{scrollWheelZoom:false}).setView([39.3550,-74.4400],13);
  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{
   attribution:'&copy; OpenStreetMap, &copy; CARTO',maxZoom:19
  }).addTo(map);
@@ -321,7 +320,7 @@ footer.site .fine{border-top:1px solid rgba(255,255,255,.14);padding-top:18px;co
    },function(){btn.textContent='Location denied — enable location services';});
   });
  }
-})();
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 <!-- FIRST-TIME CONTEXT -->

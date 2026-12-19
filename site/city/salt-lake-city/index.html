@@ -818,13 +818,15 @@ footer a{color:var(--gold-lt);text-decoration:none}
 
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const map = L.map('slcmap').setView([40.7608, -111.8910], 11);
+/* lazy-map-applied */(function(){var _el=document.getElementById('slcmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
+
+var map = L.map('slcmap').setView([40.7608, -111.8910], 11);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
   attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
   subdomains: 'abcd', maxZoom: 19
 }).addTo(map);
 
-const stops = [
+var stops = [
   {name:'Dragonfly Wellness', addr:'711 S State St, SLC 84111', lat:40.7523, lng:-111.8880, kind:'gold'},
   {name:'Beehive Farmacy · SLC', addr:'1991 S 3600 W, SLC 84104', lat:40.7211, lng:-111.9749, kind:'gold'},
   {name:'Bloc Pharmacy · South Jordan', addr:'10392 S Jordan Gateway', lat:40.5551, lng:-111.9303, kind:'gold'},
@@ -840,8 +842,8 @@ const stops = [
 ];
 
 stops.forEach(s => {
-  const col = s.kind === 'gold' ? '#b89245' : '#145858';
-  const icon = L.divIcon({
+  var col = s.kind === 'gold' ? '#b89245' : '#145858';
+  var icon = L.divIcon({
     html: `<div style="background:${col};width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)"></div>`,
     className: '', iconSize:[20,20], iconAnchor:[10,10]
   });
@@ -854,12 +856,12 @@ function findNearest() {
     return;
   }
   navigator.geolocation.getCurrentPosition(pos => {
-    const {latitude, longitude} = pos.coords;
+    var {latitude, longitude} = pos.coords;
     map.setView([latitude, longitude], 12);
     L.marker([latitude, longitude]).addTo(map).bindPopup('You are here').openPopup();
     let nearest = stops[0], best = Infinity;
     stops.forEach(s => {
-      const d = Math.hypot(s.lat - latitude, s.lng - longitude);
+      var d = Math.hypot(s.lat - latitude, s.lng - longitude);
       if (d < best) { best = d; nearest = s; }
     });
     document.getElementById('findstat').textContent = `Nearest pin: ${nearest.name} (${nearest.addr}).`;
@@ -869,16 +871,16 @@ function findNearest() {
 }
 
 function runCompare() {
-  const a = document.getElementById('cmp-a').value;
-  const b = document.getElementById('cmp-b').value;
-  const data = {
+  var a = document.getElementById('cmp-a').value;
+  var b = document.getElementById('cmp-b').value;
+  var data = {
     dragonfly: {name:'Dragonfly Wellness', addr:'711 S State St, SLC 84111', opened:'March 2, 2020 · Utah pharmacy #1', delivery:'Yes · Wasatch Front same/next-day', hours:'Mon-Sat 9-8, Sun 10-5', focus:'House cultivation + broad vape/tincture'},
     beehive: {name:'Beehive Farmacy · SLC', addr:'1991 S 3600 W, SLC 84104', opened:'2021 (SLC location)', delivery:'Yes · Wasatch Front next-day', hours:'Mon-Sat 10-7, Sun closed', focus:'Large retail floor + varied cultivator sourcing'},
     bloc: {name:'Bloc Pharmacy · South Jordan', addr:'10392 S Jordan Gateway, South Jordan', opened:'2020', delivery:'Yes · south-valley focus', hours:'Mon-Sat 10-7', focus:'Southern SLC County & Utah County bridge'},
     wholesomeco: {name:'WholesomeCo · Bountiful', addr:'580 W 100 N Bldg 21, Bountiful', opened:'2020', delivery:'Yes · statewide reach', hours:'Mon-Sat 9-8, Sun 10-6', focus:'Largest Utah delivery program'},
     curaleaf: {name:'Curaleaf · Lehi', addr:'1731 E SR 92, Lehi', opened:'2020', delivery:'Yes · Silicon Slopes corridor', hours:'Mon-Sat 9-8, Sun 10-5', focus:'MSO-brand Utah location'}
   };
-  const A = data[a], B = data[b];
+  var A = data[a], B = data[b];
   document.getElementById('cmp-result').innerHTML = `
     <div class="cmp-grid">
       <div class="card"><h3>${A.name}</h3>
@@ -895,6 +897,8 @@ function runCompare() {
         <dt>Focus</dt><dd>${B.focus}</dd></dl></div>
     </div>`;
 }
+
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 </body>

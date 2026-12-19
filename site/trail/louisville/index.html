@@ -230,6 +230,8 @@ footer a{color:var(--gold-lt);text-decoration:none}
 <div id="lvtmap" style="margin-top:20px"></div>
 <button class="findbtn" onclick="findNearest()">📍 Find my nearest Trail stop</button>
 <script>
+
+/* lazy-map-applied */(function(){var _el=document.getElementById('lvtmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var lvtmap=L.map('lvtmap').setView([38.248,-85.758],12);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OSM &copy; CARTO'}).addTo(lvtmap);
 var stops=[
@@ -252,6 +254,8 @@ var stops=[
 ];
 stops.forEach(function(s){L.circleMarker([s.lat,s.lng],{radius:8,color:s.c,fillColor:s.c,fillOpacity:.7,weight:2}).addTo(lvtmap).bindPopup('<b>'+s.n+'</b>');});
 function findNearest(){if(!navigator.geolocation){alert('Geolocation not supported');return;}navigator.geolocation.getCurrentPosition(function(p){var ulat=p.coords.latitude,ulng=p.coords.longitude;lvtmap.setView([ulat,ulng],12);L.marker([ulat,ulng]).addTo(lvtmap).bindPopup('You').openPopup();var nearest=stops[0],mind=99999;stops.forEach(function(s){var d=Math.sqrt(Math.pow(s.lat-ulat,2)+Math.pow(s.lng-ulng,2));if(d<mind){mind=d;nearest=s;}});alert('Nearest: '+nearest.n);});}
+
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 </div>
 </section>

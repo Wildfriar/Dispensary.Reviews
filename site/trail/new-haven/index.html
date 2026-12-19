@@ -347,7 +347,7 @@ ul,ol{padding-left:22px;margin:0 0 14px}
 </div>
 </section>
 <script>
-window.addEventListener('load',function(){if(typeof L==='undefined')return;
+/* lazy-map-applied */(function(){var _el=document.getElementById('nhtmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('nhtmap',{scrollWheelZoom:false,zoomControl:true}).setView([41.312,-72.930],13);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
 var stops=[
@@ -402,7 +402,7 @@ if(fnBtn&&'geolocation' in navigator){
  });
 }
 window.__newHavenTrailMap=map;
-});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 <div class="wrap">

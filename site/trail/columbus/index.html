@@ -238,9 +238,7 @@ ul,ol{padding-left:22px;margin:0 0 14px}
 </div>
 </section>
 <script>
-window.addEventListener('load',function(){
-  if(typeof L==='undefined'){setTimeout(arguments.callee,200);return;}
-  var map=L.map('columbustmap',{scrollWheelZoom:false,zoomControl:true}).setView([39.96,-83],12);
+/* lazy-map-applied */(function(){var _el=document.getElementById('columbustmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;var map=L.map('columbustmap',{scrollWheelZoom:false,zoomControl:true}).setView([39.96,-83],12);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
   var pins=[[39.9958,-82.9309,'Greenlight- Columbus','1243 N Cassady Ave'],[40.0224,-83.0131,'Harvest of Columbus','2950 N High St'],[39.9706,-83.045,'Terrasana - Columbus','656 Grandview Ave'],[39.9255,-83.1188,'Bloom Medicinals - Columbus','1361 Georgesville Road'],[39.9569,-82.9198,'Herbal Wellness Center Columbus','2950 E Main Street'],[39.9662,-82.9918,'Nar Cannabis Columbus','350 E Long Street'],[39.961,-83.0207,'The Landing - Columbus','724 W Gay Street'],[40.0649,-82.8612,'Amplify - Columbus','5304 North Hamilton Rd'],[40.0649,-82.8612,'Amplify - Columbus','5304 North Hamilton Rd'],[40.1164,-83.0117,'Elevated Growth','7520 High Cross Blvd'],[39.9236,-82.8308,'Leaf Relief - Columbus','2765 Gender Rd'],[39.9563,-82.915,'Main Street Medical Cannabis','3111 E Main Street'],[40.0593,-82.9061,'Saphyre','4066 Morse Rd'],[40.1349,-82.9927,'Trulieve - Columbus','8295 Sancus Blvd'],[39.9419,-83.1032,'Theory Wellness - Columbus (OH)','3905 Sullivant Ave'],[40.088,-82.9837,'Story Cannabis - Columbus 161','1264 Dublin Granville Road'],[40.0122,-82.9936,'CERTIFIED Dispensary Columbus','2375 Silver Drive'],[39.9858,-83.0339,'Klutch Cannabis - Columbus Grandview','1305 Holly Avenue'],[40.0658,-83.0943,'Klutch Cannabis - Columbus Bethel-Sawmill','5429 Bethel Sawmill Center']];
   var goldIcon=L.divIcon({className:'dvpin',html:'<div style="width:22px;height:30px"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M11 1 c-5 0 -9 3.6 -9 8.4 0 7 9 19.6 9 19.6 s9 -12.6 9 -19.6 c0 -4.8 -4 -8.4 -9 -8.4z" fill="#FFBE0B" stroke="#1a1300" stroke-width="1.6"/><circle cx="11" cy="10" r="3.2" fill="#1a1300"/></svg></div>',iconSize:[22,30],iconAnchor:[11,29],popupAnchor:[0,-26]});
@@ -267,7 +265,7 @@ window.addEventListener('load',function(){
       }
     },function(){msg.textContent='Could not get location. Check browser permissions.'},{enableHighAccuracy:false,timeout:8000});
   });
-});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 </div>

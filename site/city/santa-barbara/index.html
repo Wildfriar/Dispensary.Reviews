@@ -361,7 +361,7 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 </div>
 </section>
 <script>
-window.addEventListener('load',function(){if(typeof L==='undefined')return;
+/* lazy-map-applied */(function(){var _el=document.getElementById('sbmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('sbmap',{scrollWheelZoom:false,zoomControl:true}).setView([34.432,-119.730],12);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
 var shops=[
@@ -392,7 +392,7 @@ districts.forEach(function(d){
 map.fitBounds([[34.38,-119.90],[34.46,-119.48]],{padding:[20,20]});
 var btn=document.getElementById('find-nearest'),st=document.getElementById('find-nearest-status');
 if(btn&&navigator.geolocation){btn.addEventListener('click',function(){st.textContent='Locating…';navigator.geolocation.getCurrentPosition(function(p){var lt=p.coords.latitude,ln=p.coords.longitude,best=null,bd=1e9;shopMarkers.forEach(function(x){var d=(x.lt-lt)*(x.lt-lt)+(x.ln-ln)*(x.ln-ln);if(d<bd){bd=d;best=x}});if(best){map.setView([best.lt,best.ln],14);best.m.openPopup();st.textContent='Nearest: '+best.name}else{st.textContent='No profiled stores found.'}},function(){st.textContent='Could not get location.'})})}
-});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 <div class="wrap">

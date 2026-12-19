@@ -252,9 +252,7 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 </div>
 </section>
 <script>
-window.addEventListener('load',function(){
-  if(typeof L==='undefined'){setTimeout(arguments.callee,200);return;}
-  var map=L.map('phoenixtmap',{scrollWheelZoom:false,zoomControl:true}).setView([33.45,-112.07],12);
+/* lazy-map-applied */(function(){var _el=document.getElementById('phoenixtmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;var map=L.map('phoenixtmap',{scrollWheelZoom:false,zoomControl:true}).setView([33.45,-112.07],12);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
   var pins=[[33.6543,-112.0831,'Nirvana Cannabis - North Phoenix (Med/Rec)','701 West Union Hills Drive'],[33.389,-112.1365,'Sunday Goods - Laveen','6330 S 35th Ave'],[33.4495,-111.9868,'Curaleaf - Phoenix Airport','4415 East Monroe Street'],[33.4653,-112.1126,'Story Cannabis - McDowell Rd','2439 West Mcdowell Road'],[33.4663,-111.9952,'tru|med Dispensary (Med & Rec)','1613 N 40th St'],[33.4952,-112.1472,'Herbal Wellness Center - West (Med/Rec)','4126 West Indian School Road'],[33.4954,-112.023,'Zen Leaf - Arcadia','2710 East Indian School'],[33.6777,-112.0293,'JARS Cannabis - Desert Ridge','21035 North Cave Creek Road'],[33.4955,-112.1156,'Trulieve of Phoenix – Alhambra (Med/Rec)','2630 West Indian School Road'],[33.3484,-111.9744,'The Flower Shop - Ahwatukee (Med/Rec)','10827 S 51st Street'],[33.4052,-112.0077,'JARS Cannabis - South Phoenix (Med/Rec)','3411 E Corona Ave'],[33.6107,-112.1201,'YiLo Superstore - Thunderbird (Med/Rec)','2841 W Thunderbird Rd'],[33.5989,-112.0359,'Zen Leaf - Cave Creek Road','12401 North Cave Creek Road'],[33.4481,-112.1351,'Backpackboyz - Phoenix','2 N 35th Ave.'],[33.5679,-112.1499,'Zen Leaf - Dunlap','4244 W Dunlap Ave.'],[33.5781,-112.125,'JARS Cannabis - Metro Center (Med/Rec)','10040 N Metro Pkwy W'],[33.6416,-112.0994,'Curaleaf - Bell Rd.','17201 N 19th Ave.'],[33.5096,-112.059,'Curaleaf - Camelback Rd.','1040 E Camelback Road'],[33.4811,-112.074,'Curaleaf - Midtown','2918 N Central Ave'],[33.4166,-112.0731,'Curaleaf - Central','3333 S Central Ave']];
   var goldIcon=L.divIcon({className:'dvpin',html:'<div style="width:22px;height:30px"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M11 1 c-5 0 -9 3.6 -9 8.4 0 7 9 19.6 9 19.6 s9 -12.6 9 -19.6 c0 -4.8 -4 -8.4 -9 -8.4z" fill="#FFBE0B" stroke="#1a1300" stroke-width="1.6"/><circle cx="11" cy="10" r="3.2" fill="#1a1300"/></svg></div>',iconSize:[22,30],iconAnchor:[11,29],popupAnchor:[0,-26]});
@@ -281,7 +279,7 @@ window.addEventListener('load',function(){
       }
     },function(){msg.textContent='Could not get location. Check browser permissions.'},{enableHighAccuracy:false,timeout:8000});
   });
-});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 

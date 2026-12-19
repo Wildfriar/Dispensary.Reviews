@@ -481,7 +481,7 @@ document.addEventListener("click",e=>{const r=e.target.closest(".chart .row");if
 </div>
 </section>
 <script>
-window.addEventListener('load',function(){if(typeof L==='undefined')return;
+/* lazy-map-applied */(function(){var _el=document.getElementById('psmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('psmap',{scrollWheelZoom:false,zoomControl:true}).setView([33.826,-116.527],12);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
 var shops=[
@@ -516,7 +516,7 @@ districts.forEach(function(d){
 });
 map.fitBounds([[33.79,-116.56],[33.87,-116.48]],{padding:[20,20]});
 window.__psmap=map;
-});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 <!-- CITY ATLAS — gold band -->

@@ -472,7 +472,7 @@ document.addEventListener("click",e=>{const r=e.target.closest(".chart .row");if
 </div>
 </section>
 <script>
-window.addEventListener('load',function(){if(typeof L==='undefined')return;
+/* lazy-map-applied */(function(){var _el=document.getElementById('bomap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('bomap',{scrollWheelZoom:false,zoomControl:true}).setView([40.019,-105.25],12);
 window.__boulderMap=map;
 L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
@@ -507,7 +507,7 @@ districts.forEach(function(d){
   L.marker([d[1],d[2]],{icon:tealIcon}).addTo(map).bindPopup(html);
 });
 map.fitBounds([[39.99,-105.30],[40.09,-105.15]],{padding:[20,20]});
-});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 <!-- CITY ATLAS — gold band -->

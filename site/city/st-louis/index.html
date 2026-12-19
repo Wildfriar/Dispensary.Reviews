@@ -246,9 +246,7 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 </div>
 </section>
 <script>
-window.addEventListener('load',function(){
-  if(typeof L==='undefined'){setTimeout(arguments.callee,200);return;}
-  var map=L.map('stlouisgmap',{scrollWheelZoom:false,zoomControl:true}).setView([38.63,-90.2],12);
+/* lazy-map-applied */(function(){var _el=document.getElementById('stlouisgmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;var map=L.map('stlouisgmap',{scrollWheelZoom:false,zoomControl:true}).setView([38.63,-90.2],12);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
   var pins=[[38.5578,-90.2515,'Sunrise - St. Louis','6407 Michigan Ave'],[38.624,-90.2541,'Luxury Leaf','1463 S. Vanderventer Ave'],[38.524,-90.3537,'CODES - St. Louis (Med/Rec)','5600 S Lindbergh Blvd.'],[38.518,-90.2814,'Nature Med - Kingston','234 Kingston Dr.'],[38.506,-90.3238,'Proper Cannabis - South County','7417 S. Lindbergh Blvd'],[38.5929,-90.2861,'Fresh Karma Dispensaries - St. Louis (Florissant)','5501 Chippewa St.'],[38.6105,-90.1986,'GOOD DAY FARM - St. Louis Soulard (Med/Rec)','1531 S. Broadway St.'],[38.6276,-90.2507,'Swade Cannabis - The Grove','4108 Manchester Avenue'],[38.6551,-90.2985,'Swade Cannabis - Delmar','6166 Delmar Boulevard'],[38.593,-90.2249,'Swade Cannabis - Cherokee','2316 Cherokee Street'],[38.6396,-90.2621,'GOOD DAY FARM - St. Louis CWE (Med/Rec)','20 S Euclid Ave'],[38.6291,-90.2875,'CODES - St. Louis (Hampton Ave) (Med/Rec)','1115 Hampton Ave.'],[38.5567,-90.3952,'Proper Cannabis - Crestwood','9933 Watson Rd.'],[38.5929,-90.3016,'Flora Farms Chippewa','6497 Chippewa St'],[38.5891,-90.2447,'Root 66 - S Grand (REC)','3737 S. Grand Blvd.'],[38.6066,-90.3726,'Flora Farms Rock Hill','9800 Manchester Rd'],[38.5891,-90.2447,'Root 66 - S Grand (MED)','3737 S. Grand Blvd.'],[38.4827,-90.3051,'Current Cannabis','4455 Telegraph Rd Suite 230'],[38.6324,-90.3051,'Hi-Pointe Cannabis','1015 McCausland Ave.']];
   var goldIcon=L.divIcon({className:'dvpin',html:'<div style="width:22px;height:30px"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M11 1 c-5 0 -9 3.6 -9 8.4 0 7 9 19.6 9 19.6 s9 -12.6 9 -19.6 c0 -4.8 -4 -8.4 -9 -8.4z" fill="#FFBE0B" stroke="#1a1300" stroke-width="1.6"/><circle cx="11" cy="10" r="3.2" fill="#1a1300"/></svg></div>',iconSize:[22,30],iconAnchor:[11,29],popupAnchor:[0,-26]});
@@ -275,7 +273,7 @@ window.addEventListener('load',function(){
       }
     },function(){msg.textContent='Could not get location. Check browser permissions.'},{enableHighAccuracy:false,timeout:8000});
   });
-});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 

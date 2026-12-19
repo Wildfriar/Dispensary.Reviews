@@ -719,7 +719,9 @@ footer a{color:var(--gold)}
 
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
-const stops=[
+
+/* lazy-map-applied */(function(){var _el=document.getElementById('wmtmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
+var stops=[
  {n:'1 · Hagley Museum',a:'200 Hagley Creek Rd',lat:39.7815,lng:-75.5742,t:'stop'},
  {n:'2 · Nemours Estate',a:'1600 Rockland Rd',lat:39.7836,lng:-75.5531,t:'stop'},
  {n:'3 · Winterthur Museum',a:'5105 Kennett Pike',lat:39.8008,lng:-75.5992,t:'stop'},
@@ -736,26 +738,28 @@ const stops=[
  {n:'Columbia Care',a:'5608 Concord Pike',lat:39.802,lng:-75.542,t:'retailer'},
  {n:'Field Supply',a:'4555 Kirkwood Hwy',lat:39.737,lng:-75.628,t:'retailer'}
 ];
-const map=L.map('wmtmap').setView([39.765,-75.555],12);
+var map=L.map('wmtmap').setView([39.765,-75.555],12);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap, © CARTO',maxZoom:19}).addTo(map);
 stops.forEach(s=>{
- const c=s.t==='stop'?'#d4a84a':'#0a5d5d';
- const m=L.circleMarker([s.lat,s.lng],{radius:s.t==='stop'?9:7,fillColor:c,color:'#fff',weight:2,fillOpacity:.95});
+ var c=s.t==='stop'?'#d4a84a':'#0a5d5d';
+ var m=L.circleMarker([s.lat,s.lng],{radius:s.t==='stop'?9:7,fillColor:c,color:'#fff',weight:2,fillOpacity:.95});
  m.addTo(map).bindPopup(`<b>${s.n}</b><br>${s.a}`);
 });
 document.getElementById('findbtn').addEventListener('click',()=>{
- const stat=document.getElementById('findstat');
+ var stat=document.getElementById('findstat');
  if(!navigator.geolocation){stat.textContent='Geolocation not supported.';return}
  stat.textContent='Locating…';
  navigator.geolocation.getCurrentPosition(p=>{
-  const ux=p.coords.latitude,uy=p.coords.longitude;
-  const ts=stops.filter(s=>s.t==='stop');
-  let best=ts[0],bd=1e9;
-  ts.forEach(s=>{const dx=(s.lat-ux)*111,dy=(s.lng-uy)*85,d=Math.sqrt(dx*dx+dy*dy);if(d<bd){bd=d;best=s}});
+  var ux=p.coords.latitude,uy=p.coords.longitude;
+  var ts=stops.filter(s=>s.t==='stop');
+  var best=ts[0],bd=1e9;
+  ts.forEach(s=>{var dx=(s.lat-ux)*111,dy=(s.lng-uy)*85,d=Math.sqrt(dx*dx+dy*dy);if(d<bd){bd=d;best=s}});
   map.setView([best.lat,best.lng],15);
   stat.textContent=`Nearest Trail stop: ${best.n} (${bd.toFixed(1)} km, straight-line).`;
  },()=>{stat.textContent='Could not get your location.'});
 });
+
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 </body>
 </html>

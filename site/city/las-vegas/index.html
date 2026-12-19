@@ -262,9 +262,7 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 </div>
 </section>
 <script>
-window.addEventListener('load',function(){
-  if(typeof L==='undefined'){setTimeout(arguments.callee,200);return;}
-  var map=L.map('lasvegasgmap',{scrollWheelZoom:false,zoomControl:true}).setView([36.17,-115.14],12);
+/* lazy-map-applied */(function(){var _el=document.getElementById('lasvegasgmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;var map=L.map('lasvegasgmap',{scrollWheelZoom:false,zoomControl:true}).setView([36.17,-115.14],12);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
   var pins=[[36.048,-115.2244,'Euphoria Wellness - Weed Dispensary','7780 S Jones Blvd'],[36.1442,-115.1554,'Greenlight Paradise','2244 Paradise Rd'],[36.1506,-115.1612,'Oasis Cannabis','1800 Industrial Road'],[36.116,-115.1967,'The Apothecary Shoppe - Las Vegas','4240 W. Flamingo Rd'],[36.1438,-115.1349,'Inyo Fine Cannabis Dispensary','2520 S Maryland Pkwy'],[36.1154,-115.289,'Nevada Wellness Center','9030 W Flamingo Rd'],[36.1247,-115.0791,'SLV','4380 Boulder Hwy'],[36.144,-115.1515,'Sahara Wellness','420 E Sahara Ave'],[36.1448,-115.1564,'Rise On The Strip','2307 Las Vegas Blvd S'],[36.0999,-115.22,'RISE Dispensaries Las Vegas on West Tropicana','5765 W. Tropicana Ave'],[36.1054,-115.1505,'The Grove - Las Vegas','4647 University Center Dr'],[36.1427,-115.2626,'Beyond Hello - Las Vegas (Sahara)','7885 W Sahara Ave'],[36.1302,-115.176,'Planet 13 - Las Vegas','2548 W Desert Inn Rd'],[36.1594,-115.2038,'Silver Sage Wellness','4626 W Charleston Blvd'],[36.0925,-115.2085,'The Dispensary - Las Vegas','5347 S Decatur Blvd'],[36.1283,-115.177,'Curaleaf - Las Vegas Strip (formerly Reef)','3400 Western Ave'],[36.1074,-115.3147,'Green Cannabis Co.','4510 South Hualapai Way'],[36.1462,-115.1669,'Curaleaf - Western','2320 Western Ave'],[36.1447,-115.1884,'Thrive Cannabis Marketplace -  West Sahara Las Vegas','3500 W. Sahara Ave.'],[36.1139,-115.1369,'Pisos','4110 S Maryland Pkwy']];
   var goldIcon=L.divIcon({className:'dvpin',html:'<div style="width:22px;height:30px"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M11 1 c-5 0 -9 3.6 -9 8.4 0 7 9 19.6 9 19.6 s9 -12.6 9 -19.6 c0 -4.8 -4 -8.4 -9 -8.4z" fill="#FFBE0B" stroke="#1a1300" stroke-width="1.6"/><circle cx="11" cy="10" r="3.2" fill="#1a1300"/></svg></div>',iconSize:[22,30],iconAnchor:[11,29],popupAnchor:[0,-26]});
@@ -291,7 +289,7 @@ window.addEventListener('load',function(){
       }
     },function(){msg.textContent='Could not get location. Check browser permissions.'},{enableHighAccuracy:false,timeout:8000});
   });
-});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
 </script>
 
 
