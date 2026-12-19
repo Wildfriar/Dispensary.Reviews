@@ -1,0 +1,13 @@
+# Pre-existing broken image references (known baseline).
+# The build-time guard scripts/check-image-refs.js ignores these so the build
+# does not fail on legacy breakage. If you resolve one, remove it from this
+# file. Any NEW broken reference not in this list fails the build.
+img/apple-touch-icon.png
+img/favicon-16.png
+img/favicon-32.png
+img/g2.jpg
+img/g3.jpg
+img/pt2.jpg
+img/h23.jpg
+img/L/h23.jpg
+img/regions/mountain.jpg

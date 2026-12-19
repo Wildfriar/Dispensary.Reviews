@@ -11,7 +11,8 @@
     "build": "node scripts/build.js",
     "start": "node server.js",
     "dev": "node scripts/build.js && node server.js",
-    "data": "node scripts/generate-data.js"
+    "data": "node scripts/generate-data.js",
+    "postbuild": "node scripts/check-image-refs.js"
   },
   "devDependencies": {
     "cities.json": "^1.1.67",
