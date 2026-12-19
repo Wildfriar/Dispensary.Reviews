@@ -7,6 +7,12 @@
 <meta name="description" content="Dispensary.Reviews' 2026 annual guide to medical cannabis in Salt Lake City, Utah — HB 3001 signed by Gov. Gary Herbert (December 3, 2018), the Utah Medical Cannabis Act, the June 2026 transition of program administration from DHHS to the Utah Department of Agriculture and Food, the 15 statewide pharmacies, and the verified Salt Lake City medical pharmacy roster.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- perf-polish-applied -->
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="dns-prefetch" href="https://unpkg.com">
+<link rel="preconnect" href="https://a.basemaps.cartocdn.com" crossorigin>
+<link rel="dns-prefetch" href="https://basemaps.cartocdn.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script type="application/ld+json">
@@ -806,7 +812,7 @@ footer a{color:var(--gold-lt);text-decoration:none}
 </div>
 </footer>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const map = L.map('slcmap').setView([40.7608, -111.8910], 11);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {

@@ -7,6 +7,12 @@
 <meta name="description" content="Dispensary.Reviews' 2026 annual guide to medical cannabis in Jackson, Mississippi — Senate Bill 2095 signed by Gov. Tate Reeves (February 2, 2022), the Mississippi Medical Cannabis Act, the Mississippi Department of Health (MDOH) cultivation licensing, the Mississippi Department of Revenue (MDOR) dispensary licensing, early-2023 first legal sales, and the verified Jackson-area medical dispensary roster.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- perf-polish-applied -->
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="dns-prefetch" href="https://unpkg.com">
+<link rel="preconnect" href="https://a.basemaps.cartocdn.com" crossorigin>
+<link rel="dns-prefetch" href="https://basemaps.cartocdn.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script type="application/ld+json">
@@ -855,7 +861,7 @@ footer a{color:var(--gold-lt);text-decoration:none}
 </div>
 </footer>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const map = L.map('jxmap').setView([32.2988, -90.1848], 11);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
