@@ -156,6 +156,8 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dispensary.reviews/"},{"@type":"ListItem","position":2,"name":"City Guides","item":"https://dispensary.reviews/#cities"},{"@type":"ListItem","position":3,"name":"Las Vegas Dispensary Guide","item":"https://dispensary.reviews/city/las-vegas/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Las Vegas Dispensary Guide","description":"Annual dispensary directory and licensed-retail guide for Las Vegas.","about":{"@type":"Thing","name":"Licensed cannabis retail","sameAs":"https://en.wikipedia.org/wiki/Cannabis_dispensaries_in_the_United_States"},"isPartOf":{"@type":"WebSite","name":"Dispensary.Reviews","url":"https://dispensary.reviews/"}}</script>
 <!-- perf-polish-applied -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 </head>
 <body>
 <header class="top">
@@ -246,6 +248,52 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 </svg>
 
 </section>
+
+<section class="band teal" id="guide-map" style="padding:60px 24px;background:#f0fafa;margin:40px 0">
+<div style="max-width:1092px;margin:0 auto">
+<h2 style="font-size:32px;color:#026873;margin:0 0 12px">Dispensary map — Las Vegas</h2>
+<p style="font-size:16px;color:#374151;margin:0 0 24px;max-width:720px">Pin locations for licensed dispensaries verified in this guide. Click a pin for name and address. Tap <b>Find my nearest</b> to recenter on your location.</p>
+<div style="margin-bottom:16px">
+  <button id="lasvegasgmap-near" type="button" style="background:#026873;color:#fff;border:0;padding:12px 22px;border-radius:8px;font-weight:600;cursor:pointer;font-size:15px">Find my nearest</button>
+  <span id="lasvegasgmap-near-msg" style="margin-left:14px;color:#374151;font-size:14px"></span>
+</div>
+<div id="lasvegasgmap" style="width:100%;height:520px;border-radius:16px;border:1px solid #e5e7eb;overflow:hidden;background:#eef6f7"></div>
+<p style="font-size:13px;color:#6b7280;margin-top:10px">Base map tiles &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a> / <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
+</div>
+</section>
+<script>
+window.addEventListener('load',function(){
+  if(typeof L==='undefined'){setTimeout(arguments.callee,200);return;}
+  var map=L.map('lasvegasgmap',{scrollWheelZoom:false,zoomControl:true}).setView([36.17,-115.14],12);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+  var pins=[[36.048,-115.2244,'Euphoria Wellness - Weed Dispensary','7780 S Jones Blvd'],[36.1442,-115.1554,'Greenlight Paradise','2244 Paradise Rd'],[36.1506,-115.1612,'Oasis Cannabis','1800 Industrial Road'],[36.116,-115.1967,'The Apothecary Shoppe - Las Vegas','4240 W. Flamingo Rd'],[36.1438,-115.1349,'Inyo Fine Cannabis Dispensary','2520 S Maryland Pkwy'],[36.1154,-115.289,'Nevada Wellness Center','9030 W Flamingo Rd'],[36.1247,-115.0791,'SLV','4380 Boulder Hwy'],[36.144,-115.1515,'Sahara Wellness','420 E Sahara Ave'],[36.1448,-115.1564,'Rise On The Strip','2307 Las Vegas Blvd S'],[36.0999,-115.22,'RISE Dispensaries Las Vegas on West Tropicana','5765 W. Tropicana Ave'],[36.1054,-115.1505,'The Grove - Las Vegas','4647 University Center Dr'],[36.1427,-115.2626,'Beyond Hello - Las Vegas (Sahara)','7885 W Sahara Ave'],[36.1302,-115.176,'Planet 13 - Las Vegas','2548 W Desert Inn Rd'],[36.1594,-115.2038,'Silver Sage Wellness','4626 W Charleston Blvd'],[36.0925,-115.2085,'The Dispensary - Las Vegas','5347 S Decatur Blvd'],[36.1283,-115.177,'Curaleaf - Las Vegas Strip (formerly Reef)','3400 Western Ave'],[36.1074,-115.3147,'Green Cannabis Co.','4510 South Hualapai Way'],[36.1462,-115.1669,'Curaleaf - Western','2320 Western Ave'],[36.1447,-115.1884,'Thrive Cannabis Marketplace -  West Sahara Las Vegas','3500 W. Sahara Ave.'],[36.1139,-115.1369,'Pisos','4110 S Maryland Pkwy']];
+  var goldIcon=L.divIcon({className:'dvpin',html:'<div style="width:22px;height:30px"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M11 1 c-5 0 -9 3.6 -9 8.4 0 7 9 19.6 9 19.6 s9 -12.6 9 -19.6 c0 -4.8 -4 -8.4 -9 -8.4z" fill="#FFBE0B" stroke="#1a1300" stroke-width="1.6"/><circle cx="11" cy="10" r="3.2" fill="#1a1300"/></svg></div>',iconSize:[22,30],iconAnchor:[11,29],popupAnchor:[0,-26]});
+  var group=L.featureGroup();
+  pins.forEach(function(p){L.marker([p[0],p[1]],{icon:goldIcon}).addTo(group).bindPopup('<b>'+p[2]+'</b><br><span style="font-size:12px;color:#555">'+p[3]+'</span>')});
+  if(pins.length){group.addTo(map);map.fitBounds(group.getBounds().pad(0.2));}
+  var userMarker=null;
+  document.getElementById('lasvegasgmap-near').addEventListener('click',function(){
+    var msg=document.getElementById('lasvegasgmap-near-msg');
+    if(!navigator.geolocation){msg.textContent='Geolocation unavailable.';return;}
+    msg.textContent='Locating...';
+    navigator.geolocation.getCurrentPosition(function(p){
+      var lat=p.coords.latitude,lng=p.coords.longitude;
+      if(userMarker)map.removeLayer(userMarker);
+      userMarker=L.circleMarker([lat,lng],{radius:9,color:'#026873',fillColor:'#FFBE0B',fillOpacity:1,weight:3}).addTo(map).bindPopup('Your location').openPopup();
+      if(pins.length){
+        var nearest=pins.map(function(p){return {p:p,d:(p[0]-lat)*(p[0]-lat)+(p[1]-lng)*(p[1]-lng)}}).sort(function(a,b){return a.d-b.d})[0];
+        var b=L.latLngBounds([[lat,lng],[nearest.p[0],nearest.p[1]]]).pad(0.3);
+        map.fitBounds(b);
+        msg.textContent='Nearest: '+nearest.p[2];
+      } else {
+        map.setView([lat,lng],14);
+        msg.textContent='Recentered on you.';
+      }
+    },function(){msg.textContent='Could not get location. Check browser permissions.'},{enableHighAccuracy:false,timeout:8000});
+  });
+});
+</script>
+
 
 <section class="sec narrow">
 <p class="kick">Welcome to Las Vegas</p>

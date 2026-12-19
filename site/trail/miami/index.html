@@ -151,6 +151,8 @@ ul,ol{padding-left:22px;margin:0 0 14px}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dispensary.reviews/"},{"@type":"ListItem","position":2,"name":"Cannabis Trail","item":"https://dispensary.reviews/trail/"},{"@type":"ListItem","position":3,"name":"Miami Cannabis Trail","item":"https://dispensary.reviews/trail/miami/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"Miami Cannabis Trail","description":"A cultural cannabis walking trail through Miami — heritage, civic grain, and neighborhood context.","containedInPlace":{"@type":"City","name":"Miami"},"isPartOf":{"@type":"WebSite","name":"Dispensary.Reviews","url":"https://dispensary.reviews/"}}</script>
 <!-- perf-polish-applied -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 </head>
 <body>
 <header class="top">
@@ -231,6 +233,52 @@ ul,ol{padding-left:22px;margin:0 0 14px}
 <text x="500" y="18" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-style="italic" fill="#5a3f0a" opacity=".65" letter-spacing="3">THE CANNABIS TRAIL · WINTER 2027</text>
 </svg>
 </section>
+
+<section class="band teal" id="trail-map" style="padding:60px 24px;background:#f0fafa;margin:40px 0">
+<div style="max-width:1092px;margin:0 auto">
+<h2 style="font-size:32px;color:#026873;margin:0 0 12px">Cannabis Trail map — Miami</h2>
+<p style="font-size:16px;color:#374151;margin:0 0 24px;max-width:720px">Pin locations for stops on the Miami Cannabis Trail. Click a pin for context. Tap <b>Find my nearest</b> to recenter on your location.</p>
+<div style="margin-bottom:16px">
+  <button id="miamitmap-near" type="button" style="background:#026873;color:#fff;border:0;padding:12px 22px;border-radius:8px;font-weight:600;cursor:pointer;font-size:15px">Find my nearest</button>
+  <span id="miamitmap-near-msg" style="margin-left:14px;color:#374151;font-size:14px"></span>
+</div>
+<div id="miamitmap" style="width:100%;height:520px;border-radius:16px;border:1px solid #e5e7eb;overflow:hidden;background:#eef6f7"></div>
+<p style="font-size:13px;color:#6b7280;margin-top:10px">Base map tiles &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a> / <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
+</div>
+</section>
+<script>
+window.addEventListener('load',function(){
+  if(typeof L==='undefined'){setTimeout(arguments.callee,200);return;}
+  var map=L.map('miamitmap',{scrollWheelZoom:false,zoomControl:true}).setView([25.76,-80.19],12);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+  var pins=[[25.6867,-80.3138,'Curaleaf - Dadeland','9002 S Dadeland Blvd'],[25.7993,-80.2624,'Trulieve - Miami','4020 NW 26th St'],[25.9275,-80.2041,'Curaleaf - North Miami','16685 NW 2nd Ave'],[25.6807,-80.319,'Trulieve - Dadeland','9600 SW 77th Ave'],[25.8228,-80.3142,'Curaleaf - Miami Airport','5400 NW 72 AVE'],[25.6962,-80.2993,'Surterra Wellness - Miami Dadeland','6647 S Dixie Hwy'],[25.7336,-80.3056,'AYR Cannabis Dispensary - Miami','6827 Bird Road'],[25.655,-80.3829,'The Mint Cannabis - Miami Pinelake','12083 SW 117 Ave'],[25.688,-80.381,'RISE Dispensaries Kendall','11611 N Kendall Dr'],[25.7341,-80.2895,'Fluent - Coral Gables','5827 SW 40th St'],[25.6276,-80.3893,'Curaleaf - Miami 152nd St','12125 SW 152 St'],[25.7336,-80.3296,'Cookies Miami','8303 Bird Road'],[25.886,-80.1651,'The Flowery - Miami','11900 Biscayne Blvd'],[25.68,-80.318,'MÜV - Miami - Kendall','9711 SW 77th Ave'],[25.748,-80.3366,'Sunnyside Medical Cannabis Dispensary Miami - West','8717 SW 24th St'],[25.7333,-80.3153,'Goldflower - Miami','7401 SW 40th Street'],[25.7327,-80.3415,'Jungle Boys - Miami','8994 SW 40th St'],[25.8781,-80.1677,'The Plug Miami','11091 A Biscayne Blvd'],[25.5715,-80.3731,'Curaleaf - Cutler Bay','11245 SW 211th ST'],[25.7016,-80.3667,'Surterra Wellness - SW 72nd','10755 Southwest 72nd Street']];
+  var goldIcon=L.divIcon({className:'dvpin',html:'<div style="width:22px;height:30px"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M11 1 c-5 0 -9 3.6 -9 8.4 0 7 9 19.6 9 19.6 s9 -12.6 9 -19.6 c0 -4.8 -4 -8.4 -9 -8.4z" fill="#FFBE0B" stroke="#1a1300" stroke-width="1.6"/><circle cx="11" cy="10" r="3.2" fill="#1a1300"/></svg></div>',iconSize:[22,30],iconAnchor:[11,29],popupAnchor:[0,-26]});
+  var group=L.featureGroup();
+  pins.forEach(function(p){L.marker([p[0],p[1]],{icon:goldIcon}).addTo(group).bindPopup('<b>'+p[2]+'</b><br><span style="font-size:12px;color:#555">'+p[3]+'</span>')});
+  if(pins.length){group.addTo(map);map.fitBounds(group.getBounds().pad(0.2));}
+  var userMarker=null;
+  document.getElementById('miamitmap-near').addEventListener('click',function(){
+    var msg=document.getElementById('miamitmap-near-msg');
+    if(!navigator.geolocation){msg.textContent='Geolocation unavailable.';return;}
+    msg.textContent='Locating...';
+    navigator.geolocation.getCurrentPosition(function(p){
+      var lat=p.coords.latitude,lng=p.coords.longitude;
+      if(userMarker)map.removeLayer(userMarker);
+      userMarker=L.circleMarker([lat,lng],{radius:9,color:'#026873',fillColor:'#FFBE0B',fillOpacity:1,weight:3}).addTo(map).bindPopup('Your location').openPopup();
+      if(pins.length){
+        var nearest=pins.map(function(p){return {p:p,d:(p[0]-lat)*(p[0]-lat)+(p[1]-lng)*(p[1]-lng)}}).sort(function(a,b){return a.d-b.d})[0];
+        var b=L.latLngBounds([[lat,lng],[nearest.p[0],nearest.p[1]]]).pad(0.3);
+        map.fitBounds(b);
+        msg.textContent='Nearest: '+nearest.p[2];
+      } else {
+        map.setView([lat,lng],14);
+        msg.textContent='Recentered on you.';
+      }
+    },function(){msg.textContent='Could not get location. Check browser permissions.'},{enableHighAccuracy:false,timeout:8000});
+  });
+});
+</script>
+
 </div>
 <section class="band teal">
 <div class="narrow">

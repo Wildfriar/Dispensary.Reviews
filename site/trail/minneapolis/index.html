@@ -151,6 +151,8 @@ ul,ol{padding-left:22px;margin:0 0 14px}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dispensary.reviews/"},{"@type":"ListItem","position":2,"name":"Cannabis Trail","item":"https://dispensary.reviews/trail/"},{"@type":"ListItem","position":3,"name":"Minneapolis Cannabis Trail","item":"https://dispensary.reviews/trail/minneapolis/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"Minneapolis Cannabis Trail","description":"A cultural cannabis walking trail through Minneapolis — heritage, civic grain, and neighborhood context.","containedInPlace":{"@type":"City","name":"Minneapolis"},"isPartOf":{"@type":"WebSite","name":"Dispensary.Reviews","url":"https://dispensary.reviews/"}}</script>
 <!-- perf-polish-applied -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 </head>
 <body>
 <header class="top">
@@ -225,6 +227,52 @@ ul,ol{padding-left:22px;margin:0 0 14px}
 <text x="500" y="18" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-style="italic" fill="#5a3f0a" opacity=".65" letter-spacing="3">THE CANNABIS TRAIL · WINTER 2027</text>
 </svg>
 </section>
+
+<section class="band teal" id="trail-map" style="padding:60px 24px;background:#f0fafa;margin:40px 0">
+<div style="max-width:1092px;margin:0 auto">
+<h2 style="font-size:32px;color:#026873;margin:0 0 12px">Cannabis Trail map — Minneapolis</h2>
+<p style="font-size:16px;color:#374151;margin:0 0 24px;max-width:720px">Pin locations for stops on the Minneapolis Cannabis Trail. Click a pin for context. Tap <b>Find my nearest</b> to recenter on your location.</p>
+<div style="margin-bottom:16px">
+  <button id="minneapolistmap-near" type="button" style="background:#026873;color:#fff;border:0;padding:12px 22px;border-radius:8px;font-weight:600;cursor:pointer;font-size:15px">Find my nearest</button>
+  <span id="minneapolistmap-near-msg" style="margin-left:14px;color:#374151;font-size:14px"></span>
+</div>
+<div id="minneapolistmap" style="width:100%;height:520px;border-radius:16px;border:1px solid #e5e7eb;overflow:hidden;background:#eef6f7"></div>
+<p style="font-size:13px;color:#6b7280;margin-top:10px">Base map tiles &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a> / <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
+</div>
+</section>
+<script>
+window.addEventListener('load',function(){
+  if(typeof L==='undefined'){setTimeout(arguments.callee,200);return;}
+  var map=L.map('minneapolistmap',{scrollWheelZoom:false,zoomControl:true}).setView([44.98,-93.27],12);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+  var pins=[[44.9734,-93.2708,'Green Goods - Minneapolis','207 S. 9th St.'],[44.9914,-93.2507,'Marvin’s Garden','726 Central ave NE'],[44.9876,-93.254,'Wildflower - Northeast','326 Central Ave SE'],[44.985,-93.2706,'Wildflower - North Loop','212 N 2nd St, Suite 103'],[44.9804,-93.2663,'In-Dispensary','250 2nd Ave S #245A'],[44.9897,-93.2801,'Sweetleaves','905 N Washington Ave'],[44.949,-93.2883,'Legacy Cannabis - Minneapolis','2930 Lyndale Avenue South'],[44.9508,-93.298,'Unanimous Cannabis','2835 Hennepin Ave'],[45.0138,-93.2476,'BlooMN Cannabis','2518 Central Ave NE'],[44.9122,-93.3093,'Da Spot Dispensary & Wellness','2313 W 50th St'],[44.9681,-93.2088,'Watchtower Dispensary','3400 University Ave SE'],[44.9809,-93.2362,'Dinky Dope','1319 4th St SE'],[44.8683,-93.2888,'Holy Smokes Cannabis','7424 Lyndale Ave S'],[44.9486,-93.2981,'Cali Cannabis','2945 Hennepin Ave S'],[44.9163,-93.2624,'CannaJoyMN','4753 Chicago Ave'],[44.9375,-93.2909,'Flipside Dispensary','901 W 36th St'],[44.9275,-93.2233,'Levitated Dispensaries','4145 Hiawatha Ave'],[45.1191,-93.2644,'HighRx','8300 University Ave, Ste 200'],[44.9092,-93.2069,'Dabney\'s Cannabis Co.','5152 Hiawatha Ave'],[45.0594,-93.2625,'Canna Gemz','5005 university ave ne']];
+  var goldIcon=L.divIcon({className:'dvpin',html:'<div style="width:22px;height:30px"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M11 1 c-5 0 -9 3.6 -9 8.4 0 7 9 19.6 9 19.6 s9 -12.6 9 -19.6 c0 -4.8 -4 -8.4 -9 -8.4z" fill="#FFBE0B" stroke="#1a1300" stroke-width="1.6"/><circle cx="11" cy="10" r="3.2" fill="#1a1300"/></svg></div>',iconSize:[22,30],iconAnchor:[11,29],popupAnchor:[0,-26]});
+  var group=L.featureGroup();
+  pins.forEach(function(p){L.marker([p[0],p[1]],{icon:goldIcon}).addTo(group).bindPopup('<b>'+p[2]+'</b><br><span style="font-size:12px;color:#555">'+p[3]+'</span>')});
+  if(pins.length){group.addTo(map);map.fitBounds(group.getBounds().pad(0.2));}
+  var userMarker=null;
+  document.getElementById('minneapolistmap-near').addEventListener('click',function(){
+    var msg=document.getElementById('minneapolistmap-near-msg');
+    if(!navigator.geolocation){msg.textContent='Geolocation unavailable.';return;}
+    msg.textContent='Locating...';
+    navigator.geolocation.getCurrentPosition(function(p){
+      var lat=p.coords.latitude,lng=p.coords.longitude;
+      if(userMarker)map.removeLayer(userMarker);
+      userMarker=L.circleMarker([lat,lng],{radius:9,color:'#026873',fillColor:'#FFBE0B',fillOpacity:1,weight:3}).addTo(map).bindPopup('Your location').openPopup();
+      if(pins.length){
+        var nearest=pins.map(function(p){return {p:p,d:(p[0]-lat)*(p[0]-lat)+(p[1]-lng)*(p[1]-lng)}}).sort(function(a,b){return a.d-b.d})[0];
+        var b=L.latLngBounds([[lat,lng],[nearest.p[0],nearest.p[1]]]).pad(0.3);
+        map.fitBounds(b);
+        msg.textContent='Nearest: '+nearest.p[2];
+      } else {
+        map.setView([lat,lng],14);
+        msg.textContent='Recentered on you.';
+      }
+    },function(){msg.textContent='Could not get location. Check browser permissions.'},{enableHighAccuracy:false,timeout:8000});
+  });
+});
+</script>
+
 </div>
 <section class="band teal">
 <div class="narrow">
