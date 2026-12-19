@@ -18,11 +18,24 @@ function card(d) {
     ? `<a href="https://www.google.com/maps?q=${d.lat},${d.lon}" target="_blank" rel="noopener">${d.lat}, ${d.lon}</a>`
     : '<span class="muted">no coords</span>';
   const cat = d.category || '<span class="muted">(uncategorized)</span>';
-  return `<article class="card">
+  const logo = d.logoUrl
+    ? `<img class="logo" src="${esc(d.logoUrl)}" alt="${esc(d.name)} logo" loading="lazy" onerror="this.style.display='none'">`
+    : '';
+  const hero = d.featuredImage
+    ? `<img class="hero" src="${esc(d.featuredImage)}" alt="${esc(d.name)}" loading="lazy" onerror="this.parentElement.classList.add('no-hero');this.remove()">`
+    : '';
+  return `<article class="card${d.featuredImage ? '' : ' no-hero'}">
+  ${hero ? `<div class="hero-wrap">${hero}</div>` : ''}
   <header>
-    <h2>${esc(d.name)}</h2>
-    <span class="chip">${cat}</span>
-    <span class="chip chip-rt">${esc(d.retailType)}</span>
+    ${logo}
+    <div class="title">
+      <h2>${esc(d.name)}</h2>
+      <div class="chips">
+        <span class="chip">${cat}</span>
+        <span class="chip chip-rt">${esc(d.retailType)}</span>
+        ${d.logoSource ? `<span class="chip chip-src">${esc(d.logoSource)}</span>` : ''}
+      </div>
+    </div>
   </header>
   <dl>
     <dt>Address</dt><dd>${esc(d.address1)}, ${esc(d.city)}, ${esc(d.state)} ${esc(d.zip)}</dd>
