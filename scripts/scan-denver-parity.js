@@ -18,16 +18,18 @@ const DENVER_TRAIL = fs.readFileSync(path.join(SITE, 'trail/denver/index.html'),
 const GUIDE_BYTES = Buffer.byteLength(DENVER_GUIDE);
 const TRAIL_BYTES = Buffer.byteLength(DENVER_TRAIL);
 
-// Hedge language — text that says we didn't verify a number
+// Hedge language — text that says we didn't verify a number.
+// Only numerical/factual hedges. Directional "around" / topical "about"
+// are excluded so the count reflects real unverified quantities.
 const HEDGES = [
-  /\bapproximately\b/gi,
-  /\broughly\b/gi,
-  /\baround\s+\d/gi,
-  /\babout\s+\d+\s*(%|percent|dispensar|license|store|citizen|resident)/gi,
-  /\bpending\b/gi,
+  /\bapproximately\s+(?:\$|\d|one|two|three|four|five|six|seven|eight|nine|ten)/gi,
+  /\broughly\s+(?:\$|\d|twice|half|one|two|three)/gi,
+  /\baround\s+(?:\$|\d)/gi,
+  /\babout\s+\$?\d/gi,
+  /\bpending\s+(?:further|legal|verification|investigation|resolution)/gi,
   /\bTBD\b/g,
   /\bforthcoming\b/gi,
-  /\b(we'?re|is)\s+still\s+verifying\b/gi,
+  /\b(?:we'?re|is)\s+still\s+verifying\b/gi,
   /\bto be (?:confirmed|determined)\b/gi,
   /\bcoming soon\b/gi,
 ];
