@@ -216,8 +216,40 @@ module.exports = async (req, res) => {
     if (!slug) return notFound(res, '');
 
     const d = await db();
-    const listing = await d.collection('listings').findOne({ slug });
-    if (!listing) return notFound(res, slug);
+
+    let listing;
+    if (slug.startsWith('hemp-')) {
+      // Hemp/CBD shop: look up by externalId in hemp_cbd_listings and adapt
+      // the doc to the same shape page() expects.
+      const externalId = slug.slice(5);
+      const h = await d.collection('hemp_cbd_listings').findOne({ externalId });
+      if (!h) return notFound(res, slug);
+      listing = {
+        _id: h._id,
+        slug,
+        name: h.name,
+        city: h.city || '',
+        state: (h.state || '').toUpperCase(),
+        address1: h.address1 || '',
+        zip: h.zip || '',
+        phone: h.phone || '',
+        website: h.website || '',
+        description: h.description || '',
+        isMedical: false,
+        isRecreational: false,
+        retailType: 'hemp_cbd',
+        lat: h.lat,
+        lon: h.lon,
+        featuredImage: h.featuredImage || '',
+        rating: h.rating,
+        reviewCount: h.reviewCount,
+        mainTag: 'Hemp & CBD',
+        featureTier: h.featureTier || 'info',
+      };
+    } else {
+      listing = await d.collection('listings').findOne({ slug });
+      if (!listing) return notFound(res, slug);
+    }
 
     // Apply approved edits overlay. listingId is the slug everywhere; the
     // previous _id.toString() lookup never matched any writer.
