@@ -110,12 +110,47 @@ function catsFromListing(l) {
     }
   }
 
+  // Also pull Hemp & CBD shops from hemp_cbd_listings. Minimal fields only
+  // (id/name/city/state/zip/cats/xy/lt/ln) to keep data.js payload sane.
+  const hemp = await db.collection('hemp_cbd_listings').find(
+    {},
+    { projection: { externalId: 1, name: 1, city: 1, state: 1, zip: 1, lat: 1, lon: 1, featuredImage: 1 } },
+  ).toArray();
+  console.log(`[gen] read ${hemp.length} hemp/cbd shops from Mongo`);
+
+  for (const h of hemp) {
+    const xy = (h.lat != null && h.lon != null) ? proj([h.lon, h.lat]) : null;
+    const o = {
+      id: 'hemp-' + (h.externalId || String(h._id)),
+      n: h.name,
+      c: h.city || '',
+      s: (h.state || '').toUpperCase(),
+      z: h.zip || '',
+      cats: ['hemp'],
+      x: xy ? +xy[0].toFixed(1) : null,
+      y: xy ? +xy[1].toFixed(1) : null,
+      lt: (h.lat != null) ? +Number(h.lat).toFixed(4) : null,
+      ln: (h.lon != null) ? +Number(h.lon).toFixed(4) : null,
+      sel: 0,
+    };
+    if (o.n && o.s) out.push(o);
+  }
+
+  // Spread pins again now that hemp shops are mixed in (preserve the earlier pass by resetting).
+  for (const o of out) {
+    if (o.x == null) continue;
+    const k = o.x + ',' + o.y;
+    pixelPositions[k] = (pixelPositions[k] || 0) + 1;
+  }
+
   const final = { states, listings: out };
   const js = 'window.__DATA=' + JSON.stringify(final) + ';\n';
   fs.writeFileSync(dataFile, js);
   const sizeMb = (js.length / 1024 / 1024).toFixed(2);
-  console.log(`[gen] wrote site/data.js: ${out.length} listings, ${sizeMb} MB`);
-  console.log(`[gen] listings without lat/lon (no map pin):`, out.filter(o => o.x == null).length);
+  const dispCount = out.filter(o => !o.cats.includes('hemp')).length;
+  const hempCount = out.filter(o => o.cats.includes('hemp')).length;
+  console.log(`[gen] wrote site/data.js: ${out.length} records (${dispCount} dispensaries + ${hempCount} hemp/cbd), ${sizeMb} MB`);
+  console.log(`[gen] records without lat/lon (no map pin):`, out.filter(o => o.x == null).length);
 
   await client.close();
 })().catch(e => { console.error(e); process.exit(1); });
