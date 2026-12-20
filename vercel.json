@@ -6,7 +6,21 @@
     { "source": "/api/auth/:path*", "destination": "/api/auth/[...all]" },
     { "source": "/api/leads", "destination": "/api/listings?op=leads" },
     { "source": "/dispensary/:slug/", "destination": "/api/dispensary-page?slug=:slug" },
-    { "source": "/dispensary/:slug", "destination": "/api/dispensary-page?slug=:slug" }
+    { "source": "/dispensary/:slug", "destination": "/api/dispensary-page?slug=:slug" },
+    { "source": "/explore", "destination": "/index.html" },
+    { "source": "/explore/:state", "destination": "/index.html" },
+    { "source": "/explore/:state/:type", "destination": "/index.html" },
+    { "source": "/type/:type", "destination": "/index.html" },
+    { "source": "/checkout/:tier/:period", "destination": "/index.html" },
+    { "source": "/checkout/:tier/:period/:id", "destination": "/index.html" },
+    { "source": "/quiz", "destination": "/index.html" },
+    { "source": "/faqs", "destination": "/index.html" },
+    { "source": "/state-laws", "destination": "/index.html" },
+    { "source": "/how-it-works", "destination": "/index.html" },
+    { "source": "/for-dispensaries", "destination": "/index.html" },
+    { "source": "/custom-quote", "destination": "/index.html" },
+    { "source": "/custom-quote-sent", "destination": "/index.html" },
+    { "source": "/checkout-done", "destination": "/index.html" }
   ],
   "redirects": [
     {
