@@ -112,10 +112,17 @@ function catsFromListing(l) {
 
   // Also pull Hemp & CBD shops from hemp_cbd_listings. Minimal fields only
   // (id/name/city/state/zip/cats/xy/lt/ln) to keep data.js payload sane.
-  const hemp = await db.collection('hemp_cbd_listings').find(
-    {},
-    { projection: { externalId: 1, name: 1, city: 1, state: 1, zip: 1, lat: 1, lon: 1, featuredImage: 1 } },
-  ).toArray();
+  // Query per-state to avoid Atlas cursor timeouts on big reads.
+  const hempStates = await db.collection('hemp_cbd_listings').distinct('state');
+  const hemp = [];
+  for (const st of hempStates) {
+    if (!st) continue;
+    const docs = await db.collection('hemp_cbd_listings').find(
+      { state: st },
+      { projection: { externalId: 1, name: 1, city: 1, state: 1, zip: 1, lat: 1, lon: 1, featuredImage: 1, featureTier: 1 } },
+    ).toArray();
+    hemp.push(...docs);
+  }
   console.log(`[gen] read ${hemp.length} hemp/cbd shops from Mongo`);
 
   for (const h of hemp) {
@@ -133,6 +140,8 @@ function catsFromListing(l) {
       ln: (h.lon != null) ? +Number(h.lon).toFixed(4) : null,
       sel: 0,
     };
+    if (h.featureTier === 'premium') { o.tier = 'premium'; o.sel = 1; o.prem = 1; }
+    else if (h.featureTier === 'select') { o.tier = 'select'; o.sel = 1; }
     if (o.n && o.s) out.push(o);
   }
 
