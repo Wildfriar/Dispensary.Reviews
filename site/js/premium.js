@@ -137,13 +137,13 @@
   <span class="pm-badge">★ Premium</span>
   ${P.logo ? `<img class="pm-logo${P.logoDark ? ' dark' : ''}" src="${esc(P.logo)}" alt="${esc(l.n)} logo" onerror="this.remove()">` : ''}<div class="pm-id"><h1>${esc(l.n)} ${tierChk(l)}</h1></div>
   <p class="pm-loc">${esc(l.c)}, ${esc(s.n)}</p>
-  ${l.r ? `<div class="pm-rate"><span class="pm-stars">${stars(l.r)}</span><b>${Number(l.r).toFixed(1)}</b><a href="#d-${l.id}" data-jump="reviews">${l.rc || 0} review${l.rc === 1 ? '' : 's'}</a></div>` : ''}
+  ${l.r ? `<div class="pm-rate"><span class="pm-stars">${stars(l.r)}</span><b>${Number(l.r).toFixed(1)}</b><a href="/dispensary/${l.id}/" data-jump="reviews">${l.rc || 0} review${l.rc === 1 ? '' : 's'}</a></div>` : ''}
   <div class="pm-chips">${chips.map(c => `<span>${esc(c)}</span>`).join('')}</div>
  </div>
  <div class="pm-hero-m"><img fetchpriority="high" loading="eager" src="${esc(heroSrc)}" alt="${esc(l.n)} ${heroP ? esc(heroP.c || 'storefront') : 'storefront'}" onerror="this.src='${stock(l, 1)}'"></div>
 </section>
 <div class="pm-bar"><div><b>${esc(addr)}</b>${lic ? `<span class="pm-fine">State license ${esc(lic.n)}</span>` : ''}${st ? `<span class="pm-open ${st.open ? 'on' : ''}">${esc(st.text)}</span>` : ''}</div><div class="pm-acts">${acts}<a class="btn-ot" href="${dir}" target="_blank" rel="noopener" style="text-decoration:none">Directions</a>${web ? `<a class="btn-ot" href="${esc(web)}" target="_blank" rel="noopener" style="text-decoration:none">Website</a>` : ''}<button class="btn-ot" id="pm-share">↗ Share</button></div></div>
-<nav class="pm-nav">${nav.map(([id, t]) => `<a href="#d-${l.id}" data-jump="${id}">${t}</a>`).join('')}</nav>
+<nav class="pm-nav">${nav.map(([id, t]) => `<a href="/dispensary/${l.id}/" data-jump="${id}">${t}</a>`).join('')}</nav>
 <div class="pm-layout"><div class="pm-main">
 <section class="pm-card" id="pm-overview"><div class="pm-k">Premium profile · ${esc(l.c)}</div><h2>Get to know ${esc(l.n)}</h2>${l.desc ? `<p class="pm-desc">${esc(l.desc)}</p>` : ''}${hl.length ? `<div class="pm-feats">${hl.map((h, i) => `<div class="pm-feat"><span class="pm-ic">${['⌂', '◎', '▤', '✦'][i]}</span><b>${esc(h.t)}</b><p>${esc(h.x)}</p></div>`).join('')}</div>` : ''}</section>
 ${photos.length > 1 ? `<section class="pm-card" id="pm-gallery"><div class="pm-k">Photo gallery</div><h2>Explore ${esc(l.n)}</h2><p class="pm-mut">Select any photo to enlarge it.</p><div class="pm-gal">${photos.map((p, i) => `<button class="pm-ph pm-hide-on-err" data-ph="${i}">${img(p)}<span>${esc(p.c || '')}</span></button>`).join('')}</div><p class="pm-fine">Photos published by ${esc(l.n)}.</p></section>` : ''}
@@ -170,7 +170,7 @@ ${vid || soc.length ? `<section class="pm-card"><div class="pm-k">More from ${es
  ${vis.parking ? `<div class="pm-row"><span>Parking</span>${esc(vis.parking)}</div>` : ''}
  <p class="pm-fine">Holiday hours may differ.</p></section>
 </aside></div>
-<div class="nearby"><div><div class="shead" style="margin-bottom:6px"><div><h2 style="font:600 22px/1.3 var(--sora);color:var(--ink);margin:0">Other nearby dispensaries</h2></div><a class="btn-ot" style="padding:8px 14px;font-size:13px;border-color:#999;color:#111" href="#explore-${l.s.toLowerCase()}">See All</a></div><div class="rgrid">${near.map(rcard).join('')}</div></div><div class="mapc" id="nmap"></div></div>
+<div class="nearby"><div><div class="shead" style="margin-bottom:6px"><div><h2 style="font:600 22px/1.3 var(--sora);color:var(--ink);margin:0">Other nearby dispensaries</h2></div><a class="btn-ot" style="padding:8px 14px;font-size:13px;border-color:#999;color:#111" href="/explore/${l.s.toLowerCase()}/">See All</a></div><div class="rgrid">${near.map(rcard).join('')}</div></div><div class="mapc" id="nmap"></div></div>
 <dialog class="pm-lb" id="pm-lb"><div class="pm-lbh"><b id="pm-lbt"></b><button class="btn-ot" id="pm-lbx">Close ×</button></div><img id="pm-lbi" alt=""></dialog>
 </div>`;
   }
@@ -303,7 +303,7 @@ ${soc.length ? `<div class="ct-soc">${soc.map(([k, u]) => `<a href="${esc(u)}" t
     const tag = x => `<span class="pm-tag">${esc(x)}</span>`;
     return `<div class="wrap ps">
 ${l.demo ? demoBanner(l) : ''}
-<nav class="ps-crumb"><a href="#home">Home</a> / <a href="#explore-${l.s.toLowerCase()}">${esc(s.n)}</a> / ${esc(l.c)} / ${esc(l.n)}</nav>
+<nav class="ps-crumb"><a href="/">Home</a> / <a href="/explore/${l.s.toLowerCase()}/">${esc(s.n)}</a> / ${esc(l.c)} / ${esc(l.n)}</nav>
 <div class="ps-grid"><div class="ps-main">
 <article class="ps-card ps-head" id="dtop"><div class="ps-badge">✦ SELECT LISTING</div>
 <div class="ps-id"><div class="ps-logo${l.logo && l.lgd ? ' dark' : ''}" aria-hidden="true">${l.logo && safeUrl(l.logo) ? `<img src="${esc(l.logo)}" alt="" onerror="this.remove()">` : ''}<span>${esc(initials)}</span></div><div><h1>${esc(l.n)} ${tierChk(l)}</h1><div class="ps-loc">${esc(l.c)}, ${esc(s.n)}</div>
@@ -324,10 +324,10 @@ ${(l.hw || l.hrs) ? `<hr class="ps-rule"><div class="ps-fact" style="margin-bott
 ${pay.length ? `<hr class="ps-rule"><h3 class="ps-h3">Payment methods accepted</h3><div class="ps-pay">${pay.map(p => `<span>${svg(/cash/i.test(p) ? 'cash' : 'card')}${esc(p)}</span>`).join('')}</div>` : ''}
 <button type="button" class="btn-gd ps-btn" data-modal="contact" data-for="${l.id}">Business inquiry</button>
 ${l.ph ? `<a class="btn-ot ps-btn" href="${telH(l)}">Call ${esc(fph(l.ph))}</a>` : ''}</section>
-<section class="ps-card ps-up"><div class="ps-eye">For business owners</div><h2>Make your brand the destination.</h2><p>Upgrade from Select to Premium for a dedicated, expanded business profile.</p><ul><li>Full-width hero photography</li><li>Expanded brand story and photo gallery</li><li>Multimedia and company updates</li><li>Highest directory placement</li><li>No competitor advertising</li></ul><a class="btn-gd ps-btn" href="#for-dispensaries">Explore Premium</a></section>
+<section class="ps-card ps-up"><div class="ps-eye">For business owners</div><h2>Make your brand the destination.</h2><p>Upgrade from Select to Premium for a dedicated, expanded business profile.</p><ul><li>Full-width hero photography</li><li>Expanded brand story and photo gallery</li><li>Multimedia and company updates</li><li>Highest directory placement</li><li>No competitor advertising</li></ul><a class="btn-gd ps-btn" href="/for-dispensaries/">Explore Premium</a></section>
 <section class="ps-card ps-ad" aria-label="Reserved sponsored directory placement"><b>Sponsored placement</b><p>Reserved for eligible featured listings.</p></section>
 </aside></div>
-<div class="nearby"><div><div class="shead" style="margin-bottom:6px"><div><h2 style="font:600 22px/1.3 var(--sora);color:var(--ink);margin:0">Other nearby dispensaries</h2></div><a class="btn-ot" style="padding:8px 14px;font-size:13px;border-color:#999;color:#111" href="#explore-${l.s.toLowerCase()}">See All</a></div><div class="rgrid">${near.map(rcard).join('')}</div></div><div class="mapc" id="nmap"></div></div>
+<div class="nearby"><div><div class="shead" style="margin-bottom:6px"><div><h2 style="font:600 22px/1.3 var(--sora);color:var(--ink);margin:0">Other nearby dispensaries</h2></div><a class="btn-ot" style="padding:8px 14px;font-size:13px;border-color:#999;color:#111" href="/explore/${l.s.toLowerCase()}/">See All</a></div><div class="rgrid">${near.map(rcard).join('')}</div></div><div class="mapc" id="nmap"></div></div>
 <dialog class="pm-lb" id="pm-lb"><button class="pm-lbx" id="pm-lbx" aria-label="Close">×</button><img id="pm-lbi" alt=""><p id="pm-lbt"></p></dialog>
 </div>`;
   }
@@ -356,7 +356,7 @@ ${l.ph ? `<a class="btn-ot ps-btn" href="${telH(l)}">Call ${esc(fph(l.ph))}</a>`
     const near = window.__dr.nearList(l);
     return `<div class="wrap ps pf">
 ${l.demo ? demoBanner(l) : ''}
-<nav class="ps-crumb"><a href="#home">Home</a> / <a href="#explore-${l.s.toLowerCase()}">${esc(s.n)}</a> / ${esc(l.c)} / ${esc(l.n)}</nav>
+<nav class="ps-crumb"><a href="/">Home</a> / <a href="/explore/${l.s.toLowerCase()}/">${esc(s.n)}</a> / ${esc(l.c)} / ${esc(l.n)}</nav>
 <div class="ps-grid">
 <article class="ps-card ps-head pf-card" id="dtop" aria-label="Basic directory listing"><div class="pf-type">Basic directory listing</div>
 <div class="ps-id"><div class="ps-logo pf-pin" aria-hidden="true">${svg('pin')}</div><div><h1>${esc(l.n)}</h1><div class="ps-loc">${esc(l.c)}, ${esc(s.n)}</div></div></div>
@@ -366,11 +366,11 @@ ${l.r ? `<div class="ps-rate" style="margin-top:18px"><span class="ps-stars" ari
 <div class="ps-fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v12H3zM2 9l3-6h14l3 6M9 21v-7h6v7"/></svg><div><small>Business type</small><p>${type}</p></div></div>
 <p class="ps-fine" style="margin-top:20px!important">Basic directory information. Details may change; owners can claim this listing to verify and update it.</p></article>
 <aside class="ps-card ps-up pf-owner"><div class="ps-eye">For business owners</div><h2>Make your listing stand out.</h2><p>Give visitors a more complete picture of your business with an enhanced profile.</p><ul><li>Business logo and photo gallery</li><li>Expanded business information</li><li>Enhanced visibility and branding</li></ul>
-<a class="btn-gd ps-btn" href="#for-dispensaries">Explore paid listings</a>
+<a class="btn-gd ps-btn" href="/for-dispensaries/">Explore paid listings</a>
 <div class="dact pf-claim"></div>
 <button type="button" class="pf-link" data-correction="${l.id}">Request a listing correction</button></aside>
 </div>
-<div class="nearby"><div><div class="shead" style="margin-bottom:6px"><div><h2 style="font:600 22px/1.3 var(--sora);color:var(--ink);margin:0">Other nearby dispensaries</h2></div><a class="btn-ot" style="padding:8px 14px;font-size:13px;border-color:#999;color:#111" href="#explore-${l.s.toLowerCase()}">See All</a></div><div class="rgrid">${near.map(rcard).join('')}</div></div><div class="mapc" id="nmap"></div></div>
+<div class="nearby"><div><div class="shead" style="margin-bottom:6px"><div><h2 style="font:600 22px/1.3 var(--sora);color:var(--ink);margin:0">Other nearby dispensaries</h2></div><a class="btn-ot" style="padding:8px 14px;font-size:13px;border-color:#999;color:#111" href="/explore/${l.s.toLowerCase()}/">See All</a></div><div class="rgrid">${near.map(rcard).join('')}</div></div><div class="mapc" id="nmap"></div></div>
 </div>`;
   }
 
