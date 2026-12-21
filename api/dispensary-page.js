@@ -1,7 +1,9 @@
 // Server-side rendered dispensary detail page.
-// Vercel rewrites /dispensary/<slug>/ → /api/dispensary-page?slug=<slug>.
-// Returns a self-contained HTML page with meta tags + JSON-LD so
-// crawlers see full content, plus a link to the interactive SPA.
+// Vercel rewrites /dispensary/<slug>/ -> /api/dispensary-page?slug=<slug>.
+// Returns a self-contained HTML page with meta tags + JSON-LD so crawlers see
+// full content. The layout mirrors the Premium / Select / Free templates used
+// by the SPA, so direct URL hits (refresh, share links, Google) render the
+// same rich experience.
 const { db } = require('./_db.js');
 
 const SITE = 'https://dispensary.reviews';
@@ -21,185 +23,417 @@ const STATE_NAMES = {
   WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming',
 };
 
+const DN_FULL = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
+
 function esc(s) {
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+function safeUrl(u) {
+  if (!u) return '';
+  try { const x = new URL(u); return x.protocol === 'https:' ? u : ''; } catch { return ''; }
+}
+
+function fmtPhone(v) {
+  const d = String(v || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+  return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : String(v || '');
+}
+
+function telHref(v) {
+  const d = String(v || '').replace(/[^+\d]/g, '');
+  return 'tel:' + d;
+}
+
+function hostOf(u) {
+  try { return new URL(u.startsWith('http') ? u : 'https://' + u).host.replace(/^www\./, ''); }
+  catch { return u; }
+}
+
+function initialsOf(name) {
+  return (name || '').replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/)
+    .filter(w => w && !/^(the|of|and|dispensary|cannabis|co)$/i.test(w))
+    .slice(0, 2).map(w => w[0].toUpperCase()).join('') || (name || '?')[0];
+}
+
+function fmtTime(t) {
+  const m = String(t).match(/^(\d{1,2}):?(\d{0,2})/);
+  if (!m) return t;
+  let h = +m[1]; const mm = m[2] ? +m[2] : 0;
+  if (h === 24) h = 0;
+  const ap = h >= 12 ? 'PM' : 'AM', hh = h % 12 || 12;
+  return hh + (mm ? ':' + String(mm).padStart(2, '0') : '') + ' ' + ap;
+}
+
+// Build grouped hours rows from a weekly map (hw) like {mon:'09:00-20:00', ...}.
+// Falls back to the single-string hours field when hw is absent.
+function hoursRows(hw) {
+  if (!hw) return null;
+  const order = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+  const rows = [];
+  for (const d of order) {
+    const v = hw[d];
+    const last = rows[rows.length - 1];
+    if (last && last.v === v) last.to = d;
+    else rows.push({ from: d, to: d, v });
+  }
+  return rows.map(r => {
+    const label = DN_FULL[r.from] + (r.to !== r.from ? ' \u2013 ' + DN_FULL[r.to] : '');
+    let val;
+    if (!r.v || r.v === 'closed') val = 'Closed';
+    else if (r.v === '00:00-24:00') val = 'Open 24 hours';
+    else {
+      const parts = String(r.v).split('-');
+      val = parts.length === 2 ? fmtTime(parts[0]) + ' \u2013 ' + fmtTime(parts[1]) : r.v;
+    }
+    return { label, val };
+  });
+}
+
 function notFound(res, slug) {
   res.statusCode = 404;
   res.setHeader('content-type', 'text/html; charset=utf-8');
-  res.end(`<!doctype html><html><head><meta charset="utf-8"><title>Dispensary not found | Dispensary.Reviews</title><meta name="robots" content="noindex"></head><body style="font:16px/1.6 system-ui;max-width:640px;margin:48px auto;padding:0 20px;color:#333"><h1>Dispensary not found</h1><p>We couldn't find a dispensary matching <code>${esc(slug)}</code>. It may have been removed or renamed.</p><p><a href="${SITE}/" style="color:#026873">← Back to directory</a></p></body></html>`);
+  res.end(`<!doctype html><html><head><meta charset="utf-8"><title>Dispensary not found | Dispensary.Reviews</title><meta name="robots" content="noindex"></head><body style="font:16px/1.6 system-ui;max-width:640px;margin:48px auto;padding:0 20px;color:#333"><h1>Dispensary not found</h1><p>We couldn't find a dispensary matching <code>${esc(slug)}</code>. It may have been removed or renamed.</p><p><a href="${SITE}/" style="color:#026873">\u2190 Back to directory</a></p></body></html>`);
 }
 
-function page(l, stateName, stateCode) {
-  const title = `${l.name} — ${l.city}, ${stateName} Dispensary | Dispensary.Reviews`;
-  const typesLabel = [l.isRecreational && 'recreational', l.isMedical && 'medical'].filter(Boolean).join(' / ') || 'cannabis';
-  const descBase = l.description || `${l.name} is a licensed ${typesLabel} cannabis dispensary in ${l.city}, ${stateName}. View address, phone, hours, and products.`;
-  const desc = descBase.length > 160 ? descBase.slice(0, 157) + '…' : descBase;
-  const canonical = `${SITE}/dispensary/${encodeURIComponent(l.slug)}/`;
-  // og:image is proxied/cached by social scrapers (Facebook, Twitter, Slack).
-  // Only accept Cloudinary or the site's own fallback — never ship a user-
-  // supplied URL that could point at an attacker-controlled host.
-  const safeImg = (() => {
-    if (!l.featuredImage) return null;
-    try {
-      const u = new URL(l.featuredImage);
-      if (u.protocol !== 'https:') return null;
-      if (u.host === 'res.cloudinary.com') return l.featuredImage;
-    } catch {}
-    return null;
-  })();
-  const ogImg = safeImg || `${SITE}/img/s7.jpg`;
+// ------- Shared head + chrome -------
+function headHtml(l, stateName, stateCode, descBase, canonical, ogImg) {
+  const title = `${l.name} \u2014 ${l.city}, ${stateName} Dispensary | Dispensary.Reviews`;
+  const desc = descBase.length > 160 ? descBase.slice(0, 157) + '\u2026' : descBase;
   const addr = [l.address1, l.address2].filter(Boolean).join(', ');
-  const fullAddr = `${addr}, ${l.city}, ${stateCode} ${l.zip || ''}`.trim();
-
   const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'CannabisStore',
-    '@id': canonical + '#place',
-    name: l.name,
-    url: l.website || canonical,
-    telephone: l.phone || undefined,
-    image: l.featuredImage || undefined,
-    description: descBase,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: addr,
-      addressLocality: l.city,
-      addressRegion: stateCode,
-      postalCode: l.zip || undefined,
-      addressCountry: 'US',
-    },
+    '@context': 'https://schema.org', '@type': 'CannabisStore', '@id': canonical + '#place',
+    name: l.name, url: l.website || canonical, telephone: l.phone || undefined,
+    image: l.featuredImage || undefined, description: descBase,
+    address: { '@type': 'PostalAddress', streetAddress: addr, addressLocality: l.city, addressRegion: stateCode, postalCode: l.zip || undefined, addressCountry: 'US' },
     geo: l.lat && l.lon ? { '@type': 'GeoCoordinates', latitude: l.lat, longitude: l.lon } : undefined,
-    aggregateRating: l.rating && l.reviewCount ? {
-      '@type': 'AggregateRating',
-      ratingValue: l.rating,
-      reviewCount: l.reviewCount,
-    } : undefined,
+    aggregateRating: l.rating && l.reviewCount ? { '@type': 'AggregateRating', ratingValue: l.rating, reviewCount: l.reviewCount } : undefined,
     areaServed: { '@type': 'State', name: stateName },
   };
-
   const breadcrumbLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
       { '@type': 'ListItem', position: 2, name: stateName, item: `${SITE}/state/${stateCode.toLowerCase()}/` },
       { '@type': 'ListItem', position: 3, name: l.name, item: canonical },
     ],
   };
-
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+  return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="${canonical}">
 <meta property="og:type" content="business.business">
-<meta property="og:title" content="${esc(l.name)} — ${esc(l.city)}, ${esc(stateName)}">
+<meta property="og:title" content="${esc(l.name)} \u2014 ${esc(l.city)}, ${esc(stateName)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${esc(ogImg)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
-<script type="application/ld+json">${JSON.stringify(breadcrumbLd)}</script>
-<style>
-:root{--ink:#333121;--teal:#026873;--gold:#FFBE0B;--gray7:#374151;--line:#e5e7eb;--bg:#f7f7f3}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
-.top{background:#fff;border-bottom:1px solid var(--line);padding:14px 24px}
-.top .wrap{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:20px}
-.logo{font:800 18px Inter;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
-.top nav{margin-left:auto;display:flex;gap:16px}
-.top nav a{color:var(--gray7);text-decoration:none;font:500 14px Inter}
-.wrap{max-width:1100px;margin:0 auto;padding:28px 24px 60px}
-.breadcrumb{font-size:13px;color:var(--gray7);margin:0 0 14px}
-.breadcrumb a{color:var(--teal);text-decoration:none}
-h1{font:700 32px/1.2 Inter;margin:0 0 6px}
-.where{color:var(--gray7);font-size:15px;margin:0 0 20px}
-.hero{display:grid;grid-template-columns:260px 1fr;gap:24px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:24px}
-.hero img{width:100%;height:220px;object-fit:cover;border-radius:10px;background:#eee}
-.pill{display:inline-block;padding:4px 10px;background:#eef3f3;color:var(--teal);border-radius:999px;font:600 12px Inter;margin:0 6px 6px 0}
-.rating{color:var(--gold);font-weight:700;margin:12px 0}
-dl{display:grid;grid-template-columns:140px 1fr;gap:10px 16px;margin:16px 0}
-dt{color:var(--gray7);font-size:13px;font-weight:600}
-dd{margin:0;font-size:15px}
-dd a{color:var(--teal);text-decoration:none}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:16px}
-.card h2{font:700 20px Inter;margin:0 0 10px}
-.cta{display:inline-block;background:var(--teal);color:#fff;padding:12px 24px;border-radius:8px;font:600 14px Inter;text-decoration:none;margin-right:10px}
-.cta.ghost{background:#fff;color:var(--teal);border:1px solid var(--teal)}
-footer{background:#fff;border-top:1px solid var(--line);padding:24px;margin-top:40px;text-align:center;color:var(--gray7);font-size:13px}
-footer a{color:var(--gray7);text-decoration:none;margin:0 10px}
-@media (max-width:640px){.hero{grid-template-columns:1fr}.hero img{height:180px}dl{grid-template-columns:1fr}}
-</style>
+<script type="application/ld+json">${JSON.stringify(breadcrumbLd)}</script>`;
+}
+
+const HEADER_HTML = `<header class="dr-top"><div class="dr-wrap"><a class="dr-brand" href="${SITE}/"><span class="dr-mark">DISPENSARY</span><span class="dr-dot">.reviews</span></a><nav class="dr-nav"><a href="${SITE}/#explore">Explore</a><a href="${SITE}/#how-it-works">How It Works</a><a href="${SITE}/#state-laws">Laws</a><a href="${SITE}/#for-dispensaries">For Dispensaries</a></nav></div></header>`;
+
+function footerHtml(stateName, stateCode) {
+  return `<footer class="dr-foot"><div class="dr-wrap"><strong>DISPENSARY.REVIEWS</strong><p><a href="${SITE}/">Directory home</a> \u00b7 <a href="${SITE}/state/${stateCode.toLowerCase()}/">${esc(stateName)} directory</a> \u00b7 Adult-use information \u00b7 21+</p><p>Keep cannabis away from children. Do not drive under the influence.</p><p>\u00a9 2026 Mystic Ventures, LLC \u00b7 <a href="${SITE}/legal/privacy/">Privacy</a> \u00b7 <a href="${SITE}/legal/terms/">Terms</a></p></div></footer>`;
+}
+
+// ------- Shared chrome CSS (applies across all three templates) -------
+const BASE_CSS = `
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#303022;font:16px/1.55 Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+.dr-wrap{max-width:1240px;margin:auto;padding:0 26px}
+.dr-top{background:#fff;box-shadow:0 3px 9px #00000018}.dr-top .dr-wrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.dr-brand{font:900 20px/1 Arial,Helvetica,sans-serif;letter-spacing:-.6px;color:#303022;background:#ffbd12;padding:9px 13px;border-radius:6px;white-space:nowrap}
+.dr-brand .dr-dot{color:#205d42;margin-left:2px}
+.dr-nav{display:flex;gap:22px;font-size:14px}.dr-nav a{color:#303022;font-weight:500}
+.dr-crumb{font-size:14px;color:#71716b;padding:24px 0}.dr-crumb a{color:#71716b}
+.dr-foot{background:#f8f8f5;border-top:1px solid #e4e4de;padding:28px 0;color:#64645e;font-size:12px;margin-top:40px}.dr-foot strong{color:#303022;font-size:14px}.dr-foot p{margin:7px 0}.dr-foot a{color:#64645e}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:1050px){.dr-nav{display:none}}
+@media(max-width:760px){.dr-wrap{padding:0 15px}.dr-top .dr-wrap{min-height:62px}.dr-brand{font-size:16px;padding:7px 10px}.dr-crumb{font-size:12px;padding:16px 0}}
+`;
+
+// ----------------------------------------------------------------------
+// FREE listing template
+// ----------------------------------------------------------------------
+function renderFree(l, stateName, stateCode, fullAddr) {
+  const rec = l.isRecreational, med = l.isMedical;
+  const type = rec && med ? 'Adult-use & medical dispensary' : rec ? 'Adult-use recreational dispensary' : med ? 'Medical dispensary' : 'Cannabis dispensary';
+  const stars = l.rating ? '\u2605'.repeat(Math.round(l.rating)) + '\u2606'.repeat(5 - Math.round(l.rating)) : '';
+  const css = BASE_CSS + `
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start;margin-bottom:58px}
+.card{border:1px solid #ecece7;border-radius:20px;box-shadow:0 5px 20px #00000008;background:#fff;padding:28px}
+.listing{padding:30px 32px}.type{font-size:13px;color:#64645e;margin-bottom:12px}
+.identity{display:flex;align-items:center;gap:17px}
+.pinbox{width:65px;height:65px;border-radius:14px;background:#f4f4f0;display:grid;place-items:center;flex-shrink:0;color:#77776c}.pinbox svg{width:31px;height:31px}
+.name h1{font-size:clamp(27px,3.4vw,39px);line-height:1.1;letter-spacing:-1px;margin:0 0 5px}
+.location{color:#64645e;font-size:15px}
+.rating{display:flex;gap:8px;align-items:center;margin-top:19px;font-size:15px;flex-wrap:wrap}
+.stars{color:#b98000;letter-spacing:2px;font-size:18px}.reviews{color:#64645e;font-size:14px}
+.rule{border:0;border-top:1px solid #e5e5df;margin:23px 0}
+.fact{display:flex;align-items:flex-start;gap:12px;margin:15px 0}.fact svg{width:19px;height:19px;flex-shrink:0;color:#74746b;margin-top:3px}.fact small{color:#64645e;display:block;font-size:12px}.fact p{margin:0}
+.note{color:#64645e;font-size:12px;margin:22px 0 0}
+.owner{background:#fff}.owner h2{font-size:24px;line-height:1.18;margin:10px 0;letter-spacing:-.5px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:#77621e}
+.owner p{font-size:14px;color:#64645e;margin:0 0 17px}
+.owner ul{list-style:none;padding:0;margin:0 0 20px;font-size:14px}.owner li{margin:10px 0;display:flex;gap:8px;align-items:center}.owner li:before{content:'\u2713';font-weight:bold;color:#8b6900}
+.btn{display:flex;justify-content:center;align-items:center;padding:13px 16px;font-weight:700;font-size:15px;border:1px solid #b9b9b0;border-radius:11px;color:#303022;background:#fff;text-align:center;gap:8px;width:100%;text-decoration:none}
+.btn.primary{background:#ffbd12;border-color:#ffbd12}.owner .secondary{margin-top:9px;border-color:transparent;font-size:13px;font-weight:500;text-decoration:underline}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:16px;margin-bottom:30px}.card,.listing{padding:21px;border-radius:17px}.pinbox{width:49px;height:49px}.pinbox svg{width:25px;height:25px}.identity{gap:12px}.owner h2{font-size:22px}}
+`;
+  return `<style>${css}</style>
+${HEADER_HTML}
+<main class="dr-wrap">
+<div class="dr-crumb"><a href="${SITE}/">Home</a> / <a href="${SITE}/state/${stateCode.toLowerCase()}/">${esc(stateName)}</a> / ${esc(l.city)} / ${esc(l.name)}</div>
+<div class="grid"><article class="card listing" aria-label="Basic directory listing">
+<div class="type">Basic directory listing</div>
+<div class="identity"><div class="pinbox" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg></div><div class="name"><h1>${esc(l.name)}</h1><div class="location">${esc(l.city)}, ${esc(stateName)}</div></div></div>
+${l.rating ? `<div class="rating"><span class="stars" aria-label="${l.rating} stars">${stars}</span><b>${Number(l.rating).toFixed(1)}</b><span class="reviews">(${l.reviewCount || 0} review${l.reviewCount === 1 ? '' : 's'})</span></div>` : ''}
+<hr class="rule">
+<div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><div><small>Address</small><p>${esc(l.address1 || '')}${l.address1 ? '<br>' : ''}${esc(l.city)}, ${esc(stateCode)} ${esc(l.zip || '')}</p></div></div>
+<div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 9h18v12H3zM2 9l3-6h14l3 6M9 21v-7h6v7"/></svg><div><small>Business type</small><p>${esc(type)}</p></div></div>
+<p class="note">Basic directory information. Details may change; owners can claim this listing to verify and update it.</p>
+</article>
+<aside class="card owner"><div class="eyebrow">For business owners</div><h2>Make your listing stand out.</h2><p>Give visitors a more complete picture of your business with an enhanced profile.</p><ul><li>Business logo and photo gallery</li><li>Expanded business information</li><li>Enhanced visibility and branding</li></ul><a class="btn primary" href="${SITE}/for-dispensaries/">Explore paid listings</a><a class="btn secondary" href="${SITE}/for-dispensaries/">Request a listing correction</a></aside>
+</div></main>
+${footerHtml(stateName, stateCode)}`;
+}
+
+// ----------------------------------------------------------------------
+// SELECT listing template
+// ----------------------------------------------------------------------
+function renderSelect(l, stateName, stateCode, fullAddr) {
+  const rec = l.isRecreational, med = l.isMedical;
+  const typeLine = rec && med ? 'Adult-use &amp; medical dispensary \u00b7 21+' : rec ? 'Adult-use recreational dispensary \u00b7 21+' : 'Medical dispensary \u00b7 medical card required';
+  const stars = l.rating ? '\u2605'.repeat(Math.round(l.rating)) + '\u2606'.repeat(5 - Math.round(l.rating)) : '';
+  const initials = initialsOf(l.name);
+  const logo = safeUrl(l.logo);
+  const heroImg = safeUrl(l.featuredImage);
+  const photos = (Array.isArray(l.pics) ? l.pics : []).filter(p => p && safeUrl(p.u)).slice(0, 3);
+  const pay = Array.isArray(l.paymentMethods) ? l.paymentMethods : [];
+  const prod = Array.isArray(l.productCategories) ? l.productCategories : [];
+  const am = Array.isArray(l.amenities) ? l.amenities : [];
+  const rows = hoursRows(l.hw);
+  const web = l.website ? (l.website.startsWith('http') ? l.website : 'https://' + l.website) : '';
+  const dir = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(`${l.name}, ${fullAddr}`);
+  const mapQ = encodeURIComponent(fullAddr);
+
+  const css = BASE_CSS + `
+body{background:#fafaf8}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 328px;gap:24px;align-items:start;margin-bottom:58px}
+.main,.sidebar{display:grid;gap:18px;min-width:0}
+.card{border:1px solid #ecece7;border-radius:20px;box-shadow:0 5px 20px #00000008;background:#fff;padding:28px}
+.listing{padding:30px 32px}
+.select-badge{display:inline-flex;align-items:center;gap:6px;background:#fff4cf;border:1px solid #f0db98;color:#73530b;border-radius:999px;font-size:12px;font-weight:700;padding:5px 11px;letter-spacing:.3px;margin-bottom:16px}
+.identity{display:flex;align-items:center;gap:17px}
+.storelogo{width:84px;height:84px;border:1px solid #e5e5df;border-radius:15px;display:grid;place-items:center;overflow:hidden;flex-shrink:0;background:#f4f4ed;color:#45523b;font-size:25px;font-weight:bold}
+.storelogo img{width:100%;height:100%;object-fit:contain;background:#fff;grid-area:1/1}.storelogo .initials{grid-area:1/1}
+.name h1{font-size:clamp(29px,3.5vw,40px);line-height:1.1;letter-spacing:-1px;margin:0 0 5px}
+.location{color:#64645e;font-size:15px}
+.rating{display:flex;gap:8px;align-items:center;margin-top:15px;font-size:15px;flex-wrap:wrap}
+.stars{color:#b98000;letter-spacing:2px;font-size:18px}.reviews{color:#64645e;font-size:14px}
+.typepill{display:inline-block;background:#f4f4f0;color:#5c5c51;border-radius:6px;padding:5px 10px;font-size:12px;margin-top:14px}
+.address{margin:16px 0 0;color:#64645e;font-size:14px}
+.card h2{font-size:22px;letter-spacing:-.5px;line-height:1.25;margin:0 0 12px}
+.card p{font-size:15px;color:#626259;margin:0}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.photo{position:relative;display:block;width:100%;aspect-ratio:1.3;border:0;border-radius:12px;overflow:hidden;background:#f0f0e9}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .photolabel{position:absolute;left:0;bottom:0;right:0;padding:22px 8px 8px;background:linear-gradient(transparent,#0009);color:#fff;font-weight:600;font-size:12px}
+.fine{font-size:12px;color:#64645e}
+.map-frame{width:100%;height:260px;border:1px solid #e5e5df;border-radius:12px;display:block;background:#f2f2ed;margin:15px 0 10px}
+.rule{border:0;border-top:1px solid #e5e5df;margin:23px 0}
+.contact .fact{display:flex;align-items:flex-start;gap:12px;margin:17px 0}.contact .fact svg{width:19px;height:19px;flex-shrink:0;color:#74746b;margin-top:3px}.contact .fact small{color:#64645e;display:block;font-size:12px}.contact .fact p{color:#303022;font-size:14px;margin:0}
+.hours{display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-size:13px;margin:11px 0 12px}.hours b{font-weight:600}
+.payment-title{font-size:14px;font-weight:700;margin:0 0 7px}
+.payments{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0 12px}
+.pay-method{display:inline-flex;align-items:center;gap:8px;border:1px solid #e5e5df;border-radius:9px;padding:9px 12px;background:#f8f8f5;font-size:13px;font-weight:600}
+.pay-method svg{width:21px;height:21px;color:#6e6e5e;flex-shrink:0}
+.btn{display:flex;justify-content:center;align-items:center;padding:13px 16px;font-weight:700;font-size:15px;border:1px solid #b9b9b0;border-radius:11px;color:#303022;background:#fff;text-align:center;gap:8px;width:100%;text-decoration:none;margin-top:13px}
+.btn.primary{background:#ffbd12;border-color:#ffbd12}
+.premium-card{background:#fff;border:1px solid #e4dfd1;box-shadow:none}
+.premium-card .eyebrow{font-size:11px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:#77621e;margin-bottom:9px}
+.premium-card h2{font-size:21px}.premium-card p{font-size:14px}
+.premium-card ul{list-style:none;padding:0;margin:14px 0 0;font-size:13px;color:#55554b}.premium-card li{margin:7px 0}.premium-card li:before{content:'\u2713';color:#896500;margin-right:8px}
+.adslot{border:1px dashed #d7d6cb;box-shadow:none;background:transparent;padding:20px;text-align:center}.adslot p{font-size:12px}.adslot strong{font-size:13px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}.tag{border:1px solid #e5e5df;border-radius:6px;padding:7px 11px;background:#f8faf7;font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:16px;margin-bottom:30px}.card,.listing{padding:21px;border-radius:17px}.gallery{grid-template-columns:1fr 1fr;gap:7px}.photo{aspect-ratio:1.05}.card h2{font-size:21px}.storelogo{width:66px;height:66px}.map-frame{height:225px}}
+`;
+
+  const payIcon = p => /cash/i.test(p)
+    ? '<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg>'
+    : '<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>';
+
+  return `<style>${css}</style>
+${HEADER_HTML}
+<main class="dr-wrap">
+<div class="dr-crumb"><a href="${SITE}/">Home</a> / <a href="${SITE}/state/${stateCode.toLowerCase()}/">${esc(stateName)}</a> / ${esc(l.city)} / ${esc(l.name)}</div>
+<div class="grid"><div class="main">
+<article class="card listing"><div class="select-badge">\u2726 SELECT LISTING</div>
+<div class="identity"><div class="storelogo">${logo ? `<img src="${esc(logo)}" alt="${esc(l.name)} logo">` : `<span class="initials" aria-hidden="true">${esc(initials)}</span>`}</div><div class="name"><h1>${esc(l.name)}</h1><div class="location">${esc(l.city)}, ${esc(stateName)}</div>${l.rating ? `<div class="rating"><span class="stars" aria-label="${l.rating} stars">${stars}</span><b>${Number(l.rating).toFixed(1)}</b><span class="reviews">(${l.reviewCount || 0} review${l.reviewCount === 1 ? '' : 's'})</span></div>` : ''}</div></div>
+<div class="typepill">${typeLine}</div><p class="address">${esc(fullAddr)}</p></article>
+${l.description ? `<section class="card"><h2>About ${esc(l.name)}</h2><p>${esc(l.description)}</p></section>` : ''}
+${(photos.length || heroImg) ? `<section class="card"><h2>Photos</h2><div class="gallery">${(photos.length ? photos : [{ u: heroImg, c: l.name + ' storefront' }]).map(p => `<div class="photo"><img src="${esc(p.u)}" alt="${esc(p.c || l.name)}" loading="lazy">${p.c ? `<span class="photolabel">${esc(p.c)}</span>` : ''}</div>`).join('')}</div><p class="fine" style="margin-top:11px">Photography courtesy of ${esc(l.name)}.</p></section>` : ''}
+${(prod.length || am.length) ? `<section class="card"><h2>Products &amp; amenities</h2>${prod.length ? `<p class="fine">Product categories on this dispensary's menu.</p><div class="tags">${prod.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>` : ''}${am.length ? `<p class="fine" style="margin-top:14px">Amenities &amp; services</p><div class="tags">${am.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>` : ''}</section>` : ''}
+<section class="card"><h2>Location &amp; map</h2><p class="address" style="margin-top:0">${esc(fullAddr)}</p><iframe class="map-frame" title="Map of ${esc(l.name)}" src="https://maps.google.com/maps?q=${mapQ}&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p class="fine">Map provided by Google Maps. <a href="${dir}" target="_blank" rel="noopener">Get directions \u2192</a></p></section>
+${l.rating ? `<section class="card"><h2>Ratings &amp; reviews</h2><div class="rating" style="margin-top:0"><span class="stars">${stars}</span><b>${Number(l.rating).toFixed(1)} out of 5</b><span class="reviews">${l.reviewCount || 0} review${l.reviewCount === 1 ? '' : 's'}</span></div><p class="fine" style="margin-top:10px">Rating from the directory snapshot. Paid placement does not influence customer ratings.</p></section>` : ''}
+</div>
+<aside class="sidebar"><section class="card contact"><h2>Business information</h2>
+<div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><div><small>Address</small><p>${esc(l.address1 || '')}${l.address1 ? '<br>' : ''}${esc(l.city)}, ${esc(stateCode)} ${esc(l.zip || '')}</p></div></div>
+${l.phone ? `<div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.6 2.8a2 2 0 0 1-.6 2.1L7.8 10a16 16 0 0 0 6.2 6.2l1.4-1.3a2 2 0 0 1 2.1-.6l2.8.6a2 2 0 0 1 1.7 2Z"/></svg><div><small>Telephone</small><p><a href="${telHref(l.phone)}">${esc(fmtPhone(l.phone))}</a></p></div></div>` : ''}
+${web ? `<div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><div><small>Website</small><p><a href="${esc(web)}" target="_blank" rel="noopener nofollow">${esc(hostOf(web))}</a></p></div></div>` : ''}
+${(rows || l.hours) ? `<hr class="rule"><div class="fact" style="margin-bottom:9px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><div><small>Business hours</small></div></div>${rows ? `<div class="hours">${rows.map(r => `<span>${esc(r.label)}</span><b>${esc(r.val)}</b>`).join('')}</div>` : `<p class="fine">${esc(l.hours)}</p>`}<p class="fine">Published hours may vary on holidays.</p>` : ''}
+${pay.length ? `<hr class="rule"><h3 class="payment-title">Payment methods accepted</h3><div class="payments">${pay.map(p => `<span class="pay-method">${payIcon(p)}${esc(p)}</span>`).join('')}</div>` : ''}
+<a class="btn primary" href="${SITE}/#d-${esc(l._id)}">Business inquiry</a>
+${l.phone ? `<a class="btn" href="${telHref(l.phone)}">Call ${esc(fmtPhone(l.phone))}</a>` : ''}
+</section>
+<section class="card premium-card"><div class="eyebrow">For business owners</div><h2>Make your brand the destination.</h2><p>Upgrade from Select to Premium for a dedicated, expanded business profile.</p><ul><li>Full-width hero photography</li><li>Expanded brand story and photo gallery</li><li>Multimedia and company updates</li><li>Highest directory placement</li><li>No competitor advertising</li></ul><a class="btn primary" href="${SITE}/for-dispensaries/">Explore Premium</a></section>
+<section class="card adslot" aria-label="Reserved sponsored directory placement"><strong>Sponsored placement</strong><p>Reserved for eligible featured listings.</p></section>
+</aside></div>
+</main>
+${footerHtml(stateName, stateCode)}`;
+}
+
+// ----------------------------------------------------------------------
+// PREMIUM listing template (also used for verified-pro)
+// ----------------------------------------------------------------------
+function renderPremium(l, stateName, stateCode, fullAddr) {
+  const rec = l.isRecreational, med = l.isMedical;
+  const stars = l.rating ? '\u2605'.repeat(Math.round(l.rating)) + '\u2606'.repeat(5 - Math.round(l.rating)) : '';
+  const heroImg = safeUrl(l.featuredImage);
+  const logo = safeUrl(l.logo);
+  const photos = (Array.isArray(l.pics) ? l.pics : []).filter(p => p && safeUrl(p.u)).slice(0, 6);
+  const pay = Array.isArray(l.paymentMethods) ? l.paymentMethods : [];
+  const prod = Array.isArray(l.productCategories) ? l.productCategories : [];
+  const am = Array.isArray(l.amenities) ? l.amenities : [];
+  const rows = hoursRows(l.hw);
+  const web = l.website ? (l.website.startsWith('http') ? l.website : 'https://' + l.website) : '';
+  const dir = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(`${l.name}, ${fullAddr}`);
+  const mapQ = encodeURIComponent(fullAddr);
+  const chips = [rec && 'Adult-use recreational', med && 'Medical', 'Locally operated', rec ? '21+' : null].filter(Boolean);
+
+  const css = BASE_CSS + `
+body{background:#fff}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:0;min-height:340px;overflow:hidden;background:#fff;border:1px solid #e9e9e4;border-radius:24px;box-shadow:0 8px 28px #0000000c;margin-bottom:16px}
+.hero-media{position:relative;min-height:340px;background:#f4f4f0;overflow:hidden}.hero-media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.hero-content{padding:36px;align-self:center}
+.premium{display:inline-block;background:#ffbd12;color:#302b16;font-weight:700;letter-spacing:.7px;font-size:12px;padding:7px 12px;border-radius:6px;margin-bottom:18px}
+.identity{display:flex;align-items:center;gap:14px}
+.logo{width:64px;height:64px;background:#fff;border:1px solid #eee;border-radius:13px;object-fit:contain}
+.hero h1{font-size:clamp(36px,4.2vw,54px);letter-spacing:-1.5px;font-weight:700;color:#303022;line-height:1.08;margin:0}
+.hero p{color:#56564f;font-size:15px;margin:12px 0 6px}
+.ratingline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+.stars{color:#ffb800;letter-spacing:2px;font-size:17px}
+.ratingline a{color:#62625c;text-decoration:underline}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.meta span{background:#fff;color:#303022;border:1px solid #d5d5ce;border-radius:9px;padding:7px 10px;font-size:11px;font-weight:700}
+.actionbar{background:#fff;display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px 22px;border:1px solid #e6e6e1;border-radius:16px;box-shadow:0 5px 18px #00000008;margin-bottom:14px;flex-wrap:wrap}
+.actionbar>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:1px solid #b9b9b0;border-radius:11px;background:#fff;padding:12px 16px;color:#303022;font-size:15px;font-weight:600;text-decoration:none}
+.btn.primary{background:#ffbd12;color:#fff;border-color:#ffbd12}
+.subnav{background:#fff;display:flex;gap:26px;overflow:auto;white-space:nowrap;padding:16px 0 12px;border-bottom:1px solid #deded7;font-weight:700;font-size:15px;scrollbar-width:none}.subnav a{color:#303022}.subnav a:hover{color:#9a6e00}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;margin:22px 0 34px;align-items:start}
+.main,.side{display:grid;gap:19px}
+.card{background:#fff;border:1px solid #ecece7;border-radius:20px;padding:26px;box-shadow:0 5px 20px #00000008;min-width:0}
+.kicker{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:#77621e;font-weight:800;margin-bottom:8px}
+h2{font-size:29px;line-height:1.18;letter-spacing:-.55px;margin:0 0 14px;font-weight:700;color:#303022}
+h3{font-size:17px;line-height:1.3;margin:0 0 7px}p{margin:0 0 12px}
+.muted,small{color:#64645e}.fine{font-size:12px;color:#64645e}
+.featuregrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:19px}
+.feature{padding:15px;background:#fafaf8;border:1px solid #e7e7e0;border-radius:12px}
+.feature strong{display:block;margin:4px 0}.feature p{font-size:13px;color:#64645e;margin:0}
+.icon{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#fff3cf;color:#303022;font-weight:800;font-size:17px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.photo{position:relative;aspect-ratio:1.35;border-radius:15px;overflow:hidden;background:#f2f2ed}
+.photo img{width:100%;height:100%;object-fit:cover}.photo span{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#000a);padding:23px 9px 7px;color:#fff;font-size:11px;font-weight:700}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tag{border:1px solid #d5d5ce;border-radius:9px;padding:7px 10px;background:#fff;font-size:12px;color:#303022}
+.rowfact{border-bottom:1px solid #e5e5df;padding:12px 0}.rowfact:last-child{border:0}
+.rowfact span{display:block;font-size:11px;color:#64645e;font-weight:700;letter-spacing:.3px;text-transform:uppercase}
+.hours{display:grid;grid-template-columns:1fr auto;gap:7px;font-size:12px;margin-top:9px}
+.map{width:100%;height:265px;border:0;border-radius:9px;background:#f2f2ed}
+.review{display:flex;gap:17px;align-items:center;padding:18px;background:#fafaf8;border:1px solid #e7e7e0;border-radius:12px;margin:12px 0}
+.ratingnumber{font-size:43px;font-weight:800;color:#303022;line-height:1}
+.notice{border-left:3px solid #ffbd12;padding:12px 15px;background:#fafaf8;color:#303022;font-size:12px;border-radius:0 7px 7px 0}
+.side .card h2{font-size:24px}
+@media(max-width:1050px){.layout{grid-template-columns:minmax(0,1fr) 295px}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0}.hero-media{min-height:220px}.layout{grid-template-columns:1fr}.hero-content{padding:28px}}
+@media(max-width:760px){.hero{border-radius:18px}.hero-content{padding:21px 19px}.hero h1{font-size:35px;letter-spacing:-.8px}.actionbar{padding:15px}.card{padding:19px;border-radius:17px}h2{font-size:25px}.gallery{grid-template-columns:1fr 1fr;gap:10px}.featuregrid{gap:10px}}
+`;
+
+  const nav = [
+    ['overview', 'Overview'],
+    photos.length && ['gallery', 'Photos'],
+    (prod.length || am.length) && ['assortment', 'Assortment'],
+    l.rating && ['reviews', 'Reviews'],
+    ['visit', 'Location'],
+  ].filter(Boolean);
+
+  return `<style>${css}</style>
+${HEADER_HTML}
+<main class="dr-wrap">
+<div class="dr-crumb"><a href="${SITE}/">Home</a> / <a href="${SITE}/state/${stateCode.toLowerCase()}/">${esc(stateName)}</a> / ${esc(l.city)} / ${esc(l.name)}</div>
+<section class="hero"><div class="hero-media">${heroImg ? `<img src="${esc(heroImg)}" alt="${esc(l.name)} storefront" loading="eager">` : ''}</div><div class="hero-content"><span class="premium">\u2605 Premium</span><div class="identity">${logo ? `<img class="logo" src="${esc(logo)}" alt="${esc(l.name)} logo">` : ''}<h1>${esc(l.name)}</h1></div><p>${esc(l.city)}, ${esc(stateName)}</p>${l.rating ? `<div class="ratingline"><span class="stars">${stars}</span><b>${Number(l.rating).toFixed(1)}</b><a href="#reviews">${l.reviewCount || 0} review${l.reviewCount === 1 ? '' : 's'}</a></div>` : ''}<div class="meta">${chips.map(c => `<span>${esc(c)}</span>`).join('')}</div></div></section>
+<div class="actionbar"><div><strong>${esc(fullAddr)}</strong></div><div><a class="btn primary" href="#visit">Location &amp; hours</a>${l.phone ? `<a class="btn" href="${telHref(l.phone)}">Call ${esc(fmtPhone(l.phone))}</a>` : ''}<a class="btn" href="${dir}" target="_blank" rel="noopener">Directions</a></div></div>
+<nav class="subnav">${nav.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}<a href="#faq">FAQs</a></nav>
+<div class="layout"><div class="main">
+<section class="card" id="overview"><div class="kicker">Premium profile \u00b7 ${esc(l.city)}</div><h2>Get to know ${esc(l.name)}</h2>${l.description ? `<p>${esc(l.description)}</p>` : `<p>${esc(l.name)} is a licensed cannabis dispensary serving ${esc(l.city)} and the surrounding area.</p>`}
+<div class="featuregrid"><div class="feature"><span class="icon">\u2302</span><strong>Local retail destination</strong><p>Serving ${esc(l.city)}, ${esc(stateName)}.</p></div><div class="feature"><span class="icon">\u25ce</span><strong>Education-oriented staff</strong><p>Knowledgeable team ready to help.</p></div><div class="feature"><span class="icon">\u25a4</span><strong>Curated menu</strong><p>Selected flower, pre-rolls, edibles and more.</p></div><div class="feature"><span class="icon">P</span><strong>On-site parking</strong><p>Ample space for visitors.</p></div></div></section>
+${photos.length ? `<section class="card" id="gallery"><div class="kicker">Photo gallery</div><h2>Explore ${esc(l.name)}</h2><div class="gallery">${photos.map(p => `<div class="photo"><img src="${esc(p.u)}" alt="${esc(p.c || l.name)}" loading="lazy">${p.c ? `<span>${esc(p.c)}</span>` : ''}</div>`).join('')}</div><p class="fine" style="margin-top:12px">Photographs of ${esc(l.name)}.</p></section>` : ''}
+${(prod.length || am.length) ? `<section class="card" id="assortment"><div class="kicker">Business information</div><h2>Products &amp; amenities</h2>${prod.length ? `<p>Product categories available at this dispensary.</p><div class="tags">${prod.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>` : ''}${am.length ? `<p style="margin-top:14px">Amenities &amp; services</p><div class="tags">${am.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>` : ''}<div class="notice">Live catalog data is not represented here. Confirm current availability and prices with the dispensary.</div></section>` : ''}
+${l.rating ? `<section class="card" id="reviews"><div class="kicker">Independent customer feedback</div><h2>Ratings &amp; reviews</h2><div class="review"><div class="ratingnumber">${Number(l.rating).toFixed(1)}</div><div><div class="stars">${stars}</div><h3>${l.reviewCount || 0} review${l.reviewCount === 1 ? '' : 's'}</h3><p class="muted">Rating displayed on Dispensary.Reviews.</p></div></div><p class="fine">Premium membership is a paid placement designation. It does not influence customer ratings or review moderation.</p></section>` : ''}
+<section class="card" id="visit"><div class="kicker">Geography &amp; visitor information</div><h2>${esc(l.city)} location</h2><p>${esc(fullAddr)}. <a href="${dir}" target="_blank" rel="noopener">Get directions \u2192</a></p><iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${mapQ}&amp;t=&amp;z=12&amp;output=embed" title="Map of ${esc(l.name)}"></iframe></section>
+<section class="card" id="faq"><div class="kicker">Know before you go</div><h2>Frequently asked questions</h2>
+<details open><summary><b>What type of dispensary is this?</b></summary><p>${esc(l.name)} is a ${rec && med ? 'adult-use and medical' : rec ? 'adult-use recreational' : med ? 'medical' : 'licensed cannabis'} dispensary in ${esc(l.city)}, ${esc(stateName)}.</p></details>
+<details><summary><b>What identification is required?</b></summary><p>${rec ? 'Visitors must be 21 or older and present a valid, unexpired government-issued photo ID.' : 'Purchases require a valid medical cannabis card plus a government-issued photo ID.'}</p></details>
+<details><summary><b>Can cannabis be transported across state lines?</b></summary><p>No. Transporting cannabis across state lines is illegal under federal law.</p></details>
+</section>
+<section class="card"><div class="kicker">Editorial transparency</div><h2>About this profile</h2><p class="fine">Information compiled from public business listings and the dispensary's own materials. Hours, products and policies can change; confirm with the dispensary before visiting.</p></section>
+</div>
+<aside class="side"><section class="card"><div class="kicker">Location details</div><h3 style="font:700 22px Arial,Helvetica,sans-serif;margin:0 0 6px">${esc(l.name)}</h3>
+<div class="rowfact"><span>Address</span>${esc(l.address1 || '')}${l.address1 ? '<br>' : ''}${esc(l.city)}, ${esc(stateCode)} ${esc(l.zip || '')}</div>
+${l.phone ? `<div class="rowfact"><span>Business phone</span><a href="${telHref(l.phone)}">${esc(fmtPhone(l.phone))}</a></div>` : ''}
+${web ? `<div class="rowfact"><span>Website</span><a href="${esc(web)}" target="_blank" rel="noopener nofollow">${esc(hostOf(web))}</a></div>` : ''}
+<div class="rowfact"><span>Type</span>${rec && med ? 'Adult-use &amp; medical' : rec ? 'Adult-use recreational' : med ? 'Medical' : 'Cannabis'}</div>
+${(rows || l.hours) ? `<div class="rowfact"><span>Published hours</span>${rows ? `<div class="hours">${rows.map(r => `<span>${esc(r.label)}</span><b>${esc(r.val)}</b>`).join('')}</div>` : `<p>${esc(l.hours)}</p>`}</div>` : ''}
+${pay.length ? `<div class="rowfact"><span>Payment</span>${pay.map(esc).join(', ')}</div>` : ''}
+<p class="fine">Holiday hours and business policies may differ.</p></section>
+<section class="card"><div class="kicker">Premium membership</div><h3>Dedicated business profile</h3><p class="fine">This expanded Premium page includes an expanded business story, gallery and dedicated location information, without competitor advertising.</p></section>
+</aside></div>
+</main>
+${footerHtml(stateName, stateCode)}`;
+}
+
+// ------- dispatch -------
+function page(l, stateName, stateCode) {
+  const addr = [l.address1, l.address2].filter(Boolean).join(', ');
+  const fullAddr = `${addr}, ${l.city}, ${stateCode} ${l.zip || ''}`.trim();
+  const canonical = `${SITE}/dispensary/${encodeURIComponent(l.slug)}/`;
+  const safeImg = (() => {
+    if (!l.featuredImage) return null;
+    try { const u = new URL(l.featuredImage); return u.protocol === 'https:' && u.host === 'res.cloudinary.com' ? l.featuredImage : null; }
+    catch { return null; }
+  })();
+  const ogImg = safeImg || `${SITE}/img/s7.jpg`;
+  const typesLabel = [l.isRecreational && 'recreational', l.isMedical && 'medical'].filter(Boolean).join(' / ') || 'cannabis';
+  const descBase = l.description || `${l.name} is a licensed ${typesLabel} cannabis dispensary in ${l.city}, ${stateName}. View address, phone, hours, and products.`;
+  const head = headHtml(l, stateName, stateCode, descBase, canonical, ogImg);
+
+  const tier = String(l.featureTier || '').toLowerCase();
+  let body;
+  if (tier === 'premium' || tier === 'verified-pro' || tier === 'verified_pro' || tier === 'pro') body = renderPremium(l, stateName, stateCode, fullAddr);
+  else if (tier === 'select') body = renderSelect(l, stateName, stateCode, fullAddr);
+  else body = renderFree(l, stateName, stateCode, fullAddr);
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+${head}
 </head>
 <body>
-<header class="top"><div class="wrap">
-<a href="${SITE}/" class="logo">Dispensary.Reviews</a>
-<nav>
-<a href="${SITE}/state/${stateCode.toLowerCase()}/">${esc(stateName)} dispensaries</a>
-<a href="${SITE}/#explore">Explore</a>
-<a href="${SITE}/#state-laws">Laws by state</a>
-</nav>
-</div></header>
-<main class="wrap">
-<p class="breadcrumb"><a href="${SITE}/">Home</a> › <a href="${SITE}/state/${stateCode.toLowerCase()}/">${esc(stateName)}</a> › ${esc(l.name)}</p>
-<h1>${esc(l.name)}</h1>
-<p class="where">${esc(l.city)}, ${esc(stateName)} · ${esc(typesLabel)} cannabis dispensary</p>
-<div class="hero">
-<img src="${esc(ogImg)}" alt="${esc(l.name)} storefront in ${esc(l.city)}, ${esc(stateName)}" loading="lazy">
-<div>
-${l.isRecreational ? '<span class="pill">Recreational</span>' : ''}
-${l.isMedical ? '<span class="pill">Medical</span>' : ''}
-${l.featureTier && l.featureTier !== 'info' ? `<span class="pill" style="background:#FFF5CC;color:#8a6500">${esc(l.featureTier)}</span>` : ''}
-${l.rating ? `<div class="rating">★ ${l.rating} <span style="color:var(--gray7);font-weight:400">(${(l.reviewCount || 0).toLocaleString()} reviews)</span></div>` : ''}
-<dl>
-<dt>Address</dt><dd>${esc(fullAddr)}</dd>
-${l.phone ? `<dt>Phone</dt><dd><a href="tel:${esc(String(l.phone).replace(/[^+\d]/g,''))}">${esc(l.phone)}</a></dd>` : ''}
-${(() => {
-  if (!l.website) return '';
-  const raw = l.website.startsWith('http') ? l.website : 'https://' + l.website;
-  try { const u = new URL(raw); if (u.protocol !== 'http:' && u.protocol !== 'https:') return ''; }
-  catch { return ''; }
-  return `<dt>Website</dt><dd><a href="${esc(raw)}" target="_blank" rel="noopener noreferrer nofollow">${esc(l.website)}</a></dd>`;
-})()}
-${l.hours ? `<dt>Hours</dt><dd>${esc(l.hours)}${l.hoursNote ? ' · ' + esc(l.hoursNote) : ''}</dd>` : ''}
-</dl>
-<p style="margin-top:20px"><a class="cta" href="${SITE}/#d-${esc(l._id)}">See on interactive map →</a> <a class="cta ghost" href="${SITE}/state/${stateCode.toLowerCase()}/">All ${esc(stateName)} dispensaries</a></p>
-</div>
-</div>
-${l.description ? `<div class="card"><h2>About ${esc(l.name)}</h2><p>${esc(l.description)}</p></div>` : ''}
-${(() => {
-  const rows = [['Products', l.productCategories], ['Amenities', l.amenities], ['Payment accepted', l.paymentMethods]]
-    .filter(([, v]) => Array.isArray(v) && v.length);
-  if (!rows.length) return '';
-  return `<div class="card"><h2>Products, amenities &amp; payment</h2>${rows.map(([k, v]) => `<p><b>${k}:</b> ${v.map(esc).join(', ')}</p>`).join('')}</div>`;
-})()}
-<div class="card">
-<h2>Visiting this dispensary</h2>
-<p>${esc(l.name)} is a licensed ${esc(typesLabel)} cannabis retailer in ${esc(l.city)}, ${esc(stateName)}. Call ahead to confirm hours, ID requirements and current menu availability before visiting. Cannabis remains federally illegal outside state-legal programs; purchases are limited to in-state sales.</p>
-</div>
-<div class="card">
-<h2>Nearby & related</h2>
-<p><a href="${SITE}/state/${stateCode.toLowerCase()}/">Browse all ${esc(stateName)} dispensaries →</a></p>
-<p><a href="${SITE}/#state-laws">${esc(stateName)} cannabis laws →</a></p>
-<p><a href="${SITE}/#explore">Explore the full interactive directory →</a></p>
-</div>
-</main>
-<footer>
-<p><a href="${SITE}/legal/privacy/">Privacy</a> · <a href="${SITE}/legal/terms/">Terms</a> · © 2026 Mystic Ventures, LLC</p>
-<p style="max-width:720px;margin:14px auto 0;font-size:12px">For adults 21+ and registered patients. Listings are compiled from public records and may change; confirm details with the dispensary before visiting.</p>
-</footer>
+${body}
 </body>
 </html>`;
 }
@@ -209,7 +443,6 @@ module.exports = async (req, res) => {
     const url = new URL(req.url, 'http://x');
     let slug = (url.searchParams.get('slug') || '').trim();
     if (!slug) {
-      // Also allow /dispensary/<slug>/ directly in case the rewrite missed
       const m = (req.url || '').match(/\/dispensary\/([^/?#]+)/);
       slug = m ? decodeURIComponent(m[1]) : '';
     }
@@ -219,31 +452,17 @@ module.exports = async (req, res) => {
 
     let listing;
     if (slug.startsWith('hemp-')) {
-      // Hemp/CBD shop: look up by externalId in hemp_cbd_listings and adapt
-      // the doc to the same shape page() expects.
       const externalId = slug.slice(5);
       const h = await d.collection('hemp_cbd_listings').findOne({ externalId });
       if (!h) return notFound(res, slug);
       listing = {
-        _id: h._id,
-        slug,
-        name: h.name,
-        city: h.city || '',
-        state: (h.state || '').toUpperCase(),
-        address1: h.address1 || '',
-        zip: h.zip || '',
-        phone: h.phone || '',
-        website: h.website || '',
-        description: h.description || '',
-        isMedical: false,
-        isRecreational: false,
-        retailType: 'hemp_cbd',
-        lat: h.lat,
-        lon: h.lon,
-        featuredImage: h.featuredImage || '',
-        rating: h.rating,
-        reviewCount: h.reviewCount,
-        mainTag: 'Hemp & CBD',
+        _id: h._id, slug, name: h.name, city: h.city || '',
+        state: (h.state || '').toUpperCase(), address1: h.address1 || '',
+        zip: h.zip || '', phone: h.phone || '', website: h.website || '',
+        description: h.description || '', isMedical: false, isRecreational: false,
+        retailType: 'hemp_cbd', lat: h.lat, lon: h.lon,
+        featuredImage: h.featuredImage || '', rating: h.rating,
+        reviewCount: h.reviewCount, mainTag: 'Hemp & CBD',
         featureTier: h.featureTier || 'info',
       };
     } else {
@@ -251,8 +470,6 @@ module.exports = async (req, res) => {
       if (!listing) return notFound(res, slug);
     }
 
-    // Apply approved edits overlay. listingId is the slug everywhere; the
-    // previous _id.toString() lookup never matched any writer.
     const edit = await d.collection('listing_edits').findOne({ listingId: slug, status: 'approved' });
     const merged = edit ? { ...listing, ...edit.changes } : listing;
     merged._id = listing._id.toString();
