@@ -42,7 +42,7 @@ tr:last-child td{border-bottom:0}
 .pager .pg:disabled{opacity:.4;cursor:not-allowed}
 .pager .pg-meta{color:var(--gray7);font-size:12px;margin-left:auto}
 .row-actions{display:flex;gap:6px;flex-wrap:wrap}
-input[type=text],input[type=email],input[type=search],input[type=url],select,textarea{padding:8px 11px;border:1px solid var(--line);border-radius:8px;font:500 13px Inter;background:#fff;width:100%;max-width:280px}
+input[type=text],input[type=email],input[type=search],input[type=url],select,textarea{padding:8px 11px;border:1px solid var(--line);border-radius:8px;font:500 13px Inter;background:#fff;width:100%}
 .toolbar{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap}
 .toolbar input{max-width:320px}
 .pager{display:flex;gap:6px;justify-content:center;margin-top:16px}
@@ -123,16 +123,16 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
 .lx-state{width:140px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff}
 .lx-tier{width:200px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff}
 .lx-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.lx-table{width:100%;border-collapse:collapse}
+.lx-table{width:100%;border-collapse:collapse;table-layout:fixed}
 .lx-table th{text-align:left;font:600 12px Inter;color:var(--gray7);padding:14px 16px;border-bottom:1px solid var(--line);text-transform:none;letter-spacing:0;background:#fafaf6}
-.lx-table td{padding:16px;border-bottom:1px solid #f1f1ec;vertical-align:middle;font-size:14px;color:var(--ink);white-space:nowrap}
+.lx-table td{padding:16px;border-bottom:1px solid #f1f1ec;vertical-align:middle;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lx-table td.wrap{white-space:normal}
 .lx-table tr:last-child td{border-bottom:0}
 .lx-table tr:hover td{background:#fcfcf8}
 .lx-chk{width:16px;height:16px;cursor:pointer;accent-color:var(--teal)}
-.lx-name{font-weight:600;color:var(--ink);line-height:1.3;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:320px}
-.lx-desc{color:#6b7280;font-size:12.5px;margin-top:2px;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lx-slug{font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;color:#9ca3af;display:block;margin-top:2px;overflow:hidden;text-overflow:ellipsis;max-width:320px}
+.lx-name{font-weight:600;color:var(--ink);line-height:1.3;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lx-desc{color:#6b7280;font-size:12.5px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lx-slug{font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;color:#9ca3af;display:block;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lx-loc{display:inline-flex;align-items:center;gap:6px;color:var(--ink);white-space:nowrap}
 .lx-loc svg{color:#9ca3af;flex-shrink:0}
 .lx-chip{display:inline-block;padding:3px 9px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--ink);background:#fff;margin:1px 2px 1px 0;white-space:nowrap}
@@ -142,7 +142,7 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
 .lx-pill-tier.select{background:#fef9c3;color:#854d0e;border-color:#fde047}
 .lx-pill-tier.free-claimed{background:#e0f2fe;color:#075985;border-color:#bae6fd}
 .lx-pill-tier.free{background:#f3f4f6;color:#4b5563;border-color:#e5e7eb}
-.lx-contact{color:var(--teal);font-size:13px;display:inline-block;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.lx-contact{color:var(--teal);font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lx-contact:hover{text-decoration:underline}
 .lx-actions{display:inline-flex;gap:4px;align-items:center}
 .lx-icn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#64748b;cursor:pointer;text-decoration:none}
@@ -689,10 +689,10 @@ async function loadListings(page){
         ${desc}
         <code class="lx-slug">${esc(l.slug)}</code>
       </td>
-      <td style="width:120px">${tierPill(l)}</td>
-      <td style="width:170px"><span class="lx-loc">${MAP_PIN_SVG}${loc}</span></td>
-      <td style="width:260px">${chips(l)}</td>
-      <td style="width:220px">${contact}</td>
+      <td style="width:110px">${tierPill(l)}</td>
+      <td style="width:160px"><span class="lx-loc">${MAP_PIN_SVG}${loc}</span></td>
+      <td style="width:220px">${chips(l)}</td>
+      <td style="width:260px">${contact}</td>
       <td style="width:108px" class="lx-actions">
         <a class="lx-icn" href="/dispensary/${esc(l.slug)}/" target="_blank" rel="noopener" title="Open on site">${OPEN_SVG}</a>
         <span class="lx-menu-wrap">
