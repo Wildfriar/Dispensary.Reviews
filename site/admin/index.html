@@ -153,6 +153,22 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
 .lx-foot .pg-group{display:inline-flex;gap:4px;align-items:center}
 .lx-foot input.pg-jump{width:48px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;text-align:center;font-size:13px;color:var(--ink)}
 .lx-foot select.rpp{padding:5px 8px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff}
+/* Row dropdown menu */
+.lx-menu-wrap{position:relative;display:inline-block}
+.lx-menu{position:absolute;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.08);min-width:160px;padding:6px;z-index:40;display:none}
+.lx-menu.on{display:block}
+.lx-menu button{display:flex;align-items:center;gap:8px;width:100%;background:transparent;border:0;padding:8px 10px;font-size:13px;color:var(--ink);cursor:pointer;text-align:left;border-radius:6px;font-weight:500}
+.lx-menu button:hover{background:#fafaf6}
+.lx-menu button.danger{color:#dc2626}
+.lx-menu button.danger:hover{background:#fef2f2}
+.lx-menu .sep{height:1px;background:var(--line);margin:4px 0}
+/* Modal */
+.lx-modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.5);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.lx-modal-bg.on{display:flex}
+.lx-modal{background:#fff;border-radius:14px;padding:22px 24px;max-width:460px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.lx-modal h4{font:700 16px Inter;margin:0 0 6px;color:var(--ink)}
+.lx-modal p{font-size:14px;color:#4b5563;margin:0 0 18px;line-height:1.5}
+.lx-modal .actions{display:flex;justify-content:flex-end;gap:10px}
 /* Listing edit view */
 .le-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--teal);text-decoration:none;font-weight:600;margin-bottom:10px}
 .le-back:hover{text-decoration:underline}
@@ -332,6 +348,7 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
             <button data-letab="media">Media</button>
             <button data-letab="products">Products &amp; Amenities</button>
             <button data-letab="ratings">Ratings</button>
+            <button data-letab="plan">Plan</button>
             <button data-letab="status">Status</button>
           </div>
           <form id="le-form" onsubmit="return false">
@@ -366,6 +383,17 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
         <h2>My Profile</h2>
         <div id="profile-body" style="max-width:720px">Loading…</div>
       </section>
+
+      <div class="lx-modal-bg" id="lx-confirm">
+        <div class="lx-modal">
+          <h4 id="lx-confirm-title">Delete listing?</h4>
+          <p id="lx-confirm-msg">This can't be undone.</p>
+          <div class="actions">
+            <button class="btn" id="lx-confirm-cancel">Cancel</button>
+            <button class="btn danger" id="lx-confirm-ok">Delete</button>
+          </div>
+        </div>
+      </div>
 
     </main>
   </div>
@@ -664,9 +692,17 @@ async function loadListings(page){
       <td style="width:170px"><span class="lx-loc">${MAP_PIN_SVG}${loc}</span></td>
       <td style="width:260px">${chips(l)}</td>
       <td style="width:220px">${contact}</td>
-      <td style="width:88px" class="lx-actions">
+      <td style="width:108px" class="lx-actions">
         <a class="lx-icn" href="/dispensary/${esc(l.slug)}/" target="_blank" rel="noopener" title="Open on site">${OPEN_SVG}</a>
-        <button class="lx-icn" data-menu="${esc(l._id||l.slug)}" data-sus="${l.suspended?1:0}" title="More actions">${DOTS_SVG}</button>
+        <span class="lx-menu-wrap">
+          <button class="lx-icn" data-menu-btn="${esc(l._id||l.slug)}" title="More actions">${DOTS_SVG}</button>
+          <div class="lx-menu" data-menu-for="${esc(l._id||l.slug)}">
+            <button data-act="edit" data-slug="${esc(l.slug)}">Edit</button>
+            <button data-act="suspend" data-id="${esc(l._id||l.slug)}" data-sus="${l.suspended?1:0}">${l.suspended?'Unsuspend':'Suspend'}</button>
+            <div class="sep"></div>
+            <button class="danger" data-act="delete" data-id="${esc(l._id||l.slug)}" data-name="${esc(l.name)}">Delete</button>
+          </div>
+        </span>
       </td>
     </tr>`;
   }).join('');
@@ -683,20 +719,29 @@ async function loadListings(page){
     ${renderLxFoot(_listingsPage, total, _listingsLimit)}
   `;
 
-  // Row "..." menu — simple prompt-based for now: suspend/unsuspend, change plan
-  $('listings-list').querySelectorAll('[data-menu]').forEach(b => {
-    b.onclick = async () => {
-      const id = b.dataset.menu, isSus = b.dataset.sus === '1';
-      const opts = isSus ? '1=Unsuspend\n2=Change plan\n3=Cancel' : '1=Suspend\n2=Change plan\n3=Cancel';
-      const pick = prompt(opts, '3');
-      if (pick === '1') {
+  // Row "..." dropdown: toggle on click, close on outside click
+  $('listings-list').querySelectorAll('[data-menu-btn]').forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const id = b.dataset.menuBtn;
+      // Close any other open menu first
+      document.querySelectorAll('.lx-menu.on').forEach(m => { if (m.dataset.menuFor !== id) m.classList.remove('on'); });
+      b.parentElement.querySelector('.lx-menu').classList.toggle('on');
+    };
+  });
+  $('listings-list').querySelectorAll('.lx-menu button[data-act]').forEach(btn => {
+    btn.onclick = async (e) => {
+      e.stopPropagation();
+      const act = btn.dataset.act;
+      btn.closest('.lx-menu').classList.remove('on');
+      if (act === 'edit') {
+        window.open('/admin/#/listings/' + encodeURIComponent(btn.dataset.slug), '_blank', 'noopener');
+      } else if (act === 'suspend') {
+        const id = btn.dataset.id, isSus = btn.dataset.sus === '1';
         await api('/api/admin/listings', { method:'PATCH', body: JSON.stringify({ id, changes: { suspended: !isSus } }) });
         loadListings();
-      } else if (pick === '2') {
-        const t = prompt('Tier: premium | select | (empty for free)','');
-        if (t == null) return;
-        await api('/api/admin/listings', { method:'PATCH', body: JSON.stringify({ id, changes: { featureTier: t || 'basic' } }) });
-        loadListings();
+      } else if (act === 'delete') {
+        confirmDeleteListing(btn.dataset.id, btn.dataset.name);
       }
     };
   });
@@ -922,6 +967,39 @@ $('l-state').addEventListener('keypress', e => { if (e.key==='Enter') loadListin
 $('l-tier').addEventListener('change', () => loadListings(1));
 $('u-q').addEventListener('keypress', e => { if (e.key==='Enter') loadUsers(1); });
 
+// ---- Row dropdown: close on outside click or Esc ---------------------------
+document.addEventListener('click', () => {
+  document.querySelectorAll('.lx-menu.on').forEach(m => m.classList.remove('on'));
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.lx-menu.on').forEach(m => m.classList.remove('on'));
+    $('lx-confirm').classList.remove('on');
+  }
+});
+
+// ---- Delete-listing confirmation modal -------------------------------------
+let _lxPending = null;
+function confirmDeleteListing(id, name){
+  _lxPending = id;
+  $('lx-confirm-title').textContent = 'Delete this listing?';
+  $('lx-confirm-msg').innerHTML = `This permanently removes <strong>${esc(name||'this listing')}</strong> from the directory. Any inbound links and bookmarks will 404. This action can&rsquo;t be undone.`;
+  $('lx-confirm').classList.add('on');
+}
+$('lx-confirm-cancel').onclick = () => { _lxPending = null; $('lx-confirm').classList.remove('on'); };
+$('lx-confirm').addEventListener('click', (e) => { if (e.target === e.currentTarget) { _lxPending = null; $('lx-confirm').classList.remove('on'); } });
+$('lx-confirm-ok').onclick = async () => {
+  if (!_lxPending) return;
+  const id = _lxPending; _lxPending = null;
+  $('lx-confirm').classList.remove('on');
+  try {
+    await api('/api/admin/listings', { method: 'DELETE', body: JSON.stringify({ id }) });
+    loadListings();
+  } catch (err) {
+    if (err.message !== 'auth') alert('Delete failed: ' + (err.message || 'unknown'));
+  }
+};
+
 // ---- Hash router (dispatches #/listings/<slug> → edit view) -----------------
 function openPanel(id){
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
@@ -1064,6 +1142,18 @@ function renderLeTab(tab){
       ${leField('rating','Rating (0–5)', l.rating, 'number', 'Numeric average rating displayed in the hero.')}
       ${leField('reviewCount','Review count', l.reviewCount, 'number')}
     </div>`;
+  } else if (tab === 'plan') {
+    const tierLabel = l.featureTier === 'premium' ? 'Verified Pro'
+      : l.featureTier === 'select' ? 'Select' : 'Free';
+    body = `<div class="le-grid">
+      <div class="le-field wide">
+        <label>Current plan</label>
+        <div class="le-pill-tier-wrap"><span class="lx-pill-tier ${l.featureTier==='premium'?'premium':(l.featureTier==='select'?'select':'free')}">${esc(tierLabel)}</span></div>
+        <div class="hint">Changing tier requires a fresh sign-in within the last 10 minutes (step-up auth).</div>
+      </div>
+      ${leSelect('featureTier','Change tier', l.featureTier, [['','Free'],['select','Select'],['premium','Verified Pro']])}
+      ${leField('organizationName','Organization / parent brand', l.organizationName, 'text', 'Shown on Verified Pro listings as the operating company.')}
+    </div>`;
   } else if (tab === 'status') {
     body = `<div class="le-grid">
       <div class="le-field">
@@ -1071,8 +1161,6 @@ function renderLeTab(tab){
         <input type="text" value="${esc(l.slug||'')}" disabled style="background:#f3f4f6;color:#6b7280;cursor:not-allowed">
         <div class="hint">Read-only. Contact an engineer to rename a slug (inbound links would break).</div>
       </div>
-      ${leSelect('featureTier','Tier (step-up auth required)', l.featureTier, [['','Free'],['select','Select'],['premium','Verified Pro']], 'Changing tier requires a fresh sign-in within the last 10 minutes.')}
-      ${leField('organizationName','Organization', l.organizationName)}
       ${leField('suspendReason','Suspension reason (visible internally)', l.suspendReason)}
       <div class="le-field">
         ${leCheck('isRecreational','Recreational', l.isRecreational)}
