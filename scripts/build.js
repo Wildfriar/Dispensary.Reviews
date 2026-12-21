@@ -167,48 +167,9 @@ Allow: /
 Sitemap: ${SITE}/sitemap.xml
 `);
 
-// sitemap.xml — the root, every state explore page, every Select listing.
+// sitemap.xml + chunked child sitemaps are written by scripts/generate-sitemap.js
+// after the build finishes so the generator can enumerate the final dist/ tree.
 const today = new Date().toISOString().slice(0, 10);
-const urls = [
-  { loc: SITE + '/', prio: '1.0', freq: 'daily' },
-  { loc: SITE + '/legal/terms/', prio: '0.3', freq: 'yearly' },
-  { loc: SITE + '/legal/privacy/', prio: '0.3', freq: 'yearly' },
-  // Pretty URLs for every state — served by the pre-rendered pages
-  // at dist/state/<code>/index.html. These are what Google indexes.
-  ...D.states.map(s => ({ loc: SITE + '/state/' + s.c.toLowerCase() + '/', prio: '0.8', freq: 'weekly' })),
-  // Every listing gets a pretty URL in the sitemap; Vercel rewrites
-  // /dispensary/<slug>/ to /index.html for the ones without a pre-rendered
-  // static page, and the SPA + /api/dispensary render the detail view.
-  ...D.listings.map(l => ({ loc: SITE + '/dispensary/' + l.id + '/', prio: l.prem ? '0.9' : l.sel ? '0.7' : '0.5', freq: 'weekly' })),
-  // City index hub + hand-researched city guides at pretty URLs
-  { loc: SITE + '/city/', prio: '0.9', freq: 'weekly' },
-  { loc: SITE + '/city/denver/', prio: '0.8', freq: 'monthly' },
-  ...builtCities.map(c => ({ loc: SITE + c.url, prio: '0.75', freq: 'monthly' })),
-  // Long-tail lightweight city directory pages
-  ...builtCityDirs.map(c => ({ loc: SITE + c.url, prio: '0.5', freq: 'monthly' })),
-  // Hand-researched city Guides and Cannabis Trails (site/city/<slug>/, site/trail/<slug>/) and the
-  // guidebook/trail region hubs. These were missing from the sitemap entirely before.
-  ...['city', 'trail'].flatMap(dir => {
-    const root = path.join(__dirname, '..', 'site', dir);
-    return fs.existsSync(root) ? fs.readdirSync(root, { withFileTypes: true })
-      .filter(e => e.isDirectory() && fs.existsSync(path.join(root, e.name, 'index.html')))
-      .map(e => ({ loc: SITE + '/' + dir + '/' + e.name + '/', prio: dir === 'city' ? '0.8' : '0.75', freq: 'monthly' })) : [];
-  }),
-  ...['guides', 'trails'].flatMap(hub => {
-    const root = path.join(out, hub);
-    const list = [];
-    (function walk(d, rel) { if (!fs.existsSync(d)) return; if (fs.existsSync(path.join(d, 'index.html'))) list.push({ loc: SITE + '/' + hub + '/' + rel, prio: '0.6', freq: 'monthly' });
-      for (const e of fs.readdirSync(d, { withFileTypes: true })) if (e.isDirectory()) walk(path.join(d, e.name), rel + e.name + '/'); })(root, '');
-    return list;
-  }),
-];
-// One entry per URL (the hand-built guides can overlap builtCities / the hard-coded Denver entry).
-for (let i = urls.length - 1; i >= 0; i--) if (urls.findIndex(u => u.loc === urls[i].loc) !== i) urls.splice(i, 1);
-fs.writeFileSync(path.join(out, 'sitemap.xml'),
-  '<?xml version="1.0" encoding="UTF-8"?>\n' +
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  urls.map(u => `<url><loc>${u.loc}</loc><lastmod>${today}</lastmod><changefreq>${u.freq}</changefreq><priority>${u.prio}</priority></url>`).join('\n') +
-  '\n</urlset>\n');
 
 // llms.txt — short AI-crawler summary. https://llmstxt.org
 fs.writeFileSync(path.join(out, 'llms.txt'),
@@ -284,7 +245,7 @@ let files = 0, bytes = 0;
   }
 })(out);
 console.log(`Built dist/ — ${files} files, ${(bytes / 1048576).toFixed(1)} MB`);
-console.log(`SEO: robots.txt, sitemap.xml (${urls.length} urls), llms.txt, llms-full.txt`);
+console.log(`SEO: robots.txt, llms.txt, llms-full.txt (sitemap is generated separately after the build)`);
 
 // ---- Cache-busting ----
 // data.js / payment-config.js / spa-auth.js etc. are served with a one-year

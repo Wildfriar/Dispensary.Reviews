@@ -15,7 +15,13 @@ const fs = require('fs');
 const path = require('path');
 
 const SITE = 'https://dispensary.reviews';
-const SITE_DIR = path.join(__dirname, '..', 'site');
+const ROOT = path.join(__dirname, '..');
+const SITE_DIR = path.join(ROOT, 'site');
+// Prefer dist/ (post-build output) when it exists so sitemaps land where they
+// are actually served from; fall back to site/ during ad-hoc runs.
+const OUT_DIR = fs.existsSync(path.join(ROOT, 'dist', 'index.html'))
+  ? path.join(ROOT, 'dist')
+  : SITE_DIR;
 const TODAY = new Date().toISOString().slice(0, 10);
 const CHUNK_SIZE = 25000;
 
@@ -28,18 +34,37 @@ if (!D || !Array.isArray(D.listings)) {
   process.exit(1);
 }
 
-// 2. Enumerate on-disk city/trail guide folders.
-function dirsIn(rel) {
-  const p = path.join(SITE_DIR, rel);
+// 2. Enumerate on-disk pretty-URL folders that have an index.html.
+function slugsWithIndex(rel) {
+  const p = path.join(OUT_DIR, rel);
   if (!fs.existsSync(p)) return [];
   return fs
     .readdirSync(p, { withFileTypes: true })
-    .filter((d) => d.isDirectory())
+    .filter(
+      (d) => d.isDirectory() && fs.existsSync(path.join(p, d.name, 'index.html')),
+    )
     .map((d) => d.name)
     .sort();
 }
-const cities = dirsIn('city');
-const trails = dirsIn('trail');
+// Walk a hub (/guides/ or /trails/) and collect every nested folder that has
+// an index.html, returning paths relative to the hub.
+function walkHub(rel) {
+  const root = path.join(OUT_DIR, rel);
+  if (!fs.existsSync(root)) return [];
+  const out = [];
+  (function walk(dir, prefix) {
+    if (fs.existsSync(path.join(dir, 'index.html'))) out.push(prefix);
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.isDirectory()) walk(path.join(dir, e.name), prefix + e.name + '/');
+    }
+  })(root, '');
+  return out;
+}
+const cities = slugsWithIndex('city');
+const trails = slugsWithIndex('trail');
+const stateDirs = slugsWithIndex('state');
+const guideHub = walkHub('guides');
+const trailHub = walkHub('trails');
 
 // 3. Build the core URL set.
 const core = [];
@@ -56,20 +81,33 @@ push('/how-it-works/', { changefreq: 'monthly', priority: '0.6' });
 push('/for-dispensaries/', { changefreq: 'monthly', priority: '0.7' });
 push('/about/', { changefreq: 'monthly', priority: '0.4' });
 push('/custom-quote/', { changefreq: 'monthly', priority: '0.4' });
+push('/legal/privacy/', { changefreq: 'yearly', priority: '0.3' });
+push('/legal/terms/', { changefreq: 'yearly', priority: '0.3' });
 
 // Category pages
 for (const t of ['recreational', 'medical', 'hemp']) {
   push(`/type/${t}/`, { changefreq: 'weekly', priority: '0.7' });
 }
 
-// State explore pages (50 states)
+// SPA state explore pages (50 states)
 for (const s of D.states) {
   push(`/explore/${s.c.toLowerCase()}/`, { changefreq: 'weekly', priority: '0.7' });
 }
 
-// Static city guide + cannabis trail pages
+// Prerendered /state/<code>/ pages when present (these are the real
+// static pages Google indexes; /explore/<state>/ is the SPA variant).
+for (const s of stateDirs) {
+  push(`/state/${s}/`, { changefreq: 'weekly', priority: '0.8' });
+}
+
+// City hub index + hand-researched city guides
+if (cities.length) push('/city/', { changefreq: 'weekly', priority: '0.9' });
 for (const c of cities) push(`/city/${c}/`, { changefreq: 'weekly', priority: '0.8' });
 for (const c of trails) push(`/trail/${c}/`, { changefreq: 'weekly', priority: '0.8' });
+
+// Prerendered guidebook / trail hub pages
+for (const p of guideHub) push(`/guides/${p}`, { changefreq: 'monthly', priority: '0.6' });
+for (const p of trailHub) push(`/trails/${p}`, { changefreq: 'monthly', priority: '0.6' });
 
 // 4. Dispensary detail URLs. Premium/select tiers get higher priority.
 const dispUrls = D.listings
@@ -105,14 +143,17 @@ function urlset(urls) {
 
 // 6. Clean up any stale dispensary chunks from a previous run so renames
 //    don't leave orphans behind.
-for (const f of fs.readdirSync(SITE_DIR)) {
-  if (/^sitemap-dispensaries-\d+\.xml$/.test(f)) {
-    fs.unlinkSync(path.join(SITE_DIR, f));
+for (const dir of [SITE_DIR, OUT_DIR]) {
+  if (!fs.existsSync(dir)) continue;
+  for (const f of fs.readdirSync(dir)) {
+    if (/^sitemap-dispensaries-\d+\.xml$/.test(f)) {
+      fs.unlinkSync(path.join(dir, f));
+    }
   }
 }
 
 // 7. Write core sitemap.
-fs.writeFileSync(path.join(SITE_DIR, 'sitemap-core.xml'), urlset(core));
+fs.writeFileSync(path.join(OUT_DIR, 'sitemap-core.xml'), urlset(core));
 console.log(`sitemap-core.xml: ${core.length} URLs`);
 
 // 8. Write dispensary chunks.
@@ -121,7 +162,7 @@ for (let i = 0; i < dispUrls.length; i += CHUNK_SIZE) {
   const idx = Math.floor(i / CHUNK_SIZE) + 1;
   const name = `sitemap-dispensaries-${idx}.xml`;
   const slice = dispUrls.slice(i, i + CHUNK_SIZE);
-  fs.writeFileSync(path.join(SITE_DIR, name), urlset(slice));
+  fs.writeFileSync(path.join(OUT_DIR, name), urlset(slice));
   chunks.push(name);
   console.log(`${name}: ${slice.length} URLs`);
 }
@@ -137,7 +178,8 @@ const index =
     )
     .join('\n') +
   '\n</sitemapindex>\n';
-fs.writeFileSync(path.join(SITE_DIR, 'sitemap.xml'), index);
+fs.writeFileSync(path.join(OUT_DIR, 'sitemap.xml'), index);
 console.log(`sitemap.xml index: ${1 + chunks.length} child sitemaps`);
 
 console.log(`\nTotal URLs: ${core.length + dispUrls.length}`);
+console.log(`Output: ${OUT_DIR}`);
