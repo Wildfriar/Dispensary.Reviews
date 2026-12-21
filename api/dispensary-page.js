@@ -8,6 +8,14 @@ const { db } = require('./_db.js');
 
 const SITE = 'https://dispensary.reviews';
 
+// Slug aliases: old slug -> new slug. `require` so Vercel's file tracer bundles
+// the JSON with the function. When the handler can't find a listing by the
+// requested slug but the slug is in this map, it 301s to the canonical URL —
+// keeping every pre-2026-12-migration URL alive.
+let SLUG_ALIASES = {};
+try { SLUG_ALIASES = require('./slug-aliases.json'); }
+catch (e) { /* non-fatal: handler still serves canonical slugs */ }
+
 const STATE_NAMES = {
   AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California',
   CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', DC: 'Washington DC',
@@ -472,7 +480,19 @@ module.exports = async (req, res) => {
       };
     } else {
       listing = await d.collection('listings').findOne({ slug });
-      if (!listing) return notFound(res, slug);
+      if (!listing) {
+        // Try the alias map before giving up: if this slug is an old one, 301
+        // to its canonical replacement. Keeps every pre-migration URL alive.
+        const canonical = SLUG_ALIASES[slug];
+        if (canonical && canonical !== slug) {
+          res.statusCode = 301;
+          res.setHeader('location', '/dispensary/' + encodeURIComponent(canonical) + '/');
+          res.setHeader('cache-control', 'public, max-age=0, s-maxage=86400');
+          res.end();
+          return;
+        }
+        return notFound(res, slug);
+      }
     }
 
     const edit = await d.collection('listing_edits').findOne({ listingId: slug, status: 'approved' });
