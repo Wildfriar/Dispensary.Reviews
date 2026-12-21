@@ -153,6 +153,41 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
 .lx-foot .pg-group{display:inline-flex;gap:4px;align-items:center}
 .lx-foot input.pg-jump{width:48px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;text-align:center;font-size:13px;color:var(--ink)}
 .lx-foot select.rpp{padding:5px 8px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff}
+/* Listing edit view */
+.le-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--teal);text-decoration:none;font-weight:600;margin-bottom:10px}
+.le-back:hover{text-decoration:underline}
+.le-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px}
+.le-head{margin-bottom:18px}
+.le-head h3{font:700 18px Inter;margin:0 0 2px;color:var(--ink)}
+.le-head .sub{font-size:13px;color:#6b7280}
+.le-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:6px 0 20px;padding-bottom:0}
+.le-tabs button{border:0;background:transparent;padding:10px 16px;font:600 13px Inter;color:var(--gray7);cursor:pointer;border-radius:8px 8px 0 0;border-bottom:2px solid transparent;margin-bottom:-1px}
+.le-tabs button:hover{color:var(--ink)}
+.le-tabs button.on{color:var(--ink);background:#fafaf6;border-bottom-color:var(--teal)}
+.le-tab{display:none}
+.le-tab.on{display:block}
+.le-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+@media (max-width:760px){.le-grid{grid-template-columns:1fr}}
+.le-field{display:flex;flex-direction:column;gap:6px}
+.le-field.wide{grid-column:1/-1}
+.le-field label{font:600 12px Inter;color:#374151;text-transform:none;letter-spacing:0}
+.le-field .hint{font-size:11.5px;color:#9ca3af;margin-top:2px}
+.le-field input[type=text],.le-field input[type=email],.le-field input[type=url],.le-field input[type=tel],.le-field input[type=number],.le-field textarea,.le-field select{padding:9px 12px;border:1px solid var(--line);border-radius:8px;font:14px Inter;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
+.le-field textarea{min-height:110px;resize:vertical;line-height:1.5;font-family:inherit}
+.le-field input:focus,.le-field textarea:focus,.le-field select:focus{outline:2px solid var(--teal);outline-offset:-1px;border-color:var(--teal)}
+.le-row-check{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:14px}
+.le-row-check input{accent-color:var(--teal);width:16px;height:16px}
+.le-actions{display:flex;justify-content:flex-end;gap:10px;padding-top:16px;border-top:1px solid var(--line);margin-top:20px}
+.le-hours{display:grid;grid-template-columns:120px 1fr 1fr;gap:10px;align-items:center;margin-bottom:6px}
+.le-hours label{font-size:13px;color:#374151;font-weight:600}
+.le-pic-row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center;margin-bottom:8px}
+.le-pic-row .thumb-sm{width:40px;height:40px;object-fit:cover;border-radius:6px;background:#f3f4f6;border:1px solid var(--line)}
+.le-owner{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fafaf6}
+.le-owner .em{font-weight:600;color:var(--ink)}
+.le-owner .since{color:#6b7280;font-size:12px}
+.le-saving{color:var(--teal);font-size:13px;font-weight:600}
+.le-saved{color:#059669;font-size:13px;font-weight:600}
+.le-err{color:#dc2626;font-size:13px;font-weight:600}
 @media (max-width:760px){.layout{grid-template-columns:1fr}nav.side{display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}nav.side a{white-space:nowrap}main{padding:16px}}
 </style>
 <!-- perf-polish-applied -->
@@ -280,6 +315,42 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
         </div>
 
         <div id="listings-list"></div>
+      </section>
+
+      <section class="panel" id="p-listing-edit">
+        <a class="le-back" href="#/listings" id="le-back-link">← Back to Listings</a>
+        <div class="le-head">
+          <h3 id="le-title">Edit Listing</h3>
+          <div class="sub" id="le-sub">Update an existing listing. Changes go live after you click Save.</div>
+        </div>
+
+        <div class="le-card" id="le-card">
+          <div class="le-tabs" id="le-tabs">
+            <button data-letab="overview" class="on">Overview</button>
+            <button data-letab="location">Location</button>
+            <button data-letab="contact">Contact &amp; Hours</button>
+            <button data-letab="media">Media</button>
+            <button data-letab="products">Products &amp; Amenities</button>
+            <button data-letab="ratings">Ratings</button>
+            <button data-letab="status">Status</button>
+          </div>
+          <form id="le-form" onsubmit="return false">
+            <div id="le-body" style="min-height:200px"><p style="color:#6b7280">Loading…</p></div>
+            <div class="le-actions">
+              <span id="le-msg" style="margin-right:auto"></span>
+              <a class="btn" href="#/listings">Cancel</a>
+              <button type="submit" class="btn primary" id="le-save">Save Changes</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="le-card">
+          <div class="le-head" style="margin-bottom:12px">
+            <h3 style="font-size:16px;margin:0 0 2px">Owner logins</h3>
+            <div class="sub">People signed in to this listing as owners. Add owners from the Users or Claims tabs.</div>
+          </div>
+          <div id="le-owners"><p style="color:#6b7280">Loading…</p></div>
+        </div>
       </section>
 
       <section class="panel" id="p-users">
@@ -585,7 +656,7 @@ async function loadListings(page){
     return `<tr>
       <td style="width:24px"><input type="checkbox" class="lx-chk" data-id="${esc(l._id||l.slug)}"></td>
       <td>
-        <div class="lx-name">${esc(l.name)}</div>
+        <a class="lx-name" href="#/listings/${esc(l.slug)}" style="color:var(--ink);text-decoration:none">${esc(l.name)}</a>
         ${desc}
         <code class="lx-slug">${esc(l.slug)}</code>
       </td>
@@ -850,6 +921,236 @@ $('l-q').addEventListener('keypress', e => { if (e.key==='Enter') loadListings(1
 $('l-state').addEventListener('keypress', e => { if (e.key==='Enter') loadListings(1); });
 $('l-tier').addEventListener('change', () => loadListings(1));
 $('u-q').addEventListener('keypress', e => { if (e.key==='Enter') loadUsers(1); });
+
+// ---- Hash router (dispatches #/listings/<slug> → edit view) -----------------
+function openPanel(id){
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  $(id).classList.add('on');
+}
+function routeHash(){
+  const raw = (location.hash || '').replace(/^#\/?/, '');
+  const parts = raw.split('/').filter(Boolean);
+  if (parts[0] === 'listings' && parts[1]) {
+    document.querySelectorAll('nav.side a').forEach(x => x.classList.remove('active'));
+    document.querySelector('nav.side a[data-tab="listings"]')?.classList.add('active');
+    openPanel('p-listing-edit');
+    openListingEdit(decodeURIComponent(parts[1]));
+    return true;
+  }
+  return false;
+}
+window.addEventListener('hashchange', () => { if (!routeHash()) { /* fallthrough to normal tab */ } });
+// Trigger once at startup if the URL already carries a slug route
+setTimeout(() => { routeHash(); }, 0);
+
+// ---- Listing edit view ------------------------------------------------------
+const LE_DAYS = [['mon','Mon'],['tue','Tue'],['wed','Wed'],['thu','Thu'],['fri','Fri'],['sat','Sat'],['sun','Sun']];
+let _leListing = null, _leOwners = [];
+
+async function openListingEdit(slug){
+  $('le-title').textContent = 'Edit Listing';
+  $('le-sub').textContent = slug;
+  $('le-body').innerHTML = '<p style="color:#6b7280">Loading…</p>';
+  $('le-owners').innerHTML = '<p style="color:#6b7280">Loading…</p>';
+  $('le-msg').innerHTML = '';
+  try {
+    const data = await api('/api/admin/listings?slug=' + encodeURIComponent(slug));
+    _leListing = data.listing; _leOwners = data.owners || [];
+    $('le-title').textContent = _leListing.name || slug;
+    $('le-sub').textContent = `${_leListing.city || ''}, ${_leListing.state || ''} · slug ${_leListing.slug}`;
+    renderLeTab('overview');
+    renderLeOwners();
+  } catch (e) {
+    if (e.message !== 'auth') $('le-body').innerHTML = '<p class="le-err">Failed to load listing.</p>';
+  }
+}
+function renderLeOwners(){
+  if (!_leOwners.length){ $('le-owners').innerHTML = '<p style="color:#6b7280">No owner has claimed this listing yet.</p>'; return; }
+  $('le-owners').innerHTML = _leOwners.map(o => `
+    <div class="le-owner">
+      <div><div class="em">${esc(o.email||'(unknown email)')}</div>${o.name?`<div class="since">${esc(o.name)}</div>`:''}</div>
+      <div class="since">${o.since ? fmtDate(o.since) : ''}</div>
+    </div>
+  `).join('');
+}
+function leField(name, label, val, type='text', hint=''){
+  const safe = val == null ? '' : String(val);
+  return `<div class="le-field">
+    <label for="le-${name}">${label}</label>
+    <input id="le-${name}" name="${name}" type="${type}" value="${esc(safe)}" />
+    ${hint?`<div class="hint">${esc(hint)}</div>`:''}
+  </div>`;
+}
+function leTextarea(name, label, val, hint=''){
+  return `<div class="le-field wide">
+    <label for="le-${name}">${label}</label>
+    <textarea id="le-${name}" name="${name}">${esc(val||'')}</textarea>
+    ${hint?`<div class="hint">${esc(hint)}</div>`:''}
+  </div>`;
+}
+function leSelect(name, label, val, options, hint=''){
+  const opts = options.map(([v,l])=>`<option value="${esc(v)}" ${v===(val||'')?'selected':''}>${esc(l)}</option>`).join('');
+  return `<div class="le-field">
+    <label for="le-${name}">${label}</label>
+    <select id="le-${name}" name="${name}">${opts}</select>
+    ${hint?`<div class="hint">${esc(hint)}</div>`:''}
+  </div>`;
+}
+function leCheck(name, label, val){
+  return `<div class="le-row-check"><input id="le-${name}" name="${name}" type="checkbox" ${val?'checked':''}><label for="le-${name}">${label}</label></div>`;
+}
+function renderLeTab(tab){
+  document.querySelectorAll('#le-tabs button').forEach(b => b.classList.toggle('on', b.dataset.letab === tab));
+  const l = _leListing || {};
+  let body = '';
+  if (tab === 'overview') {
+    body = `<div class="le-grid">
+      ${leField('name','Listing name', l.name)}
+      ${leField('mainTag','Primary tag', l.mainTag, 'text', 'e.g. "Dispensary", "Recreational cannabis"')}
+      ${leTextarea('description','Description', l.description, 'Shown in the hero and About section on the public page.')}
+    </div>`;
+  } else if (tab === 'location') {
+    body = `<div class="le-grid">
+      ${leField('address1','Address line 1', l.address1)}
+      ${leField('address2','Address line 2', l.address2)}
+      ${leField('city','City', l.city)}
+      ${leField('state','State (2-letter)', l.state, 'text', 'e.g. CA, CO')}
+      ${leField('zip','ZIP', l.zip)}
+      ${leField('lat','Latitude', l.lat, 'number')}
+      ${leField('lon','Longitude', l.lon, 'number')}
+    </div>`;
+  } else if (tab === 'contact') {
+    const hw = l.hw || {};
+    body = `<div class="le-grid">
+      ${leField('phone','Phone', l.phone, 'tel')}
+      ${leField('email','Email', l.email, 'email')}
+      ${leField('website','Website', l.website, 'url')}
+      ${leField('paymentMethods','Payment methods', (l.paymentMethods||[]).join(', '), 'text', 'Comma-separated: Cash, Debit, Credit…')}
+    </div>
+    <div class="le-field wide" style="margin-top:14px"><label>Business hours</label></div>
+    ${LE_DAYS.map(([k,lbl])=>{
+      const row = hw[k] || {};
+      return `<div class="le-hours">
+        <label>${lbl}</label>
+        <input id="le-hw-${k}-o" type="text" placeholder="Open (e.g. 09:00)" value="${esc(row.o||row.open||'')}">
+        <input id="le-hw-${k}-c" type="text" placeholder="Close (e.g. 21:00)" value="${esc(row.c||row.close||'')}">
+      </div>`;
+    }).join('')}
+    <div class="hint" style="margin-top:4px">Leave both blank for a day the listing is closed.</div>`;
+  } else if (tab === 'media') {
+    const pics = Array.isArray(l.pics) ? l.pics : [];
+    const slots = Math.max(6, pics.length + 1);
+    const picRows = Array.from({ length: slots }, (_, i) => {
+      const p = pics[i] || {};
+      return `<div class="le-pic-row">
+        <input type="url" id="le-pic-${i}-u" placeholder="https://… image URL" value="${esc(p.u||'')}">
+        <input type="text" id="le-pic-${i}-c" placeholder="Caption (optional)" value="${esc(p.c||'')}">
+        <img class="thumb-sm" src="${esc(p.u||'')}" onerror="this.style.visibility='hidden'">
+      </div>`;
+    }).join('');
+    body = `<div class="le-grid">
+      ${leField('featuredImage','Hero / featured image URL', l.featuredImage, 'url', 'Appears at the top of the public page.')}
+      ${leField('logo','Logo image URL', l.logo, 'url')}
+    </div>
+    <div class="le-field wide" style="margin-top:14px"><label>Photo gallery</label></div>
+    ${picRows}`;
+  } else if (tab === 'products') {
+    body = `<div class="le-grid">
+      ${leTextarea('productCategories','Product categories', (l.productCategories||[]).join('\n'), 'One per line. Example: Flower, Edibles, Vapes.')}
+      ${leTextarea('amenities','Amenities &amp; services', (l.amenities||[]).join('\n'), 'One per line. Example: ADA accessible, On-site parking.')}
+    </div>`;
+  } else if (tab === 'ratings') {
+    body = `<div class="le-grid">
+      ${leField('rating','Rating (0–5)', l.rating, 'number', 'Numeric average rating displayed in the hero.')}
+      ${leField('reviewCount','Review count', l.reviewCount, 'number')}
+    </div>`;
+  } else if (tab === 'status') {
+    body = `<div class="le-grid">
+      <div class="le-field">
+        <label>Slug</label>
+        <input type="text" value="${esc(l.slug||'')}" disabled style="background:#f3f4f6;color:#6b7280;cursor:not-allowed">
+        <div class="hint">Read-only. Contact an engineer to rename a slug (inbound links would break).</div>
+      </div>
+      ${leSelect('featureTier','Tier (step-up auth required)', l.featureTier, [['','Free'],['select','Select'],['premium','Verified Pro']], 'Changing tier requires a fresh sign-in within the last 10 minutes.')}
+      ${leField('organizationName','Organization', l.organizationName)}
+      ${leField('suspendReason','Suspension reason (visible internally)', l.suspendReason)}
+      <div class="le-field">
+        ${leCheck('isRecreational','Recreational', l.isRecreational)}
+        ${leCheck('isMedical','Medical', l.isMedical)}
+        ${leCheck('suspended','Suspend this listing', l.suspended)}
+      </div>
+    </div>`;
+  }
+  $('le-body').innerHTML = body;
+}
+document.getElementById('le-tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-letab]'); if (!b) return;
+  // Preserve edits from the open tab before switching
+  mergeLeTabIntoModel();
+  renderLeTab(b.dataset.letab);
+});
+
+function v(id){ const el = document.getElementById(id); if (!el) return undefined;
+  return el.type === 'checkbox' ? el.checked : el.value; }
+function numOrUndef(x){ if (x === '' || x == null) return undefined; const n = Number(x); return Number.isFinite(n) ? n : undefined; }
+function csvToArr(s){ return String(s||'').split(/[,\n]/).map(x=>x.trim()).filter(Boolean); }
+
+function mergeLeTabIntoModel(){
+  if (!_leListing) return;
+  const l = _leListing;
+  // Overview
+  if ($('le-name')) l.name = v('le-name');
+  if ($('le-mainTag')) l.mainTag = v('le-mainTag');
+  if ($('le-description')) l.description = v('le-description');
+  // Location
+  ['address1','address2','city','state','zip'].forEach(k => { if ($('le-'+k)) l[k] = v('le-'+k); });
+  if ($('le-lat')) l.lat = numOrUndef(v('le-lat'));
+  if ($('le-lon')) l.lon = numOrUndef(v('le-lon'));
+  // Contact
+  ['phone','email','website'].forEach(k => { if ($('le-'+k)) l[k] = v('le-'+k); });
+  if ($('le-paymentMethods')) l.paymentMethods = csvToArr(v('le-paymentMethods'));
+  // Hours
+  if ($('le-hw-mon-o') || $('le-hw-sun-o')) {
+    const hw = {};
+    LE_DAYS.forEach(([k])=>{ const o = v('le-hw-'+k+'-o'), c = v('le-hw-'+k+'-c'); if (o || c) hw[k] = { o: o || '', c: c || '' }; });
+    l.hw = hw;
+  }
+  // Media
+  if ($('le-featuredImage')) l.featuredImage = v('le-featuredImage');
+  if ($('le-logo')) l.logo = v('le-logo');
+  if ($('le-pic-0-u')) {
+    const pics = [];
+    for (let i = 0; i < 20; i++) { const u = v('le-pic-'+i+'-u'); const c = v('le-pic-'+i+'-c'); if (u) pics.push({ u, c: c || '' }); else if (!$('le-pic-'+i+'-u')) break; }
+    l.pics = pics;
+  }
+  // Products
+  if ($('le-productCategories')) l.productCategories = csvToArr(v('le-productCategories'));
+  if ($('le-amenities')) l.amenities = csvToArr(v('le-amenities'));
+  // Ratings
+  if ($('le-rating')) l.rating = numOrUndef(v('le-rating'));
+  if ($('le-reviewCount')) l.reviewCount = numOrUndef(v('le-reviewCount'));
+  // Status (slug is intentionally read-only)
+  if ($('le-featureTier')) l.featureTier = v('le-featureTier');
+  if ($('le-organizationName')) l.organizationName = v('le-organizationName');
+  if ($('le-suspendReason')) l.suspendReason = v('le-suspendReason');
+  ['isRecreational','isMedical','suspended'].forEach(k => { if ($('le-'+k)) l[k] = v('le-'+k); });
+}
+
+document.getElementById('le-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!_leListing) return;
+  mergeLeTabIntoModel();
+  const changes = { ...(_leListing) };
+  delete changes._id; delete changes.createdAt; delete changes.updatedAt; delete changes.updatedBy;
+  $('le-msg').innerHTML = '<span class="le-saving">Saving…</span>';
+  try {
+    await api('/api/admin/listings', { method:'PATCH', body: JSON.stringify({ id: _leListing._id, changes }) });
+    $('le-msg').innerHTML = '<span class="le-saved">Saved.</span>';
+    setTimeout(() => { $('le-msg').innerHTML = ''; }, 2500);
+  } catch (err) {
+    if (err.message !== 'auth') $('le-msg').innerHTML = '<span class="le-err">Save failed: '+esc(err.message||'')+'</span>';
+  }
+});
 </script>
 </body>
 </html>
