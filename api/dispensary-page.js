@@ -262,6 +262,20 @@ function renderFree(l, stateName, stateCode, fullAddr) {
 .claimrow b{display:block;font-size:15px;color:#303022;margin-bottom:2px}
 .claimrow small{color:#64645e;font-size:13px}
 .claimrow .btn{width:auto;flex-shrink:0}
+.nearby{margin:0 0 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.nearby .nhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.nearby h2{font-size:22px;letter-spacing:-.3px;margin:0}
+.nearby .seeall{border:1px solid #999;color:#111;background:#fff;border-radius:8px;padding:8px 14px;font:600 13px var(--inter,inherit);text-decoration:none}
+.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ncard{display:block;border:1px solid #ecece7;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;background:#fff}
+.ncard .nimg{width:100%;aspect-ratio:1.55;background:#f1efe8;overflow:hidden}
+.ncard .nimg img{width:100%;height:100%;object-fit:cover;display:block}
+.ncard .nbody{padding:11px 13px 13px}
+.ncard .nname{font:600 15px var(--inter,inherit);color:#1a1a16;margin:0 0 4px;line-height:1.25}
+.ncard .nmeta{font-size:12px;color:#64645e;display:flex;align-items:center;gap:5px}
+.ncard .ntag{font-size:12px;color:#64645e;margin-top:4px}
+#nearby-map{width:100%;height:420px;border:1px solid #e5e5df;border-radius:14px;background:#f2f2ed}
+@media(max-width:860px){.nearby{grid-template-columns:1fr}#nearby-map{height:300px}}
 .owner{background:#fff}.owner h2{font-size:24px;line-height:1.18;margin:10px 0;letter-spacing:-.5px}
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:#77621e}
 .owner p{font-size:14px;color:#64645e;margin:0 0 17px}
@@ -285,7 +299,37 @@ ${l.rating ? `<div class="rating"><span class="stars" aria-label="${l.rating} st
 <div class="claimrow"><div class="ctx"><b>Is this your dispensary?</b><small>Claim this listing to verify details, add photos, and respond to reviews.</small></div><a class="btn primary" href="${SITE}/for-dispensaries/?claim=${encodeURIComponent(l.slug)}">Claim this listing</a></div>
 </article>
 <aside class="card owner"><div class="eyebrow">For business owners</div><h2>Make your listing stand out.</h2><p>Give visitors a more complete picture of your business with an enhanced profile.</p><ul><li>Business logo and photo gallery</li><li>Expanded business information</li><li>Enhanced visibility and branding</li></ul><a class="btn primary" href="${SITE}/for-dispensaries/?claim=${encodeURIComponent(l.slug)}">Claim Your Listing</a><a class="btn secondary" href="${SITE}/for-dispensaries/">Request a listing correction</a></aside>
-</div></main>
+</div>
+<section class="nearby" id="nearby-section" hidden><div><div class="nhead"><h2>Other nearby dispensaries</h2><a class="seeall" href="${SITE}/explore/${stateCode.toLowerCase()}/">See All</a></div><div class="ngrid" id="nearby-grid"></div></div><div id="nearby-map"></div></section>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+<script>
+(function(){
+  var LAT=${Number(l.lat) || 'null'}, LON=${Number(l.lon) || 'null'}, STATE=${JSON.stringify(stateCode)}, SELF=${JSON.stringify(l.slug)};
+  if(!LAT||!LON) return;
+  var sec=document.getElementById('nearby-section'); sec.hidden=false;
+  fetch('/api/listings?near='+LAT+','+LON+'&limit=7').then(function(r){return r.json();}).then(function(j){
+    var items=(j.listings||[]).filter(function(x){return x.slug!==SELF;}).slice(0,6);
+    var grid=document.getElementById('nearby-grid'); var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+    grid.innerHTML=items.map(function(d){
+      var img=d.featuredImage?'<div class="nimg"><img src="'+esc(d.featuredImage)+'" alt="" loading="lazy"></div>':'<div class="nimg"></div>';
+      var tag=d.mainTag||(d.isMedical&&d.isRecreational?'Adult-use & medical':d.isRecreational?'Adult-use':d.isMedical?'Medical':'Dispensary');
+      return '<a class="ncard" href="/dispensary/'+encodeURIComponent(d.slug)+'/">'+img+'<div class="nbody"><div class="nname">'+esc(d.name)+'</div><div class="nmeta">'+esc([d.city,d.state].filter(Boolean).join(', '))+'</div><div class="ntag">'+esc(tag)+'</div></div></a>';
+    }).join('');
+    var tryMap=function(){
+      if(typeof L==='undefined'){ return setTimeout(tryMap,80); }
+      var map=L.map('nearby-map',{scrollWheelZoom:false}).setView([LAT,LON],12);
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'\u00a9 OpenStreetMap, \u00a9 CARTO',maxZoom:19}).addTo(map);
+      L.marker([LAT,LON]).addTo(map);
+      var bounds=[[LAT,LON]];
+      items.forEach(function(d){ if(d.lat&&d.lon){ L.marker([d.lat,d.lon],{opacity:.75}).addTo(map).bindPopup('<a href="/dispensary/'+encodeURIComponent(d.slug)+'/">'+esc(d.name)+'</a>'); bounds.push([d.lat,d.lon]); } });
+      if(bounds.length>1) map.fitBounds(bounds,{padding:[30,30]});
+    };
+    tryMap();
+  }).catch(function(){ sec.hidden=true; });
+})();
+</script>
+</main>
 ${footerHtml(stateName, stateCode)}`;
 }
 
