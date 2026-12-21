@@ -63,6 +63,23 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
 .err{color:#c0392b;font-size:13px;margin:8px 0}
 .ok{color:#026873;font-size:13px;margin:8px 0;font-weight:600}
 .thumb{width:40px;height:40px;object-fit:cover;border-radius:6px;background:#eee;display:block}
+/* My Profile */
+.pf-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px;box-shadow:0 1px 2px rgba(0,0,0,.02)}
+.pf-card.pf-danger{border-color:#fecaca;background:#fef2f2}
+.pf-head{margin-bottom:14px}
+.pf-head h3{font:700 16px Inter;margin:0 0 4px;color:var(--ink)}
+.pf-head .pf-sub{margin:0;color:#6b7280;font-size:13px}
+.pf-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f1ec}
+.pf-row:last-child{border-bottom:0}
+.pf-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.pf-badge.ok{background:#d1fae5;color:#065f46}
+.pf-badge.warn{background:#fef3c7;color:#92400e}
+.pf-field{margin:14px 0 0;padding-top:12px;border-top:1px solid #f4f4ef}
+.pf-field:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.pf-field label{display:block;font-size:12px;color:#6b7280;margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+.pf-val{font-size:15px;color:var(--ink)}
+.btn.danger{background:#dc2626;color:#fff;border-color:#dc2626}
+.btn.danger:hover{background:#b91c1c}
 @media (max-width:760px){.layout{grid-template-columns:1fr}nav.side{display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}nav.side a{white-space:nowrap}main{padding:16px}}
 </style>
 <!-- perf-polish-applied -->
@@ -96,6 +113,7 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
       <a href="#/edits" data-tab="edits">Edits <span class="badge" id="b-edits" style="display:none"></span></a>
       <a href="#/listings" data-tab="listings">Listings</a>
       <a href="#/users" data-tab="users">Users</a>
+      <a href="#/profile" data-tab="profile">My Profile</a>
     </nav>
     <main>
 
@@ -138,6 +156,11 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
           <button class="btn" id="u-go">Search</button>
         </div>
         <div id="users-list"></div>
+      </section>
+
+      <section class="panel" id="p-profile">
+        <h2>My Profile</h2>
+        <div id="profile-body" style="max-width:720px">Loading…</div>
       </section>
 
     </main>
@@ -368,6 +391,128 @@ function loadTab(tab){
   else if (tab==='edits') loadEdits();
   else if (tab==='listings') loadListings();
   else if (tab==='users') loadUsers();
+  else if (tab==='profile') loadProfile();
+}
+
+function fmtDate(iso){
+  if (!iso) return '\u2014';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '\u2014';
+  return d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+}
+
+async function loadProfile(){
+  $('profile-body').innerHTML = 'Loading\u2026';
+  let data;
+  try { data = await api('/api/admin/me'); }
+  catch (e) { if (e.message !== 'auth') $('profile-body').textContent = 'Failed to load profile.'; return; }
+
+  const u = data.user, p = data.profile, s = data.session, a = data.account;
+  const approvedBadge = `<span class="pf-badge ${a.approved?'ok':'warn'}">${a.approved?'Approved':'Pending'}</span>`;
+  const verifiedBadge = `<span class="pf-badge ${a.emailVerified?'ok':'warn'}">${a.emailVerified?'Verified':'Unverified'}</span>`;
+
+  $('profile-body').innerHTML = `
+    <div class="pf-card">
+      <div class="pf-head">
+        <h3>Account Status</h3>
+        <p class="pf-sub">Your account approval and verification status</p>
+      </div>
+      <div class="pf-row"><span>${svgCheck()} Account Approval</span>${approvedBadge}</div>
+      <div class="pf-row"><span>${svgCheck()} Email Verification</span>${verifiedBadge}</div>
+    </div>
+
+    <div class="pf-card">
+      <div class="pf-head" style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div><h3>Profile Information</h3><p class="pf-sub">View and manage your profile details</p></div>
+        <button class="btn" id="pf-edit">Edit Profile</button>
+      </div>
+      <div class="pf-field"><label>Full Name</label><div class="pf-val" id="pf-name">${esc(u.name)||'<span style="color:#999">not set</span>'}</div></div>
+      <div class="pf-field"><label>Email</label><div class="pf-val">${esc(u.email)}</div></div>
+      <div class="pf-field"><label>Role</label><div class="pf-val"><span class="pill admin">${esc(p.role)}</span></div></div>
+    </div>
+
+    <div class="pf-card">
+      <div class="pf-head"><h3>Account Information</h3><p class="pf-sub">Additional account details</p></div>
+      <div class="pf-field"><label>Account Created</label><div class="pf-val">${esc(fmtDate(p.createdAt))}</div></div>
+      <div class="pf-field"><label>Current Session Started</label><div class="pf-val">${esc(fmtDate(s.createdAt))}</div></div>
+      <div class="pf-field"><label>Last Updated</label><div class="pf-val">${esc(fmtDate(p.updatedAt))}</div></div>
+    </div>
+
+    <div class="pf-card">
+      <div class="pf-head"><h3>Security</h3><p class="pf-sub">Change password or email. Email changes require re-verification.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="pf-pw">Change password</button>
+        <button class="btn" id="pf-em">Change email</button>
+      </div>
+    </div>
+
+    <div class="pf-card pf-danger">
+      <div class="pf-head"><h3>Danger zone</h3><p class="pf-sub">Permanently delete your account and all claims / edits you've submitted. This cannot be undone.</p></div>
+      <button class="btn danger" id="pf-del">Delete my account</button>
+    </div>
+  `;
+
+  $('pf-edit').onclick = editName;
+  $('pf-pw').onclick = changePassword;
+  $('pf-em').onclick = changeEmail;
+  $('pf-del').onclick = deleteAccount;
+}
+
+async function editName(){
+  const current = document.getElementById('pf-name').textContent.trim();
+  const name = prompt('Full name:', current === 'not set' ? '' : current);
+  if (name == null) return;
+  const trimmed = name.trim().slice(0, 120);
+  if (!trimmed) { alert('Name cannot be empty.'); return; }
+  try {
+    await api('/api/admin/me', { method:'PATCH', body: JSON.stringify({ name: trimmed }) });
+    loadProfile();
+  } catch (e) { if (e.message !== 'auth') alert('Update failed: ' + e.message); }
+}
+
+async function changePassword(){
+  const current = prompt('Current password:');
+  if (!current) return;
+  const next = prompt('New password (min 8 chars):');
+  if (!next) return;
+  if (next.length < 8) { alert('New password must be at least 8 characters.'); return; }
+  const r = await fetch('/api/auth/change-password', {
+    method:'POST', credentials:'same-origin',
+    headers:{'content-type':'application/json'},
+    body: JSON.stringify({ currentPassword: current, newPassword: next, revokeOtherSessions: true }),
+  });
+  if (r.ok) alert('Password changed.');
+  else { const b = await r.json().catch(()=>({})); alert('Change failed: ' + (b.message || r.status)); }
+}
+
+async function changeEmail(){
+  const next = prompt('New email address:');
+  if (!next) return;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(next)) { alert('Invalid email.'); return; }
+  const r = await fetch('/api/auth/change-email', {
+    method:'POST', credentials:'same-origin',
+    headers:{'content-type':'application/json'},
+    body: JSON.stringify({ newEmail: next, callbackURL: '/admin/#/profile' }),
+  });
+  if (r.ok) alert('Check your new email for a verification link.');
+  else { const b = await r.json().catch(()=>({})); alert('Change failed: ' + (b.message || r.status) + '\n\n(If this path is not enabled on this Better Auth install, open a magic-link sign-in with the new address instead.)'); }
+}
+
+async function deleteAccount(){
+  const confirm1 = prompt('This will permanently delete your account and every claim / edit you\u2019ve submitted.\n\nType DELETE MY ACCOUNT to confirm:');
+  if (confirm1 !== 'DELETE MY ACCOUNT') return;
+  try {
+    await api('/api/admin/me', { method:'DELETE', body: JSON.stringify({ confirm: 'DELETE MY ACCOUNT' }) });
+    alert('Account deleted. You will be signed out.');
+    location.href = '/';
+  } catch (e) {
+    if (e.message === 'session_stale') return;
+    alert('Delete failed: ' + e.message);
+  }
+}
+
+function svgCheck(){
+  return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M20 6 9 17l-5-5"/></svg>';
 }
 
 let _me = '';

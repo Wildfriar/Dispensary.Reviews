@@ -33,7 +33,11 @@ if (!process.env.MONGODB_URI) {
   const { MongoClient } = require('mongodb');
   const client = new MongoClient(process.env.MONGODB_URI);
   await client.connect();
-  const dbName = new URL(process.env.MONGODB_URI).pathname.replace(/^\//, '') || 'dispensaryreviews';
+  // Match the DB resolution used by api/_db.js and the data regenerator —
+  // MONGODB_DB env var wins, URI path is only a fallback.
+  const dbName = process.env.MONGODB_DB
+    || new URL(process.env.MONGODB_URI).pathname.replace(/^\//, '')
+    || 'dispensary_reviews';
   const d = client.db(dbName);
 
   const entries = Object.entries(aliases);
