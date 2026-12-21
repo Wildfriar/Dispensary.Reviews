@@ -5,6 +5,7 @@ const { requireAdmin, requireFreshSession, json } = require('../_session.js');
 const { db, escapeRegex } = require('../_db.js');
 const { ObjectId } = require('mongodb');
 const { readJson } = require('../_body.js');
+const rl = require('../_ratelimit.js');
 
 const ALLOWED_FIELDS = new Set([
   'name', 'phone', 'email', 'website', 'description', 'address1', 'address2',
@@ -21,6 +22,11 @@ module.exports = async (req, res) => {
   const col = d.collection('listings');
 
   if (req.method === 'GET') {
+    // Speed-bump a compromised admin session: 60 reads/min is plenty for a
+    // real human clicking through the dashboard, but keeps a scripted
+    // exfiltration of the whole user+listings corpus from completing in
+    // seconds.
+    if (!rl.limit(req, res, { bucket: 'admin.listings.get', limit: 60, windowMs: 60 * 1000 })) return;
     const url = new URL(req.url, 'http://x');
     // Cap search length so a malicious regex can't scan every doc in Mongo.
     const q = (url.searchParams.get('q') || '').trim().slice(0, 80);

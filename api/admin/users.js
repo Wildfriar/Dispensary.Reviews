@@ -3,6 +3,7 @@
 const { requireAdmin, requireFreshSession, json } = require('../_session.js');
 const { db, escapeRegex } = require('../_db.js');
 const { readJson } = require('../_body.js');
+const rl = require('../_ratelimit.js');
 function toInt(v, d) { const n = parseInt(v, 10); return Number.isFinite(n) ? n : d; }
 
 module.exports = async (req, res) => {
@@ -10,6 +11,8 @@ module.exports = async (req, res) => {
   const d = await db();
 
   if (req.method === 'GET') {
+    // Speed-bump a compromised admin session enumerating the user table.
+    if (!rl.limit(req, res, { bucket: 'admin.users.get', limit: 60, windowMs: 60 * 1000 })) return;
     const url = new URL(req.url, 'http://x');
     const q = (url.searchParams.get('q') || '').trim().slice(0, 80);
     const page = Math.max(1, toInt(url.searchParams.get('page'), 1));
