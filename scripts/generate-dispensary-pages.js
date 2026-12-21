@@ -19,6 +19,19 @@ const raw = fs.readFileSync(path.join(SITE, 'data.js'), 'utf8')
   .replace(/;\s*$/, '');
 const DATA = JSON.parse(raw);
 const STATES = Object.fromEntries(DATA.states.map(s => [s.c, s.n]));
+const CITY_GUIDES = new Set(
+  fs.existsSync(path.join(SITE, 'city'))
+    ? fs.readdirSync(path.join(SITE, 'city')).filter(n => fs.existsSync(path.join(SITE, 'city', n, 'index.html')))
+    : []
+);
+function citySlug(c) { return String(c || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+function cityLink(c, stateName, stateCode) {
+  const slug = citySlug(c);
+  const label = `${c}, ${stateName}`;
+  return CITY_GUIDES.has(slug)
+    ? `<a href="/city/${slug}/">${esc(label)}</a>`
+    : `<a href="/#explore-${esc(String(stateCode).toLowerCase())}">${esc(label)}</a>`;
+}
 
 const TYPE_LABEL = { rec: 'Recreational', med: 'Medical', hemp: 'Hemp/CBD' };
 const DOW = [['mon', 'Mon'], ['tue', 'Tue'], ['wed', 'Wed'], ['thu', 'Thu'], ['fri', 'Fri'], ['sat', 'Sat'], ['sun', 'Sun']];
@@ -92,23 +105,15 @@ function telHref(v) { return 'tel:' + String(v || '').replace(/[^+\d]/g, ''); }
 function safeUrl(u) { try { const x = new URL(u); return x.protocol === 'https:' ? u : ''; } catch { return ''; } }
 
 // --------- shared chrome ---------
-const HEADER_HTML = `<header class="dr-top"><div class="dr-wrap"><a class="dr-brand" href="/"><span class="dr-mark">DISPENSARY</span><span class="dr-dot">.reviews</span></a><nav class="dr-nav"><a href="/#explore">Explore</a><a href="/#how-it-works">How It Works</a><a href="/#state-laws">Laws</a><a href="/#for-dispensaries">For Dispensaries</a></nav></div></header>`;
-
-function footerHtml(stateName, stateCode) {
-  return `<footer class="dr-foot"><div class="dr-wrap"><strong>DISPENSARY.REVIEWS</strong><p><a href="/">Directory home</a> \u00b7 <a href="/#explore-${esc(stateCode.toLowerCase())}">${esc(stateName)} directory</a> \u00b7 Adult-use information \u00b7 21+</p><p>Keep cannabis away from children. Do not drive under the influence.</p><p>\u00a9 2026 Mystic Ventures, LLC \u00b7 <a href="/legal/privacy/">Privacy</a> \u00b7 <a href="/legal/terms/">Terms</a></p></div></footer>`;
-}
+const CHROME = require('./chrome-partials.js');
+const HEADER_HTML = CHROME.HEADER_HTML;
+function footerHtml() { return CHROME.FOOTER_HTML; }
 
 const BASE_CSS = `
-*{box-sizing:border-box}body{margin:0;background:#fff;color:#303022;font:16px/1.55 Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}img{max-width:100%;display:block}
-.dr-wrap{max-width:1240px;margin:auto;padding:0 26px}
-.dr-top{background:#fff;box-shadow:0 3px 9px #00000018}.dr-top .dr-wrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
-.dr-brand{font:900 20px/1 Arial,Helvetica,sans-serif;letter-spacing:-.6px;color:#303022;background:#ffbd12;padding:9px 13px;border-radius:6px;white-space:nowrap}
-.dr-brand .dr-dot{color:#205d42;margin-left:2px}
-.dr-nav{display:flex;gap:22px;font-size:14px}.dr-nav a{color:#303022;font-weight:500}
-.dr-crumb{font-size:14px;color:#71716b;padding:24px 0}.dr-crumb a{color:#71716b}
-.dr-foot{background:#f8f8f5;border-top:1px solid #e4e4de;padding:28px 0;color:#64645e;font-size:12px;margin-top:40px}.dr-foot strong{color:#303022;font-size:14px}.dr-foot p{margin:7px 0}.dr-foot a{color:#64645e}
-@media(max-width:1050px){.dr-nav{display:none}}
-@media(max-width:760px){.dr-wrap{padding:0 15px}.dr-top .dr-wrap{min-height:62px}.dr-brand{font-size:16px;padding:7px 10px}.dr-crumb{font-size:12px;padding:16px 0}}
+.dr-crumb{font-size:14px;color:#71716b;padding:24px 0;max-width:1240px;margin:0 auto;padding-left:26px;padding-right:26px}
+.dr-crumb a{color:#71716b}
+.dr-wrap{max-width:1240px;margin:0 auto;padding:0 26px}
+@media(max-width:760px){.dr-wrap{padding:0 15px}.dr-crumb{font-size:12px;padding:16px 15px}}
 `;
 
 // --------- Premium template ---------
@@ -353,6 +358,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${ogImage}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffbd12'/%3E%3Cpath d='M16 6l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z' fill='%23303022'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/chrome.css">
 ${hasMap ? '<link rel="preconnect" href="https://unpkg.com" crossorigin>\n<link rel="preconnect" href="https://a.basemaps.cartocdn.com" crossorigin>\n<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">' : ''}
 <script type="application/ld+json">${jsonEsc(JSON.stringify(localBusiness))}</script>
 <script type="application/ld+json">${jsonEsc(JSON.stringify(breadcrumb))}</script>

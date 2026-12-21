@@ -25,6 +25,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dispensary.reviews/img/og/ky-guide.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffbd12'/%3E%3Cpath d='M16 6l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z' fill='%23303022'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/chrome.css">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="preconnect" href="https://a.basemaps.cartocdn.com" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
@@ -36,16 +37,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NLF2D736" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fff;color:#303022;font:16px/1.55 Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}img{max-width:100%;display:block}
-.dr-wrap{max-width:1240px;margin:auto;padding:0 26px}
-.dr-top{background:#fff;box-shadow:0 3px 9px #00000018}.dr-top .dr-wrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
-.dr-brand{font:900 20px/1 Arial,Helvetica,sans-serif;letter-spacing:-.6px;color:#303022;background:#ffbd12;padding:9px 13px;border-radius:6px;white-space:nowrap}
-.dr-brand .dr-dot{color:#205d42;margin-left:2px}
-.dr-nav{display:flex;gap:22px;font-size:14px}.dr-nav a{color:#303022;font-weight:500}
-.dr-crumb{font-size:14px;color:#71716b;padding:24px 0}.dr-crumb a{color:#71716b}
-.dr-foot{background:#f8f8f5;border-top:1px solid #e4e4de;padding:28px 0;color:#64645e;font-size:12px;margin-top:40px}.dr-foot strong{color:#303022;font-size:14px}.dr-foot p{margin:7px 0}.dr-foot a{color:#64645e}
-@media(max-width:1050px){.dr-nav{display:none}}
-@media(max-width:760px){.dr-wrap{padding:0 15px}.dr-top .dr-wrap{min-height:62px}.dr-brand{font-size:16px;padding:7px 10px}.dr-crumb{font-size:12px;padding:16px 0}}
+.dr-crumb{font-size:14px;color:#71716b;padding:24px 0;max-width:1240px;margin:0 auto;padding-left:26px;padding-right:26px}
+.dr-crumb a{color:#71716b}
+.dr-wrap{max-width:1240px;margin:0 auto;padding:0 26px}
+@media(max-width:760px){.dr-wrap{padding:0 15px}.dr-crumb{font-size:12px;padding:16px 15px}}
 
 .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:0;min-height:340px;overflow:hidden;background:#fff;border:1px solid #e9e9e4;border-radius:24px;box-shadow:0 8px 28px #0000000c;margin-bottom:16px}
 .hero-media{position:relative;min-height:340px;background:#f4f4f0;overflow:hidden}.hero-media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
@@ -90,7 +85,21 @@ h3{font-size:17px;line-height:1.3;margin:0 0 7px}p{margin:0 0 12px}
 @media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0}.hero-media{min-height:220px}.layout{grid-template-columns:1fr}.hero-content{padding:28px}}
 @media(max-width:760px){.hero{border-radius:18px}.hero-content{padding:21px 19px}.hero h1{font-size:35px;letter-spacing:-.8px}.actionbar{padding:15px}.card{padding:19px;border-radius:17px}h2{font-size:25px}.gallery{grid-template-columns:1fr 1fr;gap:10px}.featuregrid{gap:10px}}
 </style>
-<header class="dr-top"><div class="dr-wrap"><a class="dr-brand" href="/"><span class="dr-mark">DISPENSARY</span><span class="dr-dot">.reviews</span></a><nav class="dr-nav"><a href="/#explore">Explore</a><a href="/#how-it-works">How It Works</a><a href="/#state-laws">Laws</a><a href="/#for-dispensaries">For Dispensaries</a></nav></div></header>
+<header class="top">
+ <div class="wrap hbar">
+  <a href="/" class="logo" aria-label="Dispensary.Reviews home"><span class="sm">DISPENSARY</span><span class="bg">REVIEWS<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="0" y="6" width="58" height="58" rx="9.5" fill="#FFBE0B" stroke="#C98F00" stroke-width="1"/><path d="M64 11.8 24.6 51.8 10.4 37.1l5.2-5 9 9.4L58.9 6.8z" fill="#fff"/></svg></span></a>
+  <nav class="main" aria-label="Main">
+   <div class="nv"><a href="/how-it-works/">How It Works</a></div>
+   <div class="nv"><button type="button">Explore<svg viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="dd"><a href="/explore/">Explore All Dispensaries</a><a href="/state-laws/">Explore by State</a><a href="/guides/">City Guidebooks</a><a href="/trails/">Cannabis Trails</a></div></div>
+   <div class="nv"><button type="button">Resources<svg viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="dd"><a href="/faqs/">FAQs</a><a href="/state-laws/">Cannabis Laws by State</a><a href="/quiz/">Dispensary Match Quiz</a><a href="/how-it-works/">How It Works</a></div></div>
+   <div class="nv"><a href="/for-dispensaries/">For Dispensaries</a></div>
+   <div class="nv"><a href="/about/">About</a></div>
+  </nav>
+  <form class="hsearch" role="search" action="/explore/" method="get"><input name="q" placeholder="Search dispensaries..." aria-label="Search dispensaries"><button aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="#333121" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
+  <button class="burger" type="button" aria-label="Menu" onclick="document.getElementById('mnav').classList.toggle('on')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#333121" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ </div>
+</header>
+<div class="mnav" id="mnav"><a href="/how-it-works/">How It Works</a><a href="/explore/">Explore</a><a href="/guides/">City Guidebooks</a><a href="/trails/">Cannabis Trails</a><a href="/state-laws/">Laws by State</a><a href="/faqs/">FAQs</a><a href="/for-dispensaries/">For Dispensaries</a><a href="/about/">About</a><a href="/quiz/">Quiz</a></div>
 <main class="dr-wrap">
 <div class="dr-crumb"><a href="/">Home</a> / <a href="/#explore-ky">Kentucky</a> / Pikeville / Mountain Vapors - Pikeville, Ky</div>
 <section class="hero"><div class="hero-media"></div><div class="hero-content"><span class="premium">★ Premium</span><div class="identity"><h1>Mountain Vapors - Pikeville, Ky</h1></div><p>Pikeville, Kentucky</p><div class="meta"><span>Locally operated</span></div></div></section>
@@ -120,7 +129,19 @@ h3{font-size:17px;line-height:1.3;margin:0 0 7px}p{margin:0 0 12px}
 <section class="card"><div class="kicker">Premium membership</div><h3>Dedicated business profile</h3><p class="fine">This expanded Premium page includes an expanded business story, gallery and dedicated location information, without competitor advertising.</p></section>
 </aside></div>
 </main>
-<footer class="dr-foot"><div class="dr-wrap"><strong>DISPENSARY.REVIEWS</strong><p><a href="/">Directory home</a> · <a href="/#explore-ky">Kentucky directory</a> · Adult-use information · 21+</p><p>Keep cannabis away from children. Do not drive under the influence.</p><p>© 2026 Mystic Ventures, LLC · <a href="/legal/privacy/">Privacy</a> · <a href="/legal/terms/">Terms</a></p></div></footer>
+<footer class="sfoot"><div class="fin">
+<div class="fblk"><h2>Navigation</h2><div class="fgrid">
+ <div><h4>How it Works</h4><a href="/how-it-works/">Dispensary Types Explained</a><a href="/how-it-works/">Choosing the Right Dispensary</a></div>
+ <div><h4>Explore</h4><a href="/explore/">All Dispensaries</a><a href="/state-laws/">Browse by State</a><a href="/guides/">City Guidebooks</a><a href="/trails/">Cannabis Trails</a></div>
+ <div><h4>Resources</h4><a href="/faqs/">FAQs</a><a href="/state-laws/">Cannabis Laws by State</a><a href="/how-it-works/">How It Works</a><a href="/quiz/">Dispensary Match Quiz</a></div>
+ <div><h4>About</h4><a href="/about/">Our Mission</a><a href="/about/">What is Dispensary.Reviews?</a></div>
+ <div><h4>Contact</h4><a href="/for-dispensaries/">Plans &amp; Pricing</a><a href="/for-dispensaries/">Claim Your Listing</a><a href="mailto:hello@dispensary.reviews">Contact us</a></div>
+</div></div>
+<div class="fblk"><h2>States</h2><div class="fgrid"><a href="/laws/al/">Alabama</a><a href="/laws/ak/">Alaska</a><a href="/laws/az/">Arizona</a><a href="/laws/ar/">Arkansas</a><a href="/laws/ca/">California</a><a href="/laws/co/">Colorado</a><a href="/laws/ct/">Connecticut</a><a href="/laws/de/">Delaware</a><a href="/laws/fl/">Florida</a><a href="/laws/ga/">Georgia</a><a href="/laws/hi/">Hawaii</a><a href="/laws/id/">Idaho</a><a href="/laws/il/">Illinois</a><a href="/laws/in/">Indiana</a><a href="/laws/ia/">Iowa</a><a href="/laws/ks/">Kansas</a><a href="/laws/ky/">Kentucky</a><a href="/laws/la/">Louisiana</a><a href="/laws/me/">Maine</a><a href="/laws/md/">Maryland</a><a href="/laws/ma/">Massachusetts</a><a href="/laws/mi/">Michigan</a><a href="/laws/mn/">Minnesota</a><a href="/laws/ms/">Mississippi</a><a href="/laws/mo/">Missouri</a><a href="/laws/mt/">Montana</a><a href="/laws/ne/">Nebraska</a><a href="/laws/nv/">Nevada</a><a href="/laws/nh/">New Hampshire</a><a href="/laws/nj/">New Jersey</a><a href="/laws/nm/">New Mexico</a><a href="/laws/ny/">New York</a><a href="/laws/nc/">North Carolina</a><a href="/laws/nd/">North Dakota</a><a href="/laws/oh/">Ohio</a><a href="/laws/ok/">Oklahoma</a><a href="/laws/or/">Oregon</a><a href="/laws/pa/">Pennsylvania</a><a href="/laws/ri/">Rhode Island</a><a href="/laws/sc/">South Carolina</a><a href="/laws/sd/">South Dakota</a><a href="/laws/tn/">Tennessee</a><a href="/laws/tx/">Texas</a><a href="/laws/ut/">Utah</a><a href="/laws/vt/">Vermont</a><a href="/laws/va/">Virginia</a><a href="/laws/wa/">Washington</a><a href="/laws/dc/">Washington DC</a><a href="/laws/wv/">West Virginia</a><a href="/laws/wi/">Wisconsin</a><a href="/laws/wy/">Wyoming</a></div></div>
+<div class="fblk"><h2>Dispensary Types</h2><div class="fgrid"><a href="/type/rec/">Recreational</a><a href="/type/med/">Medical</a><a href="/type/hemp/">Hemp &amp; CBD</a></div></div>
+<div class="fbot"><div style="display:flex;align-items:center;gap:14px"><a href="/" class="logo"><span class="sm">DISPENSARY</span><span class="bg">REVIEWS<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="0" y="6" width="58" height="58" rx="9.5" fill="#FFBE0B" stroke="#C98F00" stroke-width="1"/><path d="M64 11.8 24.6 51.8 10.4 37.1l5.2-5 9 9.4L58.9 6.8z" fill="#fff"/></svg></span></a><span>&copy; 2026 Mystic Ventures, LLC</span></div><nav><a href="/legal/privacy/">Privacy Policy</a><a href="/legal/terms/">Terms &amp; Conditions</a></nav></div>
+<p class="fdis">For adults 21+ and registered patients. Listings are compiled from public records and may change; confirm details with the dispensary before visiting. Cannabis remains federally illegal outside state-legal programs. Addresses compiled from state regulators, license records and store locators; each profile shows its source.</p>
+</div></footer>
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 (function(){var el=document.getElementById('dmap');if(!el)return;function init(){if(typeof L==='undefined'){window.addEventListener('load',init);return;}var m=L.map('dmap',{scrollWheelZoom:false}).setView([37.4852,-82.5448],15);

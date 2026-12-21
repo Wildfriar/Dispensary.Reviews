@@ -132,29 +132,24 @@ function headHtml(l, stateName, stateCode, descBase, canonical, ogImg) {
 <meta property="og:image" content="${esc(ogImg)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/chrome.css">
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 <script type="application/ld+json">${JSON.stringify(breadcrumbLd)}</script>`;
 }
 
-const HEADER_HTML = `<header class="dr-top"><div class="dr-wrap"><a class="dr-brand" href="${SITE}/"><span class="dr-mark">DISPENSARY</span><span class="dr-dot">.reviews</span></a><nav class="dr-nav"><a href="${SITE}/#explore">Explore</a><a href="${SITE}/#how-it-works">How It Works</a><a href="${SITE}/#state-laws">Laws</a><a href="${SITE}/#for-dispensaries">For Dispensaries</a></nav></div></header>`;
+const _CHROME = require('../scripts/chrome-partials.js');
+const HEADER_HTML = _CHROME.HEADER_HTML;
+function footerHtml() { return _CHROME.FOOTER_HTML; }
 
-function footerHtml(stateName, stateCode) {
-  return `<footer class="dr-foot"><div class="dr-wrap"><strong>DISPENSARY.REVIEWS</strong><p><a href="${SITE}/">Directory home</a> \u00b7 <a href="${SITE}/state/${stateCode.toLowerCase()}/">${esc(stateName)} directory</a> \u00b7 Adult-use information \u00b7 21+</p><p>Keep cannabis away from children. Do not drive under the influence.</p><p>\u00a9 2026 Mystic Ventures, LLC \u00b7 <a href="${SITE}/legal/privacy/">Privacy</a> \u00b7 <a href="${SITE}/legal/terms/">Terms</a></p></div></footer>`;
-}
-
-// ------- Shared chrome CSS (applies across all three templates) -------
+// ------- Chrome-local CSS for the SSR dispensary wrapper (BASE_CSS carries
+// crumb + wrap; the full homepage chrome styles come from /css/chrome.css,
+// which is linked from the <head> below.) -------
 const BASE_CSS = `
-*{box-sizing:border-box}body{margin:0;background:#fff;color:#303022;font:16px/1.55 Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
-.dr-wrap{max-width:1240px;margin:auto;padding:0 26px}
-.dr-top{background:#fff;box-shadow:0 3px 9px #00000018}.dr-top .dr-wrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
-.dr-brand{font:900 20px/1 Arial,Helvetica,sans-serif;letter-spacing:-.6px;color:#303022;background:#ffbd12;padding:9px 13px;border-radius:6px;white-space:nowrap}
-.dr-brand .dr-dot{color:#205d42;margin-left:2px}
-.dr-nav{display:flex;gap:22px;font-size:14px}.dr-nav a{color:#303022;font-weight:500}
-.dr-crumb{font-size:14px;color:#71716b;padding:24px 0}.dr-crumb a{color:#71716b}
-.dr-foot{background:#f8f8f5;border-top:1px solid #e4e4de;padding:28px 0;color:#64645e;font-size:12px;margin-top:40px}.dr-foot strong{color:#303022;font-size:14px}.dr-foot p{margin:7px 0}.dr-foot a{color:#64645e}
+.dr-crumb{font-size:14px;color:#71716b;padding:24px 0;max-width:1240px;margin:0 auto;padding-left:26px;padding-right:26px}
+.dr-crumb a{color:#71716b}
+.dr-wrap{max-width:1240px;margin:0 auto;padding:0 26px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-@media(max-width:1050px){.dr-nav{display:none}}
-@media(max-width:760px){.dr-wrap{padding:0 15px}.dr-top .dr-wrap{min-height:62px}.dr-brand{font-size:16px;padding:7px 10px}.dr-crumb{font-size:12px;padding:16px 0}}
+@media(max-width:760px){.dr-wrap{padding:0 15px}.dr-crumb{font-size:12px;padding:16px 15px}}
 `;
 
 // ----------------------------------------------------------------------
