@@ -1,5 +1,0 @@
-premium+select total: 924
-with website: 330
-resume: skipping 276 already-done
-to scrape: 54
-  [ 1 / 54 ] last: secret-herb-shop pages=1

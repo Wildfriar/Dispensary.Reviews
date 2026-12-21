@@ -16,3 +16,6 @@ leafly-dispensaries-us-*.csv.*
 migrate-images.failures.json
 smoke_vape_shops_full.csv
 *.csv
+
+# Session scratchpad (temp working files)
+scratchpad/
