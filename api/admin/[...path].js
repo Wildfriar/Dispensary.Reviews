@@ -14,12 +14,13 @@
 //   /api/admin/users      -> lib/admin/users.js
 
 const HANDLERS = {
-  claims:   require('../../lib/admin/claims.js'),
-  edits:    require('../../lib/admin/edits.js'),
-  listings: require('../../lib/admin/listings.js'),
-  me:       require('../../lib/admin/me.js'),
-  stats:    require('../../lib/admin/stats.js'),
-  users:    require('../../lib/admin/users.js'),
+  analytics: require('../../lib/admin/analytics.js'),
+  claims:    require('../../lib/admin/claims.js'),
+  edits:     require('../../lib/admin/edits.js'),
+  listings:  require('../../lib/admin/listings.js'),
+  me:        require('../../lib/admin/me.js'),
+  stats:     require('../../lib/admin/stats.js'),
+  users:     require('../../lib/admin/users.js'),
 };
 
 module.exports = async (req, res) => {

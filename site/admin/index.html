@@ -80,6 +80,39 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
 .pf-val{font-size:15px;color:var(--ink)}
 .btn.danger{background:#dc2626;color:#fff;border-color:#dc2626}
 .btn.danger:hover{background:#b91c1c}
+/* Dashboard sections */
+.d-section{margin:6px 0 26px}
+.d-section h3{font:700 15px Inter;color:var(--ink);margin:0 0 12px;letter-spacing:.2px}
+.d-sub{font-size:12px;color:var(--gray7);margin:0 0 10px}
+.d-row-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;gap:14px;flex-wrap:wrap}
+.d-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.d-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.d-grid-3,.d-grid-2{grid-template-columns:1fr}}
+.d-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.d-card h4{font:600 13px Inter;color:var(--ink);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.d-card h4 a{font-size:12px;color:var(--teal);text-decoration:none;font-weight:600}
+.d-list{list-style:none;margin:0;padding:0}
+.d-list li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f4f4ef;font-size:14px;color:var(--ink)}
+.d-list li:last-child{border-bottom:0}
+.d-list .n{color:var(--gray7);font-variant-numeric:tabular-nums}
+.d-bar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:5px 0;font-size:13px}
+.d-bar .lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.d-bar .num{color:var(--gray7);font-variant-numeric:tabular-nums}
+.d-bar .trk{grid-column:1/-1;height:6px;background:#f1f1ec;border-radius:999px;overflow:hidden;margin-top:2px}
+.d-bar .trk > span{display:block;height:100%;background:var(--teal)}
+.d-range{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.d-range button{border:0;background:transparent;padding:6px 12px;font-size:12px;color:var(--gray7);cursor:pointer;font-weight:600}
+.d-range button.on{background:var(--ink);color:#fff}
+.d-donut{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.d-donut svg{flex-shrink:0}
+.d-donut-legend{flex:1;min-width:180px;font-size:13px}
+.d-donut-legend .row{display:grid;grid-template-columns:12px 1fr auto auto;gap:8px;align-items:center;padding:4px 0}
+.d-donut-legend .sw{width:10px;height:10px;border-radius:2px}
+.d-donut-legend .pct{color:var(--gray7);min-width:36px;text-align:right}
+.d-spark{width:100%;height:120px;display:block}
+.d-ga-stat{font:700 22px Inter;color:var(--ink);line-height:1;margin:2px 0 2px}
+.d-ga-sub{font-size:12px;color:var(--gray7)}
+.d-empty{padding:18px;text-align:center;color:var(--gray7);font-size:13px;border:1px dashed var(--line);border-radius:10px;background:#fafaf6}
 @media (max-width:760px){.layout{grid-template-columns:1fr}nav.side{display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}nav.side a{white-space:nowrap}main{padding:16px}}
 </style>
 <!-- perf-polish-applied -->
@@ -118,8 +151,55 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
     <main>
 
       <section class="panel on" id="p-dashboard">
-        <h2>Overview</h2>
-        <div class="kpis" id="kpis"></div>
+        <h2>Dashboard</h2>
+
+        <div class="d-section">
+          <h3>Index &amp; Data Stats</h3>
+          <div class="kpis" id="kpis"></div>
+        </div>
+
+        <div class="d-section">
+          <div class="d-grid-3">
+            <div class="d-card"><h4>Top Cities <a href="#/listings">View all</a></h4><ul class="d-list" id="top-cities"><li class="d-sub">Loading…</li></ul></div>
+            <div class="d-card"><h4>Top States <a href="#/listings">View all</a></h4><ul class="d-list" id="top-states"><li class="d-sub">Loading…</li></ul></div>
+            <div class="d-card"><h4>Listings by Tier <a href="#/listings">View all</a></h4><ul class="d-list" id="top-tiers"><li class="d-sub">Loading…</li></ul></div>
+          </div>
+        </div>
+
+        <div class="d-section">
+          <div class="d-row-head">
+            <div>
+              <h3 style="margin:0">Traffic &amp; engagement</h3>
+              <p class="d-sub" style="margin:4px 0 0">From Google Analytics 4 · <span id="ga-freshness">waiting for data</span></p>
+            </div>
+            <div class="d-range" id="ga-range">
+              <button data-range="7">Last 7 days</button>
+              <button data-range="30" class="on">Last 30 days</button>
+              <button data-range="90">Last 90 days</button>
+            </div>
+          </div>
+
+          <div class="kpis" id="ga-kpis" style="margin-bottom:14px"></div>
+
+          <div class="d-grid-2">
+            <div class="d-card">
+              <h4>Users by channel</h4>
+              <div id="ga-channel" class="d-empty">Waiting for GA4 data…</div>
+            </div>
+            <div class="d-card">
+              <h4>Sessions over time</h4>
+              <div id="ga-sessions-spark" class="d-empty">Waiting for GA4 data…</div>
+            </div>
+            <div class="d-card">
+              <h4>Dispensary page views over time</h4>
+              <div id="ga-views-spark" class="d-empty">Waiting for GA4 data…</div>
+            </div>
+            <div class="d-card">
+              <h4>Top dispensaries by views</h4>
+              <div id="ga-top-centers" class="d-empty">Waiting for GA4 data…</div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="panel" id="p-claims">
@@ -212,6 +292,7 @@ document.querySelectorAll('nav.side a').forEach(a => {
   });
 });
 
+const TIER_LABEL = { premium:'Verified Pro', select:'Select', free:'Free', 'verified-pro':'Verified Pro' };
 async function loadDashboard(){
   const s = await api('/api/admin/stats');
   const t = s.tiers || {};
@@ -228,7 +309,128 @@ async function loadDashboard(){
   if (s.claimsPending>0){ $('b-claims').textContent=s.claimsPending; $('b-claims').style.display='inline-block'; }
   if (s.editsPending>0){ $('b-edits').textContent=s.editsPending; $('b-edits').style.display='inline-block'; }
   document.querySelectorAll('.tier-kpi').forEach(a=>a.onclick=e=>{ e.preventDefault(); document.querySelector('nav.side a[data-tab="listings"]').click(); $('l-tier').value=a.dataset.tier; loadListings(1); });
+
+  const liRow = (name, n) => `<li><span>${esc(name)}</span><span class="n">${n.toLocaleString()}</span></li>`;
+  const emptyLi = '<li class="d-sub">No data yet</li>';
+  $('top-cities').innerHTML = (s.topCities||[]).length ? s.topCities.map(r=>liRow(r.name,r.count)).join('') : emptyLi;
+  $('top-states').innerHTML = (s.topStates||[]).length ? s.topStates.map(r=>liRow(r.name,r.count)).join('') : emptyLi;
+  $('top-tiers').innerHTML = (s.topTiers||[]).length ? s.topTiers.map(r=>liRow(TIER_LABEL[r.tier]||r.tier,r.count)).join('') : emptyLi;
+
+  // Kick off GA4 with the current selected range
+  const r = Number(document.querySelector('#ga-range button.on')?.dataset.range) || 30;
+  loadAnalytics(r);
 }
+
+// --- GA4 block ---------------------------------------------------------------
+const CHANNEL_PALETTE = ['#026873','#D9A41A','#023E73','#7c3aed','#ea580c','#059669','#db2777','#64748b'];
+function fmtYmd(s){ // "20261122" -> "2026-11-22"
+  if (!s || s.length !== 8) return s||'';
+  return s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8);
+}
+function sparkline(series, valueKey){
+  if (!series.length) return '<div class="d-empty">No sessions in range.</div>';
+  const vals = series.map(x => Number(x[valueKey])||0);
+  const max = Math.max(1, ...vals);
+  const W = 560, H = 120, pad = 6;
+  const step = (W - pad*2) / Math.max(1, vals.length - 1);
+  const pts = vals.map((v,i)=>{
+    const x = pad + i * step;
+    const y = H - pad - (v/max) * (H - pad*2);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+  const area = `${pad},${H-pad} ${pts} ${(pad + (vals.length-1)*step).toFixed(1)},${H-pad}`;
+  const total = vals.reduce((a,b)=>a+b,0);
+  const first = fmtYmd(series[0].date), last = fmtYmd(series[series.length-1].date);
+  return `
+    <div class="d-ga-stat">${total.toLocaleString()}</div>
+    <div class="d-ga-sub">total in range</div>
+    <svg class="d-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+      <polygon fill="#e6f1f3" points="${area}" />
+      <polyline fill="none" stroke="#026873" stroke-width="1.8" points="${pts}" />
+    </svg>
+    <div class="d-ga-sub" style="display:flex;justify-content:space-between">
+      <span>${esc(first)}</span><span>${esc(last)}</span>
+    </div>`;
+}
+function donut(rows){
+  if (!rows.length) return '<div class="d-empty">No session data.</div>';
+  const total = rows.reduce((a,b)=>a+b.users,0) || 1;
+  const R = 52, C = 2*Math.PI*R, cx=65, cy=65;
+  let offset = 0;
+  const segs = rows.map((r,i)=>{
+    const len = (r.users/total)*C;
+    const seg = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${CHANNEL_PALETTE[i%CHANNEL_PALETTE.length]}" stroke-width="22" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})" />`;
+    offset += len;
+    return seg;
+  }).join('');
+  const legend = rows.map((r,i)=>`<div class="row">
+    <span class="sw" style="background:${CHANNEL_PALETTE[i%CHANNEL_PALETTE.length]}"></span>
+    <span>${esc(r.channel)}</span>
+    <span class="num">${r.users.toLocaleString()}</span>
+    <span class="pct">${r.pct}%</span>
+  </div>`).join('');
+  return `<div class="d-donut">
+    <svg width="130" height="130" viewBox="0 0 130 130">${segs}
+      <text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="22" font-weight="700" fill="#0f0f0f">${total.toLocaleString()}</text>
+      <text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="10" fill="#6b7280">users</text>
+    </svg>
+    <div class="d-donut-legend">${legend}</div>
+  </div>`;
+}
+function topCentersView(rows){
+  if (!rows.length) return '<div class="d-empty">No dispensary page views in range.</div>';
+  const max = Math.max(1, ...rows.map(r=>r.views));
+  return rows.map(r=>{
+    const w = Math.max(2, Math.round((r.views/max)*100));
+    const link = `/dispensary/${encodeURIComponent(r.slug)}/`;
+    return `<div class="d-bar">
+      <a class="lbl" href="${esc(link)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${esc(r.name||r.slug)}</a>
+      <span class="num">${r.views.toLocaleString()}</span>
+      <div class="trk"><span style="width:${w}%"></span></div>
+    </div>`;
+  }).join('');
+}
+async function loadAnalytics(range){
+  const fresh = $('ga-freshness');
+  const kp = $('ga-kpis');
+  kp.innerHTML = ['Total users','Sessions','Dispensary page views','Top channel']
+    .map(l=>`<div class="kpi"><div class="n" style="color:#bbb">—</div><div class="l">${l}</div></div>`).join('');
+  fresh.textContent = 'loading…';
+  let a;
+  try { a = await api('/api/admin/analytics?range='+range); }
+  catch { fresh.textContent = 'failed to load'; return; }
+
+  if (!a.configured) {
+    fresh.textContent = a.reason === 'ga4_api_error'
+      ? 'GA4 API error — ' + (a.detail||'').slice(0,160)
+      : 'GA4 not configured ('+(a.reason||'unknown')+')';
+    const msg = a.reason === 'ga4_api_error' && /PERMISSION_DENIED|403/i.test(a.detail||'')
+      ? 'Waiting for GA4 Property access to grant the service account Viewer. Once it lands, the dashboard will populate automatically.'
+      : (a.reason === 'missing_env_GA4_PROPERTY_ID' || a.reason === 'missing_env_GA4_SERVICE_ACCOUNT_JSON')
+        ? 'GA4 env vars not yet saved on Vercel.'
+        : 'GA4 data is not available yet.';
+    ['ga-channel','ga-sessions-spark','ga-views-spark','ga-top-centers'].forEach(id => { $(id).innerHTML = `<div class="d-empty">${esc(msg)}</div>`; });
+    return;
+  }
+
+  fresh.textContent = 'last ' + a.range + ' days · updated now';
+  const T = a.totals || {};
+  const kv = (n,l)=>`<div class="kpi"><div class="n">${(n||0).toLocaleString()}</div><div class="l">${l}</div></div>`;
+  kp.innerHTML = kv(T.totalUsers,'Total users')
+               + kv(T.sessions,'Sessions')
+               + kv(T.centerViews,'Dispensary page views')
+               + `<div class="kpi"><div class="n">${T.topChannel?T.topChannel.users.toLocaleString():'0'}</div><div class="l">Top channel${T.topChannel?' · '+esc(T.topChannel.channel):''}</div></div>`;
+  $('ga-channel').innerHTML = donut(a.usersByChannel||[]);
+  $('ga-sessions-spark').innerHTML = sparkline(a.sessionsOverTime||[], 'sessions');
+  $('ga-views-spark').innerHTML = sparkline(a.centerViewsOverTime||[], 'views');
+  $('ga-top-centers').innerHTML = topCentersView(a.topCenters||[]);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('#ga-range button[data-range]'); if (!b) return;
+  document.querySelectorAll('#ga-range button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  loadAnalytics(Number(b.dataset.range)||30);
+});
 
 async function loadClaims(){
   const { claims } = await api('/api/admin/claims?status=pending');

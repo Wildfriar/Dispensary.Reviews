@@ -21,6 +21,7 @@
     "us-atlas": "^3.0.1"
   },
   "dependencies": {
+    "@google-analytics/data": "^7.4.1",
     "better-auth": "^1.7.30",
     "dotenv": "^18.0.10",
     "mongodb": "^7.10.0"
