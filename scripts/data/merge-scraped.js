@@ -26,7 +26,7 @@ const lines = fs.readFileSync(JSONL, 'utf8').split('\n').filter(Boolean);
 const scraped = lines.map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
 console.log('scraped rows:', scraped.length);
 
-const counts = { phone: 0, email: 0, desc: 0, hoursDays: 0, products: 0, payments: 0, logo: 0, skipped: 0 };
+const counts = { phone: 0, email: 0, desc: 0, hoursDays: 0, products: 0, payments: 0, logo: 0, hero: 0, gallery: 0, skipped: 0 };
 
 for (const s of scraped) {
   const l = byId.get(s.id);
@@ -84,10 +84,28 @@ for (const s of scraped) {
     if (added) counts.payments++;
   }
 
-  // logo (favicon)
-  if (!l.logo && s.favicon && /^https?:\/\//i.test(s.favicon)) {
-    l.logo = s.favicon;
-    counts.logo++;
+  // logo — prefer scraped <img class="logo"> over favicon
+  if (!l.logo) {
+    if (s.logoImg && /^https?:\/\//i.test(s.logoImg)) { l.logo = s.logoImg; counts.logo++; }
+    else if (s.favicon && /^https?:\/\//i.test(s.favicon)) { l.logo = s.favicon; counts.logo++; }
+  }
+
+  // hero image (populates l.img)
+  if (!l.img && s.hero && /^https?:\/\//i.test(s.hero)) {
+    l.img = s.hero;
+    counts.hero++;
+  }
+
+  // gallery images (populates l.pics as array of {u, c})
+  if (s.gallery && s.gallery.length) {
+    if (!l.pics) l.pics = [];
+    const have = new Set(l.pics.map(p => p.u || p));
+    let added = 0;
+    for (const g of s.gallery) {
+      if (l.pics.length >= 6) break;
+      if (!have.has(g) && /^https?:\/\//i.test(g)) { l.pics.push({ u: g, c: '' }); have.add(g); added++; }
+    }
+    if (added) counts.gallery++;
   }
 }
 

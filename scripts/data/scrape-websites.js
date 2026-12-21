@@ -153,12 +153,91 @@ function extractFavicon(html, baseUrl) {
   try { return new URL('/favicon.ico', baseUrl).href; } catch { return ''; }
 }
 
+// Extracts a hero candidate + up to 4 gallery images + a logo candidate.
+// Only looks at the shop's own domain; skips tracking pixels, icons, and
+// small sprites. Returns absolute URLs.
+function extractImages(html, baseUrl) {
+  const out = { hero: '', gallery: [], logo: '' };
+  let baseHost = '';
+  try { baseHost = new URL(baseUrl).host; } catch { return out; }
+
+  // 1. og:image is the highest-signal hero candidate
+  let og = html.match(/<meta[^>]+property=["']og:image(?::url)?["'][^>]+content=["']([^"']+)["']/i)
+    || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image(?::url)?["']/i);
+  if (og) {
+    try { out.hero = new URL(og[1], baseUrl).href; } catch {}
+  }
+
+  // 2. All <img src> on the page with optional width/height attrs
+  const seen = new Set();
+  const candidates = [];
+  const imgRe = /<img\b([^>]+)>/gi;
+  let m;
+  while ((m = imgRe.exec(html)) !== null) {
+    const tag = m[1];
+    const srcM = tag.match(/(?:data-lazy-src|data-src|srcset|src)=["']([^"'\s]+)["']/i);
+    if (!srcM) continue;
+    let src = srcM[1].split(',')[0].trim().split(' ')[0]; // first entry of srcset
+    if (!src || src.startsWith('data:')) continue;
+    let abs;
+    try { abs = new URL(src, baseUrl).href; } catch { continue; }
+    // Keep only same-domain or well-known CDN assets
+    let host;
+    try { host = new URL(abs).host; } catch { continue; }
+    if (host !== baseHost && !/\.(wp\.com|cloudinary\.com|cloudfront\.net|shopify\.com|squarespace|wix\.com|wixstatic|imgix|imagekit|ctfassets|contentful|sanity\.io|googleusercontent\.com)/i.test(host)) continue;
+    if (seen.has(abs)) continue;
+    seen.add(abs);
+
+    // Reject clearly-icon / tracking / sprite images
+    if (/\b(favicon|icon|sprite|pixel|logo-?icon|avatar|spacer|blank|loader|loading|chevron|arrow|social)\b/i.test(abs)) continue;
+    if (/\.(svg|gif)(\?|$)/i.test(abs)) continue;
+
+    // Extract width/height if given
+    const wM = tag.match(/\bwidth=["']?(\d{2,4})/i);
+    const hM = tag.match(/\bheight=["']?(\d{2,4})/i);
+    const w = wM ? parseInt(wM[1], 10) : 0;
+    const h = hM ? parseInt(hM[1], 10) : 0;
+
+    // Classify logo by alt/class/src containing "logo"
+    const altM = tag.match(/\balt=["']([^"']*)["']/i);
+    const classM = tag.match(/\bclass=["']([^"']*)["']/i);
+    const isLogo = /\blogo\b/i.test((altM && altM[1]) || '') ||
+                   /\blogo\b/i.test((classM && classM[1]) || '') ||
+                   /\blogo[-_]?[a-z0-9]*\.(png|jpg|jpeg|webp)/i.test(abs);
+    if (isLogo && !out.logo) out.logo = abs;
+
+    // Skip anything smaller than 200×200 if dimensions are given
+    if (w && h && (w < 200 || h < 200)) continue;
+
+    // Score: bigger wins; prefer /wp-content/uploads, /images, /photos paths
+    let score = (w && h) ? (w * h) : 100000;
+    if (/\/(uploads|images|photos|gallery|wp-content)\//i.test(abs)) score += 50000;
+    if (isLogo) score -= 500000; // keep logos out of hero/gallery
+
+    candidates.push({ abs, score });
+  }
+
+  candidates.sort((a, b) => b.score - a.score);
+
+  // Hero fallback: largest non-logo if og:image missing
+  if (!out.hero && candidates.length) out.hero = candidates[0].abs;
+
+  // Gallery: next 4, unique, excluding the hero
+  for (const c of candidates) {
+    if (out.gallery.length >= 4) break;
+    if (c.abs === out.hero) continue;
+    out.gallery.push(c.abs);
+  }
+
+  return out;
+}
+
 async function scrapeOne(l) {
   const host = (() => { try { return new URL(l.web).origin; } catch { return null; } })();
   if (!host) return { id: l.id, error: 'bad-url' };
 
   const urls = [l.web, host + '/contact', host + '/about', host + '/hours', host + '/menu'];
-  const found = { phone: '', email: '', desc: '', hours: {}, products: [], payments: [], favicon: '', pagesHit: 0 };
+  const found = { phone: '', email: '', desc: '', hours: {}, products: [], payments: [], favicon: '', hero: '', gallery: [], logoImg: '', pagesHit: 0 };
 
   for (const url of urls) {
     const r = await fetchText(url);
@@ -181,8 +260,18 @@ async function scrapeOne(l) {
 
     if (!found.favicon) found.favicon = extractFavicon(html, r.finalUrl || url);
 
-    // Early exit if we already have the core bundle
-    if (found.phone && found.desc && Object.keys(found.hours).length >= 5) break;
+    // Images — always run on homepage, and on /about if gallery still short
+    if (url === l.web || (found.gallery.length < 3 && /\/about/.test(url))) {
+      const imgs = extractImages(html, r.finalUrl || url);
+      if (!found.hero && imgs.hero) found.hero = imgs.hero;
+      if (!found.logoImg && imgs.logo) found.logoImg = imgs.logo;
+      for (const g of imgs.gallery) {
+        if (found.gallery.length >= 4) break;
+        if (g !== found.hero && !found.gallery.includes(g)) found.gallery.push(g);
+      }
+    }
+
+    if (found.phone && found.desc && Object.keys(found.hours).length >= 5 && found.hero && found.gallery.length >= 3) break;
   }
 
   return { id: l.id, host, ...found };
