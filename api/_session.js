@@ -122,7 +122,7 @@ async function requireOwnership(req, res, ctx, listingSlug) {
 // A stolen session cookie can read admin data but cannot escalate privileges
 // or move money-adjacent state without the attacker re-authenticating via
 // email magic link within the window.
-async function requireFreshSession(req, res, ctx, maxAgeMinutes = 10) {
+async function requireFreshSession(req, res, ctx, maxAgeMinutes = 60) {
   const createdAt = ctx?.session?.createdAt;
   if (!createdAt) { json(res, 403, { error: 'session_stale', message: 'Re-authenticate to perform this action.' }); return false; }
   const ageMs = Date.now() - new Date(createdAt).getTime();
