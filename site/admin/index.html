@@ -197,8 +197,15 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
 .le-actions{display:flex;justify-content:flex-end;gap:10px;padding-top:16px;border-top:1px solid var(--line);margin-top:20px}
 .le-hours{display:grid;grid-template-columns:120px 1fr 1fr;gap:10px;align-items:center;margin-bottom:6px}
 .le-hours label{font-size:13px;color:#374151;font-weight:600}
-.le-pic-row{display:grid;grid-template-columns:1fr 1fr auto auto;gap:10px;align-items:center;margin-bottom:8px}
-.le-pic-row .thumb-sm{width:40px;height:40px;object-fit:cover;border-radius:6px;background:#f3f4f6;border:1px solid var(--line)}
+.le-pic-row{display:grid;grid-template-columns:72px 1fr 1fr auto;gap:10px;align-items:center;margin-bottom:10px}
+.le-pic-row .thumb-sm{width:72px;height:72px;object-fit:cover;border-radius:8px;background:#f3f4f6;border:1px solid var(--line);display:block}
+.le-pic-row .thumb-sm.empty{background:#f9fafb url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='1.6'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='9' cy='9' r='2'/><path d='m21 15-5-5L5 21'/></svg>") center/26px no-repeat}
+.le-preview{margin:4px 0 10px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fafaf6;display:block;max-width:420px}
+.le-preview img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover;background:#fafaf6}
+.le-preview.empty{height:170px;display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:13px;background:#fafaf6}
+.le-preview.logo{max-width:180px}
+.le-preview.logo img{max-height:180px;object-fit:contain;padding:10px;background:#fff}
+.le-preview.logo.empty{height:120px}
 .le-up{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--teal);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
 .le-up:hover{background:#f0fafa;border-color:var(--teal)}
 .le-up:disabled{opacity:.55;cursor:wait}
@@ -1130,26 +1137,37 @@ function renderLeTab(tab){
     const upBtn = (target) => `<button type="button" class="le-up" data-upload-to="${target}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Upload</button>`;
     const picRows = Array.from({ length: slots }, (_, i) => {
       const p = pics[i] || {};
+      const thumbHtml = p.u
+        ? `<img class="thumb-sm" id="le-pic-${i}-thumb" src="${esc(p.u)}" onerror="this.outerHTML='<span class=\\'thumb-sm empty\\' id=\\'le-pic-${i}-thumb\\'></span>'">`
+        : `<span class="thumb-sm empty" id="le-pic-${i}-thumb"></span>`;
       return `<div class="le-pic-row">
+        ${thumbHtml}
         <input type="url" id="le-pic-${i}-u" placeholder="https://… image URL" value="${esc(p.u||'')}">
         <input type="text" id="le-pic-${i}-c" placeholder="Caption (optional)" value="${esc(p.c||'')}">
         ${upBtn('le-pic-'+i+'-u')}
-        <img class="thumb-sm" src="${esc(p.u||'')}" onerror="this.style.visibility='hidden'">
       </div>`;
     }).join('');
+    const heroPreview = l.featuredImage
+      ? `<div class="le-preview" id="le-featuredImage-preview"><img src="${esc(l.featuredImage)}" alt="" onerror="this.parentElement.classList.add('empty');this.remove();this.parentElement.textContent='Image failed to load'"></div>`
+      : `<div class="le-preview empty" id="le-featuredImage-preview">No hero image yet</div>`;
+    const logoPreview = l.logo
+      ? `<div class="le-preview logo" id="le-logo-preview"><img src="${esc(l.logo)}" alt="" onerror="this.parentElement.classList.add('empty');this.remove();this.parentElement.textContent='Image failed to load'"></div>`
+      : `<div class="le-preview logo empty" id="le-logo-preview">No logo yet</div>`;
     body = `<div class="le-grid">
       <div class="le-field">
-        <label for="le-featuredImage">Hero / featured image URL</label>
+        <label for="le-featuredImage">Hero / featured image</label>
+        ${heroPreview}
         <div class="le-up-row">
-          <input id="le-featuredImage" name="featuredImage" type="url" value="${esc(l.featuredImage||'')}">
+          <input id="le-featuredImage" name="featuredImage" type="url" placeholder="https://… image URL" value="${esc(l.featuredImage||'')}">
           ${upBtn('le-featuredImage')}
         </div>
         <div class="hint">Appears at the top of the public page.</div>
       </div>
       <div class="le-field">
-        <label for="le-logo">Logo image URL</label>
+        <label for="le-logo">Logo</label>
+        ${logoPreview}
         <div class="le-up-row">
-          <input id="le-logo" name="logo" type="url" value="${esc(l.logo||'')}">
+          <input id="le-logo" name="logo" type="url" placeholder="https://… image URL" value="${esc(l.logo||'')}">
           ${upBtn('le-logo')}
         </div>
       </div>
@@ -1279,10 +1297,24 @@ document.getElementById('le-body').addEventListener('click', async (e) => {
       const r = await fetch(sig.uploadUrl, { method: 'POST', body: fd });
       if (!r.ok) { const body = await r.text(); throw new Error('Cloudinary ' + r.status + ': ' + body.slice(0, 200)); }
       const out = await r.json();
-      targetEl.value = out.secure_url || out.url || '';
-      // If there's a sibling preview thumb, refresh it
+      const url = out.secure_url || out.url || '';
+      targetEl.value = url;
+      // Refresh whichever preview goes with this field
       const row = btn.closest('.le-pic-row');
-      if (row) { const img = row.querySelector('.thumb-sm'); if (img) { img.src = targetEl.value; img.style.visibility = ''; } }
+      if (row) {
+        const old = row.querySelector('.thumb-sm');
+        const newImg = document.createElement('img');
+        newImg.className = 'thumb-sm';
+        newImg.id = old ? old.id : '';
+        newImg.src = url;
+        if (old) old.replaceWith(newImg); else row.prepend(newImg);
+      } else {
+        const prev = document.getElementById(targetId + '-preview');
+        if (prev) {
+          prev.classList.remove('empty');
+          prev.innerHTML = `<img src="${url}" alt="">`;
+        }
+      }
       setLeUpMsg(btn, 'ok', 'Uploaded. Click Save Changes.');
       setTimeout(() => setLeUpMsg(btn, null, ''), 4000);
     } catch (err) {
