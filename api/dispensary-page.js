@@ -653,7 +653,7 @@ module.exports = async (req, res) => {
 
     res.statusCode = 200;
     res.setHeader('content-type', 'text/html; charset=utf-8');
-    res.setHeader('cache-control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
+    res.setHeader('cache-control', 'public, max-age=0, must-revalidate, s-maxage=30, stale-while-revalidate=60');
     res.end(page(merged, stateName, stateCode));
   } catch (e) {
     console.error('[dispensary-page]', e);
