@@ -197,8 +197,16 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
 .le-actions{display:flex;justify-content:flex-end;gap:10px;padding-top:16px;border-top:1px solid var(--line);margin-top:20px}
 .le-hours{display:grid;grid-template-columns:120px 1fr 1fr;gap:10px;align-items:center;margin-bottom:6px}
 .le-hours label{font-size:13px;color:#374151;font-weight:600}
-.le-pic-row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center;margin-bottom:8px}
+.le-pic-row{display:grid;grid-template-columns:1fr 1fr auto auto;gap:10px;align-items:center;margin-bottom:8px}
 .le-pic-row .thumb-sm{width:40px;height:40px;object-fit:cover;border-radius:6px;background:#f3f4f6;border:1px solid var(--line)}
+.le-up{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--teal);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.le-up:hover{background:#f0fafa;border-color:var(--teal)}
+.le-up:disabled{opacity:.55;cursor:wait}
+.le-up svg{flex-shrink:0}
+.le-up-row{display:flex;gap:10px;align-items:center;margin-top:6px}
+.le-up-row input{flex:1}
+.le-up-progress{font-size:12px;color:var(--gray7);margin-left:8px}
+.le-up-err{font-size:12px;color:#dc2626;margin-left:8px}
 .le-owner{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fafaf6}
 .le-owner .em{font-weight:600;color:var(--ink)}
 .le-owner .since{color:#6b7280;font-size:12px}
@@ -1119,19 +1127,34 @@ function renderLeTab(tab){
   } else if (tab === 'media') {
     const pics = Array.isArray(l.pics) ? l.pics : [];
     const slots = Math.max(6, pics.length + 1);
+    const upBtn = (target) => `<button type="button" class="le-up" data-upload-to="${target}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Upload</button>`;
     const picRows = Array.from({ length: slots }, (_, i) => {
       const p = pics[i] || {};
       return `<div class="le-pic-row">
         <input type="url" id="le-pic-${i}-u" placeholder="https://… image URL" value="${esc(p.u||'')}">
         <input type="text" id="le-pic-${i}-c" placeholder="Caption (optional)" value="${esc(p.c||'')}">
+        ${upBtn('le-pic-'+i+'-u')}
         <img class="thumb-sm" src="${esc(p.u||'')}" onerror="this.style.visibility='hidden'">
       </div>`;
     }).join('');
     body = `<div class="le-grid">
-      ${leField('featuredImage','Hero / featured image URL', l.featuredImage, 'url', 'Appears at the top of the public page.')}
-      ${leField('logo','Logo image URL', l.logo, 'url')}
+      <div class="le-field">
+        <label for="le-featuredImage">Hero / featured image URL</label>
+        <div class="le-up-row">
+          <input id="le-featuredImage" name="featuredImage" type="url" value="${esc(l.featuredImage||'')}">
+          ${upBtn('le-featuredImage')}
+        </div>
+        <div class="hint">Appears at the top of the public page.</div>
+      </div>
+      <div class="le-field">
+        <label for="le-logo">Logo image URL</label>
+        <div class="le-up-row">
+          <input id="le-logo" name="logo" type="url" value="${esc(l.logo||'')}">
+          ${upBtn('le-logo')}
+        </div>
+      </div>
     </div>
-    <div class="le-field wide" style="margin-top:14px"><label>Photo gallery</label></div>
+    <div class="le-field wide" style="margin-top:14px"><label>Photo gallery</label><div class="hint">Upload to Cloudinary (JPG/PNG/WebP/GIF, up to ~10 MB). URL fills in automatically; click Save Changes to persist.</div></div>
     ${picRows}`;
   } else if (tab === 'products') {
     body = `<div class="le-grid">
@@ -1223,6 +1246,62 @@ function mergeLeTabIntoModel(){
   if ($('le-organizationName')) l.organizationName = v('le-organizationName');
   if ($('le-suspendReason')) l.suspendReason = v('le-suspendReason');
   ['isRecreational','isMedical','suspended'].forEach(k => { if ($('le-'+k)) l[k] = v('le-'+k); });
+}
+
+// ---- Cloudinary signed upload (Media tab) ----------------------------------
+document.getElementById('le-body').addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-upload-to]'); if (!btn) return;
+  const targetId = btn.dataset.uploadTo;
+  const targetEl = document.getElementById(targetId); if (!targetEl) return;
+  // Hidden file picker, one per click so it's always fresh
+  const picker = document.createElement('input');
+  picker.type = 'file';
+  picker.accept = 'image/jpeg,image/png,image/webp,image/gif';
+  picker.style.display = 'none';
+  document.body.appendChild(picker);
+  picker.onchange = async () => {
+    const file = picker.files && picker.files[0];
+    picker.remove();
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) { setLeUpMsg(btn, 'err', 'File too large (max 10 MB).'); return; }
+    btn.disabled = true;
+    setLeUpMsg(btn, 'progress', 'Signing…');
+    try {
+      const folder = 'dispensary/' + (_leListing?.slug || 'misc');
+      const sig = await api('/api/admin/upload?folder=' + encodeURIComponent(folder));
+      setLeUpMsg(btn, 'progress', 'Uploading…');
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('api_key', sig.apiKey);
+      fd.append('timestamp', sig.timestamp);
+      fd.append('signature', sig.signature);
+      fd.append('folder', sig.folder);
+      const r = await fetch(sig.uploadUrl, { method: 'POST', body: fd });
+      if (!r.ok) { const body = await r.text(); throw new Error('Cloudinary ' + r.status + ': ' + body.slice(0, 200)); }
+      const out = await r.json();
+      targetEl.value = out.secure_url || out.url || '';
+      // If there's a sibling preview thumb, refresh it
+      const row = btn.closest('.le-pic-row');
+      if (row) { const img = row.querySelector('.thumb-sm'); if (img) { img.src = targetEl.value; img.style.visibility = ''; } }
+      setLeUpMsg(btn, 'ok', 'Uploaded. Click Save Changes.');
+      setTimeout(() => setLeUpMsg(btn, null, ''), 4000);
+    } catch (err) {
+      setLeUpMsg(btn, 'err', (err && err.message) || 'Upload failed');
+    } finally {
+      btn.disabled = false;
+    }
+  };
+  picker.click();
+});
+function setLeUpMsg(btn, kind, msg) {
+  const row = btn.parentElement;
+  let el = row.querySelector('.le-up-progress, .le-up-err');
+  if (el) el.remove();
+  if (!msg) return;
+  el = document.createElement('span');
+  el.className = kind === 'err' ? 'le-up-err' : 'le-up-progress';
+  el.textContent = msg;
+  row.appendChild(el);
 }
 
 document.getElementById('le-form').addEventListener('submit', async (e) => {

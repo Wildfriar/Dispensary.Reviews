@@ -20,6 +20,7 @@ const HANDLERS = {
   listings:  require('../../lib/admin/listings.js'),
   me:        require('../../lib/admin/me.js'),
   stats:     require('../../lib/admin/stats.js'),
+  upload:    require('../../lib/admin/upload.js'),
   users:     require('../../lib/admin/users.js'),
 };
 
