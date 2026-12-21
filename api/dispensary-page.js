@@ -105,10 +105,28 @@ function notFound(res, slug) {
   res.end(`<!doctype html><html><head><meta charset="utf-8"><title>Dispensary not found | Dispensary.Reviews</title><meta name="robots" content="noindex"></head><body style="font:16px/1.6 system-ui;max-width:640px;margin:48px auto;padding:0 20px;color:#333"><h1>Dispensary not found</h1><p>We couldn't find a dispensary matching <code>${esc(slug)}</code>. It may have been removed or renamed.</p><p><a href="${SITE}/" style="color:#026873">\u2190 Back to directory</a></p></body></html>`);
 }
 
+// Is this listing "thick" enough to deserve indexing by search engines?
+// Thin listings (basic address + maybe a phone) risk triggering Google's
+// thin-content / doorway-page penalties if indexed at 50k+ scale. Allow a
+// listing to be indexed only when it has at least a basic bundle of
+// substance: tier is Select/Premium OR (phone AND (description OR hours OR
+// website)). Thin ones get <meta robots="noindex,follow"> so the links are
+// still crawlable but the page itself is kept out of the index.
+function isThick(l) {
+  const tier = String(l.featureTier || '').toLowerCase();
+  if (tier === 'premium' || tier === 'verified-pro' || tier === 'verified_pro' || tier === 'pro' || tier === 'select') return true;
+  const hasPhone = !!(l.phone || l.ph);
+  const hasDesc = !!(l.description && l.description.length >= 60);
+  const hasHours = !!(l.hours && Object.keys(l.hours).length >= 3);
+  const hasWeb = !!l.website;
+  return hasPhone && (hasDesc || hasHours || hasWeb);
+}
+
 // ------- Shared head + chrome -------
 function headHtml(l, stateName, stateCode, descBase, canonical, ogImg) {
   const title = `${l.name} \u2014 ${l.city}, ${stateName} Dispensary | Dispensary.Reviews`;
   const desc = descBase.length > 160 ? descBase.slice(0, 157) + '\u2026' : descBase;
+  const robots = isThick(l) ? 'index, follow' : 'noindex, follow';
   const addr = [l.address1, l.address2].filter(Boolean).join(', ');
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'CannabisStore', '@id': canonical + '#place',
@@ -131,7 +149,7 @@ function headHtml(l, stateName, stateCode, descBase, canonical, ogImg) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="${robots}">
 <link rel="canonical" href="${canonical}">
 <meta property="og:type" content="business.business">
 <meta property="og:title" content="${esc(l.name)} \u2014 ${esc(l.city)}, ${esc(stateName)}">

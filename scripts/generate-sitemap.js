@@ -110,11 +110,26 @@ for (const p of guideHub) push(`/guides/${p}`, { changefreq: 'monthly', priority
 for (const p of trailHub) push(`/trails/${p}`, { changefreq: 'monthly', priority: '0.6' });
 
 // 4. Dispensary detail URLs. Premium/select tiers get higher priority.
+// Thin Free listings (basic address, no phone/desc/hours/web) are kept OUT of
+// the sitemap to protect the whole domain from the thin-content signal Google
+// applies to directory sites. Pages still render and are reachable from
+// internal links; the SSR handler also emits <meta robots="noindex,follow">
+// for the same listings.
+function isThickForSitemap(l) {
+  const tier = (l.prem ? 'premium' : (l.tier || 'free'));
+  if (tier === 'premium' || tier === 'select') return true;
+  const hasPhone = !!l.ph;
+  const hasDesc = !!(l.desc && l.desc.length >= 60);
+  const hasHours = !!(l.hw && Object.keys(l.hw).length >= 3);
+  const hasWeb = !!l.web;
+  return hasPhone && (hasDesc || hasHours || hasWeb);
+}
+
 const dispUrls = D.listings
-  .filter((l) => l && l.id)
+  .filter((l) => l && l.id && isThickForSitemap(l))
   .map((l) => {
-    const priority = l.tier === 'premium' ? '0.9' : l.tier === 'select' ? '0.8' : '0.6';
-    const changefreq = l.tier ? 'weekly' : 'monthly';
+    const priority = l.prem || l.tier === 'premium' ? '0.9' : l.tier === 'select' ? '0.8' : '0.6';
+    const changefreq = l.tier || l.prem ? 'weekly' : 'monthly';
     return {
       loc: `${SITE}/dispensary/${l.id}/`,
       lastmod: TODAY,
