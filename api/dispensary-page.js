@@ -308,8 +308,11 @@ ${l.rating ? `<div class="rating"><span class="stars" aria-label="${l.rating} st
   var LAT=${Number(l.lat) || 'null'}, LON=${Number(l.lon) || 'null'}, STATE=${JSON.stringify(stateCode)}, SELF=${JSON.stringify(l.slug)};
   if(!LAT||!LON) return;
   var sec=document.getElementById('nearby-section'); sec.hidden=false;
-  fetch('/api/listings?near='+LAT+','+LON+'&limit=7').then(function(r){return r.json();}).then(function(j){
-    var items=(j.listings||[]).filter(function(x){return x.slug!==SELF;}).slice(0,6);
+  fetch('/api/listings?state='+encodeURIComponent(STATE)+'&limit=100').then(function(r){return r.json();}).then(function(j){
+    var all=(j.listings||[]).filter(function(x){return x.slug!==SELF && x.lat && x.lon;});
+    all.forEach(function(x){ var dx=x.lat-LAT, dy=x.lon-LON; x._d=dx*dx+dy*dy; });
+    all.sort(function(a,b){return a._d-b._d;});
+    var items=all.slice(0,6);
     var grid=document.getElementById('nearby-grid'); var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
     grid.innerHTML=items.map(function(d){
       var img=d.featuredImage?'<div class="nimg"><img src="'+esc(d.featuredImage)+'" alt="" loading="lazy"></div>':'<div class="nimg"></div>';
