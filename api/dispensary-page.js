@@ -13,7 +13,7 @@ const SITE = 'https://dispensary.reviews';
 // requested slug but the slug is in this map, it 301s to the canonical URL —
 // keeping every pre-2026-12-migration URL alive.
 let SLUG_ALIASES = {};
-try { SLUG_ALIASES = require('./slug-aliases.json'); }
+try { SLUG_ALIASES = require('./_slug-aliases.json'); }
 catch (e) { /* non-fatal: handler still serves canonical slugs */ }
 
 const STATE_NAMES = {
