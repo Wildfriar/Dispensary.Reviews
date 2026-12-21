@@ -953,7 +953,7 @@ function checkout(plan,bill,lid){plan=PLANS[plan]?plan:'select';bill=bill==='m'?
   <label>Name on card<input autocomplete="cc-name" data-cc></label><label>Card number<input inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" maxlength="23" data-cc id="ccnum"></label>
   <div class="g3"><label>Expiry<input inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" maxlength="7" data-cc id="ccexp"></label><label>CVC<input inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4" data-cc></label><label>Billing ZIP<input inputmode="numeric" autocomplete="postal-code" maxlength="10" data-cc></label></div>
   <p class="secure">🔒 Once connected, card details go straight to the payment processor and never touch Dispensary.Reviews servers.</p></section>
- <label class="cb"><input type="checkbox" required> I agree to the <a href="/legal/terms/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/legal/privacy/" target="_blank" rel="noopener">Privacy Policy</a><span id="ckren"></span>.</label>
+ <label class="cb"><input type="checkbox" required><span>I agree to the <a href="/legal/terms/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/legal/privacy/" target="_blank" rel="noopener">Privacy Policy</a><span id="ckren"></span>.</span></label>
  <div class="ckerr" id="ckerr"></div>
  <button class="btn-tl ckgo" type="submit" id="ckgo"></button><p class="cktos">By continuing you agree to our <a href="/legal/terms/" target="_blank" rel="noopener">Terms of Service</a> and <a href="/legal/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</p></form></div>
  <aside class="cksum"><h3>Order summary</h3><div id="cksum"></div></aside></div>`}

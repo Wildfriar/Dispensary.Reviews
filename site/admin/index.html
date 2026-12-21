@@ -818,6 +818,7 @@ async function loadUsers(page=1){
           ${['user','owner','admin'].map(r=>`<option value="${r}" ${r===u.role?'selected':''}>${r}</option>`).join('')}
         </select>
         <button class="btn gray" data-sus="${u.id}" data-cur="${u.suspended?1:0}">${u.suspended?'Unsuspend':'Suspend'}</button>
+        <button class="btn danger" data-del-user="${u.id}" data-email="${esc(u.email||'')}" data-owned="${u.ownedListingIds.length}" ${u.id===_me?'disabled title="Use My Profile to delete your own account"':''}>Delete</button>
       </td>
     </tr>`).join('') + '</tbody></table>' + renderPager(page, total, limit);
   $('users-list').querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{
@@ -842,6 +843,19 @@ async function loadUsers(page=1){
     await api('/api/admin/users',{method:'PATCH',body:JSON.stringify({userId:b.dataset.sus,suspended:b.dataset.cur==='0'})});
     loadUsers(page);
   });
+  $('users-list').querySelectorAll('[data-del-user]').forEach(b=>b.onclick=()=>{
+    confirmDeleteUser(b.dataset.delUser, b.dataset.email, parseInt(b.dataset.owned,10)||0, page);
+  });
+}
+
+function confirmDeleteUser(userId, email, owned, page){
+  _lxPending = { kind: 'user', userId, page };
+  $('lx-confirm-title').textContent = 'Delete this user?';
+  const ownedLine = owned > 0
+    ? `This user owns <strong>${owned} listing${owned===1?'':'s'}</strong>; the ownership link will be removed and the listings revert to free-unclaimed. The listings themselves stay.`
+    : '';
+  $('lx-confirm-msg').innerHTML = `This permanently removes <strong>${esc(email||'this user')}</strong>, their profile, sessions, and all auth records. ${ownedLine} This can&rsquo;t be undone.`;
+  $('lx-confirm').classList.add('on');
 }
 
 function loadTab(tab){
@@ -1016,11 +1030,17 @@ $('lx-confirm-cancel').onclick = () => { _lxPending = null; $('lx-confirm').clas
 $('lx-confirm').addEventListener('click', (e) => { if (e.target === e.currentTarget) { _lxPending = null; $('lx-confirm').classList.remove('on'); } });
 $('lx-confirm-ok').onclick = async () => {
   if (!_lxPending) return;
-  const id = _lxPending; _lxPending = null;
+  const p = _lxPending; _lxPending = null;
   $('lx-confirm').classList.remove('on');
   try {
-    await api('/api/admin/listings', { method: 'DELETE', body: JSON.stringify({ id }) });
-    loadListings();
+    if (p && typeof p === 'object' && p.kind === 'user') {
+      await api('/api/admin/users', { method: 'DELETE', body: JSON.stringify({ userId: p.userId, confirm: true }) });
+      loadUsers(p.page || 1);
+    } else {
+      const id = typeof p === 'string' ? p : (p && p.id);
+      await api('/api/admin/listings', { method: 'DELETE', body: JSON.stringify({ id }) });
+      loadListings();
+    }
   } catch (err) {
     if (err.message !== 'auth') alert('Delete failed: ' + (err.message || 'unknown'));
   }

@@ -278,7 +278,7 @@ ${l.rating ? `<div class="rating"><span class="stars" aria-label="${l.rating} st
 <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 9h18v12H3zM2 9l3-6h14l3 6M9 21v-7h6v7"/></svg><div><small>Business type</small><p>${esc(type)}</p></div></div>
 <p class="note">Basic directory information. Details may change; owners can claim this listing to verify and update it.</p>
 </article>
-<aside class="card owner"><div class="eyebrow">For business owners</div><h2>Make your listing stand out.</h2><p>Give visitors a more complete picture of your business with an enhanced profile.</p><ul><li>Business logo and photo gallery</li><li>Expanded business information</li><li>Enhanced visibility and branding</li></ul><a class="btn primary" href="${SITE}/for-dispensaries/">Explore paid listings</a><a class="btn secondary" href="${SITE}/for-dispensaries/">Request a listing correction</a></aside>
+<aside class="card owner"><div class="eyebrow">For business owners</div><h2>Make your listing stand out.</h2><p>Give visitors a more complete picture of your business with an enhanced profile.</p><ul><li>Business logo and photo gallery</li><li>Expanded business information</li><li>Enhanced visibility and branding</li></ul><a class="btn primary" href="${SITE}/for-dispensaries/?claim=${encodeURIComponent(l.slug)}">Claim Your Listing</a><a class="btn secondary" href="${SITE}/for-dispensaries/">Request a listing correction</a></aside>
 </div></main>
 ${footerHtml(stateName, stateCode)}`;
 }
