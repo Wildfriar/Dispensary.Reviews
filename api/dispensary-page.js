@@ -65,6 +65,65 @@ function initialsOf(name) {
     .slice(0, 2).map(w => w[0].toUpperCase()).join('') || (name || '?')[0];
 }
 
+// Turn any YouTube URL (watch, youtu.be, shorts, embed, channel, @handle,
+// /user/, /c/) into an embeddable src. Returns '' for anything it can't
+// confidently embed.
+function youtubeEmbedSrc(raw) {
+  if (!raw) return '';
+  let u;
+  try { u = new URL(raw); } catch { return ''; }
+  const host = u.hostname.replace(/^www\./, '');
+  if (host !== 'youtube.com' && host !== 'youtu.be' && host !== 'm.youtube.com' && host !== 'youtube-nocookie.com') return '';
+  // Video id forms
+  let videoId = '';
+  if (host === 'youtu.be') videoId = u.pathname.slice(1).split('/')[0];
+  else if (u.searchParams.get('v')) videoId = u.searchParams.get('v');
+  else {
+    const m = u.pathname.match(/^\/(?:embed|shorts|v)\/([A-Za-z0-9_-]{6,})/);
+    if (m) videoId = m[1];
+  }
+  if (videoId && /^[A-Za-z0-9_-]{6,}$/.test(videoId)) {
+    return `https://www.youtube-nocookie.com/embed/${videoId}`;
+  }
+  // Channel / handle / user fallback: embed the channel's uploads playlist
+  // via videoseries. For /channel/UCxxxx, the uploads playlist is UUxxxx.
+  const chm = u.pathname.match(/^\/channel\/(UC[A-Za-z0-9_-]{10,})/);
+  if (chm) return `https://www.youtube-nocookie.com/embed/videoseries?list=UU${chm[1].slice(2)}`;
+  // Handles and /user/ can't be embedded without the Data API resolving to a
+  // channel id; give up here so the page doesn't render a broken iframe.
+  return '';
+}
+
+// Allow only iframes from a trusted video host. Returns clean HTML or ''.
+function sanitizeVideoEmbed(raw) {
+  if (!raw) return '';
+  const s = String(raw);
+  const m = s.match(/<iframe\b[^>]*?\bsrc=["']([^"']+)["'][^>]*>\s*<\/iframe>/i);
+  if (!m) return '';
+  let src;
+  try { src = new URL(m[1]); } catch { return ''; }
+  if (src.protocol !== 'https:') return '';
+  const host = src.hostname.replace(/^www\./, '');
+  const ok = new Set([
+    'player.vimeo.com', 'youtube.com', 'youtube-nocookie.com',
+    'fast.wistia.net', 'fast.wistia.com', 'embed.wistia.com',
+  ]);
+  if (!ok.has(host)) return '';
+  return `<iframe src="${esc(src.toString())}" width="100%" height="420" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="Embedded video"></iframe>`;
+}
+
+// Normalize a Google Maps / Business Profile share URL for the "See reviews"
+// CTA. Only https Google-owned hosts; otherwise returns ''.
+function safeGoogleMapsUrl(raw) {
+  if (!raw) return '';
+  let u; try { u = new URL(raw); } catch { return ''; }
+  if (u.protocol !== 'https:') return '';
+  const host = u.hostname.replace(/^www\./, '');
+  const ok = new Set(['maps.app.goo.gl', 'goo.gl', 'google.com', 'maps.google.com', 'google.co.uk']);
+  if (!ok.has(host)) return '';
+  return u.toString();
+}
+
 function fmtTime(t) {
   const m = String(t).match(/^(\d{1,2}):?(\d{0,2})/);
   if (!m) return t;
@@ -403,8 +462,27 @@ ${HEADER_HTML}
 <section class="card" id="overview"><div class="kicker">Premium profile \u00b7 ${esc(l.city)}</div><h2>Get to know ${esc(l.name)}</h2>${l.description ? `<p>${esc(l.description)}</p>` : `<p>${esc(l.name)} is a licensed cannabis dispensary serving ${esc(l.city)} and the surrounding area.</p>`}
 <div class="featuregrid"><div class="feature"><span class="icon">\u2302</span><strong>Local retail destination</strong><p>Serving ${esc(l.city)}, ${esc(stateName)}.</p></div><div class="feature"><span class="icon">\u25ce</span><strong>Education-oriented staff</strong><p>Knowledgeable team ready to help.</p></div><div class="feature"><span class="icon">\u25a4</span><strong>Curated menu</strong><p>Selected flower, pre-rolls, edibles and more.</p></div><div class="feature"><span class="icon">P</span><strong>On-site parking</strong><p>Ample space for visitors.</p></div></div></section>
 ${photos.length ? `<section class="card" id="gallery"><div class="kicker">Photo gallery</div><h2>Explore ${esc(l.name)}</h2><div class="gallery">${photos.map(p => `<div class="photo"><img src="${esc(p.u)}" alt="${esc(p.c || l.name)}" loading="lazy">${p.c ? `<span>${esc(p.c)}</span>` : ''}</div>`).join('')}</div><p class="fine" style="margin-top:12px">Photographs of ${esc(l.name)}.</p></section>` : ''}
+${(() => {
+  const yt = youtubeEmbedSrc(l.youtubeUrl);
+  const vid = sanitizeVideoEmbed(l.videoEmbed);
+  if (!yt && !vid) return '';
+  return `<section class="card" id="video"><div class="kicker">Video</div><h2>Watch ${esc(l.name)}</h2>
+  ${yt ? `<div style="position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#000"><iframe src="${esc(yt)}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" title="${esc(l.name)} video"></iframe></div>` : ''}
+  ${vid ? `<div style="margin-top:${yt ? '14px' : '0'};border-radius:10px;overflow:hidden">${vid}</div>` : ''}
+  </section>`;
+})()}
 ${(prod.length || am.length) ? `<section class="card" id="assortment"><div class="kicker">Business information</div><h2>Products &amp; amenities</h2>${prod.length ? `<p>Product categories available at this dispensary.</p><div class="tags">${prod.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>` : ''}${am.length ? `<p style="margin-top:14px">Amenities &amp; services</p><div class="tags">${am.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>` : ''}<div class="notice">Live catalog data is not represented here. Confirm current availability and prices with the dispensary.</div></section>` : ''}
-${l.rating ? `<section class="card" id="reviews"><div class="kicker">Independent customer feedback</div><h2>Ratings &amp; reviews</h2><div class="review"><div class="ratingnumber">${Number(l.rating).toFixed(1)}</div><div><div class="stars">${stars}</div><h3>${l.reviewCount || 0} review${l.reviewCount === 1 ? '' : 's'}</h3><p class="muted">Rating displayed on Dispensary.Reviews.</p></div></div><p class="fine">Premium membership is a paid placement designation. It does not influence customer ratings or review moderation.</p></section>` : ''}
+${(() => {
+  const gmUrl = safeGoogleMapsUrl(l.googleMapsUrl);
+  if (!l.rating && !gmUrl) return '';
+  const inner = l.rating
+    ? `<div class="review"><div class="ratingnumber">${Number(l.rating).toFixed(1)}</div><div><div class="stars">${stars}</div><h3>${l.reviewCount || 0} review${l.reviewCount === 1 ? '' : 's'}</h3><p class="muted">Rating displayed on Dispensary.Reviews.</p></div></div>`
+    : '';
+  const gcta = gmUrl
+    ? `<p style="margin-top:14px"><a class="btn primary" href="${esc(gmUrl)}" target="_blank" rel="noopener nofollow">See reviews on Google \u2192</a> <span class="fine" style="margin-left:8px">Opens Google Maps in a new tab.</span></p>`
+    : '';
+  return `<section class="card" id="reviews"><div class="kicker">Independent customer feedback</div><h2>Ratings &amp; reviews</h2>${inner}${gcta}<p class="fine">Premium membership is a paid placement designation. It does not influence customer ratings or review moderation.</p></section>`;
+})()}
 <section class="card" id="visit"><div class="kicker">Geography &amp; visitor information</div><h2>${esc(l.city)} location</h2><p>${esc(fullAddr)}. <a href="${dir}" target="_blank" rel="noopener">Get directions \u2192</a></p><iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${mapQ}&amp;t=&amp;z=12&amp;output=embed" title="Map of ${esc(l.name)}"></iframe></section>
 <section class="card" id="faq"><div class="kicker">Know before you go</div><h2>Frequently asked questions</h2>
 <details open><summary><b>What type of dispensary is this?</b></summary><p>${esc(l.name)} is a ${rec && med ? 'adult-use and medical' : rec ? 'adult-use recreational' : med ? 'medical' : 'licensed cannabis'} dispensary in ${esc(l.city)}, ${esc(stateName)}.</p></details>

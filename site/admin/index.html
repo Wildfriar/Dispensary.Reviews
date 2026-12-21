@@ -1173,7 +1173,22 @@ function renderLeTab(tab){
       </div>
     </div>
     <div class="le-field wide" style="margin-top:14px"><label>Photo gallery</label><div class="hint">Upload to Cloudinary (JPG/PNG/WebP/GIF, up to ~10 MB). URL fills in automatically; click Save Changes to persist.</div></div>
-    ${picRows}`;
+    ${picRows}
+    <div class="le-field wide" style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line)">
+      <label for="le-youtubeUrl">YouTube video</label>
+      <input id="le-youtubeUrl" name="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=\u2026 or https://youtu.be/\u2026" value="${esc(l.youtubeUrl||'')}">
+      <div class="hint">Paste any YouTube watch URL, youtu.be short link, or embed URL. Rendered as an inline video player. <strong>Shown on Verified Pro listings only.</strong></div>
+    </div>
+    <div class="le-field wide">
+      <label for="le-videoEmbed">Custom video embed (advanced)</label>
+      <textarea id="le-videoEmbed" name="videoEmbed" placeholder='&lt;iframe src="https://player.vimeo.com/video/\u2026" width="560" height="315" allowfullscreen&gt;&lt;/iframe&gt;'>${esc(l.videoEmbed||'')}</textarea>
+      <div class="hint">Full iframe HTML for a non-YouTube host (Vimeo, Wistia). Only iframes from <code>player.vimeo.com</code>, <code>fast.wistia.net</code>, <code>embed.wistia.com</code>, or <code>youtube.com</code> / <code>youtube-nocookie.com</code> render on the page; anything else is dropped. For YouTube, use the field above. <strong>Pro only.</strong></div>
+    </div>
+    <div class="le-field wide">
+      <label for="le-googleMapsUrl">Google Maps / Business Profile link</label>
+      <input id="le-googleMapsUrl" name="googleMapsUrl" type="url" placeholder="https://maps.app.goo.gl/\u2026 or https://www.google.com/maps/place/\u2026" value="${esc(l.googleMapsUrl||'')}">
+      <div class="hint">Paste the listing's Google Maps share link. The Pro page shows a &ldquo;See reviews on Google &rarr;&rdquo; CTA that opens it. <strong>Pro only.</strong></div>
+    </div>`;
   } else if (tab === 'products') {
     body = `<div class="le-grid">
       ${leTextarea('productCategories','Product categories', (l.productCategories||[]).join('\n'), 'One per line. Example: Flower, Edibles, Vapes.')}
@@ -1248,6 +1263,9 @@ function mergeLeTabIntoModel(){
   // Media
   if ($('le-featuredImage')) l.featuredImage = v('le-featuredImage');
   if ($('le-logo')) l.logo = v('le-logo');
+  if ($('le-youtubeUrl')) l.youtubeUrl = v('le-youtubeUrl');
+  if ($('le-videoEmbed')) l.videoEmbed = v('le-videoEmbed');
+  if ($('le-googleMapsUrl')) l.googleMapsUrl = v('le-googleMapsUrl');
   if ($('le-pic-0-u')) {
     const pics = [];
     for (let i = 0; i < 20; i++) { const u = v('le-pic-'+i+'-u'); const c = v('le-pic-'+i+'-c'); if (u) pics.push({ u, c: c || '' }); else if (!$('le-pic-'+i+'-u')) break; }
