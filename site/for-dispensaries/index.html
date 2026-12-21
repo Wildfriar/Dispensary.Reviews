@@ -61,14 +61,32 @@ main.wrap{max-width:1092px;padding:20px clamp(16px,1.75vw,28px) 40px}
 <section class="hero">
 <h1>Own a dispensary? Make Dispensary.Reviews your storefront.</h1>
 <p>Claim your listing in minutes. Upgrade to Select or Premium to control your story, publish your gallery, and be the first result shoppers see in your city.</p>
-<a class="btn primary" href="mailto:hello@dispensary.reviews?subject=Claim%20my%20listing" style="display:inline-block;margin-top:10px">Claim your listing</a>
+<a class="btn primary pbtn" data-tier="free" href="/checkout/free/m/" style="display:inline-block;margin-top:10px">Claim your listing</a>
 </section>
 
 <section class="tiers">
-<div class="tier"><div class="kicker">Starter</div><h2>Free &amp; Claimed</h2><div class="price">$0<small> / forever</small></div><p>Verify you&rsquo;re the owner and keep your directory information accurate.</p><ul><li>Business name, address and phone</li><li>Edit hours and amenities</li><li>Reply to review correction requests</li></ul><a class="btn" href="mailto:hello@dispensary.reviews?subject=Claim%20my%20listing">Claim free</a></div>
-<div class="tier featured"><div class="kicker">Most popular</div><h2>Select</h2><div class="price">$79<small> / mo</small></div><p>A verified business profile with the information shoppers need to pick you.</p><ul><li>SELECT LISTING badge in search</li><li>Store logo and photo gallery</li><li>Expanded about + products &amp; amenities</li><li>Payment-method badges and hours block</li><li>Business inquiry button</li></ul><a class="btn primary" href="mailto:hello@dispensary.reviews?subject=Upgrade%20to%20Select">Go Select</a></div>
-<div class="tier"><div class="kicker">Full brand page</div><h2>Premium</h2><div class="price">$199<small> / mo</small></div><p>A dedicated, full-width business profile without competitor advertising.</p><ul><li>Full-width hero photography</li><li>Expanded brand story and gallery</li><li>Interactive Leaflet map with pin</li><li>Products, amenities and FAQ sections</li><li>Highest placement in search &amp; city guides</li><li>No competitor ads on your page</li></ul><a class="btn primary" href="mailto:hello@dispensary.reviews?subject=Upgrade%20to%20Premium">Go Premium</a></div>
+<div class="tier"><div class="kicker">Starter</div><h2>Free &amp; Claimed</h2><div class="price">$0<small> / forever</small></div><p>Verify you&rsquo;re the owner and keep your directory information accurate.</p><ul><li>Business name, address and phone</li><li>Edit hours and amenities</li><li>Reply to review correction requests</li></ul><a class="btn pbtn" data-tier="free" href="/checkout/free/m/">Claim free</a></div>
+<div class="tier featured"><div class="kicker">Most popular</div><h2>Select</h2><div class="price">$79<small> / mo</small></div><p>A verified business profile with the information shoppers need to pick you.</p><ul><li>SELECT LISTING badge in search</li><li>Store logo and photo gallery</li><li>Expanded about + products &amp; amenities</li><li>Payment-method badges and hours block</li><li>Business inquiry button</li></ul><a class="btn primary pbtn" data-tier="select" href="/checkout/select/m/">Go Select</a></div>
+<div class="tier"><div class="kicker">Full brand page</div><h2>Premium</h2><div class="price">$199<small> / mo</small></div><p>A dedicated, full-width business profile without competitor advertising.</p><ul><li>Full-width hero photography</li><li>Expanded brand story and gallery</li><li>Interactive Leaflet map with pin</li><li>Products, amenities and FAQ sections</li><li>Highest placement in search &amp; city guides</li><li>No competitor ads on your page</li></ul><a class="btn primary pbtn" data-tier="premium" href="/checkout/premium/m/">Go Premium</a></div>
 </section>
+<script>
+(function(){
+  var slug=new URLSearchParams(location.search).get('claim');
+  if(!slug) return;
+  fetch('/api/dispensary?slug='+encodeURIComponent(slug))
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(d){
+      if(!d||!d._id) return;
+      document.querySelectorAll('a.pbtn').forEach(function(a){
+        var t=a.getAttribute('data-tier');
+        a.setAttribute('href','/checkout/'+t+'/m/'+d._id+'/');
+      });
+      var n=document.getElementById('claim-ctx');
+      if(n) n.textContent='Claiming: '+(d.name||slug);
+    })
+    .catch(function(){});
+})();
+</script>
 
 <section class="card">
 <h2>How claiming works</h2>
