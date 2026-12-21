@@ -113,6 +113,46 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
 .d-ga-stat{font:700 22px Inter;color:var(--ink);line-height:1;margin:2px 0 2px}
 .d-ga-sub{font-size:12px;color:var(--gray7)}
 .d-empty{padding:18px;text-align:center;color:var(--gray7);font-size:13px;border:1px dashed var(--line);border-radius:10px;background:#fafaf6}
+/* Listings panel (Sobriety Select–style) */
+.lx-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:0 0 18px;flex-wrap:wrap}
+.lx-head-right{display:flex;align-items:center;gap:12px}
+.lx-count{font-size:14px;color:var(--gray7);font-weight:600}
+.lx-toolbar{display:flex;gap:10px;margin:0 0 16px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.lx-search{flex:1;min-width:280px;display:flex;align-items:center;gap:8px;background:#fafaf6;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:#64748b}
+.lx-search input{border:0;background:transparent;flex:1;outline:none;font-size:14px;color:var(--ink)}
+.lx-state{width:140px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff}
+.lx-tier{width:200px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff}
+.lx-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lx-table{width:100%;border-collapse:collapse}
+.lx-table th{text-align:left;font:600 12px Inter;color:var(--gray7);padding:14px 16px;border-bottom:1px solid var(--line);text-transform:none;letter-spacing:0;background:#fafaf6}
+.lx-table td{padding:16px;border-bottom:1px solid #f1f1ec;vertical-align:middle;font-size:14px;color:var(--ink)}
+.lx-table tr:last-child td{border-bottom:0}
+.lx-table tr:hover td{background:#fcfcf8}
+.lx-chk{width:16px;height:16px;cursor:pointer;accent-color:var(--teal)}
+.lx-name{font-weight:600;color:var(--ink);line-height:1.3}
+.lx-desc{color:#6b7280;font-size:12.5px;margin-top:2px;max-width:260px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.lx-slug{font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;color:#9ca3af;display:block;margin-top:2px}
+.lx-loc{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.lx-loc svg{color:#9ca3af;flex-shrink:0}
+.lx-chip{display:inline-block;padding:3px 9px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--ink);background:#fff;margin:1px 2px 1px 0;white-space:nowrap}
+.lx-chip.more{background:#f1f1ec;color:var(--gray7);border-color:transparent}
+.lx-pill-tier{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid}
+.lx-pill-tier.premium{background:#fef3c7;color:#92400e;border-color:#fde68a}
+.lx-pill-tier.select{background:#fef9c3;color:#854d0e;border-color:#fde047}
+.lx-pill-tier.free-claimed{background:#e0f2fe;color:#075985;border-color:#bae6fd}
+.lx-pill-tier.free{background:#f3f4f6;color:#4b5563;border-color:#e5e7eb}
+.lx-contact{color:var(--teal);font-size:13px;word-break:break-word}
+.lx-contact:hover{text-decoration:underline}
+.lx-actions{display:inline-flex;gap:4px;align-items:center}
+.lx-icn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#64748b;cursor:pointer;text-decoration:none}
+.lx-icn:hover{background:#fafaf6;color:var(--teal)}
+.lx-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap;color:var(--gray7);font-size:13px}
+.lx-foot .pg{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;font-size:13px}
+.lx-foot .pg[disabled]{opacity:.4;cursor:not-allowed}
+.lx-foot .pg.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lx-foot .pg-group{display:inline-flex;gap:4px;align-items:center}
+.lx-foot input.pg-jump{width:48px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;text-align:center;font-size:13px;color:var(--ink)}
+.lx-foot select.rpp{padding:5px 8px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff}
 @media (max-width:760px){.layout{grid-template-columns:1fr}nav.side{display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}nav.side a{white-space:nowrap}main{padding:16px}}
 </style>
 <!-- perf-polish-applied -->
@@ -213,11 +253,23 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
       </section>
 
       <section class="panel" id="p-listings">
-        <h2>Listings</h2>
-        <div class="toolbar">
-          <input type="search" id="l-q" placeholder="Search by name, city, slug…">
-          <input type="text" id="l-state" placeholder="State (CA, CO…)" style="max-width:120px">
-          <select id="l-tier" style="max-width:200px">
+        <div class="lx-head">
+          <div>
+            <h2 style="margin:0">Listings</h2>
+            <p class="d-sub" style="margin:4px 0 0">Manage and monitor every dispensary in the directory</p>
+          </div>
+          <div class="lx-head-right">
+            <span id="l-count" class="lx-count">— listings</span>
+          </div>
+        </div>
+
+        <div class="lx-toolbar">
+          <div class="lx-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="l-q" placeholder="Search by name, city, slug…" autocomplete="off">
+          </div>
+          <input type="text" id="l-state" placeholder="State (CA, CO…)" class="lx-state">
+          <select id="l-tier" class="lx-tier">
             <option value="">All tiers</option>
             <option value="premium">Verified Pro</option>
             <option value="select">Select</option>
@@ -226,6 +278,7 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
           </select>
           <button class="btn" id="l-go">Search</button>
         </div>
+
         <div id="listings-list"></div>
       </section>
 
@@ -495,52 +548,112 @@ function renderPager(page, total, limit){
 }
 
 const TIER_OPTS = [['','Free — unclaimed'],['claimed','Free — claimed'],['select','Select'],['premium','Verified Pro']];
-function tierLabel(l){
-  if (l.featureTier === 'premium') return '<span class="pill" style="background:var(--gold);color:#1a1300">Verified Pro</span>';
-  if (l.featureTier === 'select') return '<span class="pill owner">Select</span>';
-  if (l.owner) return '<span class="pill" style="background:#023E73;color:#fff">Free — claimed</span>';
-  return '<span class="pill">Free — unclaimed</span>';
+function tierPill(l){
+  if (l.featureTier === 'premium') return '<span class="lx-pill-tier premium">Verified Pro</span>';
+  if (l.featureTier === 'select') return '<span class="lx-pill-tier select">Select</span>';
+  if (l.owner) return '<span class="lx-pill-tier free-claimed">Claimed</span>';
+  return '<span class="lx-pill-tier free">Free</span>';
 }
-async function loadListings(page=1){
+const MAP_PIN_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+const OPEN_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
+const DOTS_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
+function chips(l){
+  const out = [];
+  if (l.mainTag) out.push(`<span class="lx-chip">${esc(l.mainTag)}</span>`);
+  if (l.isRecreational) out.push('<span class="lx-chip">Recreational</span>');
+  if (l.isMedical) out.push('<span class="lx-chip">Medical</span>');
+  if (l.suspended) out.push('<span class="lx-chip" style="background:#fef2f2;color:#991b1b;border-color:#fecaca">Suspended</span>');
+  return out.join(' ') || '<span style="color:#9ca3af;font-size:12px">—</span>';
+}
+let _listingsPage = 1, _listingsLimit = 10;
+async function loadListings(page){
+  if (typeof page === 'number') _listingsPage = Math.max(1, page);
   const q = encodeURIComponent($('l-q').value||'');
   const state = encodeURIComponent($('l-state').value||'');
   const tier = encodeURIComponent($('l-tier').value||'');
-  const limit = 50;
-  const { listings, total } = await api(`/api/admin/listings?q=${q}&state=${state}&tier=${tier}&page=${page}&limit=${limit}`);
+  const { listings, total } = await api(`/api/admin/listings?q=${q}&state=${state}&tier=${tier}&page=${_listingsPage}&limit=${_listingsLimit}`);
+  if ($('l-count')) $('l-count').textContent = total.toLocaleString() + ' listings';
   if (!listings.length){ $('listings-list').innerHTML='<div class="empty">No matches.</div>'; return; }
-  $('listings-list').innerHTML = `<p style="color:var(--gray7);font-size:13px;margin:0 0 10px">${total.toLocaleString()} results</p>` +
-    '<table><thead><tr><th></th><th>Name</th><th>City</th><th>Tier</th><th>Owner</th><th>Plan control</th><th>Rating</th><th>Status</th><th></th></tr></thead><tbody>' +
-    listings.map(l=>`<tr>
-      <td><img class="thumb" src="${esc(l.featuredImage||'')}" loading="lazy" onerror="this.style.visibility='hidden'"></td>
-      <td><strong>${esc(l.name)}</strong><br><code style="font-size:11px;color:#999">${esc(l.slug)}</code></td>
-      <td>${esc(l.city)}, ${esc(l.state)}</td>
-      <td>${tierLabel(l)}</td>
-      <td>${l.owner?`<span title="${esc(l.owner.userId)}">${esc(l.owner.email||'—')}</span>`:'<em style="color:#999">—</em>'}</td>
+
+  const rows = listings.map(l => {
+    const city = l.city || '', st = l.state || '';
+    const loc = city && st ? `${esc(city)}, ${esc(st)}` : esc(city||st||'—');
+    const contact = l.email
+      ? `<a class="lx-contact" href="mailto:${esc(l.email)}">${esc(l.email)}</a>`
+      : (l.phone ? `<span class="lx-contact" style="color:var(--ink)">${esc(l.phone)}</span>` : '<span style="color:#9ca3af">—</span>');
+    const desc = l.description ? `<div class="lx-desc">${esc(l.description)}</div>` : '';
+    return `<tr>
+      <td style="width:24px"><input type="checkbox" class="lx-chk" data-id="${esc(l._id||l.slug)}"></td>
       <td>
-        <select data-tier="${l._id}" title="Change plan">
-          <option value="" ${!l.featureTier||!['select','premium'].includes(l.featureTier)?'selected':''}>Free</option>
-          <option value="select" ${l.featureTier==='select'?'selected':''}>Select</option>
-          <option value="premium" ${l.featureTier==='premium'?'selected':''}>Verified Pro</option>
-        </select>
+        <div class="lx-name">${esc(l.name)}</div>
+        ${desc}
+        <code class="lx-slug">${esc(l.slug)}</code>
       </td>
-      <td>${l.rating||'—'} <span style="color:#999">(${l.reviewCount||0})</span></td>
-      <td>${l.suspended?'<span class="pill sus">suspended</span>':'<span class="pill">active</span>'}</td>
-      <td class="row-actions">
-        <a class="btn ghost" href="/dispensary/${esc(l.slug)}/" target="_blank">View</a>
-        <button class="btn gray" data-sus="${l._id}" data-cur="${l.suspended?1:0}">${l.suspended?'Unsuspend':'Suspend'}</button>
+      <td style="width:120px">${tierPill(l)}</td>
+      <td style="width:170px"><span class="lx-loc">${MAP_PIN_SVG}${loc}</span></td>
+      <td style="width:260px">${chips(l)}</td>
+      <td style="width:220px">${contact}</td>
+      <td style="width:88px" class="lx-actions">
+        <a class="lx-icn" href="/dispensary/${esc(l.slug)}/" target="_blank" rel="noopener" title="Open on site">${OPEN_SVG}</a>
+        <button class="lx-icn" data-menu="${esc(l._id||l.slug)}" data-sus="${l.suspended?1:0}" title="More actions">${DOTS_SVG}</button>
       </td>
-    </tr>`).join('') + '</tbody></table>' + renderPager(page, total, limit);
-  $('listings-list').querySelectorAll('[data-sus]').forEach(b=>b.onclick=async()=>{
-    await api('/api/admin/listings',{method:'PATCH',body:JSON.stringify({id:b.dataset.sus,changes:{suspended:b.dataset.cur==='0'}})});
-    loadListings(page);
+    </tr>`;
+  }).join('');
+
+  $('listings-list').innerHTML = `
+    <div class="lx-card">
+      <table class="lx-table">
+        <thead><tr>
+          <th></th><th>Listing</th><th>Tier</th><th>Location</th><th>Tags</th><th>Contact</th><th>Actions</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    ${renderLxFoot(_listingsPage, total, _listingsLimit)}
+  `;
+
+  // Row "..." menu — simple prompt-based for now: suspend/unsuspend, change plan
+  $('listings-list').querySelectorAll('[data-menu]').forEach(b => {
+    b.onclick = async () => {
+      const id = b.dataset.menu, isSus = b.dataset.sus === '1';
+      const opts = isSus ? '1=Unsuspend\n2=Change plan\n3=Cancel' : '1=Suspend\n2=Change plan\n3=Cancel';
+      const pick = prompt(opts, '3');
+      if (pick === '1') {
+        await api('/api/admin/listings', { method:'PATCH', body: JSON.stringify({ id, changes: { suspended: !isSus } }) });
+        loadListings();
+      } else if (pick === '2') {
+        const t = prompt('Tier: premium | select | (empty for free)','');
+        if (t == null) return;
+        await api('/api/admin/listings', { method:'PATCH', body: JSON.stringify({ id, changes: { featureTier: t || 'basic' } }) });
+        loadListings();
+      }
+    };
   });
-  $('listings-list').querySelectorAll('[data-tier]').forEach(s=>s.onchange=async()=>{
-    await api('/api/admin/listings',{method:'PATCH',body:JSON.stringify({id:s.dataset.tier,changes:{featureTier:s.value||'basic'}})});
-    loadListings(page);
+
+  // Footer: pager + rows-per-page
+  $('listings-list').querySelectorAll('[data-pg]').forEach(b => {
+    b.onclick = () => { const n = parseInt(b.dataset.pg,10); if (n) { _listingsPage = n; loadListings(); window.scrollTo({ top:0, behavior:'smooth' }); } };
   });
-  $('listings-list').querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{
-    const n = parseInt(b.dataset.pg,10); if (n && n !== page) { loadListings(n); window.scrollTo({top:0,behavior:'smooth'}); }
-  });
+  const rpp = $('listings-list').querySelector('select.rpp');
+  if (rpp) rpp.onchange = () => { _listingsLimit = parseInt(rpp.value,10)||10; _listingsPage = 1; loadListings(); };
+  const jump = $('listings-list').querySelector('input.pg-jump');
+  if (jump) jump.onchange = () => { const n = parseInt(jump.value,10); if (n>=1) { _listingsPage = n; loadListings(); } };
+}
+function renderLxFoot(page, total, limit){
+  const pages = Math.max(1, Math.ceil(total/limit));
+  const opt = (v)=>`<option value="${v}" ${v===limit?'selected':''}>${v}</option>`;
+  return `<div class="lx-foot">
+    <div>Rows per page <select class="rpp">${[10,25,50,100].map(opt).join('')}</select></div>
+    <div class="pg-group">
+      <span>Page</span>
+      <input class="pg-jump" type="number" min="1" max="${pages}" value="${page}">
+      <span>of ${pages.toLocaleString()}</span>
+      <button class="pg" data-pg="1" ${page===1?'disabled':''} title="First">«</button>
+      <button class="pg" data-pg="${page-1}" ${page===1?'disabled':''} title="Prev">‹</button>
+      <button class="pg" data-pg="${page+1}" ${page===pages?'disabled':''} title="Next">›</button>
+      <button class="pg" data-pg="${pages}" ${page===pages?'disabled':''} title="Last">»</button>
+    </div>
+  </div>`;
 }
 
 async function loadUsers(page=1){
