@@ -11,7 +11,7 @@
     { "source": "/explore/:state", "destination": "/index.html" },
     { "source": "/explore/:state/:type", "destination": "/index.html" },
     { "source": "/type/:type", "destination": "/index.html" },
-    { "source": "/checkout/:path*", "destination": "/index.html" },
+    { "source": "/checkout/(.*)", "destination": "/index.html" },
     { "source": "/quiz", "destination": "/index.html" },
     { "source": "/faqs", "destination": "/index.html" },
     { "source": "/state-laws", "destination": "/index.html" },
