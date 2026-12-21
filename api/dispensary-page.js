@@ -257,6 +257,11 @@ function renderFree(l, stateName, stateCode, fullAddr) {
 .rule{border:0;border-top:1px solid #e5e5df;margin:23px 0}
 .fact{display:flex;align-items:flex-start;gap:12px;margin:15px 0}.fact svg{width:19px;height:19px;flex-shrink:0;color:#74746b;margin-top:3px}.fact small{color:#64645e;display:block;font-size:12px}.fact p{margin:0}
 .note{color:#64645e;font-size:12px;margin:22px 0 0}
+.claimrow{margin-top:22px;padding:18px 20px;border:1px dashed #d8b35a;border-radius:14px;background:#fff8e4;display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between}
+.claimrow .ctx{flex:1;min-width:200px}
+.claimrow b{display:block;font-size:15px;color:#303022;margin-bottom:2px}
+.claimrow small{color:#64645e;font-size:13px}
+.claimrow .btn{width:auto;flex-shrink:0}
 .owner{background:#fff}.owner h2{font-size:24px;line-height:1.18;margin:10px 0;letter-spacing:-.5px}
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:#77621e}
 .owner p{font-size:14px;color:#64645e;margin:0 0 17px}
@@ -277,6 +282,7 @@ ${l.rating ? `<div class="rating"><span class="stars" aria-label="${l.rating} st
 <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><div><small>Address</small><p>${esc(l.address1 || '')}${l.address1 ? '<br>' : ''}${esc(l.city)}, ${esc(stateCode)} ${esc(l.zip || '')}</p></div></div>
 <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 9h18v12H3zM2 9l3-6h14l3 6M9 21v-7h6v7"/></svg><div><small>Business type</small><p>${esc(type)}</p></div></div>
 <p class="note">Basic directory information. Details may change; owners can claim this listing to verify and update it.</p>
+<div class="claimrow"><div class="ctx"><b>Is this your dispensary?</b><small>Claim this listing to verify details, add photos, and respond to reviews.</small></div><a class="btn primary" href="${SITE}/for-dispensaries/?claim=${encodeURIComponent(l.slug)}">Claim this listing</a></div>
 </article>
 <aside class="card owner"><div class="eyebrow">For business owners</div><h2>Make your listing stand out.</h2><p>Give visitors a more complete picture of your business with an enhanced profile.</p><ul><li>Business logo and photo gallery</li><li>Expanded business information</li><li>Enhanced visibility and branding</li></ul><a class="btn primary" href="${SITE}/for-dispensaries/?claim=${encodeURIComponent(l.slug)}">Claim Your Listing</a><a class="btn secondary" href="${SITE}/for-dispensaries/">Request a listing correction</a></aside>
 </div></main>
