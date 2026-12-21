@@ -154,9 +154,9 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
 .lx-foot .pg-group{display:inline-flex;gap:4px;align-items:center}
 .lx-foot input.pg-jump{width:48px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;text-align:center;font-size:13px;color:var(--ink)}
 .lx-foot select.rpp{padding:5px 8px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff}
-/* Row dropdown menu */
-.lx-menu-wrap{position:relative;display:inline-block}
-.lx-menu{position:absolute;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.08);min-width:160px;padding:6px;z-index:40;display:none}
+/* Row dropdown menu — position:fixed so it escapes the card's overflow:hidden */
+.lx-menu-wrap{display:inline-block}
+.lx-menu{position:fixed;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.12);min-width:170px;padding:6px;z-index:9999;display:none}
 .lx-menu.on{display:block}
 .lx-menu button{display:flex;align-items:center;gap:8px;width:100%;background:transparent;border:0;padding:8px 10px;font-size:13px;color:var(--ink);cursor:pointer;text-align:left;border-radius:6px;font-weight:500}
 .lx-menu button:hover{background:#fafaf6}
@@ -735,14 +735,26 @@ async function loadListings(page){
     ${renderLxFoot(_listingsPage, total, _listingsLimit)}
   `;
 
-  // Row "..." dropdown: toggle on click, close on outside click
+  // Row "..." dropdown: toggle on click, position via fixed coords, close on
+  // outside click or scroll (position:fixed means it won't follow the row).
   $('listings-list').querySelectorAll('[data-menu-btn]').forEach(b => {
     b.onclick = (e) => {
       e.stopPropagation();
       const id = b.dataset.menuBtn;
-      // Close any other open menu first
-      document.querySelectorAll('.lx-menu.on').forEach(m => { if (m.dataset.menuFor !== id) m.classList.remove('on'); });
-      b.parentElement.querySelector('.lx-menu').classList.toggle('on');
+      const menu = b.parentElement.querySelector('.lx-menu');
+      const alreadyOpen = menu.classList.contains('on');
+      document.querySelectorAll('.lx-menu.on').forEach(m => m.classList.remove('on'));
+      if (alreadyOpen) return;
+      // Position: right-align under the button, flip above if near viewport bottom
+      const r = b.getBoundingClientRect();
+      menu.style.visibility = 'hidden';
+      menu.classList.add('on');
+      const mh = menu.offsetHeight, mw = menu.offsetWidth;
+      const top = (r.bottom + 6 + mh > window.innerHeight) ? (r.top - 6 - mh) : (r.bottom + 6);
+      const left = Math.max(8, Math.min(window.innerWidth - mw - 8, r.right - mw));
+      menu.style.top = top + 'px';
+      menu.style.left = left + 'px';
+      menu.style.visibility = '';
     };
   });
   $('listings-list').querySelectorAll('.lx-menu button[data-act]').forEach(btn => {
@@ -983,15 +995,13 @@ $('l-state').addEventListener('keypress', e => { if (e.key==='Enter') loadListin
 $('l-tier').addEventListener('change', () => loadListings(1));
 $('u-q').addEventListener('keypress', e => { if (e.key==='Enter') loadUsers(1); });
 
-// ---- Row dropdown: close on outside click or Esc ---------------------------
-document.addEventListener('click', () => {
-  document.querySelectorAll('.lx-menu.on').forEach(m => m.classList.remove('on'));
-});
+// ---- Row dropdown: close on outside click, scroll, resize, or Esc ----------
+function closeAllRowMenus(){ document.querySelectorAll('.lx-menu.on').forEach(m => m.classList.remove('on')); }
+document.addEventListener('click', closeAllRowMenus);
+window.addEventListener('scroll', closeAllRowMenus, true);
+window.addEventListener('resize', closeAllRowMenus);
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    document.querySelectorAll('.lx-menu.on').forEach(m => m.classList.remove('on'));
-    $('lx-confirm').classList.remove('on');
-  }
+  if (e.key === 'Escape') { closeAllRowMenus(); $('lx-confirm').classList.remove('on'); }
 });
 
 // ---- Delete-listing confirmation modal -------------------------------------
