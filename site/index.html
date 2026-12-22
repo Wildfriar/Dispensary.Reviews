@@ -940,7 +940,10 @@ function customQuote(){return `<div class="page" style="max-width:860px"><p clas
  <p style="font-size:12px;color:#666;margin:0">By submitting you agree to our <a href="/legal/terms/">Terms</a> and <a href="/legal/privacy/">Privacy Policy</a>.</p>
 </form></div>`}
 let CK={};
-function checkout(plan,bill,lid){plan=PLANS[plan]?plan:'select';bill=bill==='m'?'m':'y';CK={plan,bill,lid:byId[lid]?lid:'',add:false};
+function checkout(plan,bill,lid){plan=PLANS[plan]?plan:'select';bill=bill==='m'?'m':'y';
+ let resolved=byId[lid]?lid:'';
+ if(!resolved){try{const q=new URLSearchParams(location.search).get('claim');if(q&&byId[q])resolved=q}catch(e){}}
+ CK={plan,bill,lid:resolved,add:false};
  const radio=k=>`<label class="ckp ${k===plan?'on':''}" data-ckp="${k}"><input type="radio" name="ckplan" value="${k}" ${k===plan?'checked':''}><span class="ckn">${k==='premium'?ico.chk:k==='select'?ico.chkT:k==='free'?ico.chkG:''}${PLANS[k].n}</span><span class="ckt">${PLANS[k].tag}</span><span class="ckpr" data-ckpr="${k}"></span></label>`;
  return `<div class="ck"><div class="ckm"><p class="kick">Checkout</p><h1>Set up your listing</h1>
  <form id="ckf" novalidate>

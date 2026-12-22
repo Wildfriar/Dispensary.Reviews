@@ -73,18 +73,12 @@ main.wrap{max-width:1092px;padding:20px clamp(16px,1.75vw,28px) 40px}
 (function(){
   var slug=new URLSearchParams(location.search).get('claim');
   if(!slug) return;
-  fetch('/api/dispensary?slug='+encodeURIComponent(slug))
-    .then(function(r){return r.ok?r.json():null;})
-    .then(function(d){
-      if(!d||!d._id) return;
-      document.querySelectorAll('a.pbtn').forEach(function(a){
-        var t=a.getAttribute('data-tier');
-        a.setAttribute('href','/checkout/'+t+'/m/'+d._id+'/');
-      });
-      var n=document.getElementById('claim-ctx');
-      if(n) n.textContent='Claiming: '+(d.name||slug);
-    })
-    .catch(function(){});
+  // Synchronously forward the claim slug to every tier CTA so a quick click
+  // still carries it. The checkout SPA reads ?claim=<slug> as the listing.
+  document.querySelectorAll('a.pbtn').forEach(function(a){
+    var t=a.getAttribute('data-tier');
+    a.setAttribute('href','/checkout/'+t+'/m/?claim='+encodeURIComponent(slug));
+  });
 })();
 </script>
 

@@ -67,19 +67,52 @@ module.exports = async (req, res) => {
 
   const { insertedId } = await d.collection('checkout_intents').insertOne(intent);
 
+  let userId = null;
   try {
     const auth = await getAuth();
-    const existing = await d.collection('user').findOne({ email });
+    let existing = await d.collection('user').findOne({ email });
     if (!existing) {
       const randomPass = crypto.randomBytes(24).toString('base64').replace(/[^A-Za-z0-9]/g, '').slice(0, 20) + 'Aa1!';
       try {
-        await auth.api.signUpEmail({
+        const signed = await auth.api.signUpEmail({
           body: { email, password: randomPass, name: `${firstName} ${lastName}`.trim() },
           returnHeaders: false,
         });
+        userId = signed?.user?.id || null;
       } catch (e) {
         if (!/already exists|USER_ALREADY_EXISTS/i.test(String(e?.message || e?.body?.message || ''))) throw e;
       }
+      if (!userId) {
+        existing = await d.collection('user').findOne({ email });
+        userId = existing?.id || existing?._id?.toString() || null;
+      }
+    } else {
+      userId = existing.id || existing._id?.toString() || null;
+    }
+
+    if (listingSlug && userId) {
+      if (!listing) {
+        await d.collection('listings').updateOne(
+          { slug: listingSlug },
+          { $setOnInsert: {
+            slug: listingSlug,
+            name: listingName || listingSlug,
+            city: '', state: '', address1: '',
+            featureTier: tier === 'free' ? 'info' : tier,
+            isMedical: false, isRecreational: false,
+            source: 'checkout-claim',
+            createdAt: new Date(),
+          } },
+          { upsert: true }
+        );
+      } else if (tier !== 'free' && listing.featureTier !== tier) {
+        await d.collection('listings').updateOne({ slug: listingSlug }, { $set: { featureTier: tier } });
+      }
+      await d.collection('listing_ownership').updateOne(
+        { listingId: listingSlug },
+        { $set: { listingId: listingSlug, userId, email, claimedAt: new Date(), tier, billing } },
+        { upsert: true }
+      );
     }
 
     const base = process.env.BETTER_AUTH_URL || 'https://dispensary.reviews';
@@ -89,7 +122,7 @@ module.exports = async (req, res) => {
       returnHeaders: false,
     });
   } catch (e) {
-    console.error('[checkout] password-setup email failed:', e?.message || e);
+    console.error('[checkout] email/ownership step failed:', e?.message || e);
     return json(res, 502, { error: 'email send failed', detail: String(e?.message || e).slice(0, 200) });
   }
 
