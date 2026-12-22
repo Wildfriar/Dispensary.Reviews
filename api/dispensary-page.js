@@ -321,8 +321,14 @@ ${l.rating ? `<div class="rating"><span class="stars" aria-label="${l.rating} st
     }).join('');
     var tryMap=function(){
       if(typeof L==='undefined'){ return setTimeout(tryMap,80); }
+      // Default marker icons ship with Leaflet but reference images via a
+      // relative path; point them at unpkg so pins render instead of broken
+      // "Marker" alt-text boxes.
+      try{L.Icon.Default.prototype.options.imagePath='https://unpkg.com/leaflet@1.9.4/dist/images/';}catch(e){}
       var map=L.map('nearby-map',{scrollWheelZoom:false}).setView([LAT,LON],12);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'\u00a9 OpenStreetMap, \u00a9 CARTO',maxZoom:19}).addTo(map);
+      // OpenStreetMap tiles — no API key required. (CARTO's free basemap
+      // started returning an "API KEY REQUIRED" watermark.)
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'\u00a9 OpenStreetMap contributors',maxZoom:19}).addTo(map);
       L.marker([LAT,LON]).addTo(map);
       var bounds=[[LAT,LON]];
       items.forEach(function(d){ if(d.lat&&d.lon){ L.marker([d.lat,d.lon],{opacity:.75}).addTo(map).bindPopup('<a href="/dispensary/'+encodeURIComponent(d.slug)+'/">'+esc(d.name)+'</a>'); bounds.push([d.lat,d.lon]); } });
@@ -653,7 +659,10 @@ module.exports = async (req, res) => {
 
     res.statusCode = 200;
     res.setHeader('content-type', 'text/html; charset=utf-8');
-    res.setHeader('cache-control', 'public, max-age=0, must-revalidate, s-maxage=30, stale-while-revalidate=60');
+    // No stale-while-revalidate: we were serving the previous version of
+    // the page on first paint after a deploy. Every request revalidates at
+    // the edge, so users always see the current page.
+    res.setHeader('cache-control', 'public, max-age=0, must-revalidate, s-maxage=0');
     res.end(page(merged, stateName, stateCode));
   } catch (e) {
     console.error('[dispensary-page]', e);
