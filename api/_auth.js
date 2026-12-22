@@ -51,6 +51,42 @@ async function sendMagicLinkEmail({ email, url }) {
   }
 }
 
+async function sendResetPasswordEmail({ user, url }) {
+  const key = process.env.RESEND_API_KEY;
+  const from = process.env.MAGIC_LINK_FROM || 'Dispensary.Reviews <onboarding@resend.dev>';
+  const email = user?.email;
+  if (!email) return;
+  if (!key) {
+    console.warn('[reset-password] RESEND_API_KEY not set — printing URL to stdout only');
+    console.warn('[reset-password] to:', email);
+    console.warn('[reset-password] url:', url);
+    return;
+  }
+  const html = `<!doctype html><html><body style="font:16px/1.6 -apple-system,Segoe UI,Arial,sans-serif;color:#333121;max-width:520px;margin:40px auto;padding:0 20px">
+<h2 style="color:#026873;margin:0 0 10px">Set your Dispensary.Reviews password</h2>
+<p>Thanks for claiming your listing. Click the button below to set a password and open your dashboard. This link is valid for 24 hours.</p>
+<p style="margin:28px 0"><a href="${url}" style="display:inline-block;background:#026873;color:#fff;padding:14px 26px;border-radius:8px;text-decoration:none;font-weight:600">Set my password</a></p>
+<p style="color:#6b7280;font-size:13px">If the button doesn't work, paste this URL into your browser:<br><span style="word-break:break-all">${url}</span></p>
+<p style="color:#6b7280;font-size:12px;margin-top:40px">If you didn't request this email, you can safely ignore it.</p>
+</body></html>`;
+  const text = `Set your Dispensary.Reviews password\n\nOpen this URL in your browser (valid 24 hours):\n${url}\n\nIf you didn't request this email, you can safely ignore it.`;
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+      body: JSON.stringify({ from, to: [email], subject: 'Set your Dispensary.Reviews password', html, text }),
+    });
+    if (!r.ok) {
+      const body = await r.text().catch(() => '');
+      console.error('[reset-password] resend failed', r.status, body.slice(0, 200));
+      throw new Error('email provider rejected the request');
+    }
+  } catch (e) {
+    console.error('[reset-password] send failed:', e.message);
+    throw e;
+  }
+}
+
 let authPromise = null;
 
 async function buildAuth() {
@@ -82,6 +118,8 @@ async function buildAuth() {
       requireEmailVerification: false, // flip on once email provider is wired
       minPasswordLength: 8,
       maxPasswordLength: 128,
+      resetPasswordTokenExpiresIn: 60 * 60 * 24, // 24h — plenty of time to open the "set your password" email
+      sendResetPassword: sendResetPasswordEmail,
     },
     plugins: [
       magicLink({

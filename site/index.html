@@ -1012,14 +1012,11 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='ckf')return;e.pre
  try{
   const r=await fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
   const j=await r.json().catch(()=>({}));
-  if(!r.ok){throw new Error(j.error||('checkout failed ('+r.status+')'))}
-  const callbackURL=location.origin+(CK.lid?'/dispensary/'+encodeURIComponent(CK.lid)+'/':'/');
-  const ml=await fetch('/api/auth/sign-in/magic-link',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:payload.email,callbackURL,name:(payload.firstName+' '+payload.lastName).trim()})});
-  if(!ml.ok){const mj=await ml.json().catch(()=>({}));throw new Error(mj.message||mj.error||('email send failed ('+ml.status+')'))}
+  if(!r.ok){throw new Error(j.detail||j.error||('checkout failed ('+r.status+')'))}
   const P=PLANS[CK.plan],l=byId[CK.lid];
   $('#app').innerHTML=`<div class="page"><p class="kick">Check your email</p><h1>${paid?'You picked '+P.n+'.':'Your free listing is ready to claim.'}</h1><p class="lede">${l?esc(l.n)+' · '+esc(fullAddr(l)):'Your new listing'}<br>${paid?(CK.bill==='y'?money(P.y)+' per year':money(P.m)+' per month'):'$0'}</p>
-   <div class="testn pdone" style="background:#eef6f7;color:var(--teal)"><b>We sent a sign-in link to ${esc(payload.email)}.</b> Open it on this device within 15 minutes to finish claiming your listing. Check your spam folder if you don't see it.</div>
-   <h2>What happens next</h2><ol class="nx"><li>Open the email we just sent and click <b>Sign in</b>.</li><li>We match your listing to its state license.</li><li>${paid?'Your '+P.n+' features switch on'+(CK.plan==='premium'?', including Featured placement (Ads)':'')+' (payment will be collected once your gateway is connected).':'You can update your details, and upgrade whenever you like.'}</li></ol>
+   <div class="testn pdone" style="background:#eef6f7;color:var(--teal)"><b>We sent a password-setup link to ${esc(payload.email)}.</b> Open it to pick a password and sign in to your dashboard. The link is valid for 24 hours. Check your spam folder if you don't see it.</div>
+   <h2>What happens next</h2><ol class="nx"><li>Open the email we just sent and click <b>Set my password</b>.</li><li>Pick a password and you'll be signed in to your dashboard.</li><li>${paid?'Your '+P.n+' features switch on'+(CK.plan==='premium'?', including Featured placement (Ads)':'')+' (payment will be collected once your gateway is connected).':'You can update your details, and upgrade whenever you like.'}</li></ol>
    <a class="btn-tl" href="/">Back to Dispensary.Reviews</a></div>`;scrollTo(0,0);
  }catch(err){$('#ckerr').textContent=String(err.message||err);btn.disabled=false;btn.textContent=origLabel}
 });

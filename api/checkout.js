@@ -2,9 +2,11 @@
 // Test mode: no payment is taken for any tier. After this call succeeds,
 // the client calls Better Auth's /api/auth/sign-in/magic-link to send the
 // real magic-link email that signs the submitter in.
+const crypto = require('crypto');
 const { db } = require('./_db.js');
 const rl = require('./_ratelimit.js');
 const { readJson } = require('./_body.js');
+const { getAuth } = require('./_auth.js');
 
 function json(res, code, body) {
   res.statusCode = code;
@@ -64,5 +66,32 @@ module.exports = async (req, res) => {
   };
 
   const { insertedId } = await d.collection('checkout_intents').insertOne(intent);
+
+  try {
+    const auth = await getAuth();
+    const existing = await d.collection('user').findOne({ email });
+    if (!existing) {
+      const randomPass = crypto.randomBytes(24).toString('base64').replace(/[^A-Za-z0-9]/g, '').slice(0, 20) + 'Aa1!';
+      try {
+        await auth.api.signUpEmail({
+          body: { email, password: randomPass, name: `${firstName} ${lastName}`.trim() },
+          returnHeaders: false,
+        });
+      } catch (e) {
+        if (!/already exists|USER_ALREADY_EXISTS/i.test(String(e?.message || e?.body?.message || ''))) throw e;
+      }
+    }
+
+    const base = process.env.BETTER_AUTH_URL || 'https://dispensary.reviews';
+    const redirectTo = base.replace(/\/+$/, '') + '/auth/set-password/';
+    await auth.api.requestPasswordReset({
+      body: { email, redirectTo },
+      returnHeaders: false,
+    });
+  } catch (e) {
+    console.error('[checkout] password-setup email failed:', e?.message || e);
+    return json(res, 502, { error: 'email send failed', detail: String(e?.message || e).slice(0, 200) });
+  }
+
   return json(res, 200, { ok: true, intentId: String(insertedId) });
 };

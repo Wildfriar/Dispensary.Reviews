@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set your password · Dispensary.Reviews</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://dispensary.reviews/auth/set-password/">
+<style>@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/Inter-Latin.woff2') format('woff2-variations'),url('/fonts/Inter-Latin.woff2') format('woff2')}
+:root{--ink:#333121;--teal:#026873;--gold:#FFBE0B;--line:#e5e7eb;--gray7:#374151}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f3;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}
+.card{background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:32px;width:100%;max-width:420px}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.logo b{font:800 20px Inter;letter-spacing:-.01em}
+.logo svg{width:28px;height:28px}
+h1{font:700 24px/1.2 Inter;margin:12px 0 4px}
+.sub{color:var(--gray7);font-size:14px;margin:0 0 20px}
+label{display:block;font:600 12px Inter;color:var(--gray7);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+input{width:100%;height:48px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font:500 16px Inter;outline:none}
+input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(2,104,115,.15)}
+.btn{display:block;width:100%;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:14px;font:600 15px Inter;cursor:pointer;margin-top:20px}
+.btn:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:14px;padding:12px 14px;border-radius:8px;font-size:14px;display:none}
+.msg.err{background:#fef2f2;color:#991b1b;display:block}
+.msg.ok{background:#ecfdf5;color:#065f46;display:block}
+.hint{color:#6b7280;font-size:12px;margin-top:6px}
+.foot{color:#9ca3af;font-size:12px;text-align:center;margin-top:22px}
+</style>
+<link rel="preload" href="/fonts/Inter-Latin.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<form class="card" id="f" novalidate>
+ <div class="logo"><svg viewBox="0 0 64 64"><rect width="58" height="58" x="3" y="3" rx="10" fill="#FFBE0B"/><path d="M60 15 25 48 13 36l5-5 7 7L55 10z" fill="#fff"/></svg><b>Dispensary.Reviews</b></div>
+ <h1>Set your password</h1>
+ <p class="sub">Pick a password you&rsquo;ll use to sign in to your dashboard.</p>
+ <label for="pw">New password</label>
+ <input id="pw" type="password" required autocomplete="new-password" minlength="8" placeholder="At least 8 characters">
+ <label for="pw2">Confirm password</label>
+ <input id="pw2" type="password" required autocomplete="new-password" minlength="8" placeholder="Type it again">
+ <div class="hint">8&ndash;128 characters. Use a long passphrase or your password manager&rsquo;s generator.</div>
+ <button class="btn" type="submit" id="submit">Save password and sign in</button>
+ <p class="msg" id="msg"></p>
+ <p class="foot">Need help? <a href="mailto:support@dispensary.reviews">Contact support</a></p>
+</form>
+<script>
+const q = new URLSearchParams(location.search);
+const token = q.get('token') || '';
+const err = q.get('error') || '';
+const msg = document.getElementById('msg');
+const submit = document.getElementById('submit');
+
+if (err) {
+ msg.className = 'msg err';
+ msg.textContent = err === 'INVALID_TOKEN'
+  ? 'This link has expired or has already been used. Request a new one by starting the claim again.'
+  : 'Something went wrong: ' + err;
+ submit.disabled = true;
+} else if (!token) {
+ msg.className = 'msg err';
+ msg.textContent = 'This page needs a valid link from your sign-up email.';
+ submit.disabled = true;
+}
+
+document.getElementById('f').addEventListener('submit', async e => {
+ e.preventDefault();
+ msg.className = 'msg';
+ const pw = document.getElementById('pw').value;
+ const pw2 = document.getElementById('pw2').value;
+ if (pw.length < 8) { msg.className = 'msg err'; msg.textContent = 'Password must be at least 8 characters.'; return; }
+ if (pw !== pw2) { msg.className = 'msg err'; msg.textContent = 'The two passwords don\u2019t match.'; return; }
+ submit.disabled = true; submit.textContent = 'Saving\u2026';
+ try {
+  const r = await fetch('/api/auth/reset-password', {
+   method: 'POST',
+   headers: { 'content-type': 'application/json' },
+   body: JSON.stringify({ token, newPassword: pw }),
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.message || d.error || 'Failed to save password (' + r.status + ')');
+  msg.className = 'msg ok';
+  msg.textContent = 'Password saved. Signing you in\u2026';
+  // Reset-password creates a session; the cookie is set by the server response.
+  // Redirect to the dashboard.
+  setTimeout(() => { location.href = '/dashboard/'; }, 800);
+ } catch (ex) {
+  msg.className = 'msg err';
+  msg.textContent = String(ex.message || ex);
+  submit.disabled = false; submit.textContent = 'Save password and sign in';
+ }
+});
+</script>
+</body>
+</html>
