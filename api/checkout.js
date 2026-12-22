@@ -113,6 +113,21 @@ module.exports = async (req, res) => {
         { $set: { listingId: listingSlug, userId, email, claimedAt: new Date(), tier, billing } },
         { upsert: true }
       );
+      // Promote the user to the 'owner' role so /api/owner/listing (which is
+      // gated on profile.role) will serve their dashboard. getProfile lazily
+      // creates the row on first request, so set-on-insert covers both cases.
+      await d.collection('profiles').updateOne(
+        { userId },
+        {
+          $set: { role: 'owner', email, updatedAt: new Date() },
+          $setOnInsert: {
+            userId,
+            name: `${firstName} ${lastName}`.trim(),
+            createdAt: new Date(),
+          },
+        },
+        { upsert: true }
+      );
     }
 
     const base = process.env.BETTER_AUTH_URL || 'https://dispensary.reviews';
