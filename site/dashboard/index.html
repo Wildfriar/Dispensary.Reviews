@@ -301,7 +301,7 @@ function renderTab(){
         ${inp('dutchie','Dutchie store slug', src.dutchie, 'text', 'From https://dutchie.com/dispensary/<slug>')}
         ${inp('jane','iHeartJane store slug', src.jane, 'text', 'From https://www.iheartjane.com/stores/<slug>')}
       </div>
-      ${inp('menu','Generic menu URL', src.menu, 'url', 'If not on Dutchie or Jane, paste the dispensary\\'s menu URL.')}
+      ${inp('menu','Generic menu URL', src.menu, 'url', 'If not on Dutchie or Jane, paste the dispensary menu URL.')}
     </div>
     <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line)">
       ${inp('youtubeUrl','YouTube video', src.youtubeUrl, 'url', 'Any YouTube watch, youtu.be, or embed URL.')}
@@ -350,7 +350,7 @@ function renderTab(){
       <b>Upgrade to ${esc(nextLabel)}</b>
       <p>Unlock more editable fields on this dashboard and a richer public page.</p>
       <a class="btn gold" href="/for-dispensaries/?claim=${esc(LISTING.slug)}">Upgrade plan</a>
-    </div>` : '<p class="hint" style="margin-top:14px">You\\'re on the highest tier.</p>'}`;
+    </div>` : '<p class="hint" style="margin-top:14px">You are on the highest tier.</p>'}`;
   } else if (TAB === 'status') {
     body = `<div class="grid">
       ${inp('slug','URL slug', src.slug, 'text', 'The public URL segment. Read-only.')}
