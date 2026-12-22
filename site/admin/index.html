@@ -1160,7 +1160,10 @@ function renderLeTab(tab){
         <input id="le-hw-${k}-c" type="text" placeholder="Close (e.g. 21:00)" value="${esc(row.c||row.close||'')}">
       </div>`;
     }).join('')}
-    <div class="hint" style="margin-top:4px">Leave both blank for a day the listing is closed.</div>`;
+    <div class="hint" style="margin-top:4px">Leave both blank for a day the listing is closed.</div>
+    <div style="margin-top:18px">
+      ${leField('hrs','Hours (plain-text fallback)', l.hrs, 'text', 'Used only when the week-grid above is empty. Example: "Mon-Sat 9am-9pm, Sun 10am-6pm".')}
+    </div>`;
   } else if (tab === 'media') {
     const pics = Array.isArray(l.pics) ? l.pics : [];
     const slots = Math.max(6, pics.length + 1);
@@ -1218,6 +1221,21 @@ function renderLeTab(tab){
       <label for="le-googleMapsUrl">Google Maps / Business Profile link</label>
       <input id="le-googleMapsUrl" name="googleMapsUrl" type="url" placeholder="https://maps.app.goo.gl/\u2026 or https://www.google.com/maps/place/\u2026" value="${esc(l.googleMapsUrl||'')}">
       <div class="hint">Paste the listing's Google Maps share link. The Pro page shows a &ldquo;See reviews on Google &rarr;&rdquo; CTA that opens it. <strong>Pro only.</strong></div>
+    </div>
+    <div class="le-field wide" style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line)">
+      <label>Online menu</label>
+      <div class="hint" style="margin-bottom:10px">Fill ONE of the three. Dutchie and Jane render an embedded live menu; a generic URL renders a "View menu" button.</div>
+    </div>
+    <div class="le-grid">
+      ${leField('dutchie','Dutchie store slug', l.dutchie, 'text', 'From https://dutchie.com/dispensary/<slug>. Example: "nightjar-east-lyme".')}
+      ${leField('jane','iHeartJane store slug', l.jane, 'text', 'From https://www.iheartjane.com/stores/<slug>.')}
+    </div>
+    <div class="le-field wide">
+      ${leField('menu','Generic menu URL', l.menu, 'url', 'Any https:// link to the dispensary\u2019s own online menu, if not on Dutchie/Jane.')}
+    </div>
+    <div class="le-field wide" style="margin-top:14px">
+      ${leCheck('logoDark','Logo is designed for a dark background (reverse card color)', l.logoDark)}
+      <div class="hint">When checked, the logo circle on the public page uses a dark background so a light/white logo stays visible.</div>
     </div>`;
   } else if (tab === 'products') {
     body = `<div class="le-grid">
@@ -1284,6 +1302,7 @@ function mergeLeTabIntoModel(){
   // Contact
   ['phone','email','website'].forEach(k => { if ($('le-'+k)) l[k] = v('le-'+k); });
   if ($('le-paymentMethods')) l.paymentMethods = csvToArr(v('le-paymentMethods'));
+  if ($('le-hrs')) l.hrs = v('le-hrs');
   // Hours
   if ($('le-hw-mon-o') || $('le-hw-sun-o')) {
     const hw = {};
@@ -1296,6 +1315,10 @@ function mergeLeTabIntoModel(){
   if ($('le-youtubeUrl')) l.youtubeUrl = v('le-youtubeUrl');
   if ($('le-videoEmbed')) l.videoEmbed = v('le-videoEmbed');
   if ($('le-googleMapsUrl')) l.googleMapsUrl = v('le-googleMapsUrl');
+  if ($('le-dutchie')) l.dutchie = v('le-dutchie');
+  if ($('le-jane')) l.jane = v('le-jane');
+  if ($('le-menu')) l.menu = v('le-menu');
+  if ($('le-logoDark')) l.logoDark = v('le-logoDark');
   if ($('le-pic-0-u')) {
     const pics = [];
     for (let i = 0; i < 20; i++) { const u = v('le-pic-'+i+'-u'); const c = v('le-pic-'+i+'-c'); if (u) pics.push({ u, c: c || '' }); else if (!$('le-pic-'+i+'-u')) break; }
