@@ -364,9 +364,10 @@ ${l.r ? `<div class="ps-rate" style="margin-top:18px"><span class="ps-stars" ari
 <hr class="ps-rule">
 <div class="ps-fact">${svg('pin')}<div><small>Address</small><p>${esc(l.a)}<br>${esc(l.c)}, ${esc(l.s)} ${esc(l.z || '')}</p></div></div>
 <div class="ps-fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v12H3zM2 9l3-6h14l3 6M9 21v-7h6v7"/></svg><div><small>Business type</small><p>${type}</p></div></div>
-<p class="ps-fine" style="margin-top:20px!important">Basic directory information. Details may change; owners can claim this listing to verify and update it.</p></article>
+<p class="ps-fine" style="margin-top:20px!important">Basic directory information. Details may change; owners can claim this listing to verify and update it.</p>
+<div class="pf-claimrow" style="margin-top:22px;padding:18px 20px;border:1px dashed #d8b35a;border-radius:14px;background:#fff8e4;display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between"><div style="flex:1;min-width:200px"><b style="display:block;font-size:15px;color:#303022;margin-bottom:2px">Is this your dispensary?</b><small style="color:#64645e;font-size:13px">Claim this listing to verify details, add photos, and respond to reviews.</small></div><a class="btn-gd" style="width:auto;flex-shrink:0" href="/checkout/free/m/${encodeURIComponent(l.id)}/">Claim this listing</a></div></article>
 <aside class="ps-card ps-up pf-owner"><div class="ps-eye">For business owners</div><h2>Make your listing stand out.</h2><p>Give visitors a more complete picture of your business with an enhanced profile.</p><ul><li>Business logo and photo gallery</li><li>Expanded business information</li><li>Enhanced visibility and branding</li></ul>
-<a class="btn-gd ps-btn" href="/for-dispensaries/">Explore paid listings</a>
+<a class="btn-gd ps-btn" href="/for-dispensaries/?claim=${encodeURIComponent(l.id)}">Claim Your Listing</a>
 <div class="dact pf-claim"></div>
 <button type="button" class="pf-link" data-correction="${l.id}">Request a listing correction</button></aside>
 </div>
