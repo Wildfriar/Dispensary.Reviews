@@ -52,7 +52,7 @@ const FOOTER_STATES = [
   ['va','Virginia'],['wa','Washington'],['dc','Washington DC'],['wv','West Virginia'],['wi','Wisconsin'],['wy','Wyoming'],
 ];
 
-const STATES_BLOCK = FOOTER_STATES.map(([c, n]) => `<a href="/laws/${c}/">${n}</a>`).join('');
+const STATES_BLOCK = FOOTER_STATES.map(([c, n]) => `<a href="/explore/${c.toLowerCase()}/">${n}</a>`).join('');
 
 const FOOTER_HTML = `<footer class="sfoot"><div class="fin">
 <div class="fblk"><h2>Navigation</h2><div class="fgrid">
