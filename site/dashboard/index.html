@@ -5,44 +5,73 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Owner Dashboard — Dispensary.Reviews</title>
 <meta name="robots" content="noindex, nofollow">
-<style>/* self-host-inter */@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/Inter-Latin.woff2') format('woff2-variations'),url('/fonts/Inter-Latin.woff2') format('woff2')}
-:root{--ink:#333121;--teal:#026873;--navy:#023E73;--gold:#FFBE0B;--gray7:#374151;--line:#e5e7eb;--bg:#f6f7f5}
+<style>@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/Inter-Latin.woff2') format('woff2-variations'),url('/fonts/Inter-Latin.woff2') format('woff2')}
+:root{--ink:#303022;--teal:#026873;--navy:#023E73;--gold:#FFBE0B;--gray7:#374151;--gray5:#6b7280;--line:#e5e7eb;--bg:#f6f7f5;--locked:#f3f4f6;--locked-bd:#d1d5db}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif}
 .top{background:#fff;border-bottom:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
 .top h1{font:700 17px Inter;margin:0}
 .top .right{color:var(--gray7);font-size:13px;display:flex;gap:16px;align-items:center}
 .top a{color:var(--gray7);text-decoration:none}
-.wrap{max-width:900px;margin:0 auto;padding:28px 20px}
-h2{font:700 22px Inter;margin:0 0 6px}
-.sub{color:var(--gray7);margin:0 0 20px}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px}
+h2{font:700 24px Inter;margin:0 0 4px}
+.sub{color:var(--gray7);margin:0 0 20px;font-size:14px}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px}
-.card h3{font:700 16px Inter;margin:0 0 14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hero{display:flex;gap:16px;align-items:center}
+.hero img{width:96px;height:96px;object-fit:cover;border-radius:10px;background:#eee;flex-shrink:0}
+.hero .meta{flex:1;min-width:0}
+.hero .meta b{font-size:16px;display:block}
+.hero .meta .w{color:var(--gray7);font-size:13px;margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font:600 11px Inter;text-transform:uppercase;letter-spacing:.5px}
+.pill.free{background:#e5e7eb;color:#374151}
+.pill.select{background:#fff8e4;color:#8a6d00;border:1px solid #d8b35a}
+.pill.premium{background:#d4f0f0;color:#026873;border:1px solid #026873}
+.tabs{display:flex;gap:2px;flex-wrap:wrap;padding:0;margin:0 0 -1px;border-bottom:1px solid var(--line)}
+.tabs button{background:transparent;border:0;border-bottom:3px solid transparent;padding:12px 16px;font:600 14px Inter;color:var(--gray5);cursor:pointer;margin-bottom:-1px}
+.tabs button.on{color:var(--teal);border-bottom-color:var(--teal)}
+.panel{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .grid .full{grid-column:1/-1}
-label{display:block;font-size:12px;color:var(--gray7);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
-input[type=text],input[type=email],input[type=url],input[type=tel],textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;font:500 14px Inter;background:#fff}
-textarea{min-height:110px;resize:vertical;font-family:inherit}
-.row-flags{display:flex;flex-wrap:wrap;gap:16px;margin-top:6px}
-.row-flags label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:500;cursor:pointer;margin:0}
-.row-flags input{width:auto}
-.btn{padding:11px 20px;background:var(--teal);color:#fff;border:0;border-radius:8px;font:600 14px Inter;cursor:pointer}
-.btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--teal)}
-.hero-preview{display:flex;gap:16px;align-items:center;background:#fafaf9;border:1px solid var(--line);border-radius:10px;padding:12px}
-.hero-preview img{width:100px;height:100px;object-fit:cover;border-radius:8px;background:#eee}
-.hero-preview .meta{flex:1}
-.hero-preview .name{font-weight:700;font-size:16px;margin-bottom:4px}
-.hero-preview .where{color:var(--gray7);font-size:13px}
-.pending{background:#fff8e1;border:1px solid var(--gold);border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:13px}
-.ok{color:#026873;font-weight:600;margin-top:8px}
-.err{color:#c0392b;font-weight:600;margin-top:8px}
+.field{display:flex;flex-direction:column;gap:5px;position:relative}
+label{font:600 12px Inter;color:var(--gray7);text-transform:uppercase;letter-spacing:.5px}
+.hint{color:var(--gray5);font-size:12px;line-height:1.4}
+input[type=text],input[type=email],input[type=url],input[type=tel],input[type=number],textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;font:500 14px Inter;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--teal)}
+textarea{min-height:100px;resize:vertical;font-family:inherit}
+input[disabled],textarea[disabled],select[disabled]{background:var(--locked);color:var(--gray5);cursor:not-allowed;border-color:var(--locked-bd)}
+.row-check{display:flex;align-items:center;gap:8px;padding:8px 0}
+.row-check input{width:auto}
+.row-check label{font:500 14px Inter;color:var(--ink);text-transform:none;letter-spacing:0;cursor:pointer;margin:0}
+.flag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 16px}
+.hours-row{display:grid;grid-template-columns:90px 1fr 1fr;gap:10px;align-items:center;margin-bottom:6px}
+.hours-row label{text-transform:none;font-weight:500;font-size:14px;color:var(--ink);letter-spacing:0;margin:0}
+.locked-bd{border:1px dashed var(--locked-bd)!important;background:var(--locked)!important}
+.lock-badge{display:inline-flex;align-items:center;gap:4px;background:#fff8e4;border:1px solid #d8b35a;color:#8a6d00;font:600 10px Inter;text-transform:uppercase;letter-spacing:.4px;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.lock-badge svg{width:10px;height:10px}
+.admin-badge{display:inline-flex;align-items:center;gap:4px;background:#f3f4f6;border:1px solid #d1d5db;color:#4b5563;font:600 10px Inter;text-transform:uppercase;letter-spacing:.4px;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.actions{display:flex;align-items:center;gap:12px;padding:18px 0 4px}
+.btn{padding:11px 22px;background:var(--teal);color:#fff;border:0;border-radius:8px;font:600 14px Inter;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+.btn.gold{background:var(--gold);color:#303022}
+.pending{background:#fff8e1;border:1px solid var(--gold);border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:13px;color:#4a3a00}
+.ok{color:#026873;font-weight:600}
+.err{color:#c0392b;font-weight:600}
 .gate{max-width:420px;margin:80px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px;text-align:center}
 .gate h3{margin:0 0 10px;font:700 20px Inter}
 .gate p{color:var(--gray7);margin:0 0 20px}
 .gate a{color:var(--teal);text-decoration:none;font-weight:600}
-@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.pic-row{display:grid;grid-template-columns:80px 1fr 1fr;gap:10px;align-items:center;margin-bottom:8px}
+.thumb{width:80px;height:60px;object-fit:cover;background:#e5e7eb;border-radius:6px}
+.thumb.empty{display:block}
+.plan-box{display:flex;flex-direction:column;gap:14px;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fafaf9}
+.plan-box .cur{display:flex;align-items:center;gap:12px}
+.plan-box .cur b{font-size:16px}
+.upgrade-cta{background:linear-gradient(135deg,#fff8e4,#fff1cc);border:1px solid #d8b35a;border-radius:12px;padding:18px 20px;margin-top:14px}
+.upgrade-cta b{font-size:15px;color:#4a3a00;display:block;margin-bottom:4px}
+.upgrade-cta p{margin:0 0 10px;color:#6b5510;font-size:13px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.pic-row{grid-template-columns:60px 1fr;gap:6px}.pic-row .cap-input{grid-column:1/-1}.hours-row{grid-template-columns:70px 1fr 1fr;gap:6px}}
 </style>
-<!-- perf-polish-applied -->
 <link rel="preload" href="/fonts/Inter-Latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
@@ -54,7 +83,7 @@ textarea{min-height:110px;resize:vertical;font-family:inherit}
 
 <div id="gate" class="gate" style="display:none">
   <h3>No claimed listing</h3>
-  <p id="gate-msg">You need to claim a listing before you can see this dashboard.</p>
+  <p id="gate-msg">You're signed in, but this account has not claimed a listing. Browse the directory to claim one.</p>
   <p><a href="/auth/login/">Sign in</a> · <a href="/">Browse listings to claim</a></p>
 </div>
 
@@ -72,12 +101,13 @@ textarea{min-height:110px;resize:vertical;font-family:inherit}
     <p class="sub" id="listing-sub">—</p>
 
     <div class="card">
-      <div class="hero-preview">
+      <div class="hero">
         <img id="hero-img" src="" alt="" loading="lazy" decoding="async">
         <div class="meta">
-          <div class="name" id="hero-name"></div>
-          <div class="where" id="hero-where"></div>
-          <div class="where" id="hero-rating" style="margin-top:4px"></div>
+          <b id="hero-name"></b>
+          <div class="w" id="hero-where"></div>
+          <div class="w" id="hero-rating" style="margin-top:4px"></div>
+          <div style="margin-top:8px"><span class="pill" id="hero-tier">—</span></div>
         </div>
         <a class="btn ghost" id="view-public" href="#" target="_blank" rel="noopener">View public page</a>
       </div>
@@ -85,54 +115,14 @@ textarea{min-height:110px;resize:vertical;font-family:inherit}
 
     <div id="pending-notice"></div>
 
-    <form id="edit-form">
-      <div class="card">
-        <h3>Contact</h3>
-        <div class="grid">
-          <div><label>Phone</label><input type="tel" name="phone"></div>
-          <div><label>Email</label><input type="email" name="email"></div>
-          <div class="full"><label>Website</label><input type="url" name="website" placeholder="https://..."></div>
-        </div>
-      </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="panel"><form id="edit-form" onsubmit="return false"><div id="tab-body">Loading…</div></form></div>
 
-      <div class="card">
-        <h3>About your dispensary</h3>
-        <div><label>Description</label><textarea name="description" placeholder="Tell customers what makes your store different."></textarea></div>
-      </div>
-
-      <div class="card">
-        <h3>Featured image</h3>
-        <div><label>Image URL</label><input type="url" name="featuredImage" placeholder="https://..."></div>
-        <p class="sub" style="font-size:12px;margin-top:8px">Paste a direct image URL. Recommended: 1200×675, under 400 KB.</p>
-      </div>
-
-      <div class="card">
-        <h3>Services</h3>
-        <div class="row-flags">
-          <label><input type="checkbox" name="deliveryEnabled"> Delivery</label>
-          <label><input type="checkbox" name="pickupEnabled"> Pickup</label>
-          <label><input type="checkbox" name="hasReservations"> Reservations</label>
-          <label><input type="checkbox" name="isAdaAccessible"> ADA accessible</label>
-          <label><input type="checkbox" name="hasVeteranDiscount"> Veteran discount</label>
-          <label><input type="checkbox" name="hasAtm"> ATM</label>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>Payments</h3>
-        <div class="row-flags">
-          <label><input type="checkbox" name="acceptsCash"> Cash</label>
-          <label><input type="checkbox" name="acceptsCredit"> Credit</label>
-          <label><input type="checkbox" name="acceptsDebit"> Debit</label>
-        </div>
-      </div>
-
-      <div style="margin-top:4px">
-        <button class="btn" type="submit">Submit changes for review</button>
-        <span id="form-status"></span>
-      </div>
-      <p class="sub" style="font-size:12px;margin-top:10px">Your edits go to a review queue. An admin approves them before they appear on your public page.</p>
-    </form>
+    <div class="actions">
+      <button class="btn" id="save-btn" type="button">Submit changes for review</button>
+      <span id="form-status"></span>
+    </div>
+    <p class="sub" style="font-size:12px;margin-top:10px">Edits go to an admin-review queue. Approved changes appear on your public page.</p>
   </div>
 </div>
 
@@ -140,18 +130,248 @@ textarea{min-height:110px;resize:vertical;font-family:inherit}
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+const DAYS = [['mon','Monday'],['tue','Tuesday'],['wed','Wednesday'],['thu','Thursday'],['fri','Friday'],['sat','Saturday'],['sun','Sunday']];
+const TABS = [
+  ['overview','Overview'],
+  ['location','Location'],
+  ['contact','Contact & Hours'],
+  ['media','Media'],
+  ['products','Products & Amenities'],
+  ['services','Services & Payments'],
+  ['ratings','Ratings'],
+  ['plan','Plan'],
+  ['status','Status'],
+];
+const ADMIN_ONLY = new Set([
+  'name','address1','address2','city','state','zip','lat','lon',
+  'slug','featureTier',
+  'isMedical','isRecreational',
+  'rating','reviewCount',
+  'suspended','suspendReason',
+]);
+
+const LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+
+let LISTING = null, PENDING = null, OWNERSHIP = null, CAPS = null, TAB = 'overview';
+let EDITABLE = new Set(); // editable field names based on current tier
+
+function tierPill(t){ const n = t==='premium'?'Verified Pro':t==='select'?'Select':'Free'; return `<span class="pill ${esc(t)}">${esc(n)}</span>`; }
+
 function showGate(msg){ $('loading').style.display='none'; $('app').style.display='none'; $('gate').style.display='block'; if (msg) $('gate-msg').textContent = msg; }
 function showApp(){ $('loading').style.display='none'; $('gate').style.display='none'; $('app').style.display='block'; }
+
 async function api(path, opts={}){
   const r = await fetch(path, { credentials:'same-origin', headers:{'content-type':'application/json'}, ...opts });
   if (r.status === 401) { location.href = '/auth/login/?next=/dashboard/'; throw new Error('auth'); }
   if (r.status === 403) { showGate('You\'re signed in, but this account has not claimed a listing. Browse the directory to claim one.'); throw new Error('forbidden'); }
   if (r.status === 404) { showGate(); throw new Error('no listing'); }
-  if (!r.ok) throw new Error('http '+r.status);
+  if (!r.ok) { const body = await r.json().catch(()=>({})); throw new Error(body.error || ('http '+r.status)); }
   return r.json();
 }
 
-function fill(l, pending){
+// field helpers --------------------------------------------------------------
+function statusOf(name){
+  if (ADMIN_ONLY.has(name)) return { locked:true, kind:'admin' };
+  if (EDITABLE.has(name)) return { locked:false };
+  return { locked:true, kind:'tier' };
+}
+function badge(st){
+  if (!st.locked) return '';
+  if (st.kind === 'admin') return '<span class="admin-badge">Admin only</span>';
+  return `<span class="lock-badge">${LOCK_SVG} Upgrade</span>`;
+}
+function inp(name, label, val, type='text', hint=''){
+  const st = statusOf(name);
+  const disabled = st.locked ? 'disabled' : '';
+  const cls = st.locked ? 'locked-bd' : '';
+  return `<div class="field">
+    <label for="f-${name}">${label} ${badge(st)}</label>
+    <input id="f-${name}" name="${name}" type="${type}" value="${esc(val==null?'':val)}" ${disabled} class="${cls}">
+    ${hint?`<div class="hint">${hint}</div>`:''}
+  </div>`;
+}
+function ta(name, label, val, hint=''){
+  const st = statusOf(name);
+  const disabled = st.locked ? 'disabled' : '';
+  const cls = st.locked ? 'locked-bd' : '';
+  return `<div class="field full">
+    <label for="f-${name}">${label} ${badge(st)}</label>
+    <textarea id="f-${name}" name="${name}" ${disabled} class="${cls}">${esc(val||'')}</textarea>
+    ${hint?`<div class="hint">${hint}</div>`:''}
+  </div>`;
+}
+function chk(name, label){
+  const st = statusOf(name);
+  const disabled = st.locked ? 'disabled' : '';
+  const checked = LISTING[name] ? 'checked' : '';
+  return `<div class="row-check"><input id="f-${name}" name="${name}" type="checkbox" ${checked} ${disabled}><label for="f-${name}">${label} ${badge(st)}</label></div>`;
+}
+function sel(name, label, val, options, hint=''){
+  const st = statusOf(name);
+  const disabled = st.locked ? 'disabled' : '';
+  const cls = st.locked ? 'locked-bd' : '';
+  const opts = options.map(([v,l])=>`<option value="${esc(v)}" ${v===(val||'')?'selected':''}>${esc(l)}</option>`).join('');
+  return `<div class="field">
+    <label for="f-${name}">${label} ${badge(st)}</label>
+    <select id="f-${name}" name="${name}" ${disabled} class="${cls}">${opts}</select>
+    ${hint?`<div class="hint">${hint}</div>`:''}
+  </div>`;
+}
+
+// tab bodies -----------------------------------------------------------------
+function renderTab(){
+  const l = LISTING;
+  const src = PENDING ? { ...l, ...PENDING.changes } : l;
+  let body = '';
+  if (TAB === 'overview') {
+    body = `<div class="grid">
+      ${inp('name','Listing name', src.name)}
+      ${inp('mainTag','Primary tag', src.mainTag, 'text', 'Short category label, e.g. "Recreational cannabis".')}
+      ${ta('description','Description', src.description, 'Shown in the hero and About section on your public page.')}
+    </div>`;
+  } else if (TAB === 'location') {
+    body = `<div class="grid">
+      ${inp('address1','Address line 1', src.address1)}
+      ${inp('address2','Address line 2', src.address2)}
+      ${inp('city','City', src.city)}
+      ${inp('state','State (2-letter)', src.state)}
+      ${inp('zip','ZIP', src.zip)}
+      ${inp('lat','Latitude', src.lat, 'number')}
+      ${inp('lon','Longitude', src.lon, 'number')}
+    </div>
+    <p class="hint" style="margin-top:12px">Address changes go through admin review to protect listing integrity. <a href="/for-dispensaries/">Request a correction →</a></p>`;
+  } else if (TAB === 'contact') {
+    const hw = src.hw || {};
+    body = `<div class="grid">
+      ${inp('phone','Phone', src.phone, 'tel')}
+      ${inp('email','Email', src.email, 'email')}
+      ${inp('website','Website', src.website, 'url')}
+      ${inp('paymentMethods','Payment methods', (src.paymentMethods||[]).join(', '), 'text', 'Comma-separated: Cash, Debit, Credit…')}
+    </div>
+    <div style="margin-top:18px">
+      <label>Business hours ${badge(statusOf('hw'))}</label>
+      <div style="margin-top:6px">
+        ${DAYS.map(([k,lbl])=>{
+          const row = hw[k] || {};
+          const st = statusOf('hw');
+          const dis = st.locked?'disabled':'';
+          return `<div class="hours-row">
+            <label>${lbl}</label>
+            <input id="f-hw-${k}-o" type="text" placeholder="Open (09:00)" value="${esc(row.o||row.open||'')}" ${dis} class="${st.locked?'locked-bd':''}">
+            <input id="f-hw-${k}-c" type="text" placeholder="Close (21:00)" value="${esc(row.c||row.close||'')}" ${dis} class="${st.locked?'locked-bd':''}">
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="hint" style="margin-top:4px">Leave both blank for days the listing is closed.</div>
+    </div>
+    <div style="margin-top:14px">
+      ${inp('hrs','Hours (plain-text fallback)', src.hrs, 'text', 'Used only when the week grid is empty. Example: "Mon-Sat 9am-9pm, Sun 10am-6pm".')}
+    </div>`;
+  } else if (TAB === 'media') {
+    const pics = Array.isArray(src.pics) ? src.pics : [];
+    const slots = Math.max(4, pics.length);
+    const picsSt = statusOf('pics');
+    body = `<div class="grid">
+      ${inp('featuredImage','Hero / featured image URL', src.featuredImage, 'url')}
+      ${inp('logo','Logo URL', src.logo, 'url')}
+    </div>
+    ${src.featuredImage ? `<img src="${esc(src.featuredImage)}" alt="" style="margin-top:10px;max-width:260px;border-radius:10px">` : ''}
+    <div style="margin-top:14px">
+      ${chk('logoDark','Logo is designed for a dark background (use dark card color)')}
+    </div>
+    <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line)">
+      <label>Photo gallery ${badge(picsSt)}</label>
+      <div class="hint" style="margin-bottom:10px">Add direct image URLs. Caption is optional.</div>
+      ${Array.from({length:slots}, (_,i) => {
+        const p = pics[i] || {};
+        const dis = picsSt.locked?'disabled':'';
+        const cls = picsSt.locked?'locked-bd':'';
+        const thumb = p.u ? `<img class="thumb" src="${esc(p.u)}" alt="">` : '<span class="thumb empty"></span>';
+        return `<div class="pic-row">
+          ${thumb}
+          <input type="url" id="f-pic-${i}-u" placeholder="https://… image URL" value="${esc(p.u||'')}" ${dis} class="${cls}">
+          <input type="text" id="f-pic-${i}-c" placeholder="Caption (optional)" value="${esc(p.c||'')}" ${dis} class="${cls} cap-input">
+        </div>`;
+      }).join('')}
+    </div>
+    <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line)">
+      <label>Online menu ${badge(statusOf('dutchie'))}</label>
+      <div class="hint" style="margin-bottom:10px">Fill ONE of the three. Dutchie and Jane render a live embedded menu; a plain URL renders a "View menu" button.</div>
+      <div class="grid">
+        ${inp('dutchie','Dutchie store slug', src.dutchie, 'text', 'From https://dutchie.com/dispensary/<slug>')}
+        ${inp('jane','iHeartJane store slug', src.jane, 'text', 'From https://www.iheartjane.com/stores/<slug>')}
+      </div>
+      ${inp('menu','Generic menu URL', src.menu, 'url', 'If not on Dutchie or Jane, paste the dispensary\\'s menu URL.')}
+    </div>
+    <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line)">
+      ${inp('youtubeUrl','YouTube video', src.youtubeUrl, 'url', 'Any YouTube watch, youtu.be, or embed URL.')}
+      ${ta('videoEmbed','Custom video embed (iframe HTML)', src.videoEmbed, 'Full iframe HTML for Vimeo or Wistia. Other hosts are dropped.')}
+      ${inp('googleMapsUrl','Google Maps link', src.googleMapsUrl, 'url', 'Opens a "See reviews on Google →" CTA on your public page.')}
+    </div>`;
+  } else if (TAB === 'products') {
+    body = `<div class="grid">
+      ${ta('productCategories','Product categories', (src.productCategories||[]).join('\n'), 'One per line. Example: Flower, Edibles, Vapes.')}
+      ${ta('amenities','Amenities & services', (src.amenities||[]).join('\n'), 'One per line. Example: ADA accessible, On-site parking.')}
+    </div>`;
+  } else if (TAB === 'services') {
+    body = `<label>Services</label>
+    <div class="flag-grid" style="margin-top:8px">
+      ${chk('deliveryEnabled','Delivery')}
+      ${chk('pickupEnabled','Pickup')}
+      ${chk('hasReservations','Reservations')}
+      ${chk('isAdaAccessible','ADA accessible')}
+      ${chk('hasVeteranDiscount','Veteran discount')}
+      ${chk('hasAtm','ATM on-site')}
+    </div>
+    <label style="margin-top:22px;display:block">Payments accepted</label>
+    <div class="flag-grid" style="margin-top:8px">
+      ${chk('acceptsCash','Cash')}
+      ${chk('acceptsCredit','Credit')}
+      ${chk('acceptsDebit','Debit')}
+    </div>`;
+  } else if (TAB === 'ratings') {
+    body = `<div class="grid">
+      ${inp('rating','Rating (0–5)', src.rating, 'number', 'Numeric average shown in the hero.')}
+      ${inp('reviewCount','Review count', src.reviewCount, 'number')}
+    </div>
+    <p class="hint" style="margin-top:12px">Ratings are computed from verified reviews — contact support to request a correction.</p>`;
+  } else if (TAB === 'plan') {
+    const t = CAPS.tier;
+    const tLabel = t==='premium'?'Verified Pro':t==='select'?'Select':'Free';
+    const billing = OWNERSHIP.billing === 'y' ? 'Yearly' : 'Monthly';
+    const nextTier = t==='free' ? 'select' : t==='select' ? 'premium' : null;
+    const nextLabel = nextTier==='premium'?'Verified Pro':nextTier==='select'?'Select':null;
+    body = `<div class="plan-box">
+      <div class="cur"><span>Current plan:</span> ${tierPill(t)} <span style="color:var(--gray5)">· ${esc(billing)} billing</span></div>
+      <div class="hint">Your tier controls which fields you can edit on this dashboard. ${t!=='free' ? 'When your paid subscription ends, the listing automatically returns to the Free tier.' : ''}</div>
+      ${inp('organizationName','Organization / parent brand', src.organizationName, 'text', 'Shown on Verified Pro listings as the operating company.')}
+    </div>
+    ${nextTier ? `<div class="upgrade-cta">
+      <b>Upgrade to ${esc(nextLabel)}</b>
+      <p>Unlock more editable fields on this dashboard and a richer public page.</p>
+      <a class="btn gold" href="/for-dispensaries/?claim=${esc(LISTING.slug)}">Upgrade plan</a>
+    </div>` : '<p class="hint" style="margin-top:14px">You\\'re on the highest tier.</p>'}`;
+  } else if (TAB === 'status') {
+    body = `<div class="grid">
+      ${inp('slug','URL slug', src.slug, 'text', 'The public URL segment. Read-only.')}
+      <div></div>
+      ${chk('isRecreational','Recreational dispensary')}
+      ${chk('isMedical','Medical dispensary')}
+      ${chk('suspended','Listing suspended')}
+      ${inp('suspendReason','Suspension reason (internal)', src.suspendReason)}
+    </div>
+    <p class="hint" style="margin-top:12px">These fields reflect regulatory status and admin actions. They are visible here for reference.</p>`;
+  }
+  $('tab-body').innerHTML = body;
+}
+
+function renderTabs(){
+  $('tabs').innerHTML = TABS.map(([k,l]) => `<button type="button" data-tab="${k}" class="${k===TAB?'on':''}">${esc(l)}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { TAB = b.dataset.tab; renderTabs(); renderTab(); });
+}
+
+function fillHero(){
+  const l = LISTING;
   $('listing-name').textContent = l.name || '—';
   $('listing-sub').textContent = `${l.address1||''} · ${l.city||''}, ${l.state||''}`;
   $('hero-img').src = l.featuredImage || '';
@@ -159,38 +379,69 @@ function fill(l, pending){
   $('hero-where').textContent = `${l.city||''}, ${l.state||''}`;
   $('hero-rating').textContent = `${l.rating||0} ★ · ${l.reviewCount||0} reviews`;
   $('view-public').href = `/dispensary/${l.slug}/`;
-
-  // Apply pending edit values on top (what the owner last submitted, still unapproved)
-  const src = pending ? { ...l, ...pending.changes } : l;
-  const f = $('edit-form');
-  for (const el of f.elements) {
-    if (!el.name) continue;
-    if (el.type === 'checkbox') el.checked = !!src[el.name] || !!(src.flags && src.flags[el.name]);
-    else el.value = src[el.name] || '';
-  }
-
-  if (pending){
-    $('pending-notice').innerHTML = `<div class="pending">⏳ You have a pending edit awaiting admin approval (submitted ${esc(new Date(pending.createdAt).toLocaleDateString())}). You can keep editing — the latest version replaces the pending one.</div>`;
-  } else {
-    $('pending-notice').innerHTML = '';
-  }
+  const t = CAPS.tier;
+  $('hero-tier').className = 'pill ' + t;
+  $('hero-tier').textContent = t==='premium'?'Verified Pro':t==='select'?'Select':'Free';
+  if (PENDING) {
+    $('pending-notice').innerHTML = `<div class="pending">⏳ You have a pending edit awaiting admin approval (submitted ${esc(new Date(PENDING.createdAt).toLocaleDateString())}). Edits here replace the pending one.</div>`;
+  } else $('pending-notice').innerHTML = '';
 }
 
-$('edit-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
+function collectChanges(){
   const changes = {};
-  for (const el of e.target.elements) {
-    if (!el.name) continue;
-    if (el.type === 'checkbox') changes[el.name] = el.checked;
-    else if (el.value) changes[el.name] = el.value.trim();
+  const l = LISTING;
+  // Only collect editable fields. The server also re-filters.
+  for (const name of EDITABLE) {
+    const el = document.getElementById('f-'+name);
+    if (name === 'hw') {
+      if (document.getElementById('f-hw-mon-o') || document.getElementById('f-hw-sun-o')) {
+        const hw = {};
+        DAYS.forEach(([k])=>{
+          const o = (document.getElementById('f-hw-'+k+'-o')||{}).value || '';
+          const c = (document.getElementById('f-hw-'+k+'-c')||{}).value || '';
+          if (o || c) hw[k] = { o, c };
+        });
+        changes.hw = hw;
+      }
+      continue;
+    }
+    if (name === 'pics') {
+      if (document.getElementById('f-pic-0-u')) {
+        const pics = [];
+        for (let i=0; i<20; i++){
+          const u = document.getElementById('f-pic-'+i+'-u'); if (!u) break;
+          if (u.value) pics.push({ u: u.value.trim(), c: (document.getElementById('f-pic-'+i+'-c')||{}).value || '' });
+        }
+        changes.pics = pics;
+      }
+      continue;
+    }
+    if (name === 'paymentMethods' || name === 'productCategories' || name === 'amenities') {
+      if (el) {
+        const sep = name === 'paymentMethods' ? ',' : '\n';
+        const arr = el.value.split(sep).map(s=>s.trim()).filter(Boolean);
+        changes[name] = arr;
+      }
+      continue;
+    }
+    if (!el) continue;
+    if (el.type === 'checkbox') changes[name] = el.checked;
+    else if (el.type === 'number') { const n = Number(el.value); changes[name] = Number.isFinite(n) ? n : null; }
+    else changes[name] = el.value.trim();
   }
-  $('form-status').innerHTML = '';
+  return changes;
+}
+
+$('save-btn').addEventListener('click', async () => {
+  const changes = collectChanges();
+  if (!Object.keys(changes).length) { $('form-status').innerHTML = '<span class="err">Nothing to save.</span>'; return; }
+  $('form-status').innerHTML = 'Saving…';
   try {
-    await api('/api/owner/listing', { method:'PATCH', body: JSON.stringify({ changes }) });
+    const r = await api('/api/owner/listing', { method:'PATCH', body: JSON.stringify({ changes }) });
     $('form-status').innerHTML = '<span class="ok">✓ Submitted for review</span>';
-    load();
+    await load();
   } catch (err) {
-    $('form-status').innerHTML = '<span class="err">Save failed. Try again.</span>';
+    $('form-status').innerHTML = '<span class="err">Save failed: '+esc(err.message||'')+'</span>';
   }
 });
 
@@ -200,11 +451,13 @@ async function load(){
     if (me.profile && me.profile.role === 'admin') { location.href = '/admin/'; return; }
     $('whoami').textContent = (me.profile && me.profile.email) || '';
     const d = await api('/api/owner/listing');
+    LISTING = d.listing; PENDING = d.pendingEdit; OWNERSHIP = d.ownership; CAPS = d.capabilities;
+    EDITABLE = new Set(CAPS.editable);
     showApp();
-    fill(d.listing, d.pendingEdit);
-  } catch (err) {
-    console.error('[dashboard]', err);
-  }
+    renderTabs();
+    renderTab();
+    fillHero();
+  } catch (err) { console.error('[dashboard]', err); }
 }
 load();
 </script>
