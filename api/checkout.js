@@ -38,16 +38,18 @@ module.exports = async (req, res) => {
 
   const d = await db();
 
+  const listingName = String(body.listingName || '').trim().slice(0, 200);
   let listing = null;
   if (listingSlug) {
     listing = await d.collection('listings').findOne({ slug: listingSlug });
-    if (!listing) return json(res, 404, { error: 'listing not found' });
   }
 
   const intent = {
     tier, billing, email, firstName, lastName, phone, role,
-    listingSlug: listing ? listing.slug : null,
-    newListing: listing ? null : {
+    listingSlug: listingSlug || null,
+    listingName: listing ? listing.name : (listingName || null),
+    listingInMongo: !!listing,
+    newListing: (listingSlug || listing) ? null : {
       name: String(nl?.name || '').slice(0, 200),
       address: String(nl?.address || '').slice(0, 200),
       city: String(nl?.city || '').slice(0, 120),

@@ -1005,7 +1005,7 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='ckf')return;e.pre
  const payload={tier:CK.plan,billing:CK.bill,
   firstName:q('[autocomplete="given-name"]'),lastName:q('[autocomplete="family-name"]'),
   email:q('[autocomplete="email"]').trim().toLowerCase(),phone:q('[autocomplete="tel"]'),
-  role:q('select[required]'),listingSlug:CK.lid||'',newListing:null};
+  role:q('select[required]'),listingSlug:CK.lid||'',listingName:(byId[CK.lid]||{}).n||'',newListing:null};
  if(CK.add){const n=[...f.querySelectorAll('[data-new]')];payload.newListing={
   name:(n[0]||{}).value||'',address:(n[1]||{}).value||'',city:(n[2]||{}).value||'',
   state:(n[3]||{}).value||'',zip:(n[4]||{}).value||'',license:(n[5]||{}).value||''}}
