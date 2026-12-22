@@ -1,0 +1,66 @@
+// POST /api/checkout — records a checkout intent and returns ok.
+// Test mode: no payment is taken for any tier. After this call succeeds,
+// the client calls Better Auth's /api/auth/sign-in/magic-link to send the
+// real magic-link email that signs the submitter in.
+const { db } = require('./_db.js');
+const rl = require('./_ratelimit.js');
+const { readJson } = require('./_body.js');
+
+function json(res, code, body) {
+  res.statusCode = code;
+  res.setHeader('content-type', 'application/json; charset=utf-8');
+  res.end(JSON.stringify(body));
+}
+
+const PLANS = { free: 1, select: 1, premium: 1 };
+
+module.exports = async (req, res) => {
+  if (req.method !== 'POST') return json(res, 405, { error: 'method not allowed' });
+  if (!rl.limit(req, res, { bucket: 'checkout.post', limit: 10, windowMs: 3600 * 1000 })) return;
+
+  let body;
+  try { body = await readJson(req); } catch { return json(res, 400, { error: 'bad json' }); }
+
+  const tier = String(body.tier || '').toLowerCase();
+  const billing = body.billing === 'y' ? 'y' : 'm';
+  const email = String(body.email || '').trim().toLowerCase();
+  const firstName = String(body.firstName || '').trim().slice(0, 80);
+  const lastName = String(body.lastName || '').trim().slice(0, 80);
+  const phone = String(body.phone || '').trim().slice(0, 40);
+  const role = String(body.role || '').trim().slice(0, 40);
+  const listingSlug = String(body.listingSlug || '').trim();
+  const nl = body.newListing && typeof body.newListing === 'object' ? body.newListing : null;
+
+  if (!PLANS[tier]) return json(res, 400, { error: 'bad tier' });
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json(res, 400, { error: 'bad email' });
+  if (!firstName || !lastName) return json(res, 400, { error: 'name required' });
+  if (!listingSlug && !nl) return json(res, 400, { error: 'listing required' });
+
+  const d = await db();
+
+  let listing = null;
+  if (listingSlug) {
+    listing = await d.collection('listings').findOne({ slug: listingSlug });
+    if (!listing) return json(res, 404, { error: 'listing not found' });
+  }
+
+  const intent = {
+    tier, billing, email, firstName, lastName, phone, role,
+    listingSlug: listing ? listing.slug : null,
+    newListing: listing ? null : {
+      name: String(nl?.name || '').slice(0, 200),
+      address: String(nl?.address || '').slice(0, 200),
+      city: String(nl?.city || '').slice(0, 120),
+      state: String(nl?.state || '').slice(0, 10),
+      zip: String(nl?.zip || '').slice(0, 20),
+      license: String(nl?.license || '').slice(0, 120),
+    },
+    status: 'pending',
+    paymentMode: 'test',
+    source: 'checkout-form',
+    createdAt: new Date(),
+  };
+
+  const { insertedId } = await d.collection('checkout_intents').insertOne(intent);
+  return json(res, 200, { ok: true, intentId: String(insertedId) });
+};

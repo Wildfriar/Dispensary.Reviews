@@ -993,18 +993,36 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='ckq')ckSearch(
  if(t.id==='ccnum')t.value=t.value.replace(/\D/g,'').slice(0,19).replace(/(\d{4})(?=\d)/g,'$1 ');
  if(t.id==='ccexp'){const v=t.value.replace(/\D/g,'').slice(0,4);t.value=v.length>2?v.slice(0,2)+' / '+v.slice(2):v}});
 function payUrl(){try{const P=(window.__PAYMENT||{}).links||{};return P[CK.plan+'_'+CK.bill]||''}catch(e){return ''}}
-document.addEventListener('submit',e=>{if(e.target.id!=='ckf')return;e.preventDefault();const f=e.target,paid=CK.plan!=='free';const link=payUrl();
+document.addEventListener('submit',async e=>{if(e.target.id!=='ckf')return;e.preventDefault();const f=e.target,paid=CK.plan!=='free';const link=payUrl();
  const miss=[...f.querySelectorAll('[required]')].filter(i=>i.offsetParent&&(i.type==='checkbox'?!i.checked:!i.value.trim()));
  const ccMiss=paid&&!link&&[...f.querySelectorAll('[data-cc]')].some(i=>!i.value.trim());
  if(!CK.lid&&!CK.add){$('#ckerr').textContent='Choose your dispensary in step 2, or add it.';return}
  if(miss.length||ccMiss){$('#ckerr').textContent='Please fill in the highlighted fields.';f.querySelectorAll('[required],[data-cc]').forEach(i=>i.classList.toggle('bad',i.offsetParent&&(i.type==='checkbox'?!i.checked:!i.value.trim())));return}
  f.querySelectorAll('[data-cc]').forEach(i=>i.value='');
  if(paid&&link){location.href=link;return}
- const P=PLANS[CK.plan],l=byId[CK.lid];
- $('#app').innerHTML=`<div class="page"><p class="kick">Order ready</p><h1>${paid?'You picked '+P.n+'.':'Your free listing is ready to claim.'}</h1><p class="lede">${l?esc(l.n)+' · '+esc(fullAddr(l)):'Your new listing'}<br>${paid?(CK.bill==='y'?money(P.y)+' per year':money(P.m)+' per month'):'$0'}</p>
- <div class="testn"><b>Test mode:</b> no payment was taken, no card details were kept and no account was created. When a payment processor is connected, this step charges the card and sends the confirmation email.</div>
- <h2>What happens next</h2><ol class="nx"><li>We email you a link to set your password and open your dashboard.</li><li>We match your listing to its state license.</li><li>${paid?'Your '+P.n+' features switch on'+(CK.plan==='premium'?', including Featured placement (Ads)':'')+'.':'You can update your details, and upgrade whenever you like.'}</li></ol>
- <a class="btn-tl" href="/">Back to Dispensary.Reviews</a></div>`;scrollTo(0,0)});
+ const btn=$('#ckgo'),origLabel=btn.textContent;btn.disabled=true;btn.textContent='Sending email…';$('#ckerr').textContent='';
+ const q=sel=>(f.querySelector(sel)||{}).value||'';
+ const payload={tier:CK.plan,billing:CK.bill,
+  firstName:q('[autocomplete="given-name"]'),lastName:q('[autocomplete="family-name"]'),
+  email:q('[autocomplete="email"]').trim().toLowerCase(),phone:q('[autocomplete="tel"]'),
+  role:q('select[required]'),listingSlug:CK.lid||'',newListing:null};
+ if(CK.add){const n=[...f.querySelectorAll('[data-new]')];payload.newListing={
+  name:(n[0]||{}).value||'',address:(n[1]||{}).value||'',city:(n[2]||{}).value||'',
+  state:(n[3]||{}).value||'',zip:(n[4]||{}).value||'',license:(n[5]||{}).value||''}}
+ try{
+  const r=await fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){throw new Error(j.error||('checkout failed ('+r.status+')'))}
+  const callbackURL=location.origin+(CK.lid?'/dispensary/'+encodeURIComponent(CK.lid)+'/':'/');
+  const ml=await fetch('/api/auth/sign-in/magic-link',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:payload.email,callbackURL,name:(payload.firstName+' '+payload.lastName).trim()})});
+  if(!ml.ok){const mj=await ml.json().catch(()=>({}));throw new Error(mj.message||mj.error||('email send failed ('+ml.status+')'))}
+  const P=PLANS[CK.plan],l=byId[CK.lid];
+  $('#app').innerHTML=`<div class="page"><p class="kick">Check your email</p><h1>${paid?'You picked '+P.n+'.':'Your free listing is ready to claim.'}</h1><p class="lede">${l?esc(l.n)+' · '+esc(fullAddr(l)):'Your new listing'}<br>${paid?(CK.bill==='y'?money(P.y)+' per year':money(P.m)+' per month'):'$0'}</p>
+   <div class="testn pdone" style="background:#eef6f7;color:var(--teal)"><b>We sent a sign-in link to ${esc(payload.email)}.</b> Open it on this device within 15 minutes to finish claiming your listing. Check your spam folder if you don't see it.</div>
+   <h2>What happens next</h2><ol class="nx"><li>Open the email we just sent and click <b>Sign in</b>.</li><li>We match your listing to its state license.</li><li>${paid?'Your '+P.n+' features switch on'+(CK.plan==='premium'?', including Featured placement (Ads)':'')+' (payment will be collected once your gateway is connected).':'You can update your details, and upgrade whenever you like.'}</li></ol>
+   <a class="btn-tl" href="/">Back to Dispensary.Reviews</a></div>`;scrollTo(0,0);
+ }catch(err){$('#ckerr').textContent=String(err.message||err);btn.disabled=false;btn.textContent=origLabel}
+});
 // ---------- footer ----------
 function foot(){const g=(t,a)=>`<div class="fblk"><h2>${t}</h2><div class="fgrid">${a}</div></div>`;const lk=(h,t)=>`<a href="${h}">${esc(t)}</a>`;
  return g('Navigation',`<div><h4>How it Works</h4>${lk('/how-it-works/','Dispensary Types Explained')}${lk('/how-it-works/','Choosing the Right Dispensary')}</div><div><h4>Explore</h4>${lk('/explore/','Explore All Dispensaries')}${lk('/state-laws/','Explore by State')}</div><div><h4>Resources</h4>${lk('/faqs/','FAQs')}${lk('/state-laws/','Cannabis Laws by State')}${lk('/how-it-works/','How It Works')}${lk('/quiz/','Dispensary Match Quiz')}</div><div><h4>About</h4>${lk('/about/','Our Mission')}${lk('/about/','What is Dispensary.Reviews?')}</div><div><h4>Contact</h4>${lk('/for-dispensaries/','Plans & Pricing')}${lk('/for-dispensaries/','Claim Your Listing')}<a href="mailto:hello@dispensary.reviews">Contact us</a></div>`)
