@@ -933,23 +933,36 @@ module.exports = async (req, res) => {
     const d = await db();
 
     let listing;
-    if (slug.startsWith('hemp-')) {
-      const externalId = slug.slice(5);
-      const h = await d.collection('hemp_cbd_listings').findOne({ externalId });
-      if (!h) return notFound(res, slug);
-      listing = {
-        _id: h._id, slug, name: h.name, city: h.city || '',
-        state: (h.state || '').toUpperCase(), address1: h.address1 || '',
-        zip: h.zip || '', phone: h.phone || '', website: h.website || '',
-        description: h.description || '', isMedical: false, isRecreational: false,
-        retailType: 'hemp_cbd', lat: h.lat, lon: h.lon,
-        featuredImage: h.featuredImage || '', rating: h.rating,
-        reviewCount: h.reviewCount, mainTag: 'Hemp & CBD',
-        featureTier: h.featureTier || 'info',
-      };
-    } else {
-      listing = await d.collection('listings').findOne({ slug });
-      if (!listing) {
+    // Try main listings first; if no hit, fall back to hemp_cbd_listings by slug
+    // (SEO-friendly slugs added via scripts/add-hemp-slugs.js). The legacy
+    // `hemp-<externalId>` URL form still resolves so old inbound links survive.
+    listing = await d.collection('listings').findOne({ slug });
+    if (!listing) {
+      let h = await d.collection('hemp_cbd_listings').findOne({ slug });
+      if (!h && slug.startsWith('hemp-')) {
+        h = await d.collection('hemp_cbd_listings').findOne({ externalId: slug.slice(5) });
+        if (h && h.slug && h.slug !== slug) {
+          res.statusCode = 301;
+          res.setHeader('location', '/dispensary/' + encodeURIComponent(h.slug) + '/');
+          res.setHeader('cache-control', 'public, max-age=0, s-maxage=86400');
+          res.end(); return;
+        }
+      }
+      if (h) {
+        listing = {
+          _id: h._id, slug: h.slug || slug, name: h.name, city: h.city || '',
+          state: (h.state || '').toUpperCase(), address1: h.address1 || '',
+          zip: h.zip || '', phone: h.phone || '', website: h.website || '',
+          description: h.description || '', isMedical: false, isRecreational: false,
+          retailType: 'hemp_cbd', lat: h.lat, lon: h.lon,
+          featuredImage: h.featuredImage || '', rating: h.rating,
+          reviewCount: h.reviewCount, mainTag: 'Hemp & CBD',
+          featureTier: h.featureTier || 'info',
+        };
+      }
+    }
+    if (!listing) {
+      {
         // Try the alias map before giving up: if this slug is an old one, 301
         // to its canonical replacement. Keeps every pre-migration URL alive.
         const canonical = SLUG_ALIASES[slug];

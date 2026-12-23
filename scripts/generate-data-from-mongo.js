@@ -119,7 +119,7 @@ function catsFromListing(l) {
     if (!st) continue;
     const docs = await db.collection('hemp_cbd_listings').find(
       { state: st },
-      { projection: { externalId: 1, name: 1, city: 1, state: 1, zip: 1, lat: 1, lon: 1, featuredImage: 1, featureTier: 1 } },
+      { projection: { externalId: 1, slug: 1, name: 1, city: 1, state: 1, zip: 1, lat: 1, lon: 1, featuredImage: 1, featureTier: 1 } },
     ).toArray();
     hemp.push(...docs);
   }
@@ -128,7 +128,7 @@ function catsFromListing(l) {
   for (const h of hemp) {
     const xy = (h.lat != null && h.lon != null) ? proj([h.lon, h.lat]) : null;
     const o = {
-      id: 'hemp-' + (h.externalId || String(h._id)),
+      id: h.slug || ('hemp-' + (h.externalId || String(h._id))),
       n: h.name,
       c: h.city || '',
       s: (h.state || '').toUpperCase(),
