@@ -8,7 +8,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "build": "node scripts/build.js && node scripts/inject-chrome.js dist && node scripts/generate-state-pages.js && node scripts/generate-sitemap.js",
+    "build": "node scripts/build.js && node scripts/inject-chrome.js dist && node scripts/generate-state-pages.js && node scripts/generate-checkout-pages.js && node scripts/generate-sitemap.js",
     "start": "node server.js",
     "dev": "node scripts/build.js && node server.js",
     "data": "node scripts/generate-data.js",
