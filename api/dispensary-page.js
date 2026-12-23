@@ -676,20 +676,19 @@ function stateFaqs(stateName, legalStatus) {
   return faqs;
 }
 
-function statePageHtml(stateCode, stateName, legalStatus, listings) {
+function statePageHtml(stateCode, stateName, legalStatus, listings, typeFilter) {
   const SITE = 'https://dispensary.reviews';
-  const canonical = `${SITE}/explore/${stateCode.toLowerCase()}/`;
+  const typeLabelMap = { recreational: 'Recreational', medical: 'Medical', hemp: 'Hemp & CBD' };
+  const typeNoun = typeFilter ? typeLabelMap[typeFilter] : '';
+  const canonical = typeFilter
+    ? `${SITE}/explore/${stateCode.toLowerCase()}/${typeFilter}/`
+    : `${SITE}/explore/${stateCode.toLowerCase()}/`;
   const total = listings.length;
-  const title = `Cannabis Dispensaries in ${stateName} (${total}) — Dispensary.Reviews`;
+  const headlineNoun = typeFilter ? `${typeNoun} Cannabis Dispensaries` : 'Cannabis Dispensaries';
+  const title = `${headlineNoun} in ${stateName} (${total}) — Dispensary.Reviews`;
   const legalNote = STATE_LEGAL_NOTE[legalStatus] || '';
-  const desc = `Browse ${total.toLocaleString()} licensed cannabis dispensaries in ${stateName} on an interactive map. ${legalNote.split('. ')[0]}.`;
+  const desc = `Browse ${total.toLocaleString()} licensed ${typeNoun ? typeNoun.toLowerCase() + ' ' : ''}cannabis dispensaries in ${stateName} on an interactive map. ${legalNote.split('. ')[0]}.`;
   const ogImg = `${SITE}/img/u_owner.jpg`;
-  const topCities = {};
-  for (const l of listings) {
-    const c = (l.city || '').trim();
-    if (c) topCities[c] = (topCities[c] || 0) + 1;
-  }
-  const cityList = Object.entries(topCities).sort((a, b) => b[1] - a[1]).slice(0, 16);
   const faqs = stateFaqs(stateName, legalStatus);
 
   // Breadcrumb + ItemList + FAQPage JSON-LD for AI/search citation
@@ -697,12 +696,13 @@ function statePageHtml(stateCode, stateName, legalStatus, listings) {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
-      { '@type': 'ListItem', position: 2, name: `Dispensaries in ${stateName}`, item: canonical },
+      { '@type': 'ListItem', position: 2, name: `Dispensaries in ${stateName}`, item: `${SITE}/explore/${stateCode.toLowerCase()}/` },
+      ...(typeFilter ? [{ '@type': 'ListItem', position: 3, name: `${typeNoun} dispensaries`, item: canonical }] : []),
     ],
   };
   const itemListLd = {
     '@context': 'https://schema.org', '@type': 'ItemList',
-    name: `Cannabis dispensaries in ${stateName}`,
+    name: `${headlineNoun} in ${stateName}`,
     numberOfItems: total,
     itemListElement: listings.slice(0, 50).map((l, i) => ({
       '@type': 'ListItem', position: i + 1,
@@ -718,25 +718,33 @@ function statePageHtml(stateCode, stateName, legalStatus, listings) {
     })),
   };
 
+  // Mirror the SPA's rcard HTML so SSR output looks visually identical to the
+  // SPA-rendered /explore/<state>/<type>/ view. Same classes, same structure.
+  const typeLabel = (l) => {
+    const t = [];
+    if (l.isRecreational) t.push('Recreational');
+    if (l.isMedical) t.push('Medical');
+    if (!t.length) t.push('Dispensary');
+    return t.join(' · ');
+  };
   const cardsHtml = listings.slice(0, 60).map(l => {
-    const t = l.mainTag || ((l.isMedical && l.isRecreational) ? 'Adult-use & medical'
-      : l.isRecreational ? 'Adult-use' : l.isMedical ? 'Medical' : 'Dispensary');
     const img = l.featuredImage
-      ? `<div class="sp-img"><img src="${esc(l.featuredImage)}" alt="" loading="lazy"></div>`
-      : `<div class="sp-img sp-img-empty" aria-hidden="true"></div>`;
-    return `<a class="sp-card" href="/dispensary/${encodeURIComponent(l.slug)}/">${img}<div class="sp-body"><div class="sp-name">${esc(l.name)}</div><div class="sp-meta">${esc([l.city, l.state].filter(Boolean).join(', '))}</div><div class="sp-tag">${esc(t)}</div></div></a>`;
+      ? `<img src="${esc(l.featuredImage)}" alt="" loading="lazy">`
+      : '';
+    const tierBadge = l.featureTier === 'premium' ? '<svg class="chk" width="14" height="14" viewBox="0 0 24 24" fill="#026873"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>' : '';
+    return `<a class="rcard" href="/dispensary/${encodeURIComponent(l.slug)}/" data-id="${esc(l.slug)}"><div class="im">${img}</div><div class="nm"><h3>${esc(l.name)}</h3>${tierBadge}</div><div class="meta"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 11-8 11s-8-5-8-11a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>${esc([l.city, l.state].filter(Boolean).join(', '))}</div><div class="meta"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h18v12H3zM2 9l3-6h14l3 6"/></svg>${esc(typeLabel(l))}</div></a>`;
   }).join('');
 
-  const cityChips = cityList.map(([c, n]) =>
-    `<a class="sp-city" href="#city-${esc(c.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}">${esc(c)} <span>${n}</span></a>`
-  ).join('');
-
   const faqsHtml = faqs.map(f =>
-    `<details class="sp-faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`
+    `<details class="ep-faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`
   ).join('');
 
   const mapCoords = listings.filter(l => l.lat && l.lon).slice(0, 100);
-  const mapData = JSON.stringify(mapCoords.map(l => ({ s: l.slug, n: l.name, c: l.city, la: l.lat, lo: l.lon })));
+  const mapData = JSON.stringify(mapCoords.map(l => ({ s: l.slug, n: l.name, c: l.city, la: l.lat, lo: l.lon, p: l.featureTier === 'premium' ? 1 : 0 })));
+
+  // Build state options with the current state selected.
+  const stateOpts = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1]))
+    .map(([code, name]) => `<option value="${code}" ${code === stateCode ? 'selected' : ''}>${esc(name)}</option>`).join('');
 
   return `<!doctype html>
 <html lang="en">
@@ -759,65 +767,81 @@ function statePageHtml(stateCode, stateName, legalStatus, listings) {
 <script type="application/ld+json">${JSON.stringify(breadcrumbLd)}</script>
 <script type="application/ld+json">${JSON.stringify(itemListLd)}</script>
 <script type="application/ld+json">${JSON.stringify(faqLd)}</script>
-<style>${BASE_CSS}
-.sp-hero{padding:34px 0 20px}
-.sp-hero h1{font:800 34px/1.1 Inter,system-ui,sans-serif;margin:0 0 10px;color:#303022}
-.sp-hero .sp-sub{color:#555;font-size:16px;max-width:760px;margin:0 0 14px}
-.sp-stat{display:inline-flex;align-items:center;gap:18px;background:#f6f7f5;border:1px solid #e5e7eb;border-radius:10px;padding:10px 18px;font-size:14px;color:#374151;margin-top:4px}
-.sp-stat b{color:#026873;font-size:16px}
-.sp-cities{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-.sp-city{background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:6px 14px;font-size:13px;color:#303022;text-decoration:none;font-weight:600}
-.sp-city span{color:#6b7280;font-weight:500;margin-left:4px}
-.sp-mapwrap{margin:28px 0 0;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden}
-#sp-map{height:420px;width:100%;background:#eef2f1}
-.sp-section{margin:32px 0}
-.sp-section h2{font:700 24px/1.2 Inter,system-ui,sans-serif;margin:0 0 14px;color:#303022}
-.sp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.sp-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;text-decoration:none;color:#303022;transition:border-color .15s}
-.sp-card:hover{border-color:#026873}
-.sp-img{aspect-ratio:16/9;background:#eef2f1;overflow:hidden}
-.sp-img img{width:100%;height:100%;object-fit:cover;display:block}
-.sp-img-empty{background:linear-gradient(135deg,#eef2f1,#f6f7f5)}
-.sp-body{padding:12px 14px}
-.sp-name{font:700 15px Inter,system-ui,sans-serif;margin:0 0 4px}
-.sp-meta{color:#6b7280;font-size:13px}
-.sp-tag{color:#026873;font-size:12px;font-weight:600;margin-top:6px;text-transform:uppercase;letter-spacing:.4px}
-.sp-faq{border-bottom:1px solid #e5e7eb;padding:14px 0}
-.sp-faq summary{cursor:pointer;font:600 16px Inter,system-ui,sans-serif;color:#303022}
-.sp-faq p{color:#374151;margin:10px 0 0;font-size:15px;line-height:1.6}
-.sp-legal{background:#fff8e4;border:1px solid #d8b35a;border-radius:10px;padding:14px 18px;margin:18px 0 0;font-size:14px;color:#4a3a00}
-.sp-more{margin:18px 0 0;text-align:center}
-.sp-more a{display:inline-block;color:#026873;font-weight:600;text-decoration:none;font-size:14px}
-@media(max-width:600px){.sp-hero h1{font-size:26px}}
+<style>
+:root{--ink:#333121;--teal:#026873;--navy:#023E73;--gold:#FFBE0B;--gray7:#374151;--line:#e5e7eb}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit}
+/* Filter bar — mirrors the SPA's .fbar */
+.fbar{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.fbar .in{display:flex;align-items:center;gap:10px;padding:14px clamp(16px,1.75vw,28px);overflow-x:auto;scrollbar-width:none}
+.fbar .in::-webkit-scrollbar{display:none}
+.fpill{position:relative;flex:none}
+.fpill select{appearance:none;height:36px;border:.8px solid var(--ink);border-radius:12px;padding:0 36px 0 18px;font:500 15px Inter;color:var(--ink);background:#fff;cursor:pointer;outline:0}
+.fpill.on select{border:1.6px solid var(--teal);color:var(--teal);background:#eef6f7}
+.fpill svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:12px;height:12px;pointer-events:none}
+.reset{font:600 11px Inter;color:var(--teal);text-decoration:underline;padding-left:8px;flex:none;background:transparent;border:0;cursor:pointer}
+.sortw{margin-left:auto;display:flex;align-items:center;gap:8px;font:600 11px Inter;color:var(--ink);flex:none}
+/* Two-column layout — mirrors the SPA's .res + .lft + .mapc */
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;min-height:calc(100vh - 150px)}
+.res .lft{padding:22px clamp(16px,1.75vw,28px) 40px}
+.res h2.t{font:700 20px/28px Inter;color:var(--ink);margin:0 0 8px}
+.note{background:#f4f8f8;border-radius:12px;padding:12px 16px;font-size:13px;color:var(--gray7);margin:12px 0 0}
+.note b{color:var(--ink)}
+.pill{display:inline-block;font:600 11px Inter;padding:3px 8px;border-radius:999px;margin-right:4px}
+.p-rec{background:#e3f1ee;color:#03594f}.p-med{background:#e5eef8;color:var(--navy)}.p-hemp{background:#f6efd9;color:#7a5b06}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px;margin:16px 0 30px}
+.rcard{display:block;text-decoration:none;color:inherit}
+.rcard .im{aspect-ratio:1;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#eef2f1,#f6f7f5)}
+.rcard .im img{width:100%;height:100%;object-fit:cover;transition:filter .3s;display:block}
+.rcard:hover .im img{filter:brightness(.88)}
+.rcard .nm{display:flex;align-items:center;gap:6px;margin:12px 0 6px}
+.rcard h3{font:600 15px/22px Inter;color:#000;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcard .meta{display:flex;align-items:center;gap:6px;color:var(--gray7);font-size:13px;margin-top:4px}
+.rcard .meta svg{flex:none}
+.mapc{position:sticky;top:64px;align-self:start;height:calc(100vh - 64px);background:#eceae6;overflow:hidden}
+/* Legal note + FAQ below the fold, under the lft column */
+.ep-legal{background:#fff8e4;border:1px solid #d8b35a;border-radius:10px;padding:14px 18px;margin:18px 0 0;font-size:14px;color:#4a3a00}
+.ep-faqwrap{margin:30px 0 20px;padding:20px 0 0;border-top:1px solid var(--line)}
+.ep-faqwrap h2{font:700 20px Inter;color:var(--ink);margin:0 0 14px}
+.ep-faq{border-bottom:1px solid var(--line);padding:14px 0}
+.ep-faq summary{cursor:pointer;font:600 15px Inter;color:var(--ink)}
+.ep-faq p{color:var(--gray7);margin:10px 0 0;font-size:14px;line-height:1.6}
+.empty{color:var(--gray7);padding:40px 0;text-align:center}
+.dr-crumb{font-size:13px;color:#71716b;padding:12px clamp(16px,1.75vw,28px)}
+.dr-crumb a{color:#71716b;text-decoration:none}
+@media(max-width:1023px){.res{grid-template-columns:1fr}.res .mapc{display:none}}
+@media(max-width:760px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.rgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NLF2D736" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 ${HEADER_HTML}
-<nav class="dr-crumb"><a href="/">Home</a> / Dispensaries in ${esc(stateName)}</nav>
-<main class="dr-wrap">
-<section class="sp-hero">
-<h1>Cannabis Dispensaries in ${esc(stateName)}</h1>
-<p class="sp-sub">${esc(desc)}</p>
-<div class="sp-stat"><span><b>${total.toLocaleString()}</b> licensed dispensaries</span>${cityList.length ? `<span><b>${cityList.length}</b> cities with stores</span>` : ''}</div>
-${legalNote ? `<div class="sp-legal">${esc(legalNote)}</div>` : ''}
-${cityChips ? `<div class="sp-cities">${cityChips}</div>` : ''}
-</section>
-
-${mapCoords.length ? `<div class="sp-mapwrap"><div id="sp-map" aria-label="Map of ${esc(stateName)} dispensaries"></div></div>` : ''}
-
-<section class="sp-section">
-<h2>All ${esc(stateName)} dispensaries${total > 60 ? ` (showing 60 of ${total.toLocaleString()})` : ''}</h2>
-<div class="sp-grid">${cardsHtml || '<p>No dispensaries listed yet. Check back soon.</p>'}</div>
-${total > 60 ? `<p class="sp-more"><a href="/explore/?state=${esc(stateCode)}">See all ${total.toLocaleString()} ${esc(stateName)} dispensaries on the full directory map &rarr;</a></p>` : ''}
-</section>
-
-<section class="sp-section">
-<h2>Frequently asked questions</h2>
+<nav class="dr-crumb"><a href="/">Home</a> / <a href="/explore/">Explore</a> / <a href="/explore/${stateCode.toLowerCase()}/">${esc(stateName)}</a>${typeFilter ? ' / ' + esc(typeNoun) : ''}</nav>
+<div class="fbar">
+<div class="in">
+<div class="fpill on"><select onchange="var v=this.value;location.href=v?'/explore/'+v.toLowerCase()+'/${typeFilter ? typeFilter + '/' : ''}':'/explore/'"><option value="">All states</option>${stateOpts}</select>
+<svg viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+<div class="fpill${typeFilter ? ' on' : ''}"><select onchange="var v=this.value;location.href=v?'/explore/${stateCode.toLowerCase()}/'+v+'/':'/explore/${stateCode.toLowerCase()}/'"><option value="">All types</option><option value="recreational"${typeFilter === 'recreational' ? ' selected' : ''}>Recreational</option><option value="medical"${typeFilter === 'medical' ? ' selected' : ''}>Medical</option><option value="hemp"${typeFilter === 'hemp' ? ' selected' : ''}>Hemp &amp; CBD</option></select>
+<svg viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+<a class="reset" href="/explore/">Reset</a>
+</div>
+</div>
+<div class="res">
+<div class="lft">
+<h2 class="t">${esc(headlineNoun)} in ${esc(stateName)} (${total.toLocaleString()})</h2>
+${legalNote ? `<div class="note"><b>${esc(stateName)}:</b> ${esc(legalNote)}</div>` : ''}
+<div class="rgrid">${cardsHtml || '<p class="empty">No dispensaries listed yet. Check back soon.</p>'}</div>
+${total > 60 ? `<p class="empty" style="padding:10px 0"><a href="/explore/?state=${esc(stateCode)}" style="color:var(--teal);font-weight:600;text-decoration:none">See all ${total.toLocaleString()} ${esc(stateName)} dispensaries on the interactive map &rarr;</a></p>` : ''}
+<div class="ep-faqwrap">
+<h2>Frequently asked questions about cannabis in ${esc(stateName)}</h2>
 ${faqsHtml}
-</section>
-</main>
+</div>
+</div>
+<div class="mapc" id="sp-map" aria-label="Map of ${esc(stateName)} dispensaries"></div>
+</div>
 ${footerHtml()}
 ${mapCoords.length ? `<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
 <script>
@@ -844,7 +868,7 @@ ${mapCoords.length ? `<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.
 </html>`;
 }
 
-async function renderStatePage(stateCode, res) {
+async function renderStatePage(stateCode, res, typeFilter) {
   const code = stateCode.toUpperCase();
   const stateName = STATE_NAMES[code];
   if (!stateName) {
@@ -854,8 +878,12 @@ async function renderStatePage(stateCode, res) {
   }
   const d = await db();
   // Pull every published listing for the state. Keep payload small.
-  const listings = await d.collection('listings').find(
-    { state: code },
+  const query = { state: code };
+  if (typeFilter === 'recreational') query.isRecreational = true;
+  else if (typeFilter === 'medical') query.isMedical = true;
+  // (hemp has no dedicated flag in Mongo; the SPA layer handles it from data.js.)
+  let listings = await d.collection('listings').find(
+    query,
     { projection: {
       slug: 1, name: 1, city: 1, state: 1, lat: 1, lon: 1,
       featuredImage: 1, mainTag: 1, isMedical: 1, isRecreational: 1, featureTier: 1,
@@ -874,7 +902,7 @@ async function renderStatePage(stateCode, res) {
   res.statusCode = 200;
   res.setHeader('content-type', 'text/html; charset=utf-8');
   res.setHeader('cache-control', 'public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=1800');
-  res.end(statePageHtml(code, stateName, legalStatus, listings));
+  res.end(statePageHtml(code, stateName, legalStatus, listings, typeFilter));
 }
 
 module.exports = async (req, res) => {
@@ -884,11 +912,15 @@ module.exports = async (req, res) => {
     // Route dispatch: /explore/<state>/ comes through this same function
     // (Vercel Hobby plan has a 12-function cap, so we colocate).
     const stateParam = (url.searchParams.get('state') || '').trim();
+    const typeParam = (url.searchParams.get('type') || '').trim().toLowerCase();
     const pageType = (url.searchParams.get('__page') || '').trim();
-    if (pageType === 'explore-state' || /^\/explore\/[a-z]{2}\/?$/.test(url.pathname)) {
-      const m = (req.url || '').match(/\/explore\/([a-z]{2})\/?/i);
-      const code = (stateParam || (m ? m[1] : '')).toUpperCase();
-      if (code) return renderStatePage(code, res);
+    const pathMatch = (req.url || '').match(/\/explore\/([a-z]{2})(?:\/(recreational|medical|hemp))?\/?/i);
+    if (pageType === 'explore-state' || pathMatch) {
+      const code = (stateParam || (pathMatch ? pathMatch[1] : '')).toUpperCase();
+      const typeFilter = ['recreational', 'medical', 'hemp'].includes(typeParam)
+        ? typeParam
+        : (pathMatch && pathMatch[2] ? pathMatch[2].toLowerCase() : '');
+      if (code) return renderStatePage(code, res, typeFilter);
     }
 
     let slug = (url.searchParams.get('slug') || '').trim();
