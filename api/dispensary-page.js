@@ -615,9 +615,282 @@ ${body}
 </html>`;
 }
 
+// ---------------------------------------------------------------------------
+// State directory page — /explore/<state>/ rewrites here so Google and AI
+// crawlers get a real HTML grid of listings, not an empty SPA shell.
+// ---------------------------------------------------------------------------
+
+// Short, factual per-state legal notes. These are factually generic and don't
+// cite specific bill numbers; they describe the category of program and what
+// a visitor can expect to buy. State-specific statutes belong in the
+// /state-laws/ page, not here.
+const STATE_LEGAL_NOTE = {
+  rec: 'Both recreational (adult-use, 21+) and medical cannabis sales are legal here through licensed dispensaries.',
+  med: 'Only medical cannabis sales are legal here, through state-licensed dispensaries. A qualifying patient card is required.',
+  hemp: 'Marijuana is not available for retail sale here. Only federally-legal hemp and CBD products (under 0.3% THC) are sold.',
+};
+
+function stateFaqs(stateName, legalStatus) {
+  const isRec = legalStatus === 'rec';
+  const isMed = legalStatus === 'med';
+  const isHemp = legalStatus === 'hemp';
+  const faqs = [];
+  faqs.push({
+    q: `Is cannabis legal in ${stateName}?`,
+    a: isRec
+      ? `Yes. ${stateName} allows adult-use (21+) and medical cannabis sales through licensed dispensaries.`
+      : isMed
+      ? `${stateName} has a medical cannabis program only. Adult-use recreational sales are not legal. Patients with a qualifying condition and a state-issued card may purchase from licensed dispensaries.`
+      : `Marijuana is not legal for retail sale in ${stateName}. Only federally-legal hemp and CBD products (under 0.3% THC) are sold.`,
+  });
+  faqs.push({
+    q: `Where can I buy cannabis in ${stateName}?`,
+    a: isHemp
+      ? `${stateName} has no licensed cannabis dispensaries. Hemp and CBD products are sold at specialty stores listed on this page.`
+      : `At any state-licensed dispensary. This page lists verified ${isRec ? 'adult-use and medical' : 'medical'} dispensaries in ${stateName}.`,
+  });
+  if (isRec) {
+    faqs.push({
+      q: `Do I need an ID to buy recreational cannabis in ${stateName}?`,
+      a: `Yes. You must be 21 or older and present a valid government-issued photo ID. Dispensaries check ID at the door before you can enter the sales floor.`,
+    });
+  }
+  if (isMed) {
+    faqs.push({
+      q: `How do I qualify for a medical cannabis card in ${stateName}?`,
+      a: `${stateName}'s state health department publishes the list of qualifying conditions and the application process. A licensed physician must certify you. Once approved, you receive a state-issued patient card that lets you purchase at licensed medical dispensaries.`,
+    });
+  }
+  faqs.push({
+    q: `Can I use out-of-state identification at ${stateName} dispensaries?`,
+    a: isRec
+      ? `Any valid government-issued photo ID that proves you are 21+ is accepted at adult-use dispensaries — including out-of-state driver's licenses and passports.`
+      : isMed
+      ? `${stateName}'s medical program generally requires a ${stateName}-issued patient card. Some states have limited reciprocity for visiting medical patients; confirm with the dispensary before travel.`
+      : `Hemp and CBD products do not require a cannabis card or specific ID beyond typical age verification (18+ or 21+ depending on the product).`,
+  });
+  faqs.push({
+    q: `How are dispensaries on Dispensary.Reviews verified?`,
+    a: `Every listing is cross-checked against state regulator records and public license databases. Addresses, license status, and operator names come from primary sources; store owners can claim and enrich their own listings.`,
+  });
+  return faqs;
+}
+
+function statePageHtml(stateCode, stateName, legalStatus, listings) {
+  const SITE = 'https://dispensary.reviews';
+  const canonical = `${SITE}/explore/${stateCode.toLowerCase()}/`;
+  const total = listings.length;
+  const title = `Cannabis Dispensaries in ${stateName} (${total}) — Dispensary.Reviews`;
+  const legalNote = STATE_LEGAL_NOTE[legalStatus] || '';
+  const desc = `Browse ${total.toLocaleString()} licensed cannabis dispensaries in ${stateName} on an interactive map. ${legalNote.split('. ')[0]}.`;
+  const ogImg = `${SITE}/img/u_owner.jpg`;
+  const topCities = {};
+  for (const l of listings) {
+    const c = (l.city || '').trim();
+    if (c) topCities[c] = (topCities[c] || 0) + 1;
+  }
+  const cityList = Object.entries(topCities).sort((a, b) => b[1] - a[1]).slice(0, 16);
+  const faqs = stateFaqs(stateName, legalStatus);
+
+  // Breadcrumb + ItemList + FAQPage JSON-LD for AI/search citation
+  const breadcrumbLd = {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: `Dispensaries in ${stateName}`, item: canonical },
+    ],
+  };
+  const itemListLd = {
+    '@context': 'https://schema.org', '@type': 'ItemList',
+    name: `Cannabis dispensaries in ${stateName}`,
+    numberOfItems: total,
+    itemListElement: listings.slice(0, 50).map((l, i) => ({
+      '@type': 'ListItem', position: i + 1,
+      url: `${SITE}/dispensary/${encodeURIComponent(l.slug)}/`,
+      name: l.name,
+    })),
+  };
+  const faqLd = {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faqs.map(f => ({
+      '@type': 'Question', name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+
+  const cardsHtml = listings.slice(0, 60).map(l => {
+    const t = l.mainTag || ((l.isMedical && l.isRecreational) ? 'Adult-use & medical'
+      : l.isRecreational ? 'Adult-use' : l.isMedical ? 'Medical' : 'Dispensary');
+    const img = l.featuredImage
+      ? `<div class="sp-img"><img src="${esc(l.featuredImage)}" alt="" loading="lazy"></div>`
+      : `<div class="sp-img sp-img-empty" aria-hidden="true"></div>`;
+    return `<a class="sp-card" href="/dispensary/${encodeURIComponent(l.slug)}/">${img}<div class="sp-body"><div class="sp-name">${esc(l.name)}</div><div class="sp-meta">${esc([l.city, l.state].filter(Boolean).join(', '))}</div><div class="sp-tag">${esc(t)}</div></div></a>`;
+  }).join('');
+
+  const cityChips = cityList.map(([c, n]) =>
+    `<a class="sp-city" href="#city-${esc(c.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}">${esc(c)} <span>${n}</span></a>`
+  ).join('');
+
+  const faqsHtml = faqs.map(f =>
+    `<details class="sp-faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`
+  ).join('');
+
+  const mapCoords = listings.filter(l => l.lat && l.lon).slice(0, 100);
+  const mapData = JSON.stringify(mapCoords.map(l => ({ s: l.slug, n: l.name, c: l.city, la: l.lat, lo: l.lon })));
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="${canonical}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${ogImg}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/chrome.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script type="application/ld+json">${JSON.stringify(breadcrumbLd)}</script>
+<script type="application/ld+json">${JSON.stringify(itemListLd)}</script>
+<script type="application/ld+json">${JSON.stringify(faqLd)}</script>
+<style>${BASE_CSS}
+.sp-hero{padding:34px 0 20px}
+.sp-hero h1{font:800 34px/1.1 Inter,system-ui,sans-serif;margin:0 0 10px;color:#303022}
+.sp-hero .sp-sub{color:#555;font-size:16px;max-width:760px;margin:0 0 14px}
+.sp-stat{display:inline-flex;align-items:center;gap:18px;background:#f6f7f5;border:1px solid #e5e7eb;border-radius:10px;padding:10px 18px;font-size:14px;color:#374151;margin-top:4px}
+.sp-stat b{color:#026873;font-size:16px}
+.sp-cities{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.sp-city{background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:6px 14px;font-size:13px;color:#303022;text-decoration:none;font-weight:600}
+.sp-city span{color:#6b7280;font-weight:500;margin-left:4px}
+.sp-mapwrap{margin:28px 0 0;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden}
+#sp-map{height:420px;width:100%;background:#eef2f1}
+.sp-section{margin:32px 0}
+.sp-section h2{font:700 24px/1.2 Inter,system-ui,sans-serif;margin:0 0 14px;color:#303022}
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.sp-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;text-decoration:none;color:#303022;transition:border-color .15s}
+.sp-card:hover{border-color:#026873}
+.sp-img{aspect-ratio:16/9;background:#eef2f1;overflow:hidden}
+.sp-img img{width:100%;height:100%;object-fit:cover;display:block}
+.sp-img-empty{background:linear-gradient(135deg,#eef2f1,#f6f7f5)}
+.sp-body{padding:12px 14px}
+.sp-name{font:700 15px Inter,system-ui,sans-serif;margin:0 0 4px}
+.sp-meta{color:#6b7280;font-size:13px}
+.sp-tag{color:#026873;font-size:12px;font-weight:600;margin-top:6px;text-transform:uppercase;letter-spacing:.4px}
+.sp-faq{border-bottom:1px solid #e5e7eb;padding:14px 0}
+.sp-faq summary{cursor:pointer;font:600 16px Inter,system-ui,sans-serif;color:#303022}
+.sp-faq p{color:#374151;margin:10px 0 0;font-size:15px;line-height:1.6}
+.sp-legal{background:#fff8e4;border:1px solid #d8b35a;border-radius:10px;padding:14px 18px;margin:18px 0 0;font-size:14px;color:#4a3a00}
+.sp-more{margin:18px 0 0;text-align:center}
+.sp-more a{display:inline-block;color:#026873;font-weight:600;text-decoration:none;font-size:14px}
+@media(max-width:600px){.sp-hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NLF2D736" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+${HEADER_HTML}
+<nav class="dr-crumb"><a href="/">Home</a> / Dispensaries in ${esc(stateName)}</nav>
+<main class="dr-wrap">
+<section class="sp-hero">
+<h1>Cannabis Dispensaries in ${esc(stateName)}</h1>
+<p class="sp-sub">${esc(desc)}</p>
+<div class="sp-stat"><span><b>${total.toLocaleString()}</b> licensed dispensaries</span>${cityList.length ? `<span><b>${cityList.length}</b> cities with stores</span>` : ''}</div>
+${legalNote ? `<div class="sp-legal">${esc(legalNote)}</div>` : ''}
+${cityChips ? `<div class="sp-cities">${cityChips}</div>` : ''}
+</section>
+
+${mapCoords.length ? `<div class="sp-mapwrap"><div id="sp-map" aria-label="Map of ${esc(stateName)} dispensaries"></div></div>` : ''}
+
+<section class="sp-section">
+<h2>All ${esc(stateName)} dispensaries${total > 60 ? ` (showing 60 of ${total.toLocaleString()})` : ''}</h2>
+<div class="sp-grid">${cardsHtml || '<p>No dispensaries listed yet. Check back soon.</p>'}</div>
+${total > 60 ? `<p class="sp-more"><a href="/explore/?state=${esc(stateCode)}">See all ${total.toLocaleString()} ${esc(stateName)} dispensaries on the full directory map &rarr;</a></p>` : ''}
+</section>
+
+<section class="sp-section">
+<h2>Frequently asked questions</h2>
+${faqsHtml}
+</section>
+</main>
+${footerHtml()}
+${mapCoords.length ? `<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+<script>
+(function(){
+  var DATA=${mapData};
+  var tryMap=function(){
+    if(typeof L==='undefined'){ return setTimeout(tryMap,80); }
+    try{L.Icon.Default.prototype.options.imagePath='https://unpkg.com/leaflet@1.9.4/dist/images/';}catch(e){}
+    var m=document.getElementById('sp-map'); if(!m) return;
+    var map=L.map(m,{scrollWheelZoom:false});
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'\u00a9 OpenStreetMap contributors',maxZoom:19}).addTo(map);
+    var bounds=[];
+    DATA.forEach(function(x){
+      if(!x.la||!x.lo) return;
+      L.marker([x.la,x.lo]).addTo(map).bindPopup('<a href="/dispensary/'+encodeURIComponent(x.s)+'/" style="color:#026873;font-weight:600">'+x.n+'</a><br><small>'+x.c+'</small>');
+      bounds.push([x.la,x.lo]);
+    });
+    if(bounds.length) map.fitBounds(bounds,{padding:[30,30]});
+  };
+  tryMap();
+})();
+</script>` : ''}
+</body>
+</html>`;
+}
+
+async function renderStatePage(stateCode, res) {
+  const code = stateCode.toUpperCase();
+  const stateName = STATE_NAMES[code];
+  if (!stateName) {
+    res.statusCode = 404;
+    res.setHeader('content-type', 'text/html; charset=utf-8');
+    return res.end('<!doctype html><title>State not found</title><h1>State not found</h1>');
+  }
+  const d = await db();
+  // Pull every published listing for the state. Keep payload small.
+  const listings = await d.collection('listings').find(
+    { state: code },
+    { projection: {
+      slug: 1, name: 1, city: 1, state: 1, lat: 1, lon: 1,
+      featuredImage: 1, mainTag: 1, isMedical: 1, isRecreational: 1, featureTier: 1,
+    } }
+  ).limit(500).toArray();
+
+  // Order: paid tiers first (so they show at the top of the grid), then alpha.
+  const tierRank = (t) => (t === 'premium' ? 0 : t === 'select' ? 1 : 2);
+  listings.sort((a, b) => tierRank(a.featureTier) - tierRank(b.featureTier) || String(a.name || '').localeCompare(String(b.name || '')));
+
+  // Derive legal status from presence of medical/recreational listings.
+  const hasRec = listings.some(l => l.isRecreational);
+  const hasMed = listings.some(l => l.isMedical);
+  const legalStatus = hasRec ? 'rec' : hasMed ? 'med' : 'hemp';
+
+  res.statusCode = 200;
+  res.setHeader('content-type', 'text/html; charset=utf-8');
+  res.setHeader('cache-control', 'public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=1800');
+  res.end(statePageHtml(code, stateName, legalStatus, listings));
+}
+
 module.exports = async (req, res) => {
   try {
     const url = new URL(req.url, 'http://x');
+
+    // Route dispatch: /explore/<state>/ comes through this same function
+    // (Vercel Hobby plan has a 12-function cap, so we colocate).
+    const stateParam = (url.searchParams.get('state') || '').trim();
+    const pageType = (url.searchParams.get('__page') || '').trim();
+    if (pageType === 'explore-state' || /^\/explore\/[a-z]{2}\/?$/.test(url.pathname)) {
+      const m = (req.url || '').match(/\/explore\/([a-z]{2})\/?/i);
+      const code = (stateParam || (m ? m[1] : '')).toUpperCase();
+      if (code) return renderStatePage(code, res);
+    }
+
     let slug = (url.searchParams.get('slug') || '').trim();
     if (!slug) {
       const m = (req.url || '').match(/\/dispensary\/([^/?#]+)/);

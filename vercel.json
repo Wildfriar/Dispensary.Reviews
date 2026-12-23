@@ -8,6 +8,8 @@
     { "source": "/dispensary/:slug/", "destination": "/api/dispensary-page?slug=:slug" },
     { "source": "/dispensary/:slug", "destination": "/api/dispensary-page?slug=:slug" },
     { "source": "/explore", "destination": "/index.html" },
+    { "source": "/explore/:state([a-z]{2})", "destination": "/api/dispensary-page?__page=explore-state&state=:state" },
+    { "source": "/explore/:state([a-z]{2})/", "destination": "/api/dispensary-page?__page=explore-state&state=:state" },
     { "source": "/explore/(.*)", "destination": "/index.html" },
     { "source": "/type/:type", "destination": "/index.html" },
     { "source": "/checkout/(.*)", "destination": "/index.html" },
