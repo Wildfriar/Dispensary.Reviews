@@ -231,6 +231,11 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 0}
 .empty{padding:40px 0;color:var(--gray7)}
 .mapt{display:none}
 .note{background:#f4f8f8;border-radius:12px;padding:12px 16px;font-size:13px;color:var(--gray7);margin:12px 0 0}
+.sintro{margin:0 0 22px;padding:0}
+.sintro h2{font:700 24px/1.25 var(--sora);color:var(--ink);margin:0 0 12px;letter-spacing:-.01em}
+.sintro p{font:400 15px/1.65 var(--inter);color:#2b2b24;margin:0 0 12px;max-width:72ch}
+.sintro p:last-child{margin-bottom:0;color:var(--gray7);font-size:14px}
+@media(max-width:760px){.sintro h2{font-size:21px}.sintro p{font-size:14.5px;line-height:1.6}}
 /* detail */
 .dhero{aspect-ratio:2.97;border-radius:20px;overflow:hidden;margin-top:0}
 .dhero img{width:100%;height:100%;object-fit:cover}
@@ -579,6 +584,20 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TYPES={rec:'Recreational',med:'Medical',hemp:'Hemp & CBD'};
 const TSLUG={rec:'recreational',med:'medical',hemp:'hemp'};const TFROM={recreational:'rec',medical:'med',hemp:'hemp'};
+// State-specific intro copy for /dispensaries/<xx>/ bare-state views. Keys are
+// uppercase two-letter state codes. Each entry is a {h, p[]} pair rendered above
+// the Featured Dispensaries row for SEO and reader context. Facts are verified
+// against the state's cannabis regulator and primary local reporting; rewrites
+// must pass the same verification bar (see CLAUDE.md).
+const STATE_INTRO={
+ CO:{h:'Colorado cannabis dispensaries at a glance',p:[
+  'Colorado became one of the first two U.S. states to legalize adult-use cannabis when voters passed Amendment 64 in November 2012, and the first retail stores opened on January 1, 2014. Medical sales have been legal here since Amendment 20 passed in 2000, giving Colorado one of the deepest regulated retail markets in the country. Adult-use sales are open to anyone 21 or older with a valid ID; medical patients need a Colorado-issued red card to buy from a medical-licensed store.',
+  "Retail is regulated by the state's Marijuana Enforcement Division (MED), which publishes every active license and inspection record. Dispensaries are either recreational (adult-use, 21+), medical (card-holders only), or dual-licensed stores that serve both. Expect to see both categories throughout Denver, Aurora, Boulder, Fort Collins, and most ski-town corridors. Colorado Springs permits medical sales but has banned recreational retail inside city limits. Rural eastern Colorado has fewer stores because roughly two-thirds of Colorado municipalities have opted out of allowing recreational sales within their borders.",
+  'Prices in Colorado remain among the lowest in the legal U.S. — an eighth of flower commonly runs $25–$40 out the door at the Denver metro\u2019s busier stores. Tax on recreational purchases layers a 15% state excise, a 15% special sales tax, and 2.9% state sales tax, plus any local sales and marijuana taxes (Denver adds 5.5%). Medical patients pay only the 2.9% state sales tax and typically see 10–20% lower shelf prices.',
+  'Daily purchase limits are 1 ounce of flower per transaction for adult-use customers and 2 ounces for medical patients (higher with a physician recommendation). Public consumption is still prohibited statewide; social-use lounges exist in Denver under a separate city license. Adults may grow up to six plants at home, three flowering at a time, with a household cap of twelve.',
+  'Use the map and listings below to find a licensed Colorado dispensary near you — every store on this page is listed from the MED\u2019s active-license roster.'
+ ]}
+};
 const AMEN=[['Online Ordering','s10'],['Curbside Pickup','s5'],['Delivery','p6'],['Veteran Discount','s2'],['ADA Accessible','s4'],['ATM On-Site','s7'],['Open Late','s6'],['First-Time Deals','p8'],['Lab-Tested Products','h3'],['Pet Friendly','h5']];
 const PAY=['Cash','Debit','ACH / Pay-by-Bank','Loyalty Rewards'];
 const rs=s=>s.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
@@ -712,9 +731,10 @@ function results(){const base=scope();const ads=base.filter(l=>l.prem).sort((a,b
  {const R=UI.q&&window.DRSearch?DRSearch.run(UI.q):null;if(R&&R.filters&&R.filters.am&&R.filters.am.length)note+=`<div class="note">Searching for ${esc(R.filters.am.join(', ').toLowerCase())}: features are listed for verified Select and Premium dispensaries only.</div>`;if(R&&R.needsLoc)note+=`<div class="note">Allow location access to see dispensaries near you, or search by city or ZIP code.</div>`;}
  if(UI.amen)note+=`<div class="note">Amenities are shown for verified dispensaries only. Unverified listings appear once they claim their profile.</div>`;
  const title=UI.q?`Results for “${esc(UI.q)}”`:'Dispensary Options';
+ const intro=(UI.state&&!UI.type&&!UI.q&&!UI.amen&&STATE_INTRO[UI.state])?STATE_INTRO[UI.state]:null;
  return `<div class="fbar"><div class="in">${pill('fs','State',D.states.map(s=>[s.c,s.n]),UI.state)}${pill('ft','Dispensary Type',Object.entries(TYPES),UI.type)}<button class="reset" id="freset">Reset</button><button class="reset mapt" id="mapt">Map</button>
  <div class="sortw">Sort: ${pill('fo','Relevance (default)',[['az','Name A–Z'],['city','Location']],UI.sort==='rel'?'':UI.sort).replace('fpill on','fpill')}</div></div></div>
- <div class="res" id="res"><div class="lft">${`<div class="shead" style="margin:0"><h2 class="t">Featured Dispensaries</h2><span class="ads">Ads <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span></div><div class="featwrap"><div class="featscroll">${ads.map(rcard).join('')}</div><div class="featpromo">${promo(UI.state?ST(UI.state).n:'your area')}</div></div>`}
+ <div class="res" id="res"><div class="lft">${intro?`<section class="sintro"><h2>${esc(intro.h)}</h2>${intro.p.map(t=>`<p>${esc(t)}</p>`).join('')}</section>`:''}${`<div class="shead" style="margin:0"><h2 class="t">Featured Dispensaries</h2><span class="ads">Ads <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span></div><div class="featwrap"><div class="featscroll">${ads.map(rcard).join('')}</div><div class="featpromo">${promo(UI.state?ST(UI.state).n:'your area')}</div></div>`}
  <h2 class="t">${title} (${L.length?((UI.page-1)*per+1)+'-'+((UI.page-1)*per+pg.length):'0'} of ${L.length})</h2>${note}
  ${L.length?`<div class="rgrid">${pg.map(rcard).join('')}</div>`:`<p class="empty">No dispensaries match ${UI.q?'“'+esc(UI.q)+'”':'these filters'}.${(()=>{const m=UI.q&&window.DRSearch&&DRSearch.didYouMean(UI.q);return m?` Did you mean <a href="#" data-dym="${esc(m)}">${esc(m)}</a>?`:''})()} <button class="seeall" id="freset2">Reset filters</button></p>`}
  ${pages>1?`<div class="pag"><button data-pg="${UI.page-1}" ${UI.page<2?'disabled':''} aria-label="Previous page">‹</button>${Array.from({length:pages},(_,i)=>i+1).filter(i=>i<3||i>pages-2||Math.abs(i-UI.page)<2).map((i,k,a)=>(k&&i-a[k-1]>1?'<span style="align-self:center">…</span>':'')+`<button data-pg="${i}" class="${i===UI.page?'on':''}">${i}</button>`).join('')}<button data-pg="${UI.page+1}" ${UI.page>=pages?'disabled':''} aria-label="Next page">›</button></div>`:''}
