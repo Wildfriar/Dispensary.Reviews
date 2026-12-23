@@ -36,7 +36,7 @@ function page() {
   const canonical = `${SITE}/deals/`;
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cannabis Dispensary Deals — Verified Weekly Offers | Dispensary.Reviews</title>
+<title>Cannabis Dispensary Deals — Weekly | Dispensary.Reviews</title>
 <meta name="description" content="Weekly cannabis dispensary deals submitted by licensed operators. Free for operators to submit; verified before publishing.">
 <link rel="canonical" href="${canonical}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

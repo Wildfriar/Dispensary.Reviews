@@ -330,7 +330,7 @@ function render(outDir, D) {
       return `<a class="rt${img?' photo':''}" style="${style}" href="/${flow}/${slug}/"><span class="pill">${nStates} state${nStates!==1?'s':''}</span>${img?'<span class="shade"></span>':''}${outline}<div class="inner"><div><h3>${r.name}</h3><small>${r.tagline}</small></div><span class="arr">Explore &rsaquo;</span></div></a>`;
     }).join('');
     const hubHtml = HEAD(`${flowLabel} by Region | Dispensary.Reviews`,
-      `Browse ${flowLabel.toLowerCase()} by U.S. region, then by state, then by city.`,
+      `Browse Dispensary.Reviews' annual ${flowLabel.toLowerCase()} by U.S. region, then by state, then by city — covering every major cannabis market nationwide.`,
       `https://dispensary.reviews/${flow}/`,
       [{name:'Home',url:'https://dispensary.reviews/'},{name:flowLabel,url:`https://dispensary.reviews/${flow}/`}]) +
       `<div class="wrap"><p class="breadcrumb"><a href="/">Home</a> &rsaquo; ${flowLabel}</p>
@@ -361,7 +361,7 @@ function render(outDir, D) {
         return `<a class="st" href="/${flow}/${rSlug}/${code.toLowerCase()}/" style="--a:${a};--b:${b};--ink:${ink}"><span class="bg"></span>${svg?`<span class="outline" style="color:${ink}">${svg}</span>`:''}${badge}<div class="name">${name}</div><div class="sub">${sub}</div><div class="cta">View cities &rsaquo;</div></a>`;
       }).join('');
       const regionHtml = HEAD(`${r.name} ${flowLabel} | Dispensary.Reviews`,
-        `${r.name} ${flowLabel.toLowerCase()} by state. ${r.tagline}`,
+        `${r.name} cannabis ${flowLabel.toLowerCase()} by state. ${r.tagline} Browse every published city guide, plus upcoming editions across the region.`,
         `https://dispensary.reviews/${flow}/${rSlug}/`,
         [{name:'Home',url:'https://dispensary.reviews/'},{name:flowLabel,url:`https://dispensary.reviews/${flow}/`},{name:r.name,url:`https://dispensary.reviews/${flow}/${rSlug}/`}]) +
         `<div class="wrap"><p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/${flow}/">${flowLabel}</a> &rsaquo; ${r.name}</p>
@@ -399,7 +399,7 @@ function render(outDir, D) {
           return `<div class="st soon" style="--a:${a};--b:${b};--ink:${ink}"><span class="bg"></span>${outline}<span class="badge badge-soon">Coming Soon</span><div class="name">${cName}</div><div class="sub">${sub}</div><div class="cta">Coming soon</div></div>`;
         }).join('') || `<p style="color:var(--gray7)">No cities tracked yet in ${name}. Check back soon.</p>`;
         const stateHtml = HEAD(`${name} ${flowLabel} | Dispensary.Reviews`,
-          `${name} ${flowLabel.toLowerCase()} by city. ${haveList.length>0?`${haveList.length} available today.`:'More coming soon.'}`,
+          `Browse ${name} cannabis ${flowLabel.toLowerCase()} by city${haveList.length>0?`, ${haveList.length} published today`:''}. Districts, regulations, licensed retailers, and travel notes for every major market.`,
           `https://dispensary.reviews/${flow}/${rSlug}/${code.toLowerCase()}/`,
           [{name:'Home',url:'https://dispensary.reviews/'},{name:flowLabel,url:`https://dispensary.reviews/${flow}/`},{name:r.name,url:`https://dispensary.reviews/${flow}/${rSlug}/`},{name:name,url:`https://dispensary.reviews/${flow}/${rSlug}/${code.toLowerCase()}/`}]) +
           `<div class="wrap"><p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/${flow}/">${flowLabel}</a> &rsaquo; <a href="/${flow}/${rSlug}/">${r.name}</a> &rsaquo; ${name}</p>

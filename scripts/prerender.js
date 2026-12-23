@@ -267,7 +267,7 @@ function statePage(state, listings) {
   const stateLs = listings.filter(l => l.s === state.c);
   if (!stateLs.length) return null;
   stateLs.sort((a, b) => (b.prem || 0) - (a.prem || 0) || (b.sel || 0) - (a.sel || 0) || a.n.localeCompare(b.n));
-  const title = `${state.n} Cannabis Dispensaries — ${stateLs.length} licensed retailers | Dispensary.Reviews`;
+  const title = `${state.n} Cannabis Dispensaries | Dispensary.Reviews`;
   const desc = `Browse ${stateLs.length} licensed cannabis dispensaries in ${state.n} — recreational, medical and hemp retailers. ${LEGAL[state.st] || ''}`.slice(0, 158);
   const canonical = `${SITE}/state/${state.c.toLowerCase()}/`;
 

@@ -62,13 +62,16 @@ const TYPES = [
 const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function titleFor(state, typeLabel) {
-  if (typeLabel) return `${typeLabel} Dispensaries in ${state.n} — Licensed Stores Near You | Dispensary.Reviews`;
-  return `Cannabis Dispensaries in ${state.n} — Licensed Stores & Reviews | Dispensary.Reviews`;
+  // Keep titles under ~60 chars so Google doesn't truncate with an ellipsis.
+  if (typeLabel) return `${typeLabel} Dispensaries in ${state.n} | Dispensary.Reviews`;
+  return `${state.n} Cannabis Dispensaries | Dispensary.Reviews`;
 }
 function descFor(state, typeLabel) {
-  const base = `Find licensed cannabis dispensaries in ${state.n}. Verified from the state regulator's active-license roster. Addresses, hours, menus, reviews.`;
-  if (typeLabel) return `${typeLabel} ${base}`;
-  return base;
+  // Aim for ~140–165 chars — Google's sweet spot before truncation.
+  if (typeLabel) {
+    return `Find ${typeLabel.toLowerCase()} cannabis dispensaries in ${state.n}. Verified from the state regulator's active-license roster — hours, menus, phone numbers, and reviews.`;
+  }
+  return `Find licensed cannabis dispensaries in ${state.n}. Verified from the state regulator's active-license roster — hours, menus, phone numbers, and reviews.`;
 }
 function h1For(state, typeLabel) {
   if (typeLabel) return `${typeLabel} Dispensaries in ${state.n}`;

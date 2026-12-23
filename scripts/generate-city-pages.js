@@ -86,8 +86,8 @@ function render(city, listings, stateMeta) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(city.city)} Dispensary Guide 2027 — ${esc(stateMeta.n)} · Dispensary.Reviews</title>
-<meta name="description" content="Independent ${esc(city.city)}, ${esc(stateMeta.n)} dispensary guide: ${total} licensed stores, local legalization timeline, neighborhood atlas and license verification. Researched December 2026.">
+<title>${esc(city.city)} Dispensary Guide 2027 | Dispensary.Reviews</title>
+<meta name="description" content="Independent ${esc(city.city)}, ${esc(stateMeta.n)} dispensary guide — ${total} licensed stores, local legalization timeline, and verified neighborhood atlas.">
 <meta name="keywords" content="${esc(city.city)} dispensary, ${esc(city.city)} cannabis, ${esc(city.city)} marijuana, ${esc(stateMeta.n)} cannabis guide, ${esc(city.city)} recreational marijuana, ${esc(city.city)} dispensaries 2027">
 <meta name="theme-color" content="#026873">
 <link rel="canonical" href="${canonical}">
