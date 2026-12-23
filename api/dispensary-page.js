@@ -306,13 +306,18 @@ ${l.rating ? `<div class="rating"><span class="stars" aria-label="${l.rating} st
 <script>
 (function(){
   var LAT=${Number(l.lat) || 'null'}, LON=${Number(l.lon) || 'null'}, STATE=${JSON.stringify(stateCode)}, SELF=${JSON.stringify(l.slug)};
-  if(!LAT||!LON) return;
-  var sec=document.getElementById('nearby-section'); sec.hidden=false;
+  var sec=document.getElementById('nearby-section');
   fetch('/api/listings?state='+encodeURIComponent(STATE)+'&limit=100').then(function(r){return r.json();}).then(function(j){
-    var all=(j.listings||[]).filter(function(x){return x.slug!==SELF && x.lat && x.lon;});
-    all.forEach(function(x){ var dx=x.lat-LAT, dy=x.lon-LON; x._d=dx*dx+dy*dy; });
-    all.sort(function(a,b){return a._d-b._d;});
+    // Keep every in-state listing except self; sort by distance when we have
+    // coords for self, otherwise show them in whatever order the API returned.
+    var all=(j.listings||[]).filter(function(x){return x.slug!==SELF;});
+    if(LAT&&LON){
+      all.forEach(function(x){ if(x.lat&&x.lon){var dx=x.lat-LAT, dy=x.lon-LON; x._d=dx*dx+dy*dy;} else {x._d=Infinity;} });
+      all.sort(function(a,b){return a._d-b._d;});
+    }
     var items=all.slice(0,6);
+    if(!items.length){ sec.hidden=true; return; }
+    sec.hidden=false;
     var grid=document.getElementById('nearby-grid'); var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
     grid.innerHTML=items.map(function(d){
       var img=d.featuredImage?'<div class="nimg"><img src="'+esc(d.featuredImage)+'" alt="" loading="lazy"></div>':'<div class="nimg"></div>';
@@ -334,7 +339,11 @@ ${l.rating ? `<div class="rating"><span class="stars" aria-label="${l.rating} st
       items.forEach(function(d){ if(d.lat&&d.lon){ L.marker([d.lat,d.lon],{opacity:.75}).addTo(map).bindPopup('<a href="/dispensary/'+encodeURIComponent(d.slug)+'/">'+esc(d.name)+'</a>'); bounds.push([d.lat,d.lon]); } });
       if(bounds.length>1) map.fitBounds(bounds,{padding:[30,30]});
     };
-    tryMap();
+    // Map needs a self-pin to anchor on; skip it when the listing has no
+    // coords and just show the card grid. The #nearby-map div stays empty
+    // (CSS collapses it when there's nothing in it).
+    if(LAT&&LON) tryMap();
+    else { var m=document.getElementById('nearby-map'); if(m) m.style.display='none'; }
   }).catch(function(){ sec.hidden=true; });
 })();
 </script>
