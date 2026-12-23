@@ -507,7 +507,7 @@ document.addEventListener("click",e=>{const r=e.target.closest(".chart .row");if
 /* lazy-map-applied */(function(){var _el=document.getElementById('sjmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('sjmap',{scrollWheelZoom:false,zoomControl:true}).setView([37.3382,-121.8863],11);
 window.__sjMap=map;
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 var shops=[
  ['Airfield Supply Co.','1190 Coleman Ave',37.3568,-121.9319,'north'],
  ['Harborside — San Jose','1365 N 10th St',37.3651,-121.8998,'north'],

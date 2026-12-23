@@ -244,7 +244,7 @@ footer a{color:var(--gold-lt);text-decoration:none}
 
 /* lazy-map-applied */(function(){var _el=document.getElementById('bltmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var bltmap=L.map('bltmap').setView([45.787,-108.502],11);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OSM &copy; CARTO'}).addTo(bltmap);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(bltmap);
 var stops=[
 {n:'1. Rimrocks / Swords Park',lat:45.812,lng:-108.496,c:'#b89245'},
 {n:"2. Pompey's Pillar NM",lat:45.996,lng:-107.951,c:'#b89245'},

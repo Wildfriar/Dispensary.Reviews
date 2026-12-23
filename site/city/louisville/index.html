@@ -827,7 +827,7 @@ var stops=[
  {n:'Evan Williams Bourbon Experience',a:'528 W Main St, 40202',lat:38.2581,lng:-85.7578,t:'civic'}
 ];
 var map=L.map('lvmap').setView([38.248,-85.758],12);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap, © CARTO',maxZoom:19}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 stops.forEach(s=>{
  var c=s.t==='retailer'?'#d4a84a':'#0a5d5d';
  var m=L.circleMarker([s.lat,s.lng],{radius:s.t==='retailer'?10:7,fillColor:c,color:'#fff',weight:2,fillOpacity:.95});

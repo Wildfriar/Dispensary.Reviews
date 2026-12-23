@@ -472,7 +472,7 @@ document.addEventListener("click",e=>{const r=e.target.closest(".chart .row");if
 /* lazy-map-applied */(function(){var _el=document.getElementById('fcmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('fcmap',{scrollWheelZoom:false,zoomControl:true}).setView([40.5853,-105.0844],12);
 window.__fcMap=map;
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 var shops=[
  ['Organic Alternatives','346 E Mountain Ave',40.5873,-105.0726,'oldtown'],
  ['LivWell — Fort Collins','900 N College Ave',40.5988,-105.0762,'ncollege'],

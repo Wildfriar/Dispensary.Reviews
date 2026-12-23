@@ -874,10 +874,7 @@ footer a{color:var(--gold-lt);text-decoration:none}
 /* lazy-map-applied */(function(){var _el=document.getElementById('okcmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 
 var map = L.map('okcmap').setView([35.4676, -97.5164], 11);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-  attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-  subdomains: 'abcd', maxZoom: 19
-}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 
 var stops = [
   {name:'Best Daze · Downtown Railyard', addr:'OKC · OMMA-licensed · directory-highlighted', lat:35.4604, lng:-97.5236, kind:'gold'},

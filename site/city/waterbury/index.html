@@ -490,7 +490,7 @@ document.addEventListener("click",e=>{const r=e.target.closest(".chart .row");if
 <script>
 /* lazy-map-applied */(function(){var _el=document.getElementById('wbmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('wbmap',{scrollWheelZoom:false,zoomControl:true}).setView([41.556,-73.045],12);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 // 12 profiled dispensaries → gold pins (DCP dataset coordinates)
 var shops=[
  ['Zen Leaf — Waterbury','237 E Aurora St · Hybrid retailer',41.57033,-73.05754,'north'],

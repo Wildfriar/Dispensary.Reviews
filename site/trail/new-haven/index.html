@@ -347,7 +347,7 @@ ul,ol{padding-left:22px;margin:0 0 14px}
 <script>
 /* lazy-map-applied */(function(){var _el=document.getElementById('nhtmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('nhtmap',{scrollWheelZoom:false,zoomControl:true}).setView([41.312,-72.930],13);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 var stops=[
  ['1 — New Haven Green','Church, Chapel, College, Elm · Nine Squares civic heart',41.3083,-72.9273,'core'],
  ['2 — Yale University Art Gallery','1111 Chapel St · Trumbull 1832, Kahn 1953',41.3083,-72.9314,'yale'],

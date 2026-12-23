@@ -567,7 +567,7 @@ Download PDF
 <script>
 /* lazy-map-applied */(function(){var _el=document.getElementById('lttmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('lttmap',{scrollWheelZoom:false,zoomControl:true}).setView([38.945,-120.000],12);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 var stops=[
  ['1 — The &quot;Y&quot; (US-50 / CA-89)','Central road junction, South Lake Tahoe',38.9339,-119.9960,'central'],
  ['2 — Lake Tahoe Visitor Center','CA-89 at Taylor Creek · USFS',38.9379,-120.0580,'west'],

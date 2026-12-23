@@ -438,7 +438,7 @@ document.addEventListener("click",e=>{const r=e.target.closest(".chart .row");if
 /* lazy-map-applied */(function(){var _el=document.getElementById('oakmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('oakmap',{scrollWheelZoom:false,zoomControl:true}).setView([37.8044,-122.2711],12);
 window.__oakMap=map;
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 var shops=[
  ['Harborside — Oakland','1840 Embarcadero',37.7839,-122.2423,'waterfront'],
  ['Blunts and Moore','701 66th Ave',37.7558,-122.2052,'east'],

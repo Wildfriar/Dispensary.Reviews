@@ -716,9 +716,7 @@ footer a{color:#d4a84b;text-decoration:none}
 
 /* lazy-map-applied */(function(){var _el=document.getElementById('okctmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('okctmap').setView([35.4676,-97.5164],13);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{
-  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',maxZoom:19,subdomains:'abcd'
-}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 var gold=L.divIcon({className:'',html:'<div style="background:#d4a84b;width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.4)"></div>',iconSize:[18,18],iconAnchor:[9,9]});
 var teal=L.divIcon({className:'',html:'<div style="background:#0f3b2e;width:16px;height:16px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.4)"></div>',iconSize:[16,16],iconAnchor:[8,8]});
 var stops=[

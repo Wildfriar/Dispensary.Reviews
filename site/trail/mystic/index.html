@@ -615,7 +615,7 @@ Download PDF
 <script>
 /* lazy-map-applied */(function(){var _el=document.getElementById('mytmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('mytmap',{scrollWheelZoom:false,zoomControl:true}).setView([41.355,-71.990],12);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 var stops=[
  ['1 — Mystic River Bascule Bridge','US Route 1 between West &amp; East Main St · opened July 19, 1922',41.3547,-71.9688,'village'],
  ['2 — Mystic Museum of Art','9 Water St · Mystic Art Association, 1913',41.3530,-71.9711,'village'],

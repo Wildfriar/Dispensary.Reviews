@@ -472,7 +472,7 @@ document.addEventListener("click",e=>{const r=e.target.closest(".chart .row");if
 <script>
 /* lazy-map-applied */(function(){var _el=document.getElementById('bvmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('bvmap',{scrollWheelZoom:false,zoomControl:true}).setView([39.5081,-106.0520],14);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 var shops=[
  ['Breckenridge Organic Therapy','1900 Airport Rd',39.5087,-106.0515,'airport'],
  ['The Dispensary — Breckenridge','1805 Airport Rd',39.5081,-106.0522,'airport'],

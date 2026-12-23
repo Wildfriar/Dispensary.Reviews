@@ -427,7 +427,7 @@ document.addEventListener("click",e=>{const r=e.target.closest(".chart .row");if
 /* lazy-map-applied */(function(){var _el=document.getElementById('aspmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('aspmap',{scrollWheelZoom:false,zoomControl:true}).setView([39.1911,-106.8175],13);
 window.__aspenMap=map;
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 var shops=[
  ['Silverpeak Apothecary','520 E Cooper Ave',39.1870,-106.8175,'core'],
  ['Native Roots Aspen','308 S Hunter St',39.1888,-106.8187,'core'],

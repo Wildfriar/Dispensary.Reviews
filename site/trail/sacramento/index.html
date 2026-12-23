@@ -543,7 +543,7 @@ Download PDF
 <script>
 /* lazy-map-applied */(function(){var _el=document.getElementById('sactmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('sactmap',{scrollWheelZoom:false,zoomControl:true}).setView([38.576,-121.488],13);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 var stops=[
  ['1 — California State Capitol','10th &amp; L St · seat of state cannabis policy',38.5767,-121.4934,'core'],
  ['2 — Sutter\'s Fort SHP','2701 L St · New Helvetia fort, c. 1841',38.5726,-121.4720,'core'],

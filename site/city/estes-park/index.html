@@ -461,7 +461,7 @@ document.addEventListener("click",e=>{const r=e.target.closest(".chart .row");if
 /* lazy-map-applied */(function(){var _el=document.getElementById('dvmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('dvmap',{scrollWheelZoom:false,zoomControl:true}).setView([40.30,-105.35],10);
 window.__estesMap=map;
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 var shops=[["Loveland Organics","117 E 37th St, Loveland",40.431,-105.0765,"Loveland (US-34 corridor)"],["Loveland Legacy","1442 N Taft Ave, Loveland",40.4079,-105.0966,"Loveland (W. side)"],["The Farm","2801 Iris Ave, Boulder",40.0367,-105.257,"Boulder (via CO-7 or US-36)"],["Karing Kind","5854 Rawhide Ct, Boulder",40.0808,-105.281,"Boulder (N. Broadway)"],["Starbuds Louisville","1156 W Dillon Rd, Louisville",39.9607,-105.1668,"Louisville (US-36 corridor)"],["Green Dream Health Services","6700 Lookout Rd, Boulder",40.0723,-105.1978,"Gunbarrel / NE Boulder"]];
 var districts=[
  ['Loveland corridor (US-34)',40.42,-105.085,'Loveland (US-34 corridor)'],

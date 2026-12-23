@@ -371,7 +371,7 @@ ${body}
 ${hasMap ? `<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 (function(){var el=document.getElementById('dmap');if(!el)return;function init(){if(typeof L==='undefined'){window.addEventListener('load',init);return;}var m=L.map('dmap',{scrollWheelZoom:false}).setView([${l.lt},${l.ln}],15);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',maxZoom:19}).addTo(m);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:19}).addTo(m);
   L.marker([${l.lt},${l.ln}]).addTo(m).bindPopup('<b>${jsonEsc(l.n).replace(/'/g, "\\'")}</b><br>${jsonEsc(addr).replace(/'/g, "\\'")}').openPopup();
 }if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){init();o.disconnect();}},{rootMargin:'300px'}).observe(el);}else{window.addEventListener('load',init);}})();
 </script>` : ''}

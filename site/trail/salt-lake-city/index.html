@@ -640,10 +640,7 @@ footer a{color:var(--gold-lt);text-decoration:none}
 /* lazy-map-applied */(function(){var _el=document.getElementById('slctmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 
 var map = L.map('slctmap').setView([40.7608, -111.8910], 11);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-  attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-  subdomains: 'abcd', maxZoom: 19
-}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 
 var stops = [
   {name:'Temple Square', addr:'50 W North Temple · pioneer founding 1847', lat:40.7703, lng:-111.8906, kind:'teal'},

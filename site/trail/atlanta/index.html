@@ -236,7 +236,7 @@ ul,ol{padding-left:22px;margin:0 0 14px}
 </section>
 <script>
 /* lazy-map-applied */(function(){var _el=document.getElementById('atlantatmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;var map=L.map('atlantatmap',{scrollWheelZoom:false,zoomControl:true}).setView([33.75,-84.39],12);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
   var pins=[[33.8108,-84.3588,'Apotheca - Atlanta - Cheshire Bridge','1960 Cheshire Bridge Rd NE'],[33.765,-84.3501,'Apotheca - Atlanta - Little Five Points - Euclid Ave.','1142 Euclid Ave'],[33.7744,-84.3712,'Realm Dispensary - Midtown','728 Monroe Drive Northeast'],[33.7431,-84.4378,'Realm Dispensary - Westview','1536 Ralph David Abernathy Blvd'],[33.7845,-84.3489,'Oil & Eve','']];
   var goldIcon=L.divIcon({className:'dvpin',html:'<div style="width:22px;height:30px"><svg viewBox="0 0 22 30" width="22" height="30"><path d="M11 1 c-5 0 -9 3.6 -9 8.4 0 7 9 19.6 9 19.6 s9 -12.6 9 -19.6 c0 -4.8 -4 -8.4 -9 -8.4z" fill="#FFBE0B" stroke="#1a1300" stroke-width="1.6"/><circle cx="11" cy="10" r="3.2" fill="#1a1300"/></svg></div>',iconSize:[22,30],iconAnchor:[11,29],popupAnchor:[0,-26]});
   var group=L.featureGroup();

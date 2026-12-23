@@ -487,7 +487,7 @@ document.addEventListener("click",e=>{const r=e.target.closest(".chart .row");if
 <script>
 /* lazy-map-applied */(function(){var _el=document.getElementById('mymap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('mymap',{scrollWheelZoom:false,zoomControl:true}).setView([41.40,-72.10],10);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 // 8 profiled dispensaries → gold pins
 var shops=[
  ['Curaleaf — Groton','79 Gold Star Hwy, Groton · hybrid · 5.2 mi',41.3666,-72.0662,'groton'],

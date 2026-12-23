@@ -255,9 +255,7 @@ footer.site .fine{border-top:1px solid rgba(255,255,255,.14);padding-top:18px;co
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 /* lazy-map-applied */(function(){var _el=document.getElementById('ctmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;var map = L.map('ctmap',{scrollWheelZoom:false}).setView([43.2068,-71.5378],13);
- L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{
-  attribution:'&copy; OpenStreetMap, &copy; CARTO',maxZoom:19
- }).addTo(map);
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
  var gold = {radius:9,fillColor:'#FFBE0B',color:'#023E73',weight:2,opacity:1,fillOpacity:.92};
  var teal = {radius:12,fillColor:'#026873',color:'#fff',weight:2,opacity:1,fillOpacity:.82};
  var stops = [

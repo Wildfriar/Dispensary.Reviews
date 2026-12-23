@@ -645,7 +645,7 @@ Download PDF
 <script>
 /* lazy-map-applied */(function(){var _el=document.getElementById('bptmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('bptmap',{scrollWheelZoom:false,zoomControl:true}).setView([41.172,-73.200],13);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 var stops=[
  ['1 — Barnum Museum','820 Main St · 1893 Barnum Institute of Science and History · restoration under way, exterior view',41.1756,-73.1882,'downtown'],
  ['2 — Housatonic Museum of Art','900 Lafayette Blvd · ~7,000-work college collection · free',41.1746,-73.1907,'downtown'],

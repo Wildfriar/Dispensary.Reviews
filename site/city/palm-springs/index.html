@@ -481,7 +481,7 @@ document.addEventListener("click",e=>{const r=e.target.closest(".chart .row");if
 <script>
 /* lazy-map-applied */(function(){var _el=document.getElementById('psmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('psmap',{scrollWheelZoom:false,zoomControl:true}).setView([33.826,-116.527],12);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 var shops=[
  ['The Lighthouse — Palm Springs','395 N Palm Canyon Dr',33.8285,-116.5472,'uptown'],
  ['Cookies — Palm Springs','777 N Palm Canyon Dr',33.8337,-116.5472,'uptown'],

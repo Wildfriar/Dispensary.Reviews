@@ -231,7 +231,7 @@ footer a{color:var(--gold-lt);text-decoration:none}
 
 /* lazy-map-applied */(function(){var _el=document.getElementById('lvtmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var lvtmap=L.map('lvtmap').setView([38.248,-85.758],12);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OSM &copy; CARTO'}).addTo(lvtmap);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(lvtmap);
 var stops=[
 {n:'1. Churchill Downs',lat:38.2060,lng:-85.7700,c:'#b89245'},
 {n:'2. Muhammad Ali Center',lat:38.2576,lng:-85.7612,c:'#b89245'},

@@ -750,7 +750,7 @@ Download PDF
 <script>
 /* lazy-map-applied */(function(){var _el=document.getElementById('sdtmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('sdtmap',{scrollWheelZoom:false,zoomControl:true}).setView([32.735,-117.150],11);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 var stops=[
  ['1 — Balboa Park','1549 El Prado · 1,200-acre civic park, 17 museums',32.7311,-117.1489,'balboa'],
  ['2 — San Diego Museum of Art','1450 El Prado · Plateresque facade, 1926',32.7312,-117.1498,'balboa'],

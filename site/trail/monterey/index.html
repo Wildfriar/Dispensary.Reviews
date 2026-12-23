@@ -429,7 +429,7 @@ Download PDF
 <script>
 /* lazy-map-applied */(function(){var _el=document.getElementById('mytmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('mytmap',{scrollWheelZoom:false,zoomControl:true}).setView([36.615,-121.800],10);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 var stops=[
  ['1 — Custom House Plaza','1 Custom House Plaza · California\'s oldest government building',36.6035,-121.8923,'downtown'],
  ['2 — Colton Hall Museum','570 Pacific St · 1849 Constitutional Convention site',36.5985,-121.8953,'downtown'],

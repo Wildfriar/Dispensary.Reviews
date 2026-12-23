@@ -549,7 +549,7 @@ Download PDF
 <script>
 /* lazy-map-applied */(function(){var _el=document.getElementById('sbtmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('sbtmap',{scrollWheelZoom:false,zoomControl:true}).setView([34.422,-119.701],14);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 var stops=[
  ['1 — Santa Barbara County Courthouse','1100 Anacapa St · 1929 William Mooser III · El Mirador 85-ft tower',34.4219,-119.7028,'downtown'],
  ['2 — Old Mission Santa Barbara','2201 Laguna St · 1786 · 10th Alta California mission, Franciscan since',34.4383,-119.7139,'mission'],

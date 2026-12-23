@@ -392,7 +392,7 @@ table th{background:var(--teal);color:#fff;font-weight:600;font-size:13px;letter
 /* lazy-map-applied */(function(){var _el=document.getElementById('sdmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
 var map=L.map('sdmap',{scrollWheelZoom:false,zoomControl:true}).setView([32.75,-117.13],11);
 window.__sdMap=map;
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'',subdomains:'abcd',maxZoom:19}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
 var shops=[
  ['Golden State Greens (Point Loma)','3452 Hancock St',32.7563,-117.2083,'ploma'],
  ['Urbn Leaf — Bay Park','1028 Buenos Ave',32.7673,-117.2023,'ploma'],
