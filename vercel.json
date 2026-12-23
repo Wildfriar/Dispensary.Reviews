@@ -26,7 +26,11 @@
       "has": [{ "type": "host", "value": "www.dispensary.reviews" }],
       "destination": "https://dispensary.reviews/$1",
       "permanent": true
-    }
+    },
+    { "source": "/laws/:state", "destination": "/explore/:state/", "permanent": true },
+    { "source": "/laws/:state/", "destination": "/explore/:state/", "permanent": true },
+    { "source": "/state/:state", "destination": "/explore/:state/", "permanent": true },
+    { "source": "/state/:state/", "destination": "/explore/:state/", "permanent": true }
   ],
   "headers": [
     {

@@ -94,11 +94,8 @@ for (const s of D.states) {
   push(`/explore/${s.c.toLowerCase()}/`, { changefreq: 'weekly', priority: '0.7' });
 }
 
-// Prerendered /state/<code>/ pages when present (these are the real
-// static pages Google indexes; /explore/<state>/ is the SPA variant).
-for (const s of stateDirs) {
-  push(`/state/${s}/`, { changefreq: 'weekly', priority: '0.8' });
-}
+// /state/<code>/ and /laws/<code>/ now 301 to /explore/<code>/; don't
+// list redirect targets in the sitemap (waste crawl budget, signals dupe).
 
 // City hub index + hand-researched city guides
 if (cities.length) push('/city/', { changefreq: 'weekly', priority: '0.9' });
