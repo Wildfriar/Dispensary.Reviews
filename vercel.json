@@ -8,11 +8,9 @@
     { "source": "/dispensary/:slug/", "destination": "/api/dispensary-page?slug=:slug" },
     { "source": "/dispensary/:slug", "destination": "/api/dispensary-page?slug=:slug" },
     { "source": "/explore", "destination": "/index.html" },
-    { "source": "/explore/:state([a-z]{2})", "destination": "/api/dispensary-page?__page=explore-state&state=:state" },
-    { "source": "/explore/:state([a-z]{2})/", "destination": "/api/dispensary-page?__page=explore-state&state=:state" },
-    { "source": "/explore/:state([a-z]{2})/:type(recreational|medical|hemp)", "destination": "/api/dispensary-page?__page=explore-state&state=:state&type=:type" },
-    { "source": "/explore/:state([a-z]{2})/:type(recreational|medical|hemp)/", "destination": "/api/dispensary-page?__page=explore-state&state=:state&type=:type" },
     { "source": "/explore/(.*)", "destination": "/index.html" },
+    { "source": "/dispensaries", "destination": "/index.html" },
+    { "source": "/dispensaries/(.*)", "destination": "/index.html" },
     { "source": "/type/:type", "destination": "/index.html" },
     { "source": "/checkout/(.*)", "destination": "/index.html" },
     { "source": "/quiz", "destination": "/index.html" },
@@ -31,10 +29,14 @@
       "destination": "https://dispensary.reviews/$1",
       "permanent": true
     },
-    { "source": "/laws/:state", "destination": "/explore/:state/", "permanent": true },
-    { "source": "/laws/:state/", "destination": "/explore/:state/", "permanent": true },
-    { "source": "/state/:state", "destination": "/explore/:state/", "permanent": true },
-    { "source": "/state/:state/", "destination": "/explore/:state/", "permanent": true }
+    { "source": "/laws/:state", "destination": "/dispensaries/:state/", "permanent": true },
+    { "source": "/laws/:state/", "destination": "/dispensaries/:state/", "permanent": true },
+    { "source": "/state/:state", "destination": "/dispensaries/:state/", "permanent": true },
+    { "source": "/state/:state/", "destination": "/dispensaries/:state/", "permanent": true },
+    { "source": "/explore/:state([a-z]{2})", "destination": "/dispensaries/:state/", "permanent": true },
+    { "source": "/explore/:state([a-z]{2})/", "destination": "/dispensaries/:state/", "permanent": true },
+    { "source": "/explore/:state([a-z]{2})/:type(recreational|medical|hemp)", "destination": "/dispensaries/:state/:type/", "permanent": true },
+    { "source": "/explore/:state([a-z]{2})/:type(recreational|medical|hemp)/", "destination": "/dispensaries/:state/:type/", "permanent": true }
   ],
   "headers": [
     {

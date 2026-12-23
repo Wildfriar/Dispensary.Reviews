@@ -89,13 +89,14 @@ for (const t of ['recreational', 'medical', 'hemp']) {
   push(`/type/${t}/`, { changefreq: 'weekly', priority: '0.7' });
 }
 
-// SPA state explore pages (50 states)
+// SPA state directory pages (50 states) — primary URL is /dispensaries/<xx>/
 for (const s of D.states) {
-  push(`/explore/${s.c.toLowerCase()}/`, { changefreq: 'weekly', priority: '0.7' });
+  push(`/dispensaries/${s.c.toLowerCase()}/`, { changefreq: 'weekly', priority: '0.7' });
 }
 
-// /state/<code>/ and /laws/<code>/ now 301 to /explore/<code>/; don't
-// list redirect targets in the sitemap (waste crawl budget, signals dupe).
+// /state/<code>/, /laws/<code>/ and /explore/<code>/ now 301 to
+// /dispensaries/<code>/; don't list redirect targets in the sitemap
+// (waste crawl budget, signals dupe).
 
 // City hub index + hand-researched city guides
 if (cities.length) push('/city/', { changefreq: 'weekly', priority: '0.9' });
