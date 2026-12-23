@@ -466,7 +466,8 @@ async function loadDashboard(){
   const t = s.tiers || {};
   const tierKpi = (label, val, cls, filter) => `<a class="kpi tier-kpi ${cls}" href="#/listings" data-tier="${filter}"><div class="n">${(val||0).toLocaleString()}</div><div class="l">${label}</div></a>`;
   $('kpis').innerHTML = [
-    ['Listings', s.listings],['Users', s.users],['Owners', s.owners],
+    ['Listings (licensed)', s.listings],['Hemp & CBD', s.hemp],
+    ['Users', s.users],['Owners', s.owners],
     ['Pending claims', s.claimsPending],['Pending edits', s.editsPending],
   ].map(([l,n])=>`<div class="kpi"><div class="n">${(n||0).toLocaleString()}</div><div class="l">${l}</div></div>`).join('')
   + '<div style="grid-column:1/-1;height:4px"></div>'
