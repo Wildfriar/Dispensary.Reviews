@@ -236,17 +236,20 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 0}
 .sintro p{font:400 15px/1.65 var(--inter);color:#2b2b24;margin:0 0 12px;max-width:72ch}
 .sintro p:last-child{margin-bottom:0;color:var(--gray7);font-size:14px}
 @media(max-width:760px){.sintro h2{font-size:21px}.sintro p{font-size:14.5px;line-height:1.6}}
-.sfooter{max-width:1120px;margin:40px auto 0;padding:0 20px 20px}
-.sfwrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 28px 24px}
+.sfooter{max-width:1440px;margin:40px auto 0;padding:0 clamp(16px,1.75vw,28px) 24px}
+.sfwrap{background:#fff;border-radius:16px;padding:32px 36px;box-shadow:0 2px 20px rgba(0,0,0,.08),0 1px 3px rgba(0,0,0,.04)}
+.sfwrap::after{content:"";display:block;clear:both}
 .sfwrap .sintro{margin:0}
-.simg{width:100%;aspect-ratio:4/3;border-radius:12px;background:#f4f8f8 center/cover no-repeat;border:1px solid var(--line)}
-.scta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.sfwrap .sintro p{max-width:none}
+.simg{width:340px;aspect-ratio:4/3;border-radius:12px;background:#f4f8f8 center/cover no-repeat;float:right;margin:4px 0 16px 28px;shape-outside:margin-box}
+.scta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;clear:both}
 .scta a{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;font:600 14.5px/1 var(--inter);text-decoration:none;transition:transform .12s ease,box-shadow .12s ease}
 .scta a:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
 .scta .btn-g{background:var(--teal,#026873);color:#fff}
 .scta .btn-t{background:#FFBE0B;color:#1a1a1a}
 .scta a svg{width:14px;height:14px}
-@media(max-width:760px){.sfwrap{grid-template-columns:1fr;padding:20px 20px 18px;gap:20px}.simg{aspect-ratio:16/9}.scta a{flex:1;justify-content:center;text-align:center}}
+@media(max-width:860px){.simg{width:260px;margin:4px 0 14px 20px}}
+@media(max-width:600px){.sfwrap{padding:22px 22px 20px}.simg{float:none;width:100%;aspect-ratio:16/9;margin:0 0 18px}.scta a{flex:1;justify-content:center;text-align:center}}
 /* detail */
 .dhero{aspect-ratio:2.97;border-radius:20px;overflow:hidden;margin-top:0}
 .dhero img{width:100%;height:100%;object-fit:cover}
@@ -1105,7 +1108,7 @@ function results(){const base=scope();const ads=base.filter(l=>l.prem).sort((a,b
  <h2 class="t">${title} (${L.length?((UI.page-1)*per+1)+'-'+((UI.page-1)*per+pg.length):'0'} of ${L.length})</h2>${note}
  ${L.length?`<div class="rgrid">${pg.map(rcard).join('')}</div>`:`<p class="empty">No dispensaries match ${UI.q?'“'+esc(UI.q)+'”':'these filters'}.${(()=>{const m=UI.q&&window.DRSearch&&DRSearch.didYouMean(UI.q);return m?` Did you mean <a href="#" data-dym="${esc(m)}">${esc(m)}</a>?`:''})()} <button class="seeall" id="freset2">Reset filters</button></p>`}
  ${pages>1?`<div class="pag"><button data-pg="${UI.page-1}" ${UI.page<2?'disabled':''} aria-label="Previous page">‹</button>${Array.from({length:pages},(_,i)=>i+1).filter(i=>i<3||i>pages-2||Math.abs(i-UI.page)<2).map((i,k,a)=>(k&&i-a[k-1]>1?'<span style="align-self:center">…</span>':'')+`<button data-pg="${i}" class="${i===UI.page?'on':''}">${i}</button>`).join('')}<button data-pg="${UI.page+1}" ${UI.page>=pages?'disabled':''} aria-label="Next page">›</button></div>`:''}
- </div><div class="mapc" id="mapc"></div></div>${intro?(()=>{const rg=st&&STATE_REGIONS[st.c];const sc=st.c.toLowerCase();const gHref=rg?`/guides/${rg.r}/${sc}/`:'#';const tHref=rg?`/trails/${rg.r}/${sc}/`:'#';const img=rg&&rg.i?rg.i:'';return `<section class="sfooter"><div class="sfwrap"><div class="sintro"><h2>${esc(intro.h)}</h2>${intro.p.map(t=>`<p>${esc(t)}</p>`).join('')}<div class="scta">${rg?`<a class="btn-g" href="${gHref}">View ${esc(st.n)} City Guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn-t" href="${tHref}">View ${esc(st.n)} Cannabis Trail <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`:''}</div></div><div class="simg" role="img" aria-label="${esc(st.n)} region"${img?` style="background-image:url('${img}')"`:''}></div></div></section>`;})():''}<button class="mapfab" id="mapfab"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>Map</span></button>`}
+ </div><div class="mapc" id="mapc"></div></div>${intro?(()=>{const rg=st&&STATE_REGIONS[st.c];const sc=st.c.toLowerCase();const gHref=rg?`/guides/${rg.r}/${sc}/`:'#';const tHref=rg?`/trails/${rg.r}/${sc}/`:'#';const img=rg&&rg.i?rg.i:'';return `<section class="sfooter"><div class="sfwrap"><div class="simg" role="img" aria-label="${esc(st.n)} region"${img?` style="background-image:url('${img}')"`:''}></div><div class="sintro"><h2>${esc(intro.h)}</h2>${intro.p.map(t=>`<p>${esc(t)}</p>`).join('')}<div class="scta">${rg?`<a class="btn-g" href="${gHref}">View ${esc(st.n)} City Guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn-t" href="${tHref}">View ${esc(st.n)} Cannabis Trail <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`:''}</div></div></div></section>`;})():''}<button class="mapfab" id="mapfab"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>Map</span></button>`}
 // ---------- map (Leaflet + OpenStreetMap) ----------
 let _leaflet;
 function loadLeaflet(){
