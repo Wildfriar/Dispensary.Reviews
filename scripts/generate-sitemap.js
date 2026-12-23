@@ -90,8 +90,14 @@ for (const t of ['recreational', 'medical', 'hemp']) {
 }
 
 // SPA state directory pages (50 states) — primary URL is /dispensaries/<xx>/
+// plus the three type-filtered variants per state (recreational, medical, hemp)
+// so Google can surface the most specific page for each intent.
 for (const s of D.states) {
-  push(`/dispensaries/${s.c.toLowerCase()}/`, { changefreq: 'weekly', priority: '0.7' });
+  const code = s.c.toLowerCase();
+  push(`/dispensaries/${code}/`, { changefreq: 'weekly', priority: '0.7' });
+  for (const t of ['recreational', 'medical', 'hemp']) {
+    push(`/dispensaries/${code}/${t}/`, { changefreq: 'weekly', priority: '0.6' });
+  }
 }
 
 // /state/<code>/, /laws/<code>/ and /explore/<code>/ now 301 to

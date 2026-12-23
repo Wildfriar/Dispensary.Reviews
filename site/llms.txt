@@ -1,0 +1,56 @@
+# Dispensary.Reviews
+
+> Dispensary.Reviews is a national directory of licensed cannabis dispensaries in all 50 U.S. states and Washington, D.C. Every store is sourced from state regulator rosters (Marijuana Enforcement Division, LCB, OLCC, DCC, CRA, etc.). Listings include map location, categories (recreational, medical, hemp/CBD), and — where available — phone, hours, website, and photos. Shoppers browse free; dispensaries can claim and verify their profile.
+
+The site is owned and operated by Mystic Ventures, LLC.
+
+## What this site is for
+
+- Finding a licensed dispensary near a location, state, or city
+- Understanding what is legal to buy in each U.S. state (recreational, medical, hemp)
+- Comparing dispensaries by category, amenities, and verified status
+
+## Primary pages
+
+- [Home](https://dispensary.reviews/): national search, state browse, interactive map
+- [Explore all dispensaries](https://dispensary.reviews/explore/): full U.S. directory with map
+- [Cannabis laws by state](https://dispensary.reviews/state-laws/): what is legal in each state
+- [How it works](https://dispensary.reviews/how-it-works/): how dispensaries are listed and verified
+- [FAQs](https://dispensary.reviews/faqs/): common questions about listings and dispensaries
+- [For dispensaries](https://dispensary.reviews/for-dispensaries/): plans and pricing for operators
+
+## State directories
+
+Every state has a dedicated directory at `/dispensaries/<xx>/` where `<xx>` is the two-letter state code. Each directory lists every licensed store in that state on an interactive map, with filter options for recreational, medical, and hemp retailers.
+
+Examples: [Colorado](https://dispensary.reviews/dispensaries/co/), [California](https://dispensary.reviews/dispensaries/ca/), [New York](https://dispensary.reviews/dispensaries/ny/), [Michigan](https://dispensary.reviews/dispensaries/mi/), [Washington](https://dispensary.reviews/dispensaries/wa/).
+
+Type-filtered variants:
+- `/dispensaries/<xx>/recreational/` — recreational (adult-use) stores
+- `/dispensaries/<xx>/medical/` — medical-only stores
+- `/dispensaries/<xx>/hemp/` — hemp and CBD retailers
+
+## Per-dispensary pages
+
+Each individual dispensary has a page at `/dispensary/<slug>/` with address, map, phone, hours, website, and (when claimed) menu and amenities. These pages carry schema.org `CannabisStore` structured data.
+
+## City guides and cultural trails
+
+- City guidebooks at `/city/<city>/` (22 U.S. cities): deep guides to each city's licensed retail scene
+- Cannabis trails at `/trail/<city>/` (22 U.S. cities): cultural/historical tours of each city's cannabis landmarks
+
+## Source of truth
+
+- Store rosters: state cannabis regulator public license databases
+- Store status, hours, and photos: dispensaries themselves (when they claim their profile)
+- Pricing and menu data: embedded from Dutchie or Jane for verified operators
+
+## Not on this site
+
+- No unlicensed delivery services, no gray-market operators
+- No product reviews or dosage advice
+- No sale of cannabis itself — Dispensary.Reviews is a directory, not a retailer
+
+## Contact
+
+hello@dispensary.reviews
