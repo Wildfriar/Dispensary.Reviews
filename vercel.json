@@ -7,6 +7,8 @@
     { "source": "/api/leads", "destination": "/api/listings?op=leads" },
     { "source": "/dispensary/:slug/", "destination": "/api/dispensary-page?slug=:slug" },
     { "source": "/dispensary/:slug", "destination": "/api/dispensary-page?slug=:slug" },
+    { "source": "/updates", "destination": "/api/dispensary-page?__page=updates" },
+    { "source": "/updates/", "destination": "/api/dispensary-page?__page=updates" },
     { "source": "/explore", "destination": "/index.html" },
     { "source": "/explore/(.*)", "destination": "/index.html" },
     { "source": "/dispensaries", "destination": "/index.html" },

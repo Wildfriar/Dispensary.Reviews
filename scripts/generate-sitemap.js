@@ -80,6 +80,7 @@ function push(loc, { changefreq = 'weekly', priority = '0.7', lastmod = TODAY } 
 
 push('/', { changefreq: 'daily', priority: '1.0' });
 push('/explore/', { changefreq: 'daily', priority: '0.9' });
+push('/updates/', { changefreq: 'daily', priority: '0.7' });
 push('/quiz/', { changefreq: 'monthly', priority: '0.6' });
 push('/faqs/', { changefreq: 'monthly', priority: '0.6' });
 push('/state-laws/', { changefreq: 'weekly', priority: '0.7' });

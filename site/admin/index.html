@@ -465,6 +465,7 @@ async function loadDashboard(){
   const s = await api('/api/admin/stats');
   const t = s.tiers || {};
   const tierKpi = (label, val, cls, filter) => `<a class="kpi tier-kpi ${cls}" href="#/listings" data-tier="${filter}"><div class="n">${(val||0).toLocaleString()}</div><div class="l">${label}</div></a>`;
+  const dq = s.dataQuality || {};
   $('kpis').innerHTML = [
     ['Listings (licensed)', s.listings],['Hemp & CBD', s.hemp],
     ['Users', s.users],['Owners', s.owners],
@@ -474,7 +475,11 @@ async function loadDashboard(){
   + tierKpi('Verified Pro', t.premium, 'gold', 'premium')
   + tierKpi('Select', t.select, 'teal', 'select')
   + tierKpi('Free — claimed', t.freeClaimed, 'navy', 'free-claimed')
-  + tierKpi('Free — unclaimed', t.freeUnclaimed, 'gray', 'free-unclaimed');
+  + tierKpi('Free — unclaimed', t.freeUnclaimed, 'gray', 'free-unclaimed')
+  + '<div style="grid-column:1/-1;height:4px"></div>'
+  + `<div class="kpi" title="Google reviews cached across all paid listings (refreshed monthly)"><div class="n">${(dq.googleReviewsCached||0).toLocaleString()}</div><div class="l">Google reviews — cached</div></div>`
+  + `<div class="kpi" title="Paid listings where Google match was rejected during verification"><div class="n">${(dq.googleReviewsRejected||0).toLocaleString()}</div><div class="l">Google reviews — rejected</div></div>`
+  + `<div class="kpi" title="Listings flagged as duplicates of another listing — review and merge"><div class="n">${(dq.duplicatesFlagged||0).toLocaleString()}</div><div class="l">Duplicates flagged</div></div>`;
   if (s.claimsPending>0){ $('b-claims').textContent=s.claimsPending; $('b-claims').style.display='inline-block'; }
   if (s.editsPending>0){ $('b-edits').textContent=s.editsPending; $('b-edits').style.display='inline-block'; }
   document.querySelectorAll('.tier-kpi').forEach(a=>a.onclick=e=>{ e.preventDefault(); document.querySelector('nav.side a[data-tab="listings"]').click(); $('l-tier').value=a.dataset.tier; loadListings(1); });

@@ -1131,6 +1131,175 @@ async function renderStatePage(stateCode, res, typeFilter) {
   res.end(statePageHtml(code, stateName, legalStatus, listings, typeFilter));
 }
 
+// ---------------------------------------------------------------------------
+// /updates/ — freshness feed. Lists recent additions, enrichments, platform
+// changes. Served from this function to stay under Vercel Hobby's 12-function
+// cap. The data queries run live on every request, so Google reads a fresh
+// timestamp on each crawl (which is the whole point).
+// ---------------------------------------------------------------------------
+
+// Hand-curated platform update log. Add entries at the top as things ship.
+// Keep facts verifiable; each entry's date is when the change went live.
+const PLATFORM_UPDATES = [
+  { date: '2026-12-25', title: 'Google reviews on paid-tier listings', body: 'Premium (5 reviews) and Select (3 reviews) dispensary listings now display live Google reviews with aggregate rating and schema markup for rich-result stars.' },
+  { date: '2026-12-25', title: 'Hemp & CBD pages indexed', body: '39,824 hemp and CBD retailer listings now serve SSR content with unique state-varying context, bringing them into Google\u2019s index alongside the licensed cannabis directory.' },
+  { date: '2026-12-24', title: 'IndexNow submission live', body: 'The site now submits all 40,000+ URLs to Bing IndexNow weekly, accelerating crawl and index updates for Bing and ChatGPT search.' },
+  { date: '2026-12-23', title: 'AI discovery files', body: 'Added llms.txt, ai-catalog.json, and /.well-known/ai-plugin.json so AI assistants can discover and cite the directory programmatically.' },
+  { date: '2026-12-20', title: '57 city guides + 57 cannabis trails published', body: 'Full editorial guides live for 57 major US cities, each paired with a cultural trail guide covering local cannabis history and civic context.' },
+];
+
+function esc2(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function fmtDateLong(d) {
+  if (!d) return '';
+  const date = new Date(d);
+  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+}
+function fmtRelative(d) {
+  if (!d) return '';
+  const diff = Date.now() - new Date(d).getTime();
+  const days = Math.floor(diff / 86400000);
+  if (days === 0) return 'today';
+  if (days === 1) return 'yesterday';
+  if (days < 7) return `${days} days ago`;
+  if (days < 30) return `${Math.floor(days / 7)} week${Math.floor(days / 7) === 1 ? '' : 's'} ago`;
+  if (days < 365) return `${Math.floor(days / 30)} month${Math.floor(days / 30) === 1 ? '' : 's'} ago`;
+  return `${Math.floor(days / 365)} year${Math.floor(days / 365) === 1 ? '' : 's'} ago`;
+}
+
+async function renderUpdatesPage(res) {
+  const d = await db();
+  const since = new Date(Date.now() - 30 * 86400000);
+  const [recentAdditions, enrichedCount, reviewsCache, totalLicensed, totalHemp] = await Promise.all([
+    d.collection('listings').find(
+      { createdAt: { $gte: since } },
+      { projection: { slug: 1, name: 1, city: 1, state: 1, createdAt: 1, featureTier: 1 }, limit: 24, sort: { createdAt: -1 } },
+    ).toArray(),
+    d.collection('listings').countDocuments({ enrichedAt: { $gte: since } }),
+    d.collection('google_reviews_cache').find({}, { projection: { fetchedAt: 1 }, sort: { fetchedAt: -1 }, limit: 1 }).toArray(),
+    d.collection('listings').countDocuments(),
+    d.collection('hemp_cbd_listings').countDocuments(),
+  ]);
+
+  const lastReviewsRefresh = reviewsCache[0] && reviewsCache[0].fetchedAt;
+  const canonical = `${SITE}/updates/`;
+  const title = 'What\u2019s new on Dispensary.Reviews \u2014 Platform & Data Updates';
+  const desc = `Recent additions, data refreshes, and platform updates on Dispensary.Reviews. ${totalLicensed.toLocaleString()} licensed dispensaries and ${totalHemp.toLocaleString()} hemp retailers across the US.`;
+
+  const platformItems = PLATFORM_UPDATES.map((u) => `
+<article class="upd-item">
+  <header><time datetime="${esc2(u.date)}">${fmtDateLong(u.date)}</time><h3>${esc2(u.title)}</h3></header>
+  <p>${esc2(u.body)}</p>
+</article>`).join('');
+
+  const additionItems = recentAdditions.length ? recentAdditions.map((l) => `
+<li><a href="/dispensary/${encodeURIComponent(l.slug)}/"><strong>${esc2(l.name)}</strong></a> \u2014 ${esc2(l.city)}, ${esc2(l.state)} \u00b7 <span class="upd-when">${fmtRelative(l.createdAt)}</span></li>`).join('') : '<li class="upd-empty">No new additions in the last 30 days.</li>';
+
+  const dataLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    url: canonical,
+    name: title,
+    description: desc,
+    dateModified: new Date().toISOString(),
+    isPartOf: { '@type': 'WebSite', url: SITE, name: 'Dispensary.Reviews' },
+  };
+  const breadcrumbLd = {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Updates', item: canonical },
+    ],
+  };
+
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc2(title)}</title>
+<meta name="description" content="${esc2(desc)}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="${canonical}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc2(title)}">
+<meta property="og:description" content="${esc2(desc)}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${SITE}/img/u_owner.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/css/chrome.css">
+<script type="application/ld+json">${JSON.stringify(dataLd)}</script>
+<script type="application/ld+json">${JSON.stringify(breadcrumbLd)}</script>
+<style>
+${BASE_CSS}
+.upd-wrap{max-width:900px;margin:0 auto;padding:0 26px 60px}
+.upd-hero{padding:32px 0 20px;border-bottom:1px solid #ece9e3;margin-bottom:28px}
+.upd-hero h1{font-size:32px;margin:0 0 10px;color:#1a2b23}
+.upd-hero p{color:#4a5a53;margin:0 0 6px;line-height:1.55}
+.upd-meta{color:#71716b;font-size:13px;margin-top:10px}
+.upd-meta strong{color:#1a2b23}
+.upd-section{margin:36px 0}
+.upd-section>h2{font-size:22px;color:#1a2b23;margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid #ece9e3}
+.upd-item{padding:16px 0;border-bottom:1px dashed #ece9e3}
+.upd-item:last-child{border-bottom:none}
+.upd-item header{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}
+.upd-item time{font-size:13px;color:#026873;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+.upd-item h3{font-size:17px;margin:2px 0 0;color:#1a2b23}
+.upd-item p{color:#2a3a33;line-height:1.6;margin:6px 0 0}
+.upd-list{list-style:none;padding:0;margin:0}
+.upd-list li{padding:8px 0;border-bottom:1px solid #f4f1ec;font-size:15px}
+.upd-list li:last-child{border-bottom:none}
+.upd-list a{color:#026873;text-decoration:none}
+.upd-list a:hover{text-decoration:underline}
+.upd-when{color:#71716b;font-size:13px}
+.upd-empty{color:#71716b;font-style:italic;padding:12px 0}
+.upd-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:6px 0 10px}
+.upd-stats .st{background:#f8f5ef;border-radius:10px;padding:14px;text-align:center}
+.upd-stats .st .n{display:block;font-size:24px;font-weight:700;color:#1a2b23}
+.upd-stats .st .l{display:block;font-size:12px;color:#71716b;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+@media(max-width:760px){.upd-wrap{padding:0 15px 40px}.upd-hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+${HEADER_HTML}
+<nav class="dr-crumb"><a href="/">Home</a> \u203a Updates</nav>
+<main class="upd-wrap">
+  <section class="upd-hero">
+    <h1>What\u2019s new on Dispensary.Reviews</h1>
+    <p>A running log of platform updates, newly listed dispensaries, and data refreshes. The directory is updated continuously \u2014 this page is where you can see what has changed.</p>
+    <div class="upd-stats">
+      <div class="st"><span class="n">${totalLicensed.toLocaleString()}</span><span class="l">Licensed dispensaries</span></div>
+      <div class="st"><span class="n">${totalHemp.toLocaleString()}</span><span class="l">Hemp &amp; CBD retailers</span></div>
+      <div class="st"><span class="n">${enrichedCount.toLocaleString()}</span><span class="l">Enriched in last 30 days</span></div>
+      <div class="st"><span class="n">${recentAdditions.length}</span><span class="l">New additions (30 days)</span></div>
+    </div>
+    <p class="upd-meta"><strong>Last page generated:</strong> ${fmtDateLong(new Date())}${lastReviewsRefresh ? ` \u00b7 <strong>Last Google reviews refresh:</strong> ${fmtDateLong(lastReviewsRefresh)}` : ''}</p>
+  </section>
+
+  <section class="upd-section">
+    <h2>Platform updates</h2>
+    ${platformItems}
+  </section>
+
+  <section class="upd-section">
+    <h2>Recently added dispensaries</h2>
+    <ul class="upd-list">${additionItems}</ul>
+  </section>
+
+  <section class="upd-section">
+    <h2>About this page</h2>
+    <p style="color:#2a3a33;line-height:1.6">This page is regenerated on every visit from the live directory database, so the timestamps you see reflect the current state of the site. Search engines and AI assistants reading this page can see that Dispensary.Reviews is actively maintained. If you spot missing or incorrect information on any listing, use the \u201cSuggest an edit\u201d link on that listing\u2019s page.</p>
+  </section>
+</main>
+${footerHtml()}
+</body>
+</html>`;
+
+  res.statusCode = 200;
+  res.setHeader('content-type', 'text/html; charset=utf-8');
+  res.setHeader('cache-control', 'public, max-age=0, must-revalidate, s-maxage=1800, stale-while-revalidate=3600');
+  res.end(html);
+}
+
 module.exports = async (req, res) => {
   try {
     const url = new URL(req.url, 'http://x');
@@ -1140,6 +1309,9 @@ module.exports = async (req, res) => {
     const stateParam = (url.searchParams.get('state') || '').trim();
     const typeParam = (url.searchParams.get('type') || '').trim().toLowerCase();
     const pageType = (url.searchParams.get('__page') || '').trim();
+    if (pageType === 'updates' || /^\/updates\/?$/.test(req.url || '')) {
+      return renderUpdatesPage(res);
+    }
     const pathMatch = (req.url || '').match(/\/explore\/([a-z]{2})(?:\/(recreational|medical|hemp))?\/?/i);
     if (pageType === 'explore-state' || pathMatch) {
       const code = (stateParam || (pathMatch ? pathMatch[1] : '')).toUpperCase();
