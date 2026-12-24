@@ -5,6 +5,7 @@
 // by the SPA, so direct URL hits (refresh, share links, Google) render the
 // same rich experience.
 const { db } = require('./_db.js');
+const { getCachedReviewsForListing } = require('./_google-reviews.js');
 
 const SITE = 'https://dispensary.reviews';
 
@@ -187,18 +188,40 @@ function isThick(l) {
 }
 
 // ------- Shared head + chrome -------
-function headHtml(l, stateName, stateCode, descBase, canonical, ogImg) {
+function headHtml(l, stateName, stateCode, descBase, canonical, ogImg, googleReviews) {
   const title = `${l.name} \u2014 ${l.city}, ${stateName} Dispensary | Dispensary.Reviews`;
   const desc = descBase.length > 160 ? descBase.slice(0, 157) + '\u2026' : descBase;
   const robots = isThick(l) ? 'index, follow' : 'noindex, follow';
   const addr = [l.address1, l.address2].filter(Boolean).join(', ');
+  // Prefer Google's live aggregate rating when we have it (paid tiers only);
+  // fall back to the Leafly-import rating/reviewCount otherwise. Having
+  // aggregateRating + a review[] on CannabisStore is what lights up stars in
+  // Google SERP for these pages.
+  let aggregateRating;
+  let reviewArr;
+  if (googleReviews && googleReviews.rating && googleReviews.userRatingCount) {
+    aggregateRating = { '@type': 'AggregateRating', ratingValue: googleReviews.rating, reviewCount: googleReviews.userRatingCount };
+  } else if (l.rating && l.reviewCount) {
+    aggregateRating = { '@type': 'AggregateRating', ratingValue: l.rating, reviewCount: l.reviewCount };
+  }
+  if (googleReviews && Array.isArray(googleReviews.reviews) && googleReviews.reviews.length) {
+    reviewArr = googleReviews.reviews.map((r) => ({
+      '@type': 'Review',
+      author: { '@type': 'Person', name: r.authorName || 'Google user' },
+      reviewRating: r.rating != null ? { '@type': 'Rating', ratingValue: r.rating, bestRating: 5 } : undefined,
+      datePublished: r.publishTime || undefined,
+      reviewBody: r.text || undefined,
+      publisher: { '@type': 'Organization', name: 'Google' },
+    }));
+  }
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'CannabisStore', '@id': canonical + '#place',
     name: l.name, url: l.website || canonical, telephone: l.phone || undefined,
     image: l.featuredImage || undefined, description: descBase,
     address: { '@type': 'PostalAddress', streetAddress: addr, addressLocality: l.city, addressRegion: stateCode, postalCode: l.zip || undefined, addressCountry: 'US' },
     geo: l.lat && l.lon ? { '@type': 'GeoCoordinates', latitude: l.lat, longitude: l.lon } : undefined,
-    aggregateRating: l.rating && l.reviewCount ? { '@type': 'AggregateRating', ratingValue: l.rating, reviewCount: l.reviewCount } : undefined,
+    aggregateRating,
+    review: reviewArr,
     areaServed: { '@type': 'State', name: stateName },
   };
   const breadcrumbLd = {
@@ -704,8 +727,58 @@ function hempBodyHtml(l, stateName, stateCode) {
 </section>`;
 }
 
+// ------- Google reviews section (paid tiers only) -------
+// Renders a reviews block with required Google attribution (reviewer name +
+// photo link + timestamp + link to the Google listing). Returns '' when
+// there's nothing to show so unaffected pages render unchanged.
+function googleReviewsSectionHtml(gr, l) {
+  if (!gr || !gr.reviews || gr.reviews.length === 0) return '';
+  const star = (n) => '\u2605'.repeat(Math.round(n || 0)) + '\u2606'.repeat(5 - Math.round(n || 0));
+  const header = `<header class="gr-head"><h2 id="google-reviews-heading">Google reviews</h2>${
+    gr.rating != null ? `<p class="gr-agg"><span class="gr-stars" aria-hidden="true">${star(gr.rating)}</span> <strong>${gr.rating.toFixed(1)}</strong>${
+      gr.userRatingCount != null ? ` based on ${gr.userRatingCount.toLocaleString()} Google reviews` : ''
+    }</p>` : ''
+  }${gr.googleMapsUri ? `<p class="gr-source"><a href="${esc(gr.googleMapsUri)}" rel="nofollow noopener" target="_blank">View on Google Maps</a></p>` : ''}</header>`;
+  const items = gr.reviews.map((r) => {
+    const avatar = r.authorPhotoUri
+      ? `<img class="gr-avatar" src="${esc(r.authorPhotoUri)}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">`
+      : '<span class="gr-avatar gr-avatar-fallback" aria-hidden="true"></span>';
+    const authorLink = r.authorUri
+      ? `<a href="${esc(r.authorUri)}" rel="nofollow noopener" target="_blank">${esc(r.authorName || 'Google user')}</a>`
+      : esc(r.authorName || 'Google user');
+    return `<article class="gr-item"${r.publishTime ? ` data-time="${esc(r.publishTime)}"` : ''}>
+<div class="gr-byline">${avatar}<div class="gr-byline-text"><strong>${authorLink}</strong>${r.relativePublishTimeDescription ? ` <span class="gr-when">\u00b7 ${esc(r.relativePublishTimeDescription)}</span>` : ''}</div></div>
+${r.rating != null ? `<p class="gr-rating"><span class="gr-stars" aria-hidden="true">${star(r.rating)}</span><span class="sr">${r.rating} out of 5 stars</span></p>` : ''}
+${r.text ? `<p class="gr-text">${esc(r.text)}</p>` : ''}
+</article>`;
+  }).join('');
+  const attribution = '<footer class="gr-foot"><p>Reviews displayed above are powered by Google. They are the opinions of the reviewers, not of Dispensary.Reviews.</p></footer>';
+  const css = `<style>
+.gr-section{max-width:1240px;margin:28px auto;padding:24px 26px;background:#fff;border:1px solid #ece9e3;border-radius:12px}
+.gr-head h2{margin:0 0 6px;font-size:22px;color:#1a2b23}
+.gr-agg{margin:4px 0 2px;color:#1a2b23}
+.gr-stars{color:#f5a623;letter-spacing:1px}
+.gr-source{margin:0 0 12px;font-size:13px}
+.gr-source a{color:#026873}
+.gr-item{padding:14px 0;border-top:1px solid #ece9e3}
+.gr-item:first-of-type{border-top:none}
+.gr-byline{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.gr-byline strong{color:#1a2b23}
+.gr-byline a{color:#1a2b23;text-decoration:none}
+.gr-byline a:hover{text-decoration:underline}
+.gr-when{color:#71716b;font-weight:400;font-size:13px}
+.gr-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#f0ece4}
+.gr-avatar-fallback{display:inline-block;background:#f0ece4}
+.gr-rating{margin:2px 0 6px;font-size:14px}
+.gr-text{margin:4px 0;color:#2a3a33;line-height:1.5}
+.gr-foot{margin-top:14px;padding-top:12px;border-top:1px solid #ece9e3;font-size:12px;color:#71716b}
+@media(max-width:760px){.gr-section{padding:16px 15px;margin:18px auto}}
+</style>`;
+  return `${css}<section class="gr-section" aria-labelledby="google-reviews-heading">${header}<div class="gr-list">${items}</div>${attribution}</section>`;
+}
+
 // ------- dispatch -------
-function page(l, stateName, stateCode, sameArea = [], crossCat = []) {
+function page(l, stateName, stateCode, sameArea = [], crossCat = [], googleReviews = null) {
   const addr = [l.address1, l.address2].filter(Boolean).join(', ');
   const fullAddr = `${addr}, ${l.city}, ${stateCode} ${l.zip || ''}`.trim();
   const canonical = `${SITE}/dispensary/${encodeURIComponent(l.slug)}/`;
@@ -717,7 +790,7 @@ function page(l, stateName, stateCode, sameArea = [], crossCat = []) {
   const ogImg = safeImg || `${SITE}/img/s7.jpg`;
   const typesLabel = [l.isRecreational && 'recreational', l.isMedical && 'medical'].filter(Boolean).join(' / ') || 'cannabis';
   const descBase = l.description || `${l.name} is a licensed ${typesLabel} cannabis dispensary in ${l.city}, ${stateName}. View address, phone, hours, and products.`;
-  const head = headHtml(l, stateName, stateCode, descBase, canonical, ogImg);
+  const head = headHtml(l, stateName, stateCode, descBase, canonical, ogImg, googleReviews);
 
   const tier = String(l.featureTier || '').toLowerCase();
   let body;
@@ -731,10 +804,11 @@ function page(l, stateName, stateCode, sameArea = [], crossCat = []) {
   const isHemp = l.retailType === 'hemp_cbd';
   const hempExt = isHemp ? hempBodyHtml(l, stateName, stateCode) : '';
   const relExt = buildRelatedSsr(l, sameArea, crossCat, stateName, stateCode);
-  if (hempExt || relExt) {
+  const grExt = googleReviewsSectionHtml(googleReviews, l);
+  if (hempExt || relExt || grExt) {
     const anchor = '</main>';
     const idx = body.lastIndexOf(anchor);
-    if (idx !== -1) body = body.slice(0, idx) + hempExt + relExt + anchor + body.slice(idx + anchor.length);
+    if (idx !== -1) body = body.slice(0, idx) + grExt + hempExt + relExt + anchor + body.slice(idx + anchor.length);
   }
 
   return `<!doctype html>
@@ -1163,7 +1237,15 @@ module.exports = async (req, res) => {
     const sameArea = byDist(sameRaw).slice(0, 6);
     const crossCat = byDist(crossRaw).filter(x => x.slug).slice(0, 4);
 
-    res.end(page(merged, stateName, stateCode, sameArea, crossCat));
+    // Paid listings (select + premium) that have a backfilled googlePlaceId
+    // read Google reviews from the google_reviews_cache collection. The cache
+    // is refreshed monthly by the /api/refresh-google-reviews cron, so page
+    // SSR never calls Google itself — a miss just renders no section.
+    let googleReviews = null;
+    try { googleReviews = await getCachedReviewsForListing(merged); }
+    catch (e) { console.error('[dispensary-page] reviews cache read failed:', e.message); }
+
+    res.end(page(merged, stateName, stateCode, sameArea, crossCat, googleReviews));
   } catch (e) {
     console.error('[dispensary-page]', e);
     res.statusCode = 500;
