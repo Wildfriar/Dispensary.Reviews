@@ -214,8 +214,11 @@ function headHtml(l, stateName, stateCode, descBase, canonical, ogImg, googleRev
       publisher: { '@type': 'Organization', name: 'Google' },
     }));
   }
+  // Multi-type: LocalBusiness is in Google's rich-results allow list for
+  // Review snippets + aggregate ratings, so declaring both lets SERP stars
+  // render while keeping the CannabisStore semantic for other crawlers.
   const jsonLd = {
-    '@context': 'https://schema.org', '@type': 'CannabisStore', '@id': canonical + '#place',
+    '@context': 'https://schema.org', '@type': ['LocalBusiness', 'CannabisStore'], '@id': canonical + '#place',
     name: l.name, url: l.website || canonical, telephone: l.phone || undefined,
     image: l.featuredImage || undefined, description: descBase,
     address: { '@type': 'PostalAddress', streetAddress: addr, addressLocality: l.city, addressRegion: stateCode, postalCode: l.zip || undefined, addressCountry: 'US' },
@@ -740,8 +743,11 @@ function googleReviewsSectionHtml(gr, l) {
     }</p>` : ''
   }${gr.googleMapsUri ? `<p class="gr-source"><a href="${esc(gr.googleMapsUri)}" rel="nofollow noopener" target="_blank">View on Google Maps</a></p>` : ''}</header>`;
   const items = gr.reviews.map((r) => {
+    // Google's lh3.googleusercontent.com CDN serves empty 200 responses when
+    // the Referer header is stripped (what referrerpolicy=no-referrer did),
+    // so we let the browser send its default origin referrer.
     const avatar = r.authorPhotoUri
-      ? `<img class="gr-avatar" src="${esc(r.authorPhotoUri)}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">`
+      ? `<img class="gr-avatar" src="${esc(r.authorPhotoUri)}" alt="" width="40" height="40" loading="lazy">`
       : '<span class="gr-avatar gr-avatar-fallback" aria-hidden="true"></span>';
     const authorLink = r.authorUri
       ? `<a href="${esc(r.authorUri)}" rel="nofollow noopener" target="_blank">${esc(r.authorName || 'Google user')}</a>`
