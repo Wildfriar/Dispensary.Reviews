@@ -221,6 +221,7 @@ function headHtml(l, stateName, stateCode, descBase, canonical, ogImg, googleRev
     '@context': 'https://schema.org', '@type': ['LocalBusiness', 'CannabisStore'], '@id': canonical + '#place',
     name: l.name, url: l.website || canonical, telephone: l.phone || undefined,
     image: l.featuredImage || undefined, description: descBase,
+    priceRange: '$$',
     address: { '@type': 'PostalAddress', streetAddress: addr, addressLocality: l.city, addressRegion: stateCode, postalCode: l.zip || undefined, addressCountry: 'US' },
     geo: l.lat && l.lon ? { '@type': 'GeoCoordinates', latitude: l.lat, longitude: l.lon } : undefined,
     aggregateRating,
