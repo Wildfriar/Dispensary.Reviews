@@ -1633,7 +1633,7 @@ ${_CHROME.HEAD_TAGS}
 .htg-faq summary{cursor:pointer;font-weight:600;color:#111827;font-size:15px;line-height:1.4;list-style:none;position:relative;padding-right:24px}
 .htg-faq summary::-webkit-details-marker{display:none}
 .htg-faq summary::after{content:"+";position:absolute;right:0;top:0;color:#026873;font-weight:400;font-size:22px;line-height:1}
-.htg-faq details[open] summary::after{content:"\2212"}
+.htg-faq details[open] summary::after{content:"\\2212"}
 .htg-faq details p{margin:12px 0 0;font-size:14.5px;line-height:1.6;color:#4b5563}
 </style>
 </head>
