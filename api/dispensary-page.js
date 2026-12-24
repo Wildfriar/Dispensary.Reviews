@@ -573,8 +573,134 @@ ${pay.length ? `<div class="rowfact"><span>Payment</span>${pay.map(esc).join(', 
 ${footerHtml(stateName, stateCode)}`;
 }
 
+// ----------------------------------------------------------------------
+// SSR Related Dispensaries — injected on every detail page. Gives Googlebot
+// crawlable internal links on first paint (the existing client-side "Nearby"
+// section renders after fetch, which search engines sometimes miss).
+// ----------------------------------------------------------------------
+function cardHtml(r, stateCode) {
+  const city = r.city || '';
+  const st = (r.state || stateCode || '').toUpperCase();
+  const tag = r.retailType === 'hemp_cbd'
+    ? 'Hemp & CBD'
+    : (r.isRecreational && r.isMedical ? 'Adult-use & medical'
+       : r.isRecreational ? 'Adult-use'
+       : r.isMedical ? 'Medical' : 'Dispensary');
+  return `<a class="relcard" href="/dispensary/${encodeURIComponent(r.slug)}/"><div class="rb"><div class="rn">${esc(r.name)}</div><div class="rm">${esc([city, st].filter(Boolean).join(', '))}</div><div class="rt">${esc(tag)}</div></div></a>`;
+}
+
+function buildRelatedSsr(l, sameArea, crossCat, stateName, stateCode) {
+  if (!sameArea.length && !crossCat.length) return '';
+  const isHemp = l.retailType === 'hemp_cbd';
+  const sameLabel = isHemp
+    ? `Other hemp &amp; CBD shops in ${esc(l.city || stateName)}`
+    : `Other dispensaries in ${esc(l.city || stateName)}`;
+  const crossLabel = isHemp
+    ? `Licensed cannabis dispensaries in ${esc(stateName)}`
+    : `Hemp &amp; CBD shops in ${esc(stateName)}`;
+  return `
+<style>
+.rel-wrap{max-width:1240px;margin:0 auto;padding:40px 26px 20px}
+.rel-wrap h2{font-size:22px;letter-spacing:-.2px;margin:0 0 14px;color:#2a2a24}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:34px}
+.relcard{display:block;padding:16px 18px;border:1px solid #ecece7;border-radius:12px;background:#fff;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+.relcard:hover{border-color:#007a73;box-shadow:0 2px 12px rgba(0,122,115,.08)}
+.rn{font-weight:600;font-size:15px;color:#2a2a24;margin-bottom:4px;line-height:1.3}
+.rm{font-size:13px;color:#64645e;margin-bottom:6px}
+.rt{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;background:#f4f4f0;color:#64645e;letter-spacing:.3px}
+@media(max-width:600px){.rel-wrap{padding:28px 15px 12px}}
+</style>
+<nav class="rel-wrap" aria-label="Related dispensaries">
+${sameArea.length ? `<h2>${sameLabel}</h2><div class="rel-grid">${sameArea.map(r => cardHtml(r, stateCode)).join('')}</div>` : ''}
+${crossCat.length ? `<h2>${crossLabel}</h2><div class="rel-grid">${crossCat.map(r => cardHtml(r, stateCode)).join('')}</div>` : ''}
+</nav>`;
+}
+
+// ----------------------------------------------------------------------
+// Hemp/CBD page content expansion — adds ~400-500 words of genuinely useful,
+// state-varying educational content to hemp listing pages so they clear the
+// thin-content bar for ranking. All text is factual + generic enough to avoid
+// legal-advice claims; state-specific hooks come from HEMP_STATE_NOTES.
+// ----------------------------------------------------------------------
+const HEMP_STATE_NOTES = {
+  // High-level per-state hemp/CBD regulatory posture. Keep factual.
+  default: 'is federally legal under the 2018 Farm Bill when derived from hemp containing less than 0.3% delta-9 THC.',
+  TX: 'is legal for retail sale under Texas Agriculture Code Chapter 122, provided the product contains less than 0.3% delta-9 THC on a dry-weight basis.',
+  CA: 'is sold through a wide network of specialty retailers and wellness shops in California, separate from the state\u2019s licensed adult-use cannabis market.',
+  NY: 'is regulated by the New York Cannabis Control Board for cannabinoid hemp products, which must be third-party lab tested.',
+  FL: 'is regulated by the Florida Department of Agriculture and Consumer Services, with testing requirements for cannabinoid content and contaminants.',
+  CO: 'is sold alongside Colorado\u2019s mature adult-use cannabis market; hemp-derived CBD is available in wellness shops and pharmacies statewide.',
+  OR: 'is widely available at specialty retailers across Oregon, where the state has a long-standing hemp cultivation program.',
+  WA: 'is regulated by the Washington State Department of Agriculture\u2019s industrial hemp program and sold at specialty retailers statewide.',
+  AL: 'is legal under Alabama\u2019s hemp program for products containing less than 0.3% delta-9 THC.',
+  GA: 'is regulated under Georgia\u2019s Hemp Farming Act for products derived from hemp with less than 0.3% delta-9 THC.',
+  NC: 'is sold at specialty retailers across North Carolina, which operates one of the Southeast\u2019s most active hemp cultivation industries.',
+  TN: 'is legal in Tennessee under the state\u2019s Commercial Hemp Program for products containing less than 0.3% delta-9 THC.',
+  SC: 'is available at specialty retailers under South Carolina\u2019s Hemp Farming Act.',
+  KY: 'is produced and sold across Kentucky, a leading state in U.S. hemp cultivation under the state\u2019s hemp licensing program.',
+  IN: 'is legal in Indiana for products containing less than 0.3% delta-9 THC, with specialty retailers statewide.',
+  OH: 'is regulated under Ohio\u2019s hemp program; smokable hemp flower and cannabinoid products are sold at specialty retailers.',
+  PA: 'is available at specialty retailers across Pennsylvania under the state\u2019s hemp program.',
+  ID: 'has evolving regulations in Idaho; only hemp-derived CBD products containing 0% THC are legal for retail sale.',
+  WI: 'is legal in Wisconsin for products containing less than 0.3% delta-9 THC, sold at specialty retailers statewide.',
+  IA: 'is regulated under Iowa\u2019s hemp program; retailers must register with the state to sell consumable hemp products.',
+  NE: 'is legal in Nebraska for products containing less than 0.3% delta-9 THC, sold at specialty retailers statewide.',
+  KS: 'is legal in Kansas for hemp-derived CBD products containing less than 0.3% delta-9 THC.',
+  WY: 'is legal in Wyoming for products derived from hemp with less than 0.3% delta-9 THC.',
+  UT: 'is regulated by the Utah Department of Agriculture and Food; retailers of hemp-derived cannabinoid products must register with the state.',
+  AZ: 'is widely available at specialty retailers across Arizona under the state\u2019s hemp program.',
+  NV: 'is sold at specialty retailers across Nevada alongside the state\u2019s adult-use cannabis market.',
+  AK: 'is legal under Alaska\u2019s industrial hemp program for products derived from hemp with less than 0.3% delta-9 THC.',
+  HI: 'is legal in Hawaii under the state\u2019s hemp program for products containing less than 0.3% delta-9 THC.',
+};
+
+function hempBodyHtml(l, stateName, stateCode) {
+  const city = l.city || stateName;
+  const code = String(stateCode || '').toUpperCase();
+  const stateNote = HEMP_STATE_NOTES[code] || HEMP_STATE_NOTES.default;
+  const hasPhone = !!l.phone;
+  const hasWeb = !!l.website;
+  const name = esc(l.name);
+  return `
+<style>
+.hemp-ext{max-width:1240px;margin:0 auto;padding:30px 26px 8px}
+.hemp-ext h2{font-size:22px;letter-spacing:-.2px;margin:28px 0 10px;color:#2a2a24}
+.hemp-ext h3{font-size:17px;margin:20px 0 8px;color:#2a2a24}
+.hemp-ext p{color:#4a4a44;font-size:15px;line-height:1.65;margin:0 0 14px;max-width:780px}
+.hemp-ext ul{color:#4a4a44;font-size:15px;line-height:1.65;padding-left:22px;max-width:780px}
+.hemp-ext ul li{margin-bottom:8px}
+.hemp-ext .callout{background:#f4f8f8;border-left:3px solid #007a73;padding:14px 18px;border-radius:0 8px 8px 0;margin:16px 0;max-width:780px}
+@media(max-width:600px){.hemp-ext{padding:24px 15px 4px}}
+</style>
+<section class="hemp-ext" aria-labelledby="hemp-about-heading">
+<h2 id="hemp-about-heading">About ${name}</h2>
+<p>${name} is a hemp and CBD retailer located in ${esc(city)}, ${esc(stateName)}. Hemp-derived CBD ${stateNote} Retailers like ${name} typically stock a selection of cannabidiol products including tinctures, topicals, edibles, and sometimes smokable hemp flower, all sourced from industrial hemp rather than from state-licensed cannabis dispensaries.</p>
+
+<h2>Hemp and CBD in ${esc(stateName)}</h2>
+<p>The 2018 Farm Bill removed hemp \u2014 defined as cannabis containing less than 0.3% delta-9 THC on a dry-weight basis \u2014 from the federal Controlled Substances Act, opening a legal path for cannabinoid products such as CBD oil, CBG, and full-spectrum hemp extracts. In ${esc(stateName)}, these products ${stateNote.replace(/^is /, 'are ').replace(/^has /, 'have ')} Shoppers should distinguish hemp-derived CBD, sold at retailers like this one, from state-regulated marijuana products, which in states that permit them are only available at separately-licensed dispensaries.</p>
+
+<h2>What to look for when buying CBD</h2>
+<p>Not all CBD products are created equal. Before purchasing from any hemp retailer, consider these quality signals:</p>
+<ul>
+<li><strong>Certificate of Analysis (COA).</strong> A reputable retailer or brand will have a third-party lab report available for each product batch, listing cannabinoid content (CBD, CBG, delta-9 THC) and screening for heavy metals, pesticides, and residual solvents.</li>
+<li><strong>Source of the hemp.</strong> U.S.-grown hemp from licensed farms is held to federal 0.3% THC limits and state-level agricultural standards. Products should state where the hemp was cultivated.</li>
+<li><strong>Extraction method.</strong> CO<sub>2</sub> extraction and ethanol extraction are the two most common clean methods. Products that don\u2019t state their extraction method are harder to vet.</li>
+<li><strong>Spectrum.</strong> Full-spectrum products contain the full range of hemp cannabinoids (including up to 0.3% delta-9 THC); broad-spectrum removes THC; isolate contains only CBD. Each produces a different effect profile.</li>
+<li><strong>Strength labeling.</strong> Look for total milligrams of CBD per container and per serving, not just marketing claims.</li>
+</ul>
+<div class="callout"><strong>Note:</strong> Hemp-derived CBD is not evaluated by the U.S. Food and Drug Administration for the diagnosis, treatment, or prevention of any medical condition. Consult a licensed healthcare provider before using CBD, especially if you take other medications.</div>
+
+<h2>Visiting ${name}</h2>
+<p>${name} serves customers in ${esc(city)} and the surrounding ${esc(stateName)} area. ${hasPhone ? `You can reach the shop by phone at ${esc(fmtPhone(l.phone))} to ask about current product selection, pricing, or in-store testing policies.` : 'Call ahead when possible to confirm current product selection and hours.'} ${hasWeb ? `The shop\u2019s website is linked above for additional information.` : ''}</p>
+<p>Many hemp and CBD retailers also stock accessories, vaporizers, and related wellness products. If you\u2019re new to CBD, ask a staff member to walk you through the difference between full-spectrum, broad-spectrum, and CBD-isolate products \u2014 the right choice depends on what you\u2019re hoping to get out of it.</p>
+
+<h2>Hemp and CBD vs. licensed cannabis</h2>
+<p>Hemp retailers like ${name} are legally distinct from state-licensed cannabis dispensaries. The products sold here are derived from hemp and sold under federal and state hemp laws. In states with adult-use or medical cannabis programs, regulated marijuana is sold only through separately-licensed dispensaries that must verify customer eligibility (age or medical card). Hemp retailers generally do not have those gating requirements, though many still operate as 21-and-over for certain product categories.</p>
+</section>`;
+}
+
 // ------- dispatch -------
-function page(l, stateName, stateCode) {
+function page(l, stateName, stateCode, sameArea = [], crossCat = []) {
   const addr = [l.address1, l.address2].filter(Boolean).join(', ');
   const fullAddr = `${addr}, ${l.city}, ${stateCode} ${l.zip || ''}`.trim();
   const canonical = `${SITE}/dispensary/${encodeURIComponent(l.slug)}/`;
@@ -593,6 +719,18 @@ function page(l, stateName, stateCode) {
   if (tier === 'premium' || tier === 'verified-pro' || tier === 'verified_pro' || tier === 'pro') body = renderPremium(l, stateName, stateCode, fullAddr);
   else if (tier === 'select') body = renderSelect(l, stateName, stateCode, fullAddr);
   else body = renderFree(l, stateName, stateCode, fullAddr);
+
+  // Inject SSR'd related-dispensaries grid + hemp educational content before
+  // </main>, so crawlers see the internal links on first paint and the thin
+  // hemp pages clear the content-depth bar for ranking.
+  const isHemp = l.retailType === 'hemp_cbd';
+  const hempExt = isHemp ? hempBodyHtml(l, stateName, stateCode) : '';
+  const relExt = buildRelatedSsr(l, sameArea, crossCat, stateName, stateCode);
+  if (hempExt || relExt) {
+    const anchor = '</main>';
+    const idx = body.lastIndexOf(anchor);
+    if (idx !== -1) body = body.slice(0, idx) + hempExt + relExt + anchor + body.slice(idx + anchor.length);
+  }
 
   return `<!doctype html>
 <html lang="en">
@@ -990,7 +1128,35 @@ module.exports = async (req, res) => {
     // the page on first paint after a deploy. Every request revalidates at
     // the edge, so users always see the current page.
     res.setHeader('cache-control', 'public, max-age=0, must-revalidate, s-maxage=0');
-    res.end(page(merged, stateName, stateCode));
+    // Fetch related listings for the SSR'd "Related" section. Same state, not
+    // self; 6 same-category (ordered by rough geo distance when we have coords)
+    // plus 4 cross-category to seed internal linking between hemp and licensed.
+    const sameCol = merged.retailType === 'hemp_cbd' ? 'hemp_cbd_listings' : 'listings';
+    const crossCol = merged.retailType === 'hemp_cbd' ? 'listings' : 'hemp_cbd_listings';
+    const sameRaw = await d.collection(sameCol).find(
+      { state: stateCode, slug: { $ne: merged.slug } },
+      { projection: { slug: 1, name: 1, city: 1, state: 1, lat: 1, lon: 1, isRecreational: 1, isMedical: 1, retailType: 1, mainTag: 1, featureTier: 1 }, limit: 200 },
+    ).toArray();
+    const crossRaw = await d.collection(crossCol).find(
+      { state: stateCode },
+      { projection: { slug: 1, name: 1, city: 1, state: 1, lat: 1, lon: 1, isRecreational: 1, isMedical: 1, retailType: 1, mainTag: 1, featureTier: 1 }, limit: 100 },
+    ).toArray();
+    const byDist = (list) => {
+      if (merged.lat != null && merged.lon != null) {
+        list.forEach(x => {
+          if (x.lat != null && x.lon != null) {
+            const dx = +x.lat - +merged.lat, dy = +x.lon - +merged.lon;
+            x._d = dx * dx + dy * dy;
+          } else x._d = Infinity;
+        });
+        list.sort((a, b) => a._d - b._d);
+      }
+      return list;
+    };
+    const sameArea = byDist(sameRaw).slice(0, 6);
+    const crossCat = byDist(crossRaw).filter(x => x.slug).slice(0, 4);
+
+    res.end(page(merged, stateName, stateCode, sameArea, crossCat));
   } catch (e) {
     console.error('[dispensary-page]', e);
     res.statusCode = 500;
