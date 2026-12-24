@@ -152,13 +152,27 @@ function catsFromListing(l) {
     pixelPositions[k] = (pixelPositions[k] || 0) + 1;
   }
 
-  const final = { states, listings: out };
+  // Split: main data.js carries licensed listings only (rec/med); hemp/CBD
+  // ships as a separate chunk loaded lazily by the SPA when a user filters
+  // by hemp. Hemp is 69% of the payload, and on the homepage the only thing
+  // we need from it is a total + per-state counts for the tiles, which we
+  // precompute here. Shrinks the blocking data.js from ~10 MB uncompressed
+  // to ~3 MB, big LCP win on mobile.
+  const licensed = out.filter(o => !(o.cats && o.cats.includes('hemp')));
+  const hempList = out.filter(o => o.cats && o.cats.includes('hemp'));
+  const hempByState = {};
+  for (const h of hempList) { if (h.s) hempByState[h.s] = (hempByState[h.s] || 0) + 1; }
+  const hempTotal = hempList.length;
+  const final = { states, listings: licensed, hempTotal, hempByState };
   const js = 'window.__DATA=' + JSON.stringify(final) + ';\n';
   fs.writeFileSync(dataFile, js);
+  const hempFile = path.join(root, 'site', 'data-hemp.js');
+  const hempJs = 'window.__HEMP=' + JSON.stringify(hempList) + ';\n';
+  fs.writeFileSync(hempFile, hempJs);
   const sizeMb = (js.length / 1024 / 1024).toFixed(2);
-  const dispCount = out.filter(o => !o.cats.includes('hemp')).length;
-  const hempCount = out.filter(o => o.cats.includes('hemp')).length;
-  console.log(`[gen] wrote site/data.js: ${out.length} records (${dispCount} dispensaries + ${hempCount} hemp/cbd), ${sizeMb} MB`);
+  const hempMb = (hempJs.length / 1024 / 1024).toFixed(2);
+  console.log(`[gen] wrote site/data.js:      ${licensed.length} licensed listings, ${sizeMb} MB`);
+  console.log(`[gen] wrote site/data-hemp.js: ${hempList.length} hemp/CBD shops,   ${hempMb} MB (lazy-loaded)`);
   console.log(`[gen] records without lat/lon (no map pin):`, out.filter(o => o.x == null).length);
 
   await client.close();
