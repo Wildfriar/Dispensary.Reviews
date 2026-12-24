@@ -1412,49 +1412,142 @@ async function renderHowToGuidePage(stateCode, res) {
       { '@type': 'ListItem', position: 3, name: 'How to buy', item: canonical },
     ],
   };
-  const stepsHtml = steps.map((s, i) => `<li><h2>${i + 1}. ${esc(s.name)}</h2><p>${esc(s.text)}</p></li>`).join('');
+  // Per-step inline SVG icons (keeping the whole page self-contained; no extra
+  // icon font request). Map each step by index to a sensible glyph.
+  const stepIcons = {
+    rec: ['badge', 'pin', 'clock', 'wallet', 'chat', 'scale'],
+    med: ['badge', 'stethoscope', 'form', 'card', 'pin', 'chat'],
+    hemp: ['leaf', 'pin', 'doc', 'scale'],
+  }[legalStatus];
+  const iconSvg = (kind) => ({
+    badge: '<path d="M12 2 4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4Z"/>',
+    pin: '<path d="M20 10c0 6-8 11-8 11s-8-5-8-11a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    wallet: '<path d="M20 7H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h15V7Z"/><circle cx="16" cy="13" r="1.5"/>',
+    chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z"/>',
+    scale: '<path d="M12 3v18M6 7l-3 7a3 3 0 1 0 6 0L6 7Zm12 0-3 7a3 3 0 1 0 6 0l-3-7Z"/>',
+    stethoscope: '<path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/>',
+    form: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    card: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>',
+    leaf: '<path d="M11 20A7 7 0 0 1 4 13c0-6 5-10 11-11 0 7-3 12-4 18Z"/>',
+    doc: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+  }[kind] || '<circle cx="12" cy="12" r="9"/>');
+
+  const stepsHtml = steps.map((s, i) => `
+    <article class="htg-step">
+      <header><span class="htg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${iconSvg(stepIcons[i])}</svg></span><h2>${i + 1}. ${esc(s.name)}</h2></header>
+      <p>${esc(s.text)}</p>
+    </article>`).join('');
+
+  const checklistItems = (() => {
+    if (legalStatus === 'rec') return [
+      'Valid government-issued photo ID (21+)',
+      'Cash or debit card for in-store ATM',
+      'Confirm weekday or Sunday store hours',
+    ];
+    if (legalStatus === 'med') return [
+      `Valid ${stateName} medical cannabis card plus photo ID`,
+      'Cash or debit card for in-store ATM',
+      'Confirm weekday or Sunday store hours',
+    ];
+    return [
+      'Photo ID if the retailer sells age-restricted hemp products',
+      'A moment to ask for the product\u2019s Certificate of Analysis',
+      'Confirm weekday or Sunday store hours',
+    ];
+  })();
+  const checklistHtml = checklistItems.map(t => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>${esc(t)}</span></li>`).join('');
+
+  const sidebarLede = legalStatus === 'rec'
+    ? `Browse verified ${stateName} recreational dispensaries with hours, phone numbers, amenities, and accepted payment methods.`
+    : legalStatus === 'med'
+      ? `Browse verified ${stateName} medical dispensaries with hours, phone numbers, amenities, and accepted payment methods.`
+      : `Browse verified ${stateName} hemp and CBD retailers with hours, phone numbers, and store details.`;
+
   const html = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} · Dispensary.Reviews</title>
+<title>${esc(title)} \u00b7 Dispensary.Reviews</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+${_CHROME.HEAD_TAGS}
 <script type="application/ld+json">${JSON.stringify(howToLd)}</script>
 <script type="application/ld+json">${JSON.stringify(breadcrumbLd)}</script>
 <style>
-body{font-family:'Inter',system-ui,sans-serif;max-width:720px;margin:0 auto;padding:32px 20px;color:#1a2b2b;line-height:1.6;background:#fafbfb}
-nav.crumbs{font-size:13px;color:#5a6f6f;margin-bottom:16px}
-nav.crumbs a{color:#026873;text-decoration:none}
-nav.crumbs a:hover{text-decoration:underline}
-h1{font-size:28px;line-height:1.25;margin:8px 0 8px;color:#013a3f}
-.lede{font-size:16px;color:#3b4e4e;margin:0 0 28px}
-ol.steps{list-style:none;padding:0;margin:0}
-ol.steps li{background:#fff;border:1px solid #e3eceb;border-radius:12px;padding:18px 20px;margin-bottom:14px;box-shadow:0 1px 2px rgba(1,58,63,.04)}
-ol.steps h2{font-size:17px;margin:0 0 6px;color:#026873;font-weight:600}
-ol.steps p{margin:0;font-size:15px;color:#2b3e3e}
-.cta{margin-top:32px;padding:20px;background:#eaf5f5;border-radius:12px;text-align:center}
-.cta a{display:inline-block;padding:11px 22px;background:#026873;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
-.cta a:hover{background:#01545e}
-footer{margin-top:40px;padding-top:20px;border-top:1px solid #e3eceb;font-size:13px;color:#5a6f6f;text-align:center}
-footer a{color:#026873;text-decoration:none}
+.htg-hero{background:#04396C;color:#fff;padding:48px 0}
+.htg-hero .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.htg-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:#cfdcf2;margin-bottom:20px}
+.htg-crumb a{color:#cfdcf2;text-decoration:none}
+.htg-crumb a:hover{color:#fff;text-decoration:underline}
+.htg-crumb span.sep{opacity:.5}
+.htg-crumb .cur{color:#fff;font-weight:600}
+.htg-hero h1{font-size:36px;line-height:1.15;margin:0 0 12px;max-width:760px;letter-spacing:-.02em;font-weight:700}
+.htg-hero p.lede{font-size:18px;line-height:1.5;color:#cfdcf2;margin:0;max-width:720px}
+@media (max-width:640px){.htg-hero{padding:32px 0}.htg-hero h1{font-size:28px}.htg-hero p.lede{font-size:16px}}
+.htg-body{background:#f8fafc;padding:48px 0}
+.htg-body .wrap{max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:2fr 1fr;gap:32px;align-items:start}
+@media (max-width:900px){.htg-body .wrap{grid-template-columns:1fr}}
+.htg-steps{display:flex;flex-direction:column;gap:14px}
+.htg-step{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.htg-step header{display:flex;align-items:center;gap:14px}
+.htg-ico{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;background:#e6f4f5;color:#026873;flex:0 0 auto}
+.htg-ico svg{width:20px;height:20px}
+.htg-step h2{margin:0;font-size:18px;line-height:1.3;color:#111827;font-weight:600}
+.htg-step p{margin:0;font-size:15px;line-height:1.55;color:#4b5563}
+.htg-aside{display:flex;flex-direction:column;gap:20px;position:sticky;top:96px}
+@media (max-width:900px){.htg-aside{position:static}}
+.htg-cta{background:#026873;color:#fff;border-radius:16px;padding:28px}
+.htg-cta h3{margin:0 0 8px;font-size:20px;line-height:1.3;font-weight:600;color:#fff}
+.htg-cta p{margin:0 0 20px;font-size:14px;line-height:1.5;color:#cff8ff}
+.htg-cta a{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;background:#fff;color:#026873;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;transition:background .15s}
+.htg-cta a:hover{background:#f1f5f9}
+.htg-cta a svg{width:16px;height:16px}
+.htg-check{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:22px 24px}
+.htg-check h3{margin:0 0 14px;font-size:17px;color:#111827;font-weight:600}
+.htg-check ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.htg-check li{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;color:#4b5563}
+.htg-check li svg{width:18px;height:18px;color:#026873;flex:0 0 auto;margin-top:1px}
 </style>
 </head>
 <body>
-<nav class="crumbs"><a href="/">Home</a> › <a href="${directoryUrl}">${esc(stateName)} dispensaries</a> › How to buy</nav>
+${_CHROME.GTM_NOSCRIPT}
+${HEADER_HTML}
+<main>
+<section class="htg-hero">
+<div class="wrap">
+<nav class="htg-crumb" aria-label="Breadcrumb">
+<a href="/">Home</a><span class="sep">\u203a</span>
+<a href="${directoryUrl}">${esc(stateName)} dispensaries</a><span class="sep">\u203a</span>
+<span class="cur">How to buy</span>
+</nav>
 <h1>${esc(title)}</h1>
 <p class="lede">${esc(description)}</p>
-<ol class="steps">${stepsHtml}</ol>
-<div class="cta"><a href="${directoryUrl}">Browse every licensed dispensary in ${esc(stateName)} →</a></div>
-<footer>Dispensary.Reviews — national cannabis dispensary directory. <a href="/">All states</a> · <a href="/updates/">Updates</a></footer>
+</div>
+</section>
+<section class="htg-body">
+<div class="wrap">
+<div class="htg-steps">${stepsHtml}</div>
+<aside class="htg-aside">
+<div class="htg-cta">
+<h3>A Smarter Way to Find Your Dispensary</h3>
+<p>${esc(sidebarLede)}</p>
+<a href="${directoryUrl}">Browse ${esc(stateName)} Dispensaries<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<div class="htg-check">
+<h3>Before you visit</h3>
+<ul>${checklistHtml}</ul>
+</div>
+</aside>
+</div>
+</section>
+</main>
+${_CHROME.FOOTER_HTML}
 </body>
 </html>`;
   res.statusCode = 200;
