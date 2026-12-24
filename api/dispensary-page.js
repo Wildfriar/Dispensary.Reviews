@@ -1137,10 +1137,28 @@ function statePageHtml(stateCode, stateName, legalStatus, listings, typeFilter) 
     if (!t.length) t.push('Dispensary');
     return t.join(' · ');
   };
+  // Picks a stock placeholder when a listing has no image or a broken
+  // external URL. Mirrors the SPA's stock() logic so SSR cards look
+  // visually identical to SPA-rendered cards.
+  const CLOUD = 'ubydg0t9';
+  const stockImg = (l) => {
+    let h = 7;
+    const s = String(l.slug || l.name || '');
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    const isHempOnly = l.retailType === 'hemp_cbd';
+    const tok = isHempOnly ? ('h' + (1 + h % 8)) : (h % 3 === 0 ? ('p' + (1 + h % 8)) : ('s' + (1 + h % 10)));
+    return `https://res.cloudinary.com/${CLOUD}/image/fetch/f_auto,q_auto,w_480/https://dispensary.reviews/img/${tok}.jpg`;
+  };
+  // A stored featuredImage is used only when it is an https URL. Anything
+  // else (http mixed content, relative path, empty, null) falls back to a
+  // stock placeholder so cards never render with a broken image icon.
+  const safeImg = (l) => {
+    const f = l.featuredImage;
+    if (typeof f === 'string' && f.startsWith('https://')) return f;
+    return stockImg(l);
+  };
   const cardsHtml = listings.slice(0, 60).map(l => {
-    const img = l.featuredImage
-      ? `<img src="${esc(l.featuredImage)}" alt="" loading="lazy">`
-      : '';
+    const img = `<img src="${esc(safeImg(l))}" alt="${esc(l.name)} storefront" loading="lazy" onerror="this.onerror=null;this.src='${esc(stockImg(l))}'">`;
     const tierBadge = l.featureTier === 'premium' ? '<svg class="chk" width="14" height="14" viewBox="0 0 24 24" fill="#026873"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>' : '';
     return `<a class="rcard" href="/dispensary/${encodeURIComponent(l.slug)}/" data-id="${esc(l.slug)}"><div class="im">${img}</div><div class="nm"><h3>${esc(l.name)}</h3>${tierBadge}</div><div class="meta"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 11-8 11s-8-5-8-11a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>${esc([l.city, l.state].filter(Boolean).join(', '))}</div><div class="meta"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h18v12H3zM2 9l3-6h14l3 6"/></svg>${esc(typeLabel(l))}</div></a>`;
   }).join('');
@@ -1314,6 +1332,128 @@ async function renderStatePage(stateCode, res, typeFilter) {
   res.setHeader('content-type', 'text/html; charset=utf-8');
   res.setHeader('cache-control', 'public, max-age=0, must-revalidate, s-maxage=300, stale-while-revalidate=1800');
   res.end(statePageHtml(code, stateName, legalStatus, listings, typeFilter));
+}
+
+// ---------------------------------------------------------------------------
+// /guides/<state>/how-to-buy/ — standalone HowTo rich-result pages. Each page
+// is a tight, step-by-step guide whose only job is to carry the HowTo JSON-LD
+// Google needs to render expandable step cards in SERP for "how to buy weed
+// in <state>" queries. Independently indexable, links back to the directory.
+// ---------------------------------------------------------------------------
+
+function howToStepsFor(stateName, legalStatus) {
+  if (legalStatus === 'rec') return [
+    { name: 'Confirm you are 21 or older', text: `Adult-use cannabis sales in ${stateName} are restricted to customers 21 and over. Bring a valid government-issued photo ID; dispensaries check at the door.` },
+    { name: 'Find a licensed dispensary near you', text: `Use our ${stateName} dispensary directory to find a state-licensed recreational dispensary in your part of the state, filtered by city and distance.` },
+    { name: 'Check the dispensary\u2019s hours before you go', text: 'Open the listing to see current hours and phone number. Hours vary by city and by weekday; many dispensaries close earlier on Sundays.' },
+    { name: 'Bring cash and expect a short checkout line', text: 'Because of federal banking restrictions, most dispensaries are cash-preferred. Some accept debit via point-of-sale ATMs. Credit cards are rarely accepted at the counter.' },
+    { name: 'Ask a budtender for guidance', text: 'Dispensary staff can recommend products based on your experience level, desired effect, and format preference (flower, pre-rolls, edibles, vape cartridges, concentrates).' },
+    { name: 'Buy within the legal purchase limit', text: `Adults in ${stateName} may purchase a limited amount per transaction. The dispensary\u2019s point-of-sale system tracks state-mandated purchase caps to keep every sale compliant.` },
+  ];
+  if (legalStatus === 'med') return [
+    { name: 'Confirm you qualify for a medical card', text: `${stateName}'s state health department publishes the list of qualifying medical conditions. Review the list to see whether your condition is covered.` },
+    { name: 'Get certified by a licensed physician', text: `A doctor registered with ${stateName}\u2019s medical cannabis program must certify your qualifying condition. Many practices offer telehealth consultations.` },
+    { name: 'Apply to the state registry', text: 'Submit your physician certification plus personal documentation through the state health department\u2019s patient portal. Approval times vary by state, typically a few days to a few weeks.' },
+    { name: 'Receive your medical cannabis card', text: 'Once approved, the state issues a physical or digital patient card. This card plus a valid photo ID is what grants access to licensed medical dispensaries.' },
+    { name: 'Visit a licensed medical dispensary', text: `Use our ${stateName} directory to find a state-licensed medical dispensary. The dispensary will verify your card against the state registry at check-in.` },
+    { name: 'Consult with staff and buy within your card\u2019s limits', text: 'Medical dispensary staff (often pharmacists or certified cannabis counselors) will discuss dosage and product format. Purchase caps are set by your state and tracked by the dispensary\u2019s system.' },
+  ];
+  return [
+    { name: 'Understand what hemp retailers in your state sell', text: `${stateName} does not permit adult-use or medical marijuana sales. Only federally-legal hemp-derived products (CBD, CBG, delta-8 where allowed) are sold, with no more than 0.3% THC.` },
+    { name: 'Find a hemp or CBD retailer near you', text: `Use our ${stateName} retailer directory to find a nearby shop. Hemp retailers do not require a card and generally do not have age restrictions beyond standard tobacco-adjacent rules (18+ or 21+ depending on product).` },
+    { name: 'Ask for a Certificate of Analysis', text: 'Reputable hemp retailers keep third-party lab Certificates of Analysis (COAs) on file for each product batch, showing cannabinoid content and screening for contaminants. Ask to see one before buying.' },
+    { name: 'Buy within hemp\u2019s federal limits', text: 'Products legally sold under federal hemp law must contain less than 0.3% delta-9 THC on a dry-weight basis. Anything stronger would require a state cannabis license, which is not available in this state.' },
+  ];
+}
+
+async function renderHowToGuidePage(stateCode, res) {
+  const code = stateCode.toUpperCase();
+  const stateName = STATE_NAMES[code];
+  if (!stateName) {
+    res.statusCode = 404;
+    res.setHeader('content-type', 'text/html; charset=utf-8');
+    return res.end('<!doctype html><title>State not found</title><h1>State not found</h1>');
+  }
+  // Derive legal status from a tiny sample query — much lighter than the full
+  // state page query. One rec listing is enough to flip the whole page to rec.
+  const d = await db();
+  const [recHit, medHit] = await Promise.all([
+    d.collection('listings').findOne({ state: code, isRecreational: true }, { projection: { _id: 1 } }),
+    d.collection('listings').findOne({ state: code, isMedical: true }, { projection: { _id: 1 } }),
+  ]);
+  const legalStatus = recHit ? 'rec' : medHit ? 'med' : 'hemp';
+  const steps = howToStepsFor(stateName, legalStatus);
+  const title = legalStatus === 'rec'
+    ? `How to buy recreational cannabis in ${stateName}`
+    : legalStatus === 'med'
+      ? `How to buy medical cannabis in ${stateName}`
+      : `How to buy hemp and CBD products in ${stateName}`;
+  const description = legalStatus === 'hemp'
+    ? `A step-by-step guide to buying federally-legal hemp and CBD products at licensed retailers in ${stateName}.`
+    : `A step-by-step guide to buying ${legalStatus === 'rec' ? 'recreational' : 'medical'} cannabis at state-licensed dispensaries in ${stateName}.`;
+  const canonical = `https://dispensary.reviews/guides/${code.toLowerCase()}/how-to-buy/`;
+  const directoryUrl = `/dispensaries/${code.toLowerCase()}/`;
+  const howToLd = {
+    '@context': 'https://schema.org', '@type': 'HowTo', name: title, description,
+    step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.name, text: s.text })),
+  };
+  const breadcrumbLd = {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://dispensary.reviews/' },
+      { '@type': 'ListItem', position: 2, name: `${stateName} dispensaries`, item: `https://dispensary.reviews${directoryUrl}` },
+      { '@type': 'ListItem', position: 3, name: 'How to buy', item: canonical },
+    ],
+  };
+  const stepsHtml = steps.map((s, i) => `<li><h2>${i + 1}. ${esc(s.name)}</h2><p>${esc(s.text)}</p></li>`).join('');
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)} · Dispensary.Reviews</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${canonical}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${canonical}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<script type="application/ld+json">${JSON.stringify(howToLd)}</script>
+<script type="application/ld+json">${JSON.stringify(breadcrumbLd)}</script>
+<style>
+body{font-family:'Inter',system-ui,sans-serif;max-width:720px;margin:0 auto;padding:32px 20px;color:#1a2b2b;line-height:1.6;background:#fafbfb}
+nav.crumbs{font-size:13px;color:#5a6f6f;margin-bottom:16px}
+nav.crumbs a{color:#026873;text-decoration:none}
+nav.crumbs a:hover{text-decoration:underline}
+h1{font-size:28px;line-height:1.25;margin:8px 0 8px;color:#013a3f}
+.lede{font-size:16px;color:#3b4e4e;margin:0 0 28px}
+ol.steps{list-style:none;padding:0;margin:0}
+ol.steps li{background:#fff;border:1px solid #e3eceb;border-radius:12px;padding:18px 20px;margin-bottom:14px;box-shadow:0 1px 2px rgba(1,58,63,.04)}
+ol.steps h2{font-size:17px;margin:0 0 6px;color:#026873;font-weight:600}
+ol.steps p{margin:0;font-size:15px;color:#2b3e3e}
+.cta{margin-top:32px;padding:20px;background:#eaf5f5;border-radius:12px;text-align:center}
+.cta a{display:inline-block;padding:11px 22px;background:#026873;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+.cta a:hover{background:#01545e}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid #e3eceb;font-size:13px;color:#5a6f6f;text-align:center}
+footer a{color:#026873;text-decoration:none}
+</style>
+</head>
+<body>
+<nav class="crumbs"><a href="/">Home</a> › <a href="${directoryUrl}">${esc(stateName)} dispensaries</a> › How to buy</nav>
+<h1>${esc(title)}</h1>
+<p class="lede">${esc(description)}</p>
+<ol class="steps">${stepsHtml}</ol>
+<div class="cta"><a href="${directoryUrl}">Browse every licensed dispensary in ${esc(stateName)} →</a></div>
+<footer>Dispensary.Reviews — national cannabis dispensary directory. <a href="/">All states</a> · <a href="/updates/">Updates</a></footer>
+</body>
+</html>`;
+  res.statusCode = 200;
+  res.setHeader('content-type', 'text/html; charset=utf-8');
+  res.setHeader('cache-control', 'public, max-age=0, must-revalidate, s-maxage=86400, stale-while-revalidate=604800');
+  res.end(html);
 }
 
 // ---------------------------------------------------------------------------
@@ -1498,6 +1638,11 @@ module.exports = async (req, res) => {
     const pageType = (url.searchParams.get('__page') || '').trim();
     if (pageType === 'updates' || /^\/updates\/?$/.test(req.url || '')) {
       return renderUpdatesPage(res);
+    }
+    const howToMatch = (req.url || '').match(/^\/guides\/([a-z]{2})\/how-to-buy\/?/i);
+    if (pageType === 'howto' || howToMatch) {
+      const code = (stateParam || (howToMatch ? howToMatch[1] : '')).toUpperCase();
+      if (code) return renderHowToGuidePage(code, res);
     }
     const pathMatch = (req.url || '').match(/\/explore\/([a-z]{2})(?:\/(recreational|medical|hemp))?\/?/i);
     if (pageType === 'explore-state' || pathMatch) {

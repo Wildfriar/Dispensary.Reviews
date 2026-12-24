@@ -9,6 +9,8 @@
     { "source": "/dispensary/:slug", "destination": "/api/dispensary-page?slug=:slug" },
     { "source": "/updates", "destination": "/api/dispensary-page?__page=updates" },
     { "source": "/updates/", "destination": "/api/dispensary-page?__page=updates" },
+    { "source": "/guides/:state/how-to-buy", "destination": "/api/dispensary-page?__page=howto&state=:state" },
+    { "source": "/guides/:state/how-to-buy/", "destination": "/api/dispensary-page?__page=howto&state=:state" },
     { "source": "/explore", "destination": "/index.html" },
     { "source": "/explore/(.*)", "destination": "/index.html" },
     { "source": "/dispensaries", "destination": "/index.html" },

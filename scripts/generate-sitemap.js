@@ -105,6 +105,8 @@ for (const s of D.states) {
   for (const t of ['recreational', 'medical', 'hemp']) {
     push(`/dispensaries/${code}/${t}/`, { changefreq: 'weekly', priority: '0.6' });
   }
+  // Per-state HowTo guide — rich-result step cards for "how to buy" queries.
+  push(`/guides/${code}/how-to-buy/`, { changefreq: 'monthly', priority: '0.6' });
 }
 
 // /state/<code>/, /laws/<code>/ and /explore/<code>/ now 301 to
