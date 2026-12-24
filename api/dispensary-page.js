@@ -1366,6 +1366,20 @@ function howToStepsFor(stateName, legalStatus) {
   ];
 }
 
+// State legal-status map, as of 2026-12. Keep this current when a state
+// flips (e.g. NC and SC are hemp-only today but have active bills). Source:
+// Mongo's isRecreational/isMedical flags are unreliable (all default false),
+// so we hardcode here from the state cannabis regulator websites.
+const STATE_LEGAL = {
+  AK:'rec', AL:'med', AR:'med', AZ:'rec', CA:'rec', CO:'rec', CT:'rec', DC:'rec',
+  DE:'rec', FL:'med', GA:'hemp', HI:'med', IA:'med', ID:'hemp', IL:'rec', IN:'hemp',
+  KS:'hemp', KY:'med', LA:'med', MA:'rec', MD:'rec', ME:'rec', MI:'rec', MN:'rec',
+  MO:'rec', MS:'med', MT:'rec', NC:'hemp', ND:'med', NE:'hemp', NH:'med', NJ:'rec',
+  NM:'rec', NV:'rec', NY:'rec', OH:'rec', OK:'med', OR:'rec', PA:'med', RI:'rec',
+  SC:'hemp', SD:'med', TN:'hemp', TX:'med', UT:'med', VA:'rec', VT:'rec', WA:'rec',
+  WI:'hemp', WV:'med', WY:'hemp',
+};
+
 async function renderHowToGuidePage(stateCode, res) {
   const code = stateCode.toUpperCase();
   const stateName = STATE_NAMES[code];
@@ -1374,14 +1388,7 @@ async function renderHowToGuidePage(stateCode, res) {
     res.setHeader('content-type', 'text/html; charset=utf-8');
     return res.end('<!doctype html><title>State not found</title><h1>State not found</h1>');
   }
-  // Derive legal status from a tiny sample query — much lighter than the full
-  // state page query. One rec listing is enough to flip the whole page to rec.
-  const d = await db();
-  const [recHit, medHit] = await Promise.all([
-    d.collection('listings').findOne({ state: code, isRecreational: true }, { projection: { _id: 1 } }),
-    d.collection('listings').findOne({ state: code, isMedical: true }, { projection: { _id: 1 } }),
-  ]);
-  const legalStatus = recHit ? 'rec' : medHit ? 'med' : 'hemp';
+  const legalStatus = STATE_LEGAL[code] || 'hemp';
   const steps = howToStepsFor(stateName, legalStatus);
   const title = legalStatus === 'rec'
     ? `How to buy recreational cannabis in ${stateName}`
@@ -1659,6 +1666,20 @@ module.exports = async (req, res) => {
       slug = m ? decodeURIComponent(m[1]) : '';
     }
     if (!slug) return notFound(res, '');
+
+    // Alias check FIRST — so a slug that was merged (duplicate rebrand, name
+    // change) 301s to its canonical target even when the stale slug still
+    // sits in the Mongo listings collection. Previously the alias map was
+    // consulted only on a listing miss, which meant merged slugs kept
+    // rendering the old record.
+    const aliasTarget = SLUG_ALIASES[slug];
+    if (aliasTarget && aliasTarget !== slug) {
+      res.statusCode = 301;
+      res.setHeader('location', '/dispensary/' + encodeURIComponent(aliasTarget) + '/');
+      res.setHeader('cache-control', 'public, max-age=0, s-maxage=86400');
+      res.end();
+      return;
+    }
 
     const d = await db();
 
