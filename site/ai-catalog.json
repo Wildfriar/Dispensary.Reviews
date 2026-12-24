@@ -39,13 +39,13 @@
     },
     {
       "type": "city_guide",
-      "count": 98,
-      "description": "Deep annual guides for major cannabis cities"
+      "count": 57,
+      "description": "Annual cannabis dispensary guides for major U.S. cities, at /city/<slug>/"
     },
     {
       "type": "cannabis_trail",
-      "count": 21,
-      "description": "Cultural travel companions for cannabis-friendly cities"
+      "count": 57,
+      "description": "Cultural travel companions for cannabis-friendly cities, at /trail/<slug>/"
     },
     {
       "type": "state_law_summary",

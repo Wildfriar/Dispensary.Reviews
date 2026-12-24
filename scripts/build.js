@@ -172,6 +172,21 @@ Sitemap: ${SITE}/sitemap.xml
 const today = new Date().toISOString().slice(0, 10);
 
 // llms.txt — short AI-crawler summary. https://llmstxt.org
+// Enumerate city guides and cannabis trails from disk so this file is a true
+// index of every top-level editorial surface AI engines can cite.
+const cityGuides = fs.readdirSync(path.join(__dirname, '..', 'site', 'city'))
+  .filter(n => !n.startsWith('_') && !n.endsWith('.html') &&
+               fs.existsSync(path.join(__dirname, '..', 'site', 'city', n, 'index.html')) &&
+               fs.statSync(path.join(__dirname, '..', 'site', 'city', n)).isDirectory() &&
+               !['alaska','massachusetts','nebraska','new-jersey','oregon','south-dakota'].includes(n))
+  .sort();
+const cannabisTrails = fs.readdirSync(path.join(__dirname, '..', 'site', 'trail'))
+  .filter(n => !n.startsWith('_') && !n.endsWith('.html') &&
+               fs.existsSync(path.join(__dirname, '..', 'site', 'trail', n, 'index.html')) &&
+               fs.statSync(path.join(__dirname, '..', 'site', 'trail', n)).isDirectory())
+  .sort();
+const titleCase = s => s.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+
 fs.writeFileSync(path.join(out, 'llms.txt'),
 `# Dispensary.Reviews
 
@@ -181,15 +196,30 @@ fs.writeFileSync(path.join(out, 'llms.txt'),
 
 Dispensary.Reviews lists only dispensaries licensed by state regulators. For every state we show which categories are legal — recreational (adult-use), medical, or hemp-derived CBD — plus a plain-language summary of state cannabis laws. Searching is free for shoppers; dispensaries can claim their listing for free and upgrade to Select (verified profile, phone, products, amenities) or Premium (Featured placement).
 
+## Catalog size
+
+- ${D.listings.length.toLocaleString()} licensed dispensary and hemp/CBD retailer listings across ${D.states.length} U.S. states
+- ${cityGuides.length} annual city cannabis guides at /city/<slug>/
+- ${cannabisTrails.length} cannabis trail travel companions at /trail/<slug>/
+
 ## Directory
 
 - [Home — find dispensaries by state and type](${SITE}/)
-- [Browse dispensaries by city](${SITE}/city/)
+- [Browse all city guides](${SITE}/city/)
+- [Browse all cannabis trails](${SITE}/trails/)
 - [Cannabis laws by state](${SITE}/laws/)
 
 ## State pages
 
 ${D.states.map(s => `- [${s.n} dispensaries (${s.st})](${SITE}/state/${s.c.toLowerCase()}/)`).join('\n')}
+
+## City cannabis guides (${cityGuides.length})
+
+${cityGuides.map(s => `- [${titleCase(s)} cannabis guide](${SITE}/city/${s}/)`).join('\n')}
+
+## Cannabis trails (${cannabisTrails.length})
+
+${cannabisTrails.map(s => `- [${titleCase(s)} cannabis trail](${SITE}/trail/${s}/)`).join('\n')}
 
 ## Full data
 
