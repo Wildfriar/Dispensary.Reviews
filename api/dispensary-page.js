@@ -1081,6 +1081,51 @@ function statePageHtml(stateCode, stateName, legalStatus, listings, typeFilter) 
     })),
   };
 
+  // HowTo: rich-result "how to buy cannabis in <state>" card. Google renders
+  // these as expandable step cards in SERP. We tailor the steps to the
+  // state's legal status so the content matches reality.
+  const howToSteps = (() => {
+    if (legalStatus === 'rec') return [
+      { name: 'Confirm you are 21 or older', text: `Adult-use cannabis sales in ${stateName} are restricted to customers 21 and over. Bring a valid government-issued photo ID; dispensaries check at the door.` },
+      { name: 'Find a licensed dispensary near you', text: `Use the interactive map on this page or the dispensary cards below to find a state-licensed recreational dispensary in your part of ${stateName}.` },
+      { name: 'Check the dispensary\u2019s hours before you go', text: 'Click into a listing to see opening hours and phone number. Hours vary by city and by weekday; many dispensaries close earlier on Sundays.' },
+      { name: 'Bring cash and expect a short checkout line', text: 'Because of federal banking restrictions, most dispensaries are cash-preferred. Some accept debit via point-of-sale ATMs. Credit cards are rarely accepted at the counter.' },
+      { name: 'Ask a budtender for guidance', text: 'Dispensary staff can recommend products based on your experience level, desired effect, and format preference (flower, pre-rolls, edibles, vape cartridges, concentrates).' },
+      { name: 'Buy within the legal purchase limit', text: `Adults in ${stateName} may purchase a limited amount per transaction. The dispensary\u2019s point-of-sale system tracks state-mandated purchase caps to keep every sale compliant.` },
+    ];
+    if (legalStatus === 'med') return [
+      { name: 'Confirm you qualify for a medical card', text: `${stateName}'s state health department publishes the list of qualifying medical conditions. Review the list to see whether your condition is covered.` },
+      { name: 'Get certified by a licensed physician', text: `A doctor registered with ${stateName}\u2019s medical cannabis program must certify your qualifying condition. Many practices offer telehealth consultations.` },
+      { name: 'Apply to the state registry', text: `Submit your physician certification plus personal documentation through the state health department\u2019s patient portal. Approval times vary by state, typically a few days to a few weeks.` },
+      { name: 'Receive your medical cannabis card', text: 'Once approved, the state issues a physical or digital patient card. This card plus a valid photo ID is what grants access to licensed medical dispensaries.' },
+      { name: 'Visit a licensed medical dispensary', text: `Use the map on this page to find a state-licensed medical dispensary in ${stateName}. The dispensary will verify your card against the state registry at check-in.` },
+      { name: 'Consult with staff and buy within your card\u2019s limits', text: 'Medical dispensary staff (often pharmacists or certified cannabis counselors) will discuss dosage and product format. Purchase caps are set by your state and tracked by the dispensary\u2019s system.' },
+    ];
+    return [
+      { name: 'Understand what hemp retailers in your state sell', text: `${stateName} does not permit adult-use or medical marijuana sales. Only federally-legal hemp-derived products (CBD, CBG, delta-8 where allowed) are sold, with no more than 0.3% THC.` },
+      { name: 'Find a hemp or CBD retailer on this page', text: 'Browse the retailer map and list above. Hemp retailers do not require a card and generally do not have age restrictions beyond standard tobacco-adjacent rules (18+ or 21+ depending on product).' },
+      { name: 'Ask for a Certificate of Analysis', text: 'Reputable hemp retailers keep third-party lab Certificates of Analysis (COAs) on file for each product batch, showing cannabinoid content and screening for contaminants. Ask to see one before buying.' },
+      { name: 'Buy within hemp\u2019s federal limits', text: 'Products legally sold under federal hemp law must contain less than 0.3% delta-9 THC on a dry-weight basis. Anything stronger would require a state cannabis license, which is not available in this state.' },
+    ];
+  })();
+  const howToLd = {
+    '@context': 'https://schema.org', '@type': 'HowTo',
+    name: legalStatus === 'rec'
+      ? `How to buy recreational cannabis in ${stateName}`
+      : legalStatus === 'med'
+        ? `How to buy medical cannabis in ${stateName}`
+        : `How to buy hemp and CBD products in ${stateName}`,
+    description: legalStatus === 'hemp'
+      ? `A step-by-step guide to buying federally-legal hemp and CBD products at licensed retailers in ${stateName}.`
+      : `A step-by-step guide to buying ${legalStatus === 'rec' ? 'recreational' : 'medical'} cannabis at state-licensed dispensaries in ${stateName}.`,
+    step: howToSteps.map((s, i) => ({
+      '@type': 'HowToStep',
+      position: i + 1,
+      name: s.name,
+      text: s.text,
+    })),
+  };
+
   // Mirror the SPA's rcard HTML so SSR output looks visually identical to the
   // SPA-rendered /explore/<state>/<type>/ view. Same classes, same structure.
   const typeLabel = (l) => {
@@ -1130,6 +1175,7 @@ function statePageHtml(stateCode, stateName, legalStatus, listings, typeFilter) 
 <script type="application/ld+json">${JSON.stringify(breadcrumbLd)}</script>
 <script type="application/ld+json">${JSON.stringify(itemListLd)}</script>
 <script type="application/ld+json">${JSON.stringify(faqLd)}</script>
+<script type="application/ld+json">${JSON.stringify(howToLd)}</script>
 <style>
 :root{--ink:#333121;--teal:#026873;--navy:#023E73;--gold:#FFBE0B;--gray7:#374151;--line:#e5e7eb}
 *{box-sizing:border-box}
