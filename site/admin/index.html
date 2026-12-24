@@ -251,6 +251,7 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
       <a href="#/dashboard" class="active" data-tab="dashboard">Dashboard</a>
       <a href="#/claims" data-tab="claims">Claims <span class="badge" id="b-claims" style="display:none"></span></a>
       <a href="#/edits" data-tab="edits">Edits <span class="badge" id="b-edits" style="display:none"></span></a>
+      <a href="#/reviews" data-tab="reviews">Reviews <span class="badge" id="b-reviews" style="display:none"></span></a>
       <a href="#/listings" data-tab="listings">Listings</a>
       <a href="#/users" data-tab="users">Users</a>
       <a href="#/profile" data-tab="profile">My Profile</a>
@@ -317,6 +318,28 @@ input[type=text],input[type=email],input[type=search],input[type=url],select,tex
       <section class="panel" id="p-edits">
         <h2>Pending listing edits</h2>
         <div id="edits-list"></div>
+      </section>
+
+      <section class="panel" id="p-reviews">
+        <h2>Native reviews <span id="rv-counts" style="font-size:14px;color:#71716b;font-weight:400"></span></h2>
+        <div id="rv-tabs" style="margin:8px 0 16px">
+          <button class="rv-tab on" data-status="pending">Pending</button>
+          <button class="rv-tab" data-status="approved">Approved</button>
+          <button class="rv-tab" data-status="rejected">Rejected</button>
+        </div>
+        <div id="reviews-list"></div>
+        <style>
+          .rv-tab{padding:6px 14px;margin-right:6px;background:#f0ece4;border:none;border-radius:6px;font-size:14px;cursor:pointer;color:#1a2b23}
+          .rv-tab.on{background:#026873;color:#fff}
+          .rv-row{background:#fff;border:1px solid #ece9e3;border-radius:10px;padding:14px 16px;margin-bottom:12px}
+          .rv-row h4{margin:0 0 4px;color:#1a2b23}
+          .rv-meta{color:#71716b;font-size:13px;margin:0 0 8px}
+          .rv-body{color:#2a3a33;line-height:1.5;margin:4px 0 10px;white-space:pre-wrap}
+          .rv-stars{color:#f5a623;letter-spacing:1px}
+          .rv-actions button{margin-right:6px;padding:6px 14px;border-radius:6px;font-size:13px;cursor:pointer;border:none;font-weight:600}
+          .rv-approve{background:#026873;color:#fff}
+          .rv-reject{background:#c43636;color:#fff}
+        </style>
       </section>
 
       <section class="panel" id="p-listings">
@@ -482,6 +505,7 @@ async function loadDashboard(){
   + `<div class="kpi" title="Listings flagged as duplicates of another listing — review and merge"><div class="n">${(dq.duplicatesFlagged||0).toLocaleString()}</div><div class="l">Duplicates flagged</div></div>`;
   if (s.claimsPending>0){ $('b-claims').textContent=s.claimsPending; $('b-claims').style.display='inline-block'; }
   if (s.editsPending>0){ $('b-edits').textContent=s.editsPending; $('b-edits').style.display='inline-block'; }
+  if (s.reviewsPending>0){ $('b-reviews').textContent=s.reviewsPending; $('b-reviews').style.display='inline-block'; }
   document.querySelectorAll('.tier-kpi').forEach(a=>a.onclick=e=>{ e.preventDefault(); document.querySelector('nav.side a[data-tab="listings"]').click(); $('l-tier').value=a.dataset.tier; loadListings(1); });
 
   const liRow = (name, n) => `<li><span>${esc(name)}</span><span class="n">${n.toLocaleString()}</span></li>`;
@@ -605,6 +629,42 @@ document.addEventListener('click', (e) => {
   b.classList.add('on');
   loadAnalytics(Number(b.dataset.range)||30);
 });
+
+// --- Native reviews moderation ---
+let rvStatus = 'pending';
+async function loadReviews(status){
+  rvStatus = status || rvStatus;
+  const { reviews, counts } = await api('/api/admin/reviews?status=' + encodeURIComponent(rvStatus));
+  const star = (n) => '\u2605'.repeat(Math.round(n||0)) + '\u2606'.repeat(5 - Math.round(n||0));
+  $('rv-counts').textContent = '\u2014 ' + (counts.pending||0) + ' pending, ' + (counts.approved||0) + ' approved, ' + (counts.rejected||0) + ' rejected';
+  if (counts.pending > 0){ $('b-reviews').textContent = counts.pending; $('b-reviews').style.display='inline-block'; }
+  else { $('b-reviews').style.display='none'; }
+  document.querySelectorAll('.rv-tab').forEach(t => t.classList.toggle('on', t.dataset.status === rvStatus));
+  if (!reviews.length){ $('reviews-list').innerHTML = '<div class="empty">No ' + rvStatus + ' reviews.</div>'; return; }
+  $('reviews-list').innerHTML = reviews.map(r => `<div class="rv-row">
+    <h4>${esc(r.title || '(no title)')}</h4>
+    <p class="rv-meta">
+      <a href="/dispensary/${encodeURIComponent(r.slug)}/" target="_blank"><code>${esc(r.slug)}</code></a>
+      \u00b7 <span class="rv-stars">${star(r.rating)}</span> ${r.rating}/5
+      \u00b7 by ${esc(r.authorName)}${r.authorEmail ? ' (' + esc(r.authorEmail) + ')' : ''}
+      \u00b7 ${esc(new Date(r.createdAt).toLocaleString())}
+      \u00b7 <span style="color:#71716b">${esc(r.listingType)}</span>
+    </p>
+    <div class="rv-body">${esc(r.body)}</div>
+    ${rvStatus === 'pending' ? `<div class="rv-actions">
+      <button class="rv-approve" data-approve="${r._id}">Approve</button>
+      <button class="rv-reject" data-reject="${r._id}">Reject</button>
+    </div>` : ''}
+  </div>`).join('');
+  $('reviews-list').querySelectorAll('[data-approve]').forEach(b => b.onclick = () => decideReview(b.dataset.approve, 'approved'));
+  $('reviews-list').querySelectorAll('[data-reject]').forEach(b => b.onclick = () => decideReview(b.dataset.reject, 'rejected'));
+}
+async function decideReview(id, status){
+  const note = status === 'rejected' ? (prompt('Reason for rejection? (shown only to admins)') || '') : '';
+  await api('/api/admin/reviews', { method: 'PATCH', body: JSON.stringify({ id, status, note }) });
+  loadReviews();
+}
+document.querySelectorAll('.rv-tab').forEach(t => t.onclick = () => loadReviews(t.dataset.status));
 
 async function loadClaims(){
   const { claims } = await api('/api/admin/claims?status=pending');
@@ -868,6 +928,7 @@ function loadTab(tab){
   if (tab==='dashboard') loadDashboard();
   else if (tab==='claims') loadClaims();
   else if (tab==='edits') loadEdits();
+  else if (tab==='reviews') loadReviews();
   else if (tab==='listings') loadListings();
   else if (tab==='users') loadUsers();
   else if (tab==='profile') loadProfile();

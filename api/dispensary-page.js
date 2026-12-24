@@ -7,6 +7,21 @@
 const { db } = require('./_db.js');
 const { getCachedReviewsForListing } = require('./_google-reviews.js');
 
+// Native (first-party) reviews — approved only, newest first.
+async function getApprovedNativeReviews(database, slug) {
+  const rows = await database.collection('dispensary_reviews')
+    .find({ slug, status: 'approved' }, {
+      projection: { rating: 1, title: 1, body: 1, authorName: 1, decidedAt: 1, createdAt: 1 },
+      sort: { decidedAt: -1 },
+      limit: 25,
+    })
+    .toArray();
+  if (!rows.length) return null;
+  const sum = rows.reduce((s, r) => s + (r.rating || 0), 0);
+  const avg = Math.round((sum / rows.length) * 10) / 10;
+  return { reviews: rows, count: rows.length, avg };
+}
+
 const SITE = 'https://dispensary.reviews';
 
 // Slug aliases: old slug -> new slug. `require` so Vercel's file tracer bundles
@@ -784,8 +799,129 @@ ${r.text ? `<p class="gr-text">${esc(r.text)}</p>` : ''}
   return `${css}<section class="gr-section" aria-labelledby="google-reviews-heading">${header}<div class="gr-list">${items}</div>${attribution}</section>`;
 }
 
+// ------- Native reviews section (all tiers, including hemp) -------
+// Separate from Google reviews: these are first-party user-submitted reviews
+// moderated by us. Shown on every dispensary page regardless of tier so free
+// listings also accumulate user-generated content. Google's aggregateRating
+// in the JSON-LD still owns the Schema.org rating field (Google TOS forbids
+// mixing Google review scores with other sources into one aggregate), so the
+// native reviews are display-only until a listing has a credible native
+// corpus of its own.
+function nativeReviewsSectionHtml(nr, l) {
+  const star = (n) => '\u2605'.repeat(Math.round(n || 0)) + '\u2606'.repeat(5 - Math.round(n || 0));
+  const list = nr && nr.reviews && nr.reviews.length
+    ? nr.reviews.map((r) => `<article class="nr-item">
+<header class="nr-head">
+  <strong class="nr-author">${esc(r.authorName || 'Anonymous')}</strong>
+  ${r.rating != null ? `<span class="nr-rating"><span class="nr-stars" aria-hidden="true">${star(r.rating)}</span><span class="sr">${r.rating} out of 5 stars</span></span>` : ''}
+  ${r.decidedAt ? `<time class="nr-when" datetime="${esc(new Date(r.decidedAt).toISOString())}">${esc(new Date(r.decidedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }))}</time>` : ''}
+</header>
+${r.title ? `<p class="nr-title"><strong>${esc(r.title)}</strong></p>` : ''}
+${r.body ? `<p class="nr-body">${esc(r.body)}</p>` : ''}
+</article>`).join('')
+    : '<p class="nr-empty">No visitor reviews yet. Be the first to share your experience.</p>';
+
+  const aggregate = nr && nr.count
+    ? `<p class="nr-agg"><span class="nr-stars" aria-hidden="true">${star(nr.avg)}</span> <strong>${nr.avg.toFixed(1)}</strong> from ${nr.count} visitor review${nr.count === 1 ? '' : 's'}</p>`
+    : '';
+
+  const css = `<style>
+.nr-section{max-width:1240px;margin:28px auto;padding:24px 26px;background:#fff;border:1px solid #ece9e3;border-radius:12px}
+.nr-section>h2{margin:0 0 4px;font-size:22px;color:#1a2b23}
+.nr-sub{color:#71716b;font-size:14px;margin:0 0 12px}
+.nr-agg{margin:6px 0 16px;color:#1a2b23}
+.nr-stars{color:#f5a623;letter-spacing:1px}
+.nr-write{display:inline-block;background:#026873;color:#fff;border:none;padding:10px 18px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:16px}
+.nr-write:hover{background:#01505a}
+.nr-item{padding:14px 0;border-top:1px solid #ece9e3}
+.nr-item:first-of-type{border-top:none}
+.nr-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:4px}
+.nr-author{color:#1a2b23}
+.nr-when{color:#71716b;font-size:13px}
+.nr-title{margin:4px 0;color:#1a2b23}
+.nr-body{margin:4px 0;color:#2a3a33;line-height:1.5;white-space:pre-wrap}
+.nr-empty{color:#71716b;font-style:italic;padding:10px 0}
+.nr-modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:9999;padding:20px}
+.nr-modal-bg[data-open="1"]{display:flex}
+.nr-modal{background:#fff;border-radius:12px;max-width:520px;width:100%;padding:24px;max-height:90vh;overflow:auto}
+.nr-modal h3{margin:0 0 14px;color:#1a2b23}
+.nr-modal label{display:block;margin:10px 0 4px;font-size:14px;color:#1a2b23;font-weight:600}
+.nr-modal input,.nr-modal textarea,.nr-modal select{width:100%;padding:10px 12px;border:1px solid #d6d1c6;border-radius:8px;font-size:15px;font-family:inherit;box-sizing:border-box}
+.nr-modal textarea{min-height:120px;resize:vertical}
+.nr-modal .nr-row{display:flex;gap:10px;margin-top:16px;justify-content:flex-end}
+.nr-modal button{padding:10px 18px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;border:none}
+.nr-modal .nr-cancel{background:#f0ece4;color:#1a2b23}
+.nr-modal .nr-submit{background:#026873;color:#fff}
+.nr-modal .nr-submit:disabled{opacity:.6;cursor:not-allowed}
+.nr-modal-msg{margin:10px 0 0;font-size:14px;color:#026873}
+.nr-modal-msg.err{color:#c43636}
+.nr-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+@media(max-width:760px){.nr-section{padding:16px 15px;margin:18px auto}}
+</style>`;
+
+  const modal = `
+<div class="nr-modal-bg" id="nr-modal" role="dialog" aria-modal="true" aria-labelledby="nr-modal-title">
+  <form class="nr-modal" id="nr-form" novalidate>
+    <h3 id="nr-modal-title">Write a review for ${esc(l.name)}</h3>
+    <label for="nr-rating">Your rating</label>
+    <select id="nr-rating" required>
+      <option value="">Select a rating</option>
+      <option value="5">\u2605\u2605\u2605\u2605\u2605 \u2014 Excellent</option>
+      <option value="4">\u2605\u2605\u2605\u2605 \u2014 Good</option>
+      <option value="3">\u2605\u2605\u2605 \u2014 Average</option>
+      <option value="2">\u2605\u2605 \u2014 Poor</option>
+      <option value="1">\u2605 \u2014 Terrible</option>
+    </select>
+    <label for="nr-title">Title (optional)</label>
+    <input id="nr-title" type="text" maxlength="120" placeholder="Short summary">
+    <label for="nr-body">Your review <span style="color:#71716b;font-weight:400">(30\u20134000 chars)</span></label>
+    <textarea id="nr-body" required minlength="30" maxlength="4000" placeholder="What was your experience at this shop? Budtender service, product selection, prices, atmosphere\u2026"></textarea>
+    <label for="nr-author">Your name <span style="color:#71716b;font-weight:400">(public)</span></label>
+    <input id="nr-author" type="text" maxlength="80" required placeholder="First name or nickname">
+    <label for="nr-email">Email <span style="color:#71716b;font-weight:400">(optional, never displayed)</span></label>
+    <input id="nr-email" type="email" maxlength="200" placeholder="you@example.com">
+    <input class="nr-hp" id="nr-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="nr-modal-msg" id="nr-msg"></p>
+    <div class="nr-row">
+      <button type="button" class="nr-cancel" id="nr-cancel">Cancel</button>
+      <button type="submit" class="nr-submit" id="nr-submit">Submit review</button>
+    </div>
+  </form>
+</div>`;
+
+  const script = `<script>(function(){
+  var o=document.getElementById('nr-open'),m=document.getElementById('nr-modal'),f=document.getElementById('nr-form'),c=document.getElementById('nr-cancel'),s=document.getElementById('nr-submit'),msg=document.getElementById('nr-msg');
+  if(!o||!m||!f)return;
+  function open(){m.dataset.open='1';document.body.style.overflow='hidden';}
+  function close(){m.dataset.open='0';document.body.style.overflow='';msg.textContent='';msg.className='nr-modal-msg';}
+  o.addEventListener('click',open);c.addEventListener('click',close);
+  m.addEventListener('click',function(e){if(e.target===m)close();});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    s.disabled=true;msg.textContent='Submitting\u2026';msg.className='nr-modal-msg';
+    var body={slug:${JSON.stringify(l.slug)},rating:+document.getElementById('nr-rating').value,title:document.getElementById('nr-title').value,body:document.getElementById('nr-body').value,authorName:document.getElementById('nr-author').value,authorEmail:document.getElementById('nr-email').value,honeypot:document.getElementById('nr-hp').value};
+    fetch('/api/reviews',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){return{st:r.status,j:j};});})
+      .then(function(o){
+        s.disabled=false;
+        if(o.st===201||o.st===200){msg.textContent=o.j.message||'Thanks \u2014 your review is pending moderation.';setTimeout(close,2500);}
+        else{msg.textContent=(o.j.error||'Could not submit')+(o.j.reasons?(': '+o.j.reasons.join(', ')):'');msg.className='nr-modal-msg err';}
+      })
+      .catch(function(){s.disabled=false;msg.textContent='Network error \u2014 please try again.';msg.className='nr-modal-msg err';});
+  });
+})();</script>`;
+
+  return `${css}<section class="nr-section" aria-labelledby="nr-heading">
+<h2 id="nr-heading">Visitor reviews</h2>
+<p class="nr-sub">First-hand accounts from people who have shopped at ${esc(l.name)}.</p>
+${aggregate}
+<button class="nr-write" id="nr-open" type="button">Write a review</button>
+<div class="nr-list">${list}</div>
+</section>${modal}${script}`;
+}
+
 // ------- dispatch -------
-function page(l, stateName, stateCode, sameArea = [], crossCat = [], googleReviews = null) {
+function page(l, stateName, stateCode, sameArea = [], crossCat = [], googleReviews = null, nativeReviews = null) {
   const addr = [l.address1, l.address2].filter(Boolean).join(', ');
   const fullAddr = `${addr}, ${l.city}, ${stateCode} ${l.zip || ''}`.trim();
   const canonical = `${SITE}/dispensary/${encodeURIComponent(l.slug)}/`;
@@ -812,10 +948,11 @@ function page(l, stateName, stateCode, sameArea = [], crossCat = [], googleRevie
   const hempExt = isHemp ? hempBodyHtml(l, stateName, stateCode) : '';
   const relExt = buildRelatedSsr(l, sameArea, crossCat, stateName, stateCode);
   const grExt = googleReviewsSectionHtml(googleReviews, l);
-  if (hempExt || relExt || grExt) {
+  const nrExt = nativeReviewsSectionHtml(nativeReviews, l);
+  if (hempExt || relExt || grExt || nrExt) {
     const anchor = '</main>';
     const idx = body.lastIndexOf(anchor);
-    if (idx !== -1) body = body.slice(0, idx) + grExt + hempExt + relExt + anchor + body.slice(idx + anchor.length);
+    if (idx !== -1) body = body.slice(0, idx) + grExt + nrExt + hempExt + relExt + anchor + body.slice(idx + anchor.length);
   }
 
   return `<!doctype html>
@@ -1424,7 +1561,12 @@ module.exports = async (req, res) => {
     try { googleReviews = await getCachedReviewsForListing(merged); }
     catch (e) { console.error('[dispensary-page] reviews cache read failed:', e.message); }
 
-    res.end(page(merged, stateName, stateCode, sameArea, crossCat, googleReviews));
+    // Native (first-party) reviews — all tiers, licensed + hemp.
+    let nativeReviews = null;
+    try { nativeReviews = await getApprovedNativeReviews(d, merged.slug); }
+    catch (e) { console.error('[dispensary-page] native reviews read failed:', e.message); }
+
+    res.end(page(merged, stateName, stateCode, sameArea, crossCat, googleReviews, nativeReviews));
   } catch (e) {
     console.error('[dispensary-page]', e);
     res.statusCode = 500;
