@@ -1408,6 +1408,64 @@ const STATE_LEGAL = {
   WI:'hemp', WV:'med', WY:'hemp',
 };
 
+// Primary regulator URL per state, each one WebSearch-verified against the
+// state's own domain in Dec 2026. For states where cultivation moved to USDA
+// (IN, KS, NC, WI), this points to the state page that still carries the
+// consumer-facing information. URLs rot — re-verify when editing.
+const STATE_REGULATOR = {
+  AK:'https://www.commerce.alaska.gov/web/amco/',
+  AL:'https://cannabis.alabama.gov/',
+  AR:'https://www.dfa.arkansas.gov/office/medical-marijuana-commission/',
+  AZ:'https://www.azdhs.gov/licensing/medical-marijuana/',
+  CA:'https://cannabis.ca.gov/',
+  CO:'https://med.colorado.gov/',
+  CT:'https://portal.ct.gov/cannabis/',
+  DC:'https://abca.dc.gov/',
+  DE:'https://omc.delaware.gov/',
+  FL:'https://knowthefactsmmj.com/',
+  GA:'https://www.gmcc.ga.gov/',
+  HI:'https://health.hawaii.gov/medicalcannabis/',
+  IA:'https://hhs.iowa.gov/omc/',
+  ID:'https://agri.idaho.gov/fsma-hemp-hops/hemp/',
+  IL:'https://idfpr.illinois.gov/profs/adultusecan.html',
+  IN:'https://oisc.purdue.edu/hemp/',
+  KS:'https://www.agriculture.ks.gov/divisions-programs/plant-protection-weed-control/industrial-hemp',
+  KY:'https://kymedcan.ky.gov/',
+  LA:'https://ldh.la.gov/page/Cannabis',
+  MA:'https://masscannabiscontrol.com/',
+  MD:'https://cannabis.maryland.gov/',
+  ME:'https://www.maine.gov/dafs/ocp/',
+  MI:'https://www.michigan.gov/cra',
+  MN:'https://mn.gov/ocm/',
+  MO:'https://health.mo.gov/cannabis',
+  MS:'https://mmcp.ms.gov/',
+  MT:'https://mtrevenue.gov/cannabis/',
+  NC:'https://www.ncagr.gov/divisions/plant-industry/plant-industry-hemp-nc',
+  ND:'https://www.hhs.nd.gov/mm/patients',
+  NE:'https://nda.nebraska.gov/hemp/',
+  NH:'https://www.dhhs.nh.gov/programs-services/population-health/therapeutic-cannabis',
+  NJ:'https://www.nj.gov/cannabis/',
+  NM:'https://www.rld.nm.gov/cannabis/',
+  NV:'https://ccb.nv.gov/',
+  NY:'https://cannabis.ny.gov/',
+  OH:'https://com.ohio.gov/divisions-and-programs/cannabis-control',
+  OK:'https://oklahoma.gov/omma.html',
+  OR:'https://www.oregon.gov/olcc/marijuana/',
+  PA:'https://www.pa.gov/agencies/health/programs/medical-marijuana.html',
+  RI:'https://ccc.ri.gov/',
+  SC:'https://scda.sc.gov/programs-services/hemp-farming/',
+  SD:'https://doh.sd.gov/programs/medical-cannabis',
+  TN:'https://www.tn.gov/agriculture/farms/hemp-industry.html',
+  TX:'https://www.dps.texas.gov/section/compassionate-use-program',
+  UT:'https://cannabis.utah.gov/',
+  VA:'https://www.cca.virginia.gov/',
+  VT:'https://ccb.vermont.gov/',
+  WA:'https://lcb.wa.gov/mjlaws-rules/marijuana-laws-and-rules',
+  WI:'https://datcp.wi.gov/Pages/Programs_Services/Hemp.aspx',
+  WV:'https://omc.wv.gov/',
+  WY:'https://agriculture.wy.gov/hemp-program',
+};
+
 
 // Markdown variant of the HowTo page — served at
 // /guides/<xx>/how-to-buy.md so AI crawlers (GPTBot, ClaudeBot,
@@ -1455,6 +1513,8 @@ function renderHowToGuideMarkdown(stateCode, res) {
     '- [How Dispensary.Reviews sources listings](https://dispensary.reviews/about/)',
     '',
     '---',
+    '',
+    `Primary regulator for ${stateName}: ${STATE_REGULATOR[code] || ''}`.trim(),
     '',
     'Source: Dispensary.Reviews, a national cannabis dispensary directory from Mystic Ventures, LLC. Every store is cross-checked against the state cannabis regulator on file.',
   ].join('\n');
@@ -1656,6 +1716,7 @@ ${HEADER_HTML}
 <section class="htg-body">
 <div class="wrap">
 <div class="htg-steps">
+${STATE_REGULATOR[code] ? `<p class="htg-source"><strong>Primary regulator:</strong> <a href="${STATE_REGULATOR[code]}" rel="noopener" target="_blank">${esc(stateName)} cannabis regulator</a> \u2192 confirm the current rules, fees, and license status for any dispensary you plan to visit.</p>` : ''}
 ${stepsHtml}
 <section class="htg-faq">
 <h2>Frequently asked questions</h2>
