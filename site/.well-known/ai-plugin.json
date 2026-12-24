@@ -10,7 +10,7 @@
     "url": "https://dispensary.reviews/ai-catalog.json",
     "is_user_authenticated": false
   },
-  "logo_url": "https://dispensary.reviews/img/logo.png",
+  "logo_url": "https://dispensary.reviews/img/logo.svg",
   "contact_email": "contact@dispensary.reviews",
   "legal_info_url": "https://dispensary.reviews/legal/"
 }

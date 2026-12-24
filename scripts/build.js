@@ -259,7 +259,7 @@ for (const state of [...D.states].sort((a, b) => a.n.localeCompare(b.n))) {
     if (l.am && l.am.length) lines.push(`- Amenities: ${l.am.join(', ')}`);
     if (l.pay && l.pay.length) lines.push(`- Payment: ${l.pay.join(', ')}`);
     if (l.desc) lines.push(`- About: ${l.desc}`);
-    lines.push(`- Source: ${l.src}`);
+    if (l.src) lines.push(`- Source: ${l.src}`);
     lines.push('');
   }
 }

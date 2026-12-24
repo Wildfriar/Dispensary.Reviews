@@ -1500,7 +1500,7 @@ async function renderHowToGuidePage(stateCode, res) {
     headline: title, description,
     datePublished: publishedIso, dateModified: publishedIso,
     author: { '@type': 'Organization', name: 'Dispensary.Reviews', url: 'https://dispensary.reviews/about/' },
-    publisher: { '@type': 'Organization', name: 'Dispensary.Reviews', url: 'https://dispensary.reviews/', logo: { '@type': 'ImageObject', url: 'https://dispensary.reviews/img/logo.png' } },
+    publisher: { '@type': 'Organization', name: 'Dispensary.Reviews', url: 'https://dispensary.reviews/', logo: { '@type': 'ImageObject', url: 'https://dispensary.reviews/img/logo.svg' } },
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
     isAccessibleForFree: true,
     inLanguage: 'en-US',

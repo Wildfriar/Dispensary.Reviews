@@ -14,14 +14,16 @@ The site is owned and operated by Mystic Ventures, LLC.
 
 - [Home](https://dispensary.reviews/): national search, state browse, interactive map
 - [Explore all dispensaries](https://dispensary.reviews/explore/): full U.S. directory with map
+- [About Dispensary.Reviews](https://dispensary.reviews/about/): who runs the site, how we source and verify listings, editorial independence
 - [Cannabis laws by state](https://dispensary.reviews/state-laws/): what is legal in each state
 - [How it works](https://dispensary.reviews/how-it-works/): how dispensaries are listed and verified
 - [FAQs](https://dispensary.reviews/faqs/): common questions about listings and dispensaries
 - [For dispensaries](https://dispensary.reviews/for-dispensaries/): plans and pricing for operators
+- [Updates](https://dispensary.reviews/updates/): what has recently shipped on Dispensary.Reviews
 
 ## State directories
 
-Every state has a dedicated directory at `/dispensaries/<xx>/` where `<xx>` is the two-letter state code. Each directory lists every licensed store in that state on an interactive map, with filter options for recreational, medical, and hemp retailers.
+Every state has a dedicated directory at `/dispensaries/<xx>/` where `<xx>` is the two-letter state code. Each directory lists every licensed store in that state on an interactive map, with filter options for recreational, medical, and hemp retailers. (The older `/state/<xx>/` URL 301-redirects here, so do not use it.)
 
 Examples: [Colorado](https://dispensary.reviews/dispensaries/co/), [California](https://dispensary.reviews/dispensaries/ca/), [New York](https://dispensary.reviews/dispensaries/ny/), [Michigan](https://dispensary.reviews/dispensaries/mi/), [Washington](https://dispensary.reviews/dispensaries/wa/).
 
