@@ -1043,9 +1043,11 @@ function statePageHtml(stateCode, stateName, legalStatus, listings, typeFilter) 
   const SITE = 'https://dispensary.reviews';
   const typeLabelMap = { recreational: 'Recreational', medical: 'Medical', hemp: 'Hemp & CBD' };
   const typeNoun = typeFilter ? typeLabelMap[typeFilter] : '';
+  // Canonical uses /dispensaries/ since /explore/ 308-redirects there and
+  // the sitemap lists the /dispensaries/ form.
   const canonical = typeFilter
-    ? `${SITE}/explore/${stateCode.toLowerCase()}/${typeFilter}/`
-    : `${SITE}/explore/${stateCode.toLowerCase()}/`;
+    ? `${SITE}/dispensaries/${stateCode.toLowerCase()}/${typeFilter}/`
+    : `${SITE}/dispensaries/${stateCode.toLowerCase()}/`;
   const total = listings.length;
   const headlineNoun = typeFilter ? `${typeNoun} Cannabis Dispensaries` : 'Cannabis Dispensaries';
   const title = `${headlineNoun} in ${stateName} (${total}) — Dispensary.Reviews`;
@@ -1059,7 +1061,7 @@ function statePageHtml(stateCode, stateName, legalStatus, listings, typeFilter) 
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
-      { '@type': 'ListItem', position: 2, name: `Dispensaries in ${stateName}`, item: `${SITE}/explore/${stateCode.toLowerCase()}/` },
+      { '@type': 'ListItem', position: 2, name: `Dispensaries in ${stateName}`, item: `${SITE}/dispensaries/${stateCode.toLowerCase()}/` },
       ...(typeFilter ? [{ '@type': 'ListItem', position: 3, name: `${typeNoun} dispensaries`, item: canonical }] : []),
     ],
   };
@@ -1335,7 +1337,9 @@ function esc2(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '
 function fmtDateLong(d) {
   if (!d) return '';
   const date = new Date(d);
-  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+  // US site — use Eastern time so the public-facing date matches the US
+  // business day rather than UTC (which trails Eastern by 4-5 hours).
+  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/New_York' });
 }
 function fmtRelative(d) {
   if (!d) return '';
