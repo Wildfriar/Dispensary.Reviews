@@ -28,7 +28,13 @@ const CHUNK_SIZE = 25000;
 // 1. Load listings from the pre-built data.js (window.__DATA = {...}).
 global.window = {};
 require(path.join(SITE_DIR, 'data.js'));
+// data-hemp.js is the lazy chunk that holds the 39,824 hemp/CBD shops. Load
+// it here so the sitemap considers hemp URLs alongside the licensed ones.
+try { require(path.join(SITE_DIR, 'data-hemp.js')); } catch (e) { /* no hemp chunk; fall through */ }
 const D = global.window.__DATA;
+if (global.window.__HEMP && Array.isArray(global.window.__HEMP) && D && Array.isArray(D.listings)) {
+  D.listings = D.listings.concat(global.window.__HEMP);
+}
 if (!D || !Array.isArray(D.listings)) {
   console.error('data.js did not expose window.__DATA.listings — build it first.');
   process.exit(1);
@@ -122,6 +128,11 @@ for (const p of trailHub) push(`/trails/${p}`, { changefreq: 'monthly', priority
 function isThickForSitemap(l) {
   const tier = (l.prem ? 'premium' : (l.tier || 'free'));
   if (tier === 'premium' || tier === 'select') return true;
+  // Hemp/CBD pages receive ~500 words of state-varying SSR'd educational
+  // content via hempBodyHtml() + an SSR'd related-dispensaries block —
+  // enough unique content to warrant indexing. Require a real city + state
+  // so Google isn't shown a stub.
+  if (l.cats && l.cats.length === 1 && l.cats[0] === 'hemp' && l.c && l.s) return true;
   const hasPhone = !!l.ph;
   const hasDesc = !!(l.desc && l.desc.length >= 60);
   const hasHours = !!(l.hw && Object.keys(l.hw).length >= 3);

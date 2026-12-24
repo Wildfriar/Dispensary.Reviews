@@ -174,6 +174,11 @@ function notFound(res, slug) {
 function isThick(l) {
   const tier = String(l.featureTier || '').toLowerCase();
   if (tier === 'premium' || tier === 'verified-pro' || tier === 'verified_pro' || tier === 'pro' || tier === 'select') return true;
+  // Hemp/CBD pages receive ~500 words of state-varying educational content via
+  // hempBodyHtml() + an SSR'd "Related dispensaries" section — genuine unique
+  // content, enough to clear thin-content indexing. We require that they at
+  // least name a real city + state (so Google isn't shown a stub).
+  if (l.retailType === 'hemp_cbd' && l.city && l.state) return true;
   const hasPhone = !!(l.phone || l.ph);
   const hasDesc = !!(l.description && l.description.length >= 60);
   const hasHours = !!(l.hours && Object.keys(l.hours).length >= 3);
