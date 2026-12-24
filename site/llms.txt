@@ -39,6 +39,14 @@ Each individual dispensary has a page at `/dispensary/<slug>/` with address, map
 - City guidebooks at `/city/<city>/` (22 U.S. cities): deep guides to each city's licensed retail scene
 - Cannabis trails at `/trail/<city>/` (22 U.S. cities): cultural/historical tours of each city's cannabis landmarks
 
+## How-to-buy guides (per state)
+
+Every state has a step-by-step "how to buy" guide at `/guides/<xx>/how-to-buy/` with ID requirements, legal purchase limits, payment realities, and a FAQ covering tourist access, driving rules, and reciprocity.
+
+A plain Markdown variant of each guide is served at `/guides/<xx>/how-to-buy.md` for AI ingestion (same content, no HTML parsing required).
+
+Examples: [Colorado](https://dispensary.reviews/guides/co/how-to-buy/) ([.md](https://dispensary.reviews/guides/co/how-to-buy.md)), [Florida](https://dispensary.reviews/guides/fl/how-to-buy/), [Georgia](https://dispensary.reviews/guides/ga/how-to-buy/).
+
 ## Source of truth
 
 - Store rosters: state cannabis regulator public license databases

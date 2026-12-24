@@ -1409,6 +1409,62 @@ const STATE_LEGAL = {
 };
 
 
+// Markdown variant of the HowTo page — served at
+// /guides/<xx>/how-to-buy.md so AI crawlers (GPTBot, ClaudeBot,
+// Perplexity, etc.) can ingest the content without parsing HTML.
+// Same facts, same byline, Dispensary.Reviews branding preserved.
+function renderHowToGuideMarkdown(stateCode, res) {
+  const code = stateCode.toUpperCase();
+  const stateName = STATE_NAMES[code];
+  if (!stateName) {
+    res.statusCode = 404;
+    res.setHeader('content-type', 'text/plain; charset=utf-8');
+    return res.end('State not found');
+  }
+  const legalStatus = STATE_LEGAL[code] || 'hemp';
+  const steps = howToStepsFor(stateName, legalStatus);
+  const faqs = howToFaqsFor(stateName, legalStatus);
+  const title = legalStatus === 'rec'
+    ? `How to buy recreational cannabis in ${stateName}`
+    : legalStatus === 'med'
+      ? `How to buy medical cannabis in ${stateName}`
+      : `How to buy hemp and CBD products in ${stateName}`;
+  const description = legalStatus === 'hemp'
+    ? `A step-by-step guide to buying federally-legal hemp and CBD products at licensed retailers in ${stateName}.`
+    : `A step-by-step guide to buying ${legalStatus === 'rec' ? 'recreational' : 'medical'} cannabis at state-licensed dispensaries in ${stateName}.`;
+  const canonical = `https://dispensary.reviews/guides/${code.toLowerCase()}/how-to-buy/`;
+  const directoryUrl = `https://dispensary.reviews/dispensaries/${code.toLowerCase()}/`;
+  const md = [
+    `# ${title}`,
+    '',
+    `> ${description}`,
+    '',
+    'Published by Dispensary.Reviews. Last updated December 25, 2026.',
+    '',
+    `Canonical URL: ${canonical}`,
+    '',
+    '## Steps',
+    '',
+    ...steps.map((s, i) => `### ${i + 1}. ${s.name}\n\n${s.text}\n`),
+    '## Frequently asked questions',
+    '',
+    ...faqs.flatMap(f => [`### ${f.q}`, '', f.a, '']),
+    '## Related',
+    '',
+    `- [Browse every licensed dispensary in ${stateName}](${directoryUrl})`,
+    '- [How Dispensary.Reviews sources listings](https://dispensary.reviews/about/)',
+    '',
+    '---',
+    '',
+    'Source: Dispensary.Reviews, a national cannabis dispensary directory from Mystic Ventures, LLC. Every store is cross-checked against the state cannabis regulator on file.',
+  ].join('\n');
+  res.statusCode = 200;
+  res.setHeader('content-type', 'text/markdown; charset=utf-8');
+  res.setHeader('cache-control', 'public, max-age=0, must-revalidate, s-maxage=86400, stale-while-revalidate=604800');
+  res.setHeader('x-robots-tag', 'all');
+  res.end(md);
+}
+
 async function renderHowToGuidePage(stateCode, res) {
   const code = stateCode.toUpperCase();
   const stateName = STATE_NAMES[code];
@@ -1811,6 +1867,11 @@ module.exports = async (req, res) => {
     const pageType = (url.searchParams.get('__page') || '').trim();
     if (pageType === 'updates' || /^\/updates\/?$/.test(req.url || '')) {
       return renderUpdatesPage(res);
+    }
+    const howToMdMatch = (req.url || '').match(/^\/guides\/([a-z]{2})\/how-to-buy\.md$/i);
+    if (pageType === 'howto-md' || howToMdMatch) {
+      const code = (stateParam || (howToMdMatch ? howToMdMatch[1] : '')).toUpperCase();
+      if (code) return renderHowToGuideMarkdown(code, res);
     }
     const howToMatch = (req.url || '').match(/^\/guides\/([a-z]{2})\/how-to-buy\/?/i);
     if (pageType === 'howto' || howToMatch) {
