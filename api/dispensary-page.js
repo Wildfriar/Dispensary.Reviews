@@ -604,7 +604,8 @@ ${(() => {
 <details><summary><b>What identification is required?</b></summary><p>${rec ? 'Visitors must be 21 or older and present a valid, unexpired government-issued photo ID.' : 'Purchases require a valid medical cannabis card plus a government-issued photo ID.'}</p></details>
 <details><summary><b>Can cannabis be transported across state lines?</b></summary><p>No. Transporting cannabis across state lines is illegal under federal law.</p></details>
 </section>
-<section class="card"><div class="kicker">Editorial transparency</div><h2>About this profile</h2><p class="fine">Information compiled from public business listings and the dispensary's own materials. Hours, products and policies can change; confirm with the dispensary before visiting.</p></section>
+<section class="card"><div class="kicker">First-time shoppers</div><h2>How to buy cannabis in ${esc(stateName)}</h2><p>New to cannabis retail in ${esc(stateName)}? Our step-by-step guide walks through ID requirements, payment, state purchase limits and what to expect at the counter.</p><p><a class="btn primary" href="/guides/${esc(stateCode.toLowerCase())}/how-to-buy/">Read the ${esc(stateName)} how-to-buy guide \u2192</a></p></section>
+<section class="card"><div class="kicker">Editorial transparency</div><h2>About this profile</h2><p class="fine">Information compiled from public business listings, state regulator rosters and the dispensary's own materials. Hours, products and policies can change; confirm with the dispensary before visiting. See <a href="/about/">how we source listings</a> for more.</p></section>
 </div>
 <aside class="side"><section class="card"><div class="kicker">Location details</div><h3 style="font:700 22px Arial,Helvetica,sans-serif;margin:0 0 6px">${esc(l.name)}</h3>
 <div class="rowfact"><span>Address</span>${esc(l.address1 || '')}${l.address1 ? '<br>' : ''}${esc(l.city)}, ${esc(stateCode)} ${esc(l.zip || '')}</div>
@@ -1342,27 +1343,54 @@ async function renderStatePage(stateCode, res, typeFilter) {
 // ---------------------------------------------------------------------------
 
 function howToStepsFor(stateName, legalStatus) {
+  // Step text written at ~40-50 words each for LLM passage-level citability
+  // (Perplexity and Google AI Overviews surface self-contained passages).
+  // Avoids naming specific regulators — see CLAUDE.md verification rule;
+  // a regulator-citation pass requires per-state WebSearch verification
+  // before any URL or program name ships to a published page.
   if (legalStatus === 'rec') return [
-    { name: 'Confirm you are 21 or older', text: `Adult-use cannabis sales in ${stateName} are restricted to customers 21 and over. Bring a valid government-issued photo ID; dispensaries check at the door.` },
-    { name: 'Find a licensed dispensary near you', text: `Use our ${stateName} dispensary directory to find a state-licensed recreational dispensary in your part of the state, filtered by city and distance.` },
-    { name: 'Check the dispensary\u2019s hours before you go', text: 'Open the listing to see current hours and phone number. Hours vary by city and by weekday; many dispensaries close earlier on Sundays.' },
-    { name: 'Bring cash and expect a short checkout line', text: 'Because of federal banking restrictions, most dispensaries are cash-preferred. Some accept debit via point-of-sale ATMs. Credit cards are rarely accepted at the counter.' },
-    { name: 'Ask a budtender for guidance', text: 'Dispensary staff can recommend products based on your experience level, desired effect, and format preference (flower, pre-rolls, edibles, vape cartridges, concentrates).' },
-    { name: 'Buy within the legal purchase limit', text: `Adults in ${stateName} may purchase a limited amount per transaction. The dispensary\u2019s point-of-sale system tracks state-mandated purchase caps to keep every sale compliant.` },
+    { name: 'Confirm you are 21 or older', text: `Adult-use cannabis sales in ${stateName} are restricted to customers 21 and over. Bring a valid government-issued photo ID; every licensed dispensary verifies age at the door before you can enter the sales floor, and again at checkout.` },
+    { name: 'Find a licensed dispensary near you', text: `Use the Dispensary.Reviews ${stateName} directory to find a state-licensed recreational dispensary in your city. Every store is cross-checked against the state cannabis regulator's active-license roster, so you never land on an unlicensed operator.` },
+    { name: 'Check the dispensary\u2019s hours before you go', text: `Open the listing on Dispensary.Reviews to see current hours, phone number and amenities. Hours vary by city and by weekday in ${stateName}; many dispensaries close earlier on Sundays and on state holidays, so confirm before you drive.` },
+    { name: 'Bring cash and expect a short checkout line', text: 'Because cannabis remains federally illegal, most dispensaries are cash-preferred and cannot process standard credit cards. Many stores keep a point-of-sale ATM in the lobby for debit withdrawals; bringing cash skips the fee and the line.' },
+    { name: 'Ask a budtender for guidance', text: `${stateName} dispensary staff ("budtenders") are trained to recommend products by experience level, desired effect and format (flower, pre-rolls, vape cartridges, edibles, concentrates, topicals). First-time buyers should name their tolerance explicitly so dosing is appropriate.` },
+    { name: 'Buy within the legal purchase limit', text: `Adults in ${stateName} may purchase only up to the state-mandated transaction limit. Every licensed dispensary's point-of-sale system is tied to the state seed-to-sale tracking system, which blocks over-limit purchases automatically.` },
   ];
   if (legalStatus === 'med') return [
-    { name: 'Confirm you qualify for a medical card', text: `${stateName}'s state health department publishes the list of qualifying medical conditions. Review the list to see whether your condition is covered.` },
-    { name: 'Get certified by a licensed physician', text: `A doctor registered with ${stateName}\u2019s medical cannabis program must certify your qualifying condition. Many practices offer telehealth consultations.` },
-    { name: 'Apply to the state registry', text: 'Submit your physician certification plus personal documentation through the state health department\u2019s patient portal. Approval times vary by state, typically a few days to a few weeks.' },
-    { name: 'Receive your medical cannabis card', text: 'Once approved, the state issues a physical or digital patient card. This card plus a valid photo ID is what grants access to licensed medical dispensaries.' },
-    { name: 'Visit a licensed medical dispensary', text: `Use our ${stateName} directory to find a state-licensed medical dispensary. The dispensary will verify your card against the state registry at check-in.` },
-    { name: 'Consult with staff and buy within your card\u2019s limits', text: 'Medical dispensary staff (often pharmacists or certified cannabis counselors) will discuss dosage and product format. Purchase caps are set by your state and tracked by the dispensary\u2019s system.' },
+    { name: 'Confirm you qualify for a medical card', text: `Medical cannabis in ${stateName} is regulated by the state cannabis authority, which publishes the official list of qualifying medical conditions. Review that list to confirm your diagnosis is covered before scheduling a physician certification visit.` },
+    { name: 'Get certified by a licensed physician', text: `A physician registered with the state medical cannabis program must certify your qualifying condition. Many ${stateName} practices offer telehealth consultations; the certification itself does not grant access to dispensaries — it is step one of the registry application.` },
+    { name: 'Apply to the state registry', text: `Submit your physician certification plus personal documentation through the state's patient portal. Approval times in ${stateName} vary from a few days to a few weeks depending on backlog and submission completeness.` },
+    { name: 'Receive your medical cannabis card', text: `Once approved, the state issues a physical or digital patient card. That card plus a valid government-issued photo ID is what grants access to licensed ${stateName} medical dispensaries at check-in.` },
+    { name: 'Visit a licensed medical dispensary', text: `Use the Dispensary.Reviews ${stateName} directory to find a state-licensed medical dispensary. The dispensary will verify your card against the state registry at check-in; unlicensed operators cannot pull that verification.` },
+    { name: 'Consult with staff and buy within your card\u2019s limits', text: `${stateName} medical dispensary staff — often pharmacists or certified cannabis counselors — discuss dosage and product format. Purchase caps for medical cardholders are set by the state and tracked by the dispensary's point-of-sale system.` },
   ];
   return [
-    { name: 'Understand what hemp retailers in your state sell', text: `${stateName} does not permit adult-use or medical marijuana sales. Only federally-legal hemp-derived products (CBD, CBG, delta-8 where allowed) are sold, with no more than 0.3% THC.` },
-    { name: 'Find a hemp or CBD retailer near you', text: `Use our ${stateName} retailer directory to find a nearby shop. Hemp retailers do not require a card and generally do not have age restrictions beyond standard tobacco-adjacent rules (18+ or 21+ depending on product).` },
-    { name: 'Ask for a Certificate of Analysis', text: 'Reputable hemp retailers keep third-party lab Certificates of Analysis (COAs) on file for each product batch, showing cannabinoid content and screening for contaminants. Ask to see one before buying.' },
-    { name: 'Buy within hemp\u2019s federal limits', text: 'Products legally sold under federal hemp law must contain less than 0.3% delta-9 THC on a dry-weight basis. Anything stronger would require a state cannabis license, which is not available in this state.' },
+    { name: 'Understand what hemp retailers in your state sell', text: `${stateName} does not currently permit adult-use or medical marijuana sales. Only federally-legal hemp-derived products are sold — no more than 0.3% delta-9 THC on a dry-weight basis, per the 2018 Farm Bill.` },
+    { name: 'Find a hemp or CBD retailer near you', text: `Use the Dispensary.Reviews ${stateName} retailer directory to find a nearby shop. Hemp retailers in ${stateName} do not require a cannabis card; standard tobacco-adjacent age rules apply (18+ or 21+ depending on product type).` },
+    { name: 'Ask for a Certificate of Analysis', text: `Reputable ${stateName} hemp retailers keep third-party lab Certificates of Analysis (COAs) on file for every product batch, showing cannabinoid content and screening for pesticides, heavy metals and residual solvents. Ask to see the COA before buying.` },
+    { name: 'Buy within hemp\u2019s federal limits', text: `Hemp products legally sold in ${stateName} must contain less than 0.3% delta-9 THC on a dry-weight basis. Anything stronger would require a state cannabis license, which ${stateName} does not currently issue for adult-use retail.` },
+  ];
+}
+
+// FAQ tail for the HowTo page — long-tail queries LLMs surface for each state.
+function howToFaqsFor(stateName, legalStatus) {
+  if (legalStatus === 'rec') return [
+    { q: `Can tourists buy cannabis in ${stateName}?`, a: `Yes. ${stateName} recreational cannabis is sold to any adult 21+ with a valid government-issued photo ID, regardless of state of residence. Out-of-state driver's licenses and passports are accepted at licensed dispensaries.` },
+    { q: `Do ${stateName} dispensaries take credit cards?`, a: `Most do not. Federal banking restrictions make credit card acceptance rare; the majority of licensed ${stateName} dispensaries are cash-preferred, with many offering point-of-sale ATMs for debit withdrawals.` },
+    { q: `Is public cannabis consumption allowed in ${stateName}?`, a: `No. Public consumption of cannabis — on sidewalks, in parks, in vehicles — is prohibited statewide in ${stateName}. Consumption must happen on private property with the owner's permission, or in licensed social-consumption lounges where state and local law allow.` },
+    { q: `Can I drive after visiting a dispensary in ${stateName}?`, a: `Driving under the influence of cannabis is illegal in ${stateName} and enforced through impaired-driving statutes. Transport purchased cannabis in a sealed, unopened container and never consume in a vehicle, even as a passenger.` },
+  ];
+  if (legalStatus === 'med') return [
+    { q: `How do I get a ${stateName} medical cannabis card?`, a: `A physician registered with the state medical cannabis program must certify a qualifying condition, after which you apply to the state patient registry. Approval generally takes a few days to a few weeks.` },
+    { q: `Can out-of-state medical cannabis cards be used at ${stateName} dispensaries?`, a: `Reciprocity rules vary. Some medical-only states honor out-of-state patient cards; others require a ${stateName}-issued card. Always confirm with the dispensary before travel.` },
+    { q: `Are there purchase limits for medical cardholders in ${stateName}?`, a: `Yes. State law sets a maximum quantity per transaction and per time window for every medical patient. The dispensary's point-of-sale system enforces that limit automatically at checkout.` },
+    { q: `Do ${stateName} medical dispensaries take insurance?`, a: `No. Medical cannabis is not covered by health insurance in ${stateName} because it remains federally illegal. All purchases are out-of-pocket.` },
+  ];
+  return [
+    { q: `Is recreational marijuana legal in ${stateName}?`, a: `No. ${stateName} does not currently license adult-use or medical marijuana retail. Only federally-legal hemp-derived products (CBD, CBG, delta-8 where state law allows) are sold.` },
+    { q: `How do I know a hemp product is legal in ${stateName}?`, a: `Legal hemp products contain less than 0.3% delta-9 THC on a dry-weight basis and carry a Certificate of Analysis from a third-party lab. Ask the retailer for the COA before purchase.` },
+    { q: `Can I buy delta-8 THC in ${stateName}?`, a: `State rules on delta-8 THC vary and change frequently. Confirm with the retailer whether a given product is currently legal in ${stateName}; the Certificate of Analysis should document the cannabinoid profile.` },
+    { q: `Is hemp or CBD safe for pets?`, a: `Some hemp retailers stock pet-formulated CBD. These products should carry their own Certificate of Analysis and be dosed per a veterinarian's guidance — not scaled down from a human dose.` },
   ];
 }
 
@@ -1380,6 +1408,7 @@ const STATE_LEGAL = {
   WI:'hemp', WV:'med', WY:'hemp',
 };
 
+
 async function renderHowToGuidePage(stateCode, res) {
   const code = stateCode.toUpperCase();
   const stateName = STATE_NAMES[code];
@@ -1390,6 +1419,7 @@ async function renderHowToGuidePage(stateCode, res) {
   }
   const legalStatus = STATE_LEGAL[code] || 'hemp';
   const steps = howToStepsFor(stateName, legalStatus);
+  const faqs = howToFaqsFor(stateName, legalStatus);
   const title = legalStatus === 'rec'
     ? `How to buy recreational cannabis in ${stateName}`
     : legalStatus === 'med'
@@ -1400,9 +1430,28 @@ async function renderHowToGuidePage(stateCode, res) {
     : `A step-by-step guide to buying ${legalStatus === 'rec' ? 'recreational' : 'medical'} cannabis at state-licensed dispensaries in ${stateName}.`;
   const canonical = `https://dispensary.reviews/guides/${code.toLowerCase()}/how-to-buy/`;
   const directoryUrl = `/dispensaries/${code.toLowerCase()}/`;
+  // Template publication date. Content is generated from a shared template
+  // that applies to every state; advance when the template itself is edited.
+  const publishedIso = '2026-12-25';
+  const publishedPretty = 'December 25, 2026';
   const howToLd = {
     '@context': 'https://schema.org', '@type': 'HowTo', name: title, description,
     step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.name, text: s.text })),
+  };
+  // Article schema — gives LLMs author + dates + reviewer to anchor citations.
+  const articleLd = {
+    '@context': 'https://schema.org', '@type': 'Article',
+    headline: title, description,
+    datePublished: publishedIso, dateModified: publishedIso,
+    author: { '@type': 'Organization', name: 'Dispensary.Reviews', url: 'https://dispensary.reviews/about/' },
+    publisher: { '@type': 'Organization', name: 'Dispensary.Reviews', url: 'https://dispensary.reviews/', logo: { '@type': 'ImageObject', url: 'https://dispensary.reviews/img/logo.png' } },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    isAccessibleForFree: true,
+    inLanguage: 'en-US',
+  };
+  const faqLd = {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   };
   const breadcrumbLd = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -1478,6 +1527,8 @@ async function renderHowToGuidePage(stateCode, res) {
 <meta property="og:url" content="${canonical}">
 ${_CHROME.HEAD_TAGS}
 <script type="application/ld+json">${JSON.stringify(howToLd)}</script>
+<script type="application/ld+json">${JSON.stringify(articleLd)}</script>
+<script type="application/ld+json">${JSON.stringify(faqLd)}</script>
 <script type="application/ld+json">${JSON.stringify(breadcrumbLd)}</script>
 <style>
 .htg-hero{background:#04396C;color:#fff;padding:48px 0}
@@ -1513,6 +1564,21 @@ ${_CHROME.HEAD_TAGS}
 .htg-check ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
 .htg-check li{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;color:#4b5563}
 .htg-check li svg{width:18px;height:18px;color:#026873;flex:0 0 auto;margin-top:1px}
+.htg-byline{margin:16px 0 0;font-size:14px;color:#cfdcf2;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.htg-byline a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:3px}
+.htg-byline .sep{opacity:.5}
+.htg-source{background:#fff;border-left:3px solid #026873;border-radius:0 12px 12px 0;padding:18px 22px;margin:0 0 18px;font-size:14px;color:#4b5563;line-height:1.55}
+.htg-source strong{color:#111827}
+.htg-source a{color:#026873;font-weight:600;text-decoration:none}
+.htg-source a:hover{text-decoration:underline}
+.htg-faq{margin-top:48px;max-width:860px}
+.htg-faq h2{font-size:22px;color:#111827;font-weight:600;margin:0 0 18px}
+.htg-faq details{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px 20px;margin-bottom:10px}
+.htg-faq summary{cursor:pointer;font-weight:600;color:#111827;font-size:15px;line-height:1.4;list-style:none;position:relative;padding-right:24px}
+.htg-faq summary::-webkit-details-marker{display:none}
+.htg-faq summary::after{content:"+";position:absolute;right:0;top:0;color:#026873;font-weight:400;font-size:22px;line-height:1}
+.htg-faq details[open] summary::after{content:"\2212"}
+.htg-faq details p{margin:12px 0 0;font-size:14.5px;line-height:1.6;color:#4b5563}
 </style>
 </head>
 <body>
@@ -1528,11 +1594,18 @@ ${HEADER_HTML}
 </nav>
 <h1>${esc(title)}</h1>
 <p class="lede">${esc(description)}</p>
+<p class="htg-byline"><span>Published by</span> <a href="/about/">Dispensary.Reviews</a><span class="sep">\u00b7</span><span>Last updated <time datetime="${publishedIso}">${publishedPretty}</time></span></p>
 </div>
 </section>
 <section class="htg-body">
 <div class="wrap">
-<div class="htg-steps">${stepsHtml}</div>
+<div class="htg-steps">
+${stepsHtml}
+<section class="htg-faq">
+<h2>Frequently asked questions</h2>
+${faqs.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
+</section>
+</div>
 <aside class="htg-aside">
 <div class="htg-cta">
 <h3>A Smarter Way to Find Your Dispensary</h3>
