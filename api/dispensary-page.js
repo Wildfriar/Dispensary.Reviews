@@ -740,6 +740,8 @@ function page(l, stateName, stateCode, sameArea = [], crossCat = []) {
   return `<!doctype html>
 <html lang="en">
 <head>
+<!-- GA4 context — pushed BEFORE GTM init so page_view carries page_category -->
+<script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({page_category:${JSON.stringify(l.retailType === 'hemp_cbd' ? 'hemp' : 'licensed')},listing_tier:${JSON.stringify(String(l.featureTier || 'free').toLowerCase())},listing_state:${JSON.stringify(stateCode)}});</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
