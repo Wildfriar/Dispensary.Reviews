@@ -66,10 +66,19 @@ function post(key, urls) {
 module.exports = async (req, res) => {
   try {
     const url = new URL(req.url, `https://${req.headers.host}`);
+    // Accept either (a) ?token= matching INDEXNOW_SUBMIT_TOKEN for manual
+    // invocations, or (b) Vercel's own cron authentication: scheduled
+    // invocations arrive with "Authorization: Bearer <CRON_SECRET>" set
+    // automatically by Vercel when CRON_SECRET is defined in env vars. This
+    // keeps the submit URL out of vercel.json (which is checked into the
+    // public repo).
     const token = url.searchParams.get('token');
-    if (!process.env.INDEXNOW_SUBMIT_TOKEN || token !== process.env.INDEXNOW_SUBMIT_TOKEN) {
+    const auth = req.headers['authorization'] || '';
+    const cronOk = process.env.CRON_SECRET && auth === `Bearer ${process.env.CRON_SECRET}`;
+    const tokenOk = process.env.INDEXNOW_SUBMIT_TOKEN && token === process.env.INDEXNOW_SUBMIT_TOKEN;
+    if (!cronOk && !tokenOk) {
       res.statusCode = 403; res.setHeader('content-type', 'text/plain');
-      res.end('forbidden — need ?token=<INDEXNOW_SUBMIT_TOKEN>'); return;
+      res.end('forbidden — need ?token=<INDEXNOW_SUBMIT_TOKEN> or Vercel cron Authorization'); return;
     }
     const key = process.env.INDEXNOW_KEY;
     if (!key) { res.statusCode = 500; res.end('INDEXNOW_KEY not set'); return; }
