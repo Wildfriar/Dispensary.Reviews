@@ -12,6 +12,12 @@ Disallow: /checkout-done/
 Disallow: /custom-quote/
 Disallow: /custom-quote-sent/
 
+# Content-Signal (Cloudflare proposal, honored by major AI crawlers in 2026).
+# AI engines may crawl this site for search-answer citations (with a link back)
+# but should not use this content to train their foundation models without
+# a separate licensing agreement.
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
 # Explicit allow for major AI training and answer-engine crawlers so citations
 # can point back to Dispensary.Reviews. Flip these to Disallow: / if you ever
 # want to opt out of a specific crawler.

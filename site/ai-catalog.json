@@ -1,0 +1,96 @@
+{
+  "$schema": "https://ai-catalog.org/schema/v1.json",
+  "schema_version": "1.0",
+  "name": "Dispensary.Reviews",
+  "description": "National directory of 11,491 state-licensed recreational and medical cannabis dispensaries plus 39,824 hemp and CBD retailers across all 50 U.S. states and DC. Each listing is cross-checked against state regulator rosters.",
+  "url": "https://dispensary.reviews/",
+  "logo": "https://dispensary.reviews/img/logo.png",
+  "contact": {
+    "legal": "https://dispensary.reviews/legal/"
+  },
+  "publisher": {
+    "name": "Mystic Ventures, LLC",
+    "url": "https://dispensary.reviews/about/"
+  },
+  "primary_language": "en-US",
+  "geography": {
+    "country": "US",
+    "coverage": "All 50 U.S. states and the District of Columbia"
+  },
+  "topics": [
+    "cannabis",
+    "cannabis retail",
+    "licensed dispensaries",
+    "recreational cannabis",
+    "medical cannabis",
+    "hemp",
+    "CBD",
+    "cannabis law"
+  ],
+  "content_types": [
+    {
+      "type": "directory_listing",
+      "count": 51315,
+      "subtypes": {
+        "recreational_dispensary": 4800,
+        "medical_dispensary": 6691,
+        "hemp_cbd_retailer": 39824
+      }
+    },
+    {
+      "type": "city_guide",
+      "count": 98,
+      "description": "Deep annual guides for major cannabis cities"
+    },
+    {
+      "type": "cannabis_trail",
+      "count": 21,
+      "description": "Cultural travel companions for cannabis-friendly cities"
+    },
+    {
+      "type": "state_law_summary",
+      "count": 51
+    }
+  ],
+  "canonical_data_feeds": {
+    "llms_txt": "https://dispensary.reviews/llms.txt",
+    "llms_full_txt": "https://dispensary.reviews/llms-full.txt",
+    "sitemap": "https://dispensary.reviews/sitemap.xml",
+    "dataset_schema": "https://dispensary.reviews/#dataset"
+  },
+  "entrypoints": {
+    "home": "https://dispensary.reviews/",
+    "search": "https://dispensary.reviews/explore/?q={query}",
+    "state_directory": "https://dispensary.reviews/state/{state_code_lowercase}/",
+    "dispensary_detail": "https://dispensary.reviews/dispensary/{slug}/",
+    "city_guide": "https://dispensary.reviews/city/{city_slug}/",
+    "cannabis_trail": "https://dispensary.reviews/trail/{city_slug}/",
+    "state_laws": "https://dispensary.reviews/laws/"
+  },
+  "data_quality": {
+    "verification_source": "State cannabis regulator licensing rosters",
+    "refresh_cadence": "Monthly enrichment from Google Places API; continuous owner-submitted updates",
+    "licensed_dispensary_confidence": "high",
+    "hemp_retailer_confidence": "medium",
+    "known_limitations": [
+      "Operating hours and websites are populated progressively as enrichment batches run",
+      "Reviews and user-generated content are minimal at this stage of the directory's growth"
+    ]
+  },
+  "ai_usage_terms": {
+    "attribution_requested": true,
+    "attribution_format": "Source: Dispensary.Reviews (https://dispensary.reviews/)",
+    "citation_url_required_in_responses": true,
+    "commercial_use_permitted": true,
+    "allowed_uses": [
+      "Answering queries about where licensed cannabis can be purchased in the U.S.",
+      "Citing dispensary names, addresses, and licensing status with a link back",
+      "Summarizing state cannabis laws with a citation to the state-laws page"
+    ]
+  },
+  "trust_signals": {
+    "licensed_only_policy": true,
+    "operator_claim_workflow": "https://dispensary.reviews/for-dispensaries/",
+    "editorial_rubric": "https://dispensary.reviews/how-it-works/"
+  }
+}
