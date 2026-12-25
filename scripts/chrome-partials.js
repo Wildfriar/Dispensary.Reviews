@@ -10,13 +10,27 @@ const HEAD_TAGS = `<link rel="preconnect" href="https://fonts.gstatic.com" cross
 <link rel="stylesheet" href="/css/chrome.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FFBE0B'/%3E%3Cpath d='M26 10 15 21 9 15' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">`;
 
+// Google Analytics 4 measurement ID. Swap "G-PLACEHOLDER" for the real
+// G-XXXXXXXXXX once the GA4 property is created at analytics.google.com.
+// gtag.js is loaded alongside GTM — the two coexist without conflict and
+// we get direct GA4 reporting without having to wire the GA4 config tag
+// inside the GTM container. When the real ID is in place, drop the
+// GA4_ENABLED check and the snippet starts sending page_view events.
+const GA4_ID = 'G-PLACEHOLDER';
+const GA4_ENABLED = GA4_ID && GA4_ID !== 'G-PLACEHOLDER';
+
 const GTM_HEAD = `<!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-NLF2D736');</script>
-<!-- End Google Tag Manager -->`;
+<!-- End Google Tag Manager -->${GA4_ENABLED ? `
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=${GA4_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','${GA4_ID}',{anonymize_ip:true});</script>
+<!-- End Google Analytics 4 -->` : ''}`;
 
 const GTM_NOSCRIPT = `<!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NLF2D736" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
