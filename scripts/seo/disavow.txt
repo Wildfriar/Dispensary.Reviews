@@ -1,40 +1,41 @@
 # Dispensary.Reviews — Google Disavow File
 # https://search.google.com/search-console/disavow-links
 #
-# PURPOSE: List domains and URLs that should NOT be counted as backlinks
-# to dispensary.reviews. Use this when a negative-SEO link farm points
-# at the domain (classic patterns: "Buy Backlinks", "Premium PBN
-# Network", gibberish anchor text, hundreds of links from low-DR blogs
-# with no topical relevance to cannabis).
+# PURPOSE: Domains that should NOT be counted as backlinks to
+# dispensary.reviews. All entries below are confirmed negative-SEO /
+# PBN sources pointing cheap "buy backlinks" / "premium PBN network"
+# anchors at the domain.
 #
-# FORMAT (per Google's current disavow-tool spec):
+# FORMAT (per Google's spec):
 #   # Comments start with #
-#   domain:example.com        (domain disavow — recommended default)
-#   https://ex.com/bad-page   (single-URL disavow — rarely needed)
-#
-# IMPORTANT: Bare hostnames without the "domain:" prefix are rejected
-# by Google as malformed URLs. Always use "domain:<host>" for a
-# domain-level disavow.
+#   domain:example.com        (domain disavow — recommended default;
+#                              covers every URL on example.com and all
+#                              subdomains)
+#   https://ex.com/bad-page   (single-URL disavow — include the scheme)
 #
 # PROCEDURE to regenerate:
-# 1. In Google Search Console: Links → External links → Top linking
-#    sites → Export → More sample links (CSV).
-# 2. Open the CSV. Any domain that matches these red flags belongs
-#    here:
+# 1. Ubersuggest (free project) → Link Building → Backlinks → All Links
+#    table → scrape source domains from rendered rows. Or GSC → Links
+#    → External links → Top linking sites → Export CSV.
+# 2. Any domain whose source page matches these red flags belongs here:
+#      - Path pattern /all/<n>/<n>.html (PBN farm template)
+#      - Path pattern /domain/domain/part/<n> (SEO-monitor farm)
 #      - Anchor text like "Buy Backlinks", "PBN", "Premium Network",
-#        gibberish ("asdfhjkl rank first"), or your bare domain
-#        repeated hundreds of times
-#      - Site is a thin or scraped-content blog with no topical
-#        relevance to cannabis retail
-#      - Domain registered in the last 12 months with no inbound
-#        signals of its own
-#      - Spam Score (Moz) > 30 or DR (Ahrefs) < 10 and > 20 links
-#        from the same domain
-# 3. Add each flagged domain on its own line below as
-#    "domain:<hostname>" (no https://, no path, no trailing slash).
-# 4. Save this file as a PLAIN TEXT disavow.txt.
+#        gibberish, or your bare domain repeated hundreds of times
+#      - Thin or scraped-content blog with no topical relevance to
+#        cannabis retail
+#      - Domain registered recently with no inbound signals of its own
+#      - Spam Score (Moz) > 30, DR (Ahrefs) < 10 with > 20 links from
+#        the same domain, or DA inflated above the site's real traffic
+#      - Cheap-TLD patterns (.sbs / .monster / .cfd / .store / .homes
+#        / .shop / .party / .website) with no real business behind them
+# 3. Add each flagged domain on its own line below prefixed with
+#    `domain:` (no https://, no path). Bare hostnames are rejected
+#    by Google's parser as malformed URLs.
+# 4. Save this file as PLAIN TEXT disavow.txt (UTF-8, no BOM).
 # 5. Upload at https://search.google.com/search-console/disavow-links
-#    for the dispensary.reviews property.
+#    for the dispensary.reviews URL-prefix property (Domain properties
+#    are not accepted by the disavow tool).
 # 6. Google re-reads the file on its next crawl; effect takes 2-6
 #    weeks to show in rankings.
 #
@@ -45,26 +46,104 @@
 # Keep this file in git so every revision is version-controlled.
 # Last reviewed: 2026-12-25.
 
-# ---- Confirmed spam patterns (Ahrefs free checker spot-check, 2026-12-25) ----
-# These were visible in the free Ahrefs sample. Pull the full list
-# from GSC Links export or an Ahrefs subscription and add every match.
+# ---- Prior entries (Ahrefs free sample, 2026-12-25) ----
 domain:authoritypeak.shop
 domain:cmocheatsheets.com
 
-# ---- PBN campaign surfaced by Ubersuggest (2026-12-25) ------------------
-# 136 of 150 backlinks carry a single "buy backlinks" / "premium pbn
-# network" anchor pointed at dispensary.reviews. Every source URL fits
-# the pattern /all/840/1.html on an unrelated-topic blog first seen in
-# Oct-Nov 2026. These 7 are the visible sample; pull the full Ubersuggest
-# CSV (Backlinks -> Export) and run scripts/seo/build-disavow.js to add
-# the remaining ~75 that fit the same pattern.
+# ---- PBN cluster scraped from Ubersuggest backlinks table on 2026-12-25 ----
+# 86 referring domains, 150 backlinks total. Every referring domain
+# fits one of three farm-template URL patterns and uses the same
+# "buy backlinks / premium PBN network" anchor variants. 100% of
+# the current referring-domain inventory is negative-SEO noise.
+#   - 74 of 86 use /all/840/1.html (same PBN operator)
+#   - 2 use /all/839/5.html (sibling template)
+#   - 9 use /domain/domain/part/68056 (cheap-TLD monitoring farm)
+#   - 1 (quero.party) uses /report/181931 (same shape family)
+domain:a-z-pets.com
+domain:aloysionunes.com
+domain:aplicabbs.com
+domain:archive-hu.com
+domain:bestnz-poker-casinoslot.com
+domain:bestofthefirstcoast.com
+domain:bestwebs123.site
 domain:betmatecasino.com
+domain:betulcrime.com
+domain:bharatkabhraman.com
+domain:bisprofit.com
+domain:blinks.monster
+domain:blinks.sbs
+domain:blogerreviewers.com
+domain:canadapsilocybin.com
+domain:cgpa2percentag.com
+domain:clifflisting.com
+domain:colonrejuvenatorsite.com
+domain:copperika.com
+domain:coruzants.com
+domain:currentchron.com
 domain:cvillico.com
+domain:dbike-us.com
+domain:deytoncamp.com
+domain:digitalchatni.com
 domain:dlasz.com
+domain:dominicamag.com
+domain:dupurgeniefr.com
+domain:elrinconcitocofrade.com
+domain:emergencydentistinrichmondva.com
+domain:fashionclothingnews.com
+domain:fastlifesite.com
+domain:fletcherrld.com
+domain:homesforsaleoldgreenwichct.com
+domain:hotonlinegaming.com
+domain:indofinansial.com
+domain:jackcardmsword.com
+domain:kkinsider.com
+domain:knows.monster
+domain:knows.sbs
+domain:learnnationwide.com
+domain:linkmarketingpro.com
+domain:lorentius.com
+domain:marinasone.com
+domain:marketbusinessnewz.com
+domain:masihnyata.com
+domain:mediaboooster.com
+domain:merrigoldfinance.com
+domain:moverslittleelm.com
+domain:mymarketpost.com
+domain:nitinenterprises.shop
+domain:onlyhealthydeals.com
+domain:onvaxs.com
+domain:phanerosart.com
+domain:plrdownloadshub.com
+domain:primenewsartical.com
+domain:quero.party
+domain:quotesblom.com
+domain:raiseold.com
+domain:reisenweg.com
+domain:sahammurah.com
+domain:seodomains.website
+domain:seol.store
+domain:seostrix.com
+domain:shanzytechs.site
+domain:smartstimer.com
+domain:southfwb.com
+domain:startupick.com
+domain:sushimean.com
+domain:takes.homes
+domain:takes.sbs
 domain:teaserspublichouse.com
+domain:techbumppy.com
+domain:texturometer.com
+domain:thcradar.com
+domain:thedocmag.com
+domain:theerlinnews.com
 domain:todayposted.com
+domain:ufabettererm4.com
+domain:vagonite.com
+domain:wants.cfd
 domain:weandnek.com
 domain:websquemolan.com
+domain:wecelebrities.com
+domain:wiki-park.com
+domain:wioutlet.com
 
-# ---- Add additional spam domains below, one per line ----
-
+# ---- Add additional spam domains below, one per line, prefixed with `domain:` ----
