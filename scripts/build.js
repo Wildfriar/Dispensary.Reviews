@@ -433,6 +433,11 @@ console.log(`Layout normalization: equal-height rules on ${spaced} guide/trail p
       let html = fs.readFileSync(p, 'utf8');
       const before = html;
       if (html.includes('https://www.dispensary.reviews')) { html = html.split('https://www.dispensary.reviews').join('https://dispensary.reviews'); canon++; }
+      // Hero map: fill the panel, drag/zoom, pin names on hover (site/vendor/dr-heromap.js).
+      if (!html.includes('/vendor/dr-heromap.js') && html.includes('</body>')) {
+        const k = html.lastIndexOf('</body>');
+        html = html.slice(0, k) + '<script defer src="/vendor/dr-heromap.js"></script>' + html.slice(k);
+      }
       // Serve Leaflet from this site instead of unpkg: one less third-party host that a
       // visitor's network can block or stall (the map stays blank when it does). The files
       // in site/vendor/leaflet are the unmodified 1.9.4 release; their SHA-256 matches the
