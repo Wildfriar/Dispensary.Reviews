@@ -1,10 +1,9 @@
-/* Hero map on city Guides and Trails: fill the whole panel height (no empty bands
-   above or below) and animate it. No controls and no pointer interaction.
-   Injected by the build (scripts/build.js); the pages' own markup is not edited.
+/* Hero map on city Guides and Trails: animation only. The map keeps the size and
+   framing the page gives it (whole drawing visible); there are no controls and no
+   pointer interaction. Injected by the build (scripts/build.js); the pages' own
+   markup is not edited.
 
-   Animations (all skipped when the visitor asks for reduced motion):
-   - a slow side-to-side drift, so the parts of a wide drawing that start
-     off-panel come into view without the visitor doing anything;
+   Animations (skipped when the visitor asks for reduced motion):
    - numbered pins pop in one by one, then pulse gently;
    - dashed route lines flow along their path. */
 (function () {
@@ -20,36 +19,10 @@
     svg.__drHero = true;
     var vb = (svg.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
     if (vb.length !== 4 || !(vb[2] > 0) || !(vb[3] > 0)) return;
-    var X0 = vb[0], Y0 = vb[1], W = vb[2], H = vb[3];
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // ---- full height: show the largest panel-shaped window of the drawing ----
-    var vw = W, vh = H, cx = X0 + W / 2, cy = Y0 + H / 2;
-    function size() {
-      var r = svg.getBoundingClientRect(), a = Math.max(r.width, 1) / Math.max(r.height, 1);
-      if (a < W / H) { vh = H; vw = H * a; } else { vw = W; vh = W / a; }
-    }
-    function draw() {
-      svg.setAttribute('viewBox', (cx - vw / 2).toFixed(2) + ' ' + (cy - vh / 2).toFixed(2) + ' ' + vw.toFixed(2) + ' ' + vh.toFixed(2));
-    }
-    svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-    size(); draw();
-
+    // The map keeps the size and framing the page gives it: the whole drawing is visible.
     if (!reduce) {
-      // ---- slow drift across whatever starts off-panel (left edge first) -----
-      var start = null, PERIOD = 26000;
-      requestAnimationFrame(function drift(ts) {
-        if (start === null) start = ts;
-        var k = (1 - Math.cos(((ts - start) / PERIOD) * 2 * Math.PI)) / 2; // 0 → 1 → 0, eased
-        var sx = (W - vw) / 2, sy = (H - vh) / 2;
-        if (sx > 1 || sy > 1) {
-          cx = X0 + W / 2 + (k * 2 - 1) * sx;
-          cy = Y0 + H / 2 + (k * 2 - 1) * sy;
-          draw();
-        }
-        requestAnimationFrame(drift);
-      });
-
       var st = document.createElement('style');
       st.textContent = '@keyframes drHeroPop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}' +
         '@keyframes drHeroPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}' +
@@ -80,7 +53,6 @@
       });
     }
 
-    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); draw(); }, 120); });
   }
   if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
 })();
