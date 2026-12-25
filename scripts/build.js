@@ -423,7 +423,7 @@ console.log(`Layout normalization: equal-height rules on ${spaced} guide/trail p
     const t = CA[code + ':' + c] || c; slugState[t] = code; slugLabel[t] = label(c);
   }
   const has = (kind, slug) => fs.existsSync(path.join(out, kind, slug, 'index.html'));
-  let related = 0, canon = 0;
+  let related = 0, canon = 0, vendored = 0;
   for (const kind of ['city', 'trail']) {
     const base = path.join(out, kind);
     if (!fs.existsSync(base)) continue;
@@ -433,6 +433,16 @@ console.log(`Layout normalization: equal-height rules on ${spaced} guide/trail p
       let html = fs.readFileSync(p, 'utf8');
       const before = html;
       if (html.includes('https://www.dispensary.reviews')) { html = html.split('https://www.dispensary.reviews').join('https://dispensary.reviews'); canon++; }
+      // Serve Leaflet from this site instead of unpkg: one less third-party host that a
+      // visitor's network can block or stall (the map stays blank when it does). The files
+      // in site/vendor/leaflet are the unmodified 1.9.4 release; their SHA-256 matches the
+      // integrity values the pages pin, which are dropped here because the copy is same-origin.
+      if (html.includes('https://unpkg.com/leaflet@1.9.4/dist/')) {
+        html = html.replace(/<(?:link|script)\b[^>]*https:\/\/unpkg\.com\/leaflet@1\.9\.4\/dist\/[^>]*>/g, (t) => t
+          .replace('https://unpkg.com/leaflet@1.9.4/dist/', '/vendor/leaflet/')
+          .replace(/\s+integrity="[^"]*"/, '').replace(/\s+crossorigin(="[^"]*")?/, ''));
+        vendored++;
+      }
       const code = slugState[slug];
       if (code && !html.includes('id="dr-related"')) {
         const lc = code.toLowerCase(), sn = stName[code] || code, rg = regionOf[code];
@@ -461,7 +471,7 @@ console.log(`Layout normalization: equal-height rules on ${spaced} guide/trail p
       if (html !== before) fs.writeFileSync(p, html);
     }
   }
-  console.log('Related-links block on ' + related + ' guide/trail pages; www host normalised on ' + canon);
+  console.log('Related-links block on ' + related + ' guide/trail pages; www host normalised on ' + canon + '; Leaflet served locally on ' + vendored);
 }
 
 // ---------- Mobile fixes for every static page (guides, trails, laws, strains, deals, states, legal, auth) ----------
