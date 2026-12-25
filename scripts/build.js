@@ -424,6 +424,10 @@ console.log(`Layout normalization: equal-height rules on ${spaced} guide/trail p
   }
   const has = (kind, slug) => fs.existsSync(path.join(out, kind, slug, 'index.html'));
   let related = 0, canon = 0, vendored = 0;
+  // /vendor/* is served with a one-year immutable cache, so each script URL carries a hash of
+  // its content; otherwise browsers keep running an old copy after the file changes.
+  const ver = (rel) => { try { return require('crypto').createHash('sha1').update(fs.readFileSync(path.join(out, rel))).digest('hex').slice(0, 10); } catch (e) { return '0'; } };
+  const HERO_V = ver('vendor/dr-heromap.js'), PINS_V = ver('vendor/leaflet/dr-pins.js');
   for (const kind of ['city', 'trail']) {
     const base = path.join(out, kind);
     if (!fs.existsSync(base)) continue;
@@ -436,7 +440,7 @@ console.log(`Layout normalization: equal-height rules on ${spaced} guide/trail p
       // Hero map: fill the panel, drag/zoom, pin names on hover (site/vendor/dr-heromap.js).
       if (!html.includes('/vendor/dr-heromap.js') && html.includes('</body>')) {
         const k = html.lastIndexOf('</body>');
-        html = html.slice(0, k) + '<script defer src="/vendor/dr-heromap.js"></script>' + html.slice(k);
+        html = html.slice(0, k) + '<script defer src="/vendor/dr-heromap.js?v=' + HERO_V + '"></script>' + html.slice(k);
       }
       // Serve Leaflet from this site instead of unpkg: one less third-party host that a
       // visitor's network can block or stall (the map stays blank when it does). The files
@@ -447,7 +451,7 @@ console.log(`Layout normalization: equal-height rules on ${spaced} guide/trail p
           .replace('https://unpkg.com/leaflet@1.9.4/dist/', '/vendor/leaflet/')
           .replace(/\s+integrity="[^"]*"/, '').replace(/\s+crossorigin(="[^"]*")?/, ''));
         // Standard listing-page pins and hover labels (site/vendor/leaflet/dr-pins.js), loaded right after Leaflet.
-        if (!html.includes('/vendor/leaflet/dr-pins.js')) html = html.replace(/(<script\b[^>]*\/vendor\/leaflet\/leaflet\.js[^>]*><\/script>)/, '$1<script defer src="/vendor/leaflet/dr-pins.js"></script>');
+        if (!html.includes('/vendor/leaflet/dr-pins.js')) html = html.replace(/(<script\b[^>]*\/vendor\/leaflet\/leaflet\.js[^>]*><\/script>)/, '$1<script defer src="/vendor/leaflet/dr-pins.js?v=' + PINS_V + '"></script>');
         vendored++;
       }
       const code = slugState[slug];
