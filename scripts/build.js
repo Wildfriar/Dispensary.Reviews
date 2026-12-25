@@ -441,6 +441,8 @@ console.log(`Layout normalization: equal-height rules on ${spaced} guide/trail p
         html = html.replace(/<(?:link|script)\b[^>]*https:\/\/unpkg\.com\/leaflet@1\.9\.4\/dist\/[^>]*>/g, (t) => t
           .replace('https://unpkg.com/leaflet@1.9.4/dist/', '/vendor/leaflet/')
           .replace(/\s+integrity="[^"]*"/, '').replace(/\s+crossorigin(="[^"]*")?/, ''));
+        // Standard listing-page pins and hover labels (site/vendor/leaflet/dr-pins.js), loaded right after Leaflet.
+        if (!html.includes('/vendor/leaflet/dr-pins.js')) html = html.replace(/(<script\b[^>]*\/vendor\/leaflet\/leaflet\.js[^>]*><\/script>)/, '$1<script defer src="/vendor/leaflet/dr-pins.js"></script>');
         vendored++;
       }
       const code = slugState[slug];
