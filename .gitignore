@@ -19,3 +19,7 @@ smoke_vape_shops_full.csv
 
 # Session scratchpad (temp working files)
 scratchpad/
+
+# Outreach contact lists and send logs (named contacts; keep out of the public repo)
+scripts/seo/outreach-batch-*.md
+scripts/seo/outreach-log.csv
