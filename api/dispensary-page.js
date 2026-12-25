@@ -1178,6 +1178,7 @@ function statePageHtml(stateCode, stateName, legalStatus, listings, typeFilter) 
   return `<!doctype html>
 <html lang="en">
 <head>
+${_CHROME.GTM_HEAD}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
@@ -1642,6 +1643,7 @@ async function renderHowToGuidePage(stateCode, res) {
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
 ${_CHROME.HEAD_TAGS}
+${_CHROME.GTM_HEAD}
 <script type="application/ld+json">${JSON.stringify(howToLd)}</script>
 <script type="application/ld+json">${JSON.stringify(articleLd)}</script>
 <script type="application/ld+json">${JSON.stringify(faqLd)}</script>
@@ -1831,6 +1833,7 @@ async function renderUpdatesPage(res) {
   const html = `<!doctype html>
 <html lang="en">
 <head>
+${_CHROME.GTM_HEAD}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc2(title)}</title>
