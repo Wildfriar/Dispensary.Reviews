@@ -119,17 +119,22 @@ for (const r of rows.slice(1)) {
   if (looksSpammy(host, anchor)) flagged.add(host);
 }
 
-// Preserve existing manual entries from the current disavow.txt.
+// Preserve existing manual entries from the current disavow.txt. Strip
+// any "domain:" prefix on the way in so merge/dedupe is scheme-agnostic.
 let existing = new Set();
 if (fs.existsSync(outPath)) {
   for (const line of fs.readFileSync(outPath, 'utf8').split('\n')) {
     const t = line.trim();
     if (!t || t.startsWith('#')) continue;
-    existing.add(t);
+    existing.add(t.replace(/^domain:/i, ''));
   }
 }
 
-const merged = [...new Set([...existing, ...flagged])].sort();
+// Google's disavow tool rejects bare hostnames — every domain-level
+// entry needs the "domain:" prefix.
+const merged = [...new Set([...existing, ...flagged])]
+  .sort()
+  .map((h) => (h.includes('://') ? h : `domain:${h}`));
 
 const header_md = `# Dispensary.Reviews — Google Disavow File
 # Auto-generated ${new Date().toISOString().slice(0, 10)} by scripts/seo/build-disavow.js

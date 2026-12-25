@@ -7,10 +7,14 @@
 # Network", gibberish anchor text, hundreds of links from low-DR blogs
 # with no topical relevance to cannabis).
 #
-# FORMAT:
+# FORMAT (per Google's current disavow-tool spec):
 #   # Comments start with #
-#   example.com               (domain disavow — recommended default)
+#   domain:example.com        (domain disavow — recommended default)
 #   https://ex.com/bad-page   (single-URL disavow — rarely needed)
+#
+# IMPORTANT: Bare hostnames without the "domain:" prefix are rejected
+# by Google as malformed URLs. Always use "domain:<host>" for a
+# domain-level disavow.
 #
 # PROCEDURE to regenerate:
 # 1. In Google Search Console: Links → External links → Top linking
@@ -26,8 +30,8 @@
 #        signals of its own
 #      - Spam Score (Moz) > 30 or DR (Ahrefs) < 10 and > 20 links
 #        from the same domain
-# 3. Add each flagged domain on its own line below (no https://,
-#    no path — just the bare domain).
+# 3. Add each flagged domain on its own line below as
+#    "domain:<hostname>" (no https://, no path, no trailing slash).
 # 4. Save this file as a PLAIN TEXT disavow.txt.
 # 5. Upload at https://search.google.com/search-console/disavow-links
 #    for the dispensary.reviews property.
@@ -44,8 +48,8 @@
 # ---- Confirmed spam patterns (Ahrefs free checker spot-check, 2026-12-25) ----
 # These were visible in the free Ahrefs sample. Pull the full list
 # from GSC Links export or an Ahrefs subscription and add every match.
-authoritypeak.shop
-cmocheatsheets.com
+domain:authoritypeak.shop
+domain:cmocheatsheets.com
 
 # ---- Add additional spam domains below, one per line ----
 
