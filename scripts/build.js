@@ -415,7 +415,7 @@ console.log(`Layout normalization: equal-height rules on ${spaced} guide/trail p
 //    them and covers every future city automatically.
 {
   const { REGIONS: RG, CITIES_BY_STATE: CBS, CITY_ALIAS: CA } = regionPages;
-  const stName = {}; for (const st of D.states) stName[st.c] = st.n;
+  const stName = { DC: 'Washington DC' }; for (const st of D.states) stName[st.c] = st.n;
   const regionOf = {}; for (const [rs, r] of Object.entries(RG)) for (const c of r.states) regionOf[c] = rs;
   const slugState = {}, slugLabel = {};
   const label = (c) => c.split('-').map(w => (w === 'st' || w === 'saint') && c !== 'saint-paul' ? 'St.' : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');

@@ -108,6 +108,8 @@ for (const s of D.states) {
   // Per-state HowTo guide — rich-result step cards for "how to buy" queries.
   push(`/guides/${code}/how-to-buy/`, { changefreq: 'monthly', priority: '0.6' });
 }
+// Washington DC is not in D.states (50 states) but has its own how-to-buy page.
+if (!D.states.some(s => s.c === 'DC')) push('/guides/dc/how-to-buy/', { changefreq: 'monthly', priority: '0.6' });
 
 // /state/<code>/, /laws/<code>/ and /explore/<code>/ now 301 to
 // /dispensaries/<code>/; don't list redirect targets in the sitemap
