@@ -406,6 +406,64 @@ let spaced = 0;
 })(out);
 console.log(`Layout normalization: equal-height rules on ${spaced} guide/trail page${spaced === 1 ? '' : 's'}`);
 
+// ---------- Related links + canonical host on city Guides and Trails ----------
+// Build-time only; source pages are untouched. Two things:
+// 1. Some older Guides carry https://www.dispensary.reviews in canonical / og:url / JSON-LD.
+//    www redirects to the apex, so a www canonical points search engines at a redirect.
+// 2. Most Guides and Trails had no link to their state directory, state how-to-buy page,
+//    state guide/trail index or sibling cities. A small nav block before the footer adds
+//    them and covers every future city automatically.
+{
+  const { REGIONS: RG, CITIES_BY_STATE: CBS, CITY_ALIAS: CA } = regionPages;
+  const stName = {}; for (const st of D.states) stName[st.c] = st.n;
+  const regionOf = {}; for (const [rs, r] of Object.entries(RG)) for (const c of r.states) regionOf[c] = rs;
+  const slugState = {}, slugLabel = {};
+  const label = (c) => c.split('-').map(w => (w === 'st' || w === 'saint') && c !== 'saint-paul' ? 'St.' : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  for (const [code, cs] of Object.entries(CBS)) for (const c of cs) {
+    const t = CA[code + ':' + c] || c; slugState[t] = code; slugLabel[t] = label(c);
+  }
+  const has = (kind, slug) => fs.existsSync(path.join(out, kind, slug, 'index.html'));
+  let related = 0, canon = 0;
+  for (const kind of ['city', 'trail']) {
+    const base = path.join(out, kind);
+    if (!fs.existsSync(base)) continue;
+    for (const slug of fs.readdirSync(base)) {
+      const p = path.join(base, slug, 'index.html');
+      if (!fs.existsSync(p)) continue;
+      let html = fs.readFileSync(p, 'utf8');
+      const before = html;
+      if (html.includes('https://www.dispensary.reviews')) { html = html.split('https://www.dispensary.reviews').join('https://dispensary.reviews'); canon++; }
+      const code = slugState[slug];
+      if (code && !html.includes('id="dr-related"')) {
+        const lc = code.toLowerCase(), sn = stName[code] || code, rg = regionOf[code];
+        const city = slugLabel[slug];
+        const links = [];
+        if (kind === 'city' && has('trail', slug)) links.push(['/trail/' + slug + '/', city + ' Cannabis Trail']);
+        if (kind === 'trail' && has('city', slug)) links.push(['/city/' + slug + '/', city + ' dispensary guide']);
+        links.push(['/dispensaries/' + lc + '/', 'Licensed dispensaries in ' + sn]);
+        links.push(['/guides/' + lc + '/how-to-buy/', 'How to buy cannabis in ' + sn]);
+        if (rg) {
+          links.push(['/guides/' + rg + '/' + lc + '/', sn + ' dispensary guides']);
+          links.push(['/trails/' + rg + '/' + lc + '/', sn + ' cannabis trails']);
+        }
+        const sibs = (CBS[code] || []).map(c => CA[code + ':' + c] || c).filter(t => t !== slug && has(kind, t)).slice(0, 12)
+          .map(t => ['/' + kind + '/' + t + '/', slugLabel[t] + (kind === 'city' ? ' dispensary guide' : ' Cannabis Trail')]);
+        const link = (l) => '<a href="' + l[0] + '" style="color:#023E73;text-decoration:underline;font-weight:600;display:inline-block;padding:6px 0">' + l[1] + '</a>';
+        const row = (ls) => '<p style="margin:8px 0 0;font-size:15px;display:flex;flex-wrap:wrap;gap:2px 24px">' + ls.map(link).join('') + '</p>';
+        const block = '<nav id="dr-related" aria-label="More for ' + sn + '" style="background:#F4F7FA;border-top:1px solid #DCE4EC;padding:28px 24px;font-family:Inter,system-ui,sans-serif"><div style="max-width:1092px;margin:0 auto">' +
+          '<h2 style="margin:0;font-size:18px;color:#012A4A">More for ' + sn + '</h2>' + row(links) +
+          (sibs.length ? '<h2 style="margin:18px 0 0;font-size:18px;color:#012A4A">' + (kind === 'city' ? 'Other ' + sn + ' dispensary guides' : 'Other ' + sn + ' cannabis trails') + '</h2>' + row(sibs) : '') +
+          '</div></nav>';
+        const i = html.lastIndexOf('<footer');
+        const j = i >= 0 ? i : html.lastIndexOf('</body>');
+        if (j >= 0) { html = html.slice(0, j) + block + html.slice(j); related++; }
+      }
+      if (html !== before) fs.writeFileSync(p, html);
+    }
+  }
+  console.log('Related-links block on ' + related + ' guide/trail pages; www host normalised on ' + canon);
+}
+
 // ---------- Mobile fixes for every static page (guides, trails, laws, strains, deals, states, legal, auth) ----------
 // Measured at 390px wide: the city-guide compare dropdowns overflowed (~635px), the law/strain/deal
 // headers' nav row overflowed (~520px), and nav/footer links were 15-17px tall tap targets.

@@ -282,12 +282,7 @@ function render(outDir, D) {
   // guides/trails ship, with no hand-maintained list. A few card slugs differ
   // from the published slug.
   // Cities whose names repeat across states get a state-suffixed folder (site/city/<alias>/, site/trail/<alias>/).
-  const CITY_ALIAS = { 'ME:portland': 'portland-me', 'MO:saint-louis': 'st-louis',
-    'GA:augusta': 'augusta-ga', 'ME:augusta': 'augusta-me',
-    'IL:springfield': 'springfield-il', 'MA:springfield': 'springfield-ma', 'MO:springfield': 'springfield-mo',
-    'KS:kansas-city': 'kansas-city-ks', 'MO:kansas-city': 'kansas-city-mo',
-    'SC:charleston': 'charleston-sc', 'WV:charleston': 'charleston-wv',
-    'MA:salem': 'salem-ma', 'OR:salem': 'salem-or' };
+  // CITY_ALIAS is defined at module scope (bottom of file) so build.js can share it.
   const readPublished = (dir) => {
     const set = new Set();
     try {
@@ -416,4 +411,12 @@ function render(outDir, D) {
   return { count, regions: Object.keys(REGIONS).length };
 }
 
-module.exports = { render, REGIONS, HAVE_GUIDE, HAVE_TRAIL };
+// Cities whose names repeat across states get a state-suffixed folder.
+const CITY_ALIAS = { 'ME:portland': 'portland-me', 'MO:saint-louis': 'st-louis',
+  'GA:augusta': 'augusta-ga', 'ME:augusta': 'augusta-me',
+  'IL:springfield': 'springfield-il', 'MA:springfield': 'springfield-ma', 'MO:springfield': 'springfield-mo',
+  'KS:kansas-city': 'kansas-city-ks', 'MO:kansas-city': 'kansas-city-mo',
+  'SC:charleston': 'charleston-sc', 'WV:charleston': 'charleston-wv',
+  'MA:salem': 'salem-ma', 'OR:salem': 'salem-or' };
+
+module.exports = { render, REGIONS, HAVE_GUIDE, HAVE_TRAIL, CITIES_BY_STATE, CITY_ALIAS };
