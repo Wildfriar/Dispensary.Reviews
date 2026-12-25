@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Build a Google-ready disavow.txt from a CSV export of referring
-// domains. Works with the two most common export formats:
+// domains. Works with three common export formats:
 //
 //   1. Google Search Console: Links → External links → Top linking
 //      sites → Export CSV (columns: "Site", "Linking pages", "Linked
@@ -9,6 +9,9 @@
 //   2. Ahrefs: Site Explorer → Backlinks → Referring Domains → Export
 //      CSV. Set --source=ahrefs (expects column "Domain" or "Referring
 //      Page URL").
+//
+//   3. Ubersuggest: Backlinks → Export CSV (expects columns "Domain",
+//      "Anchor Text", "Source URL"). Set --source=ubersuggest.
 //
 // Flags each row as spam using the heuristics documented in
 // disavow.txt comments, then writes a merged disavow.txt that also
@@ -48,6 +51,8 @@ const SPAM_ANCHOR_PATTERNS = [
   /seo\s+service/i,
   /\bbacklinks?\s+(service|cheap|order|package)/i,
   /\$\s?\d+\s*(per|for)\s*(link|month)/i,
+  /dofollow\s+backlinks?/i,
+  /da\s*\d+\s*pa\s*\d+/i,
 ];
 
 const SPAM_DOMAIN_PATTERNS = [
@@ -55,9 +60,17 @@ const SPAM_DOMAIN_PATTERNS = [
   /pbn|linkfarm|seotool|backlink/i,
 ];
 
-function looksSpammy(domain, anchor = '') {
+// Referring-URL patterns used by cheap PBN campaigns. The /all/<n>/1.html
+// shape was seen in a Dec 2026 attack: ~80 unrelated-topic blogs all
+// pointing from the same path template with the same anchor.
+const SPAM_URL_PATTERNS = [
+  /\/all\/\d+\/\d+\.html?$/i,
+];
+
+function looksSpammy(domain, anchor = '', refUrl = '') {
   if (SPAM_DOMAIN_PATTERNS.some((p) => p.test(domain))) return true;
   if (anchor && SPAM_ANCHOR_PATTERNS.some((p) => p.test(anchor))) return true;
+  if (refUrl && SPAM_URL_PATTERNS.some((p) => p.test(refUrl))) return true;
   return false;
 }
 
@@ -95,12 +108,17 @@ const csv = fs.readFileSync(args.input, 'utf8');
 const rows = parseCsv(csv);
 const header = rows[0].map((h) => h.toLowerCase().trim());
 
-let domainCol = -1, anchorCol = -1;
+let domainCol = -1, anchorCol = -1, urlCol = -1;
 if (src === 'gsc') {
   domainCol = header.findIndex((h) => h === 'site' || h === 'domain');
 } else if (src === 'ahrefs') {
   domainCol = header.findIndex((h) => h === 'domain' || h === 'referring page url' || h === 'referring domain');
   anchorCol = header.findIndex((h) => h === 'anchor' || h === 'anchor text');
+  urlCol = header.findIndex((h) => h === 'referring page url' || h === 'source url' || h === 'url');
+} else if (src === 'ubersuggest') {
+  domainCol = header.findIndex((h) => h === 'domain' || h === 'source domain' || h === 'referring domain');
+  anchorCol = header.findIndex((h) => h === 'anchor' || h === 'anchor text');
+  urlCol = header.findIndex((h) => h === 'source url' || h === 'source page' || h === 'url');
 }
 if (domainCol < 0) {
   console.error('Could not find domain column. Header:', header.join(' | '));
@@ -116,7 +134,8 @@ for (const r of rows.slice(1)) {
   if (seen.has(host)) continue;
   seen.add(host);
   const anchor = anchorCol >= 0 ? (r[anchorCol] || '') : '';
-  if (looksSpammy(host, anchor)) flagged.add(host);
+  const refUrl = urlCol >= 0 ? (r[urlCol] || '') : '';
+  if (looksSpammy(host, anchor, refUrl)) flagged.add(host);
 }
 
 // Preserve existing manual entries from the current disavow.txt. Strip

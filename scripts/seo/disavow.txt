@@ -51,5 +51,20 @@
 domain:authoritypeak.shop
 domain:cmocheatsheets.com
 
+# ---- PBN campaign surfaced by Ubersuggest (2026-12-25) ------------------
+# 136 of 150 backlinks carry a single "buy backlinks" / "premium pbn
+# network" anchor pointed at dispensary.reviews. Every source URL fits
+# the pattern /all/840/1.html on an unrelated-topic blog first seen in
+# Oct-Nov 2026. These 7 are the visible sample; pull the full Ubersuggest
+# CSV (Backlinks -> Export) and run scripts/seo/build-disavow.js to add
+# the remaining ~75 that fit the same pattern.
+domain:betmatecasino.com
+domain:cvillico.com
+domain:dlasz.com
+domain:teaserspublichouse.com
+domain:todayposted.com
+domain:weandnek.com
+domain:websquemolan.com
+
 # ---- Add additional spam domains below, one per line ----
 
