@@ -16,7 +16,7 @@ const HEAD_TAGS = `<link rel="preconnect" href="https://fonts.gstatic.com" cross
 // we get direct GA4 reporting without having to wire the GA4 config tag
 // inside the GTM container. When the real ID is in place, drop the
 // GA4_ENABLED check and the snippet starts sending page_view events.
-const GA4_ID = 'G-PLACEHOLDER';
+const GA4_ID = 'G-2CK5R57K6D';
 const GA4_ENABLED = GA4_ID && GA4_ID !== 'G-PLACEHOLDER';
 
 const GTM_HEAD = `<!-- Google Tag Manager -->
