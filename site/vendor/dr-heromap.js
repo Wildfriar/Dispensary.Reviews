@@ -24,9 +24,32 @@
       var b = box(), a = b.w / b.h;
       // Largest rectangle of the panel's shape that fits inside the drawing, then zoom.
       if (a < W / H) { vh = H / z; vw = vh * a; } else { vw = W / z; vh = vw / a; }
-      cx = Math.min(X0 + W - vw / 2, Math.max(X0 + vw / 2, cx));
-      cy = Math.min(Y0 + H - vh / 2, Math.max(Y0 + vh / 2, cy));
+      // z = 1 fills the panel. Below 1 the view is wider than the drawing: keep it centred.
+      cx = vw >= W ? X0 + W / 2 : Math.min(X0 + W - vw / 2, Math.max(X0 + vw / 2, cx));
+      cy = vh >= H ? Y0 + H / 2 : Math.min(Y0 + H - vh / 2, Math.max(Y0 + vh / 2, cy));
       svg.setAttribute('viewBox', (cx - vw / 2).toFixed(2) + ' ' + (cy - vh / 2).toFixed(2) + ' ' + vw.toFixed(2) + ' ' + vh.toFixed(2));
+    }
+    var ZMAX = 6;
+    function zmin() { var b = box(), a = b.w / b.h, r = W / H; return Math.min(a / r, r / a); } // whole drawing visible
+    var anim = null;
+    // Zoom to "target", keeping the drawing point under (px,py) fixed; px/py are panel pixels.
+    function zoomTo(target, px, py, instant) {
+      target = Math.max(zmin(), Math.min(ZMAX, target));
+      var b = box();
+      if (px == null) { px = b.w / 2; py = b.h / 2; }
+      var ux = cx - vw / 2 + px * vw / b.w, uy = cy - vh / 2 + py * vh / b.h;
+      var z0 = z, t0 = null, dur = instant || reduce ? 0 : 180;
+      if (anim) cancelAnimationFrame(anim);
+      function set(zz) {
+        z = zz; apply();
+        cx = ux - (px / b.w - 0.5) * vw; cy = uy - (py / b.h - 0.5) * vh; apply();
+      }
+      if (!dur) { set(target); return; }
+      anim = requestAnimationFrame(function step(ts) {
+        if (t0 === null) t0 = ts;
+        var k = Math.min(1, (ts - t0) / dur); set(z0 + (target - z0) * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) anim = requestAnimationFrame(step);
+      });
     }
     svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
     svg.style.cursor = 'grab';
@@ -46,11 +69,12 @@
       b.addEventListener('click', function (e) { e.preventDefault(); fn(); used(); });
       bar.appendChild(b); return b;
     }
-    btn('Zoom in', '+', function () { z = Math.min(4, z * 1.4); apply(); });
-    btn('Zoom out', '\u2212', function () { z = Math.max(1, z / 1.4); apply(); });
-    btn('Reset map', '\u21BA', function () { z = 1; cx = X0 + W / 2; cy = Y0 + H / 2; apply(); });
+    btn('Zoom in', '+', function () { zoomTo(z * 1.5); });
+    btn('Zoom out', '\u2212', function () { zoomTo(z / 1.5); });
+    btn('Show whole map', '\u26F6', function () { cx = X0 + W / 2; cy = Y0 + H / 2; zoomTo(zmin()); });
+    btn('Reset map', '\u21BA', function () { cx = X0 + W / 2; cy = Y0 + H / 2; zoomTo(1); });
     var hint = document.createElement('div');
-    hint.textContent = 'Drag to explore \u00B7 hover a pin';
+    hint.textContent = 'Scroll to zoom \u00B7 drag to move \u00B7 hover a pin';
     hint.style.cssText = 'position:absolute;z-index:5;background:rgba(1,42,74,.82);color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;padding:8px 11px;border-radius:999px;pointer-events:none;transition:opacity .4s';
     host.appendChild(bar); host.appendChild(hint);
     function place() {
@@ -81,7 +105,32 @@
     });
     function end() { drag = null; svg.style.cursor = 'grab'; }
     svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
-    svg.addEventListener('dblclick', function (e) { e.preventDefault(); z = z >= 3.9 ? 1 : Math.min(4, z * 1.6); apply(); used(); });
+    svg.addEventListener('dblclick', function (e) {
+      e.preventDefault(); var r = svg.getBoundingClientRect();
+      zoomTo(z >= ZMAX - 0.1 ? 1 : z * 1.8, e.clientX - r.left, e.clientY - r.top); used();
+    });
+    svg.addEventListener('wheel', function (e) {
+      var out = e.deltaY > 0;
+      if ((out && z <= zmin() + 0.001) || (!out && z >= ZMAX - 0.001)) return; // let the page scroll
+      e.preventDefault();
+      var r = svg.getBoundingClientRect(), f = Math.pow(1.0018, -e.deltaY * (e.deltaMode === 1 ? 33 : 1));
+      zoomTo(z * f, e.clientX - r.left, e.clientY - r.top, true); used();
+    }, { passive: false });
+    // Two-finger pinch on touch screens (one finger still scrolls the page).
+    var touches = {}, pinch = null;
+    svg.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 2) {
+        var a = e.touches[0], b = e.touches[1], r = svg.getBoundingClientRect();
+        pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), z: z, px: (a.clientX + b.clientX) / 2 - r.left, py: (a.clientY + b.clientY) / 2 - r.top };
+      }
+    }, { passive: true });
+    svg.addEventListener('touchmove', function (e) {
+      if (!pinch || e.touches.length !== 2) return;
+      e.preventDefault();
+      var a = e.touches[0], b = e.touches[1];
+      zoomTo(pinch.z * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pinch.d, pinch.px, pinch.py, true); used();
+    }, { passive: false });
+    svg.addEventListener('touchend', function () { pinch = null; });
 
     // ---- pins: name on hover, grow on hover, pop in on load --------------
     var names = {};
