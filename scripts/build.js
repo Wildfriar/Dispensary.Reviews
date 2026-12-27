@@ -165,7 +165,10 @@ User-agent: YouBot
 Allow: /
 
 Sitemap: ${SITE}/sitemap.xml
-`);
+`
+  // A crawler that has its own group ignores the * group, so the private-path
+  // exclusions are repeated in every named group.
+  .replace(/(User-agent: (?!\*)[^\r\n]+\r?\nAllow: \/\r?\n)/g, '$1Disallow: /checkout\nDisallow: /admin/\nDisallow: /dashboard/\nDisallow: /auth/\nDisallow: /api/\n'));
 
 // sitemap.xml + chunked child sitemaps are written by scripts/generate-sitemap.js
 // after the build finishes so the generator can enumerate the final dist/ tree.

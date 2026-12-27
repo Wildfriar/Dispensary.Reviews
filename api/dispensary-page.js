@@ -202,9 +202,33 @@ function isThick(l) {
   return hasPhone && (hasDesc || hasHours || hasWeb);
 }
 
+// Opening hours for the listing markup. Accepts the weekly map under either
+// key style ({mon:'09:00-20:00'} or {monday:'09:00-20:00'}); days marked closed
+// or with an unreadable value are left out.
+function openingHoursSpec(l) {
+  const src = l.hw || (l.hours && typeof l.hours === 'object' ? l.hours : null);
+  if (!src) return undefined;
+  const days = [['mon', 'monday', 'Monday'], ['tue', 'tuesday', 'Tuesday'], ['wed', 'wednesday', 'Wednesday'], ['thu', 'thursday', 'Thursday'], ['fri', 'friday', 'Friday'], ['sat', 'saturday', 'Saturday'], ['sun', 'sunday', 'Sunday']];
+  const out = [];
+  for (const [a, b, name] of days) {
+    const v = src[a] != null ? src[a] : src[b];
+    const m = /^(\d{2}:\d{2})-(\d{2}:\d{2})$/.exec(String(v || ''));
+    if (!m) continue;
+    out.push({ '@type': 'OpeningHoursSpecification', dayOfWeek: 'https://schema.org/' + name, opens: m[1], closes: m[2] === '24:00' ? '23:59' : m[2] });
+  }
+  return out.length ? out : undefined;
+}
+
 // ------- Shared head + chrome -------
 function headHtml(l, stateName, stateCode, descBase, canonical, ogImg, googleReviews) {
-  const title = `${l.name} \u2014 ${l.city}, ${stateName} Dispensary | Dispensary.Reviews`;
+  // Longest variant that fits in 60 characters, so Google does not cut the title.
+  const title = [
+    `${l.name} \u2014 ${l.city}, ${stateName} Dispensary | Dispensary.Reviews`,
+    `${l.name} \u2014 ${l.city}, ${stateCode} Dispensary | Dispensary.Reviews`,
+    `${l.name} \u2014 ${l.city}, ${stateCode} | Dispensary.Reviews`,
+    `${l.name} \u2014 ${l.city}, ${stateCode} Dispensary`,
+    `${l.name} \u2014 ${l.city}, ${stateCode}`,
+  ].find((t, i, a) => t.length <= 60 || i === a.length - 1);
   const desc = descBase.length > 160 ? descBase.slice(0, 157) + '\u2026' : descBase;
   const robots = isThick(l) ? 'index, follow' : 'noindex, follow';
   const addr = [l.address1, l.address2].filter(Boolean).join(', ');
@@ -212,11 +236,16 @@ function headHtml(l, stateName, stateCode, descBase, canonical, ogImg, googleRev
   // fall back to the Leafly-import rating/reviewCount otherwise. Having
   // aggregateRating + a review[] on the store entity is what lights up stars in
   // Google SERP for these pages.
+  // Ratings imported from Google or Leafly stay visible on the page but are kept
+  // out of the markup: Google's review-snippet rules do not allow rating markup
+  // aggregated from other sites. Set to true to restore the previous behaviour.
+  const EMIT_THIRD_PARTY_RATING_SCHEMA = false;
+  if (!EMIT_THIRD_PARTY_RATING_SCHEMA) googleReviews = null;
   let aggregateRating;
   let reviewArr;
   if (googleReviews && googleReviews.rating && googleReviews.userRatingCount) {
     aggregateRating = { '@type': 'AggregateRating', ratingValue: googleReviews.rating, reviewCount: googleReviews.userRatingCount };
-  } else if (l.rating && l.reviewCount) {
+  } else if (EMIT_THIRD_PARTY_RATING_SCHEMA && l.rating && l.reviewCount) {
     aggregateRating = { '@type': 'AggregateRating', ratingValue: l.rating, reviewCount: l.reviewCount };
   }
   if (googleReviews && Array.isArray(googleReviews.reviews) && googleReviews.reviews.length) {
@@ -241,6 +270,7 @@ function headHtml(l, stateName, stateCode, descBase, canonical, ogImg, googleRev
     geo: l.lat && l.lon ? { '@type': 'GeoCoordinates', latitude: l.lat, longitude: l.lon } : undefined,
     aggregateRating,
     review: reviewArr,
+    openingHoursSpecification: openingHoursSpec(l),
     areaServed: { '@type': 'State', name: stateName },
   };
   const breadcrumbLd = {
@@ -1635,7 +1665,7 @@ async function renderHowToGuidePage(stateCode, res) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} \u00b7 Dispensary.Reviews</title>
+<title>${esc((title + ' \u00b7 Dispensary.Reviews').length <= 60 ? title + ' \u00b7 Dispensary.Reviews' : title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
 <meta property="og:type" content="article">
