@@ -130,7 +130,14 @@ for (const p of trailHub) push(`/trails/${p}`, { changefreq: 'monthly', priority
 // applies to directory sites. Pages still render and are reachable from
 // internal links; the SSR handler also emits <meta robots="noindex,follow">
 // for the same listings.
+// Slugs the listing page serves as indexable, written by
+// scripts/generate-data-from-mongo.js. Free listings carry no phone, website
+// or hours in data.js, so without this list the rule below cannot see that a
+// free listing is indexable and leaves it out.
+let INDEXABLE_IDS = new Set();
+try { INDEXABLE_IDS = new Set(JSON.parse(fs.readFileSync(path.join(__dirname, 'indexable-listing-ids.json'), 'utf8'))); } catch (e) { /* list not generated yet */ }
 function isThickForSitemap(l) {
+  if (INDEXABLE_IDS.has(l.id)) return true;
   const tier = (l.prem ? 'premium' : (l.tier || 'free'));
   if (tier === 'premium' || tier === 'select') return true;
   // Hemp/CBD pages receive ~500 words of state-varying SSR'd educational

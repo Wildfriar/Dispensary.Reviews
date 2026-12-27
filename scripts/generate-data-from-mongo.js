@@ -56,6 +56,20 @@ function catsFromListing(l) {
 
   console.log(`[gen] read ${listings.length} listings from Mongo`);
 
+  // Listing pages decide index/noindex from fields that free listings do not
+  // carry in data.js (phone, website, hours, description). Record the slugs the
+  // page handler serves as indexable so the sitemap can list exactly those.
+  // Keep this rule in step with isThick() in api/dispensary-page.js.
+  const indexable = listings.filter(l => {
+    const tier = String(l.featureTier || '').toLowerCase();
+    if (['premium', 'verified-pro', 'verified_pro', 'pro', 'select'].includes(tier)) return true;
+    const hasDesc = !!(l.description && l.description.length >= 60);
+    const hasHours = !!(l.hours && Object.keys(l.hours).length >= 3);
+    return !!l.phone && (hasDesc || hasHours || !!l.website);
+  }).map(l => l.slug).filter(Boolean).sort();
+  fs.writeFileSync(path.join(root, 'scripts', 'indexable-listing-ids.json'), JSON.stringify(indexable) + '\n');
+  console.log(`[gen] wrote scripts/indexable-listing-ids.json: ${indexable.length} indexable licensed listings`);
+
   const pixelPositions = {};
   const out = listings.map(l => {
     const xy = (l.lat != null && l.lon != null) ? proj([l.lon, l.lat]) : null;
