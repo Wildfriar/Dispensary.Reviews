@@ -34,7 +34,8 @@ module.exports = async (req, res) => {
   const limit = Math.min(100, Math.max(1, toInt(p.get('limit'), 24)));
   const skip = (page - 1) * limit;
 
-  const filter = {};
+  // Licensed, open dispensaries only: closed stores and hemp/CBD retail stay out.
+  const filter = { closedAt: { $exists: false }, retailType: { $ne: 'hemp_cbd' } };
   if (state) {
     if (state.length === 2) filter.state = state.toUpperCase();
     else filter.stateSlug = state.toLowerCase();
