@@ -210,7 +210,7 @@ function headHtml(l, stateName, stateCode, descBase, canonical, ogImg, googleRev
   const addr = [l.address1, l.address2].filter(Boolean).join(', ');
   // Prefer Google's live aggregate rating when we have it (paid tiers only);
   // fall back to the Leafly-import rating/reviewCount otherwise. Having
-  // aggregateRating + a review[] on CannabisStore is what lights up stars in
+  // aggregateRating + a review[] on the store entity is what lights up stars in
   // Google SERP for these pages.
   let aggregateRating;
   let reviewArr;
@@ -231,9 +231,9 @@ function headHtml(l, stateName, stateCode, descBase, canonical, ogImg, googleRev
   }
   // Multi-type: LocalBusiness is in Google's rich-results allow list for
   // Review snippets + aggregate ratings, so declaring both lets SERP stars
-  // render while keeping the CannabisStore semantic for other crawlers.
+  // render. Store is the nearest real schema.org type (CannabisStore is not one, and Google rejected it).
   const jsonLd = {
-    '@context': 'https://schema.org', '@type': ['LocalBusiness', 'CannabisStore'], '@id': canonical + '#place',
+    '@context': 'https://schema.org', '@type': ['LocalBusiness', 'Store'], '@id': canonical + '#place',
     name: l.name, url: l.website || canonical, telephone: l.phone || undefined,
     image: l.featuredImage || undefined, description: descBase,
     priceRange: '$$',
