@@ -16,7 +16,7 @@ module.exports = async (req, res) => {
 
   const d = await db();
   const listing = await d.collection('listings').findOne({ slug });
-  if (!listing) return err(res, 404, 'not found');
+  if (!listing || listing.closedAt) return err(res, 404, 'not found');
 
   // Apply owner-approved edits overlay (if one exists). Note: listingId is
   // the slug everywhere — writers (seed, admin/claims, admin/ownership) all

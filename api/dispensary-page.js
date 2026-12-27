@@ -174,8 +174,8 @@ function hoursRows(hw) {
   });
 }
 
-function notFound(res, slug) {
-  res.statusCode = 404;
+function notFound(res, slug, status) {
+  res.statusCode = status || 404;
   res.setHeader('content-type', 'text/html; charset=utf-8');
   res.end(`<!doctype html><html><head><meta charset="utf-8"><title>Dispensary not found | Dispensary.Reviews</title><meta name="robots" content="noindex"></head><body style="font:16px/1.6 system-ui;max-width:640px;margin:48px auto;padding:0 20px;color:#333"><h1>Dispensary not found</h1><p>We couldn't find a dispensary matching <code>${esc(slug)}</code>. It may have been removed or renamed.</p><p><a href="${SITE}/" style="color:#026873">\u2190 Back to directory</a></p></body></html>`);
 }
@@ -963,7 +963,9 @@ function page(l, stateName, stateCode, sameArea = [], crossCat = [], googleRevie
   })();
   const ogImg = safeImg || `${SITE}/img/s7.jpg`;
   const typesLabel = [l.isRecreational && 'recreational', l.isMedical && 'medical'].filter(Boolean).join(' / ') || 'cannabis';
-  const descBase = l.description || `${l.name} is a licensed ${typesLabel} cannabis dispensary in ${l.city}, ${stateName}. View address, phone, hours, and products.`;
+  const descBase = l.description || (l.retailType === 'hemp_cbd'
+    ? `${l.name} is a hemp and CBD shop in ${l.city}, ${stateName}. View address, phone, and hours.`
+    : `${l.name} is a licensed ${typesLabel} cannabis dispensary in ${l.city}, ${stateName}. View address, phone, hours, and products.`);
   const head = headHtml(l, stateName, stateCode, descBase, canonical, ogImg, googleReviews);
 
   const tier = String(l.featureTier || '').toLowerCase();
@@ -1339,7 +1341,9 @@ async function renderStatePage(stateCode, res, typeFilter) {
   }
   const d = await db();
   // Pull every published listing for the state. Keep payload small.
-  const query = { state: code };
+  // Closed stores and hemp/CBD retail kept in this collection are not licensed
+  // dispensaries, so they stay off the state directory.
+  const query = { state: code, closedAt: { $exists: false }, retailType: { $ne: 'hemp_cbd' } };
   if (typeFilter === 'recreational') query.isRecreational = true;
   else if (typeFilter === 'medical') query.isMedical = true;
   // (hemp has no dedicated flag in Mongo; the SPA layer handles it from data.js.)
@@ -2009,6 +2013,9 @@ module.exports = async (req, res) => {
     // (SEO-friendly slugs added via scripts/add-hemp-slugs.js). The legacy
     // `hemp-<externalId>` URL form still resolves so old inbound links survive.
     listing = await d.collection('listings').findOne({ slug });
+    // A store the regulator shows as closed is kept for the audit trail but its
+    // page is gone for visitors and search engines.
+    if (listing && listing.closedAt) return notFound(res, slug, 410);
     if (!listing) {
       let h = await d.collection('hemp_cbd_listings').findOne({ slug });
       if (!h && slug.startsWith('hemp-')) {

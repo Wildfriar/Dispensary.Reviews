@@ -28,6 +28,8 @@ const prevById = Object.fromEntries((oldData.listings || []).map(l => [l.id, l])
 const proj = d3.geoAlbersUsa().scale(1300).translate([487.5, 305]);
 
 function catsFromListing(l) {
+  // Hemp/CBD retail kept in the listings collection goes to the hemp chunk.
+  if (l.retailType === 'hemp_cbd') return ['hemp'];
   const out = [];
   if (l.isRecreational) out.push('rec');
   if (l.isMedical) out.push('med');
@@ -50,7 +52,7 @@ function catsFromListing(l) {
     { closedAt: { $exists: false } }, // closed stores stay in Mongo (audit trail) but leave the directory
     { projection: { slug: 1, name: 1, city: 1, state: 1, address1: 1, zip: 1,
       lat: 1, lon: 1, phone: 1, website: 1, featuredImage: 1, isMedical: 1,
-      isRecreational: 1, mainTag: 1, featureTier: 1, rating: 1, reviewCount: 1,
+      isRecreational: 1, mainTag: 1, retailType: 1, featureTier: 1, rating: 1, reviewCount: 1,
       description: 1, ...DETAIL_PROJECTION } },
   ).toArray();
 
@@ -63,6 +65,7 @@ function catsFromListing(l) {
   const indexable = listings.filter(l => {
     const tier = String(l.featureTier || '').toLowerCase();
     if (['premium', 'verified-pro', 'verified_pro', 'pro', 'select'].includes(tier)) return true;
+    if (l.retailType === 'hemp_cbd' && l.city && l.state) return true;
     const hasDesc = !!(l.description && l.description.length >= 60);
     const hasHours = !!(l.hours && Object.keys(l.hours).length >= 3);
     return !!l.phone && (hasDesc || hasHours || !!l.website);
