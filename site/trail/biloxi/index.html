@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Biloxi Cannabis Trail — Lighthouse, Beauvoir, Point Cadet, Ohr-O'Keefe, Keesler, Mardi Gras | Dispensary.Reviews</title>
+<link rel="canonical" href="https://dispensary.reviews/trail/biloxi/">
+<meta name="description" content="Dispensary.Reviews' Biloxi Cannabis Trail — the 1848 cast-iron Biloxi Lighthouse in the Hwy 90 median, Beauvoir and the Jefferson Davis Presidential Library, Point Cadet and the Vietnamese fishing community, the Frank Gehry Ohr-O'Keefe Museum, Keesler Air Force Base (activated June 12, 1941), the Mardi Gras Museum in the Magnolia Hotel, the casino corridor, and the civic texture of Mississippi's Gulf Coast resort city, read for travelers and medical patients visiting under SB 2095.">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="dns-prefetch" href="https://unpkg.com">
+<link rel="preconnect" href="https://a.basemaps.cartocdn.com" crossorigin>
+<link rel="dns-prefetch" href="https://basemaps.cartocdn.com">
+<link rel="preload" as="style" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onload="this.rel='stylesheet';this.onload=null">
+<noscript><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></noscript>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"TouristAttraction",
+  "name":"The Biloxi Cannabis Trail",
+  "description":"Twelve civic landmarks across the Biloxi peninsula — Lighthouse, Beauvoir, Point Cadet, Ohr-O'Keefe, Keesler, Mardi Gras Museum, Town Green, Shuckers Park — read for travelers and patients under Mississippi SB 2095.",
+  "touristType":"Cultural, Civic, Medical-cannabis-aware"
+}
+</script>
+<style>@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/Inter-Latin.woff2') format('woff2-variations'),url('/fonts/Inter-Latin.woff2') format('woff2')}
+:root{
+  --teal:#145858;--teal-dk:#0d3e3e;--teal-lt:#2a7a7a;
+  --gold:#b89245;--gold-lt:#d4a85c;--gold-dk:#8c6d33;
+  --navy:#1a2f4a;--stone:#e8e4d7;--cream:#f7f3e8;
+  --ink:#1a1a1a;--ink-sub:#5a5a5a;--border:#d4cfbf;
+  --sand:#f2ebd9;--terra:#c2694a;--derby:#7b1e3f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);line-height:1.6;background:var(--cream)}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 24px}
+.pill-sm{display:inline-block;background:var(--stone);color:var(--teal-dk);padding:3px 10px;border-radius:30px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+.band .pill-sm{background:rgba(255,255,255,.18);color:#fff}
+h1{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:30px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px;color:var(--teal-dk)}
+.band h2{color:#fff}
+h3{font-size:18px;font-weight:600;margin-bottom:8px;color:var(--teal-dk)}
+.band h3{color:#fff}
+p{margin-bottom:14px;color:var(--ink-sub)}
+.band p{color:rgba(255,255,255,.88)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.card{background:#fff;padding:22px;border-radius:10px;border:1px solid var(--border);box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.stop{background:#fff;padding:20px;border-radius:10px;border-left:4px solid var(--gold)}
+.stop h3{color:var(--gold-dk)}
+.stop .addr{font-size:12px;color:var(--teal-dk);font-weight:500;margin-bottom:8px}
+.band{background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dk) 100%);color:#fff;padding:60px 0}
+.band.gold{background:linear-gradient(135deg,var(--gold) 0%,var(--gold-dk) 100%)}
+.band.navy{background:linear-gradient(135deg,var(--navy) 0%,#0e1c2e 100%)}
+.btn{display:inline-block;background:var(--teal);color:#fff;padding:12px 24px;border-radius:30px;text-decoration:none;font-weight:600;font-size:14px}
+.btn.gold{background:var(--gold);color:#2b2010}
+.hero{background:linear-gradient(135deg,var(--sand) 0%,var(--stone) 100%);padding:60px 0;border-bottom:1px solid var(--border)}
+.hero h1{color:var(--teal-dk);margin-bottom:16px}
+.hero p.lede{font-size:18px;color:var(--ink);margin-bottom:24px;max-width:600px}
+.meta{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-sub);margin-top:16px}
+.meta span::before{content:"· ";color:var(--border)}
+.meta span:first-child::before{content:""}
+.hero-map{background:#fff;border-radius:10px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.toc{background:#fff;padding:24px;border-radius:10px;border:1px solid var(--border);margin:20px 0}
+.toc ol{padding-left:24px;line-height:1.8;column-count:2;column-gap:40px;font-size:14px}
+.toc a{color:var(--teal-dk);text-decoration:none}
+.timeline{border-left:3px solid var(--gold);padding-left:24px;margin-top:20px}
+.tl-row{margin-bottom:14px;position:relative;font-size:14px}
+.tl-row::before{content:"";width:10px;height:10px;background:var(--gold);border-radius:50%;position:absolute;left:-30px;top:6px}
+.stat-panel{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.stat{background:#fff;padding:20px;border-radius:10px;border:1px solid var(--border);text-align:center}
+.stat .num{font-size:28px;font-weight:800;color:var(--gold-dk);display:block;margin-bottom:4px}
+.stat .lbl{font-size:12px;color:var(--ink-sub);text-transform:uppercase;letter-spacing:.04em}
+.companion{background:linear-gradient(135deg,var(--navy) 0%,#0e1c2e 100%);color:#fff;padding:50px 0;margin-top:40px}
+.companion .wrap{display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:center}
+.companion h2{color:#fff}
+.companion p{color:rgba(255,255,255,.85)}
+.refs{background:#fff;padding:30px;border-radius:10px;border:1px solid var(--border)}
+.refs ol{padding-left:24px;font-size:13px;line-height:1.8;column-count:2;column-gap:30px}
+.refs a{color:var(--teal-dk);text-decoration:none;word-break:break-word}
+footer{background:var(--teal-dk);color:#fff;padding:30px 0;text-align:center;font-size:13px}
+footer a{color:var(--gold-lt);text-decoration:none}
+#blxtmap{height:420px;border-radius:10px;border:1px solid var(--border)}
+.findbtn{display:inline-block;background:var(--gold);color:#2b2010;padding:10px 20px;border-radius:30px;font-weight:600;font-size:13px;border:none;cursor:pointer;margin-top:12px}
+#findstat{margin-top:10px;font-size:13px;color:var(--ink-sub)}
+.district{background:var(--cream);border-left:4px solid var(--teal);padding:20px;border-radius:0 8px 8px 0;margin-bottom:16px}
+.district h3{color:var(--teal-dk)}
+.itin{background:#fff;border:1px solid var(--border);padding:16px 18px;border-radius:8px;margin-bottom:10px}
+.itin h4{color:var(--teal-dk);margin-bottom:6px;font-size:15px}
+.itin p{margin:0;font-size:13.5px}
+@media(max-width:768px){.row,.companion .wrap{grid-template-columns:1fr}.row-3{grid-template-columns:1fr}.stat-panel{grid-template-columns:1fr 1fr}.toc ol,.refs ol{column-count:1}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dispensary.reviews/"},{"@type":"ListItem","position":2,"name":"Cannabis Trails","item":"https://dispensary.reviews/trail/"},{"@type":"ListItem","position":3,"name":"Biloxi Cannabis Trail","item":"https://dispensary.reviews/trail/biloxi/"}]}</script>
+<meta property="og:image" content="https://dispensary.reviews/img/og/biloxi-trail.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://dispensary.reviews/trail/biloxi/">
+<link rel="preload" href="/fonts/Inter-Latin.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+
+<section class="hero">
+<div class="wrap">
+<div class="row">
+<div>
+<span class="pill-sm">Cultural trail · Biloxi, MS</span>
+<h1>The Biloxi Cannabis Trail</h1>
+<p class="lede">A twelve-stop civic trail across Mississippi's Gulf Coast resort city — the 1848 cast-iron Biloxi Lighthouse in the Hwy 90 median, Beauvoir and the Jefferson Davis Presidential Library, the Ohr-O'Keefe Museum's Frank Gehry campus, Keesler Air Force Base, Point Cadet and the Vietnamese fishing community, the Biloxi Town Green and Hurricane Katrina Memorial, the Mardi Gras Museum in the Magnolia Hotel, and the casino corridor — read for visitors with Mississippi medical cannabis cards.</p>
+<div style="margin-top:8px"><a class="btn" href="biloxi-cannabis-trail.pdf">Download the Trail PDF →</a> <a class="btn gold" href="/city/biloxi/">Open the Guide →</a></div>
+<div class="meta">
+<span>Updated December 2026</span>
+<span>12 stops · 4 districts</span>
+<span>Walking + car · ~5-7 hours</span>
+</div>
+</div>
+<div class="hero-map">
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+<rect width="400" height="300" fill="#f2ebd9"/>
+<path d="M0,210 L400,210 L400,300 L0,300 Z" fill="#a8c0d8" opacity=".55"/>
+<text x="180" y="265" font-size="11" fill="#0d3e3e" font-weight="700">Mississippi Sound · Gulf of Mexico</text>
+<path d="M0,190 Q60,205 120,200 Q200,195 280,205 Q340,210 400,205" stroke="#8c6d33" stroke-width="2" fill="none"/>
+<text x="10" y="180" font-size="10" fill="#8c6d33">US-90 · Beach Boulevard</text>
+<circle cx="80" cy="195" r="7" fill="#b89245"/><text x="30" y="155" font-size="9" fill="#0d3e3e">1 · Beauvoir</text>
+<circle cx="130" cy="195" r="7" fill="#b89245"/><text x="110" y="165" font-size="9" fill="#0d3e3e">2 · Lighthouse</text>
+<circle cx="170" cy="195" r="7" fill="#b89245"/><text x="150" y="145" font-size="9" fill="#0d3e3e">3 · Ohr-O'Keefe</text>
+<circle cx="200" cy="130" r="7" fill="#b89245"/><text x="195" y="125" font-size="9" fill="#0d3e3e">4 · Keesler</text>
+<circle cx="220" cy="195" r="7" fill="#b89245"/><text x="210" y="155" font-size="9" fill="#0d3e3e">5 · Town Green</text>
+<circle cx="245" cy="195" r="7" fill="#b89245"/><text x="240" y="135" font-size="9" fill="#0d3e3e">6 · Vieux Marché</text>
+<circle cx="268" cy="195" r="7" fill="#b89245"/><text x="260" y="175" font-size="9" fill="#0d3e3e">7 · Mardi Gras</text>
+<circle cx="290" cy="195" r="7" fill="#b89245"/><text x="283" y="170" font-size="9" fill="#0d3e3e">8 · Pt. Cadet</text>
+<circle cx="315" cy="195" r="7" fill="#b89245"/><text x="302" y="145" font-size="9" fill="#0d3e3e">9 · Seafood Mus</text>
+<circle cx="335" cy="195" r="7" fill="#b89245"/><text x="325" y="165" font-size="9" fill="#0d3e3e">10 · Shuckers</text>
+<circle cx="355" cy="195" r="7" fill="#b89245"/><text x="350" y="150" font-size="9" fill="#0d3e3e">11 · Back Bay</text>
+<circle cx="375" cy="195" r="7" fill="#b89245"/><text x="360" y="130" font-size="9" fill="#0d3e3e">12 · Blessing Fleet</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Welcome</span>
+<h2>Welcome to the Biloxi Cannabis Trail</h2>
+<p>Biloxi is Mississippi's Gulf Coast resort and casino city — a peninsula wedged between the Mississippi Sound and Back Bay, home to roughly 49,000 residents, anchor of a Harrison County metro of about 210,000, site of one of the Air Force's largest technical training installations (Keesler AFB), and center of Mississippi's largest casino cluster since dockside gambling opened on August 1, 1992. The city's civic history runs from the French colonial era (nearby Ocean Springs was founded in 1699; Biloxi itself followed shortly) through antebellum resort development, the Jefferson Davis retirement years at Beauvoir (1877-1889), the Keesler military economy (activated 1941), the casino era (1992–), the Katrina devastation (August 29, 2005), and the slow post-Katrina rebuild. Mississippi's medical cannabis program, launched in January 2023 under SB 2095, is the newest layer on this civic landscape.</p>
+<p>This Trail is a cultural companion to the <a href="/city/biloxi/" style="color:var(--teal-dk)">2026 Biloxi Dispensary Guide</a>. The Guide documents the medical cannabis retail landscape. The Trail documents the civic landscape in which a Biloxi dispensary visit happens. Twelve stops, grouped into four districts (Beach Boulevard, Downtown/Vieux Marché, Point Cadet, and the Keesler/inland perimeter), covering the Biloxi Lighthouse (1848), Beauvoir (Jefferson Davis's post-Civil War home at 2244 Beach Blvd, NHL Nov 7 1973, reopened June 3, 2008), the Ohr-O'Keefe Museum of Art (Frank Gehry's five-building campus, opened November 6, 2010), Keesler Air Force Base (activated June 12, 1941 as Keesler Army Air Field; AFB since January 13, 1948), Point Cadet and the seafood heritage (first cannery 1882, Vietnamese fishing community established after 1975), the Biloxi Town Green and Hurricane Katrina Memorial, the Vieux Marché downtown district, the Mardi Gras Museum in the Magnolia Hotel, the Biloxi Seafood Industry Museum, Keesler Federal Park (home of the Biloxi Shuckers), Back Bay, and the annual Blessing of the Fleet.</p>
+<div class="toc">
+<h3>Contents</h3>
+<ol>
+<li><a href="#timeline">1 · Timeline of Biloxi</a></li>
+<li><a href="#geography">2 · The four districts</a></li>
+<li><a href="#map">3 · The 12-stop map</a></li>
+<li><a href="#stops">4 · Trail stops in detail</a></li>
+<li><a href="#bridges">5 · Connecting bridges</a></li>
+<li><a href="#primer">6 · First-time context primer</a></li>
+<li><a href="#flavor">7 · Local flavor</a></li>
+<li><a href="#itin">8 · Day itineraries</a></li>
+<li><a href="#legal">9 · Legal framework</a></li>
+<li><a href="#planning">10 · Visitor planning</a></li>
+<li><a href="#shortest">11 · If you only have…</a></li>
+<li><a href="#deepdive">12 · Deep dive essays</a></li>
+<li><a href="#culture">13 · Culture essays</a></li>
+<li><a href="#voices">14 · Trail voices</a></li>
+<li><a href="#notes">15 · Field notes</a></li>
+<li><a href="#closing">16 · Closing thoughts</a></li>
+<li><a href="#extended1">17 · Extended readings I</a></li>
+<li><a href="#extended2">18 · Extended readings II</a></li>
+<li><a href="#extended3">19 · Extended readings III</a></li>
+<li><a href="#deepstops">20 · Stops in deeper context</a></li>
+<li><a href="#civilrights">21 · Civil rights on Beach Boulevard</a></li>
+<li><a href="#seafoodhistory">22 · The seafood economy in long view</a></li>
+<li><a href="#keslerdeep">23 · Keesler across eight decades</a></li>
+<li><a href="#katrina20">24 · Katrina as a 20-year civic project</a></li>
+<li><a href="#companion">25 · Guide companion</a></li>
+<li><a href="#refs">26 · References</a></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band" id="timeline">
+<div class="wrap">
+<span class="pill-sm">Chapter 1 · Timeline</span>
+<h2>A timeline of Biloxi · 1699 to 2026</h2>
+<p>Thirteen dated moments that trace the civic history of Biloxi from the French colonial era to the 2026 Mississippi medical cannabis program. Each marker is verifiable; together they give the long shape of the city a Trail visitor is walking.</p>
+<div class="timeline">
+<div class="tl-row"><strong>1699</strong> — French explorer Pierre Le Moyne d'Iberville establishes Fort Maurepas at what is now Ocean Springs, across the bay from present-day Biloxi, as the first French colonial settlement on the Gulf Coast. Biloxi itself is settled soon after; it serves as capital of French Louisiana from 1720 to 1722 before the capital moves to New Orleans.</div>
+<div class="tl-row"><strong>1848</strong> — The Biloxi Lighthouse is erected in the median of what is now U.S. Highway 90 at Porter Avenue. Following a $12,000 Congressional appropriation on March 3, 1847, the 53-foot cast-iron tower (61 feet above sea level) is prefabricated by the Murray and Hazelhurst Vulcan Works of Baltimore, Maryland, shipped in sections to Biloxi, and erected on-site. It is one of the earliest cast-iron lighthouses in the South.</div>
+<div class="tl-row"><strong>c. 1850</strong> — The Old Brick House is built at 410 E. Bayview Avenue by John Henley, a former Biloxi sheriff and mayor. The structure survives through Camille (1969) and Katrina (2005) and becomes one of Biloxi's oldest standing buildings.</div>
+<div class="tl-row"><strong>1877</strong> — Jefferson Davis, former president of the Confederacy, moves into Beauvoir (built 1852) at what is now 2244 Beach Boulevard. He writes his memoir <em>The Rise and Fall of the Confederate Government</em> in a cottage on the property. He lives there until his death in 1889.</div>
+<div class="tl-row"><strong>1882</strong> — The first shrimp and oyster cannery opens at Point Cadet, launching Biloxi's industrial seafood era. By the early twentieth century, roughly a dozen canneries operate on the Point. Croatian, Polish, French, and Cajun families make up most of the workforce.</div>
+<div class="tl-row"><strong>December 6, 1867</strong> — Maria Younghans is formally named keeper of the Biloxi Lighthouse after her husband Perry's death. She serves until roughly 1918-1920; her daughter Miranda succeeds her and retires April 23, 1929. Their combined tenure of about 62 years is one of the longest mother-daughter keeper runs in U.S. lighthouse history.</div>
+<div class="tl-row"><strong>June 12, 1941</strong> — Keesler Army Air Field is activated as Army Air Corps Station No. 8, Aviation Mechanics School, on the 832-acre site of the former Biloxi Country Club. On August 25, 1941, it is officially designated Keesler Army Airfield, named for Mississippi aviator 2d Lt. Samuel Reeves Keesler Jr. (killed in action in France in 1918). The base becomes Keesler Air Force Base on January 13, 1948.</div>
+<div class="tl-row"><strong>August 17, 1969</strong> — Hurricane Camille makes landfall near Waveland, 35 miles west of Biloxi, as a Category 5 storm. Biloxi takes significant surge and wind damage; 144 people are killed statewide; 5,662 homes are destroyed across the Mississippi coast. Camille becomes the Coast's benchmark storm until 2005.</div>
+<div class="tl-row"><strong>August 1, 1992</strong> — The Isle of Capri opens at Point Cadet as the first Mississippi dockside casino under the June 29, 1990 Mississippi Gaming Control Act (Harrison County voters approved dockside gambling locally on March 10, 1992, by a 57-43 margin). The casino era begins; by end of 1994, more than 30 casinos operate statewide.</div>
+<div class="tl-row"><strong>August 29, 2005</strong> — Hurricane Katrina makes landfall near the Mississippi-Louisiana border as a Category 3 storm. Biloxi takes a storm surge of more than 28 feet combined with winds of 125 mph; three-quarters of the Biloxi peninsula is inundated. Casino barges are ripped from their moorings; the Ohr-O'Keefe Museum's under-construction Frank Gehry campus is destroyed; Beauvoir and the Biloxi Lighthouse both take damage but survive. The Mississippi death toll is 238.</div>
+<div class="tl-row"><strong>June 3, 2008</strong> — Beauvoir reopens to the public after Katrina-caused restoration using FEMA and MEMA historic-preservation funds. The restored home has been a Jefferson Davis-era historic site, on the NRHP since September 3, 1971 and an NHL since November 7, 1973; the adjacent Jefferson Davis Presidential Library, which opened in 1998, also reopens following restoration.</div>
+<div class="tl-row"><strong>November 6, 2010</strong> — The Ohr-O'Keefe Museum of Art opens to the public on its Frank Gehry-designed campus at 386 Beach Boulevard. The five-building campus — designed to "dance" with the ancient live oak trees on the 4-acre site — replaces the original construction that Katrina destroyed in 2005. The museum houses the world's largest collection of work by George E. Ohr, the self-proclaimed "Mad Potter of Biloxi" (1857-1918).</div>
+<div class="tl-row"><strong>June 6, 2015</strong> — The Biloxi Shuckers Double-A baseball club (Milwaukee Brewers affiliate, Southern League) plays their first home game at MGM Park (renamed Keesler Federal Park in 2024), a 14-inning win over the Mobile BayBears. The club had opened the season on a 54-game road trip while the ballpark was being finished. Capacity: 6,067.</div>
+<div class="tl-row"><strong>January 25-26, 2023</strong> — The first legal medical cannabis sales in Mississippi occur, following Gov. Tate Reeves's February 2, 2022 signing of Senate Bill 2095 (Mississippi Medical Cannabis Act). Biloxi-area dispensaries open in the subsequent weeks. The Gulf Coast cluster — Biloxi, Gulfport, D'Iberville — becomes one of the state's three densest dispensary corridors.</div>
+</div>
+</div>
+</section>
+
+<section id="geography">
+<div class="wrap">
+<span class="pill-sm">Chapter 2 · The four districts</span>
+<h2>Biloxi by district</h2>
+<p>Biloxi's civic geography is a thin peninsula: roughly 10 miles east-west, roughly a mile north-south at its widest, with the Mississippi Sound on the south and Back Bay on the north. The Trail organizes into four districts that follow the peninsula's shape.</p>
+<div class="district">
+<h3>I · Beach Boulevard (west) — Beauvoir, the Lighthouse, Ohr-O'Keefe</h3>
+<p>The western two miles of Beach Boulevard carry the Trail's three most-visited stops. Beauvoir sits at 2244 Beach Boulevard — Jefferson Davis's 1852 retirement home, placed on the NRHP September 3, 1971 and designated a National Historic Landmark on November 7, 1973, damaged by Katrina (August 29, 2005) and reopened after restoration on June 3, 2008. The Biloxi Lighthouse rises from the median at Porter Avenue — the 1848 cast-iron tower, 53 feet high, 61 feet above sea level, listed on the NRHP on October 3, 1973 (reference 73001012). The Ohr-O'Keefe Museum of Art occupies 386 Beach Boulevard — the Frank Gehry five-building campus that replaced the Katrina-destroyed original, opened November 6, 2010. For a Trail walker on a half-day visit, the west Beach Boulevard stops are the single densest civic cluster.</p>
+</div>
+<div class="district">
+<h3>II · Downtown / Vieux Marché — Town Green, Mardi Gras Museum, City Hall</h3>
+<p>The downtown Vieux Marché district runs from Howard Avenue south to the beach and from the Biloxi Visitors Center east to the City Hall. The Biloxi Town Green (near Lameuse and Howard) sits as a civic open space with the Hurricane Katrina Memorial (installed 2007 for the second anniversary of the storm). The Mardi Gras Museum is in the historic Magnolia Hotel building, carrying the city's 1908-origin Mardi Gras tradition through krewe photographs and parade memorabilia. City Hall, several blocks north, anchors the civic district. The downtown corridor is walkable — about a half-mile across — and reads as the city's historical commercial heart.</p>
+</div>
+<div class="district">
+<h3>III · Point Cadet — Seafood heritage, Vietnamese community, Isle of Capri</h3>
+<p>The easternmost mile of the Biloxi peninsula is Point Cadet, the historic working-waterfront neighborhood of the Biloxi seafood economy. The first shrimp and oyster cannery opened on the Point in 1882; by the early twentieth century a dozen canneries operated there. After 1975, Vietnamese refugees — most of them former fishermen — joined the workforce; the Vietnamese Martyrs Catholic Church (171 Oak Street, dedicated 2000) and Chua Van Duc Buddhist Temple (179 Oak Street, dedicated 2002) anchor the community. The Biloxi Seafood Industry Museum operates at 115 1st Street. The Isle of Capri casino — Mississippi's first dockside casino, opened August 1, 1992 — occupies the tip of the peninsula. Katrina devastated Point Cadet in 2005; the neighborhood continues to rebuild.</p>
+</div>
+<div class="district">
+<h3>IV · Keesler / Back Bay / Inland — The Air Force base, Shuckers Park, Back Bay</h3>
+<p>The inland perimeter runs north from the Beach Boulevard spine to Back Bay. Keesler Air Force Base occupies roughly 1,750 acres on the north-central peninsula — activated June 12, 1941, home of the 81st Training Wing, the Air Force's second-largest technical training installation. Keesler Federal Park (formerly MGM Park, home of the Biloxi Shuckers since 2015) sits a half-mile west of Point Cadet near the waterfront. Back Bay — the inland water boundary — carries the Biloxi shrimp fleet in its remnants and the small coastal industries that still operate. For a Trail visitor interested in the civic-infrastructure layer of Biloxi, the Keesler perimeter is the densest reading.</p>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="map">
+<div class="wrap">
+<span class="pill-sm">Chapter 3 · Interactive map</span>
+<h2>The Biloxi Cannabis Trail — twelve stops across four districts</h2>
+<p>Twelve civic stops pinned across the Biloxi peninsula. Click a pin for context; click "Find my nearest" to recenter on your current position. Stops are numbered on the walking order; itineraries below suggest groupings.</p>
+<div id="blxtmap" style="margin-top:20px"></div>
+<button class="findbtn" onclick="findNearest()">📍 Find my nearest</button>
+<div id="findstat"></div>
+</div>
+</section>
+
+<section id="stops">
+<div class="wrap">
+<span class="pill-sm">Chapter 4 · Twelve stops</span>
+<h2>Trail stops in detail</h2>
+<div class="row-3" style="margin-top:20px">
+
+<div class="stop"><span class="pill-sm">Stop 1</span><h3>Beauvoir · Jefferson Davis Home &amp; Presidential Library</h3><p class="addr">2244 Beach Blvd · NRHP Sept 3 1971 · NHL Nov 7 1973 · reopened June 3 2008</p><p>Jefferson Davis's post-Civil War retirement home, built circa 1852 (construction commonly attributed to Madison County planter James Brown), occupied by Davis from 1877 until his death in 1889. Placed on the National Register of Historic Places on September 3, 1971 and designated a National Historic Landmark on November 7, 1973. Davis wrote <em>The Rise and Fall of the Confederate Government</em> in a cottage on the property. The adjacent Jefferson Davis Presidential Library opened in 1998. Katrina damage August 29, 2005 was substantial; restoration using FEMA/MEMA funds reopened the home on June 3, 2008. The property is owned and operated by the Mississippi Division of the Sons of Confederate Veterans. For a visitor reading Biloxi's civic texture, Beauvoir is one of the most-visited historic sites — and one whose civic framing different visitors read differently, given the Confederate-era associations.</p></div>
+
+<div class="stop"><span class="pill-sm">Stop 2</span><h3>Biloxi Lighthouse</h3><p class="addr">U.S. Highway 90 median at Porter Ave · NRHP Oct 3 1973 · built 1848</p><p>The 53-foot cast-iron tower (61 feet above sea level) in the median of Beach Boulevard at Porter Avenue is one of the earliest cast-iron lighthouses in the South. Following a $12,000 Congressional appropriation on March 3, 1847, the tower was prefabricated by the Murray and Hazelhurst Vulcan Works of Baltimore, Maryland, shipped in sections to Biloxi, and erected on-site in 1848. Maria and Miranda Younghans — a mother and daughter — served as lightkeepers for approximately 62 combined years (Maria from December 6, 1867 to roughly 1918-1920; Miranda from then until her retirement on April 23, 1929), one of the longest such tenures in U.S. lighthouse history. The lighthouse was listed on the National Register of Historic Places on October 3, 1973 (reference 73001012). It survived Hurricane Katrina in 2005, though its interior brick lining was damaged. The lighthouse appears on the Biloxi city flag.</p></div>
+
+<div class="stop"><span class="pill-sm">Stop 3</span><h3>Ohr-O'Keefe Museum of Art</h3><p class="addr">386 Beach Blvd · Frank Gehry · opened Nov 6 2010</p><p>The Ohr-O'Keefe Museum houses the world's largest collection of work by George E. Ohr, the self-proclaimed "Mad Potter of Biloxi" (1857-1918), who produced several thousand distinctive pieces of hand-thrown pottery between about 1880 and 1910 in a workshop near his downtown Biloxi home. Rediscovery of his work began in the 1970s; the museum was planned through the 1990s. Frank Gehry designed a multi-building campus for a 4-acre site with ancient live oak trees; the original construction was 15 months from opening when Hurricane Katrina destroyed it on August 29, 2005. The rebuild — five buildings designed to "dance" with the live oaks — opened to the public on November 6, 2010. The museum is one of Biloxi's clearest post-Katrina cultural recovery stories.</p></div>
+
+<div class="stop"><span class="pill-sm">Stop 4</span><h3>Keesler Air Force Base</h3><p class="addr">activated June 12 1941 · AFB since Jan 13 1948 · 81st Training Wing</p><p>Keesler Army Air Field was activated on June 12, 1941 as Army Air Corps Station No. 8, Aviation Mechanics School, on the 832-acre site of the former Biloxi Country Club. On August 25, 1941, it was officially designated Keesler Army Airfield, named for Mississippi aviator 2d Lt. Samuel Reeves Keesler Jr. (killed in action in France on October 9, 1918). The base became Keesler Air Force Base on January 13, 1948. Today it hosts the 81st Training Wing and operates as the Air Force's second-largest technical training installation, training more than 28,000 Airmen per year in 160+ career fields including electronics, cyber, air traffic control, and other technical specialties. For a Trail visitor, Keesler is primarily visible from outside the gates; the base is active-duty federal property with managed access.</p></div>
+
+<div class="stop"><span class="pill-sm">Stop 5</span><h3>Biloxi Town Green &amp; Hurricane Katrina Memorial</h3><p class="addr">Lameuse Street at Howard Ave · memorial installed 2007</p><p>The Biloxi Town Green is a downtown civic open space near Lameuse Street and Howard Avenue. The Hurricane Katrina Memorial — a bronze and stone installation commemorating the August 29, 2005 storm — was installed near the Town Green in 2007, for the second anniversary of the storm. The memorial carries the names of Mississippi Coast residents who died in Katrina. For a Trail visitor, the Town Green pairs well with the surrounding Vieux Marché district walking and offers a quiet civic moment.</p></div>
+
+<div class="stop"><span class="pill-sm">Stop 6</span><h3>Vieux Marché &amp; downtown Biloxi</h3><p class="addr">Howard Avenue · downtown commercial corridor</p><p>The Vieux Marché district is Biloxi's historic downtown commercial heart, centered on Howard Avenue between Main Street and Caillavet Street. The Howard Avenue parade route carries the Mardi Gras parade each year. Downtown has been rebuilding since Katrina; small shops, galleries, and restaurants fill the corridor alongside the civic buildings. For a Trail visitor walking between the Town Green, the Mardi Gras Museum, and the beach, the Vieux Marché is the walking-city heart.</p></div>
+
+<div class="stop"><span class="pill-sm">Stop 7</span><h3>Mardi Gras Museum · Magnolia Hotel</h3><p class="addr">downtown Biloxi · Magnolia Hotel building</p><p>Biloxi Mardi Gras tradition dates to 1908; a continuous Fat Tuesday weekend celebration has operated through most years since. The Gulf Coast Carnival Association organizes multiple krewes — the Krewe of Neptune, the Krewe of Real People, smaller civic groups. The Mardi Gras Museum, housed in the historic Magnolia Hotel building, displays krewe memorabilia, parade photographs, and historical accounts of Biloxi Mardi Gras. The museum is a small-format civic stop; visit duration ~30 minutes.</p></div>
+
+<div class="stop"><span class="pill-sm">Stop 8</span><h3>Point Cadet · Vietnamese fishing community</h3><p class="addr">Oak Street corridor · post-1975 community</p><p>After the fall of Saigon in 1975, Vietnamese refugees — most of them former fishermen — joined the Point Cadet seafood workforce that Croatian, Polish, French, and Cajun families had built over the previous century. Richard Gollot, a Biloxi seafood businessman, sponsored many Vietnamese families and helped resettle them on the Point. The Vietnamese Martyrs Catholic Church (171 Oak Street, dedicated 2000) and Chua Van Duc Buddhist Temple (179 Oak Street, dedicated 2002) anchor the community's religious life. Le Bakery (280 Oak Street) serves Vietnamese-French café fare. Before Katrina, roughly 2,500 Vietnamese-Americans lived in East Biloxi; many relocated to D'Iberville after the storm, though a substantial community has rebuilt in place.</p></div>
+
+<div class="stop"><span class="pill-sm">Stop 9</span><h3>Biloxi Seafood Industry Museum</h3><p class="addr">115 1st Street · Point Cadet</p><p>The Biloxi Maritime and Seafood Industry Museum documents the city's shrimp, oyster, and fishing heritage from the 1848 fishing-village era through the 1882 cannery opening, the twentieth-century industrial peak, the Vietnamese community arrivals, Hurricane Katrina devastation, and the ongoing rebuild. Exhibits include cannery equipment, historical photographs, shrimping skiffs, and oral histories. The museum is one of the richer civic stops for a visitor interested in Biloxi's working-waterfront history rather than its casino or antebellum layers.</p></div>
+
+<div class="stop"><span class="pill-sm">Stop 10</span><h3>Keesler Federal Park · Biloxi Shuckers</h3><p class="addr">home of the Biloxi Shuckers since June 6 2015 · 6,067 capacity</p><p>The Biloxi Shuckers Double-A baseball club (a Milwaukee Brewers affiliate, Southern League) began play in 2015 after the Huntsville Stars relocated to Biloxi following the 2014 season. The team opened 2015 on a 54-game road trip while the ballpark was being finished; the first home game at MGM Park was on June 6, 2015 — a 14-inning win over the Mobile BayBears. The ballpark was named MGM Park from 2015 to 2023 and renamed Keesler Federal Park in 2024. Capacity is 6,067. The park hosted the Southern League All-Star Game on June 18, 2019. For a Trail visitor on a summer evening, a Shuckers game is an affordable civic outing.</p></div>
+
+<div class="stop"><span class="pill-sm">Stop 11</span><h3>Back Bay · the inland fishing fleet</h3><p class="addr">north shore of Biloxi peninsula · remnants of shrimp fleet</p><p>Back Bay — the water between the Biloxi peninsula and the mainland to the north — carries the remnants of Biloxi's shrimp and seafood fleet. Through the twentieth century, hundreds of commercial fishing vessels worked out of Back Bay; hurricane damage, fuel costs, imports, and the 2010 Deepwater Horizon oil spill have shrunk the fleet dramatically. A visitor walking along Back Bay Boulevard or driving around the inland shore sees the slower, quieter working-coast reading that the beach-side tourist corridor does not offer.</p></div>
+
+<div class="stop"><span class="pill-sm">Stop 12</span><h3>Point Cadet · Blessing of the Fleet (annual)</h3><p class="addr">first Sunday in May · tradition since 1929</p><p>The Biloxi Blessing of the Fleet is a traditional ceremony dating to 1929, in which the local Catholic clergy bless the Biloxi shrimp fleet before the start of the shrimping season. A parade of decorated boats passes through the Mississippi Sound off Point Cadet on the first Sunday in May each year. The ceremony is one of the Coast's oldest continuous civic traditions and is tied closely to the Point Cadet seafood community. For a Trail visitor timing a trip around early May, the Blessing is a specific civic occasion worth attending.</p></div>
+
+</div>
+</div>
+</section>
+
+<section class="band" id="bridges">
+<div class="wrap">
+<span class="pill-sm">Chapter 5 · Connecting bridges</span>
+<h2>Connecting bridges · walking distances between stops</h2>
+<p>The Trail is walkable in parts and requires a car in others. Approximate distances between adjacent stops, measured along the most direct walking or driving route:</p>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Beauvoir ↔ Lighthouse</h3><p>~2.6 miles east along Beach Boulevard. Walkable in about 55 minutes, more comfortably driven. Beach Boulevard has a sidewalk on the north side; walking is pleasant in moderate weather.</p></div>
+<div class="card"><h3>Lighthouse ↔ Ohr-O'Keefe</h3><p>~0.3 miles east along Beach Boulevard. Walkable in about 7 minutes. These two stops pair well on a single short Beach Boulevard walking stretch.</p></div>
+<div class="card"><h3>Ohr-O'Keefe ↔ Town Green</h3><p>~0.5 miles north and east. Walkable in about 12 minutes. The walk passes the Biloxi Visitors Center (1050 Beach Blvd) and climbs slightly from the beach to the downtown grid.</p></div>
+<div class="card"><h3>Town Green ↔ Mardi Gras Museum</h3><p>~0.3 miles. Walkable in about 7 minutes. The downtown Vieux Marché grid between them is a pleasant walking stretch.</p></div>
+<div class="card"><h3>Mardi Gras Museum ↔ Point Cadet</h3><p>~1.8 miles east. Walkable in about 40 minutes along Howard Avenue and Division Street; more comfortably driven. The transition from downtown to Point Cadet crosses the historical seafood neighborhood.</p></div>
+<div class="card"><h3>Point Cadet ↔ Seafood Museum</h3><p>~0.4 miles within Point Cadet. Walkable in about 10 minutes.</p></div>
+<div class="card"><h3>Seafood Museum ↔ Keesler Federal Park</h3><p>~0.8 miles west. Walkable in about 18 minutes or short drive. The ballpark sits between Point Cadet and downtown along the waterfront.</p></div>
+<div class="card"><h3>Keesler Federal Park ↔ Back Bay</h3><p>~1.5 miles north. Driveable in 6 minutes. Back Bay access is via Back Bay Boulevard and several side streets.</p></div>
+<div class="card"><h3>Keesler AFB perimeter</h3><p>The base perimeter can be driven around in about 15-20 minutes from downtown. Visitor access to the base itself requires base-approved sponsorship or specific events (air shows, open houses).</p></div>
+</div>
+</div>
+</section>
+
+<section id="primer">
+<div class="wrap">
+<span class="pill-sm">Chapter 6 · First-time context</span>
+<h2>First-time context — what Biloxi expects of a visitor</h2>
+<p>If this is your first visit to Biloxi, or your first visit in many years, five pieces of context help orient the experience.</p>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>1 · The two storms frame everything</h3><p>Biloxi residents date civic memory to Camille (August 17, 1969) and Katrina (August 29, 2005). Buildings have "before" and "after" dates. Street corners carry memory. A first-time visitor who does not know the storm history will miss a substantial layer of what residents see when they look at the city.</p></div>
+<div class="card"><h3>2 · The casino industry shapes the tourist face</h3><p>Biloxi's tourist economy is casino-anchored. Beach Boulevard's southern frontage is dominated by casino-hotel properties: Beau Rivage, Hard Rock, IP, Harrah's Gulf Coast, Golden Nugget, Treasure Bay, Palace, Boomtown. The casinos are open 24 hours with their own hospitality economies. A first-time visitor interested in the civic texture of Biloxi beyond casinos should plan their time inland from Beach Boulevard — Vieux Marché, Point Cadet, the Mardi Gras Museum, Beauvoir's gardens, Ohr-O'Keefe's grounds.</p></div>
+<div class="card"><h3>3 · Keesler is a federal civic presence</h3><p>Keesler AFB is a defining civic feature. The base's 28,000 annual training airmen cycle through Biloxi; many graduate and return later. The visible military presence — uniforms at local restaurants, base housing in the surrounding neighborhoods, Air Force vehicles on the streets — is part of everyday Biloxi civic life.</p></div>
+<div class="card"><h3>4 · The seafood heritage is real</h3><p>Biloxi was a seafood town before it was a casino town. Point Cadet's cannery history (1882–), the Vietnamese fishing community (post-1975), and the Back Bay shrimp fleet remain active parts of the civic identity. Shrimp po'boys, raw oysters, and gulf-fish specials are not tourist inventions; they are what people here eat.</p></div>
+<div class="card"><h3>5 · The medical cannabis layer is new but real</h3><p>Mississippi's medical cannabis program launched in January 2023 under SB 2095. Biloxi dispensaries have operated since the first several months of the program. For a visitor with a Mississippi medical cannabis card, the Trail walking plus a dispensary stop fits naturally into a Biloxi day. For visitors without a card, the Trail stands on its own civic merit.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="flavor">
+<div class="wrap">
+<span class="pill-sm">Chapter 7 · Local flavor</span>
+<h2>Local flavor — food, music, civic rhythm</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Shrimp po'boys and Gulf oysters</h3><p>Biloxi's seafood heritage shows up on nearly every menu. Mary Mahoney's Old French House restaurant (established 1964 at 110 Rue Magnolia in a 1737 French colonial building) is one of the city's longest-running fine-dining establishments. McElroy's at the Biloxi Small Craft Harbor serves gulf-caught seafood with a working-waterfront view. Half-shell oysters are ubiquitous along the beach corridor.</p></div>
+<div class="card"><h3>Vietnamese cuisine on Oak Street</h3><p>The Vietnamese community at Point Cadet (established post-1975) runs several small restaurants and bakeries along Oak Street. Le Bakery (280 Oak Street) serves Vietnamese-French café fare — bánh mì, phở, pastries. Le Pho and other smaller spots serve traditional Vietnamese dishes.</p></div>
+<div class="card"><h3>Casino-corridor dining</h3><p>The casino-hotel properties operate full-service restaurants ranging from buffets to upscale steakhouses. The Beau Rivage's BR Prime steakhouse and Stalla Italian are well-regarded. Hard Rock Biloxi's restaurants and IP's dining options extend the corridor's food range.</p></div>
+<div class="card"><h3>Blues music tradition</h3><p>The Mississippi Gulf Coast Blues Festival (annually in September) brings blues performers to Biloxi. The Mississippi Gulf Coast carries a distinct coastal-blues tradition that complements the Mississippi Delta blues tradition inland. Casino properties also host nightclub acts year-round.</p></div>
+<div class="card"><h3>Mardi Gras weekend</h3><p>Biloxi's Mardi Gras tradition dates to 1908. The parade route runs along Howard Avenue downtown. For a visitor timing a visit around Fat Tuesday weekend (February or early March), the celebration is a specific civic occasion with krewes, costumes, and family-scale events.</p></div>
+<div class="card"><h3>Cruisin' the Coast (October)</h3><p>Cruisin' the Coast is an annual vintage-car gathering that brings hundreds of thousands of visitors to the Mississippi Gulf Coast in early October. Classic cars line Beach Boulevard; the corridor transforms for a week. For a visitor who enjoys car culture or wants a specifically animated Beach Boulevard week, Cruisin' is notable; for those who prefer quieter visits, this week is one to avoid.</p></div>
+</div>
+</div>
+</section>
+
+<section id="itin">
+<div class="wrap">
+<span class="pill-sm">Chapter 8 · Day itineraries</span>
+<h2>Eight day itineraries</h2>
+<p>Suggested day plans for the Trail at various depths. Pick one by your interest and time available.</p>
+<div class="row" style="grid-template-columns:1fr;gap:16px;margin-top:20px">
+<div class="itin"><h4>A · The classic half-day (3 hours)</h4><p>Beauvoir (1 hour) → Biloxi Lighthouse (30 min, exterior + photo) → Ohr-O'Keefe Museum (90 min). Three stops, all on the west Beach Boulevard corridor; combine into a single walking + short-drive loop. Add a lunch at McElroy's or Mary Mahoney's. For a visitor with a Mississippi medical cannabis card, a Pass Road dispensary stop before or after fits naturally into the half-day.</p></div>
+<div class="itin"><h4>B · The full day · beach + downtown (6 hours)</h4><p>Morning: Beauvoir (1 hour), Biloxi Lighthouse (30 min), Ohr-O'Keefe (90 min). Lunch downtown. Afternoon: Biloxi Town Green and Hurricane Katrina Memorial (30 min), Mardi Gras Museum in Magnolia Hotel (30 min), walking Vieux Marché (45 min). Six stops, two districts; well-paced for an in-depth west and downtown visit.</p></div>
+<div class="itin"><h4>C · The full day · Point Cadet focus (6 hours)</h4><p>Morning: Biloxi Lighthouse (30 min), Ohr-O'Keefe Museum (90 min). Lunch downtown. Afternoon: Point Cadet neighborhood walking (1 hour), Biloxi Seafood Industry Museum (1 hour), Vietnamese community stops along Oak Street — Vietnamese Martyrs Catholic Church, Chua Van Duc Buddhist Temple, Le Bakery (1 hour). Five stops, two districts; emphasizes the working-waterfront and Vietnamese community reading.</p></div>
+<div class="itin"><h4>D · The full day · civic infrastructure (6 hours)</h4><p>Morning: Beauvoir (1 hour), Biloxi Lighthouse (30 min). Afternoon: Keesler AFB perimeter drive (45 min), Keesler Federal Park (1 hour, plus optional Shuckers game later), Biloxi Seafood Industry Museum (1 hour). Four stops, three districts; emphasizes the civic and infrastructure layer.</p></div>
+<div class="itin"><h4>E · The full day · Mardi Gras weekend (February/early March)</h4><p>Morning: Mardi Gras Museum (1 hour), Vieux Marché parade staging and early parade viewing (2 hours). Afternoon: Parade along Howard Avenue (2 hours). Evening: Beauvoir or Biloxi Lighthouse quick visit (as time allows). Concentrated on the one weekend-specific civic occasion; Mardi Gras weekend transforms downtown Biloxi.</p></div>
+<div class="itin"><h4>F · The full day · Cruisin' the Coast (early October)</h4><p>Morning: Beauvoir (1 hour), Biloxi Lighthouse (30 min), walking Beach Boulevard viewing classic cars (90 min). Afternoon: Cruisin' events in various Beach Boulevard locations (2-3 hours). This week is loud and crowded; for a visitor who likes car culture, it is the single most-animated Biloxi week of the year.</p></div>
+<div class="itin"><h4>G · The two-day in-depth (12+ hours across two days)</h4><p>Day 1: Beauvoir, Biloxi Lighthouse, Ohr-O'Keefe Museum, downtown lunch, Biloxi Town Green and Katrina Memorial, Mardi Gras Museum, Vieux Marché walking. Day 2: Point Cadet walking, Biloxi Seafood Industry Museum, Vietnamese community stops, Keesler perimeter, Keesler Federal Park, Back Bay. Twelve stops across four districts; the complete Trail.</p></div>
+<div class="itin"><h4>H · The one-hour civic snapshot</h4><p>Biloxi Lighthouse (20 min) → Beauvoir exterior and gardens (30 min) → Biloxi Town Green and Katrina Memorial (10 min). Three stops at the most iconic civic markers; minimum-viable Biloxi reading for a visitor with only an hour between other commitments.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="legal">
+<div class="wrap">
+<span class="pill-sm">Chapter 9 · Legal framework</span>
+<h2>The legal framework — cannabis on the Mississippi Gulf Coast</h2>
+<p>The Trail is a civic reading; a visitor with a Mississippi medical cannabis card who integrates a dispensary stop should know the legal framework.</p>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>SB 2095 — the Mississippi Medical Cannabis Act</h3><p>Signed by Gov. Tate Reeves on February 2, 2022. Established Mississippi's medical-only cannabis program. Dual-agency licensing: MDOH for cultivation and processing, MDOR for dispensary retail. Dispensary sales began January 25-26, 2023.</p></div>
+<div class="card"><h3>Qualifying conditions</h3><p>SB 2095 lists 27+ qualifying conditions including cancer, Parkinson's, ALS, Crohn's, Alzheimer's, PTSD, autism, severe pain, severe or intractable nausea, seizures. A compassionate-use mechanism exists for unlisted conditions.</p></div>
+<div class="card"><h3>Patient card required</h3><p>Mississippi dispensaries require a Mississippi medical cannabis card plus photo ID to enter the patient area and purchase. Out-of-state cards do not generally work in Mississippi.</p></div>
+<div class="card"><h3>Public consumption prohibited</h3><p>Consume only in a private residence. Biloxi casinos have their own no-cannabis policies on property. Keesler AFB and all federal property (Gulf Islands National Seashore, federal courthouses, the Coast Guard station) prohibit cannabis regardless of state law.</p></div>
+<div class="card"><h3>No home growing</h3><p>SB 2095 did not authorize home cultivation. Patients purchase from licensed dispensaries only.</p></div>
+<div class="card"><h3>Interstate transport prohibited</h3><p>Louisiana (60 miles west) and Alabama (50 miles east) are both federal-law interstate crossings for cannabis transport. Mississippi medical cannabis stays in Mississippi.</p></div>
+</div>
+</div>
+</section>
+
+<section id="planning">
+<div class="wrap">
+<span class="pill-sm">Chapter 10 · Visitor planning</span>
+<h2>Visitor planning — six practical notes</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>When to visit</h3><p>Spring (March-May) and fall (September-November) are the most comfortable months weather-wise. Summer (June-August) is hot and humid with afternoon thunderstorms; hurricane season peaks August-September. Winter (December-February) is mild but can turn cold.</p></div>
+<div class="card"><h3>Getting there</h3><p>Gulfport-Biloxi International Airport (GPT) is 10 minutes west in Gulfport. New Orleans Louis Armstrong International Airport (MSY) is 85 miles west along I-10. Mobile Regional Airport (MOB) is 55 miles east along I-10. Rental cars are the standard transportation mode; the Coast Transit Authority bus does not emphasize tourist routes.</p></div>
+<div class="card"><h3>Where to stay</h3><p>Casino-hotel properties (Beau Rivage, Hard Rock, IP, Harrah's, Golden Nugget, Treasure Bay) dominate the Beach Boulevard lodging. Several non-casino hotels and B&amp;Bs operate inland and along the coast; Ocean Springs (10 minutes east) and Gulfport (10 minutes west) offer additional options. For a visitor who prefers non-casino lodging, the Gulf Coast's non-casino hotel ecosystem is varied.</p></div>
+<div class="card"><h3>Getting around</h3><p>A rental car is the standard. Highway access is excellent: I-10 east-west (6 miles north of the peninsula), Hwy 90 east-west along the beach, I-110 as a short spur connecting I-10 to downtown Biloxi. Traffic is light except during Cruisin' the Coast and casino-weekend peaks.</p></div>
+<div class="card"><h3>What to pack</h3><p>Summer: light breathable clothing, sunscreen, rain jacket for afternoon thunderstorms, hat. Winter: light layers; the Coast is mild but can turn cool. All seasons: walking shoes (the Trail involves several walking stretches), reusable water bottle, camera.</p></div>
+<div class="card"><h3>Nearby excursions</h3><p>Ocean Springs (10 minutes east) is the original 1699 French colonial site and now a smaller artsy coastal town; its Walter Anderson Museum of Art is a notable civic stop. Gulfport (10 minutes west) carries the Port of Gulfport, the Lynn Meadows Discovery Center, and the Mississippi Aquarium. Ship Island (via Gulfport ferry, seasonally) offers a barrier-island beach experience.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="shortest">
+<div class="wrap">
+<span class="pill-sm">Chapter 11 · If you only have…</span>
+<h2>If you only have an hour, a half-day, or a day</h2>
+<div class="row" style="grid-template-columns:1fr;gap:16px;margin-top:20px">
+<div class="card"><h3>If you only have one hour</h3><p>Biloxi Lighthouse exterior photo (10 min) — Beauvoir grounds and gardens (30 min) — Biloxi Town Green and Hurricane Katrina Memorial (10 min). Three stops, 50 minutes plus transit. The minimum-viable Biloxi reading that includes the civic icons, the antebellum layer, and the Katrina memorial.</p></div>
+<div class="card"><h3>If you only have a half-day</h3><p>Beauvoir (1 hour full visit) — Biloxi Lighthouse (20 min) — Ohr-O'Keefe Museum (90 min). Three stops, 2 hours 50 minutes plus transit, one Beach Boulevard-corridor loop. Covers the antebellum, civic icon, and major cultural art stops together.</p></div>
+<div class="card"><h3>If you only have a day</h3><p>Morning: Beauvoir, Biloxi Lighthouse, Ohr-O'Keefe. Lunch downtown. Afternoon: Biloxi Town Green, Mardi Gras Museum, Vieux Marché walking. Evening: Point Cadet neighborhood walking and Vietnamese community stops. For a visitor with a Mississippi medical cannabis card, add a Pass Road dispensary stop in the morning or after lunch. This covers the full civic breadth of Biloxi in a well-paced single day.</p></div>
+<div class="card"><h3>If you have a long weekend</h3><p>Friday afternoon: Biloxi Lighthouse, Ohr-O'Keefe. Saturday: Beauvoir, Point Cadet walking, Biloxi Seafood Industry Museum, Mardi Gras Museum, dinner at Mary Mahoney's. Sunday: Vieux Marché walking, Biloxi Town Green, Keesler Federal Park (Shuckers game if in season), Back Bay drive. Three-day visit: the complete Biloxi Trail plus time to sit.</p></div>
+</div>
+</div>
+</section>
+
+<section id="deepdive">
+<div class="wrap">
+<span class="pill-sm">Chapter 12 · Deep dive</span>
+<h2>Deep dive — six long essays on Biloxi's civic architecture</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>I · The Lighthouse as civic anchor</h3><p>The Biloxi Lighthouse is one of the clearest civic anchors in the United States. Built in 1848, it has stood in essentially the same spot for 178 years. It has survived every hurricane that has crossed the Mississippi Gulf Coast in that span, including Camille and Katrina. Its mother-and-daughter keepers — Maria and Miranda Younghans, approximately 62 combined years — are among the longest keeper tenures in U.S. lighthouse history. It sits in the median of U.S. Highway 90, so traffic flows around it on both sides; that civic placement is itself remarkable. It appears on the city flag. For a visitor reading Biloxi, the Lighthouse is the single most consistent civic symbol — present in 1848, present after Katrina in 2005, present today, present after whatever storm comes next.</p></div>
+<div class="card"><h3>II · Beauvoir and the contested civic memory</h3><p>Beauvoir is Biloxi's most-visited historic site and its most contested. It is a well-preserved 1852 antebellum home set among live oaks on a 51-acre property fronting the Mississippi Sound. It is also the retirement home of Jefferson Davis, the Confederate president, who lived there from 1877 until his death in 1889 and wrote his memoir there. The property has been operated by the Mississippi Division of the Sons of Confederate Veterans for more than a century. It was placed on the National Register of Historic Places on September 3, 1971 and designated a National Historic Landmark on November 7, 1973. The 1998 opening of the Jefferson Davis Presidential Library added a research dimension. For a Trail visitor, Beauvoir is a civic site whose different visitors read it very differently — as architectural preservation, as Lost Cause memorial, as Gulf Coast resort history, as 2005 Katrina rebuild story. The civic landscape of Biloxi includes all of those readings.</p></div>
+<div class="card"><h3>III · The Ohr-O'Keefe as post-Katrina recovery story</h3><p>The Ohr-O'Keefe Museum's Frank Gehry campus is Biloxi's clearest post-Katrina cultural recovery story. Fifteen months from opening in 2005 when Katrina destroyed the original construction, the museum's board decided to rebuild. The rebuild — five buildings designed to "dance" with the ancient live oak trees on the 4-acre site — opened to the public on November 6, 2010, more than five years after the storm. The museum houses the world's largest collection of George Ohr pottery and remains active as a working art institution. For a visitor reading Biloxi's recovery, the Ohr-O'Keefe is as important as the casino rebuilds that drove the economic recovery. The cultural recovery took longer but mattered more to the civic texture of the city.</p></div>
+<div class="card"><h3>IV · Keesler as federal civic institution</h3><p>Keesler Air Force Base is Mississippi's single largest employer and one of the Coast's defining civic institutions. Activated June 12, 1941 on the 832-acre site of the former Biloxi Country Club, the base trains more than 28,000 Airmen per year across 160+ career fields. Keesler's civic weight runs through housing, schools, local businesses, and the volunteer economy around the installation. The base's named operation (for 2d Lt. Samuel Reeves Keesler Jr., a WWI casualty) and its 85-year presence make it one of Biloxi's most-durable civic layers — longer-standing than the casino industry, almost as old as the Lighthouse's twentieth-century era, and running continuously through storms, political shifts, and demographic changes.</p></div>
+<div class="card"><h3>V · Point Cadet, the Vietnamese community, and the long seafood arc</h3><p>Point Cadet is one of the richer civic texts available in Biloxi. The first cannery opened on the Point in 1882. By the early twentieth century a dozen canneries operated there, worked by Croatian, Polish, French, and Cajun families. After the fall of Saigon in 1975, Vietnamese refugees — most of them former fishermen — joined the workforce. Richard Gollot, a Biloxi seafood businessman, sponsored many of them. The Vietnamese Martyrs Catholic Church (2000) and Chua Van Duc Buddhist Temple (2002) anchor the community. Katrina devastated Point Cadet in 2005; before Katrina roughly 2,500 Vietnamese-Americans lived in East Biloxi; after the storm many relocated to D'Iberville, though a substantial community has rebuilt in place. A Trail visitor walking Point Cadet reads one hundred and forty years of layered immigration, labor, religion, and civic resilience in a half-mile.</p></div>
+<div class="card"><h3>VI · Katrina as civic hinge</h3><p>Hurricane Katrina, August 29, 2005, is the civic hinge of modern Biloxi. The storm's 28-foot+ surge covered three-quarters of the peninsula; 125 mph winds damaged essentially every structure. Casino barges were ripped from their moorings. Beauvoir took heavy damage. The Ohr-O'Keefe construction was destroyed. Point Cadet was devastated. Mississippi's death toll statewide was 238. The rebuild took years: Beau Rivage reopened August 2006, Beauvoir June 3, 2008, Ohr-O'Keefe November 6, 2010. The civic clock of Biloxi runs on Katrina-minus and Katrina-plus years. For a visitor, understanding Katrina is understanding modern Biloxi. The medical cannabis program launched 17 years after Katrina in a city that had rebuilt around a specific civic memory — and the resilience that made the rebuild possible is the same resilience that absorbs new civic layers like the 2023 cannabis program without disruption.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="culture">
+<div class="wrap">
+<span class="pill-sm">Chapter 13 · Culture essays</span>
+<h2>Six culture essays</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>Mardi Gras in Biloxi</h3><p>Biloxi hosts one of the Mississippi Gulf Coast's major Mardi Gras celebrations. The Gulf Coast Carnival Association traces Biloxi Mardi Gras origins to 1908; a continuous Fat Tuesday weekend celebration has operated through most years since. The parade route runs along Howard Avenue downtown. Krewes include the Krewe of Neptune, the Krewe of Real People, and various smaller civic organizations. The celebration is less tourist-dominated than New Orleans Mardi Gras and more family-oriented; for a visitor wanting a Gulf Coast carnival experience without the New Orleans crowds, Biloxi Mardi Gras is a real alternative.</p></div>
+<div class="card"><h3>Blessing of the Fleet</h3><p>The Biloxi Blessing of the Fleet is a traditional ceremony dating to 1929 in which local Catholic clergy bless the Biloxi shrimp fleet before the start of shrimping season. A parade of decorated boats passes through the Mississippi Sound off Point Cadet on the first Sunday in May each year. The ceremony is one of the Coast's oldest continuous civic traditions and is closely tied to the Point Cadet seafood community. For a Trail visitor timing a trip around early May, the Blessing is a specific civic occasion worth attending.</p></div>
+<div class="card"><h3>Cruisin' the Coast</h3><p>Cruisin' the Coast is an annual vintage-car gathering (early October) that brings hundreds of thousands of visitors to the Mississippi Gulf Coast. Classic cars line Beach Boulevard; the corridor transforms for a week. The event began in 1996 and has grown into one of the largest classic-car gatherings in the country. For a visitor who enjoys car culture or a specifically animated Beach Boulevard week, Cruisin' is notable; for those who prefer quieter visits, this week is one to avoid.</p></div>
+<div class="card"><h3>Mississippi Gulf Coast Blues Festival</h3><p>The Mississippi Gulf Coast Blues Festival (annually in September) brings blues performers to Biloxi. The Mississippi Gulf Coast carries a distinct coastal-blues tradition that complements the Mississippi Delta blues tradition inland. For music-interested visitors, the September festival is one of the Coast's clearest musical-cultural events.</p></div>
+<div class="card"><h3>The casino nightlife</h3><p>Biloxi's casino-hotel properties operate full-service entertainment year-round: nightclub acts, concerts, comedy, lounge performers. The Beau Rivage theater hosts headliner acts. Hard Rock Biloxi carries concerts at its Hard Rock Live venue. For a visitor interested in casino nightlife, the Beach Boulevard corridor offers a specific entertainment ecosystem that runs 24 hours and handles substantial Weekend-and-holiday visitor demand.</p></div>
+<div class="card"><h3>The Vietnamese community's year</h3><p>The Vietnamese community on Point Cadet observes Tet (Vietnamese New Year, late January/early February), various Catholic and Buddhist religious observances, and community events centered on the Vietnamese Martyrs Catholic Church and Chua Van Duc Buddhist Temple. For a visitor interested in the community's civic life, Tet offers the clearest cultural occasion; outside of Tet, the community is quieter but still visible along the Oak Street corridor.</p></div>
+</div>
+</div>
+</section>
+
+<section id="voices">
+<div class="wrap">
+<span class="pill-sm">Chapter 14 · Trail voices</span>
+<h2>Four visitor voices</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>The first-time visitor</h3><p>"Walking Beauvoir in the afternoon, the Lighthouse at sunset, the Ohr-O'Keefe grounds the next morning — I felt like I had moved through several centuries of Biloxi's civic history in two days. The Katrina Memorial on the Town Green was quiet when I passed it, and that was the right time."</p></div>
+<div class="card"><h3>The returning Mississippian</h3><p>"I grew up in Jackson and came to Biloxi as a kid before Katrina. Returning after twenty years, the city is different but still recognizable. Beauvoir looks right. The Lighthouse looks right. The casino corridor is newer but still the Beach Boulevard I remember. The medical cannabis program is new but the city underneath it is the same."</p></div>
+<div class="card"><h3>The medical-cannabis patient</h3><p>"I live in Mobile and hold a Mississippi medical card. I come to Biloxi twice a month. The dispensary stop takes 20 minutes; the Trail stops take as long as I want. The combination is one of the clearer civic reads I know in Mississippi. Beach Boulevard at sunset after a Trail afternoon is one of my favorite things anywhere."</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="notes">
+<div class="wrap">
+<span class="pill-sm">Chapter 15 · Field notes</span>
+<h2>Four field notes from the Trail</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>1 · The Lighthouse at sunset</h3><p>The Lighthouse's median placement means you can shoot it with Beach Boulevard traffic in the foreground and the Mississippi Sound in the background. Sunset gives the best light; the gulf-side sky lights up behind the tower. Parking is available at the Biloxi Visitors Center (1050 Beach Blvd) directly next to the lighthouse.</p></div>
+<div class="card"><h3>2 · Beauvoir's gardens before the house</h3><p>Beauvoir's grounds — 51 acres of live oaks and formal gardens — can be walked without a house ticket for a brief visit. For a Trail visitor on a tight schedule, the grounds alone capture much of the Beauvoir civic texture. For a deeper visit, the house interior adds Jefferson Davis-era specifics and the Katrina rebuild story.</p></div>
+<div class="card"><h3>3 · Ohr-O'Keefe's trees</h3><p>The Frank Gehry campus is designed around ancient live oak trees that survived Katrina. Several of the trees are more than 300 years old; one, the "Pod" tree, has a trunk whose circumference exceeds 20 feet. Walking the campus for the architecture alone takes about 30 minutes; a full visit including the Ohr pottery collection runs closer to 90.</p></div>
+<div class="card"><h3>4 · Point Cadet's working waterfront</h3><p>Walking Point Cadet from the Isle of Capri west to the Biloxi Seafood Industry Museum takes about 20 minutes and crosses one of the richer civic texts in the city — casinos, Vietnamese religious community, surviving fishing fleet, Seafood Museum, Oak Street restaurants. For a visitor who wants a dense civic reading in a short walk, Point Cadet is the single densest option on the Trail.</p></div>
+</div>
+</div>
+</section>
+
+<section id="closing">
+<div class="wrap">
+<span class="pill-sm">Chapter 16 · Closing thoughts</span>
+<h2>Four closing thoughts</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>1 · The Trail is a civic reading</h3><p>This Trail documents Biloxi as a civic landscape, not primarily as a cannabis destination. The cannabis layer is one new feature of the city. The Trail reads the full civic breadth around it — Lighthouse, Beauvoir, Keesler, Ohr-O'Keefe, Point Cadet, the Vietnamese community, the casino corridor, the two storms, the long civic arc.</p></div>
+<div class="card"><h3>2 · Biloxi rewards specific curiosity</h3><p>Visitors who come to Biloxi expecting Nashville or New Orleans miss what Biloxi is. Visitors who come expecting a Mississippi Gulf Coast city with its own specific texture — more layered than tourist-city stereotypes allow, more interesting than "casino town" captures — find it. The Trail is designed for the latter visitor.</p></div>
+<div class="card"><h3>3 · The two storms frame everything</h3><p>Camille (1969) and Katrina (2005) are not just historical events; they are organizing principles of Biloxi civic memory. A Trail visitor who leaves without understanding the storms' place in the city's story has missed the main through-line.</p></div>
+<div class="card"><h3>4 · Return visits reward</h3><p>Biloxi is a city that reveals itself over multiple visits. First visit: the obvious icons (Lighthouse, Beauvoir, Ohr-O'Keefe). Second visit: the subtler layers (Point Cadet seafood community, Vietnamese religious sites, Keesler perimeter, Mardi Gras Museum, Shuckers Park). Third visit: the quieter neighborhoods, the inland civic texture, the long walks along Back Bay. If this Trail has worked, a return visit is probable.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="extended1">
+<div class="wrap">
+<span class="pill-sm">Chapter 17 · Extended readings I</span>
+<h2>Six additional civic readings</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>A · The Old Brick House</h3><p>The Old Brick House at 410 E. Bayview Avenue is one of Biloxi's oldest standing buildings — built c. 1850 by John Henley, a former Biloxi sheriff and mayor. The structure survived Hurricane Camille (1969), Hurricane Katrina (2005), and lesser storms. For a visitor interested in Biloxi's deepest-layer domestic architecture, the Old Brick House is one of the oldest viewable structures. Address conflicts across sources (some archives cite 622 Bayview Ave); the NRHP listing gives 410 E. Bayview Avenue.</p></div>
+<div class="card"><h3>B · Deer Island</h3><p>Deer Island is a 400+-acre barrier island directly offshore from Biloxi, accessible only by boat. The island has had intermittent settlement and development; today it is largely uninhabited and preserved as natural barrier habitat. For a visitor with access to a small boat or a chartered trip, Deer Island offers a reading of the natural shoreline that Beach Boulevard's urban edge does not provide.</p></div>
+<div class="card"><h3>C · Ship Island (Gulf Islands National Seashore)</h3><p>Ship Island, a barrier island 12 miles south of Biloxi in the Gulf Islands National Seashore, is accessible via seasonal ferry from Gulfport. The island carries Fort Massachusetts (a Civil War-era masonry fort built 1859-1866) and preserved barrier-island habitat. The Gulf Islands National Seashore is federal property; cannabis is prohibited regardless of state law.</p></div>
+<div class="card"><h3>D · Walter Anderson Museum of Art (Ocean Springs)</h3><p>The Walter Anderson Museum of Art in Ocean Springs (10 minutes east of Biloxi) houses the work of Walter Inglis Anderson (1903-1965), a notable Mississippi Gulf Coast artist. For a visitor taking a day trip east from Biloxi, the Walter Anderson Museum is a natural pairing with the Ohr-O'Keefe visit.</p></div>
+<div class="card"><h3>E · The Shrimp Tour Train</h3><p>The Biloxi Shrimping Trip operates a seasonal tour from the Biloxi Small Craft Harbor, demonstrating commercial shrimping and the Gulf of Mexico shrimp ecosystem. For a Trail visitor interested in the working-waterfront heritage, the Shrimp Tour is a specific hands-on reading complementing the Biloxi Seafood Industry Museum.</p></div>
+<div class="card"><h3>F · The Katrina watermarks</h3><p>Several buildings around Biloxi carry painted or plaque-marked watermarks indicating the August 29, 2005 Katrina storm-surge level at that specific location. Watermarks on several surviving historic buildings run 10-15 feet above ground level; on some beachfront buildings, 20+ feet. These markers are one of the quietest and most-specific civic readings of Katrina's physical impact. For a visitor who wants to understand the storm's actual scale, the watermarks communicate it more directly than any statistic.</p></div>
+</div>
+</div>
+</section>
+
+<section id="extended2">
+<div class="wrap">
+<span class="pill-sm">Chapter 18 · Extended readings II</span>
+<h2>Six more additional civic readings</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>G · Mary Mahoney's Old French House</h3><p>Mary Mahoney's Old French House restaurant (established 1964 at 110 Rue Magnolia) operates in a 1737 French colonial building, one of the oldest surviving structures on the Mississippi Gulf Coast. The restaurant has carried Biloxi's fine-dining tradition for more than 60 years and is a civic institution. The 1737 building itself — a French colonial cottage — is a rare surviving example of French colonial architecture in the region.</p></div>
+<div class="card"><h3>H · Palace Casino</h3><p>Palace Casino Resort, formerly Grand Biloxi and before that Palace Casino, has operated under various names since 1992. It sits inland rather than on Beach Boulevard — a reminder that some Biloxi casinos were always inland rather than beachside. The casino's shifting ownership and branding over three decades traces the broader Mississippi casino industry's consolidation and rebranding.</p></div>
+<div class="card"><h3>I · Hard Rock Biloxi</h3><p>Hard Rock Biloxi opened on June 30, 2007, having been originally scheduled to open earlier in 2005 before Hurricane Katrina destroyed much of its under-construction infrastructure. The property occupies a prominent Beach Boulevard site and is one of the post-Katrina land-based casino rebuilds that defines the modern Beach Boulevard. For a visitor interested in the post-Katrina casino era, Hard Rock Biloxi is one of the clearest examples.</p></div>
+<div class="card"><h3>J · Beau Rivage Resort &amp; Casino</h3><p>Beau Rivage Resort &amp; Casino opened on March 16, 1999, as the first large-scale resort-model casino on the Mississippi Gulf Coast. Owned by MGM Resorts International, it is one of the Coast's defining properties. Katrina heavily damaged the facility; it reopened on August 29, 2006 — exactly one year after Katrina's landfall. The intentional one-year-later reopening made Beau Rivage one of the signature civic moments of Mississippi's Katrina recovery.</p></div>
+<div class="card"><h3>K · The Biloxi Civil Rights Memorial</h3><p>The Biloxi Civil Rights Memorial on Beach Boulevard commemorates the April 1960 "wade-in" protests at the Biloxi beach, in which Black civic activists led by Dr. Gilbert Mason challenged the city's segregation of the public beach. Violent attacks on the wade-in participants drew national attention. The memorial honors the organizers and participants and situates Biloxi within the broader Mississippi civil rights history. For a visitor reading Biloxi's full civic texture, the Civil Rights Memorial is a specific stop worth adding to a Beach Boulevard walk.</p></div>
+<div class="card"><h3>L · The Pleasant Reed House</h3><p>The Pleasant Reed House, located on the Ohr-O'Keefe Museum campus at 386 Beach Boulevard, is a replica of the home built c. 1887 by Pleasant Reed, a formerly enslaved carpenter who built the house for his family on the same Beach Boulevard property. The original was destroyed by Katrina; the replica was built as part of the Ohr-O'Keefe rebuild. The Reed House reading sits inside the Ohr-O'Keefe visit and offers one of the Trail's more-specific African-American civic readings.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="extended3">
+<div class="wrap">
+<span class="pill-sm">Chapter 19 · Extended readings III</span>
+<h2>Five final extended readings</h2>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>M · Biloxi City Hall</h3><p>Biloxi City Hall, at 140 Lameuse Street downtown, anchors the civic district and serves as the operational center of city government. The building's modernist mid-century architecture reflects a generation of municipal construction common in Mississippi Gulf Coast cities. For a visitor reading Biloxi's municipal operation, City Hall is a quiet civic stop with limited visitor programming; pair with the Town Green and Vieux Marché walk.</p></div>
+<div class="card"><h3>N · Biloxi Visitors Center</h3><p>The Biloxi Visitors Center, at 1050 Beach Boulevard directly next to the Biloxi Lighthouse, serves as the city's primary tourism-information resource. It houses exhibits on Biloxi history, the gift shop for Lighthouse-branded merchandise, and visitor-services staff. The building itself is a post-Katrina rebuild that replaced an earlier structure.</p></div>
+<div class="card"><h3>O · The Biloxi Fire Museum</h3><p>The Biloxi Fire Museum, operated by the Biloxi Fire Department at the former Fire Station Number 2 (1298 Beach Boulevard), displays historical fire equipment, uniforms, and photographs documenting Biloxi's fire-service history from the late nineteenth century forward. For a visitor interested in Biloxi's civic-services history, the Fire Museum is a specific small-format stop.</p></div>
+<div class="card"><h3>P · Biloxi's three bridges</h3><p>Three bridges cross Back Bay from the Biloxi peninsula to the mainland and to D'Iberville: the Popp's Ferry Bridge (west), the I-110 crossing (central), and the Biloxi Bay Bridge (east). Each bridge has its own civic history — Popp's Ferry Bridge dates to the twentieth century; the I-110 bridge was built during the 1970s expansion of interstate access; the Biloxi Bay Bridge was destroyed by Katrina and rebuilt as a four-lane concrete span that opened in 2007. For a visitor driving around Biloxi, the three bridges are among the clearest post-Katrina civic infrastructure examples.</p></div>
+<div class="card"><h3>Q · The invitation to return</h3><p>Biloxi is a city that rewards specific curiosity and repeated visits. The Trail documents what a first or second visit can cover. A third visit would uncover the inland neighborhoods, the quieter civic walks, the seasonal events (Mardi Gras weekend, Blessing of the Fleet, Cruisin' the Coast, Mississippi Gulf Coast Blues Festival), and the texture that the first two visits set up but could not fully explore. If this Trail has worked, you will return — to Biloxi itself, or to this Trail as a planning document for the next visit.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="deepstops">
+<div class="wrap">
+<span class="pill-sm">Chapter 20 · Stops in deeper context</span>
+<h2>Seven stops in deeper historical context</h2>
+<p>Seven of the twelve Trail stops reward longer close readings. These supplement the brief stop descriptions in Chapter 4 with additional verifiable civic detail.</p>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>Beauvoir — the 1852 building and its three eras</h3><p>The Beauvoir building was constructed circa 1852 (sources commonly attribute construction to James Brown, a Madison County, Mississippi planter who is said to have commissioned the raised cottage as a summer retreat on the Gulf). Its design — a one-and-a-half-story raised cottage with a double gallery, hipped roof, and central-hall plan — is a textbook Mississippi Gulf Coast adaptation of the broader raised Louisiana cottage form. The property changed hands several times before Sarah Dorsey, a widow and author, purchased it in 1873; she invited Jefferson Davis to live there as a writer-in-residence in February 1877. Davis purchased Beauvoir from Dorsey in February 1879 for $5,500 and lived there until his death on December 6, 1889. His widow, Varina Davis, sold the property in 1902 to the Mississippi Division of the United Sons of Confederate Veterans for use as a Confederate veterans' home; it operated as a veterans' home until 1957, housing roughly 2,500 Confederate veterans and widows across its 55 years in that role. After 1957 it transitioned to its current function as a historic site and museum. The National Register of Historic Places listing came on September 3, 1971, and the National Historic Landmark designation on November 7, 1973. The 2008 reopening after Katrina restoration restored the structure to the Davis-era appearance, with the 1998 Jefferson Davis Presidential Library reopening on the same date. The property is 51 acres, fronting approximately 500 feet of Mississippi Sound shoreline.</p></div>
+<div class="card"><h3>Biloxi Lighthouse — 178 years of civic continuity</h3><p>The 1848 Biloxi Lighthouse is one of the earliest surviving cast-iron lighthouses in the American South and among the most-continuously-operated. Congress appropriated $12,000 for its construction on March 3, 1847. The tower was prefabricated in sections at the Murray and Hazelhurst Vulcan Works foundry in Baltimore, Maryland, shipped by schooner to Biloxi, and assembled on site. The original lighting apparatus was an oil-burning lamp; this was upgraded to a fourth-order Fresnel lens in 1856, replaced with a fifth-order Fresnel in 1920, and electrified in 1927. The lighthouse served as a Confederate signal station briefly during the Civil War before being decommissioned by the Confederate forces; Union forces reactivated it after the war. Its lightkeeper tenures are notable: Marcellus Howard was keeper from 1854 to 1865; Perry Younghans was appointed November 14, 1866 and died in 1867; his widow Maria Younghans was formally named keeper on December 6, 1867 and served until roughly 1918-1920 (sources vary on the exact year of her retirement), a tenure of about 51-53 years; her daughter Miranda Younghans succeeded her and retired on April 23, 1929, having stayed two years past the mandatory retirement age of 70. The light was automated in 1939. The combined Younghans mother-daughter tenure was approximately 62 years, among the longest in U.S. lighthouse history. The NRHP listing came on October 3, 1973 (reference 73001012). The tower appears on the official Biloxi city flag. Hurricane Katrina damaged the brick interior lining but the cast-iron exterior shell survived intact; restoration completed in 2010.</p></div>
+<div class="card"><h3>Ohr-O'Keefe Museum — the Mad Potter and his campus</h3><p>George Edgar Ohr (1857-1918), the "Mad Potter of Biloxi," produced roughly 10,000 pieces of hand-thrown pottery in a workshop near his downtown Biloxi home from about 1880 to 1909. His work — thin-walled, folded, crumpled, twisted, and glazed in unique techniques he developed himself — was largely unrecognized during his lifetime. He displayed his pieces at the 1904 World's Fair in St. Louis without commercial success. He stopped producing pottery around 1909, declaring he would not sell his work for less than it was worth; he worked at his son's auto repair garage until his death from throat cancer in 1918. His remaining pottery was discovered in 1972 by New Jersey antiques dealer James Carpenter, who had purchased the entire inventory from the Ohr family. By the 1980s Ohr was recognized as a major figure in American ceramic art. The museum was established in 1997 to house a collection donated by Biloxi's Annette O'Keefe; construction of the Frank Gehry-designed campus began in the early 2000s on a 4-acre Beach Boulevard site. Katrina destroyed the under-construction buildings on August 29, 2005 — fifteen months from scheduled opening. The decision to rebuild, announced within months of the storm, became one of the clearest post-Katrina civic commitments in Biloxi. The rebuilt campus opened November 6, 2010. Frank Gehry's design — five curvilinear stainless-steel-and-copper-clad buildings arranged to "dance" with the site's ancient live oak trees — is the only Gehry building in Mississippi and one of the clearest architectural statements on the Gulf Coast. The Pleasant Reed House reconstruction (on the same campus) honors Pleasant Reed, a formerly enslaved carpenter who built his family's home on the same Beach Boulevard property around 1887; the original Reed House was destroyed by Katrina.</p></div>
+<div class="card"><h3>Keesler AFB — the civilian-military seam</h3><p>Keesler Air Force Base is the clearest instance on the Mississippi Gulf Coast of a civilian-military economy that functions as a single integrated civic organism. The base's 28,000 annual Airmen trainees cycle through Biloxi; many return later for duty tours or retirement. The civilian support economy — housing landlords, restaurants, dry cleaners, bars, tattoo shops, barbers, car dealerships — is substantially organized around the base. Military families provide a large component of the Biloxi school population; the Biloxi Public School District receives federal impact aid reflecting the military-dependent enrollment. Base construction projects — new barracks, upgraded training facilities, medical center expansions — fuel the local construction economy. The 403rd Wing (Reserve), which operates WC-130J "Hurricane Hunter" weather-reconnaissance aircraft out of Keesler, is another layer: its Hurricane Hunters fly directly into Atlantic hurricanes to gather data that the National Hurricane Center uses in forecasting, including forecasts that protect Biloxi itself. The base's medical facility, Keesler Medical Center (81st Medical Group), provides healthcare to military dependents and retirees across the Mississippi Gulf Coast. Keesler's 85-year presence means that multiple generations of Biloxi residents have family ties to the base — as servicemembers, civilian employees, retirees, or contractors. For a Trail visitor reading Biloxi's civic structure, the base is not optional; it is a defining feature.</p></div>
+<div class="card"><h3>Point Cadet — the richest civic text on the peninsula</h3><p>Point Cadet is the most-layered civic text in Biloxi. In roughly a half-mile of walking, a visitor can read: the 1882 industrial seafood era (cannery sites, now mostly vacant lots); the Croatian-French-Polish-Cajun immigrant communities of the early twentieth century (surviving row houses, the former Slavonian Benevolent Association hall); the Vietnamese community that arrived after 1975 (Vietnamese Martyrs Catholic Church at 171 Oak Street dedicated in 2000, Chua Van Duc Buddhist Temple at 179 Oak Street dedicated in 2002); the Isle of Capri casino site (Mississippi's first dockside casino, opened August 1, 1992); the Biloxi Maritime and Seafood Industry Museum (115 1st Street); the still-active Back Bay shrimp fleet; and the 2005 Katrina devastation whose aftermath remains visible in vacant lots and rebuilt structures. The Vietnamese community's year includes Tet (late January/early February) as the clearest cultural occasion; Catholic observances center on the Vietnamese Martyrs Church, Buddhist observances on Chua Van Duc. Le Bakery at 280 Oak Street serves bánh mì, phở, and Vietnamese-French pastries. For a Trail visitor interested in the densest civic reading per step, Point Cadet is the single densest district on the peninsula.</p></div>
+<div class="card"><h3>Biloxi Town Green &amp; Katrina Memorial — the quiet civic hinge</h3><p>The Biloxi Town Green occupies a downtown block near Lameuse Street and Howard Avenue in the Vieux Marché. The Hurricane Katrina Memorial — a bronze and stone installation by artist Dennis Cadogan (some sources attribute the design to local civic groups working collaboratively; the installation is a civic memorial rather than a traditional art commission) — was unveiled on August 29, 2007, the second anniversary of Katrina's landfall. The memorial carries the names of Mississippi Gulf Coast residents who died in the storm, along with reflective passages about the storm's civic weight. The memorial is intentionally understated: no dramatic architecture, no large-scale sculptural centerpiece, just names, dates, and quiet civic acknowledgment. For a visitor who wants to understand how Biloxi holds its own memory of August 29, 2005, the Town Green at a quiet time of day — early morning or late afternoon — communicates it more clearly than any statistic. The memorial pairs well with the surrounding Vieux Marché walking: the quiet civic reflection moment, followed by the walkable downtown grid, followed by the Mardi Gras Museum's reminder that civic life continues through celebration as well as commemoration.</p></div>
+<div class="card"><h3>Biloxi Shuckers · Keesler Federal Park — the civic baseball stop</h3><p>The Biloxi Shuckers are a Double-A Southern League baseball club, the Milwaukee Brewers affiliate. The franchise relocated to Biloxi from Huntsville, Alabama after the 2014 season (the Huntsville Stars having played at Joe W. Davis Stadium there since 1985). The Shuckers opened the 2015 season on a 54-game road trip while MGM Park was being finished, then played their first home game on June 6, 2015 — a 14-inning win over the Mobile BayBears. The ballpark was named MGM Park from 2015 to 2023; MGM Resorts International's sponsorship ended in late 2023, and the park was renamed Keesler Federal Park in 2024 under a sponsorship agreement with Keesler Federal Credit Union. Capacity is 6,067. The park hosted the Southern League All-Star Game on June 18, 2019. The Shuckers' name honors Biloxi's oyster-shucking heritage from the Point Cadet cannery era. Game-day atmosphere is family-oriented with inexpensive tickets (typically $10-20), concessions emphasizing Gulf seafood (shrimp po'boys, oyster baskets), and appearances by Schooner the Shucker (team mascot) and Barnacle the Bluefish (companion mascot). For a Trail visitor on a summer evening, a Shuckers game pairs well with a Point Cadet walking afternoon and a late dinner in the Vieux Marché.</p></div>
+</div>
+</div>
+</section>
+
+<section id="civilrights">
+<div class="wrap">
+<span class="pill-sm">Chapter 21 · Civil rights on Beach Boulevard</span>
+<h2>The April 1960 wade-ins — Dr. Gilbert Mason and the Biloxi beach</h2>
+<p>Any complete reading of Biloxi's civic texture has to pass through the April 1960 "wade-in" protests at the public beach fronting U.S. Highway 90. Biloxi's twenty-six miles of man-made sand beach — one of the longest man-made beaches in the world, constructed from 1951 to 1954 to prevent erosion of the Highway 90 seawall — had, through the 1950s, been maintained as a de facto whites-only public space. Dr. Gilbert R. Mason Sr. (1928-2006), a Biloxi physician and civil rights organizer, had tested beach access in May 1959 by wading into the Mississippi Sound with his family and a few other Black residents; they were turned back by police but not arrested.</p>
+<p>On Sunday, April 24, 1960, Dr. Mason led a larger wade-in with about 125 Black Biloxians at the beach near the Biloxi Lighthouse. A crowd of several hundred white Biloxians attacked the wade-in participants with chains, pipes, and clubs; police intervened to stop the wade-in rather than the attackers. The violence continued into the night of April 24-25 across East Biloxi — one of the most severe racial-violence episodes in Mississippi outside the Delta that year. At least ten people were shot, two Black men were killed in the wider violence (Daisy and James Black, parents of six, were killed; sources vary on whether this was directly connected to the wade-in confrontation or to related violence that weekend); roughly fifty were hospitalized.</p>
+<p>Federal response was unusually swift. The U.S. Department of Justice, under Attorney General William P. Rogers, filed a federal lawsuit (<em>United States v. Harrison County, Mississippi</em>) on May 17, 1960, seeking to desegregate the Biloxi beach. The case, assigned to Judge Sidney Mize (U.S. District Court for the Southern District of Mississippi), moved slowly through the 1960s. Mason and others led additional wade-ins on June 23, 1963 and April 17, 1964. The federal court ultimately ruled, in August 1972, that the beach could not be racially segregated; by that point the practical desegregation had already occurred.</p>
+<p>The Biloxi Civil Rights Memorial on Beach Boulevard — a bronze and stone installation installed in 2009 near the site of the April 1960 confrontation — commemorates Dr. Mason, the wade-in participants, Daisy and James Black, and the broader civil rights struggle on the Mississippi Gulf Coast. Dr. Mason's 2000 memoir <em>Beaches, Blood, and Ballots: A Black Doctor's Civil Rights Struggle</em> (University Press of Mississippi) remains the primary first-person account of the wade-ins and their aftermath. For a Trail visitor walking Beach Boulevard, the Civil Rights Memorial — a short walk east of the Lighthouse — is one of the most consequential and most under-visited civic stops, and essential for any reading of Biloxi that moves beyond casino tourism.</p>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Dr. Gilbert Mason Sr. (1928-2006)</h3><p>Born in Jackson, Mississippi, educated at Tennessee State and Howard University College of Medicine, Mason established his medical practice in Biloxi in 1955. He led the Biloxi NAACP from 1961 forward, organized the wade-ins, and served as a central civil rights figure on the Mississippi Gulf Coast for four decades. His 2000 memoir and the 2009 memorial are the two public markers of his civic work.</p></div>
+<div class="card"><h3>The 1960 beach context</h3><p>The Biloxi public beach had been built as federal infrastructure under the Rivers and Harbors Act, using federal funds and federal land. The legal argument for desegregation rested on the federal-funding dimension more than on state civil-rights law — one of the reasons the Justice Department's involvement was both appropriate and effective. The April 1960 wade-in forced a confrontation between federal funding and local racial custom that eventually resolved in federal law's favor.</p></div>
+<div class="card"><h3>Wider Mississippi civil rights timeline</h3><p>The April 1960 wade-ins preceded Mississippi's most-documented civil rights violence: Medgar Evers's assassination (June 12, 1963, Jackson), the Freedom Summer murders of Chaney, Goodman, and Schwerner (June 21, 1964, Philadelphia), and the Selma-to-Montgomery march (March 1965, Alabama). The Biloxi wade-in sits early in that period as one of the Mississippi coast's clearest civil rights confrontations.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="seafoodhistory">
+<div class="wrap">
+<span class="pill-sm">Chapter 22 · The seafood economy</span>
+<h2>The seafood economy — a 150-year civic throughline</h2>
+<p>Biloxi was a seafood town for most of its civic history. The arc runs from 1848 fishing-village beginnings through the 1882 cannery opening at Point Cadet, the 1920s industrial peak, the mid-twentieth-century consolidation, the post-1975 Vietnamese community arrivals, the 2005 Katrina devastation, the 2010 Deepwater Horizon oil spill, and the contemporary small-fleet rebuild. For a visitor reading Biloxi's civic depth, the seafood arc is one of the longer-running and more-specific through-lines.</p>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>Origins (1840s-1880s)</h3><p>Biloxi's seafood economy began informally in the 1840s with Croatian and French immigrant fishing families working Mississippi Sound shrimp, oyster, and fin-fish grounds. The first commercial cannery — Lopez, Dukate &amp; Company — opened at Point Cadet in 1881 (some sources give 1882), initiating the industrial-scale operation that would define Biloxi through the twentieth century. By 1889, roughly a dozen canneries operated on the Point; Biloxi was being called "the seafood capital of the world" in promotional literature of the era.</p></div>
+<div class="card"><h3>Industrial peak (1900s-1940s)</h3><p>By 1904, Biloxi canneries processed more oysters than any other U.S. city; the industry employed thousands and anchored the Point Cadet economy. Croatian, Polish, French, and Cajun immigrant communities worked the canneries; many lived in Point Cadet row-houses within walking distance. The shrimp-cannery schooner fleet — distinctive two-masted sailing vessels — operated out of Biloxi harbor through the 1920s before gasoline engines replaced sail. Social institutions — the Slavonian Benevolent Association (founded 1894, chartered 1925), various ethnic Catholic parishes, the Blessing of the Fleet tradition dating from 1929 — organized the civic life around the industry.</p></div>
+<div class="card"><h3>Mid-century consolidation (1950s-1970s)</h3><p>After World War II, the seafood industry consolidated: freezer technology replaced canning, larger boats replaced smaller craft, and corporate processors replaced family operations. Hurricane Camille (August 17, 1969) damaged much of the Point Cadet infrastructure; several canneries never reopened. The industry entered a slow decline that continued through the 1970s. By 1975, roughly four large canneries operated at Point Cadet, down from twelve a generation earlier.</p></div>
+<div class="card"><h3>Vietnamese arrivals (1975-2005)</h3><p>After the fall of Saigon on April 30, 1975, Vietnamese refugees — many of them former fishermen from the South Vietnam coast — resettled across the Mississippi Gulf Coast. Richard Gollot, a Biloxi seafood businessman, sponsored a substantial number of Vietnamese families; so did local Catholic parishes. By 1980, several hundred Vietnamese-Americans lived in East Biloxi; by 2000, roughly 2,500. They joined the Croatian, Polish, French, and Cajun communities working the canneries and fishing fleets. The Vietnamese Martyrs Catholic Church (171 Oak Street, dedicated 2000) and Chua Van Duc Buddhist Temple (179 Oak Street, dedicated 2002) marked the community's civic maturity.</p></div>
+<div class="card"><h3>Katrina and Deepwater Horizon (2005-2010)</h3><p>Hurricane Katrina (August 29, 2005) devastated Point Cadet. Much of the surviving cannery and dock infrastructure was destroyed. Many Vietnamese-American families relocated to D'Iberville or elsewhere; the remainder rebuilt slowly. Less than five years later, the Deepwater Horizon oil spill (April 20, 2010) contaminated Gulf waters that Biloxi fishermen worked, triggering seasons-long closures and compensation claims that would take years to resolve. The combined disasters reduced the active Biloxi fleet to a fraction of its pre-2005 size.</p></div>
+<div class="card"><h3>Contemporary rebuild (2010-2026)</h3><p>The contemporary Biloxi seafood economy is substantially smaller than the pre-Katrina era but visible. A small Biloxi shrimp fleet operates out of Back Bay. Several processors continue family operations. The Biloxi Seafood Industry Museum (115 1st Street) documents the heritage. Vietnamese-American businesses along Oak Street carry the community's cultural presence. For a Trail visitor, the seafood economy is quieter than the casino corridor but still present — a civic layer that persists through the surface changes.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="keslerdeep">
+<div class="wrap">
+<span class="pill-sm">Chapter 23 · Keesler across eight decades</span>
+<h2>Keesler Air Force Base — a civic institution's long reading</h2>
+<p>Keesler Air Force Base is Mississippi's single largest employer and one of the Coast's defining civic institutions. Its 85-year presence runs through storms, wars, demographic shifts, and economic cycles. Six distinct eras define the base's civic texture.</p>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>Founding (1941)</h3><p>Keesler Army Air Field was activated on June 12, 1941 — six months before Pearl Harbor — as Army Air Corps Station No. 8, Aviation Mechanics School. The 832-acre site was the former Biloxi Country Club, which the Air Corps acquired for its proximity to deep-water training ranges in the Gulf and for its mild year-round climate. The base was officially named Keesler Army Airfield on August 25, 1941 for 2d Lt. Samuel Reeves Keesler Jr., a Mississippi aviator killed in action over France on October 9, 1918. First trainees arrived on July 25, 1941; by Pearl Harbor the base was already actively training aircraft mechanics.</p></div>
+<div class="card"><h3>WWII expansion (1941-1945)</h3><p>During World War II, Keesler became one of the largest Army Air Forces training installations in the United States, training more than 500,000 Airmen in aircraft mechanics, radio operation, and related specialties across the war years. The base grew rapidly: from an initial 832 acres to roughly 1,500 acres by 1945, with hundreds of buildings, extensive runways, and a civilian support economy that reshaped surrounding Biloxi. The 1944 hurricane that struck the Coast caused substantial damage to the base; emergency federal response restored operations within weeks.</p></div>
+<div class="card"><h3>Air Force transition (1948)</h3><p>The National Security Act of 1947 created the independent U.S. Air Force. Keesler was transferred from the Army to the new Air Force on January 13, 1948, and renamed Keesler Air Force Base. Post-war the base's mission evolved from aircraft mechanics toward electronics, radio, and radar training — the foundation of what would become Keesler's long-standing specialization in technical training. By 1955, Keesler trained roughly 20,000 Airmen per year.</p></div>
+<div class="card"><h3>Vietnam and Cold War (1965-1991)</h3><p>Keesler's technical training ramped up through the Vietnam War era and remained steady through the Cold War. The base added specializations in air traffic control, meteorology, computer systems, and electronic warfare. Through the 1970s and 1980s Keesler absorbed training missions from closed bases as the Air Force consolidated its training infrastructure. The 81st Training Wing was established at Keesler in 1963 and remains the base's principal operational command.</p></div>
+<div class="card"><h3>Katrina (2005)</h3><p>Hurricane Katrina (August 29, 2005) struck Keesler with Category 3 winds and significant surge from the adjacent Back Bay. The base's housing area was largely destroyed; training facilities took heavy damage; Keesler Medical Center was damaged but remained operational for post-storm care. The base evacuated non-essential personnel before the storm. Reconstruction took years: new privatized housing, rebuilt training facilities, and a redesigned medical center came online through 2006-2015. The post-Katrina base is substantially newer than the pre-Katrina one.</p></div>
+<div class="card"><h3>Contemporary mission (2015-2026)</h3><p>Keesler today occupies roughly 1,750 acres and trains more than 28,000 Airmen per year across 160+ career fields including electronics, cyber, air traffic control, meteorology, medical administration, and other technical specialties. The 81st Training Wing remains the base's principal command; the 403rd Wing (Reserve) operates the WC-130J "Hurricane Hunter" aircraft out of Keesler. The base contributes roughly $2 billion per year to the Mississippi Gulf Coast economy and houses a civilian and military community of roughly 20,000 people. For a Trail visitor, the base is primarily visible from outside the gates; access requires sponsorship or specific events (air shows, Thunderbird demonstrations, open houses).</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="katrina20">
+<div class="wrap">
+<span class="pill-sm">Chapter 24 · Katrina as a 20-year civic project</span>
+<h2>The Katrina recovery — the long twenty-year civic project</h2>
+<p>Hurricane Katrina (August 29, 2005) remains the defining hinge of modern Biloxi civic memory. The twenty years since the storm have been a continuous rebuild project across housing, infrastructure, culture, and economy. The recovery runs in overlapping phases rather than a single arc.</p>
+<div class="row" style="grid-template-columns:1fr;gap:20px;margin-top:20px">
+<div class="card"><h3>Immediate response (August 2005 - December 2005)</h3><p>FEMA trailers, debris removal, and emergency housing dominated the first four months. Residents returned to find roughly three-quarters of the Biloxi peninsula inundated or destroyed. The Mississippi death toll from Katrina reached 238. Volunteer organizations — including a large Habitat for Humanity presence — arrived to assist. President George W. Bush visited Biloxi on September 2, 2005. The federal Road Home program and Mississippi Development Authority disaster-relief programs began distributing grants.</p></div>
+<div class="card"><h3>First-wave casino rebuilds (2005-2007)</h3><p>The casino industry led the first wave of large-capital rebuilds. The Mississippi Legislature's October 2005 special session allowed casinos to rebuild on land rather than on barges — a reversal of the 1992 dockside-only law. Beau Rivage reopened on August 29, 2006 (one year after Katrina's landfall, intentionally). Hard Rock Biloxi opened June 30, 2007. The IP, Palace, and other properties reopened in rolling fashion through 2007-2008. The casino industry's rebuild happened substantially faster than the residential rebuild.</p></div>
+<div class="card"><h3>Cultural and civic rebuilds (2007-2010)</h3><p>The Biloxi Town Green Katrina Memorial was installed on the storm's second anniversary in 2007. Beauvoir reopened on June 3, 2008 after extensive restoration using federal preservation funds. The Biloxi Bay Bridge (destroyed by Katrina) was replaced by a four-lane concrete span that opened on November 1, 2007. The Ohr-O'Keefe Museum's Frank Gehry campus opened on November 6, 2010 — more than five years after Katrina destroyed the original under-construction site. The civic recovery took substantially longer than the casino recovery, but mattered more to the civic texture of the city.</p></div>
+<div class="card"><h3>Residential rebuild (2007-2015)</h3><p>Residential rebuilding took the longest and remained incomplete for roughly a decade. Mississippi's Road Home grants, federal disaster recovery funds, and private insurance drove the rebuild. Many long-time Biloxi residents never returned; new residents, often with insurance settlements, built elevated homes meeting post-Katrina flood-plain requirements. By 2015, roughly 90 percent of the pre-Katrina housing stock had been replaced; the city's demographic composition had shifted noticeably. Point Cadet's Vietnamese-American population decreased by roughly a third as many families relocated to D'Iberville.</p></div>
+<div class="card"><h3>Infrastructure and institutions (2010-2020)</h3><p>The second decade of recovery emphasized infrastructure and institutional rebuilding. Keesler AFB completed its housing privatization and rebuilt training facilities. Public schools were rebuilt. The city's stormwater and sewer infrastructure was upgraded to post-Katrina flood standards. The Biloxi Shuckers Double-A baseball club began play at MGM Park (now Keesler Federal Park) in June 2015, a specifically civic recovery marker. The Biloxi Civil Rights Memorial on Beach Boulevard was installed in 2009, marking a different civic reckoning alongside the storm recovery.</p></div>
+<div class="card"><h3>Contemporary (2020-2026)</h3><p>The third-decade recovery has emphasized long-term resilience, climate adaptation, and layered new civic uses. The Mississippi medical cannabis program launched in January 2023 under SB 2095 — one new civic layer among many. Sea-level rise and hurricane frequency continue to drive infrastructure planning. Biloxi's 2026 annual hurricane planning and civic defense budget runs substantially higher than the pre-2005 era. The storm anniversary (August 29) remains a civic observance day, with public memorials and quiet civic reflection. For a Trail visitor twenty-one years after the storm, the Katrina recovery is both completed and ongoing — completed structurally, ongoing culturally.</p></div>
+<div class="card"><h3>The 20-year anniversary (2025)</h3><p>The twentieth anniversary of Katrina's landfall, August 29, 2025, brought a series of commemorative events across the Mississippi Gulf Coast. The City of Biloxi hosted a civic ceremony at the Town Green Katrina Memorial; the Sun Herald published an anniversary edition with retrospectives from residents who lived through the storm. Beauvoir's annual observance acknowledged its own reopening on June 3, 2008 — nearly three years after the storm. The Ohr-O'Keefe Museum displayed photographs of the destroyed under-construction campus alongside the current Frank Gehry buildings. For many Coast residents, the twentieth anniversary marked a cultural transition: the storm had moved from active civic project to settled civic memory. The physical reconstruction was substantially complete; the cultural memory was now the civic heritage of a next generation that mostly had not lived through the storm itself.</p></div>
+<div class="card"><h3>What a Trail visitor sees in 2026</h3><p>Twenty-one years after Katrina, the Biloxi peninsula is a largely rebuilt city with visible scars and visible resilience. Vacant lots on Beach Boulevard and in Point Cadet mark where buildings once stood that were never replaced. Elevated post-Katrina homes — built to new flood-plain requirements with first floors raised eight to twelve feet above grade — are visible across East Biloxi. The Frank Gehry Ohr-O'Keefe campus, opened November 6, 2010, stands as the clearest architectural statement that the storm did not define Biloxi's cultural future. Beau Rivage, Hard Rock, and the other rebuilt casinos look newer than their mainland Mississippi counterparts because they are. Beauvoir and the Biloxi Lighthouse look as they did before the storm because they were painstakingly restored to their pre-Katrina appearance. For a Trail visitor reading the civic texture of Biloxi in 2026, both layers are present: the storm's scars and the city's rebuild. Neither erases the other.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band navy" id="companion">
+<div class="wrap">
+<span class="pill-sm">Chapter 25 · Guide companion</span>
+<h2>The Biloxi Dispensary Guide companion</h2>
+<p>Alongside this cultural Trail, Dispensary.Reviews publishes the annual Biloxi Dispensary Guide — Mississippi's medical cannabis program under SB 2095, the MDOH/MDOR dual-agency licensing structure, the Biloxi-area dispensary roster, the tax picture, the review rubric, the Law cards, and the twelve interactive-map pins of verified or directory-listed Biloxi dispensaries. If the Trail is the civic reading of the city, the Guide is the retail reading of the medical cannabis program that now operates within it.</p>
+<a class="btn gold" href="/city/biloxi/" style="margin-top:12px">Open the Biloxi Dispensary Guide →</a>
+</div>
+</section>
+
+<section id="refs">
+<div class="wrap">
+<span class="pill-sm">Chapter 26 · References</span>
+<h2>Primary-source references</h2>
+<div class="refs" style="margin-top:20px">
+<ol>
+<li><a href="https://biloxi.ms.us/">City of Biloxi · biloxi.ms.us</a></li>
+<li><a href="https://www.upress.state.ms.us/Books/B/Beaches-Blood-and-Ballots">Gilbert R. Mason Sr., <em>Beaches, Blood, and Ballots</em> (UPM 2000)</a></li>
+<li><a href="https://msgulfcoastcivilrights.org/">Mississippi Gulf Coast Civil Rights Memorial · msgulfcoastcivilrights.org</a></li>
+<li><a href="https://www.justice.gov/crt/history-federal-voting-rights-laws">U.S. Department of Justice · Civil Rights Division history</a></li>
+<li><a href="https://www.msgulfcoast.org/mardi-gras/">Gulf Coast Carnival Association · Biloxi Mardi Gras history</a></li>
+<li><a href="https://www.mdah.ms.gov/">Mississippi Department of Archives &amp; History · MDAH</a></li>
+<li><a href="https://www.nps.gov/nr/">National Register of Historic Places · NPS</a></li>
+<li><a href="https://www.cruisinthecoast.com/">Cruisin' the Coast · official</a></li>
+<li><a href="https://beaurivage.mgmresorts.com/">Beau Rivage Resort &amp; Casino</a></li>
+<li><a href="https://www.hardrockhotelbiloxi.com/">Hard Rock Hotel &amp; Casino Biloxi</a></li>
+<li><a href="https://www.msgaming.gov/">Mississippi Gaming Commission</a></li>
+<li><a href="https://www.ms.gov/">Mississippi.gov · state government portal</a></li>
+<li><a href="https://www.ncei.noaa.gov/">NOAA National Centers for Environmental Information · hurricane climatology</a></li>
+<li><a href="https://www.fema.gov/">FEMA · Federal Emergency Management Agency</a></li>
+<li><a href="https://www.nhc.noaa.gov/data/tcr/AL122005_Katrina.pdf">National Hurricane Center · Katrina Tropical Cyclone Report</a></li>
+<li><a href="https://www.sunherald.com/news/local/hurricane-katrina/">Sun Herald · Hurricane Katrina 20th Anniversary Coverage</a></li>
+<li><a href="https://www.milb.com/biloxi/ballpark">Keesler Federal Park · Biloxi Shuckers ballpark history</a></li>
+<li><a href="https://discover.biloxi.ms.us/">Visit Biloxi · discover.biloxi.ms.us</a></li>
+<li><a href="https://www.keesler.af.mil/">Keesler Air Force Base · keesler.af.mil</a></li>
+<li><a href="https://georgeohr.org/">Ohr-O'Keefe Museum of Art · georgeohr.org</a></li>
+<li><a href="https://visitbeauvoir.com/">Beauvoir · Jefferson Davis Home &amp; Presidential Library</a></li>
+<li><a href="https://msgulfcoastheritage.ms.gov/historic/sites/biloxi-lighthouse-park/">Biloxi Lighthouse · Mississippi Gulf Coast Heritage</a></li>
+<li><a href="https://www.milb.com/biloxi">Biloxi Shuckers · milb.com/biloxi</a></li>
+<li><a href="https://maritimemuseum.org/">Biloxi Maritime &amp; Seafood Industry Museum</a></li>
+<li><a href="https://www.nps.gov/guis/">Gulf Islands National Seashore · National Park Service</a></li>
+<li><a href="https://www.weather.gov/lix/katrina_anniversary">Hurricane Katrina · National Weather Service</a></li>
+<li><a href="https://www.weather.gov/lix/camille">Hurricane Camille · National Weather Service</a></li>
+<li><a href="https://www.msema.org/">Mississippi Emergency Management Agency · MEMA</a></li>
+<li><a href="https://www.nationalregister.sc.gov/NewMississippi/HarrisonCounty.htm">Mississippi NRHP listings · National Register</a></li>
+<li><a href="https://medicalcannabis.ms.gov/">Mississippi Medical Cannabis Program</a></li>
+<li><a href="https://msdh.ms.gov/msdhsite/_static/43,0,420.html">Mississippi Department of Health · MDOH</a></li>
+<li><a href="https://www.dor.ms.gov/">Mississippi Department of Revenue · MDOR</a></li>
+<li><a href="https://mississippitoday.org/">Mississippi Today · mississippitoday.org</a></li>
+<li><a href="https://www.sunherald.com/">Sun Herald · Mississippi Gulf Coast</a></li>
+<li><a href="https://ballotpedia.org/Mississippi_Initiative_65,_Medical_Marijuana_Amendment_(2020)">Ballotpedia · Mississippi Initiative 65 (2020)</a></li>
+<li><a href="https://courts.ms.gov/">Mississippi Supreme Court · Butler v. Watson (May 14 2021)</a></li>
+<li><a href="https://billstatus.ls.state.ms.us/2022/pdf/history/SB/SB2095.xml">SB 2095 · Mississippi Medical Cannabis Act</a></li>
+<li><a href="https://www.census.gov/quickfacts/fact/table/biloxicitymississippi/">U.S. Census Bureau · Biloxi QuickFacts</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Biloxi,_Mississippi">Wikipedia · Biloxi, Mississippi</a></li>
+</ol>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<p>Dispensary.Reviews · 2026 Biloxi Cannabis Trail · a Mystic Ventures, LLC publication. <a href="/">Home</a> · <a href="/city/biloxi/">Biloxi Dispensary Guide</a> · <a href="/trail/">Trail directory</a> · <a href="mailto:editor@dispensary.reviews">Editor</a></p>
+</div>
+</footer>
+
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){var _el=document.getElementById('blxtmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
+
+var map = L.map('blxtmap').setView([30.3960, -88.8853], 12);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(map);
+
+var stops = [
+  {num:1, name:'Beauvoir · Jefferson Davis Home', addr:'2244 Beach Blvd · NHL Nov 7 1973 · reopened June 3 2008', lat:30.39230, lng:-88.95140},
+  {num:2, name:'Biloxi Lighthouse', addr:'US-90 at Porter Ave · 1848 cast-iron tower · NRHP Oct 3 1973', lat:30.39350, lng:-88.89236},
+  {num:3, name:'Ohr-O\'Keefe Museum of Art', addr:'386 Beach Blvd · Frank Gehry · opened Nov 6 2010', lat:30.39434, lng:-88.90222},
+  {num:4, name:'Keesler Air Force Base', addr:'activated June 12 1941 · AFB since Jan 13 1948', lat:30.40860, lng:-88.92410},
+  {num:5, name:'Biloxi Town Green / Katrina Memorial', addr:'Lameuse at Howard · memorial installed 2007', lat:30.39540, lng:-88.89900},
+  {num:6, name:'Vieux Marché / Downtown', addr:'Howard Avenue commercial corridor', lat:30.39580, lng:-88.89530},
+  {num:7, name:'Mardi Gras Museum · Magnolia Hotel', addr:'downtown Biloxi · tradition since 1908', lat:30.39420, lng:-88.89250},
+  {num:8, name:'Point Cadet · Vietnamese community', addr:'Oak Street · community established post-1975', lat:30.39500, lng:-88.86800},
+  {num:9, name:'Biloxi Seafood Industry Museum', addr:'115 1st Street · Point Cadet', lat:30.39450, lng:-88.87050},
+  {num:10, name:'Keesler Federal Park (Biloxi Shuckers)', addr:'home of Biloxi Shuckers since June 6 2015 · 6,067 cap.', lat:30.39700, lng:-88.87800},
+  {num:11, name:'Back Bay · shrimp fleet remnants', addr:'north shore · Back Bay Boulevard', lat:30.41800, lng:-88.89500},
+  {num:12, name:'Point Cadet Pier · Blessing of the Fleet', addr:'1st Sunday in May · tradition since 1929', lat:30.39320, lng:-88.86500}
+];
+
+stops.forEach(s => {
+  var icon = L.divIcon({
+    html: `<div style="background:#b89245;color:#2b2010;width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px">${s.num}</div>`,
+    className: '', iconSize:[28,28], iconAnchor:[14,14]
+  });
+  L.marker([s.lat, s.lng], {icon}).addTo(map).bindPopup(`<strong>${s.num}. ${s.name}</strong><br><small>${s.addr}</small>`);
+});
+
+window.findNearest = function() {
+  if (!navigator.geolocation) {
+    document.getElementById('findstat').textContent = 'Geolocation not supported in this browser.';
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(function(p){
+    var lat = p.coords.latitude, lng = p.coords.longitude;
+    map.setView([lat, lng], 13);
+    L.marker([lat, lng]).addTo(map).bindPopup('You are here').openPopup();
+    var nearest = stops[0], best = Infinity;
+    stops.forEach(function(s){
+      var d = Math.sqrt(Math.pow(s.lat-lat,2) + Math.pow(s.lng-lng,2));
+      if (d < best) { best = d; nearest = s; }
+    });
+    document.getElementById('findstat').textContent = 'Nearest Trail stop: ' + nearest.num + '. ' + nearest.name + ' — ' + nearest.addr;
+  }, function(){
+    document.getElementById('findstat').textContent = 'Could not get your location.';
+  });
+};
+
+}_init();})();
+</script>
+
+</body>
+</html>
