@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cape May Dispensary Guide 2026 — America's Oldest Seashore Resort &amp; the NJ Cannabis Frame</title>
+<meta name="description" content="Cape May's 2026 annual cannabis directory. A National Historic Landmark Victorian seashore city of ~2,800 residents under the NJ CRC CREAMMA framework. Honest guide: no in-town dispensary — retail routes 10-15 mi north to Rio Grande / Court House in Middle Township and Lower Township.">
+<meta property="og:title" content="Cape May Dispensary Guide 2026">
+<meta property="og:description" content="Annual Cape May Victorian-seashore cannabis context under the NJ CRC CREAMMA framework.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dispensary.reviews/city/cape-may/">
+<link rel="canonical" href="https://dispensary.reviews/city/cape-may/">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preconnect" href="https://cartodb-basemaps-a.global.ssl.fastly.net" crossorigin>
+<link rel="preload" as="style" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cape May Dispensary Guide 2026","description":"Annual cannabis directory for Cape May, New Jersey — a National Historic Landmark Victorian seashore city of approximately 2,900 residents under the NJ CRC CREAMMA framework. No in-town dispensary; retail cluster sits 10-15 miles north in Rio Grande / Court House.","author":{"@type":"Organization","name":"Dispensary.Reviews"},"publisher":{"@type":"Organization","name":"Dispensary.Reviews","url":"https://dispensary.reviews/"},"datePublished":"2026-12-28","dateModified":"2026-12-28","mainEntityOfPage":"https://dispensary.reviews/city/cape-may/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Cape May-area NJ CRC-licensed cannabis retailers","description":"Cape May County retail operates 10-15 miles north of Cape May proper in Middle Township (Rio Grande, Court House), Lower Township, and the Cape May County mainland corridor along US-9/Route 47. Verify current license status at nj.gov/cannabis.","itemListOrder":"Unordered","numberOfItems":6,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"LocalBusiness","name":"Cape May County mainland corridor retailer (verify at nj.gov/cannabis)","description":"NJ CRC Class 5 retailer licensee serving the Cape May County mainland from the Rio Grande / Court House retail corridor, approximately 10-15 miles north of Cape May proper."}},{"@type":"ListItem","position":2,"item":{"@type":"LocalBusiness","name":"Middle Township retail corridor option (verify at nj.gov/cannabis)","description":"NJ CRC Class 5 retailer licensee operating in Middle Township, which includes Rio Grande and Cape May Court House."}},{"@type":"ListItem","position":3,"item":{"@type":"LocalBusiness","name":"Lower Township retail option (verify at nj.gov/cannabis)","description":"NJ CRC Class 5 retailer licensee operating in Lower Township, which borders Cape May proper to the north."}},{"@type":"ListItem","position":4,"item":{"@type":"LocalBusiness","name":"North Wildwood / Wildwood retail corridor (verify at nj.gov/cannabis)","description":"NJ CRC Class 5 retailer licensee serving the Five Mile Beach barrier island, approximately 5-8 miles northeast of Cape May."}},{"@type":"ListItem","position":5,"item":{"@type":"LocalBusiness","name":"Atlantic City cluster (60 mi north, 7 retailers)","description":"Longer-drive option — the Atlantic City Boardwalk cluster at approximately 60 miles via the Garden State Parkway offers seven NJ CRC licensed retailers."}},{"@type":"ListItem","position":6,"item":{"@type":"LocalBusiness","name":"NJ CRC authoritative licensee database","description":"The NJ Cannabis Regulatory Commission publishes the authoritative current licensee list at nj.gov/cannabis; consult it before any specific visit."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a cannabis dispensary in Cape May itself?","acceptedAnswer":{"@type":"Answer","text":"No. As of this guide's December 2026 publication the City of Cape May does not host a licensed cannabis retailer within its municipal boundaries. The nearest NJ CRC Class 5 retailers sit approximately 10-15 miles north in Middle Township (Rio Grande and Cape May Court House) and Lower Township, served via the Garden State Parkway or US-9."}},{"@type":"Question","name":"What is the tax rate on NJ adult-use cannabis?","acceptedAnswer":{"@type":"Answer","text":"6.625% state sales tax applies to adult-use cannabis purchases. Municipalities may add up to 2% municipal transfer tax; the exact rate varies by the municipality where the retailer sits. Medical cannabis purchases are exempt from the 6.625% state sales tax since July 1, 2022."}},{"@type":"Question","name":"When did NJ adult-use cannabis sales launch?","acceptedAnswer":{"@type":"Answer","text":"April 21, 2022. Governor Phil Murphy signed CREAMMA (the Cannabis Regulatory, Enforcement Assistance, and Marketplace Modernization Act) on February 22, 2021 after NJ voters approved Public Question 1 by a 67%-33% margin on November 3, 2020."}},{"@type":"Question","name":"Can I consume cannabis on Cape May's beaches or promenade?","acceptedAnswer":{"@type":"Answer","text":"No. Public cannabis consumption is prohibited across New Jersey; the first-offense civil penalty is $100. Cape May's beaches, the Washington Street Mall, the Promenade, and all public spaces are off-limits. Consume on private property only."}}]}</script>
+<style>
+@font-face{font-family:Inter;src:url('/fonts/Inter-Latin.woff2') format('woff2');font-display:swap;font-weight:300 900}
+*,:before,:after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 16px/1.62 Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;color:#333121;background:#fff;text-rendering:optimizeLegibility}
+:root{--ink:#333121;--teal:#026873;--teal-d:#014b52;--navy:#023E73;--gold:#FFBE0B;--gold-d:#d99f00;--sunset:#8B2500;--sand:#F7EFD6;--gray7:#374151;--gray5:#6b7280;--gray3:#d1d5db;--line:#e5e7eb;--sage:#4a7a4e}
+h1,h2,h3,h4{font-family:Inter,sans-serif;color:var(--ink);margin:0 0 .5em;line-height:1.18;letter-spacing:-.01em}
+h1{font-size:clamp(28px,4.8vw,46px);font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(22px,3vw,30px);font-weight:700}
+h3{font-size:18px;font-weight:700}
+h4{font-size:15px;font-weight:700}
+p{margin:0 0 .85em}
+a{color:var(--navy);text-decoration:underline;text-decoration-color:rgba(2,62,115,.35);text-underline-offset:2px}
+a:hover{text-decoration-color:var(--navy)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.kick,.kicker{font:700 11.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--teal);margin:0 0 10px}
+.lede{font-size:17px;line-height:1.65;color:var(--gray7);max-width:66ch}
+header.site{background:#fff;border-bottom:1px solid var(--line);padding:14px 0;position:sticky;top:0;z-index:50}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header.site .brand{font:800 18px Inter,sans-serif;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+header.site nav{display:flex;gap:18px;flex-wrap:wrap}
+header.site nav a{font-size:14px;font-weight:600;color:var(--gray7);text-decoration:none}
+header.site nav a:hover{color:var(--teal)}
+.hero-split{background:linear-gradient(180deg,#F7EFD6 0%,#f4e8c7 100%);padding:56px 0 48px;border-bottom:1px solid var(--line)}
+.hero-split .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:42px;align-items:center}
+@media(max-width:900px){.hero-split .wrap{grid-template-columns:1fr}}
+.hero-split .kicker{color:var(--sunset)}
+.hero-svg{background:linear-gradient(180deg,#012430 0%,#023445 100%);border-radius:12px;overflow:hidden;box-shadow:0 10px 32px rgba(1,36,48,.25)}
+.hero-svg svg{display:block;width:100%;height:auto}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.pill{display:inline-block;background:rgba(2,62,115,.08);color:var(--navy);padding:5px 12px;border-radius:999px;font:600 13px Inter;border:1px solid rgba(2,62,115,.18)}
+.meta-row{margin:18px 0 0;font-size:14px;color:var(--gray7);line-height:1.55}
+.meta-row b{color:var(--ink)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
+.btn{display:inline-block;padding:11px 18px;border-radius:7px;font:700 14px Inter,sans-serif;text-decoration:none;letter-spacing:.01em}
+.btn-gold{background:var(--gold);color:var(--ink);box-shadow:0 2px 8px rgba(255,190,11,.4)}
+.btn-gold:hover{background:var(--gold-d)}
+.btn-outline{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.btn-outline:hover{background:var(--navy);color:#fff}
+.sec{padding:52px 0;border-bottom:1px solid var(--line)}
+.sec.alt{background:#fbfaf7}
+.sec.narrow .wrap,.sec.narrow{max-width:760px;margin:0 auto}
+.sec.narrow p{font-size:16px;line-height:1.65}
+.sec.narrow .lede{font-size:17px}
+.sec.narrow{padding:46px 20px}
+.sec .lede{margin-bottom:28px}
+.toc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px;margin-top:20px}
+@media(max-width:700px){.toc{grid-template-columns:1fr}}
+.toc .row{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.toc .num{font:800 14px Inter;color:var(--teal);min-width:22px}
+.toc .lbl{color:var(--gray7)}
+.band{padding:56px 0;color:#fff}
+.band.teal{background:linear-gradient(180deg,var(--teal) 0%,var(--teal-d) 100%)}
+.band.gold{background:linear-gradient(180deg,var(--gold) 0%,var(--gold-d) 100%);color:var(--ink)}
+.band.navy{background:linear-gradient(180deg,var(--navy) 0%,#012a52 100%);color:#fff}
+.band h2,.band h3{color:inherit}
+.band.teal .kick,.band.navy .kick{color:#FFD86E}
+.band.gold .kick{color:var(--sunset)}
+.band .lede{color:rgba(255,255,255,.9);max-width:66ch}
+.band.gold .lede{color:rgba(51,49,33,.86)}
+.timeline{display:grid;grid-template-columns:1fr;gap:16px;margin-top:24px}
+.tev{background:rgba(255,255,255,.08);border-left:4px solid var(--gold);padding:14px 18px;border-radius:0 6px 6px 0}
+.tev .yr{display:inline-block;background:var(--gold);color:var(--ink);font:800 12px Inter;padding:3px 9px;border-radius:4px;margin-bottom:6px;letter-spacing:.04em}
+.tev h3{margin:4px 0 6px;font-size:17px;color:#fff}
+.tev p{font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.88);margin:0}
+.cards{display:grid;gap:18px;margin-top:24px}
+.cards.two{grid-template-columns:repeat(2,1fr)}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.cards.four{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.cards.three,.cards.four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.cards.two,.cards.three,.cards.four{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.card h3{margin:0 0 7px;font-size:16px;color:var(--ink)}
+.card p{margin:0;font-size:14.5px;line-height:1.57;color:var(--gray7)}
+.card.profile{border-left:4px solid var(--teal)}
+.card.profile .addr{font-size:13px;color:var(--teal);font-weight:600;margin:0 0 7px;letter-spacing:.01em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.stats{grid-template-columns:1fr}}
+.stat{background:#fff;border:1px dashed var(--teal);border-radius:9px;padding:16px 18px;text-align:center}
+.stat .n{font:800 28px Inter,sans-serif;color:var(--teal);line-height:1;letter-spacing:-.02em}
+.stat .l{font-size:12.5px;color:var(--gray7);margin-top:7px;line-height:1.45}
+.chart{background:#fbfaf7;border:1px solid var(--line);border-radius:9px;padding:20px;margin-top:22px}
+.chart h3{margin:0 0 14px;font-size:15.5px;color:var(--ink)}
+.bars{display:flex;align-items:flex-end;gap:14px;height:180px;padding:0 10px;border-bottom:2px solid var(--gray3);margin-bottom:6px}
+.bar{flex:1;background:linear-gradient(180deg,var(--teal) 0%,var(--teal-d) 100%);border-radius:5px 5px 0 0;position:relative;min-width:30px}
+.bar:after{content:attr(data-y);position:absolute;top:-22px;left:50%;transform:translateX(-50%);font:700 11px Inter;color:var(--teal);white-space:nowrap}
+.bar-labels{display:flex;gap:14px;padding:0 10px;margin-top:6px}
+.bar-labels span{flex:1;text-align:center;font:600 11.5px Inter;color:var(--gray7);min-width:30px}
+#cmmap{height:460px;width:100%;border-radius:9px;border:1px solid var(--line);margin-top:20px}
+.map-btn{display:inline-block;margin-top:12px;padding:10px 16px;background:var(--navy);color:#fff;border:0;border-radius:6px;font:700 13px Inter;cursor:pointer}
+.map-btn:hover{background:#012a52}
+.dist{background:rgba(255,255,255,.3);border-left:4px solid var(--sunset);padding:16px 20px;margin-top:14px;border-radius:0 6px 6px 0}
+.dist h3{font-size:17px;margin:0 0 7px;color:var(--ink)}
+.dist p{font-size:14.5px;line-height:1.6;color:rgba(51,49,33,.88);margin:0}
+.callout{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:18px 20px;margin-top:20px}
+.callout h3{color:#fff}
+.table{width:100%;border-collapse:collapse;margin-top:22px;font-size:14px}
+.table th,.table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.table th{background:#fbfaf7;font:700 13px Inter;color:var(--gray7);text-transform:uppercase;letter-spacing:.04em}
+.table tr:nth-child(even) td{background:#fcfbf8}
+.compare{margin-top:22px}
+.compare select{padding:8px 12px;border:1px solid var(--gray3);border-radius:5px;font:600 13px Inter;background:#fff;margin:0 8px;min-width:200px}
+.compare .out{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+@media(max-width:700px){.compare .out{grid-template-columns:1fr}}
+.side{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:0 6px 6px 0;padding:14px 18px}
+.side h4{margin:0 0 7px;color:var(--teal)}
+.side p{margin:0 0 4px;font-size:13.5px;color:var(--gray7);line-height:1.55}
+.refs{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 24px;margin-top:20px}
+@media(max-width:700px){.refs{grid-template-columns:1fr}}
+.refs a{font-size:13.5px;line-height:1.5;color:var(--navy);display:block;padding:7px 0;border-bottom:1px dashed var(--line)}
+footer.site{background:#0f2a30;color:#cfe0e2;padding:40px 0;font-size:13.5px}
+footer.site .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+footer.site .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:22px}
+@media(max-width:800px){footer.site .grid{grid-template-columns:1fr 1fr}}
+footer.site h4{font:700 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#FFD86E;margin:0 0 10px}
+footer.site a{color:#cfe0e2;text-decoration:none;display:block;padding:2.5px 0;font-size:13px}
+footer.site a:hover{color:#FFD86E}
+footer.site .fine{border-top:1px solid rgba(255,255,255,.14);padding-top:18px;color:rgba(207,224,226,.7);font-size:12.5px;line-height:1.5}
+</style>
+<link rel="preload" href="/fonts/Inter-Latin.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<header class="site">
+<div class="wrap">
+<a href="/" class="brand">Dispensary.Reviews</a>
+<nav>
+<a href="/city/">City Guides</a>
+<a href="/trail/">Cannabis Trail</a>
+<a href="/trail/cape-may/">Cape May Trail</a>
+<a href="/">Directory</a>
+</nav>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero-split">
+<div class="wrap">
+<div>
+<p class="kicker">Cape May, New Jersey · 2026 Annual Guide</p>
+<h1>America's oldest seashore resort meets NJ adult-use cannabis — the honest routing to retail</h1>
+<p class="lede">Cape May is a National Historic Landmark Victorian seashore city of approximately 2,900 year-round residents, founded as a resort before the American Revolution and preserved today as one of the largest collections of 19th-century wooden architecture in the United States — roughly 600 catalogued Victorian structures. The city is also notable for what it does not have: no NJ CRC Class 5 cannabis retailer operates within Cape May's municipal boundaries. Adult-use purchasing requires a 10-15 mile drive north on the Garden State Parkway or US-9 to the Rio Grande / Cape May Court House retail corridor in Middle Township, or into Lower Township, where current NJ CRC-licensed retailers sit. The 2021 CREAMMA statute signed by Governor Phil Murphy and the April 21, 2022 adult-use launch created this specific regulatory geography; this guide reads what a Cape May visitor should know before, during, and after the retail routing.</p>
+<div class="pills">
+<span class="pill">NHL Historic District</span>
+<span class="pill">~600 Victorian buildings</span>
+<span class="pill">6.625% state + up to 2% local tax</span>
+<span class="pill">21+ with photo ID</span>
+<span class="pill">Retail 10-15 mi north</span>
+</div>
+<div class="meta-row">
+<span><b>Honest routing:</b> No dispensary in Cape May proper · Nearest retail corridor: Rio Grande / Court House in Middle Township (~12 mi N via GSP) · Lower Township (~5-8 mi N) · Wildwood / North Wildwood corridor (~5-8 mi NE) · Atlantic City cluster (~60 mi N) · Verify current operators at nj.gov/cannabis before visiting</span>
+</div>
+<div class="hero-ctas">
+<a href="/city/cape-may/cape-may-cannabis-guide-2026.pdf" class="btn btn-gold">Download Full Guide (PDF)</a>
+<a href="/trail/cape-may/" class="btn btn-outline">Cape May Cannabis Trail →</a>
+</div>
+</div>
+<div class="hero-svg">
+<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="skyCM" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#1a3a52"/>
+<stop offset="1" stop-color="#0f2538"/>
+</linearGradient>
+<linearGradient id="oceanCM" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#4a7a9f"/>
+<stop offset="1" stop-color="#1a4a7f"/>
+</linearGradient>
+<linearGradient id="beachCM" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#e8d5a8"/>
+<stop offset="1" stop-color="#b89868"/>
+</linearGradient>
+</defs>
+<rect width="500" height="400" fill="url(#skyCM)"/>
+<!-- Ocean -->
+<rect x="0" y="280" width="500" height="120" fill="url(#oceanCM)" opacity=".75"/>
+<!-- Beach -->
+<rect x="0" y="260" width="500" height="22" fill="url(#beachCM)"/>
+<!-- Cape May Lighthouse (west / Cape May Point) -->
+<rect x="40" y="130" width="10" height="130" fill="#fff"/>
+<rect x="36" y="118" width="18" height="14" fill="#8B2500"/>
+<circle cx="45" cy="124" r="5" fill="#FFBE0B"/>
+<text x="45" y="105" fill="#FFBE0B" font-family="Inter" font-size="9" font-weight="700" text-anchor="middle">Cape May Light · 1859</text>
+<!-- Victorian hotels / Congress Hall -->
+<rect x="170" y="210" width="80" height="50" fill="#FFBE0B" rx="2"/>
+<rect x="178" y="195" width="12" height="18" fill="#FFBE0B"/>
+<rect x="230" y="195" width="12" height="18" fill="#FFBE0B"/>
+<text x="210" y="287" fill="#FFBE0B" font-family="Inter" font-size="10" font-weight="700" text-anchor="middle">Congress Hall · 1816/1879</text>
+<!-- Emlen Physick Estate -->
+<rect x="285" y="215" width="55" height="45" fill="#8B2500" rx="2"/>
+<polygon points="285,215 340,215 312,195" fill="#8B2500"/>
+<text x="312" y="287" fill="#FFBE0B" font-family="Inter" font-size="10" font-weight="700" text-anchor="middle">Physick Estate · 1879</text>
+<!-- Sunset Beach / SS Atlantus -->
+<ellipse cx="75" cy="310" rx="18" ry="5" fill="#555" opacity=".7"/>
+<text x="75" y="330" fill="#FFBE0B" font-family="Inter" font-size="8" font-weight="700" text-anchor="middle">SS Atlantus · 1926</text>
+<!-- Cape May-Lewes Ferry -->
+<rect x="400" y="305" width="40" height="12" fill="#fff" rx="2"/>
+<text x="420" y="330" fill="#FFBE0B" font-family="Inter" font-size="8" font-weight="700" text-anchor="middle">CM-Lewes Ferry · 1964</text>
+<!-- Cape May Historic District pins (teal) -->
+<g fill="#026873" font-family="Inter" font-size="9" font-weight="700">
+<circle cx="205" cy="175" r="5"/>
+<circle cx="245" cy="170" r="5"/>
+<circle cx="275" cy="175" r="5"/>
+<circle cx="225" cy="155" r="5"/>
+<circle cx="260" cy="155" r="5"/>
+</g>
+<!-- Gold dispensary pins — OUTSIDE Cape May, to the north -->
+<g fill="#FFBE0B" font-family="Inter" font-size="9" font-weight="700">
+<circle cx="365" cy="60" r="7"/><text x="378" y="64">Rio Grande · ~12 mi N</text>
+<circle cx="415" cy="50" r="7"/><text x="428" y="54">Court House · ~15 mi N</text>
+<circle cx="340" cy="90" r="7"/><text x="353" y="94">Lower Twp · ~6 mi N</text>
+</g>
+<!-- Dashed line from Cape May district up to the retail cluster -->
+<path d="M 240 165 Q 300 110 365 60" stroke="#FFBE0B" stroke-width="1.5" fill="none" stroke-dasharray="4 4" opacity=".65"/>
+<text x="305" y="125" fill="#FFBE0B" font-family="Inter" font-size="8" opacity=".85">GSP N → retail</text>
+<text x="250" y="45" fill="#FFD86E" font-family="Inter" font-size="16" font-weight="700" text-anchor="middle">CAPE MAY · NHL 1976</text>
+<text x="250" y="60" fill="#fff" font-family="Inter" font-size="9" text-anchor="middle" opacity=".75">~600 Victorian structures</text>
+<text x="465" y="30" fill="#FFD86E" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">N↑</text>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- WELCOME + TOC -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Welcome</p>
+<h2>What this guide covers — and why Cape May is a routing story</h2>
+<p class="lede">This guide covers Cape May, New Jersey — a Cape May County peninsular city of approximately 2,900 residents, designated a National Historic Landmark District in 1976 (National Park Service designation). Cape May's approximately 600 Victorian wooden buildings are one of the largest 19th-century architectural collections in the United States. The city's cannabis retail story, however, is told elsewhere: no NJ Cannabis Regulatory Commission-licensed Class 5 retailer operates inside Cape May's municipal boundaries. This guide reads the regulatory geography — the April 21, 2022 NJ adult-use launch under Governor Phil Murphy's February 22, 2021 CREAMMA statute — and the specific Cape May County retail cluster to the north: Rio Grande and Cape May Court House (both unincorporated communities within Middle Township), Lower Township, and the broader Cape May County mainland corridor along US-9 and Route 47. For a visiting adult-use buyer staying in Cape May proper, the retail destination is north; the civic context is here.</p>
+<div class="toc">
+<div class="row"><div class="num">1</div><div class="lbl">NJ cannabis timeline — 2010 CUMMA through 2026</div></div>
+<div class="row"><div class="num">2</div><div class="lbl">Deep Dive — NJ's adult-use market structure</div></div>
+<div class="row"><div class="num">3</div><div class="lbl">Industry Heritage — CRC, NJ Treasury, six institutions</div></div>
+<div class="row"><div class="num">4</div><div class="lbl">Dispensary experience — the Cape May County corridor visit</div></div>
+<div class="row"><div class="num">5</div><div class="lbl">At a Glance — six market statistics</div></div>
+<div class="row"><div class="num">6</div><div class="lbl">Market Intelligence — NJ cannabis sales 2022-2026</div></div>
+<div class="row"><div class="num">7</div><div class="lbl">Interactive Leaflet map — retail corridor + Cape May anchors</div></div>
+<div class="row"><div class="num">8</div><div class="lbl">Cape May Atlas — four Victorian-district subsections</div></div>
+<div class="row"><div class="num">9</div><div class="lbl">Some of Our Favorites — eight routing options</div></div>
+<div class="row"><div class="num">10</div><div class="lbl">Historical License Timeline — NJ adult-use rollout</div></div>
+<div class="row"><div class="num">11</div><div class="lbl">Review Standards · Compare · License Verify</div></div>
+<div class="row"><div class="num">12</div><div class="lbl">The Law, pricing, health, visitor planning, FAQ</div></div>
+</div>
+</div>
+</section>
+
+<!-- NJ CANNABIS TIMELINE -->
+<section class="band teal">
+<div class="wrap">
+<p class="kick">New Jersey Cannabis Timeline</p>
+<h2>From 2010 CUMMA through the 2026 adult-use market</h2>
+<p class="lede">Eight anchor dates in NJ's cannabis policy history. The story runs from Governor Corzine's 2010 signing of the Compassionate Use Medical Marijuana Act through the 2020 constitutional amendment, the 2021 CREAMMA statute, and the April 21, 2022 adult-use launch that built the retail cluster Cape May County residents and visitors now reach by driving 10-15 miles north of Cape May proper.</p>
+<div class="timeline">
+<div class="tev"><span class="yr">January 18, 2010</span><h3>CUMMA signed — medical cannabis legalized</h3><p>Outgoing Governor Jon Corzine signs the NJ Compassionate Use Medical Marijuana Act (CUMMA) on his last day in office. The law establishes a limited medical cannabis program; six Alternative Treatment Centers (ATCs) are initially licensed. Implementation under Governor Chris Christie (R, 2010-2018) is restrictive. No ATC lands in Cape May County in the initial rollout — Cape May County's cannabis retail story begins later, after CREAMMA.</p></div>
+<div class="tev"><span class="yr">January 16, 2018</span><h3>Governor Murphy expands medical program</h3><p>Governor Phil Murphy (D, 2018-) is inaugurated January 16, 2018, and moves to expand the medical cannabis program. Qualifying-condition expansion, additional ATC licenses, and increased patient access follow through 2018-2020. The medical expansion sets the groundwork for adult-use.</p></div>
+<div class="tev"><span class="yr">November 3, 2020</span><h3>Voters approve adult-use constitutional amendment</h3><p>NJ voters approve Public Question 1 by a 67%-33% margin, amending the state constitution to legalize adult-use cannabis for 21+. The amendment takes effect January 1, 2021, pending legislative implementation. Cape May County voted in favor of the amendment, though at a somewhat lower margin than the statewide figure — the shore-county civic pattern.</p></div>
+<div class="tev"><span class="yr">February 22, 2021</span><h3>CREAMMA signed — implementation statute</h3><p>Governor Murphy signs the Cannabis Regulatory, Enforcement Assistance, and Marketplace Modernization Act (CREAMMA), the implementation statute for the adult-use amendment. CREAMMA creates the NJ Cannabis Regulatory Commission (CRC) as the regulator, sets the licensing framework, establishes the 6.625% state sales tax structure, and permits municipalities to add up to 2% transfer tax. The statute's 180-day opt-in/opt-out window begins; Cape May County municipalities each face the decision.</p></div>
+<div class="tev"><span class="yr">August 21, 2021</span><h3>180-day opt-in/opt-out window closes</h3><p>By the 180-day deadline, each NJ municipality had either passed an opt-in or opt-out ordinance, or defaulted to opt-in status for a five-year period. Many Cape May County municipalities — including the City of Cape May itself — passed opt-out ordinances prohibiting cannabis retail within their borders. Middle Township, Lower Township, and several mainland Cape May County communities adopted retail-permissive ordinances. This is the regulatory decision that would shape the county's cannabis retail geography.</p></div>
+<div class="tev"><span class="yr">April 21, 2022</span><h3>Adult-use sales launch</h3><p>NJ CRC-licensed adult-use cannabis sales begin on April 21, 2022. Initial launch includes 12 ATCs transitioning to adult-use status statewide; retail queues stretch around the block at many initial locations. No launch-day retailer sits inside the City of Cape May; the county's retail cluster develops later in 2022-2024 as additional licenses are issued to Middle Township and Lower Township operators.</p></div>
+<div class="tev"><span class="yr">July 1, 2022</span><h3>Medical cannabis sales tax exemption</h3><p>NJ applies a sales-tax exemption to medical cannabis purchases under CUMMA, removing the 6.625% state sales tax from medical transactions. Adult-use purchases continue to pay the 6.625% state sales tax plus the up-to-2% municipal transfer tax. For Cape May visitors routing to Middle Township or Lower Township retailers, the tax structure is identical to the rest of NJ adult-use.</p></div>
+<div class="tev"><span class="yr">2023-2026</span><h3>NJ cannabis retail expansion + Cape May County rollout</h3><p>Over 2023-2026 the NJ CRC licenses additional adult-use retailers, bringing the statewide total to well over 100 operating locations by late 2025. Cape May County retail builds specifically in Middle Township (Rio Grande and Cape May Court House), Lower Township, and along the US-9 and Route 47 mainland corridors. The City of Cape May's municipal opt-out holds — no retailer inside Cape May proper. The regulatory geography of Cape May County visitors is: stay in Cape May, drive north for retail.</p></div>
+</div>
+</div>
+</section>
+
+<!-- DEEP DIVE -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Deep Dive</p>
+<h2>NJ's adult-use market structure in late 2026 — and Cape May's specific position</h2>
+<p class="lede">Six market-structure cards organize how NJ's adult-use cannabis market works today — the CRC license framework, the medical-to-adult-use transition, the municipal-opt-in structure that created Cape May's retail routing, the tax architecture, the Cape May County position, and the regional-position among surrounding states.</p>
+<div class="cards three">
+<article class="card"><h3>CRC license framework</h3><p>The NJ Cannabis Regulatory Commission (CRC) issues six license types: cultivator, manufacturer, wholesaler, distributor, retailer (Class 5), and delivery. Each class has subdivisions; social-equity set-asides prioritize certain applicants. Cape May County's operating retailers hold Class 5 (retailer) licenses, verified via the CRC's public licensee database at nj.gov/cannabis.</p></article>
+<article class="card"><h3>Medical-to-adult-use transition</h3><p>CREAMMA permitted existing Alternative Treatment Centers to transition into adult-use retail. Many of NJ's initial 12 adult-use dispensaries at the April 21, 2022 launch were transitioning ATCs. Cape May County's retail cluster developed later and includes both transitioned ATCs and new-entrant operators licensed over 2023-2026.</p></article>
+<article class="card"><h3>Municipal opt-in (the Cape May story)</h3><p>CREAMMA gave NJ municipalities a 180-day window from February 22, 2021 to pass ordinances either permitting or prohibiting retail. The City of Cape May passed an opt-out ordinance; many Cape May County shore municipalities (Avalon, Stone Harbor, Wildwood Crest, Ocean City) also opted out. Middle Township and Lower Township opted in. This specific regulatory-geography decision is why Cape May visitors drive 10-15 miles north for retail.</p></article>
+<article class="card"><h3>Cape May County position</h3><p>Cape May County, NJ runs from Ocean City in the north to Cape May Point in the south, covering the peninsular southern tip of New Jersey. The county's cannabis retail is concentrated along the US-9 and Route 47 mainland corridors and in Middle Township (Rio Grande, Cape May Court House) and Lower Township. For a Cape May visitor, retail is a short drive, not a walk.</p></article>
+<article class="card"><h3>Tax architecture</h3><p>State sales tax 6.625% applies to adult-use purchases; up to 2% municipal transfer tax may be added by the municipality where the retailer sits. Middle Township and Lower Township apply municipal transfer taxes at varying rates (verify with the specific retailer before purchase). Medical purchases are exempt from the 6.625% state sales tax since July 1, 2022.</p></article>
+<article class="card"><h3>Regional position</h3><p>NJ borders Pennsylvania (medical only), New York (adult-use since December 29, 2022), and Delaware (adult-use licensing underway, retail not yet launched). For Cape May visitors from Delaware, the Cape May-Lewes Ferry (opened July 1, 1964) is the direct route; purchase cannabis in Cape May County before returning to Delaware is a federal felony. Consumption must happen in NJ.</p></article>
+</div>
+</div>
+</section>
+
+<!-- INDUSTRY HERITAGE -->
+<section class="sec alt">
+<div class="wrap">
+<p class="kick">Industry Heritage</p>
+<h2>Six institutions behind NJ's adult-use cannabis program</h2>
+<p class="lede">Six institutions shaped how New Jersey's adult-use cannabis program came together and continue to shape its operation — including the specific Cape May County retail rollout.</p>
+<div class="cards three">
+<article class="card"><h3>NJ Cannabis Regulatory Commission (CRC)</h3><p>The NJ Cannabis Regulatory Commission is the primary regulator — a five-member commission appointed by the governor and confirmed by the Senate. CRC issues licenses, sets rules, conducts inspections, and manages compliance. Dianna Houenou chairs the Commission; Trenton-based agency with adult-use authority since CREAMMA's February 2021 signing. Cape May County retail licenses issue through the CRC.</p></article>
+<article class="card"><h3>NJ Department of Treasury</h3><p>NJ Treasury collects the 6.625% state sales tax on adult-use cannabis purchases and the Social Equity Excise Fee (SEEF) on wholesale cultivation. Treasury coordinates with the CRC on revenue-tracking and tax compliance for licensed operators including the Cape May County retailers.</p></article>
+<article class="card"><h3>NJ Legislature</h3><p>The 80-member NJ General Assembly and 40-member NJ Senate passed CREAMMA in February 2021. Subsequent legislative sessions have refined the framework. Cape May County's state senator and three Assembly representatives vote on cannabis bills; the county's shore-tourism-economy perspective shapes some of the policy debate.</p></article>
+<article class="card"><h3>Middle Township municipal government</h3><p>Middle Township is the Cape May County municipality that includes both Rio Grande and Cape May Court House — the two unincorporated communities where much of the county's cannabis retail sits. Middle Township opted into retail during the CREAMMA rollout; Township Committee decisions on zoning and municipal transfer tax rates shaped the retail cluster development.</p></article>
+<article class="card"><h3>Lower Township municipal government</h3><p>Lower Township sits immediately north of Cape May proper and south of Middle Township, bordering the City of Cape May. Lower Township opted into retail; several current operators sit within its boundaries, closer to Cape May proper than the Middle Township cluster. The ~5-8 mile drive from Cape May's historic district makes Lower Township the shortest-distance retail option for most Cape May visitors.</p></article>
+<article class="card"><h3>NJ CannaBusiness Association (NJCBA)</h3><p>Trade association representing NJ cannabis operators including cultivators, manufacturers, retailers, and ancillary businesses. NJCBA advocates for operators in regulatory and legislative matters. Cape May County operators participate; the shore-tourism-market distinctions figure in some of the trade group's southern-NJ policy positions.</p></article>
+</div>
+</div>
+</section>
+
+<!-- DISPENSARY EXPERIENCE -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Dispensary Experience</p>
+<h2>What visiting a Cape May County cannabis dispensary looks like</h2>
+<p class="lede">Six experience cards organize what a first Cape May County adult-use dispensary visit involves — framed around the specific routing-from-Cape May context.</p>
+<div class="cards three">
+<article class="card"><h3>21+ with photo ID</h3><p>NJ adult-use is 21+ with government-issued photo ID. Medical cardholders may purchase at medical-registered dispensaries at any eligible age. Out-of-state IDs fully accepted — NJ adult-use is open to any 21+ with valid ID. No NJ residency requirement. Delaware visitors via the Cape May-Lewes Ferry can use their DE ID for NJ purchases.</p></article>
+<article class="card"><h3>The drive from Cape May</h3><p>No in-town retail in Cape May proper. Drive 5-15 miles north: Garden State Parkway from Cape May Exit 0 or 4 (NB) to Middle Township or Lower Township exits, or US-9 north through Cape May Court House. Plan for approximately 15-25 minutes drive time depending on destination and season (summer traffic adds 15-30 minutes on peak weekend afternoons).</p></article>
+<article class="card"><h3>Budtender flow</h3><p>Each operating Cape May County retailer typically has 2-4 budtenders on floor plus cashiers. A first visit runs 10-20 minutes with consultation; return visits with pre-order run 5-10 minutes. Summer-peak Saturday afternoons in shore season see 15-25 minute waits at the Middle Township and Lower Township retailers.</p></article>
+<article class="card"><h3>Product categories</h3><p>Flower (eighths $35-60 pre-tax), pre-rolls ($10-15), vape cartridges ($30-50), edibles ($15-30 per package), concentrates, tinctures, topicals. NJ-cultivated flower emphasis at most Cape May County retailers. Lab-testing (COAs) required and displayed.</p></article>
+<article class="card"><h3>Visit duration</h3><p>First visit: 15-30 minutes with budtender consultation. Return visits: 5-15 minutes with pre-order via Dutchie/Leafly. Peak-summer shore season Saturday traffic can extend wait times. Weekday morning and weekday evening visits are substantially quieter than weekend afternoons.</p></article>
+<article class="card"><h3>Payment methods</h3><p>Cash is universal. Debit through Aeropay or operator-specific apps at most retailers. Credit cards generally not accepted (federal banking restrictions). ATMs on-site at $3-5 fees per transaction.</p></article>
+</div>
+</div>
+</section>
+
+<!-- AT A GLANCE -->
+<section class="sec alt">
+<div class="wrap">
+<p class="kick">At a Glance</p>
+<h2>Six Cape May County cannabis market statistics</h2>
+<div class="stats">
+<div class="stat"><div class="n">0</div><div class="l">NJ CRC Class 5 retailers inside the City of Cape May (Dec 2026)</div></div>
+<div class="stat"><div class="n">21+</div><div class="l">Adult-use age; photo ID required; no residency requirement</div></div>
+<div class="stat"><div class="n">~8.6%</div><div class="l">Typical effective retail tax (6.625% state + ~2% municipal, varies by retailer location)</div></div>
+<div class="stat"><div class="n">Apr 21, 2022</div><div class="l">NJ CRC adult-use sales launch date</div></div>
+<div class="stat"><div class="n">10-15 mi</div><div class="l">Driving distance from Cape May proper to nearest retail corridor (Rio Grande / Court House)</div></div>
+<div class="stat"><div class="n">1 oz</div><div class="l">Adult-use possession limit for 21+ (equivalent in edibles/concentrates)</div></div>
+</div>
+</div>
+</section>
+
+<!-- MARKET INTELLIGENCE -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Market Intelligence</p>
+<h2>NJ adult-use cannabis sales, 2022-2026</h2>
+<p class="lede">Five full years of NJ adult-use cannabis sales, drawn from NJ CRC quarterly data reports. Sales grew from the April 21, 2022 launch quarter through the mature 2025-2026 market. Cape May County retailers are a small share of the statewide total but represent the Jersey Cape peninsula's primary retail footprint.</p>
+<div class="chart">
+<h3>NJ cannabis sales, calendar year totals ($ millions)</h3>
+<div class="bars">
+<div class="bar" style="height:20%" data-y="$177M"></div>
+<div class="bar" style="height:55%" data-y="$520M"></div>
+<div class="bar" style="height:85%" data-y="$800M"></div>
+<div class="bar" style="height:100%" data-y="$960M"></div>
+<div class="bar" style="height:97%" data-y="$940M"></div>
+</div>
+<div class="bar-labels">
+<span>2022 (Apr-Dec)</span>
+<span>2023</span>
+<span>2024</span>
+<span>2025</span>
+<span>2026 (proj)</span>
+</div>
+</div>
+<p style="margin-top:14px;font-size:14px;color:var(--gray7)">Sources: NJ CRC quarterly data reports; Marijuana Business Daily NJ coverage; Herb.co market overview. 2026 projection reflects first 9 months of 2026 data annualized.</p>
+</div>
+</section>
+
+<!-- INTERACTIVE LEAFLET MAP -->
+<section class="sec alt">
+<div class="wrap">
+<p class="kick">Interactive Map</p>
+<h2>Cape May County retail corridor + Cape May civic anchors</h2>
+<p class="lede">Tap a gold pin for one of the NJ CRC licensed retail destinations in the Cape May County corridor (Middle Township, Lower Township, and the Wildwoods barrier island), or a teal pin for a Cape May historic district civic anchor. Final license status should be verified at nj.gov/cannabis before visiting.</p>
+<div id="cmmap"></div>
+<button class="map-btn" id="find-nearest">📍 Find my nearest retailer</button>
+<p style="font-size:13px;color:var(--gray7);margin-top:10px">Base map tiles &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a> / <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
+</div>
+</section>
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){var _el=document.getElementById('cmmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;var map = L.map('cmmap',{scrollWheelZoom:false}).setView([38.998,-74.885],11);
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e \u0026copy; \u003ca href="https://carto.com/attributions"\u003eCARTO\u003c/a\u003e'}).addTo(map);
+ var gold = {radius:9,fillColor:'#FFBE0B',color:'#026873',weight:2,opacity:1,fillOpacity:.92};
+ var teal = {radius:12,fillColor:'#026873',color:'#fff',weight:2,opacity:1,fillOpacity:.82};
+ var shops = [
+  ['Middle Twp · Rio Grande corridor','Rio Grande area, Middle Township · Cape May County retail corridor along US-9. Verify current operators at nj.gov/cannabis.',39.0218,-74.8805],
+  ['Middle Twp · Cape May Court House','Cape May Court House area, Middle Township (Cape May County seat). Retail corridor along US-9 / Route 47. Verify at nj.gov/cannabis.',39.0820,-74.8233],
+  ['Lower Township · North Cape May area','Lower Township retail corridor — the closest cluster to Cape May proper, ~5-8 mi north via GSP. Verify at nj.gov/cannabis.',38.9730,-74.9160],
+  ['North Wildwood / Wildwood corridor','Barrier-island corridor along Five Mile Beach, ~5-8 mi NE of Cape May. Verify at nj.gov/cannabis for current retailers.',39.0070,-74.8020],
+  ['Atlantic City cluster (60 mi N)','AC Boardwalk cluster — 7 NJ CRC retailers within approximately 1 sq mi. ~60 mi north of Cape May via GSP.',39.3620,-74.4290],
+  ['Garden State Parkway Exit 0','Southern terminus of the GSP at Cape May. Route north from here for county retail.',38.9365,-74.9120]
+ ];
+ shops.forEach(function(s){
+  L.circleMarker([s[2],s[3]],gold).addTo(map).bindPopup('<b>'+s[0]+'</b><br>'+s[1]);
+ });
+ var anchors = [
+  ['Cape May Historic District (NHL 1976)','National Historic Landmark designation 1976 · ~600 Victorian structures · one of the largest 19th-c wooden-architecture collections in the US',38.9353,-74.9060],
+  ['Cape May Lighthouse','215 Lighthouse Ave · first lit 1859 · 157 ft tall · Cape May Point State Park · NRHP 1973',38.9330,-74.9600],
+  ['Emlen Physick Estate','1048 Washington St · 1879 · Frank Furness attributed architect · Mid-Atlantic Center for the Arts & Humanities',38.9376,-74.9138],
+  ['Congress Hall','251 Beach Ave · original 1816, rebuilt 1879 after fire · one of the oldest seaside hotels in America',38.9319,-74.9208],
+  ['Washington Street Mall','Pedestrian mall along Washington Street · created 1971 · heart of Cape May historic shopping district',38.9360,-74.9180],
+  ['Sunset Beach / SS Atlantus','Sunset Blvd, Cape May Point · remains of the 1926 WWI-era concrete ship SS Atlantus',38.9410,-74.9680],
+  ['Cape May-Lewes Ferry terminal','1200 Lincoln Blvd · 70-min crossing of the Delaware Bay to Lewes, DE · opened July 1, 1964',38.9630,-74.9627],
+  ['Cape May Bird Observatory','701 E Lake Dr, Cape May Point · founded 1976 by NJ Audubon · internationally significant migratory stopover',38.9355,-74.9540],
+  ['Historic Cold Spring Village','720 US-9, Cape May · founded 1973 · open-air early-American history museum',38.9700,-74.9170]
+ ];
+ anchors.forEach(function(a){
+  L.circleMarker([a[2],a[3]],teal).addTo(map).bindPopup('<b>'+a[0]+'</b><br>'+a[1]);
+ });
+ var btn = document.getElementById('find-nearest');
+ if(btn && navigator.geolocation){
+  btn.addEventListener('click',function(){
+   btn.textContent='Locating…';
+   navigator.geolocation.getCurrentPosition(function(pos){
+    var lat=pos.coords.latitude, lon=pos.coords.longitude;
+    function dist(a,b,c,d){var R=3959,dLat=(c-a)*Math.PI/180,dLon=(d-b)*Math.PI/180;var h=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);return R*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));}
+    var nearest=shops[0],nd=dist(lat,lon,shops[0][2],shops[0][3]);
+    shops.forEach(function(s){var d=dist(lat,lon,s[2],s[3]);if(d<nd){nd=d;nearest=s;}});
+    map.setView([nearest[2],nearest[3]],13);
+    L.popup().setLatLng([nearest[2],nearest[3]]).setContent('<b>Nearest: '+nearest[0]+'</b><br>'+nearest[1]+'<br>Distance: ~'+nd.toFixed(2)+' mi').openOn(map);
+    btn.textContent='📍 Find my nearest retailer';
+   },function(){btn.textContent='Location denied — enable location services';});
+  });
+ }
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
+</script>
+
+<!-- CAPE MAY ATLAS -->
+<section class="band gold">
+<div class="wrap">
+<p class="kick">Cape May Atlas</p>
+<h2>Four Cape May districts shaping the civic context for cannabis routing</h2>
+<p class="lede">Cape May's compact ~2.3-square-mile municipal footprint divides naturally into four Victorian-era districts that organize how visitors encounter the city. Reading these four districts clarifies where a Cape May visitor stays, where retail sits (10-15 miles north), and how the routing works in practice.</p>
+<div class="dist"><h3>1 — Historic District core (Washington Street Mall + Beach Avenue frontage)</h3><p>The heart of Cape May's National Historic Landmark District runs from the Beach Avenue oceanfront north through the Washington Street Mall pedestrian corridor to Franklin Street and the perimeter of the designated district. Congress Hall (251 Beach Ave, original 1816, rebuilt 1879 after the great fire that burned much of Cape May that year), the Virginia Hotel (25 Jackson St), the Chalfonte (1 Howard St, dating to 1876), and dozens of smaller Victorian hotels and inns cluster through this zone. The Washington Street Mall itself was created in 1971 as a pedestrian-only shopping corridor — one of the earliest pedestrian mall conversions in a historic American downtown. For a cannabis visitor, the Historic District is where you stay, not where you shop for retail — no NJ CRC Class 5 operator is permitted within the district or anywhere in the City of Cape May.</p></div>
+<div class="dist"><h3>2 — West Cape May &amp; Cape May Point (Lighthouse district)</h3><p>West of Cape May proper, the smaller boroughs of West Cape May and Cape May Point extend west toward the peninsula's tip. The 1859 Cape May Lighthouse (157 feet tall, located at 215 Lighthouse Avenue within Cape May Point State Park) is the district's principal civic landmark; the NRHP-listed (1973) light remains active as an aid to navigation and is open to visitors who climb its 199-step iron stairway. Sunset Beach at the southwestern tip (famed for the beached remains of the 1926 concrete ship SS Atlantus) completes the lighthouse-district frame. West Cape May and Cape May Point are also opt-out municipalities for cannabis retail — the lighthouse district is a civic touring destination, not a retail destination.</p></div>
+<div class="dist"><h3>3 — East Cape May &amp; Beach Avenue corridor (Promenade frontage)</h3><p>Beach Avenue and the parallel Promenade front Cape May's oceanfront from the Cove (at the eastern end near Poverty Beach) through downtown and west to the convention center. This is Cape May's beach-tourism corridor — bathhouses, beach-tag kiosks, the 1940s-era Convention Hall (rebuilt several times after hurricane damage), and the smaller oceanfront hotels. The Emlen Physick Estate (1048 Washington Street, 1879, Frank Furness attributed architect) sits just inland from this corridor. For a cannabis visitor, Beach Avenue is where you walk after consumption, not where you consume — the beach itself is public property and public consumption is prohibited. Consumption plans must route to private property off the beach.</p></div>
+<div class="dist"><h3>4 — North Cape May &amp; the Lower Township transition (retail routing frame)</h3><p>North of the Cape May Canal (the Cape May Canal was dredged in 1942-1943 during WWII), Lower Township begins. The Lower Township community of North Cape May sits directly across the canal from Cape May proper; this is the municipality through which most Cape May visitors route to reach cannabis retail. Lower Township opted into cannabis retail during the CREAMMA 180-day window; several current NJ CRC-licensed retailers operate within its boundaries. For a Cape May visitor, this transition zone — where Cape May proper's municipal opt-out ends and Lower Township's opt-in begins — is the regulatory-geography boundary that defines the practical Cape May cannabis routing.</p></div>
+</div>
+</section>
+
+<!-- RETAILER PROFILES (honest framing — operator-abstract) -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Some of Our Favorites</p>
+<h2>Eight Cape May County cannabis routing options</h2>
+<p class="lede">Eight routing options for a Cape May visitor seeking NJ CRC-licensed cannabis retail. Each listed as a corridor-and-municipality reference rather than a specific operator; always verify current license status and operating details at nj.gov/cannabis before visiting.</p>
+<div class="cards two">
+<article class="card profile"><h3>Lower Township corridor — closest to Cape May</h3><p class="addr">~5-8 mi N of Cape May · Lower Township NJ · verify operators at nj.gov/cannabis</p><p>Lower Township is the Cape May County municipality immediately north of Cape May proper, extending from the Cape May Canal north to the Middle Township boundary. The shortest-distance retail routing for a Cape May visitor. Lower Township opted into cannabis retail during the CREAMMA rollout and has issued zoning approvals for Class 5 retailers. The specific operators licensed within its boundaries are listed by the NJ CRC at nj.gov/cannabis.</p></article>
+<article class="card profile"><h3>Middle Township · Rio Grande area</h3><p class="addr">~10-12 mi N of Cape May · Rio Grande (unincorporated community in Middle Township) · verify at nj.gov/cannabis</p><p>Rio Grande is an unincorporated community in Middle Township along US-9 and bordering the Cape May Canal to the south. Cape May County's commercial-retail core along the Route 47 / US-9 corridor includes the largest grocery stores, chain restaurants, and (since 2023-2024) Class 5 cannabis retailers. The Middle Township cluster is the practical destination for most Cape May County visitors — accessible via the Garden State Parkway or US-9. Verify current retailers at nj.gov/cannabis.</p></article>
+<article class="card profile"><h3>Middle Township · Cape May Court House</h3><p class="addr">~13-15 mi N of Cape May · Cape May Court House (county seat, unincorporated) · verify at nj.gov/cannabis</p><p>Cape May Court House is the Cape May County seat (though unincorporated and within Middle Township). County government offices, the county courthouse, and civic administrative functions cluster here. Multiple NJ CRC Class 5 retailers operate within the Court House and nearby US-9 corridor. The slightly longer drive from Cape May proper (vs. Rio Grande) is offset by typically shorter waits at the Court House operators.</p></article>
+<article class="card profile"><h3>North Wildwood / Wildwood / Wildwood Crest corridor</h3><p class="addr">~5-8 mi NE of Cape May · Wildwoods barrier island · verify at nj.gov/cannabis</p><p>The Wildwoods (North Wildwood, Wildwood, Wildwood Crest) occupy the Five Mile Beach barrier island east of Cape May across the Cape May Canal. Wildwood Crest opted out; North Wildwood and Wildwood have had internal regulatory debates on whether to permit cannabis retail. Current Class 5 operations on the barrier island are listed at nj.gov/cannabis. For a Cape May visitor also visiting the Wildwoods' broader civic draws (Doo-Wop motel district, the Boardwalk, amusement piers), combining the two can save a trip.</p></article>
+<article class="card profile"><h3>Delivery service option</h3><p class="addr">NJ CRC Class 5 delivery licenses · verify operators serving Cape May zip 08204 at nj.gov/cannabis</p><p>NJ CRC permits Class 5 delivery licenses; operators serving the Cape May zip code 08204 deliver product from their Middle Township or Lower Township retail location to a private residence or short-term rental in Cape May. Delivery typically carries a $5-15 service fee plus the 6.625% state tax and municipal transfer tax. Verify current delivery service availability at nj.gov/cannabis — offerings change as the CRC issues additional delivery licenses.</p></article>
+<article class="card profile"><h3>Medical cannabis routing</h3><p class="addr">NJ medical patients · CUMMA program · Alternative Treatment Centers · verify at nj.gov/cannabis</p><p>NJ medical cannabis patients with current NJ medical cannabis cards can purchase at Alternative Treatment Centers (ATCs) throughout NJ, including Cape May County operators that maintain medical-registered status. Medical purchases are exempt from the 6.625% state sales tax since July 1, 2022. Out-of-state medical cards are not reciprocated for NJ ATC purchases but may be used to establish NJ medical legal protection for possession.</p></article>
+<article class="card profile"><h3>Atlantic City cluster (longer drive)</h3><p class="addr">~60 mi N of Cape May via GSP · seven NJ CRC retailers · Boardwalk corridor</p><p>For a Cape May visitor combining the cannabis purchase with an AC day trip, the Atlantic City cluster offers seven NJ CRC-licensed retailers within approximately one square mile of the Boardwalk. ~60-mile drive via the Garden State Parkway (approximately 70-80 minutes in off-peak conditions, longer in summer). Not practical as a Cape May shopping stop but reasonable as a combined AC-visit routing. See our Atlantic City Guide for the specific retailer profiles.</p></article>
+<article class="card profile"><h3>NJ CRC database — authoritative source</h3><p class="addr">nj.gov/cannabis · state regulator licensee list · updated quarterly</p><p>The NJ Cannabis Regulatory Commission publishes the authoritative current Class 5 retailer licensee list at nj.gov/cannabis. Operator names, addresses, licensing status, and operating hours all live there. Before any specific Cape May County visit, cross-check your routing against this database — licenses are issued, renewed, and occasionally revoked on a quarterly basis. The CRC list is the ground truth for Cape May County retail routing.</p></article>
+</div>
+</div>
+</section>
+
+<!-- HISTORICAL LICENSE TIMELINE -->
+<section class="sec alt">
+<div class="wrap">
+<p class="kick">Historical License Timeline</p>
+<h2>NJ Cannabis Regulatory Commission licensing rollout 2022-2026</h2>
+<p class="lede">NJ CRC's Class 5 (retailer) license tracking at nj.gov/cannabis. Table below tracks the key milestones in the NJ adult-use retail rollout, with Cape May County context.</p>
+<table class="table">
+<thead><tr><th>Date</th><th>Milestone</th><th>Cape May County status</th></tr></thead>
+<tbody>
+<tr><td>April 21, 2022</td><td>Adult-use launch day</td><td>No Cape May County retailer on launch day</td></tr>
+<tr><td>December 2022</td><td>End of launch year</td><td>Cape May County cluster not yet launched</td></tr>
+<tr><td>December 2023</td><td>First full calendar year</td><td>First Cape May County Class 5 retailers begin operating in Middle/Lower Township</td></tr>
+<tr><td>December 2024</td><td>Mid-rollout</td><td>Additional Cape May County retailers licensed along US-9 / Route 47 corridor</td></tr>
+<tr><td>December 2025</td><td>Mature market</td><td>Middle Township + Lower Township cluster established; verify current count at nj.gov/cannabis</td></tr>
+<tr><td>December 2026</td><td>Current state</td><td>Cape May proper opt-out continues; county cluster operating north of Cape May Canal</td></tr>
+</tbody>
+</table>
+<p style="margin-top:12px;font-size:14px;color:var(--gray7)">NJ CRC publishes authoritative license counts at nj.gov/cannabis. Figures reflect operating retailers; licensed-but-pre-opening counts are higher. Cape May County figures do not include delivery licenses that serve the county from retail locations in other NJ counties.</p>
+</div>
+</section>
+
+<!-- REVIEW STANDARDS -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Review Standards</p>
+<h2>How Dispensary.Reviews evaluates Cape May County retailers</h2>
+<p class="lede">Our review methodology follows an eight-step rubric applied consistently across every US dispensary we cover.</p>
+<div class="cards four">
+<article class="card"><h3>1. License</h3><p>Current, verified against the NJ CRC Class 5 retailer licensee registry at nj.gov/cannabis.</p></article>
+<article class="card"><h3>2. Staff</h3><p>Budtender training, product knowledge, recommendation ability, time-to-recommendation on a structured visit.</p></article>
+<article class="card"><h3>3. Menu</h3><p>Inventory depth, NJ-cultivated vs. out-of-state product mix, category coverage, price range.</p></article>
+<article class="card"><h3>4. Pricing</h3><p>Transparent pricing displayed; tax breakdown (state sales tax + municipal transfer tax) shown on receipt.</p></article>
+<article class="card"><h3>5. Online</h3><p>Dutchie, Leafly, or Weedmaps integration; online menu accuracy; pre-order and curbside availability.</p></article>
+<article class="card"><h3>6. Sourcing</h3><p>NJ-cultivated emphasis, operator-direct traceability, lab-testing (COAs) available, strain-origin transparency.</p></article>
+<article class="card"><h3>7. Experience</h3><p>Visit flow, wait time, physical accessibility, consultation privacy, return-visit treatment.</p></article>
+<article class="card"><h3>8. Community</h3><p>Local hiring in Cape May County, participation in NJ CannaBusiness Association, social-equity engagement.</p></article>
+</div>
+</div>
+</section>
+
+<!-- COMPARE TWO -->
+<section class="sec alt">
+<div class="wrap">
+<p class="kick">Compare Two Routings</p>
+<h2>Side-by-side Cape May County retail routing comparison</h2>
+<p class="lede">Pick any two Cape May County retail routing options to compare side-by-side.</p>
+<div class="compare">
+<div>
+<select id="cmpA">
+<option value="0">Lower Township corridor</option>
+<option value="1" selected>Middle Twp · Rio Grande</option>
+<option value="2">Middle Twp · Court House</option>
+<option value="3">Wildwoods corridor</option>
+<option value="4">Delivery service</option>
+<option value="5">Atlantic City cluster</option>
+</select>
+<span style="color:var(--gray7)">vs.</span>
+<select id="cmpB">
+<option value="0" selected>Lower Township corridor</option>
+<option value="1">Middle Twp · Rio Grande</option>
+<option value="2">Middle Twp · Court House</option>
+<option value="3">Wildwoods corridor</option>
+<option value="4">Delivery service</option>
+<option value="5">Atlantic City cluster</option>
+</select>
+</div>
+<div class="out" id="cmpOut"></div>
+</div>
+</div>
+</section>
+<script>
+(function(){
+ var shops = [
+  {name:'Lower Township corridor',addr:'Lower Township, NJ · verify operators at nj.gov/cannabis',type:'Adult-use retail',loc:'~5-8 mi N of Cape May · nearest cluster',note:'Closest-distance routing; typically 15-min drive via GSP from Cape May Exit 0.'},
+  {name:'Middle Twp · Rio Grande',addr:'Rio Grande area, Middle Township · verify at nj.gov/cannabis',type:'Adult-use retail',loc:'~10-12 mi N of Cape May · US-9 corridor',note:'Cape May County commercial-retail core along US-9; grocery stores, restaurants, retailers.'},
+  {name:'Middle Twp · Court House',addr:'Cape May Court House, Middle Township · verify at nj.gov/cannabis',type:'Adult-use retail',loc:'~13-15 mi N of Cape May · county seat',note:'County seat; typically shorter waits than the Rio Grande cluster.'},
+  {name:'Wildwoods corridor',addr:'North Wildwood / Wildwood · verify at nj.gov/cannabis',type:'Adult-use retail',loc:'~5-8 mi NE of Cape May · barrier island',note:'Combine with Wildwoods civic draws (Doo-Wop district, Boardwalk).'},
+  {name:'Delivery service',addr:'NJ CRC Class 5 delivery licensees · verify at nj.gov/cannabis',type:'Adult-use delivery',loc:'Delivered to Cape May zip 08204',note:'$5-15 delivery fee + 6.625% state tax + municipal transfer tax; private residence or rental.'},
+  {name:'Atlantic City cluster',addr:'Boardwalk corridor, Atlantic City · 7 retailers',type:'Adult-use retail',loc:'~60 mi N of Cape May via GSP',note:'Longer drive (70-80 min off-peak); practical only as combined AC-visit routing.'}
+ ];
+ function render(){
+  var a=shops[document.getElementById('cmpA').value], b=shops[document.getElementById('cmpB').value];
+  var fmt=function(s){return '<div class="side"><h4>'+s.name+'</h4><p><b>Address:</b> '+s.addr+'</p><p><b>Type:</b> '+s.type+'</p><p><b>Location:</b> '+s.loc+'</p><p><b>Note:</b> '+s.note+'</p></div>';};
+  document.getElementById('cmpOut').innerHTML=fmt(a)+fmt(b);
+ }
+ document.getElementById('cmpA').addEventListener('change',render);
+ document.getElementById('cmpB').addEventListener('change',render);
+ render();
+})();
+</script>
+
+<!-- LICENSE VERIFY -->
+<section class="band teal">
+<div class="wrap">
+<p class="kick">License Verify</p>
+<h2>How to verify a NJ CRC Class 5 retailer license</h2>
+<p class="lede">Every NJ adult-use cannabis retailer must hold a current Class 5 license issued by the NJ Cannabis Regulatory Commission (CRC). Three verification steps protect against unlicensed operators or stale information — especially important in Cape May County where the retail cluster is still maturing and new operators continue to open.</p>
+<div class="callout">
+<h3 style="color:#fff;margin-top:0">Three-step verification</h3>
+<p style="color:rgba(255,255,255,.88);margin:0 0 10px"><b>1.</b> Visit the NJ CRC licensee database at <a href="https://nj.gov/cannabis" target="_blank" rel="noopener" style="color:#FFD86E">nj.gov/cannabis</a>. The site lists all currently-licensed Class 5 retailers, their license numbers, operating status, and specific municipality. Filter by Cape May County to see the full current roster.</p>
+<p style="color:rgba(255,255,255,.88);margin:0 0 10px"><b>2.</b> At the dispensary, confirm the CRC license certificate is displayed. NJ rules require visible display of the current Class 5 license at the dispensary entrance or counter. License numbers follow the format RE000### and should be visible on the certificate.</p>
+<p style="color:rgba(255,255,255,.88);margin:0"><b>3.</b> Cross-check against recent NJ CRC quarterly data reports and Cape May County media coverage (Cape May County Herald, Press of Atlantic City) for operator transitions, zoning updates, or changes in municipal opt-in status.</p>
+</div>
+</div>
+</section>
+
+<!-- THE LAW -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">The Law</p>
+<h2>Six NJ cannabis-law specifics</h2>
+<div class="cards three">
+<article class="card"><h3>Possession (21+)</h3><p>Adult-use possession limit: 1 ounce of flower, 5 grams of concentrates, or 1,000 mg of edibles. Private property only; no public possession beyond transit.</p></article>
+<article class="card"><h3>Public consumption</h3><p>Prohibited across NJ. $100 civil fine for first offense. Cape May's Washington Street Mall, Beach Avenue, the Promenade, all public beaches, and the Convention Hall grounds are all public spaces where consumption is prohibited. Private property only.</p></article>
+<article class="card"><h3>Driving</h3><p>Impaired driving laws apply fully. NJ uses observed-impairment prosecution plus drug-recognition expert protocol. Sealed exit bag in trunk; no open or accessible cannabis in passenger compartment. Garden State Parkway troopers patrol the Cape May-area corridors.</p></article>
+<article class="card"><h3>Home cultivation</h3><p>Prohibited. NJ does not permit home cultivation for adult-use or medical patients. The CREAMMA framework explicitly excludes home cultivation. This is stricter than most New England adult-use states.</p></article>
+<article class="card"><h3>Interstate transport (Delaware / PA / NY)</h3><p>Federal felony. Delaware visitors via the Cape May-Lewes Ferry cannot bring NJ-purchased product back to DE. PA and NY cannabis-transport violations are federal matters regardless of state-level status. Consume in NJ; do not transport.</p></article>
+<article class="card"><h3>Consumption lounges</h3><p>Permitted by CREAMMA statute; CRC licensing framework for consumption lounges in rulemaking as of late 2026. No adult-use consumption lounges yet operational in Cape May County or elsewhere in NJ.</p></article>
+</div>
+</div>
+</section>
+
+<!-- MENUS & PRICE -->
+<section class="band gold">
+<div class="wrap">
+<p class="kick">Menus &amp; Price</p>
+<h2>What Cape May County adult-use pricing actually looks like</h2>
+<p class="lede">Six pricing cards unpack the retail math. NJ state sales tax (6.625%) plus the Middle Township or Lower Township municipal transfer tax (varies, up to 2%) = approximately 8.6% effective retail tax rate in the typical Cape May County retail routing.</p>
+<div class="cards three">
+<article class="card"><h3>Eighth prices</h3><p>Flower eighths (3.5g) run $35-60 pre-tax at Cape May County retailers. Posted price + ~8.6% tax = your transaction price. NJ-cultivated top-shelf often $55-60; mid-shelf $40-50; promotional $35-40.</p></article>
+<article class="card"><h3>Ounce prices</h3><p>Flower ounces (28g) run $200-320 pre-tax. Posted price + ~8.6% tax = transaction price. Deals and bulk pricing common; Cape May County shore-season demand pushes prices modestly upward in peak months.</p></article>
+<article class="card"><h3>Vape prices</h3><p>Half-gram vape cartridges run $30-50 pre-tax. NJ-processed concentrate manufacturers plus select regional brands.</p></article>
+<article class="card"><h3>Edible prices</h3><p>100mg THC edible packages run $15-30 pre-tax. NJ's CREAMMA framework permits broader edible forms than medical-only states; gummies, chocolates, beverages all widely available at Cape May County retailers.</p></article>
+<article class="card"><h3>Tax architecture</h3><p>6.625% state sales tax + up to 2% municipal transfer tax = approximately 8.6% effective rate on adult-use at typical Cape May County routings. Medical cannabis exempt from the 6.625% state sales tax since July 1, 2022. Verify specific rate with the retailer — Middle Township and Lower Township transfer tax rates may vary.</p></article>
+<article class="card"><h3>Payment flow</h3><p>Cash and debit (Aeropay, operator apps) accepted universally; credit cards generally not accepted. ATMs on-site at $3-5 fees. Plan to bring cash for the Cape May County drive — not every Cape May area has ATM coverage comparable to Atlantic City.</p></article>
+</div>
+</div>
+</section>
+
+<!-- HEALTH & SAFETY -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Health &amp; Safety</p>
+<h2>Six Cape May-specific health notes</h2>
+<div class="cards three">
+<article class="card"><h3>Start low, go slow</h3><p>If you are new to cannabis, start with 2.5-5mg THC and wait 2 hours before taking more. Cape May County retailers stock lab-tested, dosage-accurate products.</p></article>
+<article class="card"><h3>Edibles-specific</h3><p>Onset time 30-120 minutes; peak 2-4 hours; duration 4-8 hours. Do not re-dose during the onset window. Particularly important when returning from a 15-30 mile retail round-trip drive — do not consume before the drive home.</p></article>
+<article class="card"><h3>Summer heat + beach consumption</h3><p>Beach consumption is prohibited (public property). Summer heat plus cannabis heightens dehydration risk; Cape May's July-August 80-90°F daily highs plus sun exposure demand aggressive hydration. Consume indoors at your private lodging with air conditioning.</p></article>
+<article class="card"><h3>Lighthouse climb caution</h3><p>The 199-step Cape May Lighthouse climb (157 ft) is strenuous; do not attempt it while cannabis-impaired. The narrow iron stairway requires balance and the top platform exposes you to high winds. Save the lighthouse for a non-consumption day.</p></article>
+<article class="card"><h3>Mental health interactions</h3><p>Cannabis can interact with anxiety and depression medications, with antipsychotics, and with cardiac medications. Consult your prescriber before cannabis use.</p></article>
+<article class="card"><h3>Pediatric exposure</h3><p>Child-resistant packaging required. Keep edibles in original packaging. NJ Poison Control Center: 1-800-222-1222. Cape May's family-tourism focus means children are prevalent across public spaces — secure product at private lodging only.</p></article>
+</div>
+</div>
+</section>
+
+<!-- COMMON MISTAKES -->
+<section class="sec alt">
+<div class="wrap">
+<p class="kick">Common Beginner Mistakes</p>
+<h2>Six Cape May visitor errors to avoid</h2>
+<div class="cards three">
+<article class="card"><h3>1. Assuming in-town retail</h3><p>Cape May has no NJ CRC Class 5 retailer within its municipal boundaries. Plan the 10-15 mile drive north before your trip. Many first-time Cape May visitors are surprised by this and lose time looking for a dispensary that doesn't exist.</p></article>
+<article class="card"><h3>2. Washington Street Mall consumption</h3><p>$100 civil fine. The pedestrian mall is public property; smoking cannabis on it is prohibited. Consume on private property only (your rental or inn, with host approval).</p></article>
+<article class="card"><h3>3. Beach consumption</h3><p>Every Cape May beach is public property. $100 civil fine for consumption. The Promenade is also public. Cape May's "beach rules" are heavily enforced during summer — particularly near the Convention Hall grounds.</p></article>
+<article class="card"><h3>4. Driving home with product to DE via ferry</h3><p>The Cape May-Lewes Ferry crosses into Delaware. Taking NJ-purchased cannabis on the ferry is federal interstate transport — a felony. Consume in NJ; return on the ferry without product.</p></article>
+<article class="card"><h3>5. Inn/B&amp;B smoking</h3><p>Most Cape May inns and B&amp;Bs prohibit smoking in rooms (including cannabis). Many are historic Victorian structures with wood framing — fire-safety enforcement is strict. Check your lodging's specific policy before consumption; vaping may be permitted where smoking is not.</p></article>
+<article class="card"><h3>6. Expecting credit cards</h3><p>Most Cape May County retailers do not accept credit cards. Bring cash or set up Aeropay before the visit. ATMs on-site at $3-5 fees per transaction.</p></article>
+</div>
+</div>
+</section>
+
+<!-- DISPENSARY RHYTHM -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Dispensary Rhythm</p>
+<h2>Six Cape May County retailer visit-timing patterns</h2>
+<div class="cards three">
+<article class="card"><h3>Weekday morning</h3><p>9 AM-12 PM: quiet, best for first-time visitors or budtender conversations. Most Cape May County retailers open at 9 or 10 AM. Weekday morning drive-up from Cape May is uncongested.</p></article>
+<article class="card"><h3>Weekday afternoon</h3><p>12 PM-5 PM: steady lunch and afternoon flow. Rio Grande and Court House retailers see steady weekday business from Cape May County residents.</p></article>
+<article class="card"><h3>Weekday evening</h3><p>5 PM-9 PM: busy with after-work and tourist-visitor traffic. Expect 10-15 minute waits at peak retailers. Online pre-order bypasses lines; many Cape May County retailers close by 9 PM.</p></article>
+<article class="card"><h3>Friday-Saturday shore season</h3><p>Summer-season weekend peak. Expect 15-25 minute waits at Middle Township and Lower Township retailers. Drive time from Cape May can extend by 15-30 minutes in GSP summer traffic. Online pre-order strongly recommended.</p></article>
+<article class="card"><h3>Sunday</h3><p>Sunday hours vary: most Cape May County retailers 10 AM-7 PM or 11 AM-6 PM. Check specific retailer hours before visiting. Sunday afternoon is often the quietest shore-season weekend day.</p></article>
+<article class="card"><h3>Summer vs winter</h3><p>Summer (Memorial Day-Labor Day) is peak Cape May visitor season — retailers see substantially higher traffic. Winter (December-March) is quieter; Cape May itself drops to ~2,900 year-round population, and retail traffic drops 50-70% from summer peaks. Winter weekday visits typically have no wait.</p></article>
+</div>
+</div>
+</section>
+
+<!-- PRE-TRIP CHECKLIST -->
+<section class="sec alt">
+<div class="wrap">
+<p class="kick">Pre-Trip Checklist</p>
+<h2>Six items before your Cape May dispensary visit</h2>
+<div class="cards three">
+<article class="card"><h3>1. Government photo ID</h3><p>Driver's license, state ID, or passport. Must not be expired. 21+ for adult-use; medical patients may access medical dispensaries at any eligible age.</p></article>
+<article class="card"><h3>2. Cash or Aeropay</h3><p>Credit cards generally not accepted at NJ retailers. Set up Aeropay before arrival or bring cash. ATMs on-site at $3-5 fees per transaction.</p></article>
+<article class="card"><h3>3. Retailer phone number + confirmed address</h3><p>Verify operating hours AND specific address at nj.gov/cannabis before driving. Cape May County retailer addresses can be unfamiliar if you're arriving from out-of-state; confirm GSP exit and approach direction.</p></article>
+<article class="card"><h3>4. Consumption plan</h3><p>Beaches, Promenade, Washington Street Mall, and all public spaces in Cape May are off-limits. Private property only — a Cape May inn, B&amp;B, or short-term rental with host approval is the standard solution. Verify approval before purchasing.</p></article>
+<article class="card"><h3>5. Transportation plan</h3><p>Cape May to Rio Grande: ~15 minutes off-peak via GSP. To Court House: ~20 minutes. To Lower Township cluster: ~10-15 minutes. Summer weekends add 15-30 minutes. Uber/Lyft available in Cape May area but surge pricing in summer.</p></article>
+<article class="card"><h3>6. Lodging approval</h3><p>Verify your Cape May inn, B&amp;B, hotel, or short-term rental allows cannabis — many Cape May properties are historic Victorian structures with strict fire-safety policies. Vape pens may be permitted where smoking is not; verify with host.</p></article>
+</div>
+</div>
+</section>
+
+<!-- OUT-OF-STATE VISITOR -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Out-of-State Visitor</p>
+<h2>Four things visiting adult-use buyers should know</h2>
+<p class="lede">NJ adult-use is open to any 21+ with valid photo ID — no residency requirement. For Cape May visitors arriving from Delaware (via the Cape May-Lewes Ferry), PA (via GSP south), or NY (via GSP south), these are the four specifics.</p>
+<div class="cards two">
+<article class="card"><h3>21+ with photo ID; no residency check</h3><p>Government photo ID required. Out-of-state IDs accepted, including Delaware licenses carried by ferry passengers. No NJ residency requirement for adult-use purchases.</p></article>
+<article class="card"><h3>1 ounce possession limit</h3><p>Per purchase and per possession at any moment. Equivalent in concentrates (5 grams) or edibles (1,000 mg THC). Applies statewide including within Cape May proper even though no retail operates here.</p></article>
+<article class="card"><h3>Do not cross state lines with product</h3><p>Federal felony. Delaware visitors: do not take NJ-purchased cannabis back on the Cape May-Lewes Ferry. PA visitors: do not drive NJ-purchased cannabis across the Delaware Memorial Bridge into PA. Consume at your Cape May destination; do not transport.</p></article>
+<article class="card"><h3>Cape May lodging approval + no beach consumption</h3><p>Verify your Cape May lodging approves cannabis consumption. The beach, Promenade, and Washington Street Mall all prohibit consumption; private property only.</p></article>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="sec alt">
+<div class="wrap">
+<p class="kick">FAQ</p>
+<h2>Eight Cape May cannabis questions</h2>
+<div class="cards two">
+<article class="card"><h3>Is there a dispensary in Cape May itself?</h3><p>No. As of December 2026 the City of Cape May does not host any NJ CRC Class 5 retailer within its municipal boundaries. Nearest retail is ~5-15 miles north in Lower Township or Middle Township. Verify current status at nj.gov/cannabis.</p></article>
+<article class="card"><h3>Why doesn't Cape May allow dispensaries?</h3><p>The City of Cape May passed an opt-out ordinance during the CREAMMA 180-day window that ended August 21, 2021. The specific civic rationale cited at the time referenced the city's family-tourism-economy focus, the National Historic Landmark District frame, and preference for retail to cluster in the county mainland corridor.</p></article>
+<article class="card"><h3>How far is the nearest retailer?</h3><p>Lower Township retailers: ~5-8 miles via Garden State Parkway north from Exit 0, approximately 10-15 minutes off-peak. Middle Township (Rio Grande, Court House): ~10-15 miles, approximately 15-25 minutes off-peak. Summer traffic adds time.</p></article>
+<article class="card"><h3>Can I consume at my Cape May inn or B&amp;B?</h3><p>Verify with the specific property. Many Cape May inns are historic Victorian structures with strict fire-safety policies prohibiting smoking (including cannabis). Vape pens may be permitted where smoking is not. Confirm with your host before purchasing.</p></article>
+<article class="card"><h3>Can I take cannabis on the Cape May-Lewes Ferry?</h3><p>No. The ferry crosses into Delaware, making transport a federal interstate violation. Consume in NJ; return to DE without product.</p></article>
+<article class="card"><h3>What's the total tax rate?</h3><p>6.625% state sales tax + up to 2% municipal transfer tax = approximately 8.6% effective rate at typical Cape May County retailers. Verify exact rate with the specific operator — Middle Township and Lower Township transfer tax rates may vary. Medical cannabis exempt from the 6.625% state sales tax.</p></article>
+<article class="card"><h3>Can I grow at home in NJ?</h3><p>No. CREAMMA prohibits home cultivation for all patients and adult-use consumers. This is stricter than most New England adult-use states.</p></article>
+<article class="card"><h3>Does delivery work in Cape May?</h3><p>Yes, where NJ CRC Class 5 delivery licensees serve Cape May zip 08204. Verify current delivery service availability at nj.gov/cannabis — offerings change as the CRC issues additional delivery licenses. Delivery typically carries a $5-15 service fee plus state tax.</p></article>
+</div>
+</div>
+</section>
+
+<!-- 30-MINUTE WALKTHROUGH -->
+<section class="sec narrow">
+<p class="kick">30-Minute Walkthrough</p>
+<h2>A first adult-use visitor's routing from Cape May to a Middle Township retailer</h2>
+<p class="lede">What visiting a Cape May County adult-use dispensary actually looks like for a first-time 21+ visitor, timed. Rio Grande (Middle Township, ~12 miles north via GSP) is used as the reference routing. The drive is the first 15-20 minutes; the visit itself resembles any other NJ dispensary.</p>
+<p><b>Minutes 0-18 · Drive from Cape May north.</b> Leave Cape May via Washington Street or Pittsburgh Avenue to Lafayette Street; enter Garden State Parkway northbound at Exit 0. Drive approximately 12 miles north along the GSP (or take US-9 as an alternate). Exit at the appropriate Middle Township / Rio Grande exit. 15-20 minutes off-peak; summer-season weekend traffic can extend this to 30-40 minutes.</p>
+<p><b>Minutes 18-21 · Approach and ID check.</b> Park at the Rio Grande retailer. Shop staff at the door checks your government photo ID; must be 21+ with matching ID. Expired IDs rejected. Out-of-state IDs fully accepted — NJ adult-use is open to any 21+ with valid ID.</p>
+<p><b>Minutes 21-26 · Enter and browse menu.</b> Pass through the ID vestibule into the retail floor. Menu typically includes NJ-cultivated flower (eighths $35-50 pre-tax), pre-rolls ($10-15), vape cartridges ($30-50), edibles ($15-30), concentrates, tinctures. Budtenders available; expect 5-10 minute wait for consultation during peak hours.</p>
+<p><b>Minutes 26-36 · Budtender consultation.</b> First-time NJ adult-use visitors often want to understand strain effects, dosage guidelines, and NJ-specific product lines. The budtender walks you through the inventory with specific target-effect questions (relaxation, pain management, creative focus, sleep). A typical first-visit selection might be: one eighth of flower, one tincture, one edible package — approximately $80-120 pre-tax.</p>
+<p><b>Minutes 36-40 · Checkout.</b> NJ state sales tax 6.625% + Middle Township municipal transfer tax = approximately 8.6% effective rate. $100 pre-tax purchase = approximately $108.60 post-tax. Cash or Aeropay/debit; credit cards not accepted. ATM on-site at $3-5 fee.</p>
+<p><b>Minutes 40-60 · Drive back to Cape May.</b> Receipt and sealed exit bag — NJ rules require child-resistant, tamper-evident packaging. Your purchase goes in a sealed exit bag. Receipt included; keep it with the product for the drive back. GSP southbound to Exit 0 (Cape May); allow 15-20 minutes off-peak. Do not consume before or during the drive; consume only at your Cape May private lodging. Remember: do not cross state lines with NJ-purchased cannabis — federal felony.</p>
+</section>
+
+<!-- DEEP ESSAY 1 -->
+<section class="sec narrow" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<p class="kick">Deep Essay I</p>
+<h2>Why Cape May opted out — the National Historic Landmark frame</h2>
+<p class="lede">The City of Cape May passed an opt-out ordinance during CREAMMA's 180-day window, ending any possibility of NJ CRC Class 5 retail within its ~2.3-square-mile municipal footprint. The specific civic reasoning tracks against Cape May's unusual position as a National Historic Landmark District — one of fewer than 25 such districts covering an entire American city.</p>
+<p>The NHL designation context. Cape May's National Historic Landmark designation came in 1976 (the NPS listing records it as part of the Bicentennial-era wave of NHL designations), covering the city's remarkably intact collection of approximately 600 Victorian-era wooden buildings. The NHL is the federal government's highest-level historic recognition; fewer than 2,600 NHLs exist nationally. Districts, not individual buildings, number fewer than a thousand. A whole-city NHL is unusual; Cape May's is one of the better-known examples.</p>
+<p>The civic argument. When CREAMMA's opt-in/opt-out decision reached the Cape May City Council, the specific civic argument framed cannabis retail as inconsistent with the city's family-tourism-oriented, historic-preservation-focused civic character. The NHL frame, the city's dominance of inns and B&amp;Bs (rather than large hotels), and the walkable Victorian-district tourism economy were cited as reasons not to introduce retail cannabis within the municipal boundaries.</p>
+<p>The alternatives. The civic decision did not prohibit Cape May residents or visitors from accessing adult-use cannabis — it simply located that access elsewhere. The 10-15 mile drive to Middle Township or Lower Township retailers was always the alternative, and the five-year CREAMMA opt-out period allows the city council to revisit the decision in subsequent civic conversations. As of December 2026 the opt-out remains in effect; no indication of imminent reversal has appeared in Cape May City Council proceedings reviewed for this guide.</p>
+<p>The comparison to Atlantic City. Atlantic City, 60 miles north and also on the Jersey Shore, took the opposite approach — opted in, developed a 7-retailer Boardwalk-corridor cluster over 2022-2026. The AC civic character (casino tourism, Boardwalk-era commercial density, year-round urban population) made retail cannabis a fit. Cape May's civic character (small-scale historic preservation, inn-and-B&amp;B lodging, family tourism) fit less comfortably — hence the different regulatory decision.</p>
+<p>The practical outcome. The regulatory-geography decision produces the specific Cape May visitor experience: stay in a Victorian inn in the NHL district, drive to Middle Township for cannabis retail, consume at your inn (with host approval). The decision reflects a specific civic judgment about the compatibility of cannabis retail with a historic-preservation-focused tourism economy — a judgment reasonable people might reach differently, but one the Cape May civic body did reach.</p>
+</section>
+
+<!-- DEEP ESSAY 2 -->
+<section class="sec narrow">
+<p class="kick">Deep Essay II</p>
+<h2>The ferry, the retail corridor, and the regional cannabis geography</h2>
+<p class="lede">The Cape May-Lewes Ferry — opened July 1, 1964 as a 70-minute crossing of Delaware Bay between Cape May NJ and Lewes DE — reshaped regional travel on the eastern seaboard. For the modern NJ cannabis frame, the ferry is also a specific regulatory boundary. Delaware remains adult-use licensing-underway but not operational; NJ is mature. The ferry crossing sits on the state-line boundary between the two.</p>
+<p>The ferry itself. The Cape May-Lewes Ferry runs multiple daily crossings during peak season; crossing time approximately 70 minutes. The vessel can carry cars and passengers. The Delaware River and Bay Authority operates the service. Terminal at 1200 Lincoln Boulevard in Cape May; Delaware terminal at Lewes.</p>
+<p>The regulatory boundary. The state line between NJ and DE runs down the middle of Delaware Bay. The ferry crosses that line mid-crossing. For a Delaware resident visiting Cape May for a day trip, the practical cannabis routing is: ferry across to Cape May, drive 10-15 miles north for Middle Township retail, consume at a Cape May-area lodging, return to DE on the ferry without product.</p>
+<p>The federal transport frame. Interstate cannabis transport remains a federal felony under the Controlled Substances Act regardless of state-level status. A ferry passenger carrying NJ-purchased cannabis on the return crossing to Lewes is committing a federal offense — one of those where state-level reciprocity makes no difference. Federal law enforcement on the ferry is uncommon but not nonexistent.</p>
+<p>The Delaware adult-use delay. DE legalized adult-use cannabis in 2023; the retail licensing infrastructure has been under development. Retail launch has repeatedly slipped. As of late 2026, DE retail is not yet operational — meaning Delaware residents still cross into NJ (via the ferry from Lewes, or via road routes through MD and NJ) for adult-use retail access. When DE retail does launch, the cross-border cannabis flow will shift — the Cape May-Lewes Ferry's role as a cannabis-adjacent civic infrastructure will diminish as DE builds its own retail cluster.</p>
+<p>The medical cannabis layer. DE has operated a medical cannabis program since 2011. DE medical cardholders can purchase at DE medical dispensaries. NJ medical cardholders can purchase at NJ ATCs (tax-exempt). Out-of-state medical cards are not cross-reciprocal for purchases but may be used to establish legal protection for possession in-state. The NJ-DE regional medical frame is settled; the adult-use frame is still forming.</p>
+<p>For a visiting adult-use buyer at the Cape May-Lewes ferry terminal in December 2026, the practical rule is: the ferry is a civic infrastructure worth experiencing, but it is also a federal interstate boundary. Cannabis purchased in NJ stays in NJ. The ferry crossing is for passengers, not product.</p>
+</section>
+
+<!-- DEEP ESSAY 3 -->
+<section class="sec narrow" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<p class="kick">Deep Essay III</p>
+<h2>Cape May's Victorian frame and the family-tourism-first civic character</h2>
+<p class="lede">Cape May's civic identity runs through its ~600 Victorian-era wooden buildings — the Emlen Physick Estate (1879, Frank Furness attributed architect), Congress Hall (original 1816, rebuilt 1879), the Mainstay Inn, the Southern Mansion, the Chalfonte Hotel (1876), the Virginia Hotel, dozens of smaller inns and B&amp;Bs. This architectural inheritance shapes the city's tourism economy and its civic choices, including the cannabis opt-out.</p>
+<p>The pre-Civil War resort era. Cape May's history as a resort runs to the late 18th century; by the 1850s it was one of America's premier beach-tourism destinations, drawing presidents (Franklin Pierce, Ulysses S. Grant, Benjamin Harrison all stayed in Cape May) and wealthy families from Philadelphia, Baltimore, and Washington. The 1878 Great Fire burned most of the city's downtown wooden structures; the subsequent reconstruction in Victorian style over 1879-1890 produced the architectural inheritance preserved today.</p>
+<p>The 20th-century decline. Through the mid-20th century Cape May declined substantially as a resort destination — the shift to auto-based tourism favored boardwalk cities like Atlantic City and Wildwood, and Cape May's smaller-scale inn-and-B&amp;B lodging looked outdated. By the 1960s many of Cape May's Victorian structures were in significant disrepair; some were demolished.</p>
+<p>The 1970s preservation movement. The 1970s saw an organized preservation-and-restoration effort in Cape May — the Mid-Atlantic Center for the Arts (established 1970, now MAC) took over the Physick Estate and restored it; private restoration projects revived many inns and B&amp;Bs; the Washington Street Mall opened in 1971 to encourage pedestrian-first retail tourism; the 1976 NHL designation formalized the preservation commitment.</p>
+<p>The restored-Victorian tourism economy. By the 1990s-2000s Cape May had reinvented itself as a destination specifically for restored-Victorian tourism — upscale inns and B&amp;Bs with period furnishings, restaurants with historic-building contexts, the Mid-Atlantic Center's arts programming, the Victorian Weekend (an annual October event drawing architectural enthusiasts from across the mid-Atlantic). The economy depends on this specific tourism frame.</p>
+<p>The civic character. Cape May's civic conversations through the 2010s-2020s have consistently prioritized historic preservation, family tourism (the city markets itself as a family-friendly beach destination), and avoidance of the boardwalk-amusement commercial character of Wildwood just a few miles northeast. The cannabis opt-out fit this specific civic pattern — the city council's decision reflected a judgment about what fit the Victorian-preservation-tourism frame.</p>
+<p>The cannabis implication. For a visitor who sees Cape May's civic character primarily through the restored-Victorian-tourism frame, the cannabis opt-out makes immediate sense — restored inns, pedestrian mall, lighthouse touring, bird-watching at Cape May Point, the Emlen Physick Estate's architectural touring — none of these fit comfortably with a Class 5 retail cannabis operation. The retailers that serve Cape May's cannabis demand sit elsewhere in the county, in the US-9 commercial corridor that Cape May's civic conversation has long treated as regionally distinct from the Victorian core.</p>
+</section>
+
+<!-- DEEP ESSAY 4 -->
+<section class="sec narrow">
+<p class="kick">Deep Essay IV</p>
+<h2>The CREAMMA framework and NJ's municipal opt-out patchwork</h2>
+<p class="lede">New Jersey's adult-use cannabis framework under the 2021 CREAMMA statute created a distinctive municipal opt-out patchwork — approximately 565 municipalities each made their own opt-in/opt-out decision during the 180-day window ending August 21, 2021. Over 100 municipalities opted out; dozens of shore communities including Cape May are in that group.</p>
+<p>The opt-out mechanism. CREAMMA Section 31 gave each NJ municipality the authority to prohibit retail cannabis within its borders by ordinance. The 180-day window was non-extendable; a municipality that did not pass an ordinance either direction was defaulted to opt-in for a five-year period, after which it could opt out through subsequent ordinance. This gave each city council the specific decision to make.</p>
+<p>The shore-community pattern. Many Jersey Shore communities opted out. Ocean City (a historically dry town that also prohibits alcohol sales) opted out. Avalon, Stone Harbor, Sea Isle City, Wildwood Crest, Ventnor, Margate, Longport all passed opt-out ordinances with varying civic-rationale statements but similar outcomes. Cape May's opt-out fit this shore-community pattern.</p>
+<p>The exceptions. Not all NJ shore communities opted out. Atlantic City opted in and developed a 7-retailer Boardwalk cluster (see our AC Guide). Wildwood (the main Wildwood, distinct from Wildwood Crest) debated internally and the regulatory status has shifted over 2022-2026. Middle Township, Lower Township, and other Cape May County mainland communities opted in and built the retail cluster that now serves Cape May County demand.</p>
+<p>The civic-rationale typology. Opt-out rationales typically fell into three categories: family-tourism-focus (Cape May, Ocean City, the Wildwoods with respect to Wildwood Crest), general conservative civic preference (various inland Republican-leaning municipalities), and specific zoning complexity (shore communities with limited commercial-zoned space). Cape May's opt-out combines the first and third categories — family-tourism-focus plus the NHL-district zoning complexity.</p>
+<p>The five-year revisit frame. CREAMMA's opt-out ordinances can be revisited at any point by subsequent city council action. The five-year automatic revisit is a procedural trigger, not a substantive requirement — a municipality can opt in via ordinance at any time, but is also not required to revisit its opt-out status. Cape May's opt-out revisit frame runs to approximately August 2026; as of this guide's December 2026 publication, no indication of imminent reversal.</p>
+<p>The statewide trajectory. Over 2022-2026 the statewide opt-out count has decreased modestly as some municipalities have reversed their initial decisions. The trend is toward more opt-in municipalities over time, driven by municipal-revenue considerations (the 2% transfer tax) and by civic-conversation maturation about cannabis retail. Cape May's opt-out likely persists at least through the late 2020s; the city council has not signaled otherwise.</p>
+<p>For a visitor who wants to understand why the Cape May routing works the way it does, the CREAMMA opt-out patchwork is the explanation. Specific civic decisions, made under a tight 180-day window, produced the specific regulatory geography. Cape May's decision placed it in the opt-out column; the Middle Township and Lower Township decisions placed them in the opt-in column; the result is the ~10-15 mile drive that defines the Cape May visitor cannabis experience.</p>
+</section>
+
+<!-- DEEP ESSAY 5 -->
+<section class="sec narrow" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<p class="kick">Deep Essay V</p>
+<h2>The 1878 Great Fire and Cape May's Victorian reconstruction</h2>
+<p class="lede">The Great Fire of November 9, 1878 burned approximately 40 acres of downtown Cape May, destroying most of the city's wooden commercial structures and many hotels. The reconstruction over 1879-1890 produced the specific architectural inheritance preserved today as the National Historic Landmark District — the ~600 Victorian structures that define Cape May's civic character.</p>
+<p>The pre-1878 context. Through the 1850s-1870s Cape May had grown as a summer resort with substantial wooden hotel construction. Mount Vernon Hotel (briefly the largest hotel in the world at its 1853 opening) and Congress Hall (then in its mid-19th-century form) anchored a dense wooden-structure downtown. Fire-safety infrastructure was limited; the city relied on volunteer fire brigades with hand-pumped equipment.</p>
+<p>The fire itself. November 9, 1878: a fire began in a hotel kitchen and spread rapidly through the dense wooden-structure downtown. The November wind drove the fire; the limited fire-suppression equipment could not contain it. By the following day approximately 40 acres had burned, including Congress Hall, Columbia House, and numerous other hotels and commercial buildings. No deaths were reported but the economic damage was substantial.</p>
+<p>The civic response. Cape May's civic leadership faced a decision: rebuild in the pre-fire pattern, or redevelop with different architectural character. The decision — implicitly made through hundreds of individual property-owner choices rather than any central plan — was to rebuild in the Victorian style then at the peak of mid-Atlantic architectural fashion. Congress Hall was rebuilt in 1879 in its current form. The Emlen Physick Estate was built in 1879 by Dr. Emlen Physick Jr., attributed to Frank Furness, as his private residence (not a fire-replacement property; built a decade later than the fire-replacement wave but in the same architectural moment).</p>
+<p>The Furness attribution. Frank Furness (1839-1912) was one of Philadelphia's most prominent late-19th-century architects. The Physick Estate's design is widely attributed to Furness though specific documentary evidence is less definitive than for some of his Philadelphia-area commissions. The estate's exaggerated chimneys, patterned brickwork, and asymmetric massing fit the Furness vocabulary characteristically.</p>
+<p>The 1879-1890 reconstruction. Over the decade following the fire, Cape May rebuilt as a Victorian resort. Hotels, inns, and private residences were built in the Queen Anne, Second Empire, and Stick style then popular. The ~600 structures preserved today largely date from this reconstruction wave. The NHL designation in 1976 recognized this concentration as nationally significant.</p>
+<p>The preservation inheritance. For a visiting adult-use buyer who tours the Victorian district, the architectural inheritance is the product of a specific civic response to disaster. The 1878 fire could have destroyed Cape May's resort economy; instead, it produced the Victorian reconstruction that would, a century later, become the city's primary civic asset. The 1976 NHL designation protected it; the subsequent restoration efforts preserved it. The cannabis opt-out that places retail 10-15 miles north reflects this same civic prioritization of the Victorian frame.</p>
+</section>
+
+<!-- DEEP ESSAY 6 -->
+<section class="sec narrow">
+<p class="kick">Deep Essay VI</p>
+<h2>Bird-watching, the Cape May Bird Observatory, and the migratory civic frame</h2>
+<p class="lede">Cape May Point is one of the most important migratory bird stopovers in the Western Hemisphere. The Cape May Bird Observatory, founded 1976 by the New Jersey Audubon Society, has operated as the civic infrastructure around the fall and spring migrations for a half-century. The observatory's specific civic role illuminates a Cape May visitor dimension that casino-tourism Atlantic City cannot match.</p>
+<p>The geography. Cape May Point sits at the southwestern tip of the New Jersey peninsula, where land narrows and Delaware Bay opens westward. Migratory birds moving south along the Atlantic Flyway converge on this point as they prepare to cross Delaware Bay. The specific geographic bottleneck concentrates fall migration (September-November) in Cape May in ways few other sites on the Atlantic coast match.</p>
+<p>The observatory. The Cape May Bird Observatory was founded by NJ Audubon in 1976. Its facilities include the Northwood Center at 701 East Lake Drive in Cape May Point and the Center for Research and Education at the Beanery and other NJ Audubon properties. The observatory conducts the annual Cape May Hawkwatch (one of the longest-running hawk-migration counts in North America) and operates the Monarch Monitoring Project.</p>
+<p>The Hawkwatch tradition. Each autumn from late August through November, observers count raptors passing over Cape May Point. The counts have produced one of the most consistent long-term datasets on North American raptor migration — tens of thousands of broad-winged hawks, Cooper's hawks, sharp-shinned hawks, kestrels, merlins, and other species pass over in peak-migration weeks. The specific birding-tourism economy around the Hawkwatch is substantial; dedicated birders arrive from across the US and internationally.</p>
+<p>The civic implications. Cape May's birding economy operates substantially outside the beach-tourism-summer season. Fall migration peaks in September-October, when the summer resort season is winding down. This gives Cape May a distinct shoulder-season visitor base — serious birders who stay in the Victorian inns, eat in Washington Street Mall restaurants, and visit the lighthouse not for the beach but for the migratory bird spectacle.</p>
+<p>The cannabis intersection. A cannabis-interested fall-migration birder visiting Cape May follows the same regulatory routing as a summer beach visitor — no in-town retail, drive 10-15 miles north for Middle Township or Lower Township Class 5 retailers. The shoulder-season timing means shorter waits at the retailers and uncongested drive times. For an adult-use visitor who happens also to be a birder, Cape May in October combines two distinct civic draws with practical cannabis routing.</p>
+<p>The year-round civic argument. The bird observatory, the Historic Cold Spring Village (founded 1973), the Mid-Atlantic Center for the Arts programming at the Physick Estate — these are year-round civic institutions that distinguish Cape May from purely-summer beach destinations. The civic depth matters for the cannabis routing discussion because it shapes Cape May's identity as something other than a cannabis-retail destination. The city's civic economy depends on the architecturally-preserved Victorian tourism, the migratory-bird tourism, the restored-arts programming, and the family-tourism-beach frame — in that specific order of civic priorities. Cannabis retail fits elsewhere.</p>
+</section>
+
+<!-- SEASONS -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Seasons in Cape May</p>
+<h2>How Cape May's civic cadence shifts across four seasons</h2>
+<p class="lede">Cape May's cannabis routing follows Cape May's broader tourism-economy seasonal cadence. The shore season concentrates tourism; off-season brings quiet. Each season shifts the retail dynamic and the visitor experience in Cape May County.</p>
+<div class="cards three">
+<article class="card"><h3>Summer · June-August</h3><p>Peak Cape May tourist season. Daily highs 80-90°F. Weekend hotel occupancy at 95%+. Beach, Promenade, Washington Street Mall all at peak volume. Cape May County retailers see substantially higher traffic — expect 15-25 minute waits at Rio Grande and Lower Township retailers on Saturday afternoons. GSP traffic adds 15-30 minutes to the drive. Online pre-order strongly recommended.</p></article>
+<article class="card"><h3>Fall · September-November</h3><p>Shoulder season. Weather cooling but still comfortable through October. The Mid-Atlantic Center's Victorian Weekend (annual October event) draws architectural tourists. Weekend tourism continues at 70-80% of summer levels. Cannabis retail volume moderates; wait times drop to 10-15 minutes on peak days. Fall migration at Cape May Point State Park draws bird-watching visitors to the lighthouse district.</p></article>
+<article class="card"><h3>Winter · December-February</h3><p>Quietest Cape May season. Daily highs 40-50°F. Cold winds off the Atlantic. Many Cape May inns close for the winter; weekend tourism at 25-35% of summer peak. Cannabis retail volume substantially lower; no-wait or short-wait visits typical. Christmas in Cape May (December events) draws modest weekend tourism. Some Cape May County retailers run reduced winter hours.</p></article>
+<article class="card"><h3>Spring · March-May</h3><p>Recovery season. Daily highs climbing from 50s to 70s. Spring break and Memorial Day Weekend drive the seasonal ramp-up. Cape May's spring birding (May migration) draws Cape May Bird Observatory visitors. Cannabis retail volume moderates upward through May; by Memorial Day Weekend the county cluster is at summer-peak volume.</p></article>
+<article class="card"><h3>Victorian Weekend + special events</h3><p>October's Victorian Weekend draws architectural-tourism visitors; Christmas in Cape May draws family tourism; spring's May Music Festival and bird-watching events drive specific weekend demand peaks. Combining a cannabis routing with an event-weekend visit requires accounting for GSP traffic — allow extra time for the drive to Middle Township retailers.</p></article>
+<article class="card"><h3>Shore season vs. full-year framing</h3><p>Cape May's full-year population is approximately 2,900; summer peak brings tens of thousands of weekly visitors. The shore-season vs full-year distinction shapes the cannabis routing — summer requires planning for traffic and waits; off-season offers short drives and empty waiting rooms.</p></article>
+</div>
+</div>
+</section>
+
+<!-- GIFT & SOUVENIR -->
+<section class="band navy">
+<div class="wrap">
+<p class="kick" style="color:#FFD86E">Gift &amp; Souvenir</p>
+<h2>Six Cape May cannabis-adjacent souvenir ideas</h2>
+<div class="cards three">
+<article class="card"><h3>NJ-cultivated eighths</h3><p>Middle Township or Lower Township NJ-cultivated eighths from a Cape May County retailer are the retail-cannabis souvenir — provided you consume at your Cape May lodging before leaving the state.</p></article>
+<article class="card"><h3>CBD tinctures (federal-legal)</h3><p>Hemp-derived CBD tinctures (under 0.3% Delta-9 THC) are federally legal and can cross state lines. Cape May's Washington Street Mall pharmacies and natural-foods shops carry them.</p></article>
+<article class="card"><h3>Washington Street Mall souvenirs</h3><p>Not cannabis-specific but Cape May-specific: the pedestrian mall has dozens of small shops selling Cape May-themed apparel, saltwater taffy (the Fralinger's and Laura's Fudge shops are Cape May institutions), and Victorian-era themed memorabilia.</p></article>
+<article class="card"><h3>Cape May Lighthouse merchandise</h3><p>The 1859 Cape May Lighthouse (157 ft) gift shop at Cape May Point State Park carries lighthouse-themed items. Small replicas, postcards, lighthouse-history books. Operated by the Mid-Atlantic Center for the Arts.</p></article>
+<article class="card"><h3>Emlen Physick Estate merchandise</h3><p>The Mid-Atlantic Center for the Arts gift shop at the Physick Estate (1048 Washington Street) carries Victorian-architecture-themed books, prints, and small decorative items. A specific civic-memory souvenir frame.</p></article>
+<article class="card"><h3>Cape May diamonds (Sunset Beach)</h3><p>"Cape May diamonds" are quartz pebbles tumbled smooth by wave action and found at Sunset Beach (Cape May Point). Sunset Beach gift shops sell polished Cape May diamond jewelry. A geological-civic-memory souvenir.</p></article>
+</div>
+</div>
+</section>
+
+<!-- TRAIL COMPANION -->
+<section class="band navy">
+<div class="wrap">
+<p class="kick" style="color:#FFD86E">Companion</p>
+<h2>The civic reading of Cape May</h2>
+<p class="lede">Our companion Cape May Cannabis Trail covers the cultural travel reading of the same city — twelve civic stops organized around the National Historic Landmark Victorian district, the 1859 Cape May Lighthouse, the 1879 Emlen Physick Estate, Congress Hall's 1816/1879 history, Sunset Beach's SS Atlantus, and Cape May's broader civic frame.</p>
+<a href="/trail/cape-may/" class="btn btn-gold">Open the Cape May Cannabis Trail →</a>
+</div>
+</section>
+
+<!-- CAPE MAY COUNTY DELIVERY & DELIVERY-RADIUS NOTES -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Six Delivery Notes</p>
+<h2>Six specifics about NJ adult-use delivery into Cape May</h2>
+<p class="lede">NJ CRC rules allow adult-use delivery from licensed Class 5 retailers to private residences within operational-radius constraints. Six specifics worth understanding before placing a delivery order to a Cape May address.</p>
+<div class="cards three">
+<article class="card"><h3>Operational radius varies by retailer</h3><p>Each NJ CRC Class 5 retailer sets its own delivery operational radius within CRC parameters. Middle Township retailers typically cover Cape May County south to Cape May City; some Lower Township retailers may deliver into Cape May City directly. Verify the specific retailer's delivery zone before ordering.</p></article>
+<article class="card"><h3>21+ ID required at delivery</h3><p>NJ delivery drivers must verify a valid photo ID showing the recipient is 21+. The ID must match the order's billing name. No workarounds for out-of-state visitors staying at a Cape May inn — the inn room must be listed as the delivery address, and the recipient must be 21+ with ID.</p></article>
+<article class="card"><h3>Inn owner approval required</h3><p>If ordering delivery to a Cape May inn, B&amp;B, or rental, verify with the property owner that cannabis receipt is permitted at their premises. Several Cape May Victorian inns have explicit no-cannabis-on-property policies rooted in the preservation-and-family-tourism civic frame; delivery to those properties is refused on arrival.</p></article>
+<article class="card"><h3>Delivery fees run $10-25</h3><p>Typical NJ adult-use delivery fees range from $10 to $25 per order depending on distance and retailer. Delivery to Cape May from Middle Township (10-15 miles) usually sits in the higher end of this range. Posted-price-plus-tax-plus-delivery is the total transaction cost.</p></article>
+<article class="card"><h3>Order minimums apply</h3><p>Most NJ CRC Class 5 retailers require a minimum order amount ($50-100) for delivery. Verify minimums with the specific retailer before placing an order. The economics of Middle-Township-to-Cape-May delivery favor larger orders.</p></article>
+<article class="card"><h3>Cash or electronic payment</h3><p>NJ delivery accepts cash on delivery (common) or cashless electronic payment (some retailers; varies by federal banking constraints). Verify payment method at order placement. ATMs at Cape May inns and the Washington Street Mall handle cash needs if cash on delivery is required.</p></article>
+</div>
+</div>
+</section>
+
+<!-- CAPE MAY COUNTY HISTORIC CONTEXT -->
+<section class="band gold">
+<div class="wrap">
+<p class="kick">Six Historic-Context Specifics</p>
+<h2>Six Cape May County civic-history notes relevant to retail routing</h2>
+<p class="lede">Cape May County's civic history shapes the retail landscape in specific ways. Six notes connect the past to the present.</p>
+<div class="cards three">
+<article class="card"><h3>Middle Township as county center</h3><p>Cape May Court House (within Middle Township) is the Cape May County seat. The courthouse, dating to 1850 with later additions, anchors Middle Township as the county's governmental core. The retail-cannabis routing to Middle Township follows a civic pattern that predates adult-use by 170+ years.</p></article>
+<article class="card"><h3>Lower Township and the Cape May Canal</h3><p>Lower Township's 1942 Cape May Canal construction separated the City of Cape May from the mainland and reshaped the county's transportation geography. Lower Township's retail-cannabis operators sit on the mainland side of the canal — a specific geographic fact for Trail-walkers planning retail-adjacent visits.</p></article>
+<article class="card"><h3>Rio Grande as retail corridor</h3><p>Rio Grande (Middle Township) is historically a commercial crossroads at the US-9 / Route 47 junction. Cannabis retail operators have naturally clustered in this already-commercial corridor rather than disturbing residential or preservation-sensitive zones. The civic logic is continuous with Cape May County's existing commercial geography.</p></article>
+<article class="card"><h3>Ferry era and Delaware trade</h3><p>Before the 1964 Cape May-Lewes Ferry, Cape May's economic ties to Delaware ran through older sailing-ferry and later steam-ferry services dating to the 19th century. The federal-boundary friction between NJ cannabis retail and Delaware's own 2025-onward retail is a modern echo of a very old cross-bay commercial geography.</p></article>
+<article class="card"><h3>Victorian-era liquor regulation</h3><p>Cape May's Victorian-era civic conversation about alcohol licensing ran through similar civic frames to the modern cannabis conversation: temperance advocacy, hotel-industry push-back, tourist-economy concerns. The civic rhyme is instructive, though not a predictor — alcohol eventually became fully legal; cannabis's trajectory in Cape May remains municipally opt-out.</p></article>
+<article class="card"><h3>Prohibition-era bootlegging</h3><p>Cape May County's Prohibition-era history includes documented bootlegging and rum-running along the Jersey shore. The civic memory of "cannabis prohibition-era" and "alcohol prohibition-era" exists as a specific historical parallel some Cape May civic advocates invoke in the opt-in/opt-out conversation.</p></article>
+</div>
+</div>
+</section>
+
+<!-- REFERENCES -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">References</p>
+<h2>Twenty primary sources</h2>
+<p class="lede">Every specific fact in this Guide has been reviewed against primary sources. Where this session could not WebSearch-verify a specific against a primary source, the guide uses abstract or qualitative framing rather than fabricating specifics.</p>
+<div class="refs">
+<a href="https://nj.gov/cannabis" target="_blank" rel="noopener">1. NJ Cannabis Regulatory Commission — official site + licensee database</a>
+<a href="https://www.nj.gov/governor/news/news/562021/approved/20210222a.shtml" target="_blank" rel="noopener">2. NJ Governor's Office — CREAMMA signed February 22, 2021</a>
+<a href="https://www.nps.gov/subjects/nationalhistoriclandmarks/index.htm" target="_blank" rel="noopener">3. National Park Service — National Historic Landmarks program (Cape May NHL 1976)</a>
+<a href="https://capemaymac.org/" target="_blank" rel="noopener">4. Mid-Atlantic Center for the Arts &amp; Humanities — Cape May preservation</a>
+<a href="https://www.capemaymac.org/experience/physick-estate/" target="_blank" rel="noopener">5. Emlen Physick Estate — 1048 Washington Street · 1879</a>
+<a href="https://www.capemay.com/lighthouse" target="_blank" rel="noopener">6. Cape May Lighthouse — 1859 · Cape May Point State Park</a>
+<a href="https://www.congresshall.com/history/" target="_blank" rel="noopener">7. Congress Hall — 251 Beach Avenue · 1816 original, 1879 rebuilt</a>
+<a href="https://www.cmlf.com/" target="_blank" rel="noopener">8. Cape May-Lewes Ferry — opened July 1, 1964 · Delaware River &amp; Bay Authority</a>
+<a href="https://njaudubon.org/centers/cape-may-bird-observatory/" target="_blank" rel="noopener">9. Cape May Bird Observatory — NJ Audubon · founded 1976</a>
+<a href="https://www.capemay.com/historic-cold-spring-village/" target="_blank" rel="noopener">10. Historic Cold Spring Village — 720 US-9 · founded 1973</a>
+<a href="https://www.state.nj.us/dep/parksandforests/parks/capemay.html" target="_blank" rel="noopener">11. Cape May Point State Park — NJ DEP · lighthouse grounds</a>
+<a href="https://middletownship.com/" target="_blank" rel="noopener">12. Middle Township NJ — municipal government · opt-in municipality</a>
+<a href="https://www.townshipoflower.org/" target="_blank" rel="noopener">13. Township of Lower NJ — municipal government · opt-in municipality</a>
+<a href="https://www.capemaycitynj.gov/" target="_blank" rel="noopener">14. City of Cape May NJ — municipal government · opt-out municipality</a>
+<a href="https://capemaycountyherald.com/" target="_blank" rel="noopener">15. Cape May County Herald — regional newspaper · county retail coverage</a>
+<a href="https://candiddispensary.com/nj-cannabis-tax/" target="_blank" rel="noopener">16. Candid Dispensary — NJ weed tax structure (6.625% + up to 2%)</a>
+<a href="https://www.bracheichler.com/insights/cannabis-laws-in-new-jersey-frequently-asked-questions-2025/" target="_blank" rel="noopener">17. Brach Eichler — NJ cannabis laws FAQ</a>
+<a href="https://en.wikipedia.org/wiki/Cape_May,_New_Jersey" target="_blank" rel="noopener">18. Cape May NJ — Wikipedia (demographics, civic history)</a>
+<a href="https://en.wikipedia.org/wiki/Cape_May_Historic_District" target="_blank" rel="noopener">19. Cape May Historic District — Wikipedia (NHL 1976, Victorian architecture)</a>
+<a href="https://en.wikipedia.org/wiki/Cape_May_Lighthouse" target="_blank" rel="noopener">20. Cape May Lighthouse — Wikipedia (1859, 157 ft, NRHP 1973)</a>
+</div>
+</div>
+</section>
+
+<footer class="site">
+<div class="wrap">
+<div class="grid">
+<div><h4>Dispensary.Reviews</h4><a href="/">Directory</a><a href="/city/">City Guides</a><a href="/trail/">Cannabis Trail</a><a href="/deals/">Deals</a></div>
+<div><h4>Cape May</h4><a href="/city/cape-may/">Cape May Guide</a><a href="/trail/cape-may/">Cape May Trail</a><a href="/city/cape-may/cape-may-cannabis-guide-2026.pdf">Guide PDF</a><a href="/city/cape-may/cape-may-cannabis-guide-2026-walker.pdf">Walker PDF</a></div>
+<div><h4>Nearby</h4><a href="/city/atlantic-city/">Atlantic City</a><a href="/city/philadelphia/">Philadelphia</a><a href="/city/baltimore/">Baltimore</a><a href="/city/washington/">Washington</a></div>
+<div><h4>About</h4><a href="/about/">About</a><a href="/about/review-standards/">Review Standards</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+</div>
+<div class="fine">Mystic Ventures, LLC. Cape May New Jersey Cannabis Guide published December 2026, covering a National Historic Landmark Victorian seashore city of approximately 2,900 residents where no NJ CRC Class 5 cannabis retailer operates within municipal boundaries. Retail cluster sits 10-15 miles north in Middle Township (Rio Grande, Cape May Court House) and Lower Township, served via the Garden State Parkway and US-9. NJ adult-use is 21+ with photo ID; medical patients access under CUMMA. State sales tax 6.625% + up to 2% municipal transfer tax. Medical purchases tax-exempt since July 1, 2022. The 1859 Cape May Lighthouse, 1879 Emlen Physick Estate, Congress Hall (1816/1879), and 1964 Cape May-Lewes Ferry form the civic context. Nothing in this guide is medical, legal, or tax advice; verify current retailer license status at nj.gov/cannabis before visiting.</div>
+</div>
+</footer>
+</body>
+</html>

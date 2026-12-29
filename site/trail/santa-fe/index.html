@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Santa Fe Cannabis Trail — Dispensary.Reviews</title>
+<meta name="description" content="A twelve-stop cultural-travel companion through Santa Fe: the Plaza, Palace of the Governors, New Mexico Museum of Art, Loretto Chapel, San Miguel Chapel, Canyon Road, O'Keeffe Museum, Meow Wolf, the Railyard, Museum Hill, and the civic context of New Mexico's 2021 cannabis legalization.">
+<link rel="canonical" href="https://dispensary.reviews/trail/santa-fe/">
+<link rel="preconnect" href="https://unpkg.com">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/Inter-Latin.woff2') format('woff2')}
+:root{--ink:#333121;--teal:#026873;--navy:#023E73;--gold:#FFBE0B;--gray7:#374151;--gray9:#111827;--line:#e5e7eb;--sand:#faf7f2}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.65 Inter,system-ui,sans-serif}
+a{color:var(--teal)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.narrow{max-width:900px;margin:0 auto}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:14px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between}
+.brand{font:800 18px Inter;color:var(--teal);text-decoration:none;letter-spacing:.04em}
+nav.top-nav{display:flex;gap:18px;font:600 13px Inter}
+nav.top-nav a{color:var(--gray7);text-decoration:none}
+.crumbs{font:500 12.5px Inter;color:var(--gray7);padding:14px 0}
+.crumbs a{color:var(--gray7);text-decoration:none}
+.hero-split{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;padding:34px 0 40px;align-items:center}
+@media(max-width:860px){.hero-split{grid-template-columns:1fr;gap:20px}}
+h1{font:800 44px/1.1 Inter;color:var(--ink);margin:0 0 14px;letter-spacing:-.02em}
+.kick{font:700 11.5px Inter;color:var(--teal);letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
+.lede{font:500 17px/1.55 Inter;color:var(--gray7);margin:0 0 16px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.pill{background:#eef6f7;color:var(--teal);font:600 12px Inter;padding:5px 11px;border-radius:999px;border:1px solid #d7e8ea}
+.meta-row{font:500 13px Inter;color:var(--gray7);display:flex;flex-wrap:wrap;gap:14px;margin:0 0 16px}
+.meta-row span b{color:var(--ink)}
+.btn{display:inline-block;padding:11px 18px;border-radius:10px;font:700 13.5px Inter;text-decoration:none;letter-spacing:.02em}
+.btn.teal{background:var(--teal);color:#fff}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.hero-art{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--sand)}
+.sec{padding:40px 0}
+.sec h2{font:800 30px/1.2 Inter;color:var(--ink);margin:0 0 14px;letter-spacing:-.01em}
+.sec h3{font:700 19px Inter;color:var(--ink);margin:18px 0 10px}
+.band{padding:46px 0;margin:30px 0}
+.band.teal{background:var(--teal);color:#fff}
+.band.teal h2,.band.teal h3{color:#fff}
+.band.teal .kick{color:#ffd56e}
+.band.teal .lede{color:#dff2f4}
+.band.teal p{color:#eaf6f7}
+.band.teal .card{background:#014953;border-color:#025e6a}
+.band.teal .card h3{color:#fff}
+.band.teal .card p{color:#cfe6ea}
+.band.teal .callout{background:#014953;border:1px solid #025e6a;padding:14px 18px;border-radius:10px}
+.band.teal .callout .lbl{color:#ffd56e;font:700 11px Inter;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
+.band.teal a{color:#ffd56e}
+.band.gold{background:var(--gold);color:var(--ink)}
+.band.gold h2{color:var(--ink)}
+.band.gold .kick{color:var(--navy)}
+.band.gold .lede{color:var(--ink)}
+.band.navy{background:var(--navy);color:#fff}
+.band.navy h2,.band.navy h3{color:#fff}
+.band.navy .kick{color:#ffd56e}
+.band.navy .lede{color:#e6ecf4}
+.band.navy p{color:#e6ecf4}
+.band.navy a{color:#ffd56e}
+.cards{display:grid;gap:16px}
+.cards.two{grid-template-columns:1fr 1fr}
+.cards.three{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:860px){.cards.two,.cards.three{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h3{font:700 16px Inter;margin:0 0 8px;color:var(--ink)}
+.card p{margin:0;font-size:14.5px;color:var(--gray7);line-height:1.55}
+.timeline{display:grid;gap:14px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.tev{background:#014953;border:1px solid #025e6a;border-radius:10px;padding:14px 16px}
+.tev .yr{display:inline-block;background:var(--gold);color:var(--ink);font:800 11px Inter;letter-spacing:.1em;padding:2px 8px;border-radius:999px;margin-bottom:8px}
+.tev h3{margin:0 0 6px;color:#fff;font:700 15px Inter}
+.tev p{margin:0;font-size:13px;color:#cfe6ea;line-height:1.5}
+.callout{background:#eef6f7;border:1px solid #d7e8ea;border-radius:10px;padding:14px 18px}
+.callout .lbl{font:700 11px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 6px}
+.stop{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:12px 0}
+.stop .pin{display:inline-block;background:var(--teal);color:#fff;font:800 12px Inter;width:28px;height:28px;border-radius:50%;text-align:center;line-height:28px;margin-right:10px}
+.stop h3{display:inline;color:var(--ink);font:700 17px Inter;margin:0}
+.stop .adr{font:600 12.5px Inter;color:var(--teal);margin:6px 0 10px;letter-spacing:.04em;text-transform:uppercase}
+.stop p{margin:0 0 10px;font-size:14.5px;color:var(--gray7);line-height:1.6}
+footer.bot{background:#014953;color:#eaf6f7;padding:28px 0;margin-top:40px}
+footer.bot a{color:#ffd56e;text-decoration:none}
+footer.bot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13.5px}
+#nhtmap{height:420px;width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.find-nearest{display:inline-block;background:var(--teal);color:#fff;font:700 13px Inter;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;margin-top:10px}
+.find-nearest:hover{background:#015a63}
+.find-msg{font-size:12.5px;color:var(--gray7);margin:6px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"The Santa Fe Cannabis Trail","description":"A twelve-stop cultural-travel companion through Santa Fe with the civic context of New Mexico's 2021 cannabis legalization.","author":{"@type":"Organization","name":"Dispensary.Reviews"},"publisher":{"@type":"Organization","name":"Dispensary.Reviews"},"datePublished":"2026-12-28","image":"https://dispensary.reviews/og/santa-fe-trail.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://dispensary.reviews/trail/santa-fe/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dispensary.Reviews","item":"https://dispensary.reviews/"},{"@type":"ListItem","position":2,"name":"Trails","item":"https://dispensary.reviews/#trails"},{"@type":"ListItem","position":3,"name":"Santa Fe Cannabis Trail","item":"https://dispensary.reviews/trail/santa-fe/"}]}
+</script>
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="/">Dispensary.Reviews</a>
+<nav class="top-nav">
+<a href="/#trails">Trails</a>
+<a href="/city/santa-fe/">Santa Fe Guide</a>
+<a href="/#about">About</a>
+</nav>
+</div>
+</header>
+
+<div class="wrap">
+<p class="crumbs"><a href="/">Home</a> › <a href="/#trails">Trails</a> › <b>Santa Fe Cannabis Trail</b></p>
+
+<section class="hero-split">
+<div>
+<p class="kick">Cannabis Trail · Santa Fe · 2026 Edition</p>
+<h1>The Santa Fe Cannabis Trail</h1>
+<p class="lede">A twelve-stop cultural-travel companion through Santa Fe — the oldest continuously-occupied European-founded state capital in the United States (1610), sitting at 7,199 ft in the shadow of the Sangre de Cristo Mountains. The Trail reads Santa Fe's Plaza Historic District, San Miguel Chapel (c. 1610, oldest church in the continental US), Palace of the Governors (NHL October 9, 1960), Santa Fe Plaza (NHL December 19, 1960), the Cathedral Basilica of St. Francis, Loretto Chapel (1878), Canyon Road, the Georgia O'Keeffe Museum (opened July 17, 1997), Meow Wolf House of Eternal Return (public opening March 18, 2016), the Santa Fe Railyard, and Museum Hill — alongside the civic context of New Mexico's 2021 adult-use cannabis legalization via special legislative session.</p>
+<div class="pills">
+<span class="pill">12 civic stops</span>
+<span class="pill">Cannabis Regulation Act (HB 2, 2021)</span>
+<span class="pill">Capital-city cultural travel</span>
+<span class="pill">Four districts · Plaza / Guadalupe / Canyon Road / Museum Hill</span>
+</div>
+<div class="meta-row">
+<span><b>Population</b> ~88,000 (city) · ~155,000 metro</span>
+<span><b>Elevation</b> 7,199 ft (highest state capital)</span>
+<span><b>Founded</b> 1610</span>
+</div>
+<p style="margin-top:14px">
+<a class="btn teal" href="/city/santa-fe/">Open the Santa Fe Dispensary Guide →</a>
+<a class="btn ghost" href="#stops" style="margin-left:10px">Jump to stops</a>
+</p>
+</div>
+<div class="hero-art">
+<svg viewBox="0 0 1000 780" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:#faf7f2">
+<defs>
+<linearGradient id="skygrad2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#eef2e8"/><stop offset="1" stop-color="#f8f4ea"/></linearGradient>
+<linearGradient id="mountgrad2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8e9a7a"/><stop offset="1" stop-color="#6b7a5a"/></linearGradient>
+</defs>
+<rect width="1000" height="780" fill="url(#skygrad2)"/>
+<path d="M0,260 Q100,200 220,240 T460,220 T700,250 T1000,230 L1000,420 L0,420 Z" fill="url(#mountgrad2)" opacity=".75"/>
+<path d="M0,320 Q140,290 280,310 T560,300 T820,320 T1000,300 L1000,460 L0,460 Z" fill="#a7a98f" opacity=".55"/>
+<text x="110" y="180" font-family="Inter,sans-serif" font-size="13" fill="#5a6248" font-weight="700">SANGRE DE CRISTO MOUNTAINS</text>
+<text x="660" y="210" font-family="Inter,sans-serif" font-size="12" fill="#5a6248" font-weight="700">JEMEZ MOUNTAINS</text>
+<path d="M0,500 L1000,500 L1000,780 L0,780 Z" fill="#f2ead8"/>
+<path d="M500,500 L500,720" stroke="#b8a37e" stroke-width="2" stroke-dasharray="3,3" fill="none"/>
+<path d="M120,680 L880,650" stroke="#b8a37e" stroke-width="3" fill="none"/>
+<text x="500" y="640" font-family="Inter,sans-serif" font-size="11" fill="#7d6a48" font-weight="600" text-anchor="middle">CERRILLOS ROAD</text>
+<circle cx="500" cy="540" r="10" fill="#FFBE0B" stroke="#026873" stroke-width="3"/>
+<text x="518" y="546" font-family="Inter,sans-serif" font-size="12" fill="#026873" font-weight="700">1 · Santa Fe Plaza</text>
+<circle cx="498" cy="518" r="7" fill="#026873" stroke="#fff" stroke-width="2"/>
+<text x="510" y="514" font-family="Inter,sans-serif" font-size="10" fill="#026873" font-weight="700">2 · Palace of the Governors</text>
+<circle cx="478" cy="528" r="6" fill="#026873" stroke="#fff" stroke-width="2"/>
+<text x="330" y="524" font-family="Inter,sans-serif" font-size="10" fill="#026873" font-weight="700">3 · NM Museum of Art</text>
+<circle cx="522" cy="528" r="6" fill="#026873" stroke="#fff" stroke-width="2"/>
+<text x="536" y="528" font-family="Inter,sans-serif" font-size="10" fill="#026873" font-weight="700">4 · NM History Museum</text>
+<circle cx="515" cy="562" r="6" fill="#026873" stroke="#fff" stroke-width="2"/>
+<text x="529" y="566" font-family="Inter,sans-serif" font-size="10" fill="#026873" font-weight="700">5 · Cathedral Basilica</text>
+<circle cx="528" cy="582" r="6" fill="#026873" stroke="#fff" stroke-width="2"/>
+<text x="542" y="586" font-family="Inter,sans-serif" font-size="10" fill="#026873" font-weight="700">6 · Loretto Chapel</text>
+<circle cx="552" cy="602" r="6" fill="#026873" stroke="#fff" stroke-width="2"/>
+<text x="566" y="606" font-family="Inter,sans-serif" font-size="10" fill="#026873" font-weight="700">7 · San Miguel Chapel</text>
+<circle cx="640" cy="550" r="6" fill="#026873" stroke="#fff" stroke-width="2"/>
+<text x="654" y="554" font-family="Inter,sans-serif" font-size="10" fill="#026873" font-weight="700">8 · Canyon Road</text>
+<circle cx="440" cy="548" r="6" fill="#026873" stroke="#fff" stroke-width="2"/>
+<text x="292" y="552" font-family="Inter,sans-serif" font-size="10" fill="#026873" font-weight="700">9 · O'Keeffe Museum</text>
+<circle cx="340" cy="618" r="6" fill="#026873" stroke="#fff" stroke-width="2"/>
+<text x="206" y="622" font-family="Inter,sans-serif" font-size="10" fill="#026873" font-weight="700">10 · Meow Wolf</text>
+<circle cx="408" cy="582" r="6" fill="#026873" stroke="#fff" stroke-width="2"/>
+<text x="268" y="586" font-family="Inter,sans-serif" font-size="10" fill="#026873" font-weight="700">11 · Railyard</text>
+<circle cx="618" cy="600" r="6" fill="#026873" stroke="#fff" stroke-width="2"/>
+<text x="632" y="604" font-family="Inter,sans-serif" font-size="10" fill="#026873" font-weight="700">12 · Museum Hill</text>
+<text x="500" y="760" font-family="Inter,sans-serif" font-size="12" fill="#7d6a48" font-weight="700" text-anchor="middle">SANTA FE · 12 civic trail stops · founded 1610 · 7,199 ft</text>
+</svg>
+</div>
+</section>
+</div>
+
+<section class="band teal">
+<div class="wrap narrow">
+<p class="kick">Policy Context</p>
+<h2>NM Cannabis Regulation Act, the CCD &amp; the Santa Fe-seated regulator</h2>
+<p class="lede">New Mexico voters did not approve adult-use cannabis via ballot measure. Governor Michelle Lujan Grisham called a March 2021 special legislative session that passed the Cannabis Regulation Act (HB 2), which she signed on April 12, 2021. Adult-use retail sales began April 1, 2022. The New Mexico Cannabis Control Division (CCD) is headquartered at 2550 Cerrillos Rd in Santa Fe.</p>
+<p>The Roundhouse at 490 Old Santa Fe Trail — the only round state capitol in the United States — was the specific civic site where HB 2 passed in March 2021. Governor Lujan Grisham signed HB 2 on April 12, 2021 at the Governor's office in the Roundhouse, making New Mexico the first US state to enact adult-use cannabis legalization through a special legislative session. The CCD, established under HB 2 within the state Regulation and Licensing Department (RLD), is seated at 2550 Cerrillos Road in Santa Fe — the same commercial spine along which much of Santa Fe's licensed cannabis retail concentrates. This capital-city concentration of regulator, policy origin, and retail is a specific civic feature of Santa Fe's cannabis geography.</p>
+<p>Adults 21+ in New Mexico may possess up to 2 oz of cannabis flower, up to 16 g of concentrated cannabis, or up to 800 mg of THC in cannabis-infused products, under HB 2 effective June 29, 2021. HB 2 established the 12% state cannabis excise on adult-use retail sales, scheduled to reach 18% by 2030 under the statutory increase schedule; medical patients are exempt from the 12% excise. The microbusiness license framework reserves specific small-footprint licenses — Cannabis Producer Microbusiness (200 mature-plant cap) and Integrated Cannabis Microbusiness (bundled producer-manufacturer-retailer-courier authority) — for independent operators under HB 2's Social and Economic Justice framework. Santa Fe's Siler-Rufina industrial corridor hosts a specific concentration of microbusiness operations alongside the Meow Wolf campus.</p>
+<div class="timeline">
+<div class="tev"><span class="yr">1610</span><h3>Santa Fe founded</h3><p>Santa Fe founded as capital of Nuevo México by Governor Pedro de Peralta. Oldest continuously-occupied European-founded state capital in the United States.</p></div>
+<div class="tev"><span class="yr">1680</span><h3>Pueblo Revolt</h3><p>The Pueblo Revolt — the first successful Indigenous revolt against a European colonial power in the Americas — displaces Spanish authority from Santa Fe for 12 years.</p></div>
+<div class="tev"><span class="yr">1912</span><h3>NM statehood</h3><p>New Mexico becomes the 47th US state (January 6, 1912). Santa Fe remains capital. The Roundhouse (the circular state capitol) is completed in 1966.</p></div>
+<div class="tev"><span class="yr">2007</span><h3>Compassionate Use Act</h3><p>Governor Bill Richardson signs the Lynn and Erin Compassionate Use Act. NM authorizes medical cannabis.</p></div>
+<div class="tev"><span class="yr">2021</span><h3>HB 2 signed</h3><p>March 2021 special session passes the Cannabis Regulation Act; Governor Lujan Grisham signs April 12, 2021 at the Roundhouse.</p></div>
+<div class="tev"><span class="yr">2022</span><h3>Adult-use retail opens</h3><p>April 1, 2022 — adult-use retail sales begin. CCD at 2550 Cerrillos Rd administers the licensing framework.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="map-section">
+<div class="wrap">
+<p class="kick">Interactive Map</p>
+<h2 style="font-size:32px;color:#026873;margin:0 0 12px">Cannabis Trail map — Santa Fe</h2>
+<p class="lede">All twelve Santa Fe Cannabis Trail stops, plus the CCD regulator at 2550 Cerrillos Rd and the Roundhouse at 490 Old Santa Fe Trail. Click a pin for the stop's address and a short note. Press <b>Find my nearest</b> to recenter on your current location.</p>
+<div id="nhtmap" aria-label="Interactive Santa Fe Cannabis Trail map"></div>
+<button type="button" class="find-nearest" id="nht-near">Find my nearest</button>
+<p class="find-msg" id="nht-msg">Location is used only in your browser; nothing is sent to a server.</p>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){var _el=document.getElementById('nhtmap');if(!_el)return;
+function _init(){
+var map=L.map('nhtmap',{scrollWheelZoom:false}).setView([35.6870,-105.9378],14);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap, &copy; CARTO',subdomains:'abcd',maxZoom:19}).addTo(map);
+var pins=[
+[35.6870,-105.9378,'1 · Santa Fe Plaza','NHL December 19, 1960 — civic heart'],
+[35.6876,-105.9374,'2 · Palace of the Governors','NHL October 9, 1960 — oldest public building in US'],
+[35.6880,-105.9382,'3 · New Mexico Museum of Art','Pueblo Revival 1917 · 107 W Palace Ave'],
+[35.6874,-105.9370,'4 · New Mexico History Museum','113 Lincoln Ave · opened 2009'],
+[35.6860,-105.9365,'5 · Cathedral Basilica of St. Francis','131 Cathedral Pl · minor basilica 2005'],
+[35.6855,-105.9358,'6 · Loretto Chapel','Gothic Revival · completed 1878 · staircase'],
+[35.6833,-105.9353,'7 · San Miguel Chapel','c. 1610 · oldest church in continental US · NHL Nov 24, 1968'],
+[35.6882,-105.9298,'8 · Canyon Road','Arts district · 100+ galleries · 1/2 mile walk'],
+[35.6836,-105.9471,'9 · Georgia O\'Keeffe Museum','217 Johnson St · opened July 17, 1997'],
+[35.6651,-105.9780,'10 · Meow Wolf · House of Eternal Return','1352 Rufina Cir · public opening March 18, 2016'],
+[35.6816,-105.9458,'11 · Santa Fe Railyard','Guadalupe St · Rail Runner terminus'],
+[35.6710,-105.9226,'12 · Museum Hill','Milner Plaza · 4 state museums'],
+[35.6586,-105.9700,'CCD regulator','2550 Cerrillos Rd — NM Cannabis Control Division'],
+[35.6820,-105.9385,'Roundhouse','490 Old Santa Fe Trail — NM State Capitol']
+];
+pins.forEach(function(p){
+var isCivic=p[2].indexOf('CCD')>-1||p[2].indexOf('Roundhouse')>-1;
+var m=L.circleMarker([p[0],p[1]],{radius:isCivic?7:6,color:isCivic?'#FFBE0B':'#026873',fillColor:isCivic?'#FFBE0B':'#026873',fillOpacity:.85,weight:2});
+m.bindPopup('<b>'+p[2]+'</b><br>'+p[3]);
+m.addTo(map);m.p=p;
+});
+var btn=document.getElementById('nht-near');var msg=document.getElementById('nht-msg');
+btn.addEventListener('click',function(){
+if(!navigator.geolocation){msg.textContent='Geolocation not available in this browser.';return}
+msg.textContent='Locating…';
+navigator.geolocation.getCurrentPosition(function(pos){
+var lat=pos.coords.latitude,lng=pos.coords.longitude;
+var nearest=null,best=1e9;
+map.eachLayer(function(l){if(l.p){var d=Math.pow(l.p[0]-lat,2)+Math.pow(l.p[1]-lng,2);if(d<best){best=d;nearest=l}}});
+L.circleMarker([lat,lng],{radius:7,color:'#023E73',fillColor:'#023E73',fillOpacity:.85}).addTo(map).bindPopup('You are here').openPopup();
+if(nearest){
+var b=L.latLngBounds([[lat,lng],[nearest.p[0],nearest.p[1]]]).pad(.4);
+map.fitBounds(b);
+msg.textContent='Nearest: '+nearest.p[2];
+}else{
+map.setView([lat,lng],14);
+msg.textContent='Recentered on you.';
+}
+},function(){msg.textContent='Could not get location. Check browser permissions.'},{enableHighAccuracy:false,timeout:8000});
+});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
+</script>
+</div>
+</section>
+
+<section class="band gold">
+<div class="wrap narrow">
+<p class="kick">Geography</p>
+<h2>The geography of Santa Fe</h2>
+<p class="lede">Santa Fe sits at 7,199 ft on the Santa Fe Plateau, between the Sangre de Cristo Mountains to the east (rising to Santa Fe Baldy at 12,631 ft) and the Jemez Mountains to the west (rising to Chicoma Mountain at 11,561 ft). The Santa Fe River runs through the city east-to-west. The Trail's geography spans four districts: the Plaza Historic District (Stops 1-7 plus Canyon Road at Stop 8), the Guadalupe / Railyard district (Stops 9-11), the Siler-Rufina industrial corridor (Stop 10 Meow Wolf), and Museum Hill (Stop 12) on the east side.</p>
+<p>The Plaza Historic District — Santa Fe's civic heart, laid out under the 1573 Spanish Laws of the Indies plan governing colonial town-founding — is the oldest continuously-occupied European-founded city plan in the United States. The Plaza itself (NHL December 19, 1960) is the specific civic node from which the Trail's twelve stops distribute. The Palace of the Governors (NHL October 9, 1960) occupies the Plaza's north side and is the oldest public building in the United States. San Miguel Chapel (c. 1610; NHL November 24, 1968) stands south of the Plaza on the historic Barrio de Analco.</p>
+<p>Canyon Road — Santa Fe's historic arts corridor rising from the Plaza eastward toward the Sangre de Cristo foothills — hosts over 100 galleries along a half-mile stretch. Canyon Road's present character as an arts district dates to the early 20th century (the Taos and Santa Fe art colonies formed roughly 1900-1930), but the road itself follows a path first used by Pueblo peoples and later by Spanish colonists.</p>
+<p>The Guadalupe / Railyard district sits west of the Plaza across the Santa Fe River. The Railyard was reactivated by the New Mexico Rail Runner Express service launching to Santa Fe in 2008 and the adjacent Railyard Park (opened 2008) that includes SITE Santa Fe and the Farmers' Market. The Georgia O'Keeffe Museum sits on Johnson Street at the Plaza-Guadalupe boundary (opened July 17, 1997). Meow Wolf's House of Eternal Return (public opening March 18, 2016) sits further west on Rufina Circle in the Siler-Rufina industrial corridor — a specific civic feature of 21st-century Santa Fe cultural placemaking.</p>
+<p>Museum Hill on the east side — a cluster of four state and private museums at Milner Plaza — holds the Museum of International Folk Art (opened 1953), Museum of Indian Arts and Culture, Museum of Spanish Colonial Art, and Wheelwright Museum of the American Indian. The Hill is a 10-minute drive from the Plaza; a dedicated Santa Fe Trails bus serves the Museum Hill-Plaza connection.</p>
+</div>
+</section>
+
+<section class="band teal">
+<div class="wrap narrow">
+<p class="kick">Neighborhood Culture</p>
+<h2>Neighborhood culture &amp; heritage</h2>
+<p class="lede">Santa Fe's neighborhood character reflects 400+ years of Pueblo, Spanish colonial, Mexican, and American civic layering. The Trail reads this layering through specific stops.</p>
+<p>The Plaza Historic District's pueblo-style architectural overlay — formalized under the 1957 Santa Fe Historic Zoning Ordinance and continuously administered since by the City of Santa Fe Historic Preservation Division — maintains the earth-tone, flat-roofed, soft-corner pueblo-revival character across the Downtown and Canyon Road districts. The style is sometimes called "Santa Fe Style" and is a specific civic preservation tool rather than a historical architectural tradition alone (the actual Spanish colonial buildings were often more varied; the pueblo-revival style was codified in the early 20th century, led by architects like John Gaw Meem).</p>
+<p>The Barrio de Analco — the historic neighborhood south of the Santa Fe River around San Miguel Chapel — predates the Plaza Historic District overlay and reflects the earliest Santa Fe residential pattern. The Spanish colonial and Mexican-era civic layering shows in the adobe-wall street-facade survivals along East De Vargas Street.</p>
+<p>Canyon Road's contemporary gallery density — over 100 galleries in a half-mile — emerged from the early-20th-century art colony (artists including Georgia O'Keeffe, Will Shuster, Gustave Baumann, Fremont Ellis, and others settled in Santa Fe in the 1910s-1930s). The present gallery district reflects both the art-colony heritage and the post-1960s Santa Fe art-market economy.</p>
+<p>The Railyard district's reactivation since 2008 — driven by Rail Runner service and the Railyard Park redevelopment — is a specific 21st-century civic layering atop the 19th-century Atchison, Topeka and Santa Fe Railway heritage. The Railyard holds SITE Santa Fe (contemporary art center, founded 1995), El Museo Cultural de Santa Fe, the Farmers' Market, and the Jean Cocteau Cinema (founded 1976, reopened 2013 by George R.R. Martin).</p>
+<p>Museum Hill's four-museum cluster reflects both state civic investment (Museum of International Folk Art, Museum of Indian Arts and Culture) and private institutional support (Wheelwright Museum, Museum of Spanish Colonial Art). The Milner Plaza connects the four institutions as a single destination.</p>
+</div>
+</section>
+
+<section class="band navy" id="stops">
+<div class="wrap narrow">
+<p class="kick">The Twelve Stops</p>
+<h2 style="color:#fff">Twelve stops · Plaza, Canyon Road, Railyard, Siler and Museum Hill</h2>
+<p class="lede">The Trail reads Santa Fe's civic grain through twelve stops. Each is a single civic address — the Plaza, the Palace, San Miguel Chapel, Loretto, the Cathedral Basilica, the Georgia O'Keeffe Museum, Meow Wolf, and Museum Hill — with verified landmark dates, specific addresses, and a cultural reading.</p>
+</div>
+</section>
+
+<div class="wrap narrow">
+<section class="sec">
+
+<div class="stop">
+<span class="pin">1</span><h3>Santa Fe Plaza</h3>
+<p class="adr">The Plaza · bounded by Palace, San Francisco, Washington &amp; Lincoln · NHL December 19, 1960</p>
+<p>The Santa Fe Plaza — laid out under the 1573 Spanish Laws of the Indies plan in 1610 as the civic center of the newly-founded capital of Nuevo México — is the oldest continuously-occupied European-founded city plaza in the United States. The National Park Service designated the Plaza a National Historic Landmark on December 19, 1960. The Plaza's four sides hold the Palace of the Governors (north), the New Mexico Museum of Art (one block northwest), the La Fonda Hotel (southeast corner, built 1922), and continuous arcade frontage along San Francisco Street (south). The Plaza remains the city's civic heart — host to Zozobra (the burning of Old Man Gloom at Fort Marcy Park ahead of Fiestas de Santa Fe each late August), the Indian Market (third weekend of August — the largest Native American art market in the world), the Spanish Market, and the Christmas Eve Farolito Walk. For a visitor on the Cannabis Trail, the Plaza is the orientation stop — compass-rose anchor, civic context, and the point from which the other eleven stops distribute. Public consumption is illegal here (and everywhere on New Mexico public property); the Plaza is cultural-travel territory, not consumption territory.</p>
+</div>
+
+<div class="stop">
+<span class="pin">2</span><h3>Palace of the Governors</h3>
+<p class="adr">105 W Palace Ave · NHL October 9, 1960 · NRHP October 15, 1966</p>
+<p>The Palace of the Governors — built circa 1610 as the Spanish colonial Casas Reales housing the governor of Nuevo México — is the oldest continuously-occupied public building in the United States. The National Park Service designated it a National Historic Landmark on October 9, 1960 and added it to the National Register of Historic Places on October 15, 1966. The building served as the colonial governor's residence under Spanish rule (1610-1680 and 1692-1821), Mexican rule (1821-1846), the US Territorial period (1846-1912), and the New Mexico state period (1912-1909, when a new state capitol opened). Since 1909 the Palace has housed the New Mexico History Museum's core exhibits. Lew Wallace wrote part of Ben-Hur while serving as Territorial Governor at the Palace in the 1870s. The portal along the Palace's south facade hosts the Native American Vendors Program — a juried daily market of Pueblo, Apache, Navajo and other Native artisans selling jewelry, pottery and craft. For a cannabis-adjacent cultural traveler, the Palace is the civic-depth stop that pairs with Stop 1 (the Plaza across the street).</p>
+</div>
+
+<div class="stop">
+<span class="pin">3</span><h3>New Mexico Museum of Art</h3>
+<p class="adr">107 W Palace Ave · 1917 · Pueblo Revival (John Gaw Meem predecessor design)</p>
+<p>The New Mexico Museum of Art opened in 1917 on the Plaza's northwest corner, designed in Pueblo Revival style by Isaac Hamilton Rapp as a specific civic codification of the "Santa Fe Style" architectural overlay. The building is a visual-arts counterpart to the New Mexico History Museum (Stop 4) and holds collections of Santa Fe art colony works (Fremont Ellis, Will Shuster, Gustave Baumann), Taos Society of Artists works, and contemporary New Mexico art. The 1917 opening date places the Museum at the moment when the Santa Fe art colony was forming (and when the Pueblo Revival style was being codified as a civic preservation tool). For a Cannabis Trail visitor, the Museum anchors the reading of Santa Fe's visual-arts heritage that connects the Plaza-era civic character to the 20th-century art-colony economy that produced Canyon Road (Stop 8) and ultimately set the cultural context for Meow Wolf (Stop 10).</p>
+</div>
+
+<div class="stop">
+<span class="pin">4</span><h3>New Mexico History Museum (&amp; Palace complex)</h3>
+<p class="adr">113 Lincoln Ave · opened 2009 (expanded Palace complex)</p>
+<p>The New Mexico History Museum opened in May 2009 as an expansion of the Palace of the Governors' interpretive programming. The Museum's permanent exhibits read New Mexico history from Pueblo origins through Spanish colonial, Mexican, Territorial, and statehood periods. The Native American Vendors Program on the Palace portal (across the courtyard from the Museum's main entrance) remains an active daily civic feature. For a cannabis-adjacent cultural visitor, the Museum offers the deep-time civic context — the 400+-year arc of Santa Fe as a capital city — within which New Mexico's 2021 adult-use cannabis legalization is a very recent event. The Museum's rotating exhibits occasionally address cannabis-adjacent civic topics (hemp-cultivation history in NM, the 2007 Compassionate Use Act era, the 2021 HB 2 passage), though the permanent exhibits cover the broader deep-time civic arc.</p>
+</div>
+
+<div class="stop">
+<span class="pin">5</span><h3>Cathedral Basilica of St. Francis of Assisi</h3>
+<p class="adr">131 Cathedral Pl · 1869-1886 · elevated to minor basilica 2005</p>
+<p>The Cathedral Basilica of St. Francis of Assisi — the mother church of the Archdiocese of Santa Fe — was built between 1869 and 1886 in Romanesque Revival style, replacing an earlier adobe church on the site. The current cathedral was built under Archbishop Jean-Baptiste Lamy, the French-born first Archbishop of Santa Fe (1853-1888), whose name is central to Willa Cather's 1927 novel Death Comes for the Archbishop. Pope Benedict XVI elevated the cathedral to minor basilica status in 2005. The Basilica holds a chapel of Our Lady of La Conquistadora, a small statue brought from Spain in 1625 and considered the oldest statue of the Virgin Mary in the US. For a Cannabis Trail visitor, the Basilica anchors the reading of Santa Fe's Catholic civic heritage alongside Loretto Chapel (Stop 6) and San Miguel Chapel (Stop 7) — three contrasting Catholic sites within walking distance that represent three distinct civic eras.</p>
+</div>
+
+<div class="stop">
+<span class="pin">6</span><h3>Loretto Chapel</h3>
+<p class="adr">207 Old Santa Fe Trail · Gothic Revival · completed 1878</p>
+<p>The Loretto Chapel was built between 1873 and 1878 by the Sisters of Loretto as a chapel for their adjacent girls' school. Designed by French-trained architect Projectus Mouly in Gothic Revival style — a specific architectural counterpoint to the Pueblo Revival civic overlay — the chapel became famous for its "Miraculous Stair," a helix spiral staircase to the choir loft that rises about 20 feet in two full turns with no central support. The staircase's construction has been attributed through local legend to a mysterious carpenter identified by the Sisters as St. Joseph. The chapel was deconsecrated in 1971 and now operates as a private museum (admission charged). The Gothic Revival facade sits within a few blocks of three Pueblo Revival civic landmarks (the Palace at Stop 2, the Museum of Art at Stop 3, and La Fonda at the Plaza's southeast corner), offering a specific civic reading of Santa Fe's layered architectural history.</p>
+</div>
+
+<div class="stop">
+<span class="pin">7</span><h3>San Miguel Chapel</h3>
+<p class="adr">401 Old Santa Fe Trail · c. 1610 · NHL November 24, 1968</p>
+<p>San Miguel Chapel — standing south of the Santa Fe River in the historic Barrio de Analco — is traditionally dated to approximately 1610, which would make it the oldest church structure in the continental United States. The earliest documented reference to the chapel dates to July 1628; oral history places original construction around 1610. The chapel was partially destroyed during the Pueblo Revolt of 1680 and rebuilt in 1710. The National Park Service designated San Miguel a National Historic Landmark on November 24, 1968. The chapel's thick adobe walls, carved reredos (altar screen), and the San José bell (dated 1356, the oldest bell in the United States) make it a specific civic depth-reading for any Santa Fe Trail. For a cannabis-adjacent visitor, the chapel anchors the deep-time civic reading of Santa Fe's Spanish colonial heritage — a 400+-year civic arc within which New Mexico's 2021 adult-use legalization is a very recent event.</p>
+</div>
+
+<div class="stop">
+<span class="pin">8</span><h3>Canyon Road arts district</h3>
+<p class="adr">Canyon Rd · 100+ galleries in a half-mile stretch</p>
+<p>Canyon Road — rising from the Santa Fe River eastward toward the Sangre de Cristo foothills — hosts over 100 commercial art galleries along a half-mile arc. The road follows a path first used by Pueblo peoples and later by Spanish colonists, though its present character as an arts district dates to the early 20th century. The Santa Fe art colony (1910s-1930s, including painters like Fremont Ellis, Will Shuster, Josef Bakos and Walter Mruk — the "Los Cinco Pintores" — plus later arrivals including Georgia O'Keeffe who maintained a Canyon Road studio before moving to Abiquiú) established the cultural foundation. The Christmas Eve Farolito Walk — thousands of visitors walking Canyon Road between the luminaria-lined walls — is the single densest Canyon Road civic-event night. Within the Plaza Historic District's architectural overlay, cannabis retail is zoned away from Canyon Road; the arts district remains a strictly cultural-travel stop on the Trail. Public consumption is illegal.</p>
+</div>
+
+<div class="stop">
+<span class="pin">9</span><h3>Georgia O'Keeffe Museum</h3>
+<p class="adr">217 Johnson St · opened July 17, 1997</p>
+<p>The Georgia O'Keeffe Museum opened to the public on July 17, 1997 — eleven years after O'Keeffe's death on March 6, 1986. The Museum, designed by Richard Gluckman and housed in a converted Spanish-colonial-era building on Johnson Street at the Plaza-Guadalupe district boundary, holds the single largest collection of O'Keeffe's work (approximately 3,000+ works). O'Keeffe lived at Ghost Ranch (near Abiquiú, 60 miles north of Santa Fe) and later at her Abiquiú house from 1949 onward. The Museum operates both the Santa Fe galleries and the Ghost Ranch and Abiquiú properties as artist's-house historic sites (visitors can tour the Abiquiú home by reservation). For a Cannabis Trail visitor, the Museum anchors the Santa Fe modern-arts reading alongside the Santa Fe art colony heritage read at Canyon Road (Stop 8) and the New Mexico Museum of Art (Stop 3).</p>
+</div>
+
+<div class="stop">
+<span class="pin">10</span><h3>Meow Wolf · House of Eternal Return</h3>
+<p class="adr">1352 Rufina Cir · public opening March 18, 2016 (VIP gala March 17)</p>
+<p>Meow Wolf's House of Eternal Return — the immersive-art installation that redefined 21st-century Santa Fe cultural placemaking — opened to the public on March 18, 2016 (with a VIP gala the prior evening, March 17, St. Patrick's Day). The installation occupies a converted bowling alley on Rufina Circle in the Siler-Rufina industrial corridor. Funded by a $2.7M investment from George R.R. Martin (author of A Song of Ice and Fire) and built by the Meow Wolf collective (a group of artists working in Santa Fe since 2008), the installation presents a Victorian house whose rooms contain portals into surreal alternate realities. Since 2016 Meow Wolf has expanded to Las Vegas (Omega Mart, 2021), Denver (Convergence Station, 2021), Grapevine TX (The Real Unreal, 2023), and Houston (Radio Tave, 2024), with a Los Angeles installation announced for 2026. The Santa Fe installation remains the flagship. For a cannabis-adjacent cultural visitor, Meow Wolf's industrial-district siting aligns with the HB 2 microbusiness-licensee concentration in the Siler-Rufina corridor — a specific civic adjacency of cultural anchor and microbusiness retail.</p>
+</div>
+
+<div class="stop">
+<span class="pin">11</span><h3>Santa Fe Railyard</h3>
+<p class="adr">Guadalupe St · Rail Runner Express terminus · Railyard Park opened 2008</p>
+<p>The Santa Fe Railyard — the 50-acre civic redevelopment west of the Plaza across the Santa Fe River — was reactivated in the 2000s and 2010s. The New Mexico Rail Runner Express commuter rail service extended from Albuquerque to Santa Fe in December 2008, making the Railyard Santa Fe's rail terminus. The Railyard Park opened in 2008, designed by Frederick Steiner's office and holding the Santa Fe Farmers' Market (year-round Saturday market with summer weekday markets), SITE Santa Fe (contemporary art center founded 1995), the Jean Cocteau Cinema (reopened 2013 by George R.R. Martin), the Violet Crown Cinema, and El Museo Cultural de Santa Fe. The Railyard district bridges the Plaza Historic District (east) and the Siler-Rufina industrial corridor (west), making it a natural mid-trail stop. For an Albuquerque-based Cannabis Trail visitor arriving by Rail Runner, the Railyard is the specific civic entry point to Santa Fe.</p>
+</div>
+
+<div class="stop">
+<span class="pin">12</span><h3>Museum Hill · Milner Plaza</h3>
+<p class="adr">710 Camino Lejo · four state &amp; private museums</p>
+<p>Museum Hill on Santa Fe's east side holds four museums at Milner Plaza: the Museum of International Folk Art (opened 1953, home of the Girard Collection of 100,000+ folk-art objects), the Museum of Indian Arts and Culture (anchor of the Pueblo-and-Southwestern Native American collections), the Museum of Spanish Colonial Art (opened 2002, focused on the Spanish colonial decorative-arts heritage), and the Wheelwright Museum of the American Indian (opened 1937, focused on Navajo and Southwestern Indigenous arts). The Hill is a 10-minute drive from the Plaza; Santa Fe Trails bus Route 2 serves the Museum Hill-Plaza connection. The Museum Hill cluster is the farthest stop on the Trail from the Plaza, and together with Stops 8-11 (Canyon Road, O'Keeffe, Meow Wolf, Railyard) forms the Trail's broader arc beyond the Plaza Historic District core.</p>
+</div>
+
+</section>
+</div>
+
+<section class="band gold">
+<div class="wrap narrow">
+<p class="kick">Routes, Tours &amp; Hospitality</p>
+<h2>Eight itinerary variants by day and pace</h2>
+<p class="lede">Santa Fe accommodates both multi-day cultural-travel visitors and short-trip Rail Runner commuters from Albuquerque. Eight itinerary variants.</p>
+</div>
+</section>
+
+<div class="wrap narrow">
+<section class="sec">
+
+<h3 style="color:var(--teal)">Plaza Day — the 1610 Plaza &amp; the civic depth</h3>
+<p>Spend the day within the Plaza Historic District. Start with coffee at the Plaza's southwest corner. Visit Stops 1 (Plaza), 2 (Palace), 3 (NM Museum of Art), and 4 (NM History Museum) — a two-block cluster. Lunch at La Fonda or one of the Plaza-adjacent New Mexican restaurants (Plaza Cafe, La Plazuela). Afternoon at Stops 5 (Cathedral Basilica), 6 (Loretto), and 7 (San Miguel Chapel). Return to the Plaza for sunset. Cannabis retail is 10-15 minutes away on Cerrillos Road; this Trail day is cultural-travel territory. Public consumption is illegal.</p>
+
+<h3 style="color:var(--teal)">Canyon Road Day — the arts arc</h3>
+<p>Spend the day walking Canyon Road (Stop 8). Start at the Canyon Road-Paseo de Peralta intersection and walk east. Visit 20-30 of the 100+ galleries. Lunch at the Teahouse or one of the Canyon Road restaurants. In the afternoon, cross back to the Plaza area for Stops 2 (Palace), 5 (Cathedral), or the New Mexico Museum of Art (Stop 3). Canyon Road's Christmas Eve Farolito Walk is the single densest civic-event night on the Trail. Cannabis retail is 10-15 minutes away on Cerrillos Road.</p>
+
+<h3 style="color:var(--teal)">Railyard Day — Guadalupe, the Farmers' Market &amp; SITE Santa Fe</h3>
+<p>Arrive at the Rail Runner Depot (Stop 11, Railyard). Spend the morning at the Farmers' Market (year-round Saturdays, weekday summer hours) and SITE Santa Fe. Lunch at one of the Railyard restaurants. Afternoon at Stop 9 (Georgia O'Keeffe Museum) — a 10-minute walk from the Railyard. Evening at the Jean Cocteau Cinema or Violet Crown. The Railyard-O'Keeffe-Plaza arc is the single most-walkable portion of the Trail. Cannabis retail is 10-15 minutes south on Cerrillos Road.</p>
+
+<h3 style="color:var(--teal)">Meow Wolf Day — industrial Santa Fe &amp; 21st-century placemaking</h3>
+<p>Dedicate most of a day to Stop 10 (Meow Wolf). Allow 2-3 hours inside the House of Eternal Return. Lunch at the Second Street Brewing District (a short drive from Meow Wolf) or at a Cerrillos Road restaurant. Afternoon: either an industrial-corridor loop through Siler-Rufina (with careful attention to microbusiness retail — none of them open to public tours, but the neighborhood context is readable from the car) or a return to the Plaza for Stops 1-7. The Meow Wolf-Railyard-O'Keeffe arc reads as Santa Fe's 21st-century cultural placemaking, in contrast to the deep-time Plaza-Palace arc.</p>
+
+<h3 style="color:var(--teal)">Museum Hill Day — the four-museum east-side arc</h3>
+<p>Spend the day on Museum Hill (Stop 12). Allow 90 minutes each at the Museum of International Folk Art, Museum of Indian Arts and Culture, and Museum of Spanish Colonial Art (the fourth — Wheelwright Museum — is a smaller focused collection, 45-60 minutes). Lunch at the Museum Hill Cafe at Milner Plaza. Santa Fe Trails bus Route 2 serves Museum Hill-Plaza connection, or drive. In the evening, return to the Plaza for sunset. This Trail day is the farthest from the Plaza core.</p>
+
+<h3 style="color:var(--teal)">Policy Day — the Roundhouse &amp; HB 2 context</h3>
+<p>Spend the morning at the Roundhouse (490 Old Santa Fe Trail), the only round state capitol in the US, where HB 2 (the Cannabis Regulation Act) passed in March 2021. Tour the Capitol art collection and attend a committee hearing if the Legislature is in session (mid-January to mid-March in odd years, 30-day budget-only sessions in even years). Afternoon: Stops 1 (Plaza), 2 (Palace), and 4 (NM History Museum), which rotates exhibits occasionally covering HB 2-era policy. The CCD regulator at 2550 Cerrillos Rd is the complementary civic-policy site; a drive-by is sufficient (the CCD is an administrative office, not a visitor site).</p>
+
+<h3 style="color:var(--teal)">Zozobra &amp; Fiestas Weekend — late August</h3>
+<p>The burning of Old Man Gloom (Zozobra) at Fort Marcy Park — the Friday before Labor Day — is Santa Fe's single largest event-night. Fiestas de Santa Fe follows through the long weekend. Plan for Plaza-area crowds and compressed dispensary hours. Stops 1-7 are all walkable from the event. The Trail during Fiestas weekend is a specific Santa Fe civic-ritual experience distinct from the ordinary-visitor Trail.</p>
+
+<h3 style="color:var(--teal)">Indian Market Weekend — third weekend of August</h3>
+<p>Indian Market — the largest Native American art market in the world — fills the Plaza and surrounding streets on the third weekend of August. Over 1,000 Native artists exhibit; the Plaza becomes a juried outdoor art market. Stops 1 (Plaza) and 2 (Palace, where the Native American Vendors Program is the daily market) are the civic anchors. Plan for packed hotels, high prices, and a Trail experience framed by one of Santa Fe's most important annual civic events.</p>
+
+</section>
+</div>
+
+<section class="band teal">
+<div class="wrap narrow">
+<p class="kick">Policy &amp; Museums</p>
+<h2>A museum-led look at NM cannabis policy</h2>
+<p class="lede">The New Mexico History Museum (Stop 4) rotates exhibits that occasionally cover cannabis-adjacent civic history. The Palace of the Governors (Stop 2) and the Roundhouse together hold the deep-time and the immediate-recent policy contexts.</p>
+<p>The Palace of the Governors' permanent exhibits cover the 400+-year arc of New Mexico as a governed territory — Spanish colonial, Mexican, Territorial, and statehood. Hemp was cultivated in colonial New Mexico (as throughout the Spanish Americas), and the Spanish-era hemp-cultivation history is occasionally covered in rotating exhibits. The 2007 Lynn and Erin Compassionate Use Act and the 2021 Cannabis Regulation Act (HB 2) are recent enough that the Museum's policy coverage is primarily through rotating exhibits rather than permanent installations.</p>
+<p>The Roundhouse itself — where HB 2 passed in March 2021 — holds the New Mexico Capitol Art Collection (over 600 works by New Mexico artists) and is open to public tours. The Capitol's Senate and House chambers are accessible to visitors when the Legislature is not in session; committee hearings during session are also open to the public. For a cannabis-policy-interested visitor, attending a House or Senate committee hearing on a cannabis-adjacent bill is the single most direct way to engage with NM cannabis policy in Santa Fe.</p>
+<p>The CCD at 2550 Cerrillos Road holds no visitor-facing exhibits; it is an administrative office. However, CCD rulemaking hearings (announced on the RLD cannabis website) are open to the public and offer another policy-engagement option.</p>
+</div>
+</section>
+
+<div class="wrap narrow">
+<section class="sec">
+<p class="kick">Civic Grain</p>
+<h2>The specific grain of Santa Fe civic life</h2>
+<p class="lede">The Trail reads Santa Fe's civic grain — Pueblo revival architectural overlay, three acequia-irrigation districts, four seasonal civic peaks, and the Rail Runner Albuquerque connection.</p>
+<p>The Santa Fe Historic Zoning Ordinance of 1957 — administered since by the City of Santa Fe Historic Preservation Division — maintains the pueblo-style architectural overlay across the Downtown and Eastside Historic Districts. Exterior changes require architectural review; the pueblo-revival earth-tone flat-roof character is enforced. Within the Historic District overlay, cannabis retail is zoned to commercial corridors outside the Downtown core.</p>
+<p>The three acequia-irrigation districts — Agua Fría, La Cienega, and the Santa Fe River itself — reflect Spanish colonial water-management systems still partly in use. Agua Fría Village (annexed by Santa Fe in 1997) retains its acequia-irrigated character and informal rural layout distinct from the Plaza-centered Historic District.</p>
+<p>Santa Fe's four civic peaks — Indian Market (third weekend of August), Fiestas de Santa Fe with Zozobra (Friday before Labor Day), Spanish Market (last full weekend of July), and the Christmas Eve Farolito Walk on Canyon Road — are the specific calendar dates that drive peak visitor flow. Cannabis retail on Cerrillos Road sees specific civic-peak overflow on each of these dates.</p>
+<p>The New Mexico Rail Runner Express service between Albuquerque and Santa Fe (opened to Santa Fe December 17, 2008) brings an Albuquerque commuter and visitor flow to the Railyard terminus. The Rail Runner's final-mile connection to the Plaza is Santa Fe Trails bus Route 2 or a 15-minute walk through the Guadalupe district. For a Cannabis Trail visitor arriving by Rail Runner, the Railyard (Stop 11) is the entry point and the Plaza (Stop 1) is the civic orientation.</p>
+</section>
+</div>
+
+<section class="band gold">
+<div class="wrap narrow">
+<p class="kick">Local Flavor</p>
+<h2>Food, music and the small civic details of Santa Fe</h2>
+<p class="lede">New Mexican cuisine, Santa Fe's chamber music festival, and the specific small details of Santa Fe civic life.</p>
+<p>New Mexican cuisine — distinct from Tex-Mex and from northern-Mexican regional cooking — centers on New Mexico chile (red, green, or "Christmas" meaning both). The Santa Fe School of Cooking (116 W San Francisco St) teaches NM cuisine to visitors. Signature dishes include carne adovada (pork braised in red chile), chile rellenos, posole (hominy stew), and sopapillas with honey. The "Red or green?" question — the specific civic greeting at every NM restaurant — is the official state question of New Mexico (declared by the Legislature in 1996).</p>
+<p>Santa Fe's chamber music scene includes the Santa Fe Chamber Music Festival (founded 1973, held each July-August at St. Francis Auditorium and the Lensic Performing Arts Center), the Santa Fe Opera (founded 1957 by John Crosby — the open-air opera house north of Santa Fe seats 2,128 and runs five productions each summer), and Performance Santa Fe. The Santa Fe Opera is a specific civic draw during summer season.</p>
+<p>The Santa Fe Farmers' Market in the Railyard district (Stop 11) is the largest producer-only farmers' market in the Southwest (year-round Saturdays, weekday summer hours). The Market hosts over 150 vendors in peak season.</p>
+<p>Santa Fe's civic-art small details include the specific Zia symbol on the New Mexico state flag (adopted 1925 from a Zia Pueblo sun symbol), the city's four-color district plaques marking the Plaza Historic District, the Native American Vendors Program at the Palace of the Governors portal (Stop 2), and the Canyon Road gallery walking map available at the Santa Fe Convention and Visitors Bureau on the Plaza.</p>
+</div>
+</section>
+
+<div class="wrap narrow">
+<section class="sec">
+<p class="kick">Shortest Honest Trail</p>
+<h2>Shortest-honest Santa Fe trail — Itinerary by time budget</h2>
+<p class="lede">If you only have an afternoon, a day, a weekend, or a long trip in Santa Fe.</p>
+<div class="cards two" style="margin-top:14px">
+<article class="card"><h3>If you only have an afternoon (4 hours)</h3><p>Stop 1 (Plaza) + Stop 2 (Palace of the Governors + Native American Vendors Program) + Stop 7 (San Miguel Chapel, 10-minute walk south). This afternoon arc reads the deep-time civic Santa Fe. If arriving by Rail Runner, walk from the Railyard (Stop 11) through Guadalupe to the Plaza.</p></article>
+<article class="card"><h3>If you only have a day (8-10 hours)</h3><p>Morning: Stops 1-4 (Plaza + Palace + two museums). Lunch at La Fonda. Afternoon: Stops 5-7 (Cathedral + Loretto + San Miguel). Sunset walk on Canyon Road (Stop 8).</p></article>
+<article class="card"><h3>If you have a long weekend (3 days)</h3><p>Day 1: Plaza &amp; the deep-time core (Stops 1-7). Day 2: Canyon Road + Museum Hill (Stops 8 + 12). Day 3: Railyard + O'Keeffe + Meow Wolf (Stops 9-11), finishing at Meow Wolf in the late afternoon.</p></article>
+<article class="card"><h3>If you have a week</h3><p>Add a day trip to Abiquiú (O'Keeffe's Ghost Ranch), a day on the High Road to Taos (Chimayó, Truchas, Taos Pueblo), and a day at Bandelier National Monument (ancestral Pueblo cliff dwellings 45 minutes west). Return to Santa Fe for the final evening's Plaza sunset.</p></article>
+</div>
+</section>
+</div>
+
+<section class="band teal">
+<div class="wrap narrow">
+<p class="kick">First-Time Context</p>
+<h2>A primer on New Mexico cannabis for a first-time visitor</h2>
+<p class="lede">If this is your first visit to a New Mexico state (medical or adult-use) dispensary, these are the specific things to know before the Cerrillos Road visit.</p>
+<p>Adults 21+ in New Mexico may possess up to 2 oz of cannabis flower, up to 16 g of concentrated cannabis, or up to 800 mg of THC in cannabis-infused products, under the Cannabis Regulation Act (HB 2, 2021). Adult-use retail sales began April 1, 2022. Daily purchase limits match possession: 2 oz flower or 16 g concentrate per visit to a CCD-licensed retailer. Medical patients have higher patient-specific limits.</p>
+<p>Santa Fe sits at 7,199 ft — the highest state capital in the United States. Altitude amplifies perceived cannabis effect on day one; acclimatization takes 24-48 hours. Start conservatively with half your usual dose if arriving from sea level.</p>
+<p>Tax layering: a Santa Fe adult-use receipt adds the 12% state cannabis excise plus approximately 8.1875% combined state-and-local gross receipts tax on top of the shelf price. A $50 pre-tax basket runs to approximately $60.10 after tax. Medical cardholders pay only the ~8.1875% GRT (no 12% excise).</p>
+<p>Verification: before transacting, check the retailer's license at rld.nm.gov/cannabis. Every NM dispensary carries a CCD license. Verify the license is active and the premises address matches.</p>
+<p>Public consumption: prohibited everywhere in New Mexico. Consume only in private residence or lodging that permits cannabis. The Plaza Historic District and Canyon Road are specific cultural-travel territory, not consumption territory.</p>
+<p>Cross-state transport: a federal offense regardless of destination. Buy in NM for NM; do not import or export.</p>
+</div>
+</section>
+
+<div class="wrap narrow">
+<section class="sec">
+<p class="kick">Walking Distances</p>
+<h2>Walking distances between the stops</h2>
+<p class="lede">The twelve stops are not all walkable in a single arc, but the Plaza-cluster (Stops 1-7) is highly walkable. Specific walking distances.</p>
+<div class="cards two" style="margin-top:14px">
+<article class="card"><h3>Plaza (Stop 1) ↔ Palace (Stop 2)</h3><p>Zero walking — the Palace sits on the Plaza's north side. Cross Palace Avenue to visit the Palace portal (Native American Vendors Program) and the Museum.</p></article>
+<article class="card"><h3>Plaza ↔ NM Museum of Art (Stop 3)</h3><p>0.1 mile · 2 minutes. The Museum sits one block northwest of the Plaza at 107 W Palace Ave.</p></article>
+<article class="card"><h3>Plaza ↔ Cathedral Basilica (Stop 5)</h3><p>0.2 mile · 4 minutes. The Cathedral sits one block east of the Plaza at 131 Cathedral Place.</p></article>
+<article class="card"><h3>Plaza ↔ Loretto Chapel (Stop 6)</h3><p>0.2 mile · 4 minutes. Loretto sits two blocks south of the Plaza at 207 Old Santa Fe Trail.</p></article>
+<article class="card"><h3>Plaza ↔ San Miguel Chapel (Stop 7)</h3><p>0.4 mile · 8 minutes. San Miguel sits across the Santa Fe River from the Plaza at 401 Old Santa Fe Trail.</p></article>
+<article class="card"><h3>Plaza ↔ Canyon Road (Stop 8)</h3><p>0.5 mile · 10-12 minutes to the Canyon Road-Paseo de Peralta intersection. The Canyon Road arc itself extends another half-mile east.</p></article>
+<article class="card"><h3>Plaza ↔ O'Keeffe Museum (Stop 9)</h3><p>0.4 mile · 8 minutes. The Museum sits at 217 Johnson St, one block northwest of the Plaza.</p></article>
+<article class="card"><h3>Plaza ↔ Railyard (Stop 11)</h3><p>0.6 mile · 12-15 minutes. Walk through the Guadalupe district to reach the Rail Runner Depot.</p></article>
+<article class="card"><h3>Railyard ↔ Meow Wolf (Stop 10)</h3><p>2.2 miles · too far to walk. Drive, Santa Fe Pick Up shuttle, or rideshare. Meow Wolf is in the Siler-Rufina industrial corridor at 1352 Rufina Circle.</p></article>
+<article class="card"><h3>Plaza ↔ Museum Hill (Stop 12)</h3><p>1.8 miles · too far to walk comfortably. Drive, Santa Fe Trails bus Route 2, or rideshare. Museum Hill sits at 710 Camino Lejo.</p></article>
+</div>
+</section>
+</div>
+
+<div class="wrap narrow">
+<section class="sec">
+<p class="kick">Transit &amp; Parking</p>
+<h2>Moving between the districts by Santa Fe Trails and the Rail Runner</h2>
+<p class="lede">Santa Fe's transit infrastructure spans the Rail Runner Express (Albuquerque-Santa Fe), Santa Fe Trails bus (local city service), the Santa Fe Pick Up (free downtown circulator), and Santa Fe Regional Airport.</p>
+<p><b>New Mexico Rail Runner Express.</b> Commuter rail service from Albuquerque to Santa Fe, opened to Santa Fe December 17, 2008. Terminal: Santa Fe Depot in the Railyard district (Stop 11). Service: weekday peak commute plus weekend service. Travel time Albuquerque Downtown-Santa Fe Depot: approximately 90 minutes. Fare: $8-$10 one way.</p>
+<p><b>Santa Fe Trails bus.</b> Local city bus service operated by the City of Santa Fe. Route 2 serves Museum Hill (Stop 12). Multiple routes serve the Cerrillos Road corridor. Fare: $1 standard.</p>
+<p><b>Santa Fe Pick Up.</b> Free downtown circulator operated by the City of Santa Fe. Runs the Historic District loop and the Railyard-to-Plaza connection. Convenient for visitors without cars.</p>
+<p><b>Santa Fe Regional Airport (SAF).</b> Limited commercial flights (American Eagle to Dallas and Phoenix; United to Denver). The Albuquerque International Sunport (ABQ) is the major regional airport, 65 miles south — most Santa Fe visitors arrive via ABQ.</p>
+<p><b>Parking on the Plaza.</b> Metered street parking on Plaza-adjacent streets; municipal garages at Santa Fe Place (San Francisco St) and Water Street. Parking is scarcer during Fiestas, Indian Market and Christmas Eve.</p>
+</section>
+</div>
+
+<div class="wrap narrow">
+<section class="sec">
+<p class="kick">Transit, Parking &amp; Weather</p>
+<h2>Transit, parking, and weather by season</h2>
+<p class="lede">Santa Fe's four-season climate at 7,199 ft shapes the Trail experience. Specific seasonal notes.</p>
+<div class="cards two" style="margin-top:14px">
+<article class="card"><h3>Winter (Nov-Mar)</h3><p>Cold with occasional snow. Highs 40-50°F, nighttime 20-30°F. Santa Fe averages 32 inches of snow per year. Ski Santa Fe (20-mile drive up Hyde Park Road) runs typically mid-November through early April. Trail stops remain accessible; museum hours may shift.</p></article>
+<article class="card"><h3>Spring (Apr-May)</h3><p>Variable — late snow possible, afternoon winds common. Highs 55-70°F. Trail walking is comfortable mid-day; mornings chilly.</p></article>
+<article class="card"><h3>Summer (Jun-Aug)</h3><p>Peak visitor season. Highs 80-85°F, nighttime cool at 50-55°F. Monsoon season brings afternoon thunderstorms (July-Aug). Indian Market (3rd weekend Aug), Spanish Market (last July weekend), and Fiestas/Zozobra (Fri before Labor Day) are the summer civic peaks.</p></article>
+<article class="card"><h3>Fall (Sep-Oct)</h3><p>Ideal weather. Highs 65-75°F, nights 40-50°F. Aspen gold in the Sangre de Cristos. Balloon Fiesta nearby in Albuquerque (early October). Trail stops are at their most photogenic.</p></article>
+</div>
+</section>
+</div>
+
+<div class="wrap narrow">
+<section class="sec">
+<p class="kick">The Law</p>
+<h2>What the rules actually say</h2>
+<p class="lede">Possession limits, home grow, driving, public consumption — the cannabis-law context for a Cannabis Trail visitor.</p>
+<div class="cards two" style="margin-top:14px">
+<article class="card"><h3>Possession</h3><p>Adults 21+ may possess up to 2 oz flower, 16 g concentrate, or 800 mg THC in cannabis-infused products under HB 2.</p></article>
+<article class="card"><h3>Public consumption</h3><p>Prohibited everywhere in NM. The Plaza, Canyon Road, Museum Hill, and the Railyard are all cultural-travel territory, not consumption territory. Consume only in private residence or lodging that permits.</p></article>
+<article class="card"><h3>Home grow</h3><p>6 mature + 6 immature per household; 12 mature if 2+ adults reside. Plants must be in an enclosed area not visible from a public place.</p></article>
+<article class="card"><h3>Driving</h3><p>DUI under NM 66-8-102 for cannabis impairment; no per-se blood THC limit for standard drivers 21+. The Hyde Park Road climb to Ski Santa Fe and the winding Downtown streets make cannabis-impaired driving particularly dangerous.</p></article>
+<article class="card"><h3>Travel</h3><p>Transporting cannabis across state lines is a federal offense. Buy in NM for NM; do not import or export.</p></article>
+<article class="card"><h3>Pueblo lands</h3><p>NM's 19 federally-recognized Pueblos are sovereign nations with their own cannabis laws. State-licensed cannabis retail does not operate on Pueblo land without tribal authorization.</p></article>
+</div>
+</section>
+</div>
+
+<div class="wrap narrow">
+<section class="sec">
+<p class="kick">Pace</p>
+<h2>How to pace a Santa Fe visit</h2>
+<p class="lede">Santa Fe at 7,199 ft rewards slow-paced visitors. Specific pacing notes.</p>
+<p>Altitude-aware pacing matters more in Santa Fe than in most US travel destinations. Day one: hydrate aggressively, sleep well, keep dietary salt moderate. Avoid alcohol on arrival day; add cannabis only conservatively if at all. Day two: shorter stop sequences (3-4 Trail stops) rather than ambitious whole-Trail attempts. By day three, acclimatization is typically complete and longer-walking days are comfortable.</p>
+<p>Cultural pacing matters too. Santa Fe's civic rhythm is unhurried. Museums close early (typically 5 PM). Plaza restaurants fill at mid-afternoon. Canyon Road gallery openings are typically Friday 5-7 PM. Match the city's pace rather than fight it.</p>
+<p>Consider spacing the Trail across multiple visits rather than trying to compress twelve stops into two days. The Plaza-cluster (Stops 1-7) reads well in one-to-two days; the outer stops (8-12) benefit from being revisited across multiple Santa Fe trips.</p>
+</section>
+</div>
+
+<section class="band navy">
+<div class="wrap narrow">
+<p class="kick">Companion Publication</p>
+<h2>The Santa Fe Dispensary Guide</h2>
+<p class="lede">The Cannabis Trail is the cultural-travel companion to our consumer retail Guide. The Dispensary Guide covers Santa Fe's licensed retail landscape — the Cerrillos Road retail spine, the Siler-Rufina industrial microbusiness concentration, dispensary profiles, license verification, pricing, and consumer safety.</p>
+<p><a class="btn gold" href="/city/santa-fe/" style="margin-top:12px">Open the Santa Fe Dispensary Guide →</a></p>
+</div>
+</section>
+
+<div class="wrap narrow">
+<section class="sec">
+<p class="kick">Reference Library</p>
+<h2>Sources &amp; further reading</h2>
+<p class="lede">Primary sources for every specific in this Trail. Verify dates and civic facts before relying on them for travel planning.</p>
+<ul style="column-count:2;column-gap:36px;list-style:none;padding:0;margin:14px 0 0;font-size:13.5px;line-height:1.7">
+<li><a href="https://www.nps.gov/places/palace-of-the-governors-nm.htm" target="_blank" rel="noopener">NPS — Palace of the Governors (NHL Oct 9, 1960)</a></li>
+<li><a href="https://home.nps.gov/places/santa-fe-plaza-nm.htm" target="_blank" rel="noopener">NPS — Santa Fe Plaza (NHL Dec 19, 1960)</a></li>
+<li><a href="https://sanmiguelchapel.org/" target="_blank" rel="noopener">San Miguel Chapel — oldest church in continental US · NHL Nov 24, 1968</a></li>
+<li><a href="https://okeeffemuseum.org/about-the-museum/" target="_blank" rel="noopener">Georgia O'Keeffe Museum — opened July 17, 1997</a></li>
+<li><a href="https://meowwolf.com/" target="_blank" rel="noopener">Meow Wolf — House of Eternal Return (public opening March 18, 2016)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Loretto_Chapel" target="_blank" rel="noopener">Loretto Chapel — Gothic Revival, completed 1878</a></li>
+<li><a href="https://cathedralbasilicasantafe.org/" target="_blank" rel="noopener">Cathedral Basilica of St. Francis — minor basilica 2005</a></li>
+<li><a href="https://www.nmartmuseum.org/" target="_blank" rel="noopener">NM Museum of Art — opened 1917</a></li>
+<li><a href="https://nmhistorymuseum.org/" target="_blank" rel="noopener">NM History Museum — opened 2009</a></li>
+<li><a href="https://miaclab.org/" target="_blank" rel="noopener">Museum of Indian Arts and Culture (Museum Hill)</a></li>
+<li><a href="https://internationalfolkart.org/" target="_blank" rel="noopener">Museum of International Folk Art (opened 1953)</a></li>
+<li><a href="https://spanishcolonial.org/" target="_blank" rel="noopener">Museum of Spanish Colonial Art (opened 2002)</a></li>
+<li><a href="https://wheelwright.org/" target="_blank" rel="noopener">Wheelwright Museum of the American Indian (opened 1937)</a></li>
+<li><a href="https://www.rld.nm.gov/cannabis/" target="_blank" rel="noopener">NM Cannabis Control Division</a></li>
+<li><a href="https://www.nmlegis.gov/Sessions/21%20Special/bills/house/HB0002.html" target="_blank" rel="noopener">NM HB 2 — Cannabis Regulation Act text</a></li>
+<li><a href="https://www.governor.state.nm.us/2021/04/12/gov-lujan-grisham-legalizes-adult-use-cannabis/" target="_blank" rel="noopener">Office of the Governor — HB 2 signing April 12, 2021</a></li>
+<li><a href="https://www.santafenm.gov/historic_preservation" target="_blank" rel="noopener">City of Santa Fe Historic Preservation Division</a></li>
+<li><a href="https://www.riorailrunner.com/" target="_blank" rel="noopener">NM Rail Runner Express — Albuquerque-Santa Fe</a></li>
+<li><a href="https://www.santafeoperafestival.org/" target="_blank" rel="noopener">Santa Fe Opera — founded 1957</a></li>
+<li><a href="https://santafechambermusic.com/" target="_blank" rel="noopener">Santa Fe Chamber Music Festival — founded 1973</a></li>
+<li><a href="https://www.santafe.org/" target="_blank" rel="noopener">Tourism Santa Fe — visitor information</a></li>
+<li><a href="https://www.sfreporter.com/" target="_blank" rel="noopener">Santa Fe Reporter — local coverage</a></li>
+<li><a href="https://www.santafenewmexican.com/" target="_blank" rel="noopener">Santa Fe New Mexican — local coverage</a></li>
+<li><a href="https://zozobra.com/" target="_blank" rel="noopener">Burning of Zozobra — Fort Marcy Park</a></li>
+</ul>
+</section>
+
+<section class="band teal">
+<div class="wrap">
+<h2>Ten moments that shaped Santa Fe's cannabis-era arrival</h2>
+<p style="font-size:18px;line-height:1.7;max-width:760px;margin:0 auto 24px">Santa Fe did not become a cannabis-retail city overnight. It inherited a medical program that spent nearly fifteen years codifying debilitating-condition patient care, then absorbed the 2021 Cannabis Regulation Act into a capital-city frame — one where every rulemaking happens two miles from the Plaza, at 2550 Cerrillos Road.</p>
+<ol style="max-width:760px;margin:0 auto;padding-left:24px;line-height:1.8;font-size:16px">
+<li><b>2007 — Lynn and Erin Compassionate Use Act.</b> Signed by Governor Bill Richardson on April 2, 2007. New Mexico became the twelfth US state to legalize medical cannabis, administered through the Department of Health, with a tight list of debilitating conditions and a non-profit producer model.</li>
+<li><b>2007-2015 — slow licensed non-profit build.</b> Fewer than three dozen licensed non-profit producers operated through the first decade. Patient counts rose from 4,500 in 2010 to roughly 32,000 by 2015.</li>
+<li><b>2019 — SB 406 expansion.</b> Reciprocity for out-of-state medical patients, plant counts raised, and the state began preparing operators for a post-2020 recreational pivot.</li>
+<li><b>March 2021 — special legislative session.</b> Governor Michelle Lujan Grisham called the Legislature back to Santa Fe after a regular session produced no cannabis bill. The special session delivered HB 2, the Cannabis Regulation Act, on March 31, 2021.</li>
+<li><b>April 12, 2021 — HB 2 signed into law.</b> New Mexico became the seventeenth US state to legalize adult-use cannabis. The Regulation and Licensing Department's new Cannabis Control Division (CCD) was tasked with standing up the retail framework.</li>
+<li><b>June 29, 2021 — adult-use licensing began.</b> The CCD opened applications for integrated cannabis microbusiness, producer, manufacturer, retailer, courier and consumption-area licenses.</li>
+<li><b>April 1, 2022 — first adult-use retail sale.</b> New Mexico dispensaries opened to adults 21+. First-day statewide sales exceeded $1.9 million; Santa Fe retailers were part of that opening cohort.</li>
+<li><b>2022-2023 — border-town surge.</b> Sunland Park, Hobbs and Clovis dispensaries captured heavy Texas and Oklahoma cross-border traffic, but Santa Fe retailers grew steadily on tourism and local demand. Statewide first-year adult-use sales cleared $300 million.</li>
+<li><b>2024 — CCD rulemaking refinements.</b> Testing, tracking, packaging and labeling rules were tightened. The CCD publishes monthly sales dashboards by municipality, which is how Santa Fe appears in the state's monthly tax disclosures.</li>
+<li><b>2025-2026 — Santa Fe's capital-city regulatory grain.</b> Every CCD rulemaking hearing, every license-revocation proceeding, every stakeholder listening session happens at 2550 Cerrillos Road, Santa Fe. This is what makes a Santa Fe cannabis visit structurally different from one in Albuquerque or Las Cruces: the regulator is a ten-minute drive from most downtown dispensaries.</li>
+</ol>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<h2>Trail stops in detail — close readings of the twelve pins</h2>
+<p style="font-size:17px;line-height:1.7;color:#374151;max-width:760px;margin:0 auto 24px">Twelve stops carry the Santa Fe Cannabis Trail across the Plaza, Canyon Road, the Railyard, the Siler light-industrial district and Museum Hill. Each is a civic-history site that a thoughtful cannabis-era visitor would want to spend a half-hour inside; none is a dispensary, and that is the point. Cannabis is the new infrastructure; the Trail is the older one.</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px;margin-top:24px">
+
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;background:#fff">
+<div style="font-size:13px;color:#026873;font-weight:600;margin-bottom:6px">STOP 1 · PLAZA</div>
+<h3 style="font-size:19px;margin:0 0 10px;color:#333121">Palace of the Governors (105 W Palace Ave)</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">Built 1610 under Spanish colonial administration, the Palace is the oldest continuously occupied public building in the continental United States. NHL designated December 19, 1960. Now the main anchor of the New Mexico History Museum. Native American Vendors Program operates under the portal daily — the artisans holding spots there is regulated by the museum under a dedicated program distinct from any cannabis-era regulation. A Trail visitor should start here: the continuity of civic life at this address, under four flags, is the baseline against which the 2021 Cannabis Regulation Act is a fifteen-year-old footnote.</p>
+</div>
+
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;background:#fff">
+<div style="font-size:13px;color:#026873;font-weight:600;margin-bottom:6px">STOP 2 · PLAZA</div>
+<h3 style="font-size:19px;margin:0 0 10px;color:#333121">Santa Fe Plaza (center of downtown)</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">NHL designated October 9, 1960. Established in 1610 as the terminal of the Camino Real de Tierra Adentro and later the Santa Fe Trail from Missouri. The Plaza is what every Santa Fe retailer is, legally, downstream of: zoning overlays, buffer rules, public-consumption prohibitions, and signage restrictions in the Downtown Historic District are shaped by this four-block perimeter. No cannabis consumption on the Plaza, no smoking in any of the surrounding colonnades, and no visible branding within 600 feet of it. The civic grain you feel walking the Plaza is what the regulator assumed when it drew the overlay.</p>
+</div>
+
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;background:#fff">
+<div style="font-size:13px;color:#026873;font-weight:600;margin-bottom:6px">STOP 3 · PLAZA</div>
+<h3 style="font-size:19px;margin:0 0 10px;color:#333121">Cathedral Basilica of St. Francis of Assisi (131 Cathedral Pl)</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">Commissioned by Archbishop Jean-Baptiste Lamy, French Romanesque Revival, built 1869-1886 on the site of the 1626 adobe parish church La Parroquia. Willa Cather's <i>Death Comes for the Archbishop</i> (1927) is the novelization of Lamy's building campaign. The Cathedral is three blocks from the Plaza and anchors the eastern edge of the Downtown Historic District buffer. Walking from the Plaza to the Cathedral traces the archaeological line the city zoning uses to protect historic viewsheds.</p>
+</div>
+
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;background:#fff">
+<div style="font-size:13px;color:#026873;font-weight:600;margin-bottom:6px">STOP 4 · PLAZA</div>
+<h3 style="font-size:19px;margin:0 0 10px;color:#333121">Loretto Chapel (207 Old Santa Fe Trail)</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">Gothic Revival, built 1878 by Projectus Mouly and his son Antoine for the Sisters of Loretto. The Miraculous Staircase — a 33-step helical structure with no visible central support, built ~1878-1881 by an itinerant carpenter whose identity is contested — is the single most-visited interior space in Santa Fe after the Cathedral. Admission is modest; the Chapel is privately owned (deconsecrated), open to the public. Loretto sits on the Old Santa Fe Trail, the historic approach from Texas and Mexico; a twelve-minute walk from the Plaza anchors this stop.</p>
+</div>
+
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;background:#fff">
+<div style="font-size:13px;color:#026873;font-weight:600;margin-bottom:6px">STOP 5 · PLAZA</div>
+<h3 style="font-size:19px;margin:0 0 10px;color:#333121">San Miguel Chapel (401 Old Santa Fe Trail)</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">Built circa 1610 by Tlaxcalan Indian laborers under Franciscan direction; often called "the oldest church structure in the continental United States," though parts of the walls date to a c. 1710 reconstruction after the 1680 Pueblo Revolt. The adobe mass, the Spanish colonial retablo (altar screen, 1798), and the San José bell (dated 1356 on its inscription, almost certainly a nineteenth-century misreading) make this the densest single square of colonial Spanish religious architecture in the city. A fifteen-minute walk from the Plaza, south on Old Santa Fe Trail.</p>
+</div>
+
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;background:#fff">
+<div style="font-size:13px;color:#026873;font-weight:600;margin-bottom:6px">STOP 6 · DOWNTOWN</div>
+<h3 style="font-size:19px;margin:0 0 10px;color:#333121">New Mexico Museum of Art (107 W Palace Ave)</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">Opened in November 1917 as the first territorial-era museum building in New Mexico. Isaac Hamilton Rapp's Pueblo Revival design (Rapp, Rapp & Hendrickson of Trinidad, Colorado) was the first large-scale statement of what became the mandatory architectural style of downtown Santa Fe. Everything that followed — the city's 1957 Historic Styles Ordinance, the 1983 Downtown Overlay District, the buffer rules that shape where a cannabis retailer can site and what a storefront can look like — descends from the design decisions made inside this building a century ago.</p>
+</div>
+
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;background:#fff">
+<div style="font-size:13px;color:#026873;font-weight:600;margin-bottom:6px">STOP 7 · DOWNTOWN</div>
+<h3 style="font-size:19px;margin:0 0 10px;color:#333121">Georgia O'Keeffe Museum (217 Johnson St)</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">Opened July 17, 1997. The world's largest collection of O'Keeffe's work — more than 3,000 drawings, paintings, sculptures and photographs — housed in a 13,000 sq ft Pueblo Revival structure three blocks northwest of the Plaza. The Museum's presence anchors downtown's tourism economy and is one reason downtown rents remain structurally higher than Siler or Cerrillos: a dispensary that can afford a downtown lease is competing with the O'Keeffe for the same visitor-dollar funnel. Worth 60-90 minutes.</p>
+</div>
+
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;background:#fff">
+<div style="font-size:13px;color:#026873;font-weight:600;margin-bottom:6px">STOP 8 · CANYON ROAD</div>
+<h3 style="font-size:19px;margin:0 0 10px;color:#333121">Canyon Road art corridor (half-mile gallery district)</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">A half-mile stretch of narrow adobe-walled road running east from Paseo de Peralta to the Cristo Rey Church, with roughly 80-100 active galleries depending on the year. Canyon Road is the second-largest art market in the United States by dealer density, after New York's Chelsea. Gallery openings happen on Friday evenings; most galleries are open six days a week, closing Sundays or Mondays. No cannabis retail is permitted on Canyon Road under the Downtown Overlay — the district is residential-adjacent and the overlay keeps it that way.</p>
+</div>
+
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;background:#fff">
+<div style="font-size:13px;color:#026873;font-weight:600;margin-bottom:6px">STOP 9 · RAILYARD</div>
+<h3 style="font-size:19px;margin:0 0 10px;color:#333121">Santa Fe Railyard & SITE Santa Fe (1606 Paseo de Peralta)</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">The 50-acre Railyard district reopened as a planned mixed-use civic space in 2008 after a decade of community-led planning. SITE Santa Fe, the city's primary contemporary art institution (founded 1995), anchors the north end; the Saturday Farmers Market, operating here since 2002, occupies the rail-side pavilion. The Railyard is a short walk from the Guadalupe cannabis-retail corridor and is the clearest example in Santa Fe of a post-industrial civic reclamation. Rail Runner Express service to Albuquerque departs from the depot at the east edge.</p>
+</div>
+
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;background:#fff">
+<div style="font-size:13px;color:#026873;font-weight:600;margin-bottom:6px">STOP 10 · SILER</div>
+<h3 style="font-size:19px;margin:0 0 10px;color:#333121">Meow Wolf House of Eternal Return (1352 Rufina Cir)</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">Opened March 17, 2016 in a 20,000 sq ft former bowling alley in the Siler light-industrial district. House of Eternal Return is Meow Wolf's permanent flagship — a narrative, immersive art installation with 70+ rooms, financed by a $3M investment from George R.R. Martin. The Siler district is where most of Santa Fe's cannabis-retail cluster sits: zoning here is light-industrial and the overlay rules relax beyond the Downtown Historic District. A visit to Meow Wolf is a civic trail-stop in itself, not a cannabis-adjacent stop; but the geography — Siler as the capital city's permissive edge — is part of the Trail.</p>
+</div>
+
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;background:#fff">
+<div style="font-size:13px;color:#026873;font-weight:600;margin-bottom:6px">STOP 11 · MUSEUM HILL</div>
+<h3 style="font-size:19px;margin:0 0 10px;color:#333121">Museum of International Folk Art (706 Camino Lejo)</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">Founded in 1953 by Florence Dibell Bartlett, MOIFA holds the world's largest collection of international folk art (more than 150,000 objects from over 100 countries). The Girard Wing, opened 1982, is a single vast room of 10,000 miniature objects assembled by Alexander Girard — a case study in how a single collector shapes a civic institution. Museum Hill also holds the Museum of Indian Arts & Culture, the Museum of Spanish Colonial Art, and the Wheelwright Museum. Allow a half-day for the hill.</p>
+</div>
+
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;background:#fff">
+<div style="font-size:13px;color:#026873;font-weight:600;margin-bottom:6px">STOP 12 · NORTH</div>
+<h3 style="font-size:19px;margin:0 0 10px;color:#333121">Santa Fe Opera (301 Opera Dr)</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">Founded 1957 by John Crosby, operating in its current open-sided amphitheater (James Polshek, 1998, replacing the 1968 Polshek original that burned in 1967). The Opera's five-production summer season runs July through August; an Apprentice Program for Singers has launched 2,000+ careers since 1957. The Opera sits 7 miles north of the Plaza on US-84/285 — the reason the Trail includes it is not cannabis-adjacency but civic-identity scope: Santa Fe is a capital city, a museum city, a gallery city, a museum-hill city, and an opera city. Cannabis is the new civic layer, not the old one.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="band gold">
+<div class="wrap">
+<h2>At a glance — the civic numbers behind a Santa Fe Trail day</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:20px">
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:18px;text-align:center">
+<div style="font-size:30px;color:#026873;font-weight:700">1610</div>
+<div style="font-size:13px;color:#374151">Palace of the Governors built; the city's zero point</div>
+</div>
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:18px;text-align:center">
+<div style="font-size:30px;color:#026873;font-weight:700">7,199 ft</div>
+<div style="font-size:13px;color:#374151">Plaza elevation — second-highest US state capital after Denver</div>
+</div>
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:18px;text-align:center">
+<div style="font-size:30px;color:#026873;font-weight:700">85,000</div>
+<div style="font-size:13px;color:#374151">Approximate city population (2020 Census: 87,505)</div>
+</div>
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:18px;text-align:center">
+<div style="font-size:30px;color:#026873;font-weight:700">19</div>
+<div style="font-size:13px;color:#374151">Pueblos within a 90-minute drive; nineteen sovereign nations</div>
+</div>
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:18px;text-align:center">
+<div style="font-size:30px;color:#026873;font-weight:700">12</div>
+<div style="font-size:13px;color:#374151">Civic Trail stops; none is a dispensary</div>
+</div>
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:18px;text-align:center">
+<div style="font-size:30px;color:#026873;font-weight:700">250+</div>
+<div style="font-size:13px;color:#374151">Active CCD-licensed NM cannabis retailers statewide</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<h2>Connecting bridges — walking distances between the Trail stops</h2>
+<p style="font-size:17px;line-height:1.7;color:#374151;max-width:760px;margin:0 auto 20px">Santa Fe's historic downtown is walkable in a way few American state capitals are. The Plaza anchors a compact grid; Canyon Road is a fifteen-minute walk east; the Railyard is a ten-minute walk southwest. Only Siler (Meow Wolf) and Museum Hill require a car or the Santa Fe Pick-Up free shuttle. Below, the realistic walking times between adjacent Trail stops at an unhurried pace, in good weather, at 7,199 ft elevation.</p>
+<ul style="max-width:760px;margin:0 auto;padding-left:24px;line-height:1.85;font-size:15px;color:#374151">
+<li>Palace of the Governors → Santa Fe Plaza: 0 minutes (adjacent, same block).</li>
+<li>Santa Fe Plaza → Cathedral Basilica: 4 minutes east on E San Francisco St.</li>
+<li>Cathedral Basilica → Loretto Chapel: 2 minutes south on Cathedral Pl.</li>
+<li>Loretto Chapel → San Miguel Chapel: 10 minutes south on Old Santa Fe Trail.</li>
+<li>Santa Fe Plaza → Georgia O'Keeffe Museum: 6 minutes northwest on Johnson St.</li>
+<li>Georgia O'Keeffe Museum → New Mexico Museum of Art: 5 minutes east on W Palace Ave.</li>
+<li>Santa Fe Plaza → Canyon Road (west entrance): 15 minutes east on Alameda / Canyon.</li>
+<li>Canyon Road (west) → Canyon Road (east, Cristo Rey): 25 minutes on the half-mile stretch at gallery-browsing pace.</li>
+<li>Santa Fe Plaza → Railyard (SITE Santa Fe): 12 minutes southwest via Guadalupe St.</li>
+<li>Railyard → Meow Wolf (Siler): not walkable; 10-12 minute drive or Santa Fe Pick-Up to Siler.</li>
+<li>Santa Fe Plaza → Museum Hill: not walkable; 15-minute drive or Pick-Up shuttle M.</li>
+</ul>
+</div>
+</section>
+
+<section class="band teal">
+<div class="wrap">
+<h2>Six close readings — the retail-landscape institutions behind a Santa Fe visit</h2>
+<p style="font-size:17px;line-height:1.7;max-width:760px;margin:0 auto 24px">These are the agencies, trade bodies, and civic actors that shape what a Santa Fe cannabis visit actually looks like. None sells cannabis; all of them touch what a shopper experiences on the floor.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px">
+<div style="background:#fff;border-radius:10px;padding:18px;color:#333121">
+<h3 style="margin:0 0 8px;color:#026873;font-size:17px">NM Regulation and Licensing Department — Cannabis Control Division</h3>
+<p style="font-size:14px;line-height:1.65;margin:0">The CCD, housed at 2550 Cerrillos Road in Santa Fe, is the sole state authority on licensing, rulemaking, inspection and enforcement. Every license you see on a Santa Fe retailer's wall traces to CCD. Monthly sales dashboards, revocation hearings and public comment on rule amendments all happen here.</p>
+</div>
+<div style="background:#fff;border-radius:10px;padding:18px;color:#333121">
+<h3 style="margin:0 0 8px;color:#026873;font-size:17px">NM Department of Health — Medical Cannabis Program</h3>
+<p style="font-size:14px;line-height:1.65;margin:0">The 2007 medical program sits with DOH, not RLD. Patient card issuance, qualifying-condition review and reciprocity verification run through DOH. Patients at a Santa Fe medical window present a DOH-issued card, not a CCD license.</p>
+</div>
+<div style="background:#fff;border-radius:10px;padding:18px;color:#333121">
+<h3 style="margin:0 0 8px;color:#026873;font-size:17px">City of Santa Fe — Land Use Department</h3>
+<p style="font-size:14px;line-height:1.65;margin:0">The city overlays state licensing with its own zoning and buffer rules, enforced by Land Use at 200 Lincoln Ave. The Downtown Overlay restricts cannabis retail inside the historic district; the Siler and Cerrillos light-industrial zones are where most Santa Fe retailers actually site.</p>
+</div>
+<div style="background:#fff;border-radius:10px;padding:18px;color:#333121">
+<h3 style="margin:0 0 8px;color:#026873;font-size:17px">Santa Fe County — Growth Management Department</h3>
+<p style="font-size:14px;line-height:1.65;margin:0">County jurisdiction applies outside city limits, including the pueblo-adjacent corridors to the north (Tesuque) and south (Cerrillos). County buffer rules differ from city rules; a retailer sited at Eldorado or on the Turquoise Trail is under county overlay.</p>
+</div>
+<div style="background:#fff;border-radius:10px;padding:18px;color:#333121">
+<h3 style="margin:0 0 8px;color:#026873;font-size:17px">NM Taxation and Revenue Department</h3>
+<p style="font-size:14px;line-height:1.65;margin:0">TRD collects the 12% cannabis excise tax and the 5.125% state Gross Receipts Tax. The monthly cannabis revenue dashboard is a TRD publication, drawing on CCD filing data; this is where Santa Fe's market share by municipality can be read.</p>
+</div>
+<div style="background:#fff;border-radius:10px;padding:18px;color:#333121">
+<h3 style="margin:0 0 8px;color:#026873;font-size:17px">Nineteen Pueblos (sovereign nations)</h3>
+<p style="font-size:14px;line-height:1.65;margin:0">Tesuque, Pojoaque, San Ildefonso, Nambé, Santa Clara, Ohkay Owingeh and thirteen other pueblos are sovereign nations with their own cannabis policy. Pueblo lands are not subject to CCD jurisdiction; some permit cannabis under tribal law, some do not. A Santa Fe Trail visitor driving to Taos or Bandelier may cross multiple pueblo jurisdictions; carry purchases accordingly.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<h2>Local flavor — the small details that make a Santa Fe day feel like Santa Fe</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:20px">
+<div>
+<h3 style="font-size:17px;margin:0 0 8px;color:#026873">Red or green? — the state question</h3>
+<p style="font-size:15px;line-height:1.7;color:#374151;margin:0">"Red or green?" is literally the official state question of New Mexico (adopted 1996, HB 11). It asks whether you want red chile sauce or green chile sauce on your food. The answer "Christmas" means both. Red is made from dried ripe pods; green from fresh unripe ones. Hatch green chile is the dominant cultivar but Santa Fe's Chimayó red is the one old-timers argue for. Order it on huevos rancheros at The Shed (113½ E Palace Ave, opened 1953).</p>
+</div>
+<div>
+<h3 style="font-size:17px;margin:0 0 8px;color:#026873">Biscochito — the state cookie</h3>
+<p style="font-size:15px;line-height:1.7;color:#374151;margin:0">Adopted as the official state cookie in 1989 (HJM 9), the biscochito is an anise-and-cinnamon shortbread brought by Spanish colonists in the sixteenth century. Every panadería in Santa Fe makes its version; Chocolate + Cashmere and Celebrations are both worth the detour. A tin travels well as a gift.</p>
+</div>
+<div>
+<h3 style="font-size:17px;margin:0 0 8px;color:#026873">Zozobra — Burning of Old Man Gloom</h3>
+<p style="font-size:15px;line-height:1.7;color:#374151;margin:0">On the Friday before Labor Day each year, a 50-foot effigy called Zozobra is burned at Fort Marcy Park. Created in 1924 by artist Will Shuster, the effigy represents the city's accumulated gloom; its burning opens the Fiestas de Santa Fe (which date to 1712, making them the oldest ongoing civic celebration in North America). Expect 60,000 attendees. Cannabis consumption is not permitted on Fort Marcy property; plan accordingly.</p>
+</div>
+<div>
+<h3 style="font-size:17px;margin:0 0 8px;color:#026873">Native American Vendors Program</h3>
+<p style="font-size:15px;line-height:1.7;color:#374151;margin:0">Under the portal at the Palace of the Governors, 55-70 Native artisans sell jewelry, pottery and textiles daily. This is a juried program administered by the New Mexico History Museum (not a flea market). Prices are fixed; haggling is not expected. All pieces are made by the seller or an immediate family member. Open roughly 8 AM to dusk, weather-dependent.</p>
+</div>
+<div>
+<h3 style="font-size:17px;margin:0 0 8px;color:#026873">Spanish Market and Indian Market</h3>
+<p style="font-size:15px;line-height:1.7;color:#374151;margin:0">Indian Market (SWAIA, founded 1922) is the largest Native American art market in the world, held the third weekend of August at the Plaza. Spanish Market (Spanish Colonial Arts Society, founded 1926) is held in July. Together, Market weekends are Santa Fe's peak tourist season; downtown dispensary lines will be longest then.</p>
+</div>
+<div>
+<h3 style="font-size:17px;margin:0 0 8px;color:#026873">Turquoise Trail (NM-14)</h3>
+<p style="font-size:15px;line-height:1.7;color:#374151;margin:0">The 52-mile scenic byway between Santa Fe and Albuquerque, running through Madrid and Golden. A National Scenic Byway since 2000. Worth the detour on a southbound day trip. No cannabis consumption behind the wheel; carry sealed product in the trunk.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<h2>Common first-time Santa Fe trail errors</h2>
+<ul style="max-width:760px;margin:0 auto;padding-left:24px;line-height:1.85;font-size:15px;color:#374151">
+<li><b>Ignoring the altitude.</b> The Plaza is at 7,199 feet. Drink twice the water you would at sea level. Alcohol and cannabis both hit harder; dose and pace accordingly.</li>
+<li><b>Driving past the Pick-Up shuttle.</b> Santa Fe's free downtown shuttle runs on a 15-minute headway. Parking downtown is expensive and scarce; use the shuttle or the Rail Runner from the Railyard.</li>
+<li><b>Confusing pueblo lands with state jurisdiction.</b> Driving north to Taos crosses Pojoaque, Nambé, Ohkay Owingeh pueblos. State cannabis purchases are legal under state law but each pueblo may enforce its own rules on its own land; do not consume on pueblo property.</li>
+<li><b>Expecting a dispensary on Canyon Road.</b> The Downtown Overlay restricts cannabis retail there. Canyon Road is for galleries. For retail, go to Siler, Cerrillos or St. Michael's.</li>
+<li><b>Visiting during Market weekends without planning.</b> Indian Market (August) and Spanish Market (July) fill the downtown grid. Lines at downtown dispensaries will stretch. Shift purchases to Siler if possible.</li>
+<li><b>Carrying cannabis back across state lines.</b> Interstate transport is federally prohibited. Finish what you buy, or leave it at a Santa Fe dispensary's community disposal bin.</li>
+</ul>
+</div>
+</section>
+
+<section class="band gold">
+<div class="wrap">
+<h2>Santa Fe visitor-planning timeline — four months, a year, a decade</h2>
+<p style="font-size:17px;line-height:1.7;max-width:760px;margin:0 auto 20px">A Trail visit is not a day-trip in isolation; it is a pass through a civic calendar. If you have a four-month lead, aim your visit at one of the seasonal pivots. If you have a year, catch two. If you have a decade, catch all five.</p>
+<ul style="max-width:760px;margin:0 auto;padding-left:24px;line-height:1.85;font-size:15px">
+<li><b>Mid-March — Rail Runner spring schedule returns.</b> Easier transit from Albuquerque.</li>
+<li><b>Late June — Opera season opens.</b> Five operas running Tuesday-Saturday through late August.</li>
+<li><b>July (third weekend) — International Folk Art Market.</b> Museum Hill becomes a 120-country bazaar.</li>
+<li><b>Late July — Spanish Market.</b> Downtown Plaza; devotional and decorative Colonial art.</li>
+<li><b>Mid-August — Indian Market.</b> Peak tourist weekend. Book lodging six months ahead.</li>
+<li><b>Friday before Labor Day — Zozobra at Fort Marcy.</b> Fiestas de Santa Fe opens.</li>
+<li><b>Mid-September — Fiestas de Santa Fe (civic weekend).</b> Pueblo and Hispanic ceremonies on the Plaza.</li>
+<li><b>Late September — autumn galleries pivot.</b> Canyon Road rotates winter inventory.</li>
+<li><b>Early December — Christmas on the Plaza farolitos.</b> Thousands of brown-bag luminarias light the Plaza perimeter.</li>
+</ul>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<h2>Out-of-state visitor notes — getting in and getting around</h2>
+<p style="font-size:17px;line-height:1.7;color:#374151;max-width:760px;margin:0 auto 20px">Santa Fe does not have a major commercial airport. SAF (Santa Fe Regional) runs limited service from Dallas, Denver and Phoenix on American and United. ABQ (Albuquerque International Sunport) is the practical entry point for most visitors: 65 miles south, 60-75 minutes by car, 90 minutes by Rail Runner Express. Rental cars are available at both airports.</p>
+<p style="font-size:17px;line-height:1.7;color:#374151;max-width:760px;margin:0 auto 20px">Within Santa Fe, the Pick-Up shuttle (operated by the city) runs a free 15-minute loop between the Railyard, downtown, Museum Hill and the Plaza. The Rail Runner Express makes nine daily round-trips between Santa Fe Depot and ABQ Downtown; the Opera and Indian Market weekends see extra service.</p>
+<p style="font-size:17px;line-height:1.7;color:#374151;max-width:760px;margin:0 auto 20px">Driving from the airport, I-25 is the fast route. From the north (Taos), US-285 and US-84 are the scenic routes. Snow closures on I-25 between Las Vegas NM and Santa Fe are possible December-March; check NMRoads.com before setting off.</p>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<h2>A twelve-month Trail calendar — when to see Santa Fe at its best</h2>
+<ul style="max-width:760px;margin:0 auto;padding-left:24px;line-height:1.85;font-size:15px;color:#374151">
+<li><b>January-February.</b> Low tourism, cold mornings (20s-30s °F), bright clear afternoons. Museum passes are their best value. Snow possible but roads clear within a day.</li>
+<li><b>March-April.</b> Shoulder season. Rail Runner spring schedule returns. Tulips on the Plaza mid-April.</li>
+<li><b>May-June.</b> Daytime highs climb to 80s. Opera apprentice recitals begin in late May. Chile planting season in the surrounding farms.</li>
+<li><b>July.</b> Monsoon afternoons — high clouds build from noon, afternoon rain by 3 PM. Opera season midway. International Folk Art Market third weekend.</li>
+<li><b>August.</b> Peak. Indian Market third weekend. Book downtown lodging by February of the same year.</li>
+<li><b>September.</b> Zozobra Friday before Labor Day. Fiestas de Santa Fe. Fall color begins late month in the Sangre de Cristos.</li>
+<li><b>October.</b> Shoulder — crisp mornings, bright afternoons, 70s highs. Chile roasting on every corner. Best weather of the year.</li>
+<li><b>November.</b> Low tourism, bright cold. Museum passes again at their best value. Early snow possible above 8,000 ft.</li>
+<li><b>December.</b> Christmas on the Plaza. Farolitos the week before and after Christmas. Cross-country skiing opens at the Santa Fe Ski Basin (12,000 ft).</li>
+</ul>
+</div>
+</section>
+
+<section class="band teal">
+<div class="wrap">
+<h2>How to use CCD's monthly tax dashboard as a Trail visitor</h2>
+<p style="font-size:17px;line-height:1.7;max-width:760px;margin:0 auto 20px">The NM Taxation and Revenue Department publishes monthly cannabis-excise-tax receipts by municipality on tax.newmexico.gov. For a Trail visitor, three numbers matter:</p>
+<ol style="max-width:760px;margin:0 auto;padding-left:24px;line-height:1.85;font-size:16px">
+<li><b>Santa Fe's rolling 3-month share of statewide retail.</b> Santa Fe runs 7-10% of statewide monthly receipts, well behind Albuquerque's ~35% but ahead of every border-town cluster except Sunland Park. This tells you the Santa Fe market is capital-city-steady, not boom-bust.</li>
+<li><b>Month-over-month movement at the municipality level.</b> Steep drops usually mean a license revocation; steep gains usually mean a new opening or the Indian Market/Opera-season tourism pulse.</li>
+<li><b>Medical-vs-adult-use ratio.</b> Medical sales are excise-exempt; adult-use sales carry the 12% excise. The ratio tells you how patient-heavy a Santa Fe operator's shelf is — useful if you are a medical patient looking for pharmacist-level staff.</li>
+</ol>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<h2>Santa Fe cuisine — the specific plates that frame a Trail day</h2>
+<p style="font-size:17px;line-height:1.7;color:#374151;max-width:760px;margin:0 auto 20px">Santa Fe's cuisine is older than American food is. The cooking you encounter at the Plaza is a layering of Pueblo, Spanish colonial, Mexican and nineteenth-century Anglo traditions. The plates below are what a visitor should seek out between Trail stops, picked for their civic as well as culinary weight.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px">
+<div style="border-left:3px solid #FFBE0B;padding-left:16px">
+<h3 style="font-size:16px;margin:0 0 6px;color:#333121">Huevos rancheros</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">Fried eggs over a corn tortilla, smothered in red or green chile. Pasqual's (121 Don Gaspar Ave, opened 1978) and The Shed (113½ E Palace Ave, 1953) are the two canonical versions.</p>
+</div>
+<div style="border-left:3px solid #FFBE0B;padding-left:16px">
+<h3 style="font-size:16px;margin:0 0 6px;color:#333121">Blue corn enchiladas</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">Blue corn tortillas rolled around cheese and onion, smothered in chile. The Pueblo-origin ingredient is what separates New Mexican from Tex-Mex. Tomasita's (500 S Guadalupe St, Railyard, since 1974) is the Railyard anchor.</p>
+</div>
+<div style="border-left:3px solid #FFBE0B;padding-left:16px">
+<h3 style="font-size:16px;margin:0 0 6px;color:#333121">Posole</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">A hominy stew with pork and red chile, traditionally served at Christmas. Every New Mexican family has its version; posole at Café Castro (2811 Cerrillos Rd) is a reference point.</p>
+</div>
+<div style="border-left:3px solid #FFBE0B;padding-left:16px">
+<h3 style="font-size:16px;margin:0 0 6px;color:#333121">Sopaipillas</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">Puffed, deep-fried dough served with honey. The bread of New Mexico. Order a basket to accompany any smothered plate; served everywhere.</p>
+</div>
+<div style="border-left:3px solid #FFBE0B;padding-left:16px">
+<h3 style="font-size:16px;margin:0 0 6px;color:#333121">Carne adovada</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">Pork marinated and slow-cooked in red chile sauce. The Shed's version is a city reference; Bumble Bee's Baja Grill offers a lighter take. A Santa Fe plate at its densest.</p>
+</div>
+<div style="border-left:3px solid #FFBE0B;padding-left:16px">
+<h3 style="font-size:16px;margin:0 0 6px;color:#333121">Green chile cheeseburger</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">A Hatch green chile atop a cheeseburger. Santa Fe Bite (311 Old Santa Fe Trail) is the standard-bearer; the Burger Stand at the Lensic is a downtown alternative.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<h2>Santa Fe music — the civic sound beyond the Opera</h2>
+<p style="font-size:17px;line-height:1.7;color:#374151;max-width:760px;margin:0 auto 20px">Santa Fe is best known for the Opera, but the city's music ecosystem is wider. A Trail visitor encounters it in four places.</p>
+<ul style="max-width:760px;margin:0 auto;padding-left:24px;line-height:1.85;font-size:15px;color:#374151">
+<li><b>Santa Fe Opera</b> — John Crosby's 1957 founding; current open-sided amphitheater designed by James Polshek, opened 1998. Five productions per summer. The world premiere of Jennifer Higdon's <i>Cold Mountain</i> (2015) is the best-known of the Opera's commissions.</li>
+<li><b>Santa Fe Chamber Music Festival</b> — Founded 1973 by Alicia Schachter and Sheldon Rudoff; held July-August at the Lensic Performing Arts Center and St. Francis Auditorium. Attracts Isaac Stern-era caliber performers.</li>
+<li><b>Santa Fe Pro Musica</b> — Founded 1981; Baroque and early-music focus at the Lensic and Loretto Chapel through the winter season.</li>
+<li><b>Meow Wolf Vortex</b> — Late-night electronic and experimental music performances adjacent to the House of Eternal Return installation. The newer civic-music layer, Siler-district.</li>
+</ul>
+</div>
+</section>
+
+<section class="band gold">
+<div class="wrap">
+<h2>Santa Fe's pueblo context — nineteen sovereign nations, three Apache nations, Navajo country to the west</h2>
+<p style="font-size:17px;line-height:1.7;max-width:760px;margin:0 auto 20px">Any honest account of Santa Fe's civic history begins with the pueblos. The nineteen pueblos of New Mexico are: Acoma, Cochiti, Isleta, Jemez, Laguna, Nambé, Ohkay Owingeh, Picuris, Pojoaque, Sandia, San Felipe, San Ildefonso, Santa Ana, Santa Clara, Santo Domingo (Kewa), Taos, Tesuque, Zia and Zuni. Each is a sovereign nation with its own government, its own language community, and its own relationship to cannabis policy.</p>
+<p style="font-size:17px;line-height:1.7;max-width:760px;margin:0 auto 20px">What this means for a Trail visitor: a thirty-minute drive in almost any direction from Santa Fe crosses a pueblo boundary. Pueblo lands are not subject to the state's Cannabis Regulation Act. Several pueblos have enacted their own cannabis frameworks, running hemp or cannabis enterprises under tribal law; several have not. Do not assume. Do not consume cannabis on pueblo land unless you know specifically what that pueblo permits. Carry sealed purchases in a trunk or locked glove box if you are driving through pueblo territory.</p>
+<p style="font-size:17px;line-height:1.7;max-width:760px;margin:0 auto">The 1680 Pueblo Revolt — an organized pan-pueblo uprising that expelled the Spanish from New Mexico for twelve years until Diego de Vargas's 1692 reconquest — is the pivotal civic event of pre-American New Mexico. The Palace of the Governors was briefly the seat of pueblo rather than Spanish government. Fiestas de Santa Fe (1712 onward) commemorates the reconquest, with pueblo participation that has been reinterpreted and renegotiated over the three centuries since.</p>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<h2>Transit map — what to expect getting around on a Trail day</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:20px">
+<div style="background:#f8fafc;border-radius:10px;padding:18px">
+<h3 style="font-size:16px;margin:0 0 8px;color:#026873">Santa Fe Pick-Up (free city shuttle)</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">Three routes running every 15 minutes, Monday-Saturday, free. Route M connects the Railyard, Plaza, state capitol and Museum Hill. Route S covers the south-side neighborhoods. Route N covers north Santa Fe and the Opera on performance nights. Ride rather than drive downtown.</p>
+</div>
+<div style="background:#f8fafc;border-radius:10px;padding:18px">
+<h3 style="font-size:16px;margin:0 0 8px;color:#026873">Rail Runner Express</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">Nine daily round-trips between Santa Fe Depot (at the Railyard) and ABQ Downtown. 90 minutes end to end. Fares $9-10 each way; day passes $11. The best way to make a day trip from Albuquerque without a rental car.</p>
+</div>
+<div style="background:#f8fafc;border-radius:10px;padding:18px">
+<h3 style="font-size:16px;margin:0 0 8px;color:#026873">Taxi, Uber, Lyft</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">All three operate in Santa Fe, including from ABQ airport. Rideshare from ABQ to Santa Fe costs roughly $100-120 one way; from SAF airport to downtown, $25-35. Downtown-to-Siler cross-town rides, $10-15.</p>
+</div>
+<div style="background:#f8fafc;border-radius:10px;padding:18px">
+<h3 style="font-size:16px;margin:0 0 8px;color:#026873">On foot</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">Downtown Santa Fe is radically walkable; the Plaza to San Miguel Chapel, the Cathedral, Loretto Chapel, O'Keeffe Museum and the Railyard are all under 15 minutes. Canyon Road is 15 minutes east. Museum Hill and Meow Wolf require a shuttle or car.</p>
+</div>
+<div style="background:#f8fafc;border-radius:10px;padding:18px">
+<h3 style="font-size:16px;margin:0 0 8px;color:#026873">Parking</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">Downtown parking is scarce and expensive during peak season. The Convention Center garage (201 W Marcy St) is the practical downtown anchor; the Railyard garage is usually easier. Many downtown galleries validate.</p>
+</div>
+<div style="background:#f8fafc;border-radius:10px;padding:18px">
+<h3 style="font-size:16px;margin:0 0 8px;color:#026873">Cannabis + driving</h3>
+<p style="font-size:14px;line-height:1.65;color:#374151;margin:0">DWI penalties for cannabis impairment match alcohol penalties in NM. 25 mg THC can affect a sober-feeling driver's reaction time by a factor of 2-3. If you have consumed, use the Pick-Up or rideshare; this is the single most-fined cannabis-era civic error Santa Fe visitors make.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band navy">
+<div class="wrap" style="color:#fff">
+<h2 style="color:#fff">Cannabis policy read against Santa Fe's civic history</h2>
+<p style="font-size:17px;line-height:1.7;max-width:760px;margin:0 auto 18px">The Cannabis Regulation Act is nineteen years younger than the Lynn and Erin Compassionate Use Act and four hundred and eleven years younger than the Palace of the Governors. That continuity matters. Santa Fe absorbs new regulatory layers without reshaping the civic grain that preceded them; the overlay rules and the Downtown Historic District kept the Plaza intact across 1912 statehood, the 1957 Historic Styles Ordinance, the 1983 Downtown Overlay, and the 2021 Cannabis Regulation Act alike.</p>
+<p style="font-size:17px;line-height:1.7;max-width:760px;margin:0 auto 18px">A Santa Fe cannabis visit is therefore structurally conservative in a specific way: downtown is protected, retail operates on the periphery (Siler, Cerrillos, St. Michael's, the southern corridor), the Plaza is for arts and for civic-ceremonial life, and the regulator is physically present at 2550 Cerrillos Road. This is not Denver's downtown dispensary model and it is not Albuquerque's strip-retail model. It is a capital-city, museum-city, pueblo-adjacent, protected-downtown version of the same state framework.</p>
+<p style="font-size:17px;line-height:1.7;max-width:760px;margin:0 auto">For the thoughtful Trail visitor: use downtown for the museums, the Plaza, the Cathedral, the galleries. Use Siler or Cerrillos for cannabis retail. Use the pueblo-adjacent corridors with explicit caution and respect for sovereign jurisdiction. Keep purchases sealed in transit. Consume only where you are legally permitted to, which is private property with the owner's consent. This is how Santa Fe's civic grain and its cannabis-era retail layer sit in the same frame.</p>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<h2>Architectural moments that shape the Santa Fe Trail day</h2>
+<p style="font-size:17px;line-height:1.7;color:#374151;max-width:760px;margin:0 auto 20px">Three architectural decisions by three different civic generations made the Santa Fe downtown you walk on a Trail day. Understanding them sharpens every pin on the map.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px">
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:20px">
+<div style="font-size:13px;color:#026873;font-weight:600;margin-bottom:6px">1917</div>
+<h3 style="font-size:17px;margin:0 0 8px;color:#333121">Pueblo Revival becomes municipal doctrine</h3>
+<p style="font-size:14px;line-height:1.7;color:#374151;margin:0">Isaac Hamilton Rapp's Museum of Fine Arts (now NM Museum of Art, opened November 1917) was the first large-scale public Pueblo Revival building. It codified the massing (battered walls, projecting vigas, stepped parapets, flat roofs, earthen tones) that every subsequent Santa Fe building has had to negotiate with. The 1957 Historic Styles Ordinance and the 1983 Downtown Overlay are legal descendants of this one building.</p>
+</div>
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:20px">
+<div style="font-size:13px;color:#026873;font-weight:600;margin-bottom:6px">1957</div>
+<h3 style="font-size:17px;margin:0 0 8px;color:#333121">The Historic Styles Ordinance</h3>
+<p style="font-size:14px;line-height:1.7;color:#374151;margin:0">Enacted by the City Council, this ordinance made Pueblo Revival and Territorial styles mandatory for new construction and major alterations downtown. The first US city to legislate architectural style at this scope. A cannabis-era retailer siting downtown today still answers to the descendants of this 1957 rule: storefront massing, signage size, exterior color, roof form.</p>
+</div>
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:20px">
+<div style="font-size:13px;color:#026873;font-weight:600;margin-bottom:6px">1983</div>
+<h3 style="font-size:17px;margin:0 0 8px;color:#333121">The Downtown Overlay District</h3>
+<p style="font-size:14px;line-height:1.7;color:#374151;margin:0">Refined in 1988 and amended repeatedly since. The Overlay defines the historic downtown core and layers building-height limits (two stories within four blocks of the Plaza), signage caps, lighting rules and material palettes. It is the Overlay that makes Siler and Cerrillos — not Marcy or Washington — the dominant Santa Fe cannabis-retail streets. Cannabis is permitted inside the Overlay under state law, but the Overlay's historic-district constraints mean most retailers choose sites outside it.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band gold">
+<div class="wrap">
+<h2>Six civic figures who shaped the Santa Fe you walk through</h2>
+<ul style="max-width:760px;margin:0 auto;padding-left:24px;line-height:1.85;font-size:15px">
+<li><b>Jean-Baptiste Lamy (1814-1888)</b> — First Archbishop of Santa Fe; commissioned the Cathedral Basilica (1869-1886). Willa Cather's Lamy in <i>Death Comes for the Archbishop</i> (1927) is literary; the historical Lamy is more administratively demanding and the Cathedral is his monument.</li>
+<li><b>Edgar Lee Hewett (1865-1946)</b> — Director of the School of American Archaeology (now School for Advanced Research); drove the 1917 Museum of Fine Arts commission and the subsequent Pueblo Revival civic doctrine.</li>
+<li><b>Georgia O'Keeffe (1887-1986)</b> — Lived at Ghost Ranch (Abiquiú) from 1949 until 1984; her Santa Fe-area painting shaped the city's twentieth-century arts identity. The 1997 Museum is the civic recognition.</li>
+<li><b>John Crosby (1926-2002)</b> — Founded the Santa Fe Opera in 1957 at age 31. Built the first open-sided amphitheater in 1968; ran the Opera through 2000. The Opera's international reputation is his legacy.</li>
+<li><b>Vince Kadlubek (born 1984)</b> — Co-founder of Meow Wolf; opened House of Eternal Return in March 2016. The Siler district's reinvention as a tourism anchor runs through Kadlubek's team.</li>
+<li><b>Michelle Lujan Grisham (born 1959)</b> — Governor of New Mexico since January 1, 2019; signed HB 2 Cannabis Regulation Act on April 12, 2021. The capital-city framing of NM's cannabis program runs through the governor's office at the Roundhouse, three blocks south of the Plaza.</li>
+</ul>
+</div>
+</section>
+
+
+
+</div>
+
+<footer class="bot">
+<div class="wrap">
+<div>Dispensary.Reviews — the Santa Fe Cannabis Trail, 2026 edition.</div>
+<div>Independent editorial. © Mystic Ventures, LLC.</div>
+</div>
+</footer>
+</body>
+</html>

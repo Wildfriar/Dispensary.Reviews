@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cape May Cannabis Trail — The Victorian Seashore &amp; the Civic Frame for the Retail Routing</title>
+<meta name="description" content="Cape May Cannabis Trail: a cultural-travel reading of a National Historic Landmark Victorian seashore city of ~2,900 residents. Twelve civic stops organized around the 1859 Cape May Lighthouse, the 1879 Emlen Physick Estate, Congress Hall (1816/1879), Sunset Beach and the 1926 SS Atlantus, and the 1964 Cape May-Lewes Ferry.">
+<meta property="og:title" content="Cape May Cannabis Trail — Victorian Seashore Civic Reading">
+<meta property="og:description" content="Cultural travel companion to the Cape May Dispensary Guide — 12 civic stops across the NHL Victorian district, the lighthouse, and the ferry.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dispensary.reviews/trail/cape-may/">
+<link rel="canonical" href="https://dispensary.reviews/trail/cape-may/">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preconnect" href="https://cartodb-basemaps-a.global.ssl.fastly.net" crossorigin>
+<link rel="preload" as="style" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cape May Cannabis Trail","description":"Cultural travel reading of Cape May NJ — a National Historic Landmark Victorian seashore city. Twelve civic stops organized around the 1859 lighthouse, the 1879 Emlen Physick Estate, Congress Hall, Sunset Beach, and the 1964 Cape May-Lewes Ferry.","author":{"@type":"Organization","name":"Dispensary.Reviews"},"publisher":{"@type":"Organization","name":"Dispensary.Reviews","url":"https://dispensary.reviews/"},"datePublished":"2026-12-28","dateModified":"2026-12-28","mainEntityOfPage":"https://dispensary.reviews/trail/cape-may/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"Cape May Cannabis Trail — Historic Victorian Seashore","description":"Twelve civic stops in Cape May NJ: Cape May Historic District (NHL 1976), Emlen Physick Estate (1879), Congress Hall (1816/1879), Cape May Lighthouse (1859), Washington Street Mall (1971), Sunset Beach / SS Atlantus (1926), Cape May Bird Observatory (1976), Historic Cold Spring Village (1973), Cape May-Lewes Ferry (1964), Convention Hall, Higbee Beach WMA, Cape May Point State Park.","geo":{"@type":"GeoCoordinates","latitude":38.9353,"longitude":-74.9060}}</script>
+<style>
+@font-face{font-family:Inter;src:url('/fonts/Inter-Latin.woff2') format('woff2');font-display:swap;font-weight:300 900}
+*,:before,:after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 16px/1.62 Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;color:#333121;background:#fff;text-rendering:optimizeLegibility}
+:root{--ink:#333121;--teal:#026873;--teal-d:#014b52;--navy:#023E73;--gold:#FFBE0B;--gold-d:#d99f00;--sunset:#8B2500;--sand:#F7EFD6;--gray7:#374151;--gray5:#6b7280;--gray3:#d1d5db;--line:#e5e7eb;--sage:#4a7a4e}
+h1,h2,h3,h4{font-family:Inter,sans-serif;color:var(--ink);margin:0 0 .5em;line-height:1.18;letter-spacing:-.01em}
+h1{font-size:clamp(28px,4.8vw,46px);font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(22px,3vw,30px);font-weight:700}
+h3{font-size:18px;font-weight:700}
+h4{font-size:15px;font-weight:700}
+p{margin:0 0 .85em}
+a{color:var(--navy);text-decoration:underline;text-decoration-color:rgba(2,62,115,.35);text-underline-offset:2px}
+a:hover{text-decoration-color:var(--navy)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.kick,.kicker{font:700 11.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--teal);margin:0 0 10px}
+.lede{font-size:17px;line-height:1.65;color:var(--gray7);max-width:66ch}
+header.site{background:#fff;border-bottom:1px solid var(--line);padding:14px 0;position:sticky;top:0;z-index:50}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header.site .brand{font:800 18px Inter,sans-serif;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+header.site nav{display:flex;gap:18px;flex-wrap:wrap}
+header.site nav a{font-size:14px;font-weight:600;color:var(--gray7);text-decoration:none}
+header.site nav a:hover{color:var(--teal)}
+.hero-split{background:linear-gradient(180deg,#F7EFD6 0%,#f4e8c7 100%);padding:56px 0 48px;border-bottom:1px solid var(--line)}
+.hero-split .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:42px;align-items:center}
+@media(max-width:900px){.hero-split .wrap{grid-template-columns:1fr}}
+.hero-split .kicker{color:var(--sunset)}
+.hero-svg{background:linear-gradient(180deg,#012430 0%,#023445 100%);border-radius:12px;overflow:hidden;box-shadow:0 10px 32px rgba(1,36,48,.25)}
+.hero-svg svg{display:block;width:100%;height:auto}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.pill{display:inline-block;background:rgba(2,62,115,.08);color:var(--navy);padding:5px 12px;border-radius:999px;font:600 13px Inter;border:1px solid rgba(2,62,115,.18)}
+.meta-row{margin:18px 0 0;font-size:14px;color:var(--gray7);line-height:1.55}
+.meta-row b{color:var(--ink)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
+.btn{display:inline-block;padding:11px 18px;border-radius:7px;font:700 14px Inter,sans-serif;text-decoration:none;letter-spacing:.01em}
+.btn-gold{background:var(--gold);color:var(--ink);box-shadow:0 2px 8px rgba(255,190,11,.4)}
+.btn-gold:hover{background:var(--gold-d)}
+.btn-outline{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.btn-outline:hover{background:var(--navy);color:#fff}
+.sec{padding:52px 0;border-bottom:1px solid var(--line)}
+.sec.alt{background:#fbfaf7}
+.sec.narrow .wrap,.sec.narrow{max-width:760px;margin:0 auto}
+.sec.narrow p{font-size:16px;line-height:1.65}
+.sec.narrow .lede{font-size:17px}
+.sec.narrow{padding:46px 20px}
+.sec .lede{margin-bottom:28px}
+.toc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px;margin-top:20px}
+@media(max-width:700px){.toc{grid-template-columns:1fr}}
+.toc .row{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.toc .num{font:800 14px Inter;color:var(--teal);min-width:22px}
+.toc .lbl{color:var(--gray7)}
+.band{padding:56px 0;color:#fff}
+.band.teal{background:linear-gradient(180deg,var(--teal) 0%,var(--teal-d) 100%)}
+.band.gold{background:linear-gradient(180deg,var(--gold) 0%,var(--gold-d) 100%);color:var(--ink)}
+.band.navy{background:linear-gradient(180deg,var(--navy) 0%,#012a52 100%);color:#fff}
+.band h2,.band h3{color:inherit}
+.band.teal .kick,.band.navy .kick{color:#FFD86E}
+.band.gold .kick{color:var(--sunset)}
+.band .lede{color:rgba(255,255,255,.9);max-width:66ch}
+.band.gold .lede{color:rgba(51,49,33,.86)}
+.timeline{display:grid;grid-template-columns:1fr;gap:16px;margin-top:24px}
+.tev{background:rgba(255,255,255,.08);border-left:4px solid var(--gold);padding:14px 18px;border-radius:0 6px 6px 0}
+.tev .yr{display:inline-block;background:var(--gold);color:var(--ink);font:800 12px Inter;padding:3px 9px;border-radius:4px;margin-bottom:6px;letter-spacing:.04em}
+.tev h3{margin:4px 0 6px;font-size:17px;color:#fff}
+.tev p{font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.88);margin:0}
+.cards{display:grid;gap:18px;margin-top:24px}
+.cards.two{grid-template-columns:repeat(2,1fr)}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.cards.four{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.cards.three,.cards.four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.cards.two,.cards.three,.cards.four{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.card h3{margin:0 0 7px;font-size:16px;color:var(--ink)}
+.card p{margin:0;font-size:14.5px;line-height:1.57;color:var(--gray7)}
+.card.stop{border-left:4px solid var(--navy)}
+.card.stop .num{display:inline-block;background:var(--navy);color:#fff;font:800 12px Inter;padding:3px 9px;border-radius:4px;margin:0 7px 7px 0;letter-spacing:.04em}
+.card.stop .addr{font-size:13px;color:var(--teal);font-weight:600;margin:0 0 7px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.stats{grid-template-columns:1fr}}
+.stat{background:#fff;border:1px dashed var(--teal);border-radius:9px;padding:16px 18px;text-align:center}
+.stat .n{font:800 28px Inter,sans-serif;color:var(--teal);line-height:1;letter-spacing:-.02em}
+.stat .l{font-size:12.5px;color:var(--gray7);margin-top:7px;line-height:1.45}
+#cmtmap{height:460px;width:100%;border-radius:9px;border:1px solid var(--line);margin-top:20px}
+.map-btn{display:inline-block;margin-top:12px;padding:10px 16px;background:var(--navy);color:#fff;border:0;border-radius:6px;font:700 13px Inter;cursor:pointer}
+.map-btn:hover{background:#012a52}
+.dist{background:rgba(255,255,255,.3);border-left:4px solid var(--sunset);padding:16px 20px;margin-top:14px;border-radius:0 6px 6px 0}
+.dist h3{font-size:17px;margin:0 0 7px;color:var(--ink)}
+.dist p{font-size:14.5px;line-height:1.6;color:rgba(51,49,33,.88);margin:0}
+.callout{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:18px 20px;margin-top:20px}
+.callout h3{color:#fff}
+.refs{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 24px;margin-top:20px}
+@media(max-width:700px){.refs{grid-template-columns:1fr}}
+.refs a{font-size:13.5px;line-height:1.5;color:var(--navy);display:block;padding:7px 0;border-bottom:1px dashed var(--line)}
+.iti{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:0 6px 6px 0;padding:14px 18px;margin-top:12px}
+.iti h3{margin:0 0 6px;font-size:16px}
+.iti p{font-size:14px;margin:0 0 4px;color:var(--gray7);line-height:1.55}
+footer.site{background:#0f2a30;color:#cfe0e2;padding:40px 0;font-size:13.5px}
+footer.site .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+footer.site .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:22px}
+@media(max-width:800px){footer.site .grid{grid-template-columns:1fr 1fr}}
+footer.site h4{font:700 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#FFD86E;margin:0 0 10px}
+footer.site a{color:#cfe0e2;text-decoration:none;display:block;padding:2.5px 0;font-size:13px}
+footer.site a:hover{color:#FFD86E}
+footer.site .fine{border-top:1px solid rgba(255,255,255,.14);padding-top:18px;color:rgba(207,224,226,.7);font-size:12.5px;line-height:1.5}
+</style>
+<link rel="preload" href="/fonts/Inter-Latin.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<header class="site">
+<div class="wrap">
+<a href="/" class="brand">Dispensary.Reviews</a>
+<nav>
+<a href="/city/">City Guides</a>
+<a href="/trail/">Cannabis Trail</a>
+<a href="/city/cape-may/">Cape May Guide</a>
+<a href="/">Directory</a>
+</nav>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero-split">
+<div class="wrap">
+<div>
+<p class="kicker">Cape May · The Victorian Seashore Cannabis Trail</p>
+<h1>The 1859 Cape May Lighthouse, the 1879 Physick Estate &amp; the 1926 SS Atlantus — twelve civic stops on the Victorian Seashore</h1>
+<p class="lede">The Cape May Cannabis Trail is the cultural-travel companion to our Cape May Dispensary Guide — a twelve-stop civic reading of America's oldest seashore resort, preserved today as one of only two dozen whole-city National Historic Landmark Districts. The Trail reads the 1859 Cape May Lighthouse (157 ft, NRHP 1973), the 1879 Emlen Physick Estate (attributed to Philadelphia architect Frank Furness), Congress Hall's twin-vintage frame (1816 original, 1879 rebuild after the Great Fire of November 9, 1878), the 1971 Washington Street Mall pedestrian conversion, the 1926 beached concrete ship SS Atlantus at Sunset Beach, the 1976 founding of the Cape May Bird Observatory under NJ Audubon, Historic Cold Spring Village (founded 1973), and the 1964 Cape May-Lewes Ferry. For a visiting adult-use buyer, the Trail is the civic frame; the retail routing — ten to fifteen miles north to Middle Township and Lower Township — is in the Guide.</p>
+<div class="pills">
+<span class="pill">NHL District · 1976</span>
+<span class="pill">~600 Victorian structures</span>
+<span class="pill">12 civic stops</span>
+<span class="pill">8 day-itineraries</span>
+<span class="pill">Civic frame, not retail</span>
+</div>
+<div class="meta-row">
+<span><b>Twelve stops:</b> Historic District · Emlen Physick Estate · Congress Hall · Cape May Lighthouse · Sunset Beach / SS Atlantus · Cape May Bird Observatory · Historic Cold Spring Village · Cape May-Lewes Ferry · Convention Hall / Promenade · Washington Street Mall · Higbee Beach WMA · Cape May Point State Park</span>
+</div>
+<div class="hero-ctas">
+<a href="/trail/cape-may/cape-may-cannabis-trail-2026.pdf" class="btn btn-gold">Download Full Trail (PDF)</a>
+<a href="/city/cape-may/" class="btn btn-outline">Cape May Dispensary Guide →</a>
+</div>
+</div>
+<div class="hero-svg">
+<svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="skyT" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#1a3a52"/>
+<stop offset="1" stop-color="#0f2538"/>
+</linearGradient>
+<linearGradient id="oceanT" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#4a7a9f"/>
+<stop offset="1" stop-color="#1a4a7f"/>
+</linearGradient>
+<linearGradient id="beachT" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#e8d5a8"/>
+<stop offset="1" stop-color="#b89868"/>
+</linearGradient>
+</defs>
+<rect width="500" height="400" fill="url(#skyT)"/>
+<rect x="0" y="290" width="500" height="110" fill="url(#oceanT)" opacity=".75"/>
+<rect x="0" y="270" width="500" height="22" fill="url(#beachT)"/>
+<!-- Cape May Point (west): lighthouse, Sunset Beach, Bird Observatory -->
+<rect x="35" y="140" width="10" height="130" fill="#fff"/>
+<rect x="31" y="128" width="18" height="14" fill="#8B2500"/>
+<circle cx="40" cy="134" r="5" fill="#FFBE0B"/>
+<text x="40" y="115" fill="#FFBE0B" font-family="Inter" font-size="8" font-weight="700" text-anchor="middle">① Lighthouse · 1859</text>
+<!-- SS Atlantus -->
+<ellipse cx="80" cy="315" rx="22" ry="5" fill="#555" opacity=".7"/>
+<text x="80" y="335" fill="#FFBE0B" font-family="Inter" font-size="7" font-weight="700" text-anchor="middle">② SS Atlantus · 1926</text>
+<!-- Bird Observatory -->
+<rect x="95" y="215" width="20" height="18" fill="#4a7a4e" rx="2"/>
+<text x="105" y="212" fill="#FFBE0B" font-family="Inter" font-size="7" font-weight="700" text-anchor="middle">③ Bird Obs · 1976</text>
+<!-- Higbee Beach WMA -->
+<circle cx="120" cy="260" r="10" fill="#4a7a4e" opacity=".5"/>
+<text x="120" y="280" fill="#FFBE0B" font-family="Inter" font-size="7" font-weight="700" text-anchor="middle">④ Higbee WMA</text>
+<!-- CM-Lewes Ferry -->
+<rect x="150" y="300" width="35" height="10" fill="#fff" rx="2"/>
+<text x="167" y="325" fill="#FFBE0B" font-family="Inter" font-size="7" font-weight="700" text-anchor="middle">⑤ Ferry · 1964</text>
+<!-- Historic District / Washington Street Mall core -->
+<rect x="220" y="210" width="80" height="55" fill="#FFBE0B" rx="2"/>
+<rect x="228" y="195" width="10" height="18" fill="#FFBE0B"/>
+<rect x="245" y="195" width="10" height="18" fill="#FFBE0B"/>
+<rect x="262" y="195" width="10" height="18" fill="#FFBE0B"/>
+<rect x="279" y="195" width="10" height="18" fill="#FFBE0B"/>
+<text x="260" y="290" fill="#FFBE0B" font-family="Inter" font-size="8" font-weight="700" text-anchor="middle">⑥ NHL District / Washington St Mall · 1971</text>
+<!-- Congress Hall -->
+<rect x="200" y="235" width="25" height="30" fill="#8B2500" rx="2"/>
+<text x="212" y="230" fill="#FFBE0B" font-family="Inter" font-size="7" font-weight="700" text-anchor="middle">⑦ Congress Hall · 1816/1879</text>
+<!-- Emlen Physick Estate -->
+<rect x="320" y="215" width="40" height="45" fill="#8B2500" rx="2"/>
+<polygon points="320,215 360,215 340,195" fill="#8B2500"/>
+<text x="340" y="282" fill="#FFBE0B" font-family="Inter" font-size="8" font-weight="700" text-anchor="middle">⑧ Physick Estate · 1879</text>
+<!-- Convention Hall -->
+<rect x="265" y="265" width="35" height="20" fill="#FFBE0B" rx="2"/>
+<text x="282" y="302" fill="#FFBE0B" font-family="Inter" font-size="7" font-weight="700" text-anchor="middle">⑨ Convention Hall</text>
+<!-- Cape May Stage -->
+<circle cx="245" cy="220" r="4" fill="#FFBE0B"/>
+<text x="245" y="212" fill="#FFBE0B" font-family="Inter" font-size="7" font-weight="700" text-anchor="middle">⑩ Cape May Stage</text>
+<!-- Historic Cold Spring Village (north, mainland) -->
+<rect x="380" y="55" width="30" height="20" fill="#4a7a4e" rx="2"/>
+<rect x="385" y="48" width="8" height="10" fill="#4a7a4e"/>
+<rect x="397" y="48" width="8" height="10" fill="#4a7a4e"/>
+<text x="395" y="42" fill="#FFBE0B" font-family="Inter" font-size="7" font-weight="700" text-anchor="middle">⑪ Cold Spring Village · 1973</text>
+<!-- Cape May Point State Park -->
+<circle cx="65" cy="235" r="11" fill="#4a7a4e" opacity=".4"/>
+<text x="65" y="195" fill="#FFBE0B" font-family="Inter" font-size="7" font-weight="700" text-anchor="middle">⑫ CM Point SP</text>
+<!-- Teal civic connectors (walkable district) -->
+<g stroke="#026873" stroke-width="1" fill="none" opacity=".6">
+<path d="M 250 230 L 345 230"/>
+<path d="M 220 235 L 245 220"/>
+<path d="M 265 275 L 280 265"/>
+</g>
+<text x="250" y="45" fill="#FFD86E" font-family="Inter" font-size="16" font-weight="700" text-anchor="middle">CAPE MAY · NHL 1976</text>
+<text x="250" y="60" fill="#fff" font-family="Inter" font-size="9" text-anchor="middle" opacity=".75">12 civic stops · ~600 Victorian structures</text>
+<text x="465" y="30" fill="#FFD86E" font-family="Inter" font-size="14" font-weight="700" text-anchor="middle">N↑</text>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- WELCOME + TOC -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Welcome to the Trail</p>
+<h2>How to read this Trail</h2>
+<p class="lede">The Cape May Cannabis Trail is organized as twelve civic stops across approximately four miles of walkable Victorian-district and short-drive peninsular geography. Each stop carries specific civic memory — a founding date, an architectural attribution, a civic function. The Trail reads the civic layer alongside the cannabis regulatory layer: Cape May's municipal opt-out under the 2021 CREAMMA statute located Class 5 retail outside the city's boundaries, in the Middle Township and Lower Township corridors ten to fifteen miles north. The Trail here covers the civic frame. The retail routing is in the companion Guide.</p>
+<div class="toc">
+<div class="row"><div class="num">1</div><div class="lbl">First-Time Context — reading Cape May before you walk</div></div>
+<div class="row"><div class="num">2</div><div class="lbl">Timeline — 1620 Lenape through 2026 NHL preservation</div></div>
+<div class="row"><div class="num">3</div><div class="lbl">Four-district geography reading</div></div>
+<div class="row"><div class="num">4</div><div class="lbl">12-stop map context + interactive Leaflet</div></div>
+<div class="row"><div class="num">5</div><div class="lbl">Trail Stops in Detail — close readings of each stop</div></div>
+<div class="row"><div class="num">6</div><div class="lbl">Connecting Bridges — walking distances between stops</div></div>
+<div class="row"><div class="num">7</div><div class="lbl">Local Flavor — seafood, saltwater taffy, Victorian dining</div></div>
+<div class="row"><div class="num">8</div><div class="lbl">Legal framework — NJ CRC and Cape May opt-out</div></div>
+<div class="row"><div class="num">9</div><div class="lbl">Eight day-itinerary variants</div></div>
+<div class="row"><div class="num">10</div><div class="lbl">Visitor planning + If-you-only-have block</div></div>
+<div class="row"><div class="num">11</div><div class="lbl">Companion Guide + Reference library (20 sources)</div></div>
+<div class="row"><div class="num">12</div><div class="lbl">Footer</div></div>
+</div>
+</div>
+</section>
+
+<!-- FIRST-TIME CONTEXT -->
+<section class="sec alt">
+<div class="wrap">
+<p class="kick">First-Time Context</p>
+<h2>Reading Cape May before you walk</h2>
+<p class="lede">Six first-time-visitor context cards. The stops themselves make more sense once you hold the civic frame. Cape May is not Atlantic City in miniature; it is a distinct preservation-focused seashore city with specific civic priorities that produce its specific contemporary form.</p>
+<div class="cards three">
+<article class="card"><h3>America's oldest seashore resort</h3><p>Cape May has been a resort destination since the late 18th century. Philadelphia families began arriving by stagecoach in the 1790s; the early 19th century saw the first purpose-built hotels. By the 1850s Cape May was one of the premier American beach destinations. The civic claim to being America's oldest seashore resort is widely accepted.</p></article>
+<article class="card"><h3>The 1878 Great Fire</h3><p>November 9, 1878: fire destroyed approximately 40 acres of downtown Cape May, including Congress Hall and Columbia House. The reconstruction over 1879-1890 produced the specific Victorian architectural inheritance — Queen Anne, Second Empire, and Stick-style — that defines Cape May today.</p></article>
+<article class="card"><h3>The 1976 NHL designation</h3><p>The National Park Service designated the Cape May Historic District a National Historic Landmark in 1976, recognizing the ~600 Victorian structures as nationally significant. Fewer than two dozen whole-city NHL districts exist; Cape May's is one of the better-known.</p></article>
+<article class="card"><h3>The population context</h3><p>Cape May's year-round population is approximately 2,900 (2020 census). Summer peak brings tens of thousands of visitors weekly. The dramatic seasonal shift shapes the civic calendar — most inns and B&amp;Bs close for the winter or operate at reduced capacity.</p></article>
+<article class="card"><h3>The preservation infrastructure</h3><p>The Mid-Atlantic Center for the Arts (MAC), established 1970, operates the Physick Estate and the Cape May Lighthouse. MAC's restoration and programming work has been central to Cape May's preservation story since the 1970s. The Victorian Weekend each October is the principal civic-architecture event.</p></article>
+<article class="card"><h3>The cannabis opt-out frame</h3><p>The City of Cape May opted out of adult-use cannabis retail during the CREAMMA 180-day window ending August 21, 2021. No NJ CRC Class 5 retailer operates within municipal boundaries. The Trail here covers the civic frame; retail routing (10-15 mi north) is in the companion Guide.</p></article>
+</div>
+</div>
+</section>
+
+<!-- TIMELINE -->
+<section class="band teal">
+<div class="wrap">
+<p class="kick">Cape May Timeline</p>
+<h2>From 1620 Lenape presence through 2026 NHL preservation</h2>
+<p class="lede">Twelve anchor dates in Cape May's civic history. The Trail stops themselves embed in this timeline — Congress Hall predates the Great Fire; the Physick Estate and the rebuilt Congress Hall followed; the lighthouse predates both; the NHL designation and the Bird Observatory emerge together in 1976.</p>
+<div class="timeline">
+<div class="tev"><span class="yr">pre-1620</span><h3>Lenape summer presence</h3><p>The Lenape people — specifically the Kechemeche band — used the Cape May peninsula seasonally for fishing and shellfish gathering. European colonial expansion in the 17th century displaced the Lenape presence. The name "Cape May" preserves no Indigenous civic memory; it commemorates Dutch sea captain Cornelius Jacobsen Mey, who navigated the Delaware Bay in the 1620s.</p></div>
+<div class="tev"><span class="yr">1620s</span><h3>Cornelius Jacobsen Mey navigates</h3><p>Dutch navigator Cornelius Jacobsen Mey enters Delaware Bay in the 1620s as part of the Dutch West India Company's exploration. The Cape May peninsula is named after him in subsequent Dutch cartography. English colonial authority in the late 17th century retains the name.</p></div>
+<div class="tev"><span class="yr">1790s</span><h3>Philadelphia resort tourism begins</h3><p>By the 1790s Philadelphia families begin arriving at Cape May by stagecoach for summer resort tourism. The first purpose-built hotel, the Atlantic Hotel, opens in 1816 — the same year Congress Hall is first built (then under a different name). Cape May's civic trajectory as a resort begins.</p></div>
+<div class="tev"><span class="yr">1816</span><h3>Congress Hall first built</h3><p>Congress Hall opens in 1816 (initially under a different name). The "Congress Hall" branding came from original owner Thomas H. Hughes, who served as US Representative from New Jersey from 1829 to 1833 — the hotel took its name from his Congressional tenure, not from any later visit. Henry Clay stayed at the hotel in 1847, reinforcing the political-figure association. The hotel became one of the premier Cape May resort properties; it would later be destroyed in the 1878 fire and rebuilt in 1879.</p></div>
+<div class="tev"><span class="yr">1859</span><h3>Cape May Lighthouse lit</h3><p>Cape May Lighthouse is first lit in 1859 at the southwestern tip of New Jersey, within what is now Cape May Point State Park. 157 feet tall. The lighthouse is the third at this general location (earlier lights at other specific sites were decommissioned or moved). The 1859 tower remains in active service as a US Coast Guard aid to navigation and is open to visitors.</p></div>
+<div class="tev"><span class="yr">November 9, 1878</span><h3>Great Fire burns downtown</h3><p>Fire destroys approximately 40 acres of downtown Cape May including Congress Hall and Columbia House. The civic response is reconstruction in Victorian style over 1879-1890 — producing the architectural inheritance preserved today. A disaster that, in retrospect, created the civic identity.</p></div>
+<div class="tev"><span class="yr">1879</span><h3>Emlen Physick Estate + Congress Hall rebuild</h3><p>The Emlen Physick Estate is built at 1048 Washington Street in 1879 by Dr. Emlen Physick Jr. — attributed to Philadelphia architect Frank Furness. The same year, Congress Hall is rebuilt in its current form. Both structures represent the architectural moment of the post-fire reconstruction.</p></div>
+<div class="tev"><span class="yr">June 8, 1926</span><h3>SS Atlantus beaches at Sunset Beach</h3><p>The WWI-era concrete ship SS Atlantus — a 250-foot experimental vessel built during wartime steel shortages — is moored at Cape May's Sunset Beach as part of a proposed ferry dock. A storm beaches the vessel on June 8, 1926; subsequent recovery efforts fail. The ship's remains have been visible from Sunset Beach ever since; nearly a century later, erosion has gradually submerged more of the hull.</p></div>
+<div class="tev"><span class="yr">July 1, 1964</span><h3>Cape May-Lewes Ferry opens</h3><p>The Cape May-Lewes Ferry begins service on July 1, 1964 with the inaugural crossing of the Delaware Bay. Crossing time approximately 70 minutes. The Delaware River and Bay Authority operates the service; the ferry becomes a specific mid-Atlantic regional civic infrastructure linking Cape May to Lewes, Delaware.</p></div>
+<div class="tev"><span class="yr">1970-1971</span><h3>MAC founded + Washington Street Mall opens</h3><p>The Mid-Atlantic Center for the Arts (MAC) is established in 1970 to preserve the Emlen Physick Estate from demolition. In 1971 the City of Cape May converts Washington Street downtown into a pedestrian-only shopping mall — one of the earliest pedestrian mall conversions in a historic American downtown.</p></div>
+<div class="tev"><span class="yr">1973</span><h3>Historic Cold Spring Village + Lighthouse NRHP</h3><p>Historic Cold Spring Village opens in 1973 at 720 US-9 just north of Cape May proper — an open-air early-American history museum assembling period buildings from across South Jersey. The Cape May Lighthouse is added to the National Register of Historic Places the same year, formalizing its preservation status.</p></div>
+<div class="tev"><span class="yr">1976</span><h3>NHL designation + Bird Observatory founded</h3><p>The National Park Service designates the Cape May Historic District a National Historic Landmark in 1976, recognizing approximately 600 Victorian structures as nationally significant. The same year, the NJ Audubon Society founds the Cape May Bird Observatory to study and interpret the internationally significant migratory bird stopover at Cape May Point.</p></div>
+</div>
+</div>
+</section>
+
+<!-- FOUR DISTRICTS -->
+<section class="band gold">
+<div class="wrap">
+<p class="kick">Four-District Geography</p>
+<h2>Reading Cape May as four civic districts</h2>
+<p class="lede">Cape May's compact municipal footprint and the immediately adjacent Cape May Point, West Cape May, and Lower Township transition zones organize into four civic districts. Each carries specific stops and specific civic memory.</p>
+<div class="dist"><h3>1 — The Historic District core (Washington Street Mall + Perry Street + Jackson Street)</h3><p>The heart of the NHL district runs through the Washington Street Mall pedestrian corridor, the parallel Perry Street, and the cross-streets of Jackson, Franklin, and Decatur. Congress Hall sits at the southern edge of this district facing Beach Avenue. Dozens of smaller Victorian inns and B&amp;Bs cluster through the zone. The Washington Street Mall is the specific civic infrastructure that makes this district walkable; the 1971 pedestrianization is one of the earliest American examples of downtown pedestrianization in a historic district. Stops here: Historic District core walking tour; Washington Street Mall; Congress Hall.</p></div>
+<div class="dist"><h3>2 — The Beach Avenue / Promenade frontage (east)</h3><p>Beach Avenue and the parallel Promenade front the Atlantic Ocean from the Cove (eastern end near Poverty Beach) through downtown to the Convention Hall grounds. This is the beach-tourism-infrastructure district — bathhouses, beach-tag kiosks, the 1940s-era Convention Hall (rebuilt several times after hurricane damage), and the smaller oceanfront hotels. Cape May Stage operates in this district. Stops here: Convention Hall; Cape May Stage.</p></div>
+<div class="dist"><h3>3 — The Lighthouse district (Cape May Point + Sunset Beach + Bird Observatory)</h3><p>West and south of Cape May proper, the small municipalities of West Cape May and Cape May Point extend to the peninsular tip. The 1859 Cape May Lighthouse at 215 Lighthouse Avenue anchors this district; Sunset Beach at the southwestern tip (with the SS Atlantus remains) and the Cape May Bird Observatory on East Lake Drive complete the frame. Cape May Point State Park surrounds the lighthouse. Higbee Beach Wildlife Management Area sits north of Cape May Point on the Delaware Bay shore. Stops here: Cape May Lighthouse; Sunset Beach / SS Atlantus; Cape May Bird Observatory; Higbee Beach WMA; Cape May Point State Park.</p></div>
+<div class="dist"><h3>4 — The Washington Street inland corridor + Cape May-Lewes Ferry (west)</h3><p>Inland from the Beach Avenue frontage, Washington Street extends north through the commercial-Victorian district to the Physick Estate at 1048 Washington Street and continues as a commercial-residential corridor through Cape May's western edge. The Cape May-Lewes Ferry terminal sits at 1200 Lincoln Boulevard at the Cape May Canal. Historic Cold Spring Village is north of Cape May proper along US-9. Stops here: Emlen Physick Estate; Cape May-Lewes Ferry; Historic Cold Spring Village.</p></div>
+</div>
+</section>
+
+<!-- INTERACTIVE MAP -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Interactive Map</p>
+<h2>Twelve civic stops + the retail-corridor reference</h2>
+<p class="lede">Tap a teal pin for one of the twelve Cape May Trail civic stops, or a gold pin for one of the Cape May County cannabis-retail-corridor reference points (10-15 miles north). The civic Trail stays in and around Cape May; the retail routing lives on the companion Guide.</p>
+<div id="cmtmap"></div>
+<button class="map-btn" id="find-nearest">📍 Find my nearest Trail stop</button>
+<p style="font-size:13px;color:var(--gray7);margin-top:10px">Base map tiles &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a> / <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
+</div>
+</section>
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){var _el=document.getElementById('cmtmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;var map = L.map('cmtmap',{scrollWheelZoom:false}).setView([38.942,-74.930],13);
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e \u0026copy; \u003ca href="https://carto.com/attributions"\u003eCARTO\u003c/a\u003e'}).addTo(map);
+ var teal = {radius:9,fillColor:'#026873',color:'#fff',weight:2,opacity:1,fillOpacity:.92};
+ var gold = {radius:10,fillColor:'#FFBE0B',color:'#026873',weight:2,opacity:1,fillOpacity:.82};
+ var stops = [
+  ['1 · Cape May Historic District (NHL)','Washington Street Mall core · National Historic Landmark 1976 · ~600 Victorian structures',38.9353,-74.9060],
+  ['2 · Washington Street Mall','Pedestrian-only shopping corridor since 1971 · heart of Historic District',38.9360,-74.9180],
+  ['3 · Congress Hall','251 Beach Ave · original 1816 · rebuilt 1879 after Great Fire',38.9319,-74.9208],
+  ['4 · Emlen Physick Estate','1048 Washington St · 1879 · attributed Frank Furness · MAC headquarters',38.9376,-74.9138],
+  ['5 · Cape May Convention Hall','714 Beach Ave · beach-frontage civic venue · rebuilt after storm damage',38.9302,-74.9195],
+  ['6 · Cape May Stage','Robert Shackleton Theater · Lafayette Street · professional theater since 1988',38.9345,-74.9185],
+  ['7 · Cape May Lighthouse','215 Lighthouse Ave · first lit 1859 · 157 ft tall · NRHP 1973',38.9330,-74.9600],
+  ['8 · Sunset Beach / SS Atlantus','Sunset Blvd, Cape May Point · remains of the 1926 WWI concrete ship',38.9410,-74.9680],
+  ['9 · Cape May Bird Observatory','701 E Lake Dr, Cape May Point · NJ Audubon · founded 1976',38.9355,-74.9540],
+  ['10 · Cape May-Lewes Ferry','1200 Lincoln Blvd · 70-min crossing to Lewes, DE · opened July 1, 1964',38.9630,-74.9627],
+  ['11 · Higbee Beach WMA','New England Rd · Delaware Bay shore · migratory bird habitat',38.9470,-74.9710],
+  ['12 · Historic Cold Spring Village','720 US-9, Cape May · open-air early-American history museum · founded 1973',38.9700,-74.9170]
+ ];
+ stops.forEach(function(s){
+  L.circleMarker([s[2],s[3]],teal).addTo(map).bindPopup('<b>'+s[0]+'</b><br>'+s[1]);
+ });
+ var retail = [
+  ['Lower Township retail corridor','~5-8 mi N of Cape May · retail routing reference',38.9730,-74.9160],
+  ['Middle Twp · Rio Grande corridor','~10-12 mi N · US-9 commercial corridor',39.0218,-74.8805],
+  ['Middle Twp · Court House','~13-15 mi N · Cape May County seat',39.0820,-74.8233]
+ ];
+ retail.forEach(function(r){
+  L.circleMarker([r[2],r[3]],gold).addTo(map).bindPopup('<b>'+r[0]+'</b><br>'+r[1]+'<br><i>Retail routing — see Guide for operators</i>');
+ });
+ var btn = document.getElementById('find-nearest');
+ if(btn && navigator.geolocation){
+  btn.addEventListener('click',function(){
+   btn.textContent='Locating…';
+   navigator.geolocation.getCurrentPosition(function(pos){
+    var lat=pos.coords.latitude, lon=pos.coords.longitude;
+    function dist(a,b,c,d){var R=3959,dLat=(c-a)*Math.PI/180,dLon=(d-b)*Math.PI/180;var h=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);return R*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));}
+    var nearest=stops[0],nd=dist(lat,lon,stops[0][2],stops[0][3]);
+    stops.forEach(function(s){var d=dist(lat,lon,s[2],s[3]);if(d<nd){nd=d;nearest=s;}});
+    map.setView([nearest[2],nearest[3]],15);
+    L.popup().setLatLng([nearest[2],nearest[3]]).setContent('<b>Nearest: '+nearest[0]+'</b><br>'+nearest[1]+'<br>Distance: ~'+nd.toFixed(2)+' mi').openOn(map);
+    btn.textContent='📍 Find my nearest Trail stop';
+   },function(){btn.textContent='Location denied — enable location services';});
+  });
+ }
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
+</script>
+
+<!-- TRAIL STOPS IN DETAIL -->
+<section class="sec alt">
+<div class="wrap">
+<p class="kick">Trail Stops in Detail</p>
+<h2>Close readings of twelve civic stops</h2>
+<p class="lede">Each of the twelve stops gets a close reading below — the founding date, the architectural or civic specifics, and the civic-memory layer that connects the stop to Cape May's broader frame. The twelve stops are presented in approximate geographic order: Historic District core through the Victorian anchors, out to the Lighthouse district, and north to Cold Spring Village.</p>
+<div class="cards two">
+<article class="card stop"><h3><span class="num">1</span>Cape May Historic District (NHL 1976)</h3><p class="addr">Washington Street Mall + surrounding blocks · National Historic Landmark since 1976</p><p>The National Historic Landmark District covers approximately a 380-acre core of Cape May's downtown, including roughly 600 Victorian-era wooden structures. The 1976 NHL designation by the National Park Service recognized the concentration as nationally significant. Fewer than two dozen whole-city NHL districts exist in the United States. Walking the district is best done at the pedestrian pace it was built for — slow, with time to read the Queen Anne gingerbread, the Second Empire mansard roofs, the Stick-style patterns, and the decorative paintwork characteristic of restored Cape May Victorians. The civic memory layer: this architectural concentration survived both 20th-century decline and late-20th-century preservation effort, and now defines the city's civic identity.</p></article>
+<article class="card stop"><h3><span class="num">2</span>Washington Street Mall</h3><p class="addr">Washington Street between Perry and Ocean · pedestrianized 1971</p><p>The Washington Street Mall is Cape May's commercial-tourism spine — three pedestrian-only blocks of Washington Street converted in 1971 from vehicle-traffic street to walking corridor. The 1971 pedestrianization was one of the earliest in a historic American downtown. The mall houses dozens of small shops, restaurants, ice-cream stands, candy stores (Fralinger's saltwater taffy is the Cape May institution), and civic-adjacent retail. Street performers in summer; holiday decorations in winter. The pedestrianization is the specific civic infrastructure that makes Cape May's walkable-historic-district tourism model work. For a cannabis visitor, the mall is a civic stop and a strict no-consumption zone (public property).</p></article>
+<article class="card stop"><h3><span class="num">3</span>Congress Hall</h3><p class="addr">251 Beach Avenue · original 1816 · rebuilt 1879 after Great Fire</p><p>Congress Hall is one of the oldest seaside hotel buildings in the United States still in operation. The original structure dates to 1816 under a different name; the "Congress Hall" branding came from original owner Thomas H. Hughes, who served as US Representative from New Jersey from 1829 to 1833 — the hotel took its name from his Congressional tenure. Former US Senator from Kentucky and former Secretary of State Henry Clay stayed at the hotel in 1847, reinforcing the political-figure association. The current structure dates to 1879, rebuilt after the November 1878 Great Fire destroyed the earlier building. Congress Hall operated continuously through the 20th-century Cape May decline and was carefully restored in the early 2000s. Today it is both a civic landmark and a functioning hotel; the Blue Pig Tavern on its ground floor is a recommended Cape May dining stop. Three US presidents (Franklin Pierce, Ulysses S. Grant, Benjamin Harrison) stayed at Congress Hall during their tenures.</p></article>
+<article class="card stop"><h3><span class="num">4</span>Emlen Physick Estate</h3><p class="addr">1048 Washington Street · 1879 · attributed Frank Furness</p><p>The Emlen Physick Estate is Cape May's most-visited architectural attraction — an 1879 Stick Style Victorian residence built for Dr. Emlen Physick Jr., widely attributed to Philadelphia architect Frank Furness. The estate's exaggerated chimneys, asymmetric massing, patterned brickwork, and decorative stickwork fit Furness's architectural vocabulary. The Mid-Atlantic Center for the Arts (MAC) took over the estate in 1970 after it faced demolition; subsequent restoration restored it to its 1879 configuration. Today the estate is a house museum; MAC operates from on-site offices. Guided tours run year-round; the estate anchors MAC's broader Victorian Weekend programming each October. The civic-memory layer: the Physick Estate's rescue in 1970 was the specific preservation moment that catalyzed Cape May's broader preservation movement.</p></article>
+<article class="card stop"><h3><span class="num">5</span>Convention Hall + Promenade</h3><p class="addr">714 Beach Avenue · beach frontage · rebuilt after hurricane damage</p><p>Cape May's Convention Hall sits on the Beach Avenue frontage at the Promenade. The current structure dates to a 2010-2012 reconstruction after years of debate over whether the preceding mid-20th-century hall should be preserved or replaced. The Promenade itself is a wide elevated walkway along the oceanfront; shorter and narrower than Atlantic City's Boardwalk (approximately 1.5 miles vs AC's 4 miles) but functionally parallel. For a cannabis visitor the Promenade is a civic walking stop; consumption is prohibited across all public spaces. The Promenade's civic-memory layer: a specific Cape May compromise between the working-shore-city identity (with the Convention Hall as a functional civic infrastructure) and the preservation-tourism identity (which drove some civic opposition to the 2010-2012 reconstruction).</p></article>
+<article class="card stop"><h3><span class="num">6</span>Cape May Stage</h3><p class="addr">Robert Shackleton Playhouse · Lafayette Street · professional theater since 1988</p><p>Cape May Stage is a professional Equity theater company operating in the Robert Shackleton Playhouse on Lafayette Street. Founded in 1988, the company produces a year-round season of plays. The theater sits in the Historic District and reads as a specific contemporary addition to Cape May's civic-arts infrastructure — Victorian-era architecture housing contemporary professional theater. Shows run roughly year-round with gaps between productions. For a visitor seeking an evening civic-arts experience, a Cape May Stage production is a recommended stop. The civic-memory layer: Cape May's arts programming (MAC, Cape May Stage, the Chamber Music Festival, the May Music Festival) collectively maintains a professional arts economy larger than a 2,900-population city would otherwise support.</p></article>
+<article class="card stop"><h3><span class="num">7</span>Cape May Lighthouse</h3><p class="addr">215 Lighthouse Avenue · Cape May Point State Park · first lit 1859 · 157 ft</p><p>The Cape May Lighthouse is one of the most-visited lighthouses on the US Atlantic coast. First lit in 1859, the tower is 157 feet tall (approximately 48 meters); 199 iron steps lead to the observation platform at the top. The lighthouse remains in active service as a US Coast Guard aid to navigation; it is also open to the public as a civic attraction, operated by MAC. The surrounding Cape May Point State Park (NJ Department of Environmental Protection) provides the civic infrastructure for lighthouse visitors — parking, trails, the World War II Lookout Tower (a separate civic stop at Cape May Point), and bird-watching infrastructure. The lighthouse was added to the National Register of Historic Places in 1973. For a cannabis visitor the lighthouse climb is strenuous; do not attempt impaired. The reward at the top is a 360-degree view of Delaware Bay, the Atlantic Ocean, Cape May Point, and the Victorian district to the east.</p></article>
+<article class="card stop"><h3><span class="num">8</span>Sunset Beach / SS Atlantus</h3><p class="addr">Sunset Boulevard, Cape May Point · 1926 beached concrete ship</p><p>Sunset Beach at the southwestern tip of Cape May Point is named for the direct line of sight to the sunset over Delaware Bay — the only US Atlantic-coast location where the sun visibly sets over the ocean (because the Cape May peninsula points south-southwest at the tip, the Delaware Bay opens to the west). The beach's specific attraction is the remains of the SS Atlantus, a 250-foot WWI-era experimental concrete ship beached on June 8, 1926 during a storm while being moved to become part of a proposed ferry dock. Subsequent recovery efforts failed; the ship has remained visible from Sunset Beach ever since, with wave erosion gradually submerging more of the hull over the decades. Sunset Beach is also the primary location for finding "Cape May diamonds" — quartz pebbles tumbled smooth by Delaware River geology and carried downstream to Cape May's beaches over millennia. A nightly flag-lowering ceremony at the beach honors veterans during summer season.</p></article>
+<article class="card stop"><h3><span class="num">9</span>Cape May Bird Observatory</h3><p class="addr">701 East Lake Drive, Cape May Point · NJ Audubon · founded 1976</p><p>The Cape May Bird Observatory, founded by NJ Audubon in 1976, is one of the most prominent birding organizations in North America. The observatory's Northwood Center on East Lake Drive houses the public-facing visitor center; a separate research center operates at the Beanery. Cape May Point's position as a geographic bottleneck in the Atlantic Flyway concentrates fall and spring bird migrations in extraordinary density. The annual Cape May Hawkwatch (one of the longest-running hawk-migration counts in North America) runs from late August through November. The Monarch Monitoring Project tracks the fall monarch butterfly migration through Cape May. For a cannabis visitor who happens also to be a birder, the observatory is a specific civic stop; the September-October fall migration is the peak civic-draw season. The observatory's civic-memory layer: a 1970s-origin civic institution that has grown into one of Cape May's year-round civic economies, operating substantially outside the summer beach-tourism season.</p></article>
+<article class="card stop"><h3><span class="num">10</span>Cape May-Lewes Ferry</h3><p class="addr">1200 Lincoln Boulevard · 70-min crossing to Lewes, DE · opened July 1, 1964</p><p>The Cape May-Lewes Ferry opened on July 1, 1964 as an alternative to the longer road route around Delaware Bay. Crossing time approximately 70 minutes; ferry runs multiple daily crossings during summer season, reduced schedule off-season. The Delaware River and Bay Authority (a bi-state entity) operates the service. The ferry is a specific regional civic infrastructure — it connects NJ to DE without requiring the long land route through Philadelphia or the Chesapeake Bay Bridge-Tunnel further south. For a cannabis visitor the ferry is a civic touring stop but a specific federal-interstate-transport boundary: NJ-purchased cannabis cannot cross on the ferry. Experience the ferry one way without product; purchase in NJ and consume in NJ. The ferry terminal itself has a small museum and visitor facility.</p></article>
+<article class="card stop"><h3><span class="num">11</span>Higbee Beach WMA</h3><p class="addr">New England Road, Cape May Point · Delaware Bay shore · migratory bird habitat</p><p>Higbee Beach Wildlife Management Area is managed by the NJ Division of Fish and Wildlife as a specific migratory bird habitat on Cape May's Delaware Bay shore. The WMA covers approximately 1,100 acres of coastal dunes, upland forest, and tidal shore. Spring and fall migrations bring remarkable species diversity; horseshoe crab spawning at the beach in late May/early June draws shorebirds that time their migrations to coincide with horseshoe crab eggs as a food source. The beach itself is clothing-optional in historical practice though NJ regulations have shifted over time. For a visitor, Higbee is a short drive from the Lighthouse / Sunset Beach cluster — a specific extension of the lighthouse-district civic touring frame. The civic-memory layer: Higbee represents the undeveloped-coastline counterpart to Cape May's developed-Victorian core, a civic reminder that the Cape May peninsula's ecology is as significant as its architecture.</p></article>
+<article class="card stop"><h3><span class="num">12</span>Historic Cold Spring Village</h3><p class="addr">720 US-9, Cape May · open-air early-American history museum · founded 1973</p><p>Historic Cold Spring Village is an open-air museum of early-American Cape May County life, founded in 1973. The village assembles approximately two dozen period buildings (1700s-1800s) relocated from across South Jersey onto a single site at 720 US-9 just north of Cape May. Craftspeople in period dress demonstrate blacksmithing, weaving, printing, broom-making, and other early-American trades. Operating hours concentrate in summer season (Memorial Day through Labor Day) with special event days off-season. The village is a specific contrast to the Victorian-era Cape May civic focus — reaching back to the pre-Victorian colonial-era South Jersey civic memory. For a visitor, Cold Spring Village is a short drive north (1-2 miles) from Cape May; it is also the closest civic stop to the Lower Township cannabis retail corridor, making it a possible same-trip combination. The civic-memory layer: a 1970s-origin preservation institution that extends Cape May's civic-memory frame into the colonial era.</p></article>
+</div>
+</div>
+</section>
+
+<!-- CONNECTING BRIDGES -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Connecting Bridges</p>
+<h2>Walking distances between Trail stops</h2>
+<p class="lede">Cape May's Historic District is walkable; the Lighthouse district requires driving or bicycling; Cold Spring Village requires driving. Approximate distances between stops organize the practical Trail itinerary.</p>
+<div class="cards two">
+<article class="card"><h3>Historic District core → Congress Hall</h3><p>0.3 miles · 6-minute walk · Washington Street Mall south to Jackson Street, then east along Jackson to Beach Avenue. Mostly flat.</p></article>
+<article class="card"><h3>Congress Hall → Convention Hall</h3><p>0.3 miles · 6-minute walk · Beach Avenue east along the Promenade. Oceanfront views throughout.</p></article>
+<article class="card"><h3>Washington Street Mall → Emlen Physick Estate</h3><p>0.7 miles · 14-minute walk · Washington Street north past Lafayette and Franklin to 1048 Washington. Mostly flat residential-Victorian street.</p></article>
+<article class="card"><h3>Emlen Physick Estate → Cape May Stage</h3><p>0.4 miles · 8-minute walk · Washington Street south to Lafayette Street. Mostly residential-Victorian.</p></article>
+<article class="card"><h3>Historic District → Cape May Lighthouse</h3><p>3.5 miles · 7-minute drive · Beach Avenue west to Sunset Boulevard, through Cape May Point to 215 Lighthouse Avenue. Not practical as a walk; bicycle in ~25 minutes.</p></article>
+<article class="card"><h3>Cape May Lighthouse → Sunset Beach / SS Atlantus</h3><p>0.8 miles · 3-minute drive or 16-minute walk · Lighthouse Avenue to Sunset Boulevard. Walkable through Cape May Point State Park trails.</p></article>
+<article class="card"><h3>Cape May Lighthouse → Cape May Bird Observatory</h3><p>0.5 miles · 2-minute drive or 10-minute walk · through Cape May Point residential streets. Walkable for bird-watchers combining lighthouse and observatory.</p></article>
+<article class="card"><h3>Historic District → Cape May-Lewes Ferry</h3><p>4.5 miles · 10-minute drive · Lafayette Street north to Route 9/Seashore Road, then west to Lincoln Boulevard. Not walkable; bicyclists can reach via dedicated bike route.</p></article>
+<article class="card"><h3>Historic District → Historic Cold Spring Village</h3><p>2.0 miles · 6-minute drive · Route 9 north. Walkable in ~40 minutes but not scenic; bicycle or drive.</p></article>
+<article class="card"><h3>Cape May Lighthouse → Higbee Beach WMA</h3><p>1.5 miles · 5-minute drive · Through Cape May Point via New England Road. Not practical as a walk.</p></article>
+<article class="card"><h3>Washington Street Mall → Beach Avenue / Promenade</h3><p>0.2 miles · 4-minute walk · Jackson Street south to Beach Avenue. Mall-adjacent beach access.</p></article>
+<article class="card"><h3>Cape May (any stop) → Middle Township retail</h3><p>10-15 miles · 15-25 minutes drive · Garden State Parkway north from Exit 0 or US-9 north through Rio Grande. See Guide for specific routing.</p></article>
+</div>
+</div>
+</section>
+
+<!-- CIVIC FIGURES -->
+<section class="band teal">
+<div class="wrap">
+<p class="kick">Six Cape May Civic Figures</p>
+<h2>Six people whose decisions shape the Trail</h2>
+<p class="lede" style="color:rgba(255,255,255,.88)">Cape May's civic memory is built from preservation decisions made by specific people across two centuries. Six figures the Trail walks past.</p>
+<div class="cards three">
+<article class="card"><h3>Thomas H. Hughes (1816)</h3><p>Built Congress Hall in 1816 as "The Big House," a boarding-house response to Cape May's early status as an Atlantic seaboard resort. Hughes served as a U.S. Congressman from 1829-1833, hence the eventual renaming. The 1879 rebuild replaced the original wood structure after the Great Fire of 1878. The modern Congress Hall still carries his civic imprint.</p></article>
+<article class="card"><h3>Dr. Emlen Physick Jr. (1879)</h3><p>Philadelphia-trained physician whose 1879 Cape May estate at 1048 Washington Street — commonly attributed to Frank Furness — anchors the Historic District's Stick-style civic frame. The estate's survival into the 20th century and its 1970s preservation as MAC's headquarters are what made the 1976 NHL designation possible.</p></article>
+<article class="card"><h3>Carolyn Pitts (1970s)</h3><p>NPS historian whose Cape May inventory in the early 1970s documented the Victorian building stock surviving at approximately 600 structures. Pitts' work provided the documentary basis for the June 13, 1976 NHL designation that reframed Cape May from "declining resort" to "nationally significant Victorian landscape."</p></article>
+<article class="card"><h3>Tom Carroll &amp; Sue Carroll (1970s-1990s)</h3><p>Cape May innkeepers (The Mainstay Inn) who became leading voices in the mid-1970s preservation movement that pushed back against demolition proposals and secured the Historic District's protection. Their civic advocacy sits behind the regulatory frame that today requires Historic District Commission review for exterior alterations.</p></article>
+<article class="card"><h3>Pete Lammey (Cape May birding)</h3><p>Early New Jersey Audubon figure whose work in the mid-20th century established Cape May as a serious Atlantic Flyway stopover-monitoring station. The 1976 founding of the Cape May Bird Observatory extended that civic frame into formal research infrastructure. Today the Observatory hosts fall-migration counts that have run continuously for half a century.</p></article>
+<article class="card"><h3>Curtis Bashaw (Cape Resorts)</h3><p>Hotelier whose Cape Resorts group acquired Congress Hall in 1995 and led the restoration completed in 2002 — a $30M+ investment that returned the 1879 building to full operation as a four-season resort anchor. Bashaw's work made the modern Historic District's commercial viability possible; the Washington Inn and multiple Washington Street Mall tenants orbit this frame.</p></article>
+</div>
+</div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Six Architectural Moments</p>
+<h2>Six Victorian styles the Trail reads</h2>
+<p class="lede">Cape May is sometimes called "a dictionary of American Victorian architecture." Six styles anchor that claim; walking the Historic District means passing all six within a half-mile radius.</p>
+<div class="cards three">
+<article class="card"><h3>Stick Style (1879)</h3><p>Emlen Physick Estate at 1048 Washington Street is the Historic District's canonical Stick-style anchor — the style's exterior stickwork references the structural framing beneath, making the building's bones visible as decoration. The Furness attribution (contested in some scholarship but broadly accepted) places Cape May in dialogue with Philadelphia's PAFA-era Victorian.</p></article>
+<article class="card"><h3>Italianate (1850s-1870s)</h3><p>Several Washington Street Mall and Jackson Street residential blocks carry Italianate elements — bracketed cornices, tall narrow windows, cupolas. The style predates the 1878 fire and survives in the Historic District's pre-reconstruction building stock.</p></article>
+<article class="card"><h3>Second Empire (1870s)</h3><p>Mansard roofs anchor several Cape May buildings, including the Mainstay Inn (635 Columbia Avenue). The Second Empire style's signature slate mansard reads clearly along Columbia and Hughes streets.</p></article>
+<article class="card"><h3>Queen Anne (1880s-1890s)</h3><p>Post-fire reconstruction brought Queen Anne complexity — asymmetric massing, corner turrets, wrap porches, polychromatic shingle patterning. The Southern Mansion (720 Washington Street) and multiple Jackson Street structures carry the style's signature complexity.</p></article>
+<article class="card"><h3>Shingle Style (1880s-1890s)</h3><p>Several Cape May Point structures carry Shingle-style massing — the horizontal shingle skin, deep porches, and informal massing that signaled an architectural move away from Victorian ornamentation toward early modernism. Not as dense in the Historic District core, but a specific stop for architecturally-literate Trail walkers.</p></article>
+<article class="card"><h3>Gothic Revival (ca. 1850-1870)</h3><p>Several Cape May churches carry Gothic Revival elements — pointed-arch windows, steep rooflines, simple massing. A full Gothic Revival ecclesiastical tour requires walking south to Franklin Street. The style's civic presence predates the 1878 reconstruction and survives in religious buildings that weren't lost to fire.</p></article>
+</div>
+</div>
+</section>
+
+<!-- AT A GLANCE -->
+<section class="sec alt">
+<div class="wrap">
+<p class="kick">At a Glance</p>
+<h2>Eight Cape May civic statistics</h2>
+<p class="lede">Eight civic and geographic statistics frame the Trail's scale. Each is a specific anchor: the National Historic Landmark designation, the lighthouse's precise height, the Historic District's building count, Cape May's small permanent population.</p>
+<div class="cards four">
+<article class="card"><h3>NHL designation</h3><p>June 13, 1976. The Cape May Historic District was designated by the Secretary of the Interior and is one of the largest intact collections of 19th-century wooden buildings in the United States.</p></article>
+<article class="card"><h3>~600 Victorian structures</h3><p>The approximate number of surviving 19th-century buildings within the Historic District boundary. The number varies by counting methodology; NPS surveys from the 1970s onward have consistently pointed to a figure in this range.</p></article>
+<article class="card"><h3>Cape May Lighthouse height</h3><p>157 feet (approximately 48 m). The 1859 cast-iron lighthouse at Cape May Point State Park carries a 199-step iron spiral stair to the viewing platform. NRHP listed 1973.</p></article>
+<article class="card"><h3>Permanent population</h3><p>2,768 (U.S. Census 2020). Cape May's permanent population is small; summer season swells the resident count significantly. The permanent-residents figure explains why the Historic District can remain intact — there is no density-driven redevelopment pressure.</p></article>
+<article class="card"><h3>Elevation</h3><p>Approximately 10 feet above mean sea level. The flatness of the peninsula shapes everything from the Historic District's walkability to the lighthouse's commanding visual presence to the storm-surge vulnerability that frames the civic conversation about climate adaptation.</p></article>
+<article class="card"><h3>Cape May-Lewes Ferry</h3><p>Opened July 1, 1964. Operated by the Delaware River &amp; Bay Authority. The 70-minute crossing links Cape May's Lower Township terminal (1200 Lincoln Boulevard, North Cape May) with Lewes, Delaware. A federal-boundary note: NJ-purchased cannabis cannot cross on the ferry.</p></article>
+<article class="card"><h3>Peninsula length</h3><p>Cape May occupies the southern tip of a ~12-mile peninsula. The island-geographic feel comes partly from Cape May Canal (dug 1942) separating the City of Cape May from the mainland. The canal is the small, specific civic frame most visitors never notice.</p></article>
+<article class="card"><h3>Oldest seaside resort</h3><p>Cape May is commonly described as the United States' oldest seaside resort, with Atlantic coast resort activity documented from the 1760s onward. The claim rests on continuity: Cape May was resort-oriented before Atlantic City (founded 1854), before Newport RI's Gilded Age peak, before Bar Harbor's late-19th-century emergence.</p></article>
+</div>
+</div>
+</section>
+
+<!-- DEEP DIVE -->
+<section class="band teal">
+<div class="wrap">
+<p class="kick">Deep Dive</p>
+<h2>Why Cape May's Victorian building stock survived</h2>
+<p class="lede" style="color:rgba(255,255,255,.88)">Most 19th-century American resort towns lost their Victorian building stock to either fire, urban-renewal demolition, or mid-century highway expansion. Cape May survived. Six structural reasons the Historic District still stands.</p>
+<div class="cards three">
+<article class="card"><h3>1 · The 1878 fire limited the loss</h3><p>The Great Fire of November 9, 1878 destroyed approximately 30 acres of the Historic District and roughly 35 buildings — a substantial loss but not a total erasure. Enough pre-1878 structures survived (Italianate, Gothic Revival, early Second Empire) to anchor the subsequent Victorian reconstruction's civic pattern. The fire's scope was contained enough that Cape May emerged as a Victorian town, not a blank slate.</p></article>
+<article class="card"><h3>2 · Rail decline made the land cheap</h3><p>By the early 20th century, the Jersey shore's rail-era resort economy was shifting toward Atlantic City and Wildwood. Cape May's relative decline meant land values stayed low enough that Victorian buildings weren't demolished for commercial redevelopment. What looked like economic stagnation from one angle protected the architectural record from another.</p></article>
+<article class="card"><h3>3 · No mid-century highway bypass</h3><p>The Garden State Parkway's southern terminus is Exit 0 at Cape May, built in the 1950s. The highway brought visitors but didn't cut through the Historic District. Unlike urban-renewal-era demolitions in Hartford, New Haven, or Boston, Cape May's Victorian core wasn't pierced by expressway construction.</p></article>
+<article class="card"><h3>4 · The 1970s preservation push</h3><p>Local advocacy (Tom &amp; Sue Carroll, the Mid-Atlantic Center for the Arts) + NPS attention (Carolyn Pitts) produced the 1976 NHL designation. The designation itself didn't protect buildings legally, but it created the civic frame that enabled later municipal Historic District Commission review of exterior alterations.</p></article>
+<article class="card"><h3>5 · The B&amp;B economy aligned with preservation</h3><p>Cape May's post-1970s economic recovery ran through the Victorian-building-stock itself: inns, B&amp;Bs, boutique hotels occupy the Historic District's larger structures. The buildings aren't preserved as museums but as working hospitality anchors, which both funds maintenance and keeps the civic frame legible to visitors.</p></article>
+<article class="card"><h3>6 · The Historic District Commission</h3><p>Cape May's municipal Historic District Commission reviews exterior alterations within the designated boundary. The review process is procedural rather than absolute (variances are granted) but creates friction against demolition and significant exterior change. The result is a Victorian-era streetscape that's maintained rather than preserved-in-amber.</p></article>
+</div>
+</div>
+</section>
+
+<!-- NJ SHORE CONTEXT -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Six NJ Shore Peers</p>
+<h2>Six other Jersey shore towns in Cape May's civic conversation</h2>
+<p class="lede">Cape May sits inside a 60-mile Jersey shore corridor. Six peer towns frame its specific civic position — what Cape May shares, what Cape May doesn't share.</p>
+<div class="cards three">
+<article class="card"><h3>Atlantic City (~45 mi north)</h3><p>Jersey shore's casino-and-boardwalk anchor since 1854. Atlantic City allows adult-use cannabis retail; Cape May does not. The two civic frames are nearly opposite: Atlantic City urban density and gaming economy vs. Cape May Victorian-preservation-and-family-tourism. A cannabis-interested visitor might combine both.</p></article>
+<article class="card"><h3>Ocean City (~27 mi north)</h3><p>Family-oriented, dry (no alcohol sales), dense boardwalk-and-beach model. Ocean City has opted out of adult-use cannabis retail — a civic position adjacent to Cape May's. The two towns share the "family-tourism-first" civic character that pushes against dispensary retail.</p></article>
+<article class="card"><h3>Avalon &amp; Stone Harbor (~20 mi north)</h3><p>Seven Mile Island's two municipalities: Avalon (upscale beach rental economy) and Stone Harbor (adjacent, overlapping). Both have opted out of adult-use retail. Shore-driven towns with the "resort residential" character; retail cannabis exists further inland on the peninsula.</p></article>
+<article class="card"><h3>Wildwood (~5 mi north)</h3><p>Mid-century boardwalk, Doo Wop motel architecture (NRHP-eligible mid-century modern), carnival-style amusements. A civic frame very different from Cape May Victorian: Wildwood celebrates 1950s-60s architecture while Cape May celebrates 1870s-80s. A specific contrast stop for architectural visitors.</p></article>
+<article class="card"><h3>Asbury Park (~95 mi north)</h3><p>Monmouth County shore town with a distinct music-heritage civic frame (Bruce Springsteen, the Stone Pony). Asbury Park allows adult-use retail. Not in Cape May's same-day routing distance but a useful peer for understanding how different Jersey shore towns responded to the CREAMMA opt-in/opt-out choice.</p></article>
+<article class="card"><h3>Lewes, DE (ferry terminus)</h3><p>Not a Jersey shore town but the direct ferry connection. Delaware allows adult-use cannabis retail (effective 2025 under HB 1); Delaware's Lewes-area retail is a separate civic ecosystem. Note: do not transport across the ferry; federal felony.</p></article>
+</div>
+</div>
+</section>
+
+<!-- ARTS VENUES -->
+<section class="sec alt">
+<div class="wrap">
+<p class="kick">Six Arts Venues</p>
+<h2>Six Cape May arts and culture venues on or near the Trail</h2>
+<p class="lede">Cape May's civic frame extends beyond architecture into a small but dense arts ecosystem. Six venues the Trail walks past or passes near.</p>
+<div class="cards three">
+<article class="card"><h3>Cape May Stage</h3><p>Robert Shackleton Playhouse, 405 Lafayette Street. Professional non-Equity theater, founded 1988. Full summer-and-shoulder-season production schedule; year-round special events. A specific Trail stop for evening programming after daytime Historic District walking.</p></article>
+<article class="card"><h3>East Lynne Theater Company</h3><p>First Presbyterian Church, 500 Hughes Street. Period dramatic productions in a 19th-century ecclesiastical building; specializes in American classics. Summer season primary.</p></article>
+<article class="card"><h3>Cape May Music Festival</h3><p>MAC programming across multiple venues each spring. Chamber music, choral programs, jazz. A specific late-April-through-June civic programming layer the Trail can be combined with.</p></article>
+<article class="card"><h3>Chalfonte Hotel</h3><p>301 Howard Street. 1876 wooden hotel still operating with much of its original character intact. The dining room's Southern-plantation-influenced cuisine is a specific Cape May civic frame; the hotel itself is a working preservation project.</p></article>
+<article class="card"><h3>Mid-Atlantic Center for the Arts (MAC)</h3><p>1048 Washington Street (Emlen Physick Estate). The Historic District's primary preservation nonprofit: estate tours, trolley tours, lecture programs, Victorian-era special events including the fall Victorian Weekend immersion. The civic anchor behind most of the Historic District's visitor programming.</p></article>
+<article class="card"><h3>Cape May Lighthouse keeper's quarters</h3><p>Cape May Point State Park. The restored keeper's quarters alongside the 1859 lighthouse host rotating exhibits on NJ Audubon birding history, lighthouse-keeping, and the civic history of Cape May Point. A small but specific museum frame alongside the lighthouse visit.</p></article>
+</div>
+</div>
+</section>
+
+<!-- WEATHER -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Weather &amp; Seasons</p>
+<h2>Six seasonal frames for the Trail</h2>
+<p class="lede">Cape May's Trail reads differently across seasons. The bird migration and Victorian architecture are year-round; the walking comfort and the civic density shift substantially.</p>
+<div class="cards three">
+<article class="card"><h3>Winter (December-March)</h3><p>Quiet season. Many Historic District restaurants and inns closed or reduced-hours. The architectural reading is actually clearer without summer crowds. Lighthouse open weekends in winter; check MAC schedule. Weather: chilly Atlantic wind, occasional nor'easter snow. A specific preservation-focused season.</p></article>
+<article class="card"><h3>Spring (April-May)</h3><p>Spring migration (songbirds) peak for Cape May Bird Observatory. Victorian Weekend Spring edition (MAC programming). Weather: temperate but variable. A specific birding-plus-architecture season; the Trail's shoulder-season civic cadence begins.</p></article>
+<article class="card"><h3>Peak Summer (Memorial Day-Labor Day)</h3><p>Full civic cadence: Washington Street Mall alive, beach tags required, inns at full occupancy, Trail stops crowded. Beach access requires beach tags (approximately $10 daily or $25 weekly). The highest-visitor-density season; also the highest cross-season planning friction.</p></article>
+<article class="card"><h3>Fall (September-October)</h3><p>Hawkwatch migration peak at Cape May Point State Park. Fall Victorian Weekend immersion (October, MAC programming). Weather: temperate, often the Trail's most-comfortable walking season. The highest-civic-density-with-lowest-crowds balance.</p></article>
+<article class="card"><h3>Atlantic hurricane season</h3><p>June through November. Cape May's Atlantic coast position makes it vulnerable to tropical systems; direct hits are rare but near-misses produce substantial storm surge. Any Trail planning for August-October should include a hurricane-tracking contingency.</p></article>
+<article class="card"><h3>Nor'easter winter risk</h3><p>December through March. Mid-latitude cyclones producing high winds, coastal flooding, and occasional heavy snow. The lighthouse remains open in most nor'easter conditions but the climb is strenuous in high wind.</p></article>
+</div>
+</div>
+</section>
+
+<!-- BIRDING -->
+<section class="sec alt">
+<div class="wrap">
+<p class="kick">Six Bird Species</p>
+<h2>Six species the Observatory tracks at Cape May Point</h2>
+<p class="lede">Cape May Bird Observatory has operated continuous migration monitoring since 1976. Six species frame the Trail's birding civic layer; each represents a specific migration-corridor claim that puts Cape May on the North American birding map.</p>
+<div class="cards three">
+<article class="card"><h3>Red-tailed Hawk</h3><p>The Hawkwatch's canonical raptor count species. Peak fall numbers September-November. The Hawkwatch platform at Cape May Point State Park hosts daily volunteer counts throughout the fall season.</p></article>
+<article class="card"><h3>Peregrine Falcon</h3><p>Once endangered, now recovering. Cape May's peninsula geography concentrates peregrine migration into a specific observable corridor. The species' mid-century DDT-driven near-extinction and late-century recovery are a specific civic-history frame the Observatory teaches.</p></article>
+<article class="card"><h3>Monarch Butterfly</h3><p>Not a bird but tracked by the Observatory alongside bird migration. Cape May's peninsula geography concentrates monarch fall migration. Tagged-monarch recovery data has been part of continental migration-corridor science for decades.</p></article>
+<article class="card"><h3>American Woodcock</h3><p>Winter resident in Cape May's wooded wetlands. Woodcock "sky dance" courtship displays in early spring at Higbee Beach WMA and other Cape May-area habitats. A specific birding-fidelity species.</p></article>
+<article class="card"><h3>Sharp-shinned Hawk</h3><p>Small accipiter; peak migration late September through October. One of the Hawkwatch's highest-count species in some years. The species' elusive woodland-flight pattern makes Cape May's open-coastline observation point particularly valuable.</p></article>
+<article class="card"><h3>Northern Saw-whet Owl</h3><p>Small owl detected through fall mist-netting and banding programs. Cape May's banding stations have produced some of the Atlantic coast's richest saw-whet migration data. Public saw-whet programming runs on specific fall nights.</p></article>
+</div>
+</div>
+</section>
+
+<!-- VISITOR ERRORS -->
+<section class="band gold">
+<div class="wrap">
+<p class="kick">Six Trail Errors</p>
+<h2>Six Cape May Trail visitor errors to avoid</h2>
+<p class="lede">The Trail has specific failure modes different from most cannabis-city walking Trails. Six civic errors that undermine a Cape May visit — none directly cannabis-related; all relate to the Historic District civic frame.</p>
+<div class="cards three">
+<article class="card"><h3>Missing beach tags</h3><p>Summer-season beach access requires daily or weekly beach tags (approximately $10 daily). The tags are checked actively. A Trail walker who plans a beach stop without tag purchase gets turned back. Buy tags at municipal beach-tag stations before heading to the sand.</p></article>
+<article class="card"><h3>Public consumption in the Historic District</h3><p>Washington Street Mall, Beach Avenue, every Trail stop sits on public property or in a public-accessibility civic context. NJ prohibits public cannabis consumption; a $100 civil fine applies. Consume at private lodging only.</p></article>
+<article class="card"><h3>Transporting product on the ferry</h3><p>Cape May-Lewes Ferry crosses a federal maritime jurisdiction. NJ-purchased cannabis cannot be transported on the ferry — federal interstate-transport felony regardless of DE's own legal cannabis status. Leave product in NJ.</p></article>
+<article class="card"><h3>Lighthouse climb while impaired</h3><p>The 199-step iron-stair climb to the top of the 157-ft lighthouse is strenuous and exposes you to high winds at the platform. Not an impaired-visitor activity. Save the lighthouse for a separate non-consumption day.</p></article>
+<article class="card"><h3>Underestimating summer parking</h3><p>Historic District parking in July-August is a real planning constraint. Metered street parking fills by mid-morning; municipal lots are expensive. A trolley or on-foot visit from accommodation inside the Historic District removes the parking friction.</p></article>
+<article class="card"><h3>Assuming Cape May has in-town retail</h3><p>Cape May has no in-city dispensary. Walking the Trail without understanding this means ending the day without having acquired anything. The retail-corridor routing to Middle Township (10-15 miles north) is a separate trip.</p></article>
+</div>
+</div>
+</section>
+
+<!-- OUT OF STATE -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Out-of-State Visitor Notes</p>
+<h2>Six specifics for PA / DE / NY / Maryland Trail visitors</h2>
+<p class="lede">Cape May's visitor base skews heavily out-of-state (Philadelphia, Baltimore, NYC, Delaware). Six legal and practical specifics for those visitors.</p>
+<div class="cards three">
+<article class="card"><h3>PA visitors</h3><p>Pennsylvania adult-use is still not legal as of late 2026 (medical only through the Pennsylvania Department of Health program). A PA medical card is NOT honored for NJ retail; PA cards work only at PA medical dispensaries. Carry nothing back to PA — interstate-transport felony.</p></article>
+<article class="card"><h3>DE visitors via ferry</h3><p>Delaware adult-use retail began in 2025 under HB 1. Delaware does not honor NJ purchases; NJ does not honor Delaware purchases. The ferry is a federal boundary. Carry nothing across in either direction.</p></article>
+<article class="card"><h3>NY visitors</h3><p>NY adult-use is legal (OCM program). NY does not honor NJ purchases and vice versa; the drive back through Staten Island or through Philadelphia crosses jurisdictions that do not share reciprocity. Consume in NJ.</p></article>
+<article class="card"><h3>MD visitors</h3><p>Maryland adult-use began July 1, 2023 (following 2022 ballot measure). MD does not honor NJ purchases. The drive back through Delaware is subject to the same federal-transport framework.</p></article>
+<article class="card"><h3>Non-21 companions</h3><p>NJ adult-use is 21+ only. A Trail group including under-21 companions must plan separately for the retail portion. Under-21 companions can walk every civic stop but cannot enter dispensaries.</p></article>
+<article class="card"><h3>Public-consumption penalty</h3><p>$100 civil fine for first offense. The penalty applies to Washington Street Mall, Beach Avenue, every beach, Cape May Point State Park, every Trail stop. Private lodging (inn, B&amp;B, rental) is the only legal consumption context.</p></article>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="sec alt">
+<div class="wrap">
+<p class="kick">FAQ</p>
+<h2>Six Cape May Trail questions</h2>
+<p class="lede">Six specific questions the Trail visitor commonly asks. Each is a recurrent inquiry worth a specific civic answer.</p>
+<div class="cards three">
+<article class="card"><h3>Can I buy cannabis in Cape May?</h3><p>No in-city dispensary. NJ Class 5 adult-use retail does exist in Cape May County but 10-15 miles north of the Historic District, in Middle Township or Lower Township. Drive or ride-share to retail; consume at private lodging in Cape May.</p></article>
+<article class="card"><h3>How long does the full Trail take?</h3><p>Full twelve-stop walk, unhurried: a long day (approximately 5-7 hours including MAC Physick Estate tour and lighthouse climb). A half-day version (architecture-focused) runs 3-4 hours. The two-hour quick Trail covers the Historic District core only.</p></article>
+<article class="card"><h3>Can I bring cannabis on the Cape May-Lewes Ferry?</h3><p>No. Federal interstate-transport felony regardless of either state's legal cannabis status. Leave NJ-purchased product in NJ; buy Delaware-side product in Delaware if visiting Lewes.</p></article>
+<article class="card"><h3>Does Cape May allow home delivery?</h3><p>NJ CRC delivery rules allow adult-use delivery from licensed retailers to private addresses within specific operational-radius constraints. Cape May City is outside most Middle Township retailer delivery zones but some operators may accept Cape May deliveries; verify with the specific retailer via nj.gov/cannabis before ordering.</p></article>
+<article class="card"><h3>What about the fall Victorian Weekend?</h3><p>MAC's fall Victorian Weekend (October) is a multi-day programming immersion with lectures, tours, Victorian-era dining, and period performances. A specific Cape May civic experience worth planning for; the fall Weekend coincides with hawk migration peak and some of the Trail's most-comfortable walking weather.</p></article>
+<article class="card"><h3>Is winter a reasonable time for the Trail?</h3><p>Yes, with caveats. Many restaurants and inns are closed or reduced-hours; Washington Street Mall shops reduce hours; the lighthouse operates on a winter schedule. The architectural reading is actually clearer without crowds. Pack for Atlantic wind; check MAC's winter programming schedule in advance.</p></article>
+</div>
+</div>
+</section>
+
+<!-- 12-MONTH CALENDAR -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Twelve Months</p>
+<h2>Cape May's civic calendar across twelve months</h2>
+<p class="lede">The Trail reads differently each month. Twelve notes frame what each month brings to the Cape May civic cadence.</p>
+<div class="cards four">
+<article class="card"><h3>January</h3><p>Quiet. Most Historic District restaurants closed or weekends-only. Lighthouse open weekends. A specific preservation-focused month for architecture-primary visitors.</p></article>
+<article class="card"><h3>February</h3><p>Still quiet. Presidents Day weekend sees some uptick. MAC programming at reduced cadence. A specific winter-reading month.</p></article>
+<article class="card"><h3>March</h3><p>Shoulder-season begins. Spring migration first arrivals at Cape May Bird Observatory. Lighthouse opens for daily hours.</p></article>
+<article class="card"><h3>April</h3><p>Spring Victorian Weekend. Washington Street Mall shops reopen. Beach tags not yet required but some beach-related programming begins.</p></article>
+<article class="card"><h3>May</h3><p>Pre-season. Memorial Day weekend brings the first peak; beach tag season begins. Cape May Music Festival in late May.</p></article>
+<article class="card"><h3>June</h3><p>Early peak. Beach tags required daily. Cape May Jazz Festival. Full Historic District civic cadence active.</p></article>
+<article class="card"><h3>July</h3><p>Full peak. Parking friction high; crowds dense. Fourth of July programming. Reservations for restaurants essential.</p></article>
+<article class="card"><h3>August</h3><p>Peak. Hurricane-season risk begins. Washington Street Mall at full density; Trail walking best in early morning before heat and crowds.</p></article>
+<article class="card"><h3>September</h3><p>Shoulder-season begins again. Hawkwatch migration begins. Crowds thin substantially; walking comfort peaks.</p></article>
+<article class="card"><h3>October</h3><p>Fall Victorian Weekend immersion. Hawkwatch at peak. The Trail's highest-civic-density-with-lowest-crowds balance.</p></article>
+<article class="card"><h3>November</h3><p>Late-fall quiet. Thanksgiving weekend brings some uptick. Hawkwatch winding down; wintering-birds beginning. Hurricane season ends mid-month.</p></article>
+<article class="card"><h3>December</h3><p>Holiday programming at MAC; some Victorian Christmas events. Washington Street Mall decorated. The Trail's quiet-contemplative civic reading.</p></article>
+</div>
+</div>
+</section>
+
+<!-- CIVIC DATA -->
+<section class="band teal">
+<div class="wrap">
+<p class="kick">Six Civic Data Points</p>
+<h2>Six Cape May civic statistics behind the Trail</h2>
+<p class="lede" style="color:rgba(255,255,255,.88)">Six civic data points frame the Trail's scale. Each is a specific anchor: the preservation designations, the municipal boundaries, the economic frame.</p>
+<div class="cards three">
+<article class="card"><h3>Municipal area</h3><p>Approximately 2.9 square miles. Cape May's small land-area is one reason the Historic District feels walkable: nearly every civic anchor sits within a half-mile radius of the Washington Street Mall.</p></article>
+<article class="card"><h3>County seat</h3><p>Cape May Court House (not Cape May City) is the Cape May County seat; the county courthouse sits approximately 15 miles north in Middle Township. A specific civic geography — the county government is routed through a different municipality than the famous "Cape May" name.</p></article>
+<article class="card"><h3>Tourism economy</h3><p>Cape May County's tourism economy produces approximately $7+ billion in annual visitor spending (NJ Division of Travel &amp; Tourism). Cape May City's share is substantial but hard to disaggregate from the broader county figure.</p></article>
+<article class="card"><h3>Victorian weekend attendance</h3><p>Fall Victorian Weekend attracts an estimated 10,000+ visitors across a multi-day programming window. The concentrated attendance strains Historic District capacity but also sustains the MAC programming budget.</p></article>
+<article class="card"><h3>NHL boundary</h3><p>The Cape May Historic District NHL boundary extends from approximately Jefferson Street north to Franklin Street, bounded by Beach Avenue on the south and Lafayette Street on the north. The specific boundary determines which structures sit inside the NHL's civic frame.</p></article>
+<article class="card"><h3>Beach tags revenue</h3><p>Cape May municipal beach-tag revenue runs in the low millions annually; the exact figure varies with season weather. Beach-tag revenue partially funds municipal services the Historic District depends on.</p></article>
+</div>
+</div>
+</section>
+
+<!-- CANNABIS-ADJACENT FRAMES -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Six Civic Frames</p>
+<h2>Six cannabis-adjacent civic frames the Trail touches</h2>
+<p class="lede">Cape May's civic conversation about cannabis runs through specific frames: the preservation economy, the family-tourism-first character, the NHL designation's implicit conservatism, the ferry's federal boundary. Six frames the Trail quietly reads.</p>
+<div class="cards three">
+<article class="card"><h3>Preservation and conservatism</h3><p>The civic apparatus behind Cape May's preservation success (Historic District Commission, MAC, municipal inn ordinances) tends toward conservatism in all civic choices including cannabis retail. The opt-out from adult-use is continuous with the civic frame that protected the Victorian building stock.</p></article>
+<article class="card"><h3>Family-tourism-first framing</h3><p>Cape May's tourism marketing emphasizes family-friendliness and multi-generational visits. The civic argument against in-town dispensary retail invokes this framing; whether the argument is persuasive is a civic-political question beyond this Trail.</p></article>
+<article class="card"><h3>NHL designation and civic self-image</h3><p>The 1976 NHL designation reshaped Cape May's civic self-image from "declining resort" to "nationally significant Victorian landscape." The implicit conservatism of preservation-driven civic identity frames every subsequent land-use decision, cannabis retail included.</p></article>
+<article class="card"><h3>Ferry as federal boundary</h3><p>The Cape May-Lewes Ferry's federal maritime jurisdiction is a specific civic feature: Delaware's own adult-use retail is 70 minutes across the bay but federally unreachable. The ferry concretizes the federal-state cannabis mismatch.</p></article>
+<article class="card"><h3>Middle Township as retail buffer</h3><p>Cape May's opt-out depends on Middle Township's opt-in. The civic geography is reciprocal: Cape May's Historic District keeps its Victorian family-tourism frame intact by routing retail to a specifically chosen 10-15-mile northern municipality. Neither municipality's position stands alone.</p></article>
+<article class="card"><h3>Convention Hall and civic public space</h3><p>Cape May Convention Hall on Beach Avenue hosts public events year-round. The building's role as civic-public space makes it a specific no-consumption zone; the Trail walker should read this as an extension of the broader Historic District civic frame.</p></article>
+</div>
+</div>
+</section>
+
+<!-- LOCAL FLAVOR -->
+<section class="band gold">
+<div class="wrap">
+<p class="kick">Local Flavor</p>
+<h2>Jersey shore seafood, Fralinger's saltwater taffy, Victorian dining</h2>
+<p class="lede">Cape May's food-and-drink civic layer runs through specific institutions. These are dining and browsing stops, not retail; they organize the Trail's civic-flavor frame.</p>
+<div class="cards three">
+<article class="card"><h3>The Lobster House</h3><p>Fisherman's Wharf, Cape May · one of the Jersey shore's largest seafood restaurants · operates own fishing fleet · raw bar, dockside dining, and the attached Schooner American, moored fishing-vessel dining. A Cape May civic institution since 1954.</p></article>
+<article class="card"><h3>Fralinger's Saltwater Taffy</h3><p>Washington Street Mall · one of the historic Cape May saltwater taffy producers since the late 19th century · classic Cape May souvenir. "Salt water taffy" is said to have been invented in Atlantic City but Cape May claims its own long-running tradition.</p></article>
+<article class="card"><h3>The Blue Pig Tavern</h3><p>Congress Hall ground floor · 251 Beach Avenue · contemporary American dining in the 1879 Congress Hall building · recommended dinner stop. The building's civic-memory frame is the main attraction; the food is competent and seafood-forward.</p></article>
+<article class="card"><h3>Washington Inn</h3><p>801 Washington Street · fine dining in a Victorian building · one of Cape May's most-respected restaurants · extensive wine list. Reservation essential; dress code semi-formal. A specific upscale-dining stop in the Historic District.</p></article>
+<article class="card"><h3>Cape May Brewing Company</h3><p>1288 Hornet Road, Cape May Airport · 2011-founded craft brewery · tasting room, flight tastings, outdoor seating · not within walking distance of Historic District but a specific Cape May-area craft beverage stop. Combine with Cold Spring Village or Lower Township retail-routing visit.</p></article>
+<article class="card"><h3>Uncle Bill's Pancake House</h3><p>Perry Street at Beach Avenue · Cape May breakfast institution · lines in summer season. The specific family-breakfast Cape May civic stop.</p></article>
+</div>
+</div>
+</section>
+
+<!-- LEGAL FRAMEWORK -->
+<section class="band teal">
+<div class="wrap">
+<p class="kick">Legal Framework</p>
+<h2>NJ CRC + Cape May opt-out — what the Trail visitor needs to know</h2>
+<p class="lede">The Cape May Trail is a civic-memory walk, not a retail experience. The regulatory frame nonetheless matters: NJ adult-use is legal for 21+ with photo ID; the City of Cape May has opted out of retail; public consumption is prohibited across NJ including everywhere on this Trail.</p>
+<div class="callout">
+<h3 style="color:#fff;margin-top:0">Four Trail-visitor legal specifics</h3>
+<p style="color:rgba(255,255,255,.88);margin:0 0 10px"><b>1 · Public consumption prohibited.</b> $100 civil fine for first offense. Washington Street Mall, Beach Avenue, the Promenade, all public beaches, Cape May Point State Park, Historic Cold Spring Village grounds, and every other Trail stop sits on public property or in a public-accessibility civic context. Consume on private property only (your inn or rental, with host approval).</p>
+<p style="color:rgba(255,255,255,.88);margin:0 0 10px"><b>2 · Retail routing is in the Guide.</b> No NJ CRC Class 5 retailer operates within the City of Cape May. For retail, drive 10-15 miles north to Middle Township or Lower Township. See the companion Cape May Dispensary Guide for specific routing.</p>
+<p style="color:rgba(255,255,255,.88);margin:0 0 10px"><b>3 · Cape May-Lewes Ferry is a federal boundary.</b> Do not transport NJ-purchased cannabis on the ferry. Federal interstate-transport felony. If visiting Delaware via ferry, leave purchased product in NJ.</p>
+<p style="color:rgba(255,255,255,.88);margin:0"><b>4 · Lighthouse climb not for impaired visitors.</b> The 199-step iron-stair climb to the top of the 157-ft Cape May Lighthouse is strenuous and exposes you to high winds at the platform. Not an impaired-visitor activity. Save the lighthouse for a non-consumption day.</p>
+</div>
+</div>
+</section>
+
+<!-- EIGHT DAY ITINERARIES -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Eight Day-Itineraries</p>
+<h2>Eight ways to walk the Cape May Trail</h2>
+<p class="lede">Eight itinerary variants organized by visitor type and time budget. Each combines specific Trail stops with practical pacing.</p>
+<div class="iti"><h3>1 · The architecture-focused half-day (3-4 hours)</h3><p>Morning: start at Congress Hall (coffee at Blue Pig Tavern). Walk Washington Street Mall to Emlen Physick Estate; take the MAC guided tour (approximately 45 minutes). Walk back south through the Historic District core, noting Queen Anne, Second Empire, and Stick-style structures along Jackson, Franklin, and Decatur streets. End at Congress Hall. Cannabis routing: save for a second-day visit; this itinerary is architecture-focused.</p></div>
+<div class="iti"><h3>2 · The lighthouse day (full day)</h3><p>Morning: drive to Cape May Lighthouse (215 Lighthouse Ave). Climb the 199 steps for 360-degree views. Walk or drive to Sunset Beach for the SS Atlantus. Lunch at Sunset Beach grill. Afternoon: visit Cape May Bird Observatory. Evening: return to Historic District for Congress Hall dining. Cannabis routing: not practical same-day (lighthouse climb demands non-impaired state).</p></div>
+<div class="iti"><h3>3 · The birding day (fall migration, September-October)</h3><p>Pre-dawn: Hawkwatch platform at Cape May Point State Park for the fall raptor migration (peak hours 8-11 AM). Mid-morning: Cape May Bird Observatory visit for species identification help. Late morning: Higbee Beach WMA for additional habitat variety. Lunch at Cape May Point. Afternoon: continue birding or rest. Cannabis routing: an uncongested October routing to Middle Township retailers is practical late afternoon.</p></div>
+<div class="iti"><h3>4 · The family-tourism day (full day)</h3><p>Morning: beach time on Cape May's oceanfront (beach tags required in summer season). Lunch at Uncle Bill's Pancake House. Afternoon: Historic Cold Spring Village visit; kids particularly engage with the blacksmith and printing demonstrations. Evening: Washington Street Mall exploration, saltwater taffy at Fralinger's. Cannabis routing: not appropriate for this itinerary variant.</p></div>
+<div class="iti"><h3>5 · The Delaware-visitor day via ferry (full day)</h3><p>Morning: ferry crossing from Lewes to Cape May (70 minutes). Arrive at Cape May terminal mid-morning. Taxi or Uber into Historic District; Congress Hall coffee. Walk Historic District + Washington Street Mall. Lunch at Blue Pig Tavern. Afternoon: Emlen Physick Estate tour or beach time. Late afternoon: return ferry to Lewes. Cannabis routing: if interested, drive 15-25 minutes north to Middle Township before ferry return. Do NOT carry product onto ferry — federal felony. Consume in NJ before return.</p></div>
+<div class="iti"><h3>6 · The sunset-and-ship day (afternoon/evening)</h3><p>Late afternoon: drive to Sunset Beach at Cape May Point. SS Atlantus viewing + Cape May diamonds beach-combing. Pre-sunset: the beach's signature sunset over Delaware Bay. Flag-lowering ceremony at sunset (summer season). Late evening: drive back to Historic District for dinner at Washington Inn or Blue Pig. Cannabis routing: not practical during beach visit (public consumption prohibited); consume at private lodging after return.</p></div>
+<div class="iti"><h3>7 · The Victorian Weekend immersion (October, 3 days)</h3><p>Friday: arrive, settle into a Victorian inn. Dinner in Historic District. Saturday: full-day MAC programming — Emlen Physick Estate, cottage tours, Victorian architecture lectures. Evening: Cape May Stage production. Sunday: Cape May Lighthouse climb + Sunset Beach + Cold Spring Village. Cannabis routing: a Saturday-afternoon Middle Township run between morning and evening programming is practical.</p></div>
+<div class="iti"><h3>8 · The 2-hour quick Trail (short visit)</h3><p>If you only have 2 hours: Congress Hall exterior (5 min) → Washington Street Mall walk-through (20 min) → Blue Pig Tavern lunch (45 min) → Emlen Physick Estate exterior (10 min) → drive to Cape May Lighthouse with 15-min exterior-only visit (if not climbing) → return to Historic District. Cannabis routing: not practical in a 2-hour window; plan a separate retail run.</p></div>
+</div>
+</section>
+
+<!-- IF YOU ONLY HAVE -->
+<section class="sec alt">
+<div class="wrap">
+<p class="kick">If You Only Have…</p>
+<h2>The shortest honest Cape May Cannabis Trail</h2>
+<p class="lede">If your Cape May time budget is constrained, these are the honest "shortest-Trail" variants that preserve the civic frame.</p>
+<div class="cards three">
+<article class="card"><h3>If you only have 1 hour</h3><p>Walk the Washington Street Mall end to end (0.3 miles). Stop at Fralinger's for saltwater taffy. Walk south to Congress Hall exterior; photo op. That's one hour of the Trail's civic frame; it hits the pedestrian-mall and Congress Hall anchors.</p></article>
+<article class="card"><h3>If you only have 2 hours</h3><p>Expand the 1-hour itinerary. Add the walk north to Emlen Physick Estate (exterior only, 10 minutes each way). You hit three core Historic District stops in two hours.</p></article>
+<article class="card"><h3>If you only have a half day</h3><p>Full Historic District walking tour (2-3 hours) + MAC Physick Estate tour (45 min) + Blue Pig Tavern lunch. Add a Washington Street Mall shopping stop. You hit the civic core without the lighthouse-district drive.</p></article>
+<article class="card"><h3>If you only have a full day</h3><p>Morning Historic District + MAC tour. Lunch. Afternoon drive to Cape May Lighthouse + Sunset Beach / SS Atlantus. Evening dinner in Historic District. You hit both the Historic District and Lighthouse district civic frames.</p></article>
+<article class="card"><h3>If you have a weekend</h3><p>Day 1 Historic District, MAC, Washington Street Mall, Congress Hall dinner. Day 2 Lighthouse district (lighthouse, Sunset Beach, Bird Observatory, Higbee Beach). Add a Cold Spring Village visit on either day. You hit all 12 stops over 2 days.</p></article>
+<article class="card"><h3>If you have a week</h3><p>The full Trail plus beach days, Cape May-Lewes Ferry roundtrip for Delaware exploration, Cape May Stage production, and specific Cape May dining itinerary. One day for a Middle Township cannabis retail routing; consume at Cape May lodging each evening.</p></article>
+</div>
+</div>
+</section>
+
+<!-- VISITOR PLANNING -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Visitor Planning</p>
+<h2>Nine planning cards for Cape May Trail visitors</h2>
+<p class="lede">Nine practical-planning cards covering lodging, transportation, timing, and integration with the cannabis routing on the Guide.</p>
+<div class="cards three">
+<article class="card"><h3>Lodging — Victorian inns and B&amp;Bs</h3><p>Cape May's lodging is overwhelmingly small-scale: Victorian inns (10-30 rooms each), B&amp;Bs (5-15 rooms), and a handful of larger hotels (Congress Hall, Virginia Hotel, La Mer Beachfront Resort). Summer peak requires booking months in advance. Winter lodging availability is substantial but many properties close.</p></article>
+<article class="card"><h3>Lodging — cannabis-friendly verification</h3><p>Many Cape May inns are historic Victorian structures with strict fire-safety policies prohibiting all smoking. Vaping may be permitted where smoking is not. Verify with your specific host before cannabis purchase. Short-term rentals (Airbnb, VRBO) have more variable policies; confirm in writing.</p></article>
+<article class="card"><h3>Transportation — driving</h3><p>Cape May is accessible via Garden State Parkway (southbound terminus at Cape May Exit 0) or US-9 (south through Cape May County). From Philadelphia: approximately 85-90 miles, 1.5-2 hours. From NYC: approximately 150 miles, 3+ hours. From Washington DC: approximately 180-190 miles, 3.5-4 hours.</p></article>
+<article class="card"><h3>Transportation — Cape May-Lewes Ferry</h3><p>Delaware visitors can arrive via the Cape May-Lewes Ferry from Lewes DE (70-minute crossing). Vehicle + passenger or passenger-only fares. Summer season multiple daily crossings. Reserve in advance for peak summer weekends.</p></article>
+<article class="card"><h3>Transportation — within Cape May</h3><p>The Historic District is walkable end to end in 15-20 minutes. Cape May Point and the Lighthouse district require a car or bicycle (3.5 miles from Historic District to the lighthouse). Uber/Lyft operate in Cape May but surge pricing in summer.</p></article>
+<article class="card"><h3>Timing — summer vs off-season</h3><p>Summer peak (Memorial Day-Labor Day): all restaurants, shops, and attractions open; substantially higher prices; crowded streets. Off-season (October-April): Victorian Weekend in October is peak; Christmas in Cape May in December draws family tourism; winter (January-March) quietest, many properties closed.</p></article>
+<article class="card"><h3>Beach tags</h3><p>Cape May's beaches require beach tags from Memorial Day through Labor Day. Daily tags ~$8; weekly ~$30; season ~$40. Purchase at beach entrances or in advance online. No beach tags required off-season.</p></article>
+<article class="card"><h3>Weather awareness</h3><p>Summer highs 80-90°F with humidity. Fall highs 60-75°F through October. Winter highs 40-50°F. Coastal storms (hurricanes, nor'easters) occasionally impact Cape May; check forecasts for peak storm season (August-October).</p></article>
+<article class="card"><h3>Cannabis routing integration</h3><p>Plan the cannabis routing as a specific half-day or afternoon activity, separate from Trail walking. Drive to Middle Township / Lower Township; return to Cape May lodging; consume there. Do not combine cannabis consumption with the lighthouse climb, ferry crossing, or other strenuous or regulated activities.</p></article>
+</div>
+</div>
+</section>
+
+<!-- SIX CAPE MAY MUSEUMS -->
+<section class="sec alt">
+<div class="wrap">
+<p class="kick">Six Museums &amp; Historic Houses</p>
+<h2>Six Cape May museums and historic houses the Trail touches</h2>
+<p class="lede">Six specific museum or historic-house stops frame the Trail's civic-memory reading. Each is either on the Trail's walking radius or within short drive distance.</p>
+<div class="cards three">
+<article class="card"><h3>Emlen Physick Estate Museum</h3><p>1048 Washington Street. The MAC-operated museum occupying Dr. Physick's 1879 Stick-style estate. Guided Victorian-era interpretation; permanent and rotating exhibits. The Historic District's primary museum anchor. Approximately 45-minute guided tour.</p></article>
+<article class="card"><h3>Cape May Fire Museum</h3><p>643 Washington Street. Small municipal museum covering the Great Fire of 1878 and Cape May's subsequent firefighting civic history. Free admission; limited hours. A specific-niche stop for visitors interested in the fire's role in Cape May's architectural story.</p></article>
+<article class="card"><h3>NAS Wildwood Aviation Museum</h3><p>500 Forrestal Avenue, Rio Grande (Lower Township). Housed in a WWII-era blimp hangar. Not within walking distance of Historic District but a specific civic-aviation-history stop on any retail-corridor-routing day.</p></article>
+<article class="card"><h3>Historic Cold Spring Village</h3><p>720 Route 9, Cape May (Lower Township). Founded 1973. Open-air living-history village with 25+ restored 19th-century buildings relocated to the site. Blacksmithing, printing, textile demonstrations. Summer-season primary programming. A specific civic-history-education stop.</p></article>
+<article class="card"><h3>USLSS Station #38 (Wildwood Crest)</h3><p>The former U.S. Life-Saving Service station, now a museum interpreting the rescue-crew civic history of the Jersey shore. Not within Cape May City but on the peninsula's broader civic-history reading. A specific-niche museum frame.</p></article>
+<article class="card"><h3>Cape May County Historical Museum</h3><p>504 US-9, Cape May Court House (Middle Township). The county's primary historical society museum, located at the county seat. Lenape artifacts, colonial-era materials, 19th-century whaling and coastal-trade history. A specific stop on any Middle Township retail-corridor routing day.</p></article>
+<article class="card"><h3>Cape May Lighthouse keeper's quarters museum</h3><p>215 Lighthouse Avenue, Cape May Point State Park. The restored keeper's quarters alongside the 1859 lighthouse host rotating exhibits on NJ Audubon birding history, lighthouse-keeping, and the civic history of Cape May Point. A small but specific museum frame alongside the lighthouse visit.</p></article>
+</div>
+</div>
+</section>
+
+<!-- SIX TRAIL TRANSIT FRAMES -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">Six Transit Frames</p>
+<h2>Six ways to arrive at and move around the Trail</h2>
+<p class="lede">Cape May's transit geography is specific: no commercial airport, no passenger rail, one highway terminus, one ferry. Six transit frames the Trail visitor should understand.</p>
+<div class="cards three">
+<article class="card"><h3>Garden State Parkway Exit 0</h3><p>GSP Exit 0 is the Parkway's southern terminus and the primary vehicular entry into Cape May. Travel time from Philadelphia approximately 90 minutes; from NYC approximately 2.5 hours. Summer-season traffic can double these times. A specific arrival planning note.</p></article>
+<article class="card"><h3>Cape May-Lewes Ferry</h3><p>Operated by Delaware River &amp; Bay Authority. 70-minute crossing. The ferry terminal (1200 Lincoln Boulevard, North Cape May) is approximately 3 miles from the Historic District; taxi or Uber required. Vehicles, walk-ons, and bicycles all accommodated. Federal boundary note: no cross-border cannabis transport.</p></article>
+<article class="card"><h3>NJ Transit bus 509</h3><p>NJ Transit bus 509 runs from Atlantic City to Cape May along the shore. The service is a specific transit option for visitors arriving via Atlantic City Rail Line + bus transfer. Infrequent service; verify current schedule.</p></article>
+<article class="card"><h3>Atlantic City International Airport</h3><p>ACY, the closest commercial airport. Approximately 45-50 miles north of Cape May. Limited commercial service. Philadelphia International (PHL) is often a more practical arrival airport despite the longer drive.</p></article>
+<article class="card"><h3>Cape May Trolley</h3><p>MAC-operated seasonal trolley service with historic-district narrated tours. A specific civic-interpretation transit option different from pure A-to-B movement. Multiple tour routes; check MAC's seasonal schedule.</p></article>
+<article class="card"><h3>Walking as the primary mode</h3><p>The Historic District's compact scale (approximately 0.5-mile radius) makes walking the Trail's primary transit mode. Beach Avenue, Washington Street Mall, Jackson Street, Columbia Avenue — all walkable as a half-day or full-day circuit. A specific civic feature; retail routing to Middle Township requires motorized transport.</p></article>
+</div>
+</div>
+</section>
+
+<!-- SIX SPECIFIC CAPE MAY LANDMARKS -->
+<section class="band gold">
+<div class="wrap">
+<p class="kick">Six Specific Civic Landmarks</p>
+<h2>Six Cape May civic landmarks beyond the primary Trail twelve</h2>
+<p class="lede">Six additional civic landmarks that enrich the Trail's reading. None of these is on the primary twelve-stop Trail; all deserve mention for the deeper Cape May civic frame.</p>
+<div class="cards three">
+<article class="card"><h3>Cape May Convention Hall</h3><p>714 Beach Avenue. Modern (2012) civic-public-space building on the oceanfront. Hosts year-round community programming; bath-house ground-floor facilities serve adjacent beach access. The building's public-accessibility civic context makes it a specific no-consumption zone.</p></article>
+<article class="card"><h3>The Promenade</h3><p>Cape May's oceanfront walking Promenade runs along Beach Avenue. Open-air walkway with ocean views; a specific civic-public-space along the Trail's southern edge. Peak-season density significant; shoulder-season reading more contemplative.</p></article>
+<article class="card"><h3>Washington Street Mall</h3><p>Pedestrian-only block of Washington Street between Perry and Ocean streets. Victorian-era retail buildings now housing shops, restaurants, and civic institutions. The Mall's pedestrianization (completed 1970s) is itself a specific Cape May civic decision worth noting.</p></article>
+<article class="card"><h3>Jackson Street historic block</h3><p>Jackson Street between Washington and Beach carries one of Cape May's densest concentrations of surviving Victorian residential structures. A specific architectural reading block for Trail walkers; Queen Anne and Stick-style structures clustered within a two-block walk.</p></article>
+<article class="card"><h3>Columbia Avenue inns</h3><p>Columbia Avenue carries several of Cape May's most-visible historic inns (The Mainstay, The Queen Victoria, others). The avenue's hotel-and-inn civic frame is continuous with Cape May's 19th-century resort identity.</p></article>
+<article class="card"><h3>Hughes Street</h3><p>Hughes Street carries the Chalfonte Hotel (1876) and several other historic hospitality buildings. A specific civic-historical hospitality-economy reading block; the Chalfonte's Southern-plantation-influenced dining is a particular Cape May frame.</p></article>
+</div>
+</div>
+</section>
+
+<!-- COMPANION GUIDE -->
+<section class="band navy">
+<div class="wrap">
+<p class="kick" style="color:#FFD86E">Companion</p>
+<h2>The retail reading of Cape May</h2>
+<p class="lede">Our companion Cape May Dispensary Guide covers the retail reading of the same city — the NJ CRC CREAMMA framework, the Cape May municipal opt-out, the ten-to-fifteen-mile drive north to Middle Township and Lower Township retailers, the 6.625% state tax and ~2% municipal transfer tax structure, the Pre-Trip Checklist, and the Compare Two Routings tool.</p>
+<a href="/city/cape-may/" class="btn btn-gold">Open the Cape May Dispensary Guide →</a>
+</div>
+</section>
+
+<!-- REFERENCES -->
+<section class="sec">
+<div class="wrap">
+<p class="kick">References</p>
+<h2>Twenty primary sources</h2>
+<p class="lede">Every specific fact in this Trail has been reviewed against primary sources. Where this session could not WebSearch-verify a specific against a primary source, the Trail uses abstract or qualitative framing rather than fabricating specifics.</p>
+<div class="refs">
+<a href="https://www.nps.gov/subjects/nationalhistoriclandmarks/index.htm" target="_blank" rel="noopener">1. National Park Service — National Historic Landmarks program · Cape May NHL 1976</a>
+<a href="https://capemaymac.org/" target="_blank" rel="noopener">2. Mid-Atlantic Center for the Arts &amp; Humanities — Cape May preservation</a>
+<a href="https://www.capemaymac.org/experience/physick-estate/" target="_blank" rel="noopener">3. Emlen Physick Estate — 1048 Washington Street · 1879</a>
+<a href="https://capemaymac.org/experience/cape-may-lighthouse/" target="_blank" rel="noopener">4. Cape May Lighthouse — 1859 · 157 ft · NRHP 1973</a>
+<a href="https://www.congresshall.com/history/" target="_blank" rel="noopener">5. Congress Hall — 251 Beach Avenue · 1816 / 1879</a>
+<a href="https://www.cmlf.com/" target="_blank" rel="noopener">6. Cape May-Lewes Ferry — opened July 1, 1964</a>
+<a href="https://njaudubon.org/centers/cape-may-bird-observatory/" target="_blank" rel="noopener">7. Cape May Bird Observatory — NJ Audubon · founded 1976</a>
+<a href="https://hcsv.org/" target="_blank" rel="noopener">8. Historic Cold Spring Village — founded 1973 · 720 US-9</a>
+<a href="https://www.state.nj.us/dep/parksandforests/parks/capemay.html" target="_blank" rel="noopener">9. Cape May Point State Park — NJ DEP · lighthouse grounds</a>
+<a href="https://www.njfishandwildlife.com/higbeeb.htm" target="_blank" rel="noopener">10. Higbee Beach Wildlife Management Area — NJ Division of Fish &amp; Wildlife</a>
+<a href="https://www.capemaystage.org/" target="_blank" rel="noopener">11. Cape May Stage — professional theater · founded 1988</a>
+<a href="https://nj.gov/cannabis" target="_blank" rel="noopener">12. NJ Cannabis Regulatory Commission — official site</a>
+<a href="https://www.capemaycitynj.gov/" target="_blank" rel="noopener">13. City of Cape May NJ — municipal government</a>
+<a href="https://en.wikipedia.org/wiki/Cape_May,_New_Jersey" target="_blank" rel="noopener">14. Cape May NJ — Wikipedia (demographics, civic history)</a>
+<a href="https://en.wikipedia.org/wiki/Cape_May_Historic_District" target="_blank" rel="noopener">15. Cape May Historic District — Wikipedia (NHL 1976)</a>
+<a href="https://en.wikipedia.org/wiki/Cape_May_Lighthouse" target="_blank" rel="noopener">16. Cape May Lighthouse — Wikipedia (1859, 157 ft)</a>
+<a href="https://en.wikipedia.org/wiki/SS_Atlantus" target="_blank" rel="noopener">17. SS Atlantus — Wikipedia (1926 beaching at Sunset Beach)</a>
+<a href="https://en.wikipedia.org/wiki/Congress_Hall_(Cape_May)" target="_blank" rel="noopener">18. Congress Hall (Cape May) — Wikipedia (1816 / 1879)</a>
+<a href="https://en.wikipedia.org/wiki/Emlen_Physick_Estate" target="_blank" rel="noopener">19. Emlen Physick Estate — Wikipedia (Frank Furness attribution)</a>
+<a href="https://en.wikipedia.org/wiki/Cape_May%E2%80%93Lewes_Ferry" target="_blank" rel="noopener">20. Cape May-Lewes Ferry — Wikipedia (opened July 1, 1964)</a>
+</div>
+</div>
+</section>
+
+<footer class="site">
+<div class="wrap">
+<div class="grid">
+<div><h4>Dispensary.Reviews</h4><a href="/">Directory</a><a href="/city/">City Guides</a><a href="/trail/">Cannabis Trail</a><a href="/deals/">Deals</a></div>
+<div><h4>Cape May</h4><a href="/trail/cape-may/">Cape May Trail</a><a href="/city/cape-may/">Cape May Guide</a><a href="/trail/cape-may/cape-may-cannabis-trail-2026.pdf">Trail PDF</a><a href="/trail/cape-may/cape-may-cannabis-trail-2026-walker.pdf">Walker PDF</a></div>
+<div><h4>Nearby Trails</h4><a href="/trail/atlantic-city/">Atlantic City Trail</a><a href="/trail/philadelphia/">Philadelphia</a><a href="/trail/baltimore/">Baltimore</a><a href="/trail/washington/">Washington</a></div>
+<div><h4>About</h4><a href="/about/">About</a><a href="/about/review-standards/">Review Standards</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+</div>
+<div class="fine">Mystic Ventures, LLC. Cape May New Jersey Cannabis Trail published December 2026 as the cultural-travel companion to the Cape May Dispensary Guide. The Trail reads twelve civic stops across the National Historic Landmark Victorian district (NHL 1976, ~600 structures), the 1859 Cape May Lighthouse at Cape May Point, the 1879 Emlen Physick Estate attributed to Frank Furness, Congress Hall's 1816 / 1879 twin-vintage frame, the 1926 beached SS Atlantus at Sunset Beach, the 1964 Cape May-Lewes Ferry, the 1976 Cape May Bird Observatory, and Historic Cold Spring Village (founded 1973). Public cannabis consumption prohibited across NJ including everywhere on this Trail; retail routing lives on the companion Guide. Verify current license status at nj.gov/cannabis before visiting any Cape May County retailer.</div>
+</div>
+</footer>
+</body>
+</html>

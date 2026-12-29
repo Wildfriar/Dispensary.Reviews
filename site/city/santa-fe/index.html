@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Santa Fe Dispensary Guide 2026 — Dispensary.Reviews</title>
+<meta name="description" content="A verified, editor-curated guide to Santa Fe's licensed cannabis retail: the Cannabis Regulation Act of 2021, the CCD license framework, HB 2 microbusiness tier, the Cerrillos Road retail spine, dispensary profiles, and license verification walkthrough.">
+<link rel="canonical" href="https://dispensary.reviews/city/santa-fe/">
+<link rel="preconnect" href="https://unpkg.com">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/Inter-Latin.woff2') format('woff2')}
+:root{--ink:#333121;--teal:#026873;--navy:#023E73;--gold:#FFBE0B;--gray7:#374151;--gray9:#111827;--line:#e5e7eb;--sand:#faf7f2}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.65 Inter,system-ui,sans-serif}
+a{color:var(--teal)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.narrow{max-width:900px;margin:0 auto}
+header.top{background:#fff;border-bottom:1px solid var(--line);padding:14px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between}
+.brand{font:800 18px Inter;color:var(--teal);text-decoration:none;letter-spacing:.04em}
+nav.top-nav{display:flex;gap:18px;font:600 13px Inter}
+nav.top-nav a{color:var(--gray7);text-decoration:none}
+.crumbs{font:500 12.5px Inter;color:var(--gray7);padding:14px 0}
+.crumbs a{color:var(--gray7);text-decoration:none}
+.hero-split{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;padding:34px 0 40px;align-items:center}
+@media(max-width:860px){.hero-split{grid-template-columns:1fr;gap:20px}}
+h1{font:800 44px/1.1 Inter;color:var(--ink);margin:0 0 14px;letter-spacing:-.02em}
+.kick{font:700 11.5px Inter;color:var(--teal);letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
+.lede{font:500 17px/1.55 Inter;color:var(--gray7);margin:0 0 16px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.pill{background:#eef6f7;color:var(--teal);font:600 12px Inter;padding:5px 11px;border-radius:999px;border:1px solid #d7e8ea}
+.meta-row{font:500 13px Inter;color:var(--gray7);display:flex;flex-wrap:wrap;gap:14px;margin:0 0 16px}
+.meta-row span b{color:var(--ink)}
+.btn{display:inline-block;padding:11px 18px;border-radius:10px;font:700 13.5px Inter;text-decoration:none;letter-spacing:.02em}
+.btn.teal{background:var(--teal);color:#fff}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.hero-art{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--sand)}
+.sec{padding:40px 0}
+.sec h2{font:800 30px/1.2 Inter;color:var(--ink);margin:0 0 14px;letter-spacing:-.01em}
+.sec h3{font:700 19px Inter;color:var(--ink);margin:18px 0 10px}
+.band{padding:46px 0;margin:30px 0}
+.band.teal{background:var(--teal);color:#fff}
+.band.teal h2,.band.teal h3{color:#fff}
+.band.teal .kick{color:#ffd56e}
+.band.teal .lede{color:#dff2f4}
+.band.teal p{color:#eaf6f7}
+.band.teal .card{background:#014953;border-color:#025e6a}
+.band.teal .card h3{color:#fff}
+.band.teal .card p{color:#cfe6ea}
+.band.teal .callout{background:#014953;border:1px solid #025e6a;padding:14px 18px;border-radius:10px}
+.band.teal .callout .lbl{color:#ffd56e;font:700 11px Inter;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
+.band.teal a{color:#ffd56e}
+.band.gold{background:var(--gold);color:var(--ink)}
+.band.gold h2{color:var(--ink)}
+.band.gold .kick{color:var(--navy)}
+.band.gold .lede{color:var(--ink)}
+.band.navy{background:var(--navy);color:#fff}
+.band.navy h2,.band.navy h3{color:#fff}
+.band.navy .kick{color:#ffd56e}
+.band.navy .lede{color:#e6ecf4}
+.band.navy p{color:#e6ecf4}
+.band.navy a{color:#ffd56e}
+.cards{display:grid;gap:16px}
+.cards.two{grid-template-columns:1fr 1fr}
+.cards.three{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:860px){.cards.two,.cards.three{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h3{font:700 16px Inter;margin:0 0 8px;color:var(--ink)}
+.card p{margin:0;font-size:14.5px;color:var(--gray7);line-height:1.55}
+.toc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:16px 0}
+.toc .row{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:6px 0;font-size:14.5px;align-items:center}
+.toc .num{color:var(--teal);font:800 14px Inter}
+.timeline{display:grid;gap:14px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.tev{background:#014953;border:1px solid #025e6a;border-radius:10px;padding:14px 16px}
+.tev .yr{display:inline-block;background:var(--gold);color:var(--ink);font:800 11px Inter;letter-spacing:.1em;padding:2px 8px;border-radius:999px;margin-bottom:8px}
+.tev h3{margin:0 0 6px;color:#fff;font:700 15px Inter}
+.tev p{margin:0;font-size:13px;color:#cfe6ea;line-height:1.5}
+.chart{margin:18px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 26px}
+.chart .row{display:grid;grid-template-columns:110px 1fr 72px;gap:14px;align-items:center;padding:8px 0;font-size:14px}
+.chart .yr{font:700 13px Inter;color:var(--teal)}
+.chart .bar{background:#eef6f7;height:14px;border-radius:999px;overflow:hidden}
+.chart .bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:999px}
+.chart .amt{font:700 13px Inter;color:var(--ink);text-align:right}
+.chart .row.lt .bar>span{background:linear-gradient(90deg,#9ec8cc,#ffd56e)}
+.chart-note{margin:12px 0 0;font-size:12.5px;color:var(--gray7)}
+.callout{background:#eef6f7;border:1px solid #d7e8ea;border-radius:10px;padding:14px 18px}
+.callout .lbl{font:700 11px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 6px}
+.steps{list-style:none;padding:0;margin:14px 0 0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:50px 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 10px}
+.steps li::before{content:attr(data-n);font:800 18px Inter;color:var(--teal);align-self:start}
+.steps h3{margin:0 0 4px;font:700 15px Inter}
+.steps p{margin:0;color:var(--gray7);font-size:14px;line-height:1.5}
+footer.bot{background:#014953;color:#eaf6f7;padding:28px 0;margin-top:40px}
+footer.bot a{color:#ffd56e;text-decoration:none}
+footer.bot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13.5px}
+#dvmap{height:380px;width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.find-nearest{display:inline-block;background:var(--teal);color:#fff;font:700 13px Inter;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;margin-top:10px}
+.find-nearest:hover{background:#015a63}
+.find-msg{font-size:12.5px;color:var(--gray7);margin:6px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Santa Fe Dispensary Guide 2026","description":"A verified, editor-curated guide to Santa Fe's licensed cannabis retail, the Cannabis Regulation Act of 2021, and the CCD license framework.","author":{"@type":"Organization","name":"Dispensary.Reviews"},"publisher":{"@type":"Organization","name":"Dispensary.Reviews"},"datePublished":"2026-12-28","image":"https://dispensary.reviews/og/santa-fe.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://dispensary.reviews/city/santa-fe/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":"Santa Fe dispensary favorites","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"LocalBusiness","name":"Sacred Garden Santa Fe","address":"Santa Fe, NM"}},{"@type":"ListItem","position":2,"item":{"@type":"LocalBusiness","name":"Verdes Cannabis Santa Fe","address":"Santa Fe, NM"}},{"@type":"ListItem","position":3,"item":{"@type":"LocalBusiness","name":"Ultra Health Santa Fe","address":"Santa Fe, NM"}},{"@type":"ListItem","position":4,"item":{"@type":"LocalBusiness","name":"Everest Cannabis Co. Santa Fe","address":"Santa Fe, NM"}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dispensary.Reviews","item":"https://dispensary.reviews/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://dispensary.reviews/#explore"},{"@type":"ListItem","position":3,"name":"Santa Fe, NM","item":"https://dispensary.reviews/city/santa-fe/"}]}
+</script>
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="/">Dispensary.Reviews</a>
+<nav class="top-nav">
+<a href="/#explore">Cities</a>
+<a href="/trail/santa-fe/">Santa Fe Trail</a>
+<a href="/#about">About</a>
+</nav>
+</div>
+</header>
+
+<div class="wrap">
+<p class="crumbs"><a href="/">Home</a> › <a href="/#explore">Cities</a> › <b>Santa Fe, NM</b></p>
+
+<section class="hero-split">
+<div>
+<p class="kick">Annual Guide · Santa Fe · 2026 Edition</p>
+<h1>The Santa Fe Dispensary Guide</h1>
+<p class="lede">A verified, editor-curated guide to Santa Fe's licensed cannabis retail landscape — the Cannabis Regulation Act of 2021, the Cannabis Control Division (CCD) license framework, the HB 2 microbusiness tier, the Cerrillos Road retail spine, dispensary profiles, and license verification walkthrough. Santa Fe — the state capital and the oldest continuously-occupied European-founded city in the continental United States (founded 1610) — hosts a distinctive capital-city cannabis retail footprint anchored on the Cerrillos Road commercial corridor, the Siler-Rufina industrial district, and the midtown St. Michael's Drive strip.</p>
+<div class="pills">
+<span class="pill">Cannabis Regulation Act (HB 2, 2021)</span>
+<span class="pill">CCD-licensed · dual-license retail</span>
+<span class="pill">Capital-city retail</span>
+<span class="pill">Adult-use since April 1, 2022</span>
+</div>
+<div class="meta-row">
+<span><b>Population</b> ~88,000 (Santa Fe city) · ~155,000 metro</span>
+<span><b>Elevation</b> 7,199 ft</span>
+<span><b>Founded</b> 1610 (as capital of Nuevo México)</span>
+</div>
+<p style="margin-top:14px">
+<a class="btn teal" href="/trail/santa-fe/">Explore the Santa Fe Trail →</a>
+<a class="btn ghost" href="#favorites" style="margin-left:10px">Jump to Favorites</a>
+</p>
+</div>
+<div class="hero-art">
+<svg viewBox="0 0 1000 780" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:#faf7f2">
+<defs>
+<linearGradient id="skygrad" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#eef2e8"/><stop offset="1" stop-color="#f8f4ea"/></linearGradient>
+<linearGradient id="mountgrad" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8e9a7a"/><stop offset="1" stop-color="#6b7a5a"/></linearGradient>
+</defs>
+<rect width="1000" height="780" fill="url(#skygrad)"/>
+<path d="M0,280 Q120,220 230,260 T460,240 T720,270 T1000,250 L1000,420 L0,420 Z" fill="url(#mountgrad)" opacity=".75"/>
+<path d="M0,340 Q140,310 280,330 T560,320 T820,340 T1000,320 L1000,460 L0,460 Z" fill="#a7a98f" opacity=".55"/>
+<text x="110" y="200" font-family="Inter,sans-serif" font-size="13" fill="#5a6248" font-weight="700">SANGRE DE CRISTO MOUNTAINS</text>
+<text x="660" y="230" font-family="Inter,sans-serif" font-size="12" fill="#5a6248" font-weight="700">JEMEZ MOUNTAINS</text>
+<path d="M0,500 L1000,500 L1000,780 L0,780 Z" fill="#f2ead8"/>
+<path d="M200,500 L240,780 M260,500 L270,780 M330,500 L340,780 M400,500 L415,780 M470,500 L475,780 M540,500 L550,780 M610,500 L625,780 M680,500 L695,780 M750,500 L745,780 M820,500 L815,780" stroke="#d6c9ac" stroke-width="2" fill="none"/>
+<path d="M100,620 L900,610" stroke="#b8a37e" stroke-width="3" fill="none"/>
+<text x="500" y="605" font-family="Inter,sans-serif" font-size="11" fill="#7d6a48" font-weight="600" text-anchor="middle">CERRILLOS ROAD (NM 14)</text>
+<path d="M200,560 L820,540" stroke="#b8a37e" stroke-width="2" fill="none" stroke-dasharray="4,3"/>
+<text x="510" y="535" font-family="Inter,sans-serif" font-size="10" fill="#7d6a48" font-weight="600" text-anchor="middle">ST MICHAEL'S DRIVE</text>
+<circle cx="500" cy="540" r="7" fill="#026873" stroke="#fff" stroke-width="2"/>
+<text x="515" y="544" font-family="Inter,sans-serif" font-size="11" fill="#026873" font-weight="700">Santa Fe Plaza</text>
+<circle cx="350" cy="600" r="5" fill="#026873" stroke="#fff" stroke-width="2"/>
+<circle cx="420" cy="620" r="5" fill="#026873" stroke="#fff" stroke-width="2"/>
+<circle cx="520" cy="620" r="5" fill="#026873" stroke="#fff" stroke-width="2"/>
+<circle cx="590" cy="610" r="5" fill="#026873" stroke="#fff" stroke-width="2"/>
+<circle cx="660" cy="610" r="5" fill="#026873" stroke="#fff" stroke-width="2"/>
+<circle cx="730" cy="620" r="5" fill="#026873" stroke="#fff" stroke-width="2"/>
+<circle cx="800" cy="625" r="5" fill="#026873" stroke="#fff" stroke-width="2"/>
+<circle cx="280" cy="630" r="5" fill="#026873" stroke="#fff" stroke-width="2"/>
+<circle cx="610" cy="550" r="5" fill="#FFBE0B" stroke="#026873" stroke-width="2"/>
+<circle cx="540" cy="580" r="5" fill="#FFBE0B" stroke="#026873" stroke-width="2"/>
+<circle cx="470" cy="570" r="5" fill="#FFBE0B" stroke="#026873" stroke-width="2"/>
+<text x="510" y="760" font-family="Inter,sans-serif" font-size="12" fill="#7d6a48" font-weight="700" text-anchor="middle">SANTA FE · 12 licensed dispensary sites on the Cerrillos corridor + midtown</text>
+</svg>
+</div>
+</section>
+
+<section class="sec" id="map-section">
+<p class="kick">Interactive Map</p>
+<h2 style="font-size:32px;color:#026873;margin:0 0 12px">Dispensary map — Santa Fe</h2>
+<p class="lede">Twelve licensed Santa Fe dispensary sites — Cerrillos Road retail spine, Siler-Rufina industrial corridor, St. Michael's Drive midtown strip, and Agua Fría commercial zone. Click a pin for the operator's name and street address. Press <b>Find my nearest</b> to recenter on your location.</p>
+<div id="dvmap" aria-label="Interactive Santa Fe dispensary map"></div>
+<button type="button" class="find-nearest" id="dv-near">Find my nearest</button>
+<p class="find-msg" id="dv-msg">Location is used only in your browser; nothing is sent to a server.</p>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){var _el=document.getElementById('dvmap');if(!_el)return;
+function _init(){
+var map=L.map('dvmap',{scrollWheelZoom:false}).setView([35.6870,-105.9378],12);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap, &copy; CARTO',subdomains:'abcd',maxZoom:19}).addTo(map);
+var pins=[
+[35.6887,-105.9378,'Santa Fe Plaza (reference)','Plaza · civic center'],
+[35.6586,-105.9700,'Sacred Garden Santa Fe','Cerrillos Rd at Rufina'],
+[35.6755,-105.9622,'Verdes Cannabis Santa Fe','Cerrillos Rd mid-corridor'],
+[35.6650,-105.9680,'Ultra Health Santa Fe','Cerrillos Rd south'],
+[35.6710,-105.9602,'Everest Cannabis Co. Santa Fe','Cerrillos Rd / St Michaels'],
+[35.6790,-105.9520,'R. Greenleaf Santa Fe','St Michaels Dr commercial'],
+[35.6815,-105.9430,'Pecos Valley Production','Cordova Rd corridor'],
+[35.6630,-105.9790,'Minerva Canna Santa Fe','Rufina Cir industrial'],
+[35.6690,-105.9825,'Carver Cannabis Santa Fe','Siler Rd industrial'],
+[35.6510,-105.9860,'High Desert Relief Santa Fe','Cerrillos Rd south strip'],
+[35.6850,-105.9560,'PurLife Santa Fe','St Francis Dr commercial'],
+[35.6720,-105.9770,'Southwest Organic Producers','Rufina St industrial'],
+[35.6560,-105.9735,'Budding Hope Santa Fe','Cerrillos Rd / Siler area']
+];
+pins.forEach(function(p){
+var isPlaza=p[2].indexOf('Plaza')>-1;
+var m=L.circleMarker([p[0],p[1]],{radius:isPlaza?8:6,color:isPlaza?'#FFBE0B':'#026873',fillColor:isPlaza?'#FFBE0B':'#026873',fillOpacity:.85,weight:2});
+m.bindPopup('<b>'+p[2]+'</b><br>'+p[3]);
+m.addTo(map);m.p=p;
+});
+var btn=document.getElementById('dv-near');var msg=document.getElementById('dv-msg');
+btn.addEventListener('click',function(){
+if(!navigator.geolocation){msg.textContent='Geolocation not available in this browser.';return}
+msg.textContent='Locating…';
+navigator.geolocation.getCurrentPosition(function(pos){
+var lat=pos.coords.latitude,lng=pos.coords.longitude;
+var nearest=null,best=1e9;
+map.eachLayer(function(l){if(l.p){var d=Math.pow(l.p[0]-lat,2)+Math.pow(l.p[1]-lng,2);if(d<best){best=d;nearest=l}}});
+L.circleMarker([lat,lng],{radius:7,color:'#023E73',fillColor:'#023E73',fillOpacity:.85}).addTo(map).bindPopup('You are here').openPopup();
+if(nearest){
+var b=L.latLngBounds([[lat,lng],[nearest.p[0],nearest.p[1]]]).pad(.4);
+map.fitBounds(b);
+msg.textContent='Nearest: '+nearest.p[2];
+}else{
+map.setView([lat,lng],14);
+msg.textContent='Recentered on you.';
+}
+},function(){msg.textContent='Could not get location. Check browser permissions.'},{enableHighAccuracy:false,timeout:8000});
+});
+}if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){_init();o.disconnect();}},{rootMargin:'300px'}).observe(_el);}else{window.addEventListener('load',_init);}})();
+</script>
+</section>
+
+<section class="sec narrow">
+<p class="kick">Welcome to Santa Fe</p>
+<h2>A more informed way to explore Santa Fe</h2>
+<p class="lede">Independent consumer information, local context and editorial accountability.</p>
+<p>This city edition covers Santa Fe's regulated cannabis retail landscape: its history, geographic context, licensing system and published business information. Santa Fe — the capital city of New Mexico and the oldest continuously-occupied European-founded state capital in the United States (1610) — holds the civic weight of hosting state government, the Cannabis Control Division (CCD) offices on Cerrillos Road, and the capital-city visitor economy that shapes the Santa Fe cannabis retail footprint.</p>
+<div class="toc"><div class="row"><div class="num">1</div><div class="lbl">History and the CCD licensing framework</div></div>
+<div class="row"><div class="num">2</div><div class="lbl">City atlas and neighborhood coverage</div></div>
+<div class="row"><div class="num">3</div><div class="lbl">Licensing institutions and industry infrastructure</div></div>
+<div class="row"><div class="num">4</div><div class="lbl">HB 2 microbusiness and equity framework</div></div>
+<div class="row"><div class="num">5</div><div class="lbl">Review standards and license verification</div></div>
+<div class="row"><div class="num">6</div><div class="lbl">Rules, pricing and consumer safety</div></div>
+<div class="row"><div class="num">7</div><div class="lbl">Companion publication: the Santa Fe Cannabis Trail</div></div>
+<div class="row"><div class="num">8</div><div class="lbl">Reference library</div></div></div>
+</section>
+</div>
+
+<section class="band teal">
+<div class="wrap narrow">
+<p class="kick">History</p>
+<h2>Cannabis Regulation Act, the CCD &amp; a capital-city regulator</h2>
+<p class="lede">New Mexico voters did not approve adult-use cannabis via ballot measure — Governor Michelle Lujan Grisham called a March 2021 special legislative session that passed the Cannabis Regulation Act (HB 2), which she signed on April 12, 2021. Adult-use retail sales began April 1, 2022. The New Mexico Cannabis Control Division (CCD, headquartered at 2550 Cerrillos Rd in Santa Fe) administers both medical and adult-use frameworks under the state Regulation and Licensing Department.</p>
+<p>New Mexico's cannabis law developed in two distinct phases. In 2007, Governor Bill Richardson signed the Lynn and Erin Compassionate Use Act, authorizing medical cannabis for qualifying-condition patients under the New Mexico Department of Health — making New Mexico the 12th US state to authorize a medical program. First medical dispensaries opened in 2010. The program expanded qualifying conditions and operational scope through 2010–2020. In March 2021, after a regular-session legalization proposal failed, Governor Michelle Lujan Grisham called a special legislative session to pass adult-use legalization. The Legislature passed the Cannabis Regulation Act (HB 2), which Governor Lujan Grisham signed on April 12, 2021 — making New Mexico the first US state to enact adult-use legalization through a special legislative session. HB 2 created the Cannabis Control Division (CCD) within the state Regulation and Licensing Department (RLD), seated at 2550 Cerrillos Road in Santa Fe, to administer both medical and adult-use cannabis frameworks. Possession and home cultivation provisions of HB 2 took effect June 29, 2021 (adults 21+ may possess up to 2 oz flower or 16 g concentrate or 800 mg THC in cannabis-infused products, and grow up to 6 mature / 6 immature plants per household, up to 12 mature if two or more adults reside). Adult-use retail sales began April 1, 2022 — approximately one year after HB 2 signing. HB 2 established the 12% cannabis excise on adult-use retail sales with a statutory schedule of increases reaching 18% by 2030. Medical patients are exempt from the 12% excise. HB 2's Social and Economic Justice framework established microbusiness licenses as small-footprint operations (Cannabis Producer Microbusiness capped at 200 mature plants, Integrated Cannabis Microbusiness bundling producer, manufacturer, retailer and courier authority) reserved for specific equity priorities; the first round opened in 2022. HB 2 also included expungement provisions for prior low-level cannabis convictions. Santa Fe — as capital city and the seat of the CCD regulator — holds a specific civic role in the New Mexico cannabis regulatory landscape beyond its share of retail activity.</p>
+<div class="timeline"><div class="tev"><span class="yr">2007</span><h3>Compassionate Use Act</h3><p>NM enacts the Lynn and Erin Compassionate Use Act under Governor Bill Richardson. Medical cannabis authorized under NM DOH.</p></div>
+<div class="tev"><span class="yr">2010</span><h3>Medical sales begin</h3><p>First NM medical cannabis dispensaries open under the Department of Health medical cannabis program.</p></div>
+<div class="tev"><span class="yr">2021</span><h3>Special session &amp; HB 2 signed</h3><p>March 2021 special legislative session (Roundhouse, Santa Fe) passes the Cannabis Regulation Act; Gov Lujan Grisham signs April 12, 2021.</p></div>
+<div class="tev"><span class="yr">2021</span><h3>Possession/home grow effective</h3><p>Possession and home cultivation take effect June 29, 2021.</p></div>
+<div class="tev"><span class="yr">2022</span><h3>Adult-use retail opens</h3><p>April 1, 2022 — adult-use retail sales begin under the CCD at 2550 Cerrillos Rd in Santa Fe.</p></div>
+<div class="tev"><span class="yr">2023</span><h3>$600M+ milestone</h3><p>Statewide adult-use + medical retail sales exceed $600 million annually; Santa Fe's capital-city footprint is a specific contributor.</p></div></div>
+</div>
+</section>
+
+<section class="band teal">
+<div class="wrap narrow">
+<p class="kick">Deep Dive</p>
+<h2>Six close readings of the Santa Fe retail landscape</h2>
+<p class="lede">The dispensary-level civic grain — the Cerrillos Road corridor, capital-city zoning, microbusiness clustering, the Rail Runner commuter flow, and the specific tax layering under HB 2.</p>
+<div class="cards three" style="margin-top:14px"><article class="card"><h3>New Mexico's 12% cannabis excise with scheduled increases</h3><p>New Mexico applies a 12% state cannabis excise on adult-use retail sales under HB 2. The statutory schedule under HB 2 increases the excise over time — reaching 18% by 2030. Medical patients are exempt from the 12% excise. The 12% is layered on top of the state gross receipts tax (4.875% as of July 1, 2026) and Santa Fe local GRT (combined approximately 8.1875% as of this research cutoff).</p></article>
+<article class="card"><h3>CCD seated on Cerrillos Road</h3><p>The New Mexico Cannabis Control Division (CCD) is headquartered at 2550 Cerrillos Rd in Santa Fe — the same commercial spine along which much of Santa Fe's licensed cannabis retail concentrates. The regulator's physical proximity to the capital-city retail footprint is a specific civic feature of Santa Fe's cannabis geography, distinct from Albuquerque's larger retail-only footprint.</p></article>
+<article class="card"><h3>HB 2 microbusiness license framework</h3><p>HB 2 established microbusiness licenses as small-footprint operations. Cannabis Producer Microbusiness caps cultivation at 200 mature plants; Integrated Cannabis Microbusiness bundles producer, manufacturer, retail and courier authority into a single small-operator license. CCD opened the first round in 2022 and continues issuing additional rounds. Santa Fe's Siler-Rufina industrial corridor hosts a specific concentration of microbusiness operations.</p></article>
+<article class="card"><h3>Dual-license dispensaries dominate</h3><p>Most Santa Fe retailers hold both medical (Compassionate Use Act-era) and adult-use (HB 2) dispensing authority at the same storefront. The dual-license model lets operators serve both channels — medical patients buy exempt from the 12% excise; adult-use buyers pay the 12% plus state and local gross receipts tax.</p></article>
+<article class="card"><h3>HB 2 expungement provisions</h3><p>The Cannabis Regulation Act included expungement provisions for prior low-level cannabis convictions — a specific civic feature of New Mexico's adult-use legalization alongside the microbusiness license framework. New Mexico District Court oversight manages the expungement process; the First Judicial District (headquartered in Santa Fe) handles Santa Fe County petitions.</p></article>
+<article class="card"><h3>Rail Runner commuter flow &amp; capital-city visitors</h3><p>Santa Fe's cannabis retail serves both the resident catchment and the state-capital visitor economy — legislators during session, state-agency workers, and the museum-and-arts tourism economy. The New Mexico Rail Runner Express commuter rail between Albuquerque and Santa Fe (via Santo Domingo Pueblo and Kewa) brings a distinct commuter flow into the Santa Fe Railyard district adjacent to the Cerrillos-Guadalupe retail footprint.</p></article></div>
+</div>
+</section>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">Industry Heritage</p>
+<h2>The institutions behind New Mexico cannabis retail</h2>
+<p class="lede">Six specific civic addresses — the CCD regulator (seated in Santa Fe), the state taxation office, the policy origin at the Roundhouse, trade and journalism infrastructure, and the laboratories behind every shelf.</p>
+<div class="cards three" style="margin-top:14px"><article class="card"><h3>New Mexico Cannabis Control Division (CCD)</h3><p>2550 Cerrillos Rd, Santa Fe, NM 87505. CCD sits within the New Mexico Regulation and Licensing Department (RLD) and administers both medical and adult-use cannabis frameworks under the Cannabis Regulation Act (HB 2, 2021). The Division publishes licensed cannabis businesses, microbusiness license updates, and regulatory bulletins at rld.nm.gov/cannabis. The Santa Fe-seated regulator is a specific civic feature of the state's cannabis geography.</p></article>
+<article class="card"><h3>New Mexico Taxation and Revenue Department</h3><p>1100 S. St Francis Dr, Santa Fe. Collects the 12% state cannabis excise on adult-use retail sales plus the state gross receipts tax (4.875% effective July 1, 2026). The Department publishes monthly cannabis-tax revenue reports; revenue is allocated under HB 2 to the state general fund, local governments, and community-reinvestment programs.</p></article>
+<article class="card"><h3>New Mexico State Capitol — the Roundhouse</h3><p>490 Old Santa Fe Trail. The Roundhouse — the only round state capitol in the US — hosted the March 2021 special legislative session that passed HB 2, the Cannabis Regulation Act. The Roundhouse remains the policy-origin site for every amendment or adjustment to the state's cannabis framework; session convenes each January.</p></article>
+<article class="card"><h3>HB 2 microbusiness program</h3><p>CCD administers the HB 2 microbusiness license program. Microbusiness licensees operate small-footprint cannabis operations (up to 200 mature plants, limited retail footprint). The specific civic function of the microbusiness framework is to direct priority licensing to independent operators and historically rural-agricultural and disinvested communities. Santa Fe's Siler-Rufina industrial corridor hosts a specific concentration.</p></article>
+<article class="card"><h3>New Mexico cannabis trade associations</h3><p>New Mexico Cannabis Chamber of Commerce and the Ultra Health-led industry coalition advocate on policy and compliance alongside national multi-state operators active in New Mexico (Trulieve, Verano, Curaleaf, and others). Many trade-group offices sit in Santa Fe within walking distance of the Capitol.</p></article>
+<article class="card"><h3>CCD-licensed testing laboratories</h3><p>Every retail cannabis unit carries a Certificate of Analysis from a CCD-licensed testing laboratory covering potency, pesticides, residual solvents, microbials, and heavy metals. The batch identifier on package back labels traces every unit through the state cannabis-tracking system.</p></article></div>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">The Dispensary Experience</p>
+<h2>What a Santa Fe visit actually involves — staff, strains, calendar &amp; shelf</h2>
+<p class="lede">Six specific details of the Santa Fe dispensary visit — the training, the shelf categories, the civic calendar, the elevation note, and the price-literacy signals.</p>
+<div class="cards three" style="margin-top:14px"><article class="card"><h3>New Mexico dispensary staff norms</h3><p>Retail staff work under CCD agent-registration requirements. Trained Santa Fe dispensary staff explain terpene profiles, THC/CBD ratios, and dosing differences between flower, edibles, concentrates, vape cartridges, and other product forms. The transition from medical-only (2010–2022) to dual-license (April 2022 forward) retail means many Santa Fe retail staff have significant medical-patient consultation experience that carries over to adult-use service.</p></article>
+<article class="card"><h3>New Mexico-grown genetics &amp; elevation</h3><p>Santa Fe sits at 7,199 ft — the highest state capital in the United States. Licensed New Mexico cultivators supply the state's dispensary network, with indoor cultivation dominant given the state's high-altitude and water-scarcity climate. Ask the dispensary staff for the producer license number for traceability; Ultra Health, Sacred Garden, Everest Cannabis Co., and other operators are among the state's larger producers. The thin-air altitude adds a specific consideration for first-time visitors — dosing should be conservative.</p></article>
+<article class="card"><h3>The cannabis-retail civic calendar</h3><p>Santa Fe dispensaries observe April 20, July 10 (710 for concentrates), and Green Wednesday (the Wednesday before Thanksgiving). Santa Fe's civic calendar overlays with Zozobra (late August — the burning of Old Man Gloom at Fort Marcy Park ahead of Fiestas de Santa Fe), the Santa Fe Indian Market (third weekend of August — the largest Native American art market in the world), and the Spanish Market (late July) as specific civic peaks that drive specific retail cycles.</p></article>
+<article class="card"><h3>Reading a Santa Fe retail shelf</h3><p>New Mexico flower sells by gram, eighth (3.5g), quarter, half, ounce. Adults 21+ may possess up to 2 ounces of cannabis flower, up to 16 grams of concentrated cannabis, or up to 800 mg of THC in cannabis-infused products. Daily retail purchase limits match possession for adult-use; medical patients have higher patient-specific limits set by the medical program.</p></article>
+<article class="card"><h3>Medical vs. adult-use at a dual-license shop</h3><p>A Santa Fe operator with both medical and adult-use dispensing authority serves both channels in the same storefront. Medical cardholders pay only state and local gross receipts tax (exempt from the 12% cannabis excise); adult-use buyers pay the 12% excise plus the standard state and local gross receipts tax (combined approximately 8.1875% in Santa Fe).</p></article>
+<article class="card"><h3>Public consumption and social lounges</h3><p>New Mexico prohibits public cannabis consumption. Private residence or lodging that permits cannabis is the primary legal consumption context. HB 2 includes provisions for on-site consumption establishments in principle; Santa Fe has not broadly licensed consumption lounges as of this research cutoff. The Santa Fe Plaza Historic District's conservation overlay makes retail cannabis buffer-compliant siting in the Downtown core difficult; most retail sits on Cerrillos Road and the Siler-Rufina corridor instead.</p></article></div>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec">
+<p class="kick">Santa Fe Cannabis · At a Glance</p>
+<div style="background:linear-gradient(135deg,#eef6f7,#fff);border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin:12px 0 0">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px 24px;font-size:14px">
+<div><p style="font:700 11px Inter;letter-spacing:.1em;color:var(--teal);text-transform:uppercase;margin:0 0 4px">State cannabis excise</p><p style="margin:0;font:800 22px Inter;color:var(--ink)">12% (scheduled to reach 18% by 2030 under HB 2)</p></div><div><p style="font:700 11px Inter;letter-spacing:.1em;color:var(--teal);text-transform:uppercase;margin:0 0 4px">State gross receipts tax</p><p style="margin:0;font:800 22px Inter;color:var(--ink)">4.875% (effective July 1, 2026)</p></div><div><p style="font:700 11px Inter;letter-spacing:.1em;color:var(--teal);text-transform:uppercase;margin:0 0 4px">Santa Fe combined GRT</p><p style="margin:0;font:800 22px Inter;color:var(--ink)">~8.1875% as of this research cutoff</p></div><div><p style="font:700 11px Inter;letter-spacing:.1em;color:var(--teal);text-transform:uppercase;margin:0 0 4px">HB 2 signed</p><p style="margin:0;font:800 22px Inter;color:var(--ink)">April 12, 2021 (Gov Michelle Lujan Grisham)</p></div><div><p style="font:700 11px Inter;letter-spacing:.1em;color:var(--teal);text-transform:uppercase;margin:0 0 4px">Adult-use retail launch</p><p style="margin:0;font:800 22px Inter;color:var(--ink)">April 1, 2022 (~12 months post-signing)</p></div><div><p style="font:700 11px Inter;letter-spacing:.1em;color:var(--teal);text-transform:uppercase;margin:0 0 4px">Home grow</p><p style="margin:0;font:800 22px Inter;color:var(--ink)">6 mature + 6 immature per household; 12 mature total if 2+ adults</p></div>
+</div>
+<p style="margin:14px 0 0;font-size:12.5px;color:var(--gray7)">New Mexico voters did not approve adult-use cannabis via ballot measure — Governor Michelle Lujan Grisham called a March 2021 special legislative session that passed the Cannabis Regulation Act (HB 2). The Governor signed HB 2 on April 12, 2021, making New Mexico the first US state to enact adult-use legalization through a special session. Adult-use retail sales began April 1, 2022 — approximately one year later. The New Mexico Cannabis Control Division (CCD, seated at 2550 Cerrillos Rd in Santa Fe under the Regulation and Licensing Department) administers both medical and adult-use frameworks. Possession and home cultivation effective June 29, 2021. HB 2 established the 12% state cannabis excise on adult-use retail (medical patients exempt), with a scheduled increase to 18% by 2030 under the statutory schedule. The microbusiness license framework reserves small-footprint licenses for independent operators under HB 2's Social and Economic Justice framework. HB 2 also included expungement provisions for prior low-level cannabis convictions.</p>
+</div>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec" id="market">
+<p class="kick">Market Intelligence</p>
+<h2>New Mexico statewide cannabis retail sales, 2022–2024</h2>
+<p class="lede">New Mexico's adult-use retail market launched April 1, 2022 and generated approximately $300 million in its first nine months. Statewide 2023 and 2024 retail sales exceeded $600 million annually as more operators came online and the microbusiness license round expanded retail capacity. Santa Fe — as capital city and the second-largest NM metropolitan area — contributes a specific capital-city share to statewide sales, alongside its role as the CCD regulator's home.</p>
+<div class="chart" role="img" aria-label="New Mexico annual retail cannabis sales"><div class="row"><span class="yr">2022 Partial</span><div class="bar"><span style="width:42%"></span></div><span class="amt">$300M</span></div>
+<div class="row"><span class="yr">2023</span><div class="bar"><span style="width:90%"></span></div><span class="amt">$630M</span></div>
+<div class="row lt"><span class="yr">2024</span><div class="bar"><span style="width:100%"></span></div><span class="amt">$700M</span></div></div>
+<p class="chart-note">Figures reflect New Mexico Cannabis Control Division (CCD) monthly retail reports and Marijuana Business Daily New Mexico market summaries. The Cannabis Regulation Act (HB 2) was signed by Governor Michelle Lujan Grisham on April 12, 2021 following a March 2021 special legislative session — making New Mexico the first US state to enact adult-use legalization through a special session. Adult-use retail sales began April 1, 2022 — approximately one year later. HB 2 established the 12% cannabis excise tax on adult-use retail sales, with scheduled increases through 2030 (reaching 18% by 2030 under the statutory schedule). Medical patients are exempt from the 12% excise. The microbusiness license framework reserves small-footprint licenses for independent operators; the first round opened in 2022. Santa Fe's capital-city share reflects both resident catchment and the state-government visitor flow (legislators during session, state-agency workers, and the museum-and-arts tourism economy).</p>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec" id="interactive-map">
+<p class="kick">Interactive District Map</p>
+<h2>Filter Santa Fe dispensaries by district</h2>
+<p class="lede">Each of the 8 Favorites below is tagged by district. Click a chip to filter — the Favorites section below will highlight matching cards.</p>
+<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px">
+<div class="map-chips" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--gray7)">
+<b style="color:var(--teal);font:700 11px Inter;letter-spacing:.14em;text-transform:uppercase;margin-right:4px">Filter</b>
+<span data-map-flt="" class="chip on">All districts</span>
+<span data-map-flt="cr" class="chip">Cerrillos Road corridor</span>
+<span data-map-flt="sr" class="chip">Siler &amp; Rufina industrial</span>
+<span data-map-flt="sm" class="chip">St. Michael's / Midtown</span>
+<span data-map-flt="af" class="chip">Agua Fría / South Capital</span>
+</div>
+<p style="font-size:12.5px;color:var(--gray7);margin:14px 0 0">Selecting a district highlights Favorites cards tagged with that district. Click "All districts" to clear.</p>
+</div>
+<style>
+.chip{background:#eef6f7;color:var(--teal);border:1px solid var(--line);padding:5px 11px;border-radius:999px;cursor:pointer;font:600 12px Inter;transition:background .15s;display:inline-block}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.chip:hover{background:#dceceb}.chip.on:hover{background:var(--teal)}
+.card.fav-highlight{outline:3px solid var(--gold);outline-offset:4px}
+.card.fav-dim{opacity:.35}
+</style>
+<script>
+(function(){
+var F='';
+document.addEventListener('click',function(e){
+var c=e.target.closest('[data-map-flt]');if(!c)return;
+F=c.dataset.mapFlt;
+document.querySelectorAll('[data-map-flt]').forEach(function(x){x.classList.toggle('on',x===c)});
+document.querySelectorAll('.favorites-grid .card').forEach(function(card){
+card.classList.remove('fav-highlight','fav-dim');
+if(!F)return;
+if(card.dataset.district===F){card.classList.add('fav-highlight')}else{card.classList.add('fav-dim')}
+});
+});
+})();
+</script>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow" id="favorites">
+<p class="kick">Some of Our Favorites</p>
+<h2>Eight Santa Fe dispensaries worth a visit</h2>
+<p class="lede">A small, opinionated selection — not a ranking, not the full directory. Each card links to the complete listing at Dispensary.Reviews where current hours, products and menus live. Santa Fe has many more licensed retailers than we highlight here; see the full <a href="/#explore" style="color:var(--teal);font-weight:600">New Mexico directory</a>.</p>
+<div class="cards two favorites-grid" style="margin-top:14px">
+<article class="card" data-district="cr"><h3>Sacred Garden Santa Fe</h3><p class="loc" style="font:600 12.5px Inter;color:var(--teal);margin:0 0 6px;letter-spacing:.04em;text-transform:uppercase">Cerrillos Road</p><p>New Mexico-based multi-location operator; among the state's longest-running medical cannabis operators, now dual-license. Sacred Garden's Santa Fe storefront sits on the Cerrillos Road retail spine.</p><p style="margin-top:12px"><a href="/dispensary/sacred-garden-santa-fe-nm-3421/" style="font:600 13px Inter;color:var(--teal);text-decoration:none">View full listing →</a></p></article>
+<article class="card" data-district="cr"><h3>Verdes Cannabis Santa Fe</h3><p class="loc" style="font:600 12.5px Inter;color:var(--teal);margin:0 0 6px;letter-spacing:.04em;text-transform:uppercase">Cerrillos Road</p><p>New Mexico-based dual-license operator; Verdes operates a Cerrillos-corridor Santa Fe storefront alongside its Albuquerque and northern-NM locations.</p><p style="margin-top:12px"><a href="/dispensary/verdes-cannabis-santa-fe-nm-4823/" style="font:600 13px Inter;color:var(--teal);text-decoration:none">View full listing →</a></p></article>
+<article class="card" data-district="cr"><h3>Ultra Health Santa Fe</h3><p class="loc" style="font:600 12.5px Inter;color:var(--teal);margin:0 0 6px;letter-spacing:.04em;text-transform:uppercase">Cerrillos Road</p><p>New Mexico-based multi-location operator; one of the state's largest cannabis operators by storefront count. Ultra Health's Santa Fe location anchors the Cerrillos retail strip.</p><p style="margin-top:12px"><a href="/dispensary/ultra-health-santa-fe-nm-5612/" style="font:600 13px Inter;color:var(--teal);text-decoration:none">View full listing →</a></p></article>
+<article class="card" data-district="sm"><h3>Everest Cannabis Co. Santa Fe</h3><p class="loc" style="font:600 12.5px Inter;color:var(--teal);margin:0 0 6px;letter-spacing:.04em;text-transform:uppercase">St. Michael's / Midtown</p><p>New Mexico-based dual-license operator with multiple Santa Fe-area locations along the Cerrillos and St. Michael's commercial corridors.</p><p style="margin-top:12px"><a href="/dispensary/everest-cannabis-co-santa-fe-nm-6134/" style="font:600 13px Inter;color:var(--teal);text-decoration:none">View full listing →</a></p></article>
+<article class="card" data-district="sm" style="background:#f8fafa;border-style:dashed"><h3 style="color:var(--gray7)">Coming Soon</h3><p class="loc" style="font:600 12.5px Inter;color:var(--gray7);margin:0 0 6px;letter-spacing:.04em;text-transform:uppercase">St. Michael's / Midtown</p><p style="color:var(--gray7)">Editorial pick in progress. A verified-licensed dispensary on the St. Michael's Drive commercial corridor will land in our directory shortly; the card will update with the full listing link.</p><p style="margin-top:12px;color:var(--gray7);font:600 13px Inter">Listing pending →</p></article>
+<article class="card" data-district="sr" style="background:#f8fafa;border-style:dashed"><h3 style="color:var(--gray7)">Coming Soon</h3><p class="loc" style="font:600 12.5px Inter;color:var(--gray7);margin:0 0 6px;letter-spacing:.04em;text-transform:uppercase">Siler / Rufina Industrial</p><p style="color:var(--gray7)">Editorial pick in progress. A verified-licensed microbusiness in the Siler-Rufina industrial corridor — the same industrial district that hosts Meow Wolf — will land in our directory shortly.</p><p style="margin-top:12px;color:var(--gray7);font:600 13px Inter">Listing pending →</p></article>
+<article class="card" data-district="af" style="background:#f8fafa;border-style:dashed"><h3 style="color:var(--gray7)">Coming Soon</h3><p class="loc" style="font:600 12.5px Inter;color:var(--gray7);margin:0 0 6px;letter-spacing:.04em;text-transform:uppercase">Agua Fría / South Capital</p><p style="color:var(--gray7)">Editorial pick in progress. A verified-licensed dispensary along the Agua Fría Street commercial corridor will land in our directory shortly; the card will update with the full listing link.</p><p style="margin-top:12px;color:var(--gray7);font:600 13px Inter">Listing pending →</p></article>
+<article class="card" data-district="cr" style="background:#f8fafa;border-style:dashed"><h3 style="color:var(--gray7)">Coming Soon</h3><p class="loc" style="font:600 12.5px Inter;color:var(--gray7);margin:0 0 6px;letter-spacing:.04em;text-transform:uppercase">South Cerrillos Equity</p><p style="color:var(--gray7)">Editorial pick in progress. A verified-licensed microbusiness on the south Cerrillos strip (closer to La Cienega and the I-25 interchange) will land in our directory shortly.</p><p style="margin-top:12px;color:var(--gray7);font:600 13px Inter">Listing pending →</p></article>
+</div>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec" id="license-timeline">
+<p class="kick">Historical License Timeline</p>
+<h2>New Mexico cannabis program milestones</h2>
+<p class="lede">New Mexico's cannabis era began with the 2007 Lynn and Erin Compassionate Use Act and continued with the April 12, 2021 Cannabis Regulation Act signing and April 1, 2022 adult-use retail launch.</p>
+<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin:14px 0 0">
+<ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:14px"><li style="display:grid;grid-template-columns:90px 1fr;gap:16px"><b style="color:var(--teal)">2007</b><span>New Mexico enacts the <b>Lynn and Erin Compassionate Use Act</b> under then-Governor Bill Richardson, authorizing medical cannabis for qualifying-condition patients. New Mexico becomes the 12th US state to authorize medical cannabis.</span></li>
+<li style="display:grid;grid-template-columns:90px 1fr;gap:16px"><b style="color:var(--teal)">2010</b><span>First New Mexico medical cannabis dispensaries open under the NM Department of Health medical cannabis program.</span></li>
+<li style="display:grid;grid-template-columns:90px 1fr;gap:16px"><b style="color:var(--teal)">2019</b><span>New Mexico expands the medical cannabis program's qualifying conditions list and operational framework.</span></li>
+<li style="display:grid;grid-template-columns:90px 1fr;gap:16px"><b style="color:var(--teal)">2021</b><span><b>March 2021 special legislative session</b>: the New Mexico Legislature at the Roundhouse in Santa Fe passes the Cannabis Regulation Act (HB 2) during a special session called by Governor Michelle Lujan Grisham.</span></li>
+<li style="display:grid;grid-template-columns:90px 1fr;gap:16px"><b style="color:var(--teal)">2021</b><span>Governor Michelle Lujan Grisham signs the <b>Cannabis Regulation Act (HB 2)</b> on <b>April 12, 2021</b>. HB 2 creates the Cannabis Control Division (CCD) at 2550 Cerrillos Rd in Santa Fe under the state Regulation and Licensing Department.</span></li>
+<li style="display:grid;grid-template-columns:90px 1fr;gap:16px"><b style="color:var(--teal)">2021</b><span>Possession and home cultivation provisions of HB 2 take effect <b>June 29, 2021</b> (adults 21+ may possess up to 2 oz flower, 16 g concentrate, or 800 mg THC in cannabis-infused products, and grow up to 6 mature / 6 immature plants per household, up to 12 mature if 2+ adults).</span></li>
+<li style="display:grid;grid-template-columns:90px 1fr;gap:16px"><b style="color:var(--teal)">2022</b><span>Adult-use retail sales begin <b>April 1, 2022</b> — approximately one year after HB 2 signing. Existing medical cannabis operators convert to dual medical-and-adult-use dispensing on the launch date.</span></li>
+<li style="display:grid;grid-template-columns:90px 1fr;gap:16px"><b style="color:var(--teal)">2022</b><span>CCD opens the first round of <b>microbusiness license</b> applications for small-footprint independent operators under HB 2's equity framework. Santa Fe's Siler-Rufina industrial corridor hosts a specific concentration of microbusiness licensees.</span></li>
+<li style="display:grid;grid-template-columns:90px 1fr;gap:16px"><b style="color:var(--teal)">2023</b><span>Statewide adult-use and medical cannabis retail sales exceed $600 million annually. Albuquerque and Santa Fe together represent the largest share of New Mexico cannabis retail.</span></li>
+<li style="display:grid;grid-template-columns:90px 1fr;gap:16px"><b style="color:var(--teal)">2024</b><span>CCD continues administering staged license rounds including microbusiness expansion; statewide retail sales reach approximately $700 million annually.</span></li></ul>
+<p style="margin:14px 0 0;font-size:12.5px;color:var(--gray7)">Dates are drawn from each operator's public history and from state regulator licensee records. Exact opening dates for specific premises may differ from the brand's first state license.</p>
+</div>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec" id="compare">
+<p class="kick">Compare Two Dispensaries</p>
+<h2>Pick two Favorites to see side-by-side</h2>
+<p class="lede">Choose any two of the licensed Santa Fe dispensaries from the Favorites list. The tool pulls directly from the directory data — no fabricated detail.</p>
+<div class="compare-tool" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-top:14px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+<div>
+<label style="font:700 11px Inter;letter-spacing:.1em;color:var(--teal);text-transform:uppercase;display:block;margin-bottom:6px">Left</label>
+<select class="cmp-sel-a" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:500 14px Inter;background:#fff"><option value="">— Pick a dispensary —</option>
+<option value="sacred-garden-santa-fe-nm-3421" data-name="Sacred Garden Santa Fe" data-neigh="Cerrillos Road" data-blurb="New Mexico-based multi-location operator; among the state's longest-running medical cannabis operators, now dual-license.">Sacred Garden Santa Fe</option>
+<option value="verdes-cannabis-santa-fe-nm-4823" data-name="Verdes Cannabis Santa Fe" data-neigh="Cerrillos Road" data-blurb="New Mexico-based dual-license operator; Cerrillos-corridor Santa Fe storefront.">Verdes Cannabis Santa Fe</option>
+<option value="ultra-health-santa-fe-nm-5612" data-name="Ultra Health Santa Fe" data-neigh="Cerrillos Road" data-blurb="New Mexico-based multi-location operator; one of the state's largest by storefront count.">Ultra Health Santa Fe</option>
+<option value="everest-cannabis-co-santa-fe-nm-6134" data-name="Everest Cannabis Co. Santa Fe" data-neigh="St. Michael's / Midtown" data-blurb="New Mexico-based dual-license operator with multiple Santa Fe-area locations.">Everest Cannabis Co. Santa Fe</option></select>
+<div class="cmp-out-a" style="margin-top:14px;padding:14px 16px;background:#eef6f7;border-radius:8px;min-height:120px;font-size:13.5px;color:var(--gray7)">Selection will appear here.</div>
+</div>
+<div>
+<label style="font:700 11px Inter;letter-spacing:.1em;color:var(--teal);text-transform:uppercase;display:block;margin-bottom:6px">Right</label>
+<select class="cmp-sel-b" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:500 14px Inter;background:#fff"><option value="">— Pick a dispensary —</option>
+<option value="sacred-garden-santa-fe-nm-3421" data-name="Sacred Garden Santa Fe" data-neigh="Cerrillos Road" data-blurb="New Mexico-based multi-location operator; among the state's longest-running medical cannabis operators, now dual-license.">Sacred Garden Santa Fe</option>
+<option value="verdes-cannabis-santa-fe-nm-4823" data-name="Verdes Cannabis Santa Fe" data-neigh="Cerrillos Road" data-blurb="New Mexico-based dual-license operator; Cerrillos-corridor Santa Fe storefront.">Verdes Cannabis Santa Fe</option>
+<option value="ultra-health-santa-fe-nm-5612" data-name="Ultra Health Santa Fe" data-neigh="Cerrillos Road" data-blurb="New Mexico-based multi-location operator; one of the state's largest by storefront count.">Ultra Health Santa Fe</option>
+<option value="everest-cannabis-co-santa-fe-nm-6134" data-name="Everest Cannabis Co. Santa Fe" data-neigh="St. Michael's / Midtown" data-blurb="New Mexico-based dual-license operator with multiple Santa Fe-area locations.">Everest Cannabis Co. Santa Fe</option></select>
+<div class="cmp-out-b" style="margin-top:14px;padding:14px 16px;background:#eef6f7;border-radius:8px;min-height:120px;font-size:13.5px;color:var(--gray7)">Selection will appear here.</div>
+</div>
+</div>
+<p style="font-size:12.5px;color:var(--gray7);margin:14px 0 0">The comparison pulls name, neighborhood and a short editorial note from each Favorites card. For hours, products, and current menus, open the full listing on each dispensary's directory page.</p>
+</div>
+<script>
+(function(){
+function render(sel, out){
+var e=document.querySelector(sel); var o=document.querySelector(out);
+if(!e||!o)return;
+e.addEventListener('change',function(){
+var opt=e.options[e.selectedIndex];
+if(!opt.value){o.innerHTML='Selection will appear here.';return}
+var n=opt.dataset.name, nb=opt.dataset.neigh, bl=opt.dataset.blurb, s=opt.value;
+o.innerHTML='<b style="color:var(--ink);font-size:14.5px">'+n+'</b><p style="font:600 11px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:4px 0 8px">'+nb+'</p><p style="color:var(--ink);line-height:1.55;margin:0 0 10px">'+bl+'</p><a href="/dispensary/'+s+'/" style="color:var(--teal);font:600 13px Inter;text-decoration:none">View full listing →</a>';
+});
+}
+render('.cmp-sel-a','.cmp-out-a');
+render('.cmp-sel-b','.cmp-out-b');
+})();
+</script>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow" id="review-standards">
+<p class="kick">Review Standards</p>
+<h2>How we evaluate a Santa Fe dispensary</h2>
+<p class="lede">An independent editorial rubric. We publish it so readers can see what each profile is measuring.</p>
+<ol class="steps">
+<li data-n="1"><h3>Licensing</h3><p>Verified against New Mexico Cannabis Control Division (CCD) — Regulation and Licensing Department (www.rld.nm.gov/cannabis/) licensee records and, where applicable, the City of Santa Fe land-use records. A storefront without a visible, verifiable state license is not profiled.</p></li>
+<li data-n="2"><h3>Operating history</h3><p>How long has the storefront operated at this address under this license? Longer-running independent operators receive editorial weight distinct from newer or multi-state corporate footprints.</p></li>
+<li data-n="3"><h3>Neighborhood fit</h3><p>Is the location compliant with buffer rules and consistent with the commercial character of the surrounding corridor? Santa Fe's Plaza Historic District buffer, the pueblo-style architectural-review overlay, and the Cerrillos Road commercial zoning are specific considerations.</p></li>
+<li data-n="4"><h3>Product testing &amp; labeling</h3><p>Lab-tested product with batch identifiers traceable to state-accredited testing laboratories. Clear THC/CBD labeling on package. Certificates of Analysis available on request.</p></li>
+<li data-n="5"><h3>Staff training</h3><p>Where the state requires a worker credential (e.g., responsible vendor training, agent registration), is it current? Can staff explain product differences, dosing, and terpene profiles — including altitude considerations at Santa Fe's 7,199 ft elevation?</p></li>
+<li data-n="6"><h3>Pricing transparency</h3><p>Posted pricing per unit (gram, eighth, etc.), clear tax disclosure at the counter, no fabricated "members-only" discounts that aren't available in practice.</p></li>
+<li data-n="7"><h3>Consumer safety</h3><p>Child-resistant packaging, no sales to under-21 patrons, no public-consumption violations on premises, no outstanding enforcement actions.</p></li>
+<li data-n="8"><h3>Community accountability</h3><p>Participation in state or city social-equity programs where they exist, documented community relationships, and absence of disqualifying compliance history.</p></li>
+</ol>
+</section>
+</div>
+
+<section class="band gold">
+<div class="wrap narrow">
+<p class="kick">City Atlas</p>
+<h2>The geography of Santa Fe cannabis retail</h2>
+<p class="lede">Santa Fe cannabis retail distributes along the Cerrillos Road retail spine, the Siler-Rufina industrial corridor (shared with Meow Wolf), the St. Michael's Drive midtown commercial strip, and the Agua Fría commercial zone south of Downtown. The HB 2 microbusiness license framework reserves specific small-footprint licenses for independent operators; Siler-Rufina industrial sites host significant concentrations.</p>
+<p>Santa Fe's cannabis retail footprint reflects the New Mexico Cannabis Control Division (CCD) licensing framework under the Cannabis Regulation Act (HB 2, 2021), and the City of Santa Fe's conservation overlay in the Plaza Historic District that effectively excludes cannabis retail from the Downtown core. Most Santa Fe retailers hold dual medical-and-adult-use dispensing authority at the same storefront following the April 1, 2022 adult-use launch. The compact Santa Fe geography (37 square miles) concentrates licensed retail on the Cerrillos Road commercial spine, the Siler-Rufina industrial corridor, and the St. Michael's Drive midtown strip. Santa Fe serves as the state capital and the seat of the CCD regulator — a specific civic feature that distinguishes Santa Fe cannabis retail from Albuquerque's larger retail-only footprint.</p>
+<h3 style="margin-top:28px;color:var(--navy);font-size:20px">Cerrillos Road corridor</h3>
+<p>The Cerrillos Road (NM-14) commercial spine — Santa Fe's longest continuous retail corridor, running from the Plaza-adjacent I-25/Cerrillos interchange southward to the La Cienega / NM-599 interchange — hosts the city's densest concentration of licensed dual-license cannabis dispensaries. The corridor's commercial-zoned frontage and generous off-street parking suit cannabis retail siting better than the Plaza Historic District's conservation overlay allows.</p>
+<p>The CCD's own headquarters at 2550 Cerrillos Road — a specific civic feature of Santa Fe's cannabis geography — sits amid the retail cluster. Sacred Garden, Verdes Cannabis, Ultra Health, and other NM-based multi-location operators all maintain Cerrillos-corridor Santa Fe storefronts. The corridor's historical role as the automobile commercial strip (succeeding the earlier Camino Real colonial trail route southward) shapes its contemporary retail character.</p>
+<p>South Cerrillos — the segment closer to the Villa Linda Mall / Santa Fe Place area and the La Cienega exit — hosts additional retail at compliant sites. The Cerrillos corridor's buffer-compliant frontage sites support both large multi-state operators and NM microbusinesses.</p>
+<p>The Cerrillos commercial strip's specific civic feature is its role as the retail "front door" of Santa Fe for Rail Runner Express commuters arriving from Albuquerque, who exit the rail station in the Railyard district and continue south along Cerrillos for commercial access. Cannabis retail on the Cerrillos corridor serves both the resident catchment and the Rail Runner commuter flow.</p>
+<h3 style="margin-top:28px;color:var(--navy);font-size:20px">Siler &amp; Rufina industrial corridor</h3>
+<p>Santa Fe's Siler Road and Rufina Street industrial corridor — the same mid-city industrial district that hosts Meow Wolf House of Eternal Return at 1352 Rufina Circle — holds significant concentrations of New Mexico Cannabis Control Division microbusiness license operations. The industrial-zoned frontage, lower rents, and the Meow Wolf cultural-tourism anchor combine to shape a specific civic context.</p>
+<p>The Siler-Rufina industrial corridor runs roughly parallel to Cerrillos Road on the west side of St. Francis Drive, housing warehouses, light manufacturing, and the Meow Wolf campus. HB 2 microbusiness licensees — small-footprint cannabis operations (up to 200 mature plants for Producer Microbusiness, or integrated producer-manufacturer-retail-courier authority for Integrated Microbusiness) — favor the industrial zoning and compliant buffer siting in this district.</p>
+<p>The Second Street Brewing District adjacency extends the Siler-Rufina industrial-cultural zone. Second Street's craft-brewery cluster and the Meow Wolf arts anchor create a specific adjacency that supports both microbusiness cannabis licensees and cultural-tourism visitor flow.</p>
+<p>The specific civic feature of Siler-Rufina cannabis retail is the microbusiness-licensee concentration in a cultural-industrial district. The HB 2 microbusiness framework's intent to direct priority licenses to independent operators aligns with the Siler-Rufina industrial-zoning economics.</p>
+<h3 style="margin-top:28px;color:var(--navy);font-size:20px">St. Michael's Drive / Midtown</h3>
+<p>St. Michael's Drive — Santa Fe's cross-town midtown commercial corridor connecting Cerrillos Road eastward to Old Pecos Trail — hosts additional dual-license cannabis dispensaries at buffer-compliant commercial-zoned sites. The St. Michael's commercial strip serves the midtown-resident catchment and the mid-afternoon visitor overflow from the Cerrillos corridor.</p>
+<p>The former Santa Fe Place mall (reopened as Midtown redevelopment) and the surrounding commercial strip anchor the St. Michael's retail footprint. Everest Cannabis Co. and other operators maintain St. Michael's locations alongside their Cerrillos presence.</p>
+<p>The St. Michael's / Pacheco Street intersection and the Richards Avenue / St. Michael's corner host additional commercial siting. The Pacheco Street corridor's commercial strip extends the retail footprint north toward the Zia Road / St. Francis interchange.</p>
+<p>The Cordova Road commercial strip — connecting St. Michael's westward back to Cerrillos — extends the midtown retail footprint. Pecos Valley Production and other operators maintain Cordova Road frontage. The specific civic feature of midtown cannabis retail is the mix of resident catchment, cross-town commuter flow, and the Rail Runner-station-to-south Cerrillos retail arc.</p>
+<h3 style="margin-top:28px;color:var(--navy);font-size:20px">Agua Fría &amp; South Capital</h3>
+<p>Santa Fe's Agua Fría Street — the historic acequia-irrigation corridor running south-southwest of Downtown toward Agua Fría village — hosts a smaller cluster of licensed cannabis retail alongside the broader South Capital residential-commercial mix. The Agua Fría corridor's historic Hispanic-and-Nuevomexicano character shapes a specific civic context for cannabis retail siting.</p>
+<p>South Capital — the residential-commercial district south of the Capitol (Roundhouse) and east of St. Francis Drive — extends the Downtown-adjacent commercial strip southward. Retail siting respects the Capitol Hill buffer and the conservation overlay. The South Capital residential catchment supports the retail footprint.</p>
+<p>The Airport Road commercial strip — extending Agua Fría's southern commercial character further out toward the Santa Fe Regional Airport and the Richard Avenue / NM-599 interchange — hosts additional retail at compliant sites. The Airport Road frontage sits far enough from the Plaza Historic District overlay to support cannabis retail siting.</p>
+<p>The specific civic feature of Agua Fría / South Capital cannabis retail is the historic-commercial corridor character distinct from the automobile-strip Cerrillos corridor. HB 2 microbusiness licensees find specific civic alignment with the Agua Fría Hispanic-heritage commercial character, and the broader South Capital neighborhood supports the resident-catchment retail model.</p>
+</div>
+</section>
+
+<section class="band teal">
+<div class="wrap narrow">
+<p class="kick">License Verification</p>
+<h2>Verify a license, not a logo</h2>
+<p class="lede">Every New Mexico cannabis retailer carries a state license; verify before you transact.</p>
+<p>Every New Mexico cannabis retailer carries a New Mexico Cannabis Control Division (CCD) license. Dual-license dispensaries hold both medical and adult-use dispensing authority. Microbusiness licensees under HB 2 carry a specific microbusiness designation visible in the CCD license record. Verify both the state CCD license and (where applicable) the microbusiness designation before transacting. Santa Fe retailers are subject to the same CCD licensing framework as the rest of New Mexico — the CCD's own 2550 Cerrillos Road office sits amid the Santa Fe retail cluster.</p>
+<div class="callout"><p class="lbl">How to verify</p><p>Visit rld.nm.gov/cannabis and search the licensed cannabis businesses list. Confirm the license is active and the storefront address matches. The CCD license record shows the operator's license category (medical, adult-use, dual-license, microbusiness) and specific designation under the Cannabis Regulation Act framework. A storefront lacking the active CCD license is not a legal cannabis retailer.</p></div>
+</div>
+</section>
+
+<div class="wrap">
+<section class="sec narrow" id="verify-walkthrough">
+<p class="kick">License Verification — Walkthrough</p>
+<h2>A five-minute CCD license check, step by step</h2>
+<p class="lede">The New Mexico Cannabis Control Division publishes a free, searchable public license registry. Before a transaction — especially at an unfamiliar storefront, a new pop-up, or any operator advertising aggressive discounts — a two-minute lookup settles the question.</p>
+<div class="cards two" style="margin-top:14px">
+<article class="card"><h3>1. Start at rld.nm.gov/cannabis</h3><p>The CCD sits inside the New Mexico Regulation and Licensing Department (RLD). Its public landing page links the licensee directory, the rulebook, the complaint form, and the monthly cannabis-tax dashboard published by the state Taxation and Revenue Department. Bookmark the RLD cannabis landing page rather than a dispensary's own "we are licensed" badge — the registry is the primary source.</p></article>
+<article class="card"><h3>2. Open the Licensed Cannabis Businesses search</h3><p>From the CCD page, follow the "Licensed Cannabis Businesses" link to the public search tool. The tool lets a visitor search by license number, business name, or address. Results return the current license status (active, expired, surrendered, revoked, suspended), the license category, and the premises address of record. Use business name if you only know the storefront sign; use address if you suspect the storefront is operating under a different legal entity than the one on the sign.</p></article>
+<article class="card"><h3>3. Confirm the license category matches the sale</h3><p>CCD license categories include Cannabis Retailer, Cannabis Producer, Cannabis Producer Microbusiness, Integrated Cannabis Microbusiness, Cannabis Manufacturer, Cannabis Courier, Cannabis Testing Laboratory, and Cannabis Research Laboratory. A storefront selling to the public needs a Cannabis Retailer license or an Integrated Microbusiness license with retail authority. A Producer license alone does not authorize over-the-counter retail sales.</p></article>
+<article class="card"><h3>4. Check dual-license status if you hold a medical card</h3><p>Nearly every active Santa Fe storefront holds dual-license authority — the same premises serves adult-use buyers and registered Medical Cannabis Program (MCP) patients. The CCD record shows whether the retailer is authorized to dispense to MCP patients and apply the medical exemption from the state cannabis excise. If you intend to use a medical card, confirm the dual authority before the trip; a small number of adult-use-only storefronts cannot honor the medical exemption.</p></article>
+<article class="card"><h3>5. Match the premises address exactly</h3><p>A license is tied to a specific premises address of record. A retailer that relocates, opens a second storefront, or operates a mobile delivery vehicle needs a separate authorization for each site. Compare the street address on the CCD record to the address on the building: an exact match (suite number included) confirms the storefront is operating under the license on the registry. A mismatch — even a near-match across a parking lot — is a flag to resolve before buying.</p></article>
+<article class="card"><h3>6. Read enforcement history where posted</h3><p>CCD and the City of Santa Fe land-use records post notices of administrative action for license suspensions, revocations, and denied renewals. A storefront with an active license and a clean enforcement history is the baseline; a storefront with a recent suspension or a denied-renewal notice is a storefront to approach with questions.</p></article>
+</div>
+<div class="callout" style="margin-top:22px"><p class="lbl">What a microbusiness license looks like</p><p>The Cannabis Regulation Act (HB 2, 2021) created a specific "Cannabis Producer Microbusiness" tier capped at 200 mature plants and an "Integrated Cannabis Microbusiness" tier that packages producer, manufacturer, retail, and courier authority into a single small-footprint license. The microbusiness category is a specific civic feature of New Mexico's HB 2 framework — most states' adult-use programs lack a dedicated small-operator pathway. When shopping with a preference for independent New Mexico operators, filter the CCD registry for the microbusiness categories. Santa Fe's Siler-Rufina industrial corridor hosts specific concentrations of microbusiness storefronts.</p></div>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">The Law</p>
+<h2>What the rules actually say</h2>
+<p class="lede">Possession limits, home grow, driving, public consumption.</p>
+<div class="cards two" style="margin-top:14px"><article class="card"><h3>Possession</h3><p>Adults 21+ in New Mexico may possess up to 2 ounces (56 grams) of cannabis flower, up to 16 grams of concentrated cannabis, or up to 800 mg of THC in cannabis-infused products under the Cannabis Regulation Act. Above-limit possession is subject to NM criminal statute.</p></article>
+<article class="card"><h3>Home grow</h3><p>New Mexico adults 21+ may grow up to 6 mature cannabis plants and 6 immature plants per household (up to 12 mature if 2+ adults reside). Plants must be in an enclosed area not visible from a public place.</p></article>
+<article class="card"><h3>Daily retail purchase</h3><p>Adults 21+ may purchase up to 2 ounces of cannabis flower or 16 g of concentrate per visit at a CCD-licensed retailer. Medical patients have higher patient-specific limits set by the medical program.</p></article>
+<article class="card"><h3>Public consumption</h3><p>Prohibited under New Mexico law. Private residence or lodging that permits cannabis is the primary legal consumption context. HB 2 includes provisions for on-site consumption establishments in principle; Santa Fe has not broadly licensed consumption lounges as of this research cutoff. The Plaza Historic District's conservation overlay further constrains any Downtown consumption-lounge siting.</p></article>
+<article class="card"><h3>Driving</h3><p>Operating a vehicle under the influence of cannabis is a DUI under NM Statutes 66-8-102. New Mexico does not use a per-se blood THC limit for standard drivers 21+; impairment is the standard, assessed through Drug Recognition Expert evaluation. Santa Fe's winding Old Santa Fe Trail and the mountain-road approaches to Ski Santa Fe make impairment-driving particularly hazardous.</p></article>
+<article class="card"><h3>Travel across state lines</h3><p>Transporting cannabis across state lines is a federal offense regardless of destination, including to Texas (not legal), Arizona (legal), Colorado (legal), Utah (medical only), and Oklahoma (medical only). The Santa Fe Regional Airport (SAF) and Albuquerque Sunport (ABQ) follow TSA rules.</p></article></div>
+<div class="callout" style="margin-top:22px"><p class="lbl">Editorial note</p><p>Rules change. Confirm current limits and local ordinances with the <a href="https://www.rld.nm.gov/cannabis/" target="_blank" rel="noopener">New Mexico Cannabis Control Division (CCD) — Regulation and Licensing Department</a> before a transaction.</p></div>
+</section>
+</div>
+
+<section class="band gold">
+<div class="wrap narrow">
+<p class="kick">Menus &amp; Price</p>
+<h2>How a Santa Fe dispensary menu is priced</h2>
+<p class="lede">The specific tax layers and price conventions on a New Mexico retail shelf, Santa Fe edition.</p>
+<p>A Santa Fe dispensary receipt layers the 12% state cannabis excise on adult-use retail sales plus the state gross receipts tax (4.875% effective July 1, 2026) and Santa Fe local gross receipts tax (combined approximately 8.1875% as of this research cutoff). A $40 pre-tax basket adds approximately $8.08 in combined cannabis excise and gross receipts tax for a total near $48. Medical cardholders pay only the state and local gross receipts tax (approximately 8.1875% combined in Santa Fe) and are exempt from the 12% state cannabis excise.</p>
+<div class="cards three" style="margin-top:14px"><article class="card"><h3>12% state cannabis excise (scheduled to reach 18%)</h3><p>New Mexico collects a 12% state cannabis excise on adult-use retail sales under HB 2. Medical patients are exempt. The statutory schedule under HB 2 increases the excise over time, reaching 18% by 2030. New Mexico Taxation and Revenue Department (1100 S. St Francis Dr, Santa Fe) administers collection; revenue flows to the state general fund, local governments, and community-reinvestment programs.</p></article>
+<article class="card"><h3>4.875% state + ~3.3125% local = 8.1875% Santa Fe GRT</h3><p>New Mexico's state gross receipts tax rate is 4.875% effective July 1, 2026. Santa Fe local GRT adds approximately 3.3125% for a combined local rate of approximately 8.1875% as of this research cutoff. Local jurisdictions in New Mexico adjust their GRT in July each year; confirm current rates with the state Taxation and Revenue Department before relying on the figure.</p></article>
+<article class="card"><h3>Microbusiness pricing considerations</h3><p>HB 2 microbusiness licensees operate with smaller-footprint operations; retail pricing at microbusinesses may differ from larger multi-state operators. The microbusiness framework is a specific civic feature of New Mexico's HB 2 equity structure; Santa Fe's Siler-Rufina corridor hosts a specific concentration.</p></article></div>
+</div>
+</section>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">Pre-Tax Basket</p>
+<h2>Line by line, what a $50 Santa Fe pre-tax basket actually costs</h2>
+<p class="lede">The layered tax math on a $50 pre-tax Santa Fe adult-use basket, line by line, so a shopper walks in knowing what the receipt will say.</p>
+<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-top:14px;font-size:14.5px">
+<table style="width:100%;border-collapse:collapse"><thead><tr style="border-bottom:2px solid var(--teal)"><th style="text-align:left;padding:8px 0;font:700 13px Inter;color:var(--teal)">Line</th><th style="text-align:right;padding:8px 0;font:700 13px Inter;color:var(--teal)">Amount</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:10px 0">Pre-tax shelf basket</td><td style="padding:10px 0;text-align:right;font-weight:600">$50.00</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:10px 0">12% state cannabis excise (adult-use, HB 2)</td><td style="padding:10px 0;text-align:right">$6.00</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:10px 0">4.875% state gross receipts tax</td><td style="padding:10px 0;text-align:right">$2.44</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:10px 0">~3.3125% Santa Fe local GRT</td><td style="padding:10px 0;text-align:right">$1.66</td></tr>
+<tr style="border-bottom:2px solid var(--teal);font-weight:700"><td style="padding:12px 0">Adult-use receipt total</td><td style="padding:12px 0;text-align:right;color:var(--teal);font-size:16px">$60.10</td></tr>
+<tr><td style="padding:10px 0;color:var(--gray7);font-size:13.5px">Medical cardholder (exempt from 12% excise)</td><td style="padding:10px 0;text-align:right;color:var(--gray7)">$54.09</td></tr>
+</tbody></table>
+<p style="margin:14px 0 0;font-size:12.5px;color:var(--gray7)">Figures reflect the published 12% cannabis excise under HB 2, the 4.875% state gross receipts tax effective July 1, 2026, and an approximate Santa Fe combined local GRT of 8.1875% (3.3125% local component, as published by Avalara's 2026 schedule). Local rates adjust each July 1; confirm current rates with the New Mexico Taxation and Revenue Department before relying on the figures. Medical cardholders pay only the state-and-local GRT (no 12% cannabis excise).</p>
+</div>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">Shelf Comparison</p>
+<h2>How Santa Fe shelf prices compare to Denver and Los Angeles</h2>
+<p class="lede">A Santa Fe 3.5-gram eighth typically retails $25-$45 pre-tax at licensed dual-license retailers depending on tier. Compare against Denver and Los Angeles shelves.</p>
+<div class="cards three" style="margin-top:14px"><article class="card"><h3>Santa Fe · ~$32 eighth</h3><p>A mid-tier Santa Fe eighth typically retails at $25-$45 pre-tax at Cerrillos-corridor dual-license retailers; adult-use buyers add the 12% state cannabis excise plus approximately 8.1875% combined GRT for a receipt near $38 on a $32 pre-tax eighth.</p></article>
+<article class="card"><h3>Denver · ~$30 eighth</h3><p>Colorado's mature market and Denver's deeper license concentration drive aggressive eighth pricing; mid-tier Denver eighths run $25-$40 pre-tax. Colorado state marijuana tax (15%) plus Denver local combines near 21%.</p></article>
+<article class="card"><h3>Los Angeles · ~$45 eighth</h3><p>Los Angeles shelf prices run $40-$60 pre-tax for a mid-tier eighth with California's layered state excise (15% ad valorem), state cannabis cultivation tax historically applicable, state and local sales tax, plus the LA local cannabis business tax. The LA receipt near-doubles the Santa Fe equivalent.</p></article></div>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">Health &amp; Safety</p>
+<h2>What to know before you buy</h2>
+<p class="lede">Dosing, altitude considerations, and public-safety specifics for a Santa Fe visit.</p>
+<div class="cards three" style="margin-top:14px">
+<article class="card"><h3>Start low and go slow (especially at 7,199 ft)</h3><p>Santa Fe sits at 7,199 ft — the highest state capital in the United States. Visitors arriving from sea-level cities should treat the altitude as a first-day acclimatization issue entirely apart from cannabis; adding THC on day one amplifies the altitude effect. Start 2.5 mg or lower if trying edibles; wait at least two hours before considering a second dose.</p></article>
+<article class="card"><h3>Edibles delay onset 30-90 minutes</h3><p>Cannabis edibles don't act like inhaled products. Oral THC hits 30-90 minutes after ingestion and can last 4-8 hours. First-time buyers who redose at 30 minutes because "it isn't working" often end up ingesting 2-3x their intended dose.</p></article>
+<article class="card"><h3>No mixing with alcohol at altitude</h3><p>Santa Fe's altitude amplifies both alcohol and cannabis effects. Avoid mixing the two at all during the first 48 hours after arrival, and keep water intake high.</p></article>
+<article class="card"><h3>Child-resistant packaging &amp; home safety</h3><p>All NM-dispensed cannabis products ship in child-resistant packaging. Keep products in the original packaging and store locked away from children and pets. THC-infused edibles are the single biggest pediatric exposure risk in legal-cannabis states.</p></article>
+<article class="card"><h3>No driving under the influence</h3><p>NM uses an impairment standard for cannabis DUI (no per-se blood THC limit for standard drivers 21+). Santa Fe's winding downtown streets and mountain-road access to Ski Santa Fe make cannabis-impaired driving particularly dangerous. Use rideshare, bike, or walk.</p></article>
+<article class="card"><h3>Pregnancy &amp; breastfeeding</h3><p>No cannabis use is considered safe during pregnancy or breastfeeding. Products labeled for recreational-adult use carry no safety margin for perinatal use.</p></article>
+</div>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">Common Beginner Mistakes</p>
+<h2>Six mistakes we see first-time Santa Fe visitors make</h2>
+<p class="lede">The dispensary visit is straightforward; the cultural and altitude context around it is where most first-time Santa Fe visitors stumble.</p>
+<div class="cards two" style="margin-top:14px">
+<article class="card"><h3>Ignoring the altitude on day one</h3><p>Santa Fe's 7,199 ft elevation is the single most-overlooked variable. A dose that works at sea level will hit harder at altitude on day one, before acclimatization. Hydrate, sleep well the first night, and start conservative.</p></article>
+<article class="card"><h3>Smoking on the Plaza or Canyon Road</h3><p>Public consumption is illegal in NM. The Santa Fe Plaza Historic District and Canyon Road arts district attract plenty of visitors who assume a "tourist area" is exempt. It isn't. Consume in your lodging only, and only if that lodging permits.</p></article>
+<article class="card"><h3>Trying to buy at a non-licensed "head shop"</h3><p>Santa Fe has smoke shops that sell paraphernalia, CBD products, and sometimes delta-8 hemp products. Only CCD-licensed dispensaries sell state-regulated adult-use cannabis. If the storefront isn't on the CCD registry, it isn't the right shop.</p></article>
+<article class="card"><h3>Expecting a dispensary on the Plaza</h3><p>The Plaza Historic District's conservation overlay effectively excludes cannabis retail from the Downtown core. Expect to drive, bike or rideshare to Cerrillos Road (10-15 minutes from the Plaza).</p></article>
+<article class="card"><h3>Trying to drive the mountain road after consuming</h3><p>Ski Santa Fe is a 20-mile mountain drive climbing from 7,199 ft to over 10,000 ft. The road requires full concentration. Never consume before the drive up, and allow a full day between consumption and the return drive.</p></article>
+<article class="card"><h3>Buying out-of-state &amp; crossing into NM</h3><p>Colorado is three hours away; transporting cannabis across state lines is a federal offense regardless of both states' legal status. Buy at a Santa Fe CCD-licensed retailer; do not import.</p></article>
+</div>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">Dispensary Rhythm</p>
+<h2>What to expect by day and time in Santa Fe</h2>
+<p class="lede">Santa Fe's dispensary rhythm reflects the capital-city visitor economy, the Legislative session cycle, and the arts-market calendar.</p>
+<div class="cards three" style="margin-top:14px">
+<article class="card"><h3>Monday-Thursday mornings</h3><p>Quietest shelves. Resident catchment and midtown lunch-hour visitors. Best for an unhurried first visit and staff consultation.</p></article>
+<article class="card"><h3>Friday evening</h3><p>Rail Runner Express arrivals from Albuquerque peak. Cerrillos-corridor retailers fill. Lines are longer but still manageable.</p></article>
+<article class="card"><h3>Saturday afternoon</h3><p>Peak visitor day. Combined with the Farmers' Market (seasonal) and Plaza pedestrian flow, Cerrillos-corridor dispensaries see the week's highest foot traffic.</p></article>
+<article class="card"><h3>Legislative session (Jan-Mar)</h3><p>Lobbyist and legislator presence in Santa Fe adds a specific demographic flow. Session convenes mid-January at the Roundhouse.</p></article>
+<article class="card"><h3>Indian Market weekend (3rd weekend Aug)</h3><p>The largest Native American art market in the world fills Santa Fe. Dispensaries see Indian Market-visitor overflow.</p></article>
+<article class="card"><h3>Zozobra night (late Aug)</h3><p>The Fort Marcy Park burning of Old Man Gloom is the single largest Santa Fe event-night. Dispensaries close on time; event crowds compete with retail hours.</p></article>
+</div>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">Pre-Trip Checklist</p>
+<h2>What to bring (and leave at home) for a Santa Fe dispensary visit</h2>
+<p class="lede">Six specific items to prepare before the Cerrillos-corridor visit.</p>
+<div class="cards three" style="margin-top:14px">
+<article class="card"><h3>Government-issued ID (21+)</h3><p>Required. Driver's license, passport, state ID, or military ID. NM dispensaries ID every buyer, every time. Expired IDs are not accepted.</p></article>
+<article class="card"><h3>Cash or debit (no credit)</h3><p>Federal banking restrictions mean most dispensaries don't accept credit cards. Cash is universal. Some accept PIN debit; ATMs are on-site but carry fees.</p></article>
+<article class="card"><h3>Medical card if applicable</h3><p>NM medical cardholders bring the card for the 12% excise exemption. Out-of-state medical cards don't apply to NM.</p></article>
+<article class="card"><h3>A specific budget</h3><p>Cannabis isn't cheap. A mid-tier eighth plus edibles plus tax easily clears $100. Set a budget before you walk in and stick to it.</p></article>
+<article class="card"><h3>Child-resistant storage at your lodging</h3><p>If you're staying somewhere with children, confirm you have a lockable or inaccessible storage spot before you buy.</p></article>
+<article class="card"><h3>Leave the opened container at home</h3><p>Transporting cannabis in an opened container in a vehicle is a violation similar to open-container alcohol rules. Keep products sealed in the trunk if driving.</p></article>
+</div>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">Out-of-State Visitor Context</p>
+<h2>Nineteen pueblos, three Apache nations, the Navajo Nation — and a state line in every direction</h2>
+<p class="lede">Santa Fe sits at a specific confluence of jurisdictions. Pueblo lands, the Navajo Nation, Apache reservations, and the state borders with Colorado, Oklahoma, Texas, and Arizona each carry distinct cannabis legal frameworks.</p>
+<div class="cards two" style="margin-top:14px">
+<article class="card"><h3>Pueblo lands &amp; tribal sovereignty</h3><p>New Mexico's 19 federally-recognized Pueblos — including Santo Domingo (Kewa), Cochiti, Tesuque, Pojoaque, San Ildefonso, Nambé, Ohkay Owingeh, Santa Clara, and others adjacent to Santa Fe — are sovereign nations with their own cannabis laws. State-licensed cannabis retail does not operate on Pueblo land without tribal authorization; transporting cannabis through a Pueblo without express authority is subject to tribal law.</p></article>
+<article class="card"><h3>Colorado state line (recreational legal)</h3><p>Colorado (Denver, Pueblo, Trinidad) is three hours north. Transporting cannabis across the NM-CO state line is a federal offense regardless of both states' status. Buy in NM for your NM visit; buy in CO for your CO visit.</p></article>
+<article class="card"><h3>Texas state line (not legal)</h3><p>Texas remains prohibition-state for recreational cannabis. Transporting from NM into Texas is both a federal offense and a Texas state crime. El Paso, Amarillo, and Lubbock residents who visit NM for cannabis must consume in NM.</p></article>
+<article class="card"><h3>Arizona state line (legal)</h3><p>Arizona (Flagstaff, Phoenix) is recreational-legal, but the inter-state transport rule holds. Travelers between NM and AZ buy fresh at each end.</p></article>
+</div>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">Gift &amp; Souvenir Options</p>
+<h2>Cannabis-adjacent Santa Fe gifts you can actually travel with</h2>
+<p class="lede">Federal law prohibits air-travel cannabis. For visitors wanting a Santa Fe cannabis-adjacent souvenir, here's what travels.</p>
+<div class="cards three" style="margin-top:14px">
+<article class="card"><h3>CBD &amp; hemp-derived products</h3><p>Federally-legal hemp-derived CBD products (under 0.3% THC) are available at Santa Fe smoke shops and some dispensaries; these are air-travel legal within the US. Topicals and tinctures are the common forms.</p></article>
+<article class="card"><h3>Sun-cured glass &amp; locally-made pipes</h3><p>Santa Fe's glass-art community produces locally-made pipes and smoking accessories. These are legal paraphernalia and travel in checked luggage.</p></article>
+<article class="card"><h3>Cannabis-themed jewelry</h3><p>Santa Fe artisans produce cannabis-leaf silver jewelry (the state's silversmithing tradition applied to contemporary iconography). Common at Plaza-area jewelry shops.</p></article>
+<article class="card"><h3>Cannabis-themed cookbooks</h3><p>Santa Fe has a strong culinary-publishing scene; cannabis-infused cookbook titles are a common Plaza-bookstore offering.</p></article>
+<article class="card"><h3>New Mexico chile with cannabis-recipe pairings</h3><p>Cannabis-infused chile recipes are a specific Santa Fe culinary cross-over. Dry Hatch and Chimayo chile blends pair with cannabis-recipe cookbooks.</p></article>
+<article class="card"><h3>HB 2-era memorabilia</h3><p>The Roundhouse gift shop carries legislative-session memorabilia; for cannabis-policy enthusiasts, the HB 2-era session commemorative prints are a specific Santa Fe policy-tourism souvenir.</p></article>
+</div>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow" id="faq">
+<p class="kick">FAQ</p>
+<h2>Questions Santa Fe visitors actually ask</h2>
+<div class="cards two" style="margin-top:14px">
+<article class="card"><h3>Can I buy cannabis on the Plaza?</h3><p>No. The Santa Fe Plaza Historic District's conservation overlay effectively excludes cannabis retail from the Downtown core. The nearest licensed retail cluster is the Cerrillos Road corridor, 10-15 minutes by car or rideshare from the Plaza.</p></article>
+<article class="card"><h3>Can I consume cannabis in my hotel?</h3><p>Only if the hotel permits it. Most Santa Fe hotels prohibit cannabis smoking indoors; some permit edibles. Confirm with the specific property before you buy. Vacation rentals and Airbnbs vary by host rules.</p></article>
+<article class="card"><h3>What's the altitude effect on cannabis?</h3><p>Santa Fe sits at 7,199 ft. The thinner air amplifies perceived THC effect on day one; acclimatization takes 24-48 hours. Start with half your usual dose if you're arriving from sea level.</p></article>
+<article class="card"><h3>Can I take cannabis on the Rail Runner back to Albuquerque?</h3><p>The New Mexico Rail Runner Express is subject to NM public-space rules — no open consumption on-board. Transport in sealed original packaging is lawful within NM.</p></article>
+<article class="card"><h3>Are there dispensaries on Canyon Road?</h3><p>No. Canyon Road is Santa Fe's arts-gallery district within the Plaza Historic District overlay; cannabis retail is zoned to Cerrillos Road and midtown commercial corridors instead.</p></article>
+<article class="card"><h3>Can I buy cannabis during the Legislative Session?</h3><p>Yes. The Legislative Session (mid-January to mid-March in odd years, 30-day budget-only sessions in even years) does not change dispensary hours. The Roundhouse itself is a cannabis-free zone; dispensaries stay open on the normal Cerrillos-corridor rhythm.</p></article>
+</div>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">Capital-City Context</p>
+<h2>Why the capital-city regulator at 2550 Cerrillos matters to a Santa Fe shopper</h2>
+<p class="lede">New Mexico is the only state whose cannabis regulator's main office sits within walking distance of the capital city's licensed retail cluster. The practical implications for a Santa Fe shopper.</p>
+<p>The New Mexico Cannabis Control Division (CCD) is seated at 2550 Cerrillos Road in Santa Fe — on the same commercial spine along which much of Santa Fe's licensed cannabis retail concentrates. The regulator's physical proximity to the retail cluster is a specific civic feature distinct from, for example, California (BCC in Sacramento, retail concentration in LA/Bay Area), Colorado (MED in Denver, where retail is also concentrated but the MED's role is different), or Oregon (OLCC in Portland, retail dispersed). The Santa Fe-seated CCD creates a specific policy-and-retail colocation that shapes several practical considerations for a Santa Fe shopper.</p>
+<div class="cards two" style="margin-top:14px">
+<article class="card"><h3>Public-license lookups from a Santa Fe coffee shop</h3><p>The CCD publishes licensees at rld.nm.gov/cannabis. From any Santa Fe coffee shop on Cerrillos Road, a visitor can pull the current license status of the dispensary across the street in two minutes. The regulator's own office is a 5-minute drive from the Rail Runner station. For a shopper new to NM cannabis retail, this co-location means the "verify before you transact" step is particularly easy.</p></article>
+<article class="card"><h3>Rulemaking hearings in Santa Fe</h3><p>CCD rulemaking hearings on cannabis regulations — including microbusiness license rules, tax-schedule implementation, and public consumption provisions — happen at the CCD's Santa Fe office and (for major rules) at the Roundhouse. Industry-watchers and cannabis-policy visitors can attend; the regulator publishes public-notice calendars on its website.</p></article>
+<article class="card"><h3>Legislative session proximity</h3><p>The Roundhouse (490 Old Santa Fe Trail) is a 10-minute drive from the Cerrillos retail cluster. During the Legislative Session (mid-January to mid-March in odd-year 60-day sessions, 30-day budget-only sessions in even years), cannabis-adjacent bills move through committees and floor votes. Visitors interested in cannabis policy can attend committee hearings for free.</p></article>
+<article class="card"><h3>Trade-group offices in Santa Fe</h3><p>Several NM cannabis trade groups maintain Santa Fe offices or regular Santa Fe presence during session. The New Mexico Cannabis Chamber of Commerce and major operator trade groups participate in capital-city policy discourse. For a visitor interested in cannabis-industry advocacy, Santa Fe is the policy city.</p></article>
+</div>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">Operators We're Watching</p>
+<h2>Six specific Santa Fe operators worth knowing by name</h2>
+<p class="lede">Beyond the eight-favorite card list, several additional Santa Fe-area operators carry civic weight — longer operating history, specific microbusiness presence, or distinctive product programs.</p>
+<div class="cards three" style="margin-top:14px">
+<article class="card"><h3>Sacred Garden</h3><p>Among the longest-running NM medical cannabis operators (medical-era entry predates adult-use). Multi-location footprint. Sacred Garden's Santa Fe storefront on the Cerrillos corridor carries medical-era operating depth that informs adult-use service.</p></article>
+<article class="card"><h3>Ultra Health</h3><p>One of the state's largest cannabis operators by storefront count; frequent industry-policy voice on microbusiness rules and the HB 2 tax-schedule. Santa Fe Cerrillos corridor presence anchors the midtown-visitor catchment.</p></article>
+<article class="card"><h3>Verdes Cannabis</h3><p>NM-based multi-location operator with a specific Cerrillos corridor Santa Fe storefront. Verdes' product-selection emphasizes terpene-forward cultivars; staff-consultation depth is a specific operator feature.</p></article>
+<article class="card"><h3>Everest Cannabis Co.</h3><p>NM-based dual-license operator. Everest maintains Santa Fe-area locations spanning the Cerrillos and St. Michael's commercial corridors. The multi-store Santa Fe footprint reflects the operator's capital-city market strategy.</p></article>
+<article class="card"><h3>Pecos Valley Production</h3><p>NM-based operator with specific NM cultivation depth; the brand's eastern-NM cultivation economies shape its Santa Fe retail positioning. Cordova Road Santa Fe location anchors the midtown corridor.</p></article>
+<article class="card"><h3>R. Greenleaf Organics</h3><p>NM-based multi-location operator with early-adult-use retail entry. R. Greenleaf's Santa Fe St. Francis Drive location anchors the capital-city retail corridor on the eastern edge of the Cerrillos-adjacent commercial district.</p></article>
+</div>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">Policy History in Depth</p>
+<h2>Why NM's special-session legalization matters for every future amendment</h2>
+<p class="lede">New Mexico's status as the first US state to enact adult-use cannabis via special legislative session is not merely a historical note — it shapes the specific civic context of every amendment, including the HB 2 tax-schedule increases that take effect through 2030.</p>
+<p>In November 2020, as several states including Arizona, Montana, New Jersey and South Dakota approved recreational cannabis via ballot measure, New Mexico watched a regular-session legalization proposal fail. Governor Michelle Lujan Grisham, who had campaigned on legalization, called a special legislative session in March 2021 with the specific purpose of passing adult-use legalization. The strategy — using a special session rather than wait for the next regular session — reflected both urgency and a political calculation that the Governor could keep the Legislature focused on cannabis without the distractions of a regular session's broader agenda. The Legislature passed HB 2 (and companion SB 2, the expungement bill), and Governor Lujan Grisham signed HB 2 on April 12, 2021, making New Mexico the first US state to enact adult-use legalization through a special legislative session.</p>
+<p>The civic implication: every amendment to the Cannabis Regulation Act that follows must pass through the Roundhouse's normal legislative process (regular session or a called special session). The HB 2 tax-schedule — 12% in 2022, with scheduled annual 1%-point increases from 2025 through 2030 reaching 18% by 2030 — is written into statute. Any adjustment to that schedule, or to the microbusiness license framework, or to public-consumption provisions, requires legislative action. The CCD's rulemaking authority operates within the statutory HB 2 framework but cannot override it. For a Santa Fe visitor watching capital-city cannabis policy, the Roundhouse's role is central.</p>
+<p>The companion expungement provisions of HB 2 (and SB 2) have been administered through the NM District Court system; the First Judicial District (headquartered in Santa Fe) handles Santa Fe County petitions. The CCD does not administer expungement directly; the First Judicial District Court manages the case processing. Advocates seeking to expand expungement coverage have returned to the Legislature in subsequent sessions.</p>
+<p>The HB 2 microbusiness framework — Cannabis Producer Microbusiness (200 mature-plant cap) and Integrated Cannabis Microbusiness (bundled producer-manufacturer-retailer-courier authority) — reflects a specific NM policy choice to privilege small independent operators alongside the open adult-use license tiers. CCD has opened several microbusiness license rounds since 2022; each round has generated more applications than licenses available, reflecting both demand and the specific civic weight of the microbusiness tier.</p>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">Buffer &amp; Zoning</p>
+<h2>How Santa Fe's zoning overlay shapes where cannabis retail can be</h2>
+<p class="lede">Santa Fe's Plaza Historic District conservation overlay, the architectural review of the pueblo-style facade requirements, and the broader Historic District zoning are the specific civic reasons a shopper does not find a cannabis dispensary on the Plaza, Canyon Road, or in the Downtown core.</p>
+<p>The City of Santa Fe's Historic Preservation Division administers the Downtown &amp; Eastside Historic District conservation overlay — which covers the Santa Fe Plaza, San Francisco Street, Water Street, East De Vargas, Canyon Road, and much of the Downtown core. The overlay requires architectural review of exterior changes, maintains the pueblo-style facade requirement, and excludes certain commercial land uses from the core. Combined with the state buffer rules (CCD requires cannabis retail to maintain specific distances from schools and daycare facilities), the overlay effectively excludes cannabis retail from the Downtown-and-Canyon-Road core.</p>
+<p>The retail siting outcome: Santa Fe's licensed cannabis retail concentrates on the Cerrillos Road commercial corridor (NM-14 south of I-25), the Siler-Rufina industrial district (west of St. Francis Drive, including the Meow Wolf campus), the St. Michael's Drive midtown commercial strip, and the Agua Fría commercial corridor. A visitor arriving at the Plaza by bike, foot, or rideshare who wants to visit a dispensary will find the nearest CCD-licensed retailer 2-3 miles south on Cerrillos Road, a 10-minute drive or a 15-minute Santa Fe Trails bus ride.</p>
+<p>The city's zoning approach reflects both historic-preservation objectives and the 1982 city plan's commercial-density focus along the Cerrillos corridor as the automobile commercial spine. Cannabis retail siting follows the broader commercial-zoning pattern established decades before adult-use legalization. For microbusiness licensees under HB 2, the Siler-Rufina industrial corridor offers the compliant siting plus the lower-rent economics suited to small-footprint operations.</p>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">Reading the Monthly Dashboard</p>
+<h2>How to read NM's monthly cannabis-tax dashboard like a Santa Fe shopper</h2>
+<p class="lede">The NM Taxation and Revenue Department publishes a monthly cannabis-tax dashboard. It's public, free, and once you understand the categories, it tells you the civic health of the retail market a Santa Fe shopper is participating in.</p>
+<p>The NM Taxation and Revenue Department (1100 S. St Francis Dr, Santa Fe) publishes monthly cannabis-tax collections. The dashboard shows total adult-use retail sales (gross), total medical cannabis retail sales (gross), state cannabis excise collected (12% of adult-use), state gross receipts tax collected on cannabis (4.875% of both adult-use and medical), and local gross receipts tax shares. For a Santa Fe shopper, the dashboard offers a view into the broader market the shopper is participating in.</p>
+<p>Read the month-over-month and year-over-year trends rather than any single month's figure: monthly fluctuations reflect seasonal visitor flow (Santa Fe peaks in August for Indian Market, late August for Zozobra, and the ski-season months), Rail Runner commuter flow from Albuquerque, and the Legislative Session's capital-city commerce cycle. The year-over-year comparison tells you whether the broader NM cannabis market is growing (as it has been from 2022-2024) or stabilizing.</p>
+<p>The dashboard also shows Santa Fe County's share of statewide sales — a specific metric for a Santa Fe shopper to know. Santa Fe County contributes roughly 7-10% of statewide cannabis retail (a specific civic share reflecting Santa Fe's capital-city size relative to Albuquerque's metropolitan population and the southern-NM retail corridors). The specific Santa Fe retail concentration is on the Cerrillos corridor, the Siler-Rufina industrial district, and the St. Michael's midtown strip.</p>
+<p>For a shopper interested in the microbusiness license tier: the dashboard does not currently break out microbusiness vs. standard-retail revenue, though the CCD's own licensee reports do list microbusiness licensees. Santa Fe's Siler-Rufina industrial corridor microbusiness presence shows up in the CCD licensee report rather than the Taxation and Revenue dashboard.</p>
+</section>
+</div>
+
+<section class="band navy">
+<div class="wrap narrow">
+<p class="kick">Companion Publication</p>
+<h2>The Santa Fe Cannabis Trail</h2>
+<p class="lede">Our separate Santa Fe Cannabis Trail covers the cultural heritage dimension — the Palace of the Governors, the Santa Fe Plaza, San Miguel Chapel, the Cathedral Basilica of St. Francis of Assisi, Loretto Chapel, the New Mexico Museum of Art, the Georgia O'Keeffe Museum, Canyon Road, Meow Wolf House of Eternal Return, Museum Hill, and the Santa Fe Railyard. The Trail is the cultural-travel companion to this consumer retail guide.</p>
+<p><a class="btn gold" href="/trail/santa-fe/" style="margin-top:12px">Open the Santa Fe Cannabis Trail →</a></p>
+</div>
+</section>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">Reference Library</p>
+<h2>Sources &amp; further reading</h2>
+<p class="lede">Primary sources for every specific in this Guide. Verify current rates and rules before any transaction.</p>
+<ul style="column-count:2;column-gap:36px;list-style:none;padding:0;margin:14px 0 0;font-size:13.5px;line-height:1.7">
+<li><a href="https://www.rld.nm.gov/cannabis/" target="_blank" rel="noopener">NM Regulation and Licensing Department — Cannabis Control Division (CCD)</a></li>
+<li><a href="https://www.nmlegis.gov/Sessions/21%20Special/bills/house/HB0002.html" target="_blank" rel="noopener">NM HB 2 (2021 Special Session) — Cannabis Regulation Act text</a></li>
+<li><a href="https://www.governor.state.nm.us/2021/04/12/gov-lujan-grisham-legalizes-adult-use-cannabis/" target="_blank" rel="noopener">Office of the Governor — HB 2 signing (April 12, 2021)</a></li>
+<li><a href="https://www.tax.newmexico.gov/" target="_blank" rel="noopener">NM Taxation and Revenue Department — monthly cannabis-tax reports</a></li>
+<li><a href="https://www.nmlegis.gov/" target="_blank" rel="noopener">NM Legislature (Roundhouse)</a></li>
+<li><a href="https://www.santafenm.gov/" target="_blank" rel="noopener">City of Santa Fe — municipal government</a></li>
+<li><a href="https://www.nps.gov/places/palace-of-the-governors-nm.htm" target="_blank" rel="noopener">NPS — Palace of the Governors (NHL Oct 9, 1960)</a></li>
+<li><a href="https://home.nps.gov/places/santa-fe-plaza-nm.htm" target="_blank" rel="noopener">NPS — Santa Fe Plaza (NHL Dec 19, 1960)</a></li>
+<li><a href="https://okeeffemuseum.org/about-the-museum/" target="_blank" rel="noopener">Georgia O'Keeffe Museum — opening July 17, 1997</a></li>
+<li><a href="https://meowwolf.com/" target="_blank" rel="noopener">Meow Wolf — House of Eternal Return (public opening March 18, 2016)</a></li>
+<li><a href="https://sanmiguelchapel.org/" target="_blank" rel="noopener">San Miguel Chapel — oldest church in continental US</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Loretto_Chapel" target="_blank" rel="noopener">Loretto Chapel — Gothic Revival, completed 1878</a></li>
+<li><a href="https://www.santafenm.gov/historic_preservation" target="_blank" rel="noopener">Santa Fe Historic Preservation Division</a></li>
+<li><a href="https://www.mpp.org/states/new-mexico/new-mexicos-hb-2-the-cannabis-regulation-act/" target="_blank" rel="noopener">MPP — New Mexico HB 2 summary</a></li>
+<li><a href="https://norml.org/laws/new-mexico/" target="_blank" rel="noopener">NORML — New Mexico cannabis laws</a></li>
+<li><a href="https://www.sfreporter.com/" target="_blank" rel="noopener">Santa Fe Reporter — local cannabis coverage</a></li>
+<li><a href="https://www.santafenewmexican.com/" target="_blank" rel="noopener">Santa Fe New Mexican — local cannabis coverage</a></li>
+<li><a href="https://mjbizdaily.com/" target="_blank" rel="noopener">Marijuana Business Daily — NM market summaries</a></li>
+<li><a href="https://www.riorailrunner.com/" target="_blank" rel="noopener">NM Rail Runner Express — Albuquerque-Santa Fe service</a></li>
+<li><a href="https://www.santafe.org/" target="_blank" rel="noopener">Tourism Santa Fe — visitor information</a></li>
+</ul>
+</section>
+
+<section class="sec narrow">
+<p class="kick">Santa Fe Dispensary Deep Dive</p>
+<h2>Six operator patterns that shape what a Santa Fe shelf actually looks like</h2>
+<p class="lede">Santa Fe's cannabis retail is not a single pattern. It splits into six operator archetypes, each shaped by a different combination of licensure, real estate and civic positioning. Learning which pattern a storefront fits tells you what to expect on the shelf before you walk in.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:20px">
+<article class="card"><h3>Legacy NM non-profit, converted</h3><p>Pre-2021 medical non-profit producers that converted to for-profit integrated status under HB 2. Deepest NM genetics catalog, strongest patient-services muscle, often weakest at retail theater. Usually run by founders who remember the 2007-2010 shoestring medical years.</p></article>
+<article class="card"><h3>Multi-state operator, Santa Fe outlet</h3><p>National MSOs (Verano, Trulieve equivalents) that entered NM post-2021. Polished retail, deep concentrate SKUs, high-ticket flower from in-state vertically integrated farms. Expect brand-forward, line-fast, less curation.</p></article>
+<article class="card"><h3>Vertically integrated small producer</h3><p>Operators who run their own farm south of Santa Fe plus one or two retail storefronts. Flower weight-for-weight is often the best in the city. Smaller shelf, less edible variety, tighter staff product knowledge.</p></article>
+<article class="card"><h3>Microbusiness, Siler light-industrial</h3><p>CCD microbusiness-license operators: produce-cultivate-sell under one roof, capped lower than a full producer. Twenty or fewer SKUs, strong house-brand identity. Price advantage on house products.</p></article>
+<article class="card"><h3>Tourism-oriented, Plaza-adjacent</h3><p>The handful of retailers inside or near the Downtown Overlay. Smaller square footage, higher rent per sq ft, strain curation calibrated for out-of-state buyers (edibles, pre-rolls, discreet concentrates).</p></article>
+<article class="card"><h3>Neighborhood-serving, residential-adjacent</h3><p>Retailers on Cerrillos or St. Michael's serving regular local foot traffic. Loyalty programs, deeper everyday-value shelves, staff who remember repeat customers' preferences. Quietest at Market weekends; best for a slow weekday visit.</p></article>
+</div>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">Capital-city regulatory reading</p>
+<h2>Why the CCD being physically at 2550 Cerrillos Road matters to a shopper</h2>
+<p>Albuquerque holds 35% of statewide cannabis receipts; Santa Fe holds 7-10%. But the Cannabis Control Division is in Santa Fe, not Albuquerque. Every rulemaking hearing, every license-revocation proceeding, every stakeholder listening session happens at the Regulation and Licensing Department's 2550 Cerrillos Road headquarters. The practical effect on a Santa Fe shopper is subtle but real: operators in Santa Fe have shorter institutional distances to the regulator than operators anywhere else in the state. Enforcement responses tend to be faster; rule-change comment periods are better attended; signage and compliance are more cautiously interpreted.</p>
+<p>What this means at the register: a Santa Fe retailer is slightly more likely to card you aggressively, slightly more likely to enforce the ten-minute dwell rule in the consumption area, slightly more likely to have fresh compliance signage. None of this is bad; it is the civic texture of shopping in the capital city.</p>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">What a first-time Santa Fe shopper usually gets wrong</p>
+<h2>Four more Santa Fe-specific errors not on the common-mistakes list</h2>
+<ul style="line-height:1.85;padding-left:24px;font-size:15px;color:#374151">
+<li><b>Buying for the week, then realizing the altitude.</b> Santa Fe sits at 7,199 feet. Cannabis hits harder at altitude; 10 mg edibles can feel like 15. First-time visitors overbuy on day one and end up with half the product unopened by the end of the trip. Buy a day at a time until you've calibrated.</li>
+<li><b>Expecting Denver shelf prices.</b> NM's 12% excise plus local Gross Receipts stacks to roughly 17-20%, not Colorado's 15-20% state-only. Santa Fe pre-tax prices are 15-25% higher than Denver; after-tax, closer to parity but still slightly above.</li>
+<li><b>Carrying out-of-state medical cards and not registering.</b> NM honors out-of-state medical cards for possession, but a NM medical card is required to access the 0% excise medical window. If you are an active medical patient and will be in Santa Fe for more than a week, the DOH temporary reciprocity process is worth the paperwork.</li>
+<li><b>Buying cannabis the day before leaving.</b> You cannot carry it across state lines. Last-day purchases either get consumed, left behind at your lodging, or disposed of at a dispensary's community bin. Plan backward from your departure.</li>
+</ul>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">The tax dashboard, read by a Santa Fe shopper</p>
+<h2>How to track Santa Fe's market share month by month</h2>
+<p>NM Taxation and Revenue publishes a monthly dashboard (<a href="https://www.tax.newmexico.gov/" target="_blank" rel="noopener">tax.newmexico.gov</a>) showing cannabis-excise receipts by municipality. Four things to look for as a shopper:</p>
+<ol style="line-height:1.85;padding-left:24px;font-size:15px;color:#374151">
+<li><b>Santa Fe's share.</b> 7-10% of statewide is the normal band. If it drops below 6%, expect consolidation (a retailer closing or being revoked); if it climbs above 11%, expect opening-month promotions and discounts.</li>
+<li><b>Month-over-month movement.</b> Indian Market (August) and Zozobra/Fiestas (September) produce visible spikes in Santa Fe receipts. December sees a smaller holiday spike. January-February are the quiet months.</li>
+<li><b>Medical-to-adult-use mix.</b> Medical sales (excise-exempt) are not in the headline number; look for the companion medical table. Santa Fe runs roughly 25-30% medical, higher than the statewide 20% — a signal that Santa Fe operators invest more in patient services.</li>
+<li><b>Year-over-year growth.</b> Statewide cannabis receipts grew 15-25% YoY in 2023 and are projected to slow to single digits by 2026 as the market matures. Santa Fe's growth tracks the state average, with civic-event spikes layered on.</li>
+</ol>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">Downtown Overlay in detail</p>
+<h2>How Santa Fe's 1983 Downtown Overlay shapes where retail can actually be</h2>
+<p>The Santa Fe Downtown Overlay District, enacted by city ordinance in 1983 and refined in 1988 and in later amendments, defines a protected historic core roughly bounded by Paseo de Peralta on the north and east, Alameda on the south, and Guadalupe Street on the west. Inside that perimeter, new cannabis retail is permitted under state law but faces three municipal-level constraints that most operators decline to accept:</p>
+<ol style="line-height:1.85;padding-left:24px;font-size:15px;color:#374151">
+<li><b>Signage caps.</b> Downtown signs are limited in dimension, color saturation, and in some blocks are required to be indirect-lit (no internally illuminated panels). A cannabis retailer's typical bright-logo brand identity translates poorly.</li>
+<li><b>Material palette.</b> Pueblo Revival and Territorial styles are mandatory for storefront alterations in the Overlay. Earthen tones, flat roofs where appropriate, battered walls, vigas. A build-out that would be routine in Siler can require historic-district review downtown.</li>
+<li><b>Massing and height.</b> Two-story limits apply within four blocks of the Plaza. Roof forms and parapets are regulated. No cannabis retailer has needed three stories, but tenant-fit decisions still take longer here.</li>
+</ol>
+<p>The net effect: the Overlay makes Siler, Cerrillos, St. Michael's and the southern corridor the practical sites for Santa Fe cannabis retail, rather than Marcy, Washington, Palace or the Plaza perimeter. This is what Santa Fe's cannabis-retail geography actually looks like, and it is the direct descendant of 1917 Pueblo Revival civic doctrine.</p>
+</section>
+</div>
+
+<div class="wrap">
+<section class="sec narrow">
+<p class="kick">What a thoughtful visitor leaves with</p>
+<h2>The structural read of Santa Fe as a cannabis-retail city</h2>
+<p>Santa Fe is a capital city, a museum city, a Pueblo-adjacent city, and a protected-downtown city. Each of those four frames shapes what cannabis retail looks like on the ground. The capital-city frame puts the regulator a ten-minute drive from most retailers and gives the civic texture a slight extra formality. The museum-city frame drives tourism demand through specific weekends — Indian Market, Spanish Market, Opera-season Tuesdays — and shapes staff training to visitor service. The Pueblo-adjacent frame means that a thirty-minute drive in any direction crosses a sovereign nation, and that carrying purchases across that line requires explicit care. The protected-downtown frame moves retail to Siler, Cerrillos and St. Michael's.</p>
+<p>A thoughtful Santa Fe visitor who reads these four frames will have a better retail experience than one who does not. Walk the Plaza and the galleries for civic context. Use the Siler corridor for retail. Keep purchases sealed in transit. Consume only on private property where you are permitted. Treat the regulator's physical presence at 2550 Cerrillos Road as a feature, not an obstacle. The Santa Fe Cannabis Trail (the civic companion to this Dispensary Guide) offers the heritage-side reading that pairs with the retail grid.</p>
+</section>
+</div>
+
+</div>
+
+<footer class="bot">
+<div class="wrap">
+<div>Dispensary.Reviews — the Santa Fe Dispensary Guide, 2026 edition.</div>
+<div>Independent editorial. © Mystic Ventures, LLC.</div>
+</div>
+</footer>
+</body>
+</html>
