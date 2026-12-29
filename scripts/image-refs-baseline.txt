@@ -11,3 +11,17 @@ img/pt2.jpg
 img/h23.jpg
 img/L/h23.jpg
 img/regions/mountain.jpg
+img/ann-arbor-trail-map.svg
+img/thumbs/arb.svg
+img/thumbs/arboretum.svg
+img/thumbs/argus-museum.svg
+img/thumbs/burton-tower.svg
+img/thumbs/main-street.svg
+img/thumbs/michigan-stadium.svg
+img/thumbs/michigan-theater.svg
+img/thumbs/nickels-arcade.svg
+img/thumbs/u-m-diag.svg
+img/thumbs/umma.svg
+img/thumbs/ypsilanti.svg
+img/thumbs/zingermans.svg
+img/reno-trail-map.svg
