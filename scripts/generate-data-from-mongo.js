@@ -27,6 +27,7 @@ const prevById = Object.fromEntries((oldData.listings || []).map(l => [l.id, l])
 
 const proj = d3.geoAlbersUsa().scale(1300).translate([487.5, 305]);
 
+const NO_ADULT_USE = new Set(['AL','AR','FL','GA','HI','ID','IN','IA','KS','KY','LA','MS','NE','NH','NC','ND','OK','PA','SC','SD','TN','TX','UT','VA','WV','WI','WY']);
 function catsFromListing(l) {
   // Hemp/CBD retail kept in the listings collection goes to the hemp chunk.
   if (l.retailType === 'hemp_cbd') return ['hemp'];
@@ -40,6 +41,8 @@ function catsFromListing(l) {
     if (t.includes('MED')) out.push('med');
     if (!out.length) out.push('rec'); // default
   }
+  // A store in a state without adult-use sales is not shown as recreational.
+  if (out.length === 1 && out[0] === 'rec' && NO_ADULT_USE.has(String(l.state || '').toUpperCase())) return [];
   return out;
 }
 
@@ -136,11 +139,14 @@ function catsFromListing(l) {
     if (!st) continue;
     const docs = await db.collection('hemp_cbd_listings').find(
       { state: st },
-      { projection: { externalId: 1, slug: 1, name: 1, city: 1, state: 1, zip: 1, lat: 1, lon: 1, featuredImage: 1, featureTier: 1 } },
+      { projection: { externalId: 1, slug: 1, name: 1, city: 1, state: 1, zip: 1, lat: 1, lon: 1, featuredImage: 1, featureTier: 1, category: 1, website: 1 } },
     ).toArray();
     hemp.push(...docs);
   }
   console.log(`[gen] read ${hemp.length} hemp/cbd shops from Mongo`);
+  // Shops with a sign of selling hemp/CBD; the sitemap lists only these.
+  const { hasHempEvidence } = require('../api/_hemp.js');
+  require('fs').writeFileSync(require('path').join(__dirname, 'hemp-evidence-ids.json'), JSON.stringify(hemp.filter(hasHempEvidence).map(h => h.slug || ('hemp-' + (h.externalId || String(h._id)))).sort()));
 
   for (const h of hemp) {
     const xy = (h.lat != null && h.lon != null) ? proj([h.lon, h.lat]) : null;

@@ -233,7 +233,7 @@ h1{font:800 clamp(34px,4.4vw,52px)/1.05 Inter;margin:0 0 14px;color:var(--ink);l
 }
 </style></head><body>
 <header class="top"><a href="/" class="logo"><svg viewBox="0 0 64 64"><rect y="6" width="58" height="58" rx="9.5" fill="#FFBE0B" stroke="#C98F00"/><path d="M64 11.8 24.6 51.8 10.4 37.1l5.2-5 9 9.4L58.9 6.8z" fill="#fff"/></svg><span><small>DISPENSARY</small>REVIEWS</span></a>
-<nav class="nav"><a href="/#explore">Explore</a><a href="/#state-laws">Laws</a><a href="/#for-dispensaries">For Dispensaries</a></nav></header>`;
+<nav class="nav"><a href="/#explore">Explore</a><a href="/#state-laws">Laws</a><a href="/for-dispensaries/">For Dispensaries</a></nav></header>`;
 
 const FOOT = `<footer class="foot"><p><a href="/">Dispensary.Reviews</a> &bull; <a href="/legal/terms/">Terms</a> &bull; <a href="/legal/privacy/">Privacy</a></p><p>&copy; 2027 Mystic Ventures, LLC &bull; Adult readers 21+</p></footer></body></html>`;
 

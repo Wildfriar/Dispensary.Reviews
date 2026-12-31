@@ -158,7 +158,7 @@ ${JSON.stringify({
    <div class="nv"><a href="/#explore">Explore</a></div>
    <div class="nv"><a href="/#state-laws">Laws</a></div>
    <div class="nv"><a href="/#faqs">FAQs</a></div>
-   <div class="nv"><a href="/#for-dispensaries">For Dispensaries</a></div>
+   <div class="nv"><a href="/for-dispensaries/">For Dispensaries</a></div>
    <div class="nv"><a href="/#about">About</a></div>
    <div class="nv"><a href="/#quiz">Quiz</a></div>
   </nav>

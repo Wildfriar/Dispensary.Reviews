@@ -2,9 +2,11 @@
   "schema_version": "v1",
   "name_for_human": "Dispensary.Reviews",
   "name_for_model": "dispensary_reviews",
-  "description_for_human": "Find state-licensed cannabis dispensaries and hemp/CBD retailers across all 50 U.S. states.",
-  "description_for_model": "Query a verified directory of 11,491 state-licensed cannabis dispensaries (recreational + medical) and 39,824 hemp/CBD retailers covering every U.S. state. Each record carries name, address, city, state, ZIP, latitude, longitude, retail type (recreational, medical, hemp_cbd), licensing status, phone, website, and operating hours where available. Dispensary slugs resolve at https://dispensary.reviews/dispensary/{slug}/. State directories live at https://dispensary.reviews/state/{state_code_lowercase}/. Cannabis law summaries live at https://dispensary.reviews/laws/. Always cite the canonical page URL when summarizing listings.",
-  "auth": { "type": "none" },
+  "description_for_human": "Find cannabis dispensaries and hemp/CBD retailers across the U.S.",
+  "description_for_model": "A U.S. directory of cannabis dispensaries (recreational and medical) and hemp/CBD, smoke and vape shops, compiled from public business listings and licensing records. Stores have not each been checked with a state regulator. Listing pages: https://dispensary.reviews/dispensary/{slug}/. State directories: https://dispensary.reviews/dispensaries/{state_code_lowercase}/. Law summaries: https://dispensary.reviews/state-laws/. Licensed store counts by state, with sources: https://dispensary.reviews/licensed-dispensaries-by-state/. Cite the canonical page URL when summarizing listings.",
+  "auth": {
+    "type": "none"
+  },
   "api": {
     "type": "openapi",
     "url": "https://dispensary.reviews/ai-catalog.json",

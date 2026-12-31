@@ -46,7 +46,7 @@ function page() {
 <style>${CSS}</style>
 </head><body>
 <header class="top"><a href="/" class="logo"><svg viewBox="0 0 64 64"><rect y="6" width="58" height="58" rx="9.5" fill="#FFBE0B" stroke="#C98F00"/><path d="M64 11.8 24.6 51.8 10.4 37.1l5.2-5 9 9.4L58.9 6.8z" fill="#fff"/></svg><span><small>DISPENSARY</small>REVIEWS</span></a>
-<nav class="nav"><a href="/#explore">Explore</a><a href="/laws/">Laws</a><a href="/strains/">Strains</a><a href="/deals/">Deals</a><a href="/#for-dispensaries">For Dispensaries</a></nav></header>
+<nav class="nav"><a href="/#explore">Explore</a><a href="/laws/">Laws</a><a href="/strains/">Strains</a><a href="/deals/">Deals</a><a href="/for-dispensaries/">For Dispensaries</a></nav></header>
 <main class="wrap">
 <p class="breadcrumb"><a href="/">Home</a> &rsaquo; Deals</p>
 <p class="kick">Weekly Operator-Submitted Offers</p>

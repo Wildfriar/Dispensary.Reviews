@@ -31,6 +31,18 @@ function main(distRoot, data) {
     }
   } catch (e) { /* ignore */ }
 
+  // Link a city only to a page that exists in this build: the full guide when
+  // there is one, else its short page. Other cities are listed without a link.
+  const { CITY_ALIAS, CITIES_BY_STATE } = require('./generate-region-pages.js');
+  const has = u => fs.existsSync(path.join(distRoot, u, 'index.html'));
+  const cityUrlFor = (sc, stateName, city) => {
+    const c = slug(city);
+    const guide = CITY_ALIAS[`${sc}:${c}`] || c;
+    if (((CITIES_BY_STATE[sc] || []).includes(c) || (CITIES_BY_STATE[sc] || []).includes(guide)) && has(`/city/${guide}/`)) return `/city/${guide}/`;
+    const short = `/city/${slug(stateName)}/${c}/`;
+    return has(short) ? short : '';
+  };
+
   // Build grouped entries.
   const stateMap = Object.fromEntries(data.states.map(s => [s.c, s]));
   const grouped = new Map();
@@ -40,9 +52,8 @@ function main(distRoot, data) {
     if (!state) continue;
     if (!grouped.has(sc)) grouped.set(sc, { state, cities: [] });
     const r = researchedSlugs.get(k);
-    const cityUrl = r
-      ? (r.stateSlug ? `/city/${r.stateSlug}/${r.citySlug}/` : `/city/${r.citySlug}/`)
-      : `/city/${slug(state.n)}/${slug(city)}/`;
+    const cityUrl = cityUrlFor(sc, state.n, city)
+      || (r && has(`/city/${r.stateSlug}/${r.citySlug}/`) ? `/city/${r.stateSlug}/${r.citySlug}/` : '');
     grouped.get(sc).cities.push({ city, count, url: cityUrl, researched: researched.has(k) });
   }
   for (const g of grouped.values()) g.cities.sort((a, b) => a.city.localeCompare(b.city));
@@ -60,16 +71,17 @@ function main(distRoot, data) {
 }
 
 function render(states, totalCities, totalResearched) {
+  const withPage = states.reduce((n, g) => n + g.cities.filter(c => c.url).length, 0);
   const toc = states.map(g => `<a href="#st-${g.state.c}" class="tocpill">${esc(g.state.n)} <span>${g.cities.length}</span></a>`).join('');
   const groupsHtml = states.map(g => `
    <section class="stateblock" id="st-${g.state.c}" data-state="${esc(g.state.n.toLowerCase())}">
     <div class="stateheader">
      <h2>${esc(g.state.n)}</h2>
      <span class="stct">${g.cities.length} ${g.cities.length === 1 ? 'city' : 'cities'}</span>
-     <a class="stlink" href="/#explore-${g.state.c.toLowerCase()}">Open ${esc(g.state.n)} map →</a>
+     <a class="stlink" href="/dispensaries/${g.state.c.toLowerCase()}/">See ${esc(g.state.n)} dispensaries →</a>
     </div>
     <ul class="citylist">
-     ${g.cities.map(c => `<li data-name="${esc(c.city.toLowerCase())}"><a href="${c.url}"><span class="cn">${esc(c.city)}${c.researched ? ' <svg class="vchk" viewBox="0 0 29 29" aria-label="City Edition"><rect x="1.4" y="2.1" width="24.9" height="24.9" rx="4" fill="#FFBE0B" stroke="#C98F00" stroke-width=".8"/><path d="M28.5 4.3 12.7 20.3 7 14.4l2.1-2 3.6 3.8L26.5 2.2z" fill="#fff"/></svg>' : ''}</span><span class="cc">${c.count}</span></a></li>`).join('')}
+     ${g.cities.map(c => `<li data-name="${esc(c.city.toLowerCase())}"><${c.url ? `a href="${c.url}"` : 'span class="nolink"'}><span class="cn">${esc(c.city)}${c.researched ? ' <svg class="vchk" viewBox="0 0 29 29" aria-label="City Edition"><rect x="1.4" y="2.1" width="24.9" height="24.9" rx="4" fill="#FFBE0B" stroke="#C98F00" stroke-width=".8"/><path d="M28.5 4.3 12.7 20.3 7 14.4l2.1-2 3.6 3.8L26.5 2.2z" fill="#fff"/></svg>' : ''}</span><span class="cc">${c.count}</span></${c.url ? 'a' : 'span'}></li>`).join('')}
     </ul>
    </section>`).join('');
 
@@ -79,12 +91,12 @@ function render(states, totalCities, totalResearched) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>All Cities — Dispensary.Reviews</title>
-<meta name="description" content="Every U.S. city with a licensed dispensary listing in the Dispensary.Reviews directory — ${totalCities} cities across all 50 states, with ${totalResearched} hand-researched City Edition guides.">
+<meta name="description" content="Every U.S. city with a licensed dispensary listing in the Dispensary.Reviews directory — ${totalCities} cities, with guides or store lists for ${withPage} of them.">
 <meta name="theme-color" content="#026873">
 <link rel="canonical" href="https://dispensary.reviews/city/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="All Cities — Dispensary.Reviews">
-<meta property="og:description" content="Every U.S. city with a licensed dispensary listing — ${totalCities} cities, ${totalResearched} full City Edition guides.">
+<meta property="og:description" content="Every U.S. city with a licensed dispensary listing — ${totalCities} cities, with guides or store lists for ${withPage}.">
 <meta property="og:url" content="https://dispensary.reviews/city/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23026873'/%3E%3Cpath d='M16 7l2.4 4.9 5.4.8-3.9 3.8.9 5.4L16 19.4l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z' fill='%23FFBE0B'/%3E%3C/svg%3E">
@@ -119,7 +131,7 @@ function render(states, totalCities, totalResearched) {
  .stlink{margin-left:auto;font:600 13px var(--inter);color:var(--teal);text-decoration:none}
  .stlink:hover{text-decoration:underline}
  .citylist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 16px}
- .citylist li a{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:10px;color:var(--ink);font:500 14px var(--inter);transition:background .15s,color .15s;gap:10px}
+ .citylist li a,.citylist li .nolink{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:10px;color:var(--ink);font:500 14px var(--inter);transition:background .15s,color .15s;gap:10px}
  .citylist li a:hover{background:#eef6f7;color:var(--teal)}
  .citylist li .cn{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .citylist li .vchk{width:14px;height:14px;flex:none}
@@ -141,7 +153,7 @@ function render(states, totalCities, totalResearched) {
    <div class="nv"><a href="/#state-laws">Laws</a></div>
    <div class="nv"><a href="/city/">Cities</a></div>
    <div class="nv"><a href="/#faqs">FAQs</a></div>
-   <div class="nv"><a href="/#for-dispensaries">For Dispensaries</a></div>
+   <div class="nv"><a href="/for-dispensaries/">For Dispensaries</a></div>
    <div class="nv"><a href="/#quiz">Quiz</a></div>
   </nav>
   <form class="hsearch" action="/" onsubmit="location.href='/#search';return false" role="search"><input placeholder="Search dispensaries..." aria-label="Search dispensaries"><button aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="#333121" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
@@ -158,8 +170,8 @@ function render(states, totalCities, totalResearched) {
   <h1>${totalCities.toLocaleString()} Cities, <em>one directory</em></h1>
   <p>Every U.S. city with a licensed dispensary listing in the Dispensary.Reviews directory. Tap a state to jump, type to filter, or open a city page for its directory + local law summary.</p>
   <div class="legend">
-   <span><svg class="vchk" viewBox="0 0 29 29"><rect x="1.4" y="2.1" width="24.9" height="24.9" rx="4" fill="#FFBE0B" stroke="#C98F00" stroke-width=".8"/><path d="M28.5 4.3 12.7 20.3 7 14.4l2.1-2 3.6 3.8L26.5 2.2z" fill="#fff"/></svg><b>${totalResearched}</b> hand-researched City Edition guides</span>
-   <span><b>${(totalCities - totalResearched).toLocaleString()}</b> auto directory pages</span>
+   <span><svg class="vchk" viewBox="0 0 29 29"><rect x="1.4" y="2.1" width="24.9" height="24.9" rx="4" fill="#FFBE0B" stroke="#C98F00" stroke-width=".8"/><path d="M28.5 4.3 12.7 20.3 7 14.4l2.1-2 3.6 3.8L26.5 2.2z" fill="#fff"/></svg><b>${totalResearched}</b> City Edition guides</span>
+   <span><b>${(totalCities - withPage).toLocaleString()}</b> cities listed without a page yet</span>
   </div>
  </section>
 

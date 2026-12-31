@@ -158,7 +158,7 @@ h1{font:800 clamp(34px,4.4vw,52px)/1.05 Inter;margin:0 0 10px;letter-spacing:-.0
 @media(max-width:760px){.wrap{padding:0 16px}h1{font-size:30px}}
 </style></head><body>
 <header class="top"><a href="/" class="logo"><svg viewBox="0 0 64 64"><rect y="6" width="58" height="58" rx="9.5" fill="#FFBE0B" stroke="#C98F00"/><path d="M64 11.8 24.6 51.8 10.4 37.1l5.2-5 9 9.4L58.9 6.8z" fill="#fff"/></svg><span><small>DISPENSARY</small>REVIEWS</span></a>
-<nav class="nav"><a href="/#explore">Explore</a><a href="/laws/">Laws</a><a href="/#for-dispensaries">For Dispensaries</a></nav></header>
+<nav class="nav"><a href="/#explore">Explore</a><a href="/laws/">Laws</a><a href="/for-dispensaries/">For Dispensaries</a></nav></header>
 <main class="wrap">
 <p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/laws/">Cannabis Laws</a> &rsaquo; ${state.n}</p>
 <p class="kick">${state.n} · Cannabis Law 2027</p>
@@ -166,7 +166,7 @@ h1{font:800 clamp(34px,4.4vw,52px)/1.05 Inter;margin:0 0 10px;letter-spacing:-.0
 <p class="lede">${desc}</p>
 <div class="summary"><b>Status:</b> ${LABEL[d.st]}${d.limit ? ` &nbsp;·&nbsp; <b>Possession:</b> ${d.limit}` : ''}${d.age ? ` &nbsp;·&nbsp; <b>Age:</b> ${d.age}+` : ''}</div>
 ${faqs.map(f => `<div class="faq"><h3>${f.q}</h3><p>${f.a}</p></div>`).join('')}
-<a class="cta" href="/state/${code.toLowerCase()}/">See licensed ${state.n} dispensaries &rsaquo;</a>
+<a class="cta" href="/dispensaries/${code.toLowerCase()}/">See licensed ${state.n} dispensaries &rsaquo;</a>
 <div class="disclaimer"><b>Not legal advice.</b> State cannabis law changes frequently. Confirm current rules with the state regulator (${state.n} Cannabis Control / Health Department) before relying on this summary.</div>
 </main>
 <footer class="foot"><p><a href="/">Dispensary.Reviews</a> &bull; <a href="/legal/terms/">Terms</a> &bull; <a href="/legal/privacy/">Privacy</a></p><p>&copy; 2027 Mystic Ventures, LLC &bull; Adult readers 21+</p></footer>
@@ -192,7 +192,7 @@ function indexPage(D) {
 <style>:root{--ink:#333121;--teal:#026873;--navy:#023E73;--gold:#FFBE0B;--gray7:#374151;--line:#e5e7eb}*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}a{color:var(--teal)}.top{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;z-index:10}.logo{display:flex;align-items:center;gap:10px;font:700 20px Inter;color:var(--ink);text-decoration:none}.logo svg{width:32px;height:32px}.logo small{display:block;font:500 9.5px Inter;letter-spacing:.53em;color:var(--gray7)}.nav{display:flex;gap:22px;font:500 14px Inter}.nav a{color:var(--ink);text-decoration:none}.wrap{max-width:1140px;margin:0 auto;padding:0 24px}.breadcrumb{font-size:13px;color:var(--gray7);margin:28px 0 14px}.kick{font:600 12px Inter;color:var(--teal);letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}h1{font:800 clamp(34px,4.4vw,52px)/1.05 Inter;margin:0 0 10px;letter-spacing:-.02em}.lede{font:500 17px/1.55 Inter;color:var(--gray7);margin:0 0 32px;max-width:720px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:0 0 60px}.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}.card:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.08)}.card h3{margin:0 0 4px;font:600 16px Inter;color:var(--navy)}.card .pill{display:inline-block;font:700 10px Inter;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-top:2px}.pill.rec{background:#eef6f7;color:var(--teal)}.pill.med{background:#fff8e1;color:#8a6500}.pill.hemp{background:#f1f3f0;color:#555}.foot{border-top:1px solid var(--line);padding:30px 24px;text-align:center;color:var(--gray7);font-size:13px;background:#fafafa}.foot a{color:var(--gray7);text-decoration:none;margin:0 10px}</style>
 </head><body>
 <header class="top"><a href="/" class="logo"><svg viewBox="0 0 64 64"><rect y="6" width="58" height="58" rx="9.5" fill="#FFBE0B" stroke="#C98F00"/><path d="M64 11.8 24.6 51.8 10.4 37.1l5.2-5 9 9.4L58.9 6.8z" fill="#fff"/></svg><span><small>DISPENSARY</small>REVIEWS</span></a>
-<nav class="nav"><a href="/#explore">Explore</a><a href="/laws/">Laws</a><a href="/#for-dispensaries">For Dispensaries</a></nav></header>
+<nav class="nav"><a href="/#explore">Explore</a><a href="/laws/">Laws</a><a href="/for-dispensaries/">For Dispensaries</a></nav></header>
 <main class="wrap">
 <p class="breadcrumb"><a href="/">Home</a> &rsaquo; Cannabis Laws by State</p>
 <p class="kick">Research cutoff · December 2026</p>

@@ -25,7 +25,13 @@ if (!fs.existsSync(SPA_FILE)) {
   console.error('[state-pages] dist/index.html not found — run scripts/build.js first');
   process.exit(1);
 }
-const SPA_HTML = fs.readFileSync(SPA_FILE, 'utf8');
+// The shell's WebPage and Dataset nodes describe the homepage, so state pages
+// keep only the site-wide Organization and WebSite nodes.
+const SPA_HTML = fs.readFileSync(SPA_FILE, 'utf8').replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/, (all, json) => {
+  const ld = JSON.parse(json);
+  ld['@graph'] = ld['@graph'].filter(n => n['@type'] === 'Organization' || n['@type'] === 'WebSite');
+  return `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
+});
 
 // Pull the states array from site/data.js (c, n, st, note).
 const dataJs = fs.readFileSync(path.join(ROOT, 'site', 'data.js'), 'utf8');
@@ -120,12 +126,13 @@ function buildExtraHead(canonical, title, desc, state, typeLabel) {
   };
   const webpageLd = {
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
+    '@type': 'CollectionPage',
+    '@id': canonical + '#webpage',
     'name': title,
     'description': desc,
     'url': canonical,
     'inLanguage': 'en-US',
-    'isPartOf': { '@type': 'WebSite', 'name': 'Dispensary.Reviews', 'url': 'https://dispensary.reviews/' },
+    'isPartOf': { '@id': 'https://dispensary.reviews/#site' },
   };
   return [
     `<meta property="og:title" content="${esc(title)}">`,
@@ -169,8 +176,9 @@ function staticBody(state, typeSlug, typeLabel) {
     + (state.note ? `<p>${esc(state.note)}</p>` : '')
     + (intro ? `<h2>${esc(intro.h)}</h2>` + intro.p.map(p => `<p>${esc(p)}</p>`).join('') : '')
     + `<p>${count}</p>`
+    + `<details class="statelist" data-st="${state.c}" open style="max-width:1160px;margin:24px auto;padding:0 20px;content-visibility:auto"><summary style="cursor:pointer;font-weight:600">All ${esc(state.n)} listings by city</summary>`
     + [...shown].map(([city, ls]) => `<h3>${esc(city)}</h3><ul>` + ls.map(l => `<li><a href="/dispensary/${esc(l.id)}/">${esc(l.n)}</a></li>`).join('') + '</ul>').join('')
-    + '</div></main>';
+    + '</details></div></main>';
 }
 
 function renderStatePage(state, typeSlug, typeLabel) {
@@ -202,6 +210,13 @@ function renderStatePage(state, typeSlug, typeLabel) {
   html = html.replace(/<\/head>/i, `${extraHead}\n</head>`);
   const body = staticBody(state, typeSlug, typeLabel);
   html = html.replace(APP_PLACEHOLDER, () => body);
+
+  // A type page with no stores has nothing to rank; keep it out of the index.
+  const b = byState[state.c] || { licensed: [], hemp: [] };
+  const cat = { recreational: 'rec', medical: 'med' }[typeSlug];
+  if (typeSlug && !(typeSlug === 'hemp' ? b.hemp : b.licensed.filter(l => l.cats.includes(cat))).length) {
+    html = html.replace(/<meta name="robots"[^>]*>\s*/ig, '').replace(/<\/title>/i, '</title>\n<meta name="robots" content="noindex,follow">');
+  }
 
   return html;
 }
