@@ -74,7 +74,7 @@ function render(city, listings, stateMeta) {
     a: `${l.a}, ${l.c}, ${l.s}${l.z ? ' ' + l.z : ''}`,
     cats: l.cats.map(c => TYPES[c]).join(' · '),
     tag: l.cats[0] === 'med' ? 'Medical' : (l.cats.length > 1 ? 'Rec + Med' : 'Adult-use'),
-    src: l.src || city.sourceTag || '',
+    src: l.src || 'Dispensary.Reviews directory',
     pic: photoFor(l.id),
     hood: '', // populated client-side by address keyword matching
   })));
@@ -169,7 +169,7 @@ ${JSON.stringify({
   <div class="meta-row reveal d2">
    <span><b>Researched</b> December 2026</span>
    <span><b>Jurisdiction</b> ${esc(city.city)}, ${esc(stateMeta.n)}</span>
-   <span><b>Listings</b> ${total} verified</span>
+   <span><b>Listings</b> ${total}</span>
    <span><b>Access</b> ${stateLegal === 'rec' ? '21+ adult-use & medical' : stateLegal === 'med' ? 'Medical card required' : 'Hemp/CBD only'}</span>
   </div>
   <div class="ms-art reveal d3">
@@ -190,7 +190,7 @@ ${JSON.stringify({
  </div>
 
  <div class="stats">
-  <div class="stat reveal"><p class="n" data-count="${total}" data-dec="0">0</p><p class="l">Licensed stores covered</p><p class="d">Source: ${esc(city.sourceTag || 'state regulator')}</p></div>
+  <div class="stat reveal"><p class="n" data-count="${total}" data-dec="0">0</p><p class="l">Licensed stores covered</p><p class="d">Source: Dispensary.Reviews directory</p></div>
   <div class="stat reveal d1"><p class="n" data-count="${counts.rec}" data-dec="0">0</p><p class="l">Adult-use (21+)</p><p class="d">Recreational licenses</p></div>
   <div class="stat reveal d2"><p class="n" data-count="${counts.med}" data-dec="0">0</p><p class="l">Medical</p><p class="d">Patient-card required</p></div>
   <div class="stat reveal d3"><p class="n" data-count="${city.legalizedYear}" data-dec="0">0</p><p class="l">${esc(stateMeta.n)} legalized</p><p class="d">First retail: ${esc(city.firstSaleYear || '—')}</p></div>
@@ -231,7 +231,7 @@ ${(city.neighborhoods && city.neighborhoods.length) ? `
 <section class="container sec" id="dispensaries">
  <p class="kick reveal">Retail Directory</p>
  <h2 class="reveal d1">${total} licensed ${esc(city.city)} dispensaries</h2>
- <p class="lede reveal d2">Compiled from state regulator records. No stars, no paid rankings. Search by name or filter by category — the full directory sits inside the interactive state map.</p>
+ <p class="lede reveal d2">Compiled from the Dispensary.Reviews directory. Confirm a store’s license with the state regulator. No stars, no paid rankings. Search by name or filter by category — the full directory sits inside the interactive state map.</p>
  <div class="toolbar reveal d3">
   <button class="chip on" data-f="all">All ${total}</button>
   <button class="chip" data-f="rec">Recreational (${counts.rec})</button>
@@ -240,7 +240,7 @@ ${(city.neighborhoods && city.neighborhoods.length) ? `
   <input type="search" id="dsearch" placeholder="Search by name or street..." aria-label="Search dispensaries">
  </div>
  <div class="dgrid" id="dgrid"></div>
- <p class="mnote" style="margin-top:14px">Source: ${esc(city.sourceTag || 'state regulator public records')}. License status and premises details should be verified against the regulator before you rely on them.</p>
+ <p class="mnote" style="margin-top:14px">Source: Dispensary.Reviews directory. License status and premises details should be verified against the regulator before you rely on them.</p>
 </section>
 
 <!-- REVIEW RUBRIC (shared) -->
@@ -314,7 +314,7 @@ ${(city.neighborhoods && city.neighborhoods.length) ? `
   <details><summary>Can I consume cannabis at the dispensary or nearby?</summary><p>No. A standard retail license does not authorize on-premises consumption. ${esc(city.city)} prohibits public consumption on streets, sidewalks, parks and transit property.</p></details>
   <details><summary>Can I take my purchase home across a state line?</summary><p>No. Cannabis bought in ${esc(stateMeta.n)} may not legally cross any state line, including into neighboring states that have also legalized.</p></details>
   <details><summary>Where can I verify a dispensary's license?</summary><p>Search the <a href="${esc(city.regulatorUrl)}" target="_blank" rel="noopener">${esc(city.regulator)}</a> licensee database by address. Confirm the license type, status and expiration — not just the business name.</p></details>
-  <details><summary>Are the stores in this directory ranked?</summary><p>No. This directory lists every ${esc(city.city)} premises recorded in the state regulator's data. No customer experience was observed and no stars or scores were assigned.</p></details>
+  <details><summary>Are the stores in this directory ranked?</summary><p>No. This directory lists every ${esc(city.city)} store in the Dispensary.Reviews directory. Confirm a store’s license with the state regulator. No customer experience was observed and no stars or scores were assigned.</p></details>
   <details><summary>Why aren't prices or menus shown here?</summary><p>They change daily. A static guide should not imply real-time accuracy. For live menus, visit a Select profile on the main directory.</p></details>
  </div>
 </section>
