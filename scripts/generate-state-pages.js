@@ -96,11 +96,13 @@ function titleFor(state, typeLabel) {
   if (typeLabel) return `${typeLabel} Dispensaries in ${state.n} | Dispensary.Reviews`;
   return `${state.n} Cannabis Dispensaries | Dispensary.Reviews`;
 }
+// Keep in step with the state description in updateSeo() in site/index.html.
 function descFor(state, typeLabel) {
   if (typeLabel) {
-    return `Find ${typeLabel.toLowerCase()} cannabis dispensaries in ${state.n}. Verified from the state regulator's active-license roster — hours, menus, phone numbers, and reviews.`;
+    if (typeLabel === 'Hemp & CBD') return `Browse hemp and CBD shops in ${state.n}, with addresses, maps and store details.`;
+    return `Browse ${typeLabel.toLowerCase()} cannabis dispensaries in ${state.n}, with addresses, maps and store details.`;
   }
-  return `Find licensed cannabis dispensaries in ${state.n}. Verified from the state regulator's active-license roster — hours, menus, phone numbers, and reviews.`;
+  return `Browse cannabis dispensaries in ${state.n}, with addresses, maps and store details.`;
 }
 
 // Build the extra <head> block we need to inject for each state: OG tags +
