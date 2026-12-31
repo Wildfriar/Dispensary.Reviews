@@ -197,7 +197,7 @@ fs.writeFileSync(path.join(out, 'llms.txt'),
 
 ## About
 
-Dispensary.Reviews lists only dispensaries licensed by state regulators. For every state we show which categories are legal — recreational (adult-use), medical, or hemp-derived CBD — plus a plain-language summary of state cannabis laws. Searching is free for shoppers; dispensaries can claim their listing for free and upgrade to Select (verified profile, phone, products, amenities) or Premium (Featured placement).
+Listings are compiled from public business listings and licensing records. Confirm a store’s license with the state regulator before you visit. For every state we show which categories are legal — recreational (adult-use), medical, or hemp-derived CBD — plus a plain-language summary of state cannabis laws. Searching is free for shoppers; dispensaries can claim their listing for free and upgrade to Select (verified profile, phone, products, amenities) or Premium (Featured placement).
 
 ## Catalog size
 
