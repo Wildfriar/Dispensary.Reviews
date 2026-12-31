@@ -86,6 +86,7 @@ push('/faqs/', { changefreq: 'monthly', priority: '0.6' });
 push('/state-laws/', { changefreq: 'weekly', priority: '0.7' });
 push('/how-it-works/', { changefreq: 'monthly', priority: '0.6' });
 push('/for-dispensaries/', { changefreq: 'monthly', priority: '0.7' });
+push('/licensed-dispensaries-by-state/', { changefreq: 'monthly', priority: '0.7' });
 push('/about/', { changefreq: 'monthly', priority: '0.4' });
 push('/custom-quote/', { changefreq: 'monthly', priority: '0.4' });
 push('/legal/privacy/', { changefreq: 'yearly', priority: '0.3' });

@@ -77,7 +77,7 @@ const FOOTER_HTML = `<footer class="sfoot"><div class="fin">
 <div class="fblk"><h2>Navigation</h2><div class="fgrid">
  <div><h4>How it Works</h4><a href="/how-it-works/">Dispensary Types Explained</a><a href="/how-it-works/">Choosing the Right Dispensary</a></div>
  <div><h4>Explore</h4><a href="/explore/">All Dispensaries</a><a href="/state-laws/">Browse by State</a><a href="/guides/">City Guidebooks</a><a href="/trails/">Cannabis Trails</a></div>
- <div><h4>Resources</h4><a href="/faqs/">FAQs</a><a href="/state-laws/">Cannabis Laws by State</a><a href="/how-it-works/">How It Works</a><a href="/quiz/">Dispensary Match Quiz</a></div>
+ <div><h4>Resources</h4><a href="/faqs/">FAQs</a><a href="/state-laws/">Cannabis Laws by State</a><a href="/licensed-dispensaries-by-state/">Licensed Dispensaries by State</a><a href="/how-it-works/">How It Works</a><a href="/quiz/">Dispensary Match Quiz</a></div>
  <div><h4>About</h4><a href="/about/">Our Mission</a><a href="/about/">What is Dispensary.Reviews?</a></div>
  <div><h4>Contact</h4><a href="/for-dispensaries/">Plans &amp; Pricing</a><a href="/for-dispensaries/">Claim Your Listing</a><a href="mailto:hello@dispensary.reviews">Contact us</a></div>
 </div></div>

@@ -1,0 +1,359 @@
+{
+ "checked": "2026-12-31",
+ "rows": [
+  {
+   "code": "AL",
+   "name": "Alabama",
+   "figure": "5",
+   "counts": "Medical dispensaries the state has announced as open",
+   "date": "Checked Dec 31, 2026",
+   "source": "https://amcc.alabama.gov/patients/"
+  },
+  {
+   "code": "AK",
+   "name": "Alaska",
+   "figure": null
+  },
+  {
+   "code": "AZ",
+   "name": "Arizona",
+   "figure": null
+  },
+  {
+   "code": "AR",
+   "name": "Arkansas",
+   "figure": "37",
+   "counts": "Licensed medical dispensaries, including one marked not operational",
+   "date": "Dec 21, 2026",
+   "source": "https://www.dfa.arkansas.gov/wp-content/uploads/DispensaryLocations20261222.pdf"
+  },
+  {
+   "code": "CA",
+   "name": "California",
+   "figure": "1,200",
+   "counts": "Storefront addresses with at least one active retailer license (1,269 licenses). Delivery-only retailers and microbusinesses not counted.",
+   "date": "Dec 30, 2026",
+   "source": "https://search.cannabis.ca.gov/"
+  },
+  {
+   "code": "CO",
+   "name": "Colorado",
+   "figure": "654 adult-use, 271 medical",
+   "counts": "Store licenses. A site can hold both, so do not add them.",
+   "date": "Sep 2026",
+   "source": "https://public.tableau.com/app/profile/cu.business.research.division/viz/ColoradoMEDDashboard/Overview"
+  },
+  {
+   "code": "CT",
+   "name": "Connecticut",
+   "figure": "75",
+   "counts": "Operating retail locations: 50 sell both adult-use and medical, 24 adult-use only, 1 medical only",
+   "date": "Dec 30, 2026",
+   "source": "https://data.ct.gov/Business/Licensed-Cannabis-and-Medical-Marijuana-Retail-Loc/42yd-3x3d"
+  },
+  {
+   "code": "DE",
+   "name": "Delaware",
+   "figure": "14",
+   "counts": "Dispensary locations on the state list",
+   "date": "Checked Dec 31, 2026",
+   "source": "https://omc.delaware.gov/dispensaries/"
+  },
+  {
+   "code": "DC",
+   "name": "District of Columbia",
+   "figure": "76",
+   "counts": "Medical retailers with a street address on the city list of operational stores",
+   "date": "Checked Dec 31, 2026",
+   "source": "https://abca.dc.gov/service/find-medical-cannabis-retailer"
+  },
+  {
+   "code": "FL",
+   "name": "Florida",
+   "figure": "806",
+   "counts": "Approved medical dispensing locations",
+   "date": "Dec 25, 2026",
+   "source": "https://knowthefactsmmj.com/wp-content/uploads/ommu_updates/2026/122526-OMMU-Update.pdf"
+  },
+  {
+   "code": "GA",
+   "name": "Georgia",
+   "figure": null
+  },
+  {
+   "code": "HI",
+   "name": "Hawaii",
+   "figure": "24",
+   "counts": "Operating medical retail locations",
+   "date": "Dec 23, 2025",
+   "source": "https://health.hawaii.gov/opppd/files/2026/01/OMCCR_MCDLS-AR-to-2026Leg_sub-20260120.pdf"
+  },
+  {
+   "code": "ID",
+   "name": "Idaho",
+   "figure": null
+  },
+  {
+   "code": "IL",
+   "name": "Illinois",
+   "figure": "297",
+   "counts": "Active adult-use dispensing licenses. Licensed does not always mean open.",
+   "date": "Dec 1, 2026",
+   "source": "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/licenselookup/alr/fy26/2026-12-01-active-license-report.pdf"
+  },
+  {
+   "code": "IN",
+   "name": "Indiana",
+   "figure": null
+  },
+  {
+   "code": "IA",
+   "name": "Iowa",
+   "figure": "5",
+   "counts": "Operating medical dispensaries",
+   "date": "Checked Dec 31, 2026",
+   "source": "https://hhs.iowa.gov/health-prevention/medical-cannabis/medical-cannabis-dispensary-locations"
+  },
+  {
+   "code": "KS",
+   "name": "Kansas",
+   "figure": null
+  },
+  {
+   "code": "KY",
+   "name": "Kentucky",
+   "figure": "26",
+   "counts": "Medical dispensaries operating",
+   "date": "Oct 16, 2026",
+   "source": "https://content.govdelivery.com/accounts/KYGOV/bulletins/42f65d5"
+  },
+  {
+   "code": "LA",
+   "name": "Louisiana",
+   "figure": "29",
+   "counts": "Permitted medical retail locations, including one temporarily closed",
+   "date": "Checked Dec 31, 2026",
+   "source": "https://www.ldh.la.gov/bureau-of-sanitarian-services/medical-marijuana"
+  },
+  {
+   "code": "ME",
+   "name": "Maine",
+   "figure": null
+  },
+  {
+   "code": "MD",
+   "name": "Maryland",
+   "figure": "131",
+   "counts": "Storefront dispensaries on the state locator; three delivery-only entries not counted",
+   "date": "Dec 7, 2026",
+   "source": "https://cannabis.maryland.gov/becannabissmart/dispensary-locator"
+  },
+  {
+   "code": "MA",
+   "name": "Massachusetts",
+   "figure": "406 adult-use, 90 medical",
+   "counts": "Active licenses that have started operating. A site can hold both, so do not add them.",
+   "date": "Dec 21, 2026",
+   "source": "https://masscannabiscontrol.com/open-data/data-catalog/"
+  },
+  {
+   "code": "MI",
+   "name": "Michigan",
+   "figure": null
+  },
+  {
+   "code": "MN",
+   "name": "Minnesota",
+   "figure": "258",
+   "counts": "Licensed retail facilities. Licensed does not always mean open, and tribal stores may be missing.",
+   "date": "Nov 18, 2026",
+   "source": "https://mn.gov/ocm/assets/New_Metrc_License_Number_List_111826_tcm1202-774824.xlsx"
+  },
+  {
+   "code": "MS",
+   "name": "Mississippi",
+   "figure": "190",
+   "counts": "Unexpired medical dispensary licenses",
+   "date": "Checked Dec 31, 2026",
+   "source": "https://www.mmcp.ms.gov/search_business"
+  },
+  {
+   "code": "MO",
+   "name": "Missouri",
+   "figure": null
+  },
+  {
+   "code": "MT",
+   "name": "Montana",
+   "figure": "567",
+   "counts": "Licensed dispensary sites",
+   "date": "Jul 1, 2025",
+   "source": "https://archive.legmt.gov/content/Committees/Interim/2025-2026/CFHHS/Meetings/November_5_2025/6b_CCD_Overview.pdf"
+  },
+  {
+   "code": "NE",
+   "name": "Nebraska",
+   "figure": null
+  },
+  {
+   "code": "NV",
+   "name": "Nevada",
+   "figure": "105",
+   "counts": "Active retail dispensary licenses",
+   "date": "Dec 1, 2026",
+   "source": "https://ccb.nv.gov/wp-content/uploads/2026/12/Cannabis-Establishment-List-12.01.26.xlsx"
+  },
+  {
+   "code": "NH",
+   "name": "New Hampshire",
+   "figure": null
+  },
+  {
+   "code": "NJ",
+   "name": "New Jersey",
+   "figure": "335",
+   "counts": "Dispensaries on the state list: 278 recreational, 57 medicinal",
+   "date": "Dec 8, 2026",
+   "source": "https://www.nj.gov/cannabis/dispensaries/find/"
+  },
+  {
+   "code": "NM",
+   "name": "New Mexico",
+   "figure": null
+  },
+  {
+   "code": "NY",
+   "name": "New York",
+   "figure": "784",
+   "counts": "Adult-use dispensaries, as stated by the regulator. Its open data shows fewer operating sites.",
+   "date": "Checked Dec 31, 2026",
+   "source": "https://cannabis.ny.gov/dispensary-location-verification"
+  },
+  {
+   "code": "NC",
+   "name": "North Carolina",
+   "figure": "None",
+   "counts": "No state-licensed program. Tribal sales are separate.",
+   "date": "Dec 2026",
+   "source": "https://www.ncdhhs.gov/advisory-council-cannabis-final-report-2026/open"
+  },
+  {
+   "code": "ND",
+   "name": "North Dakota",
+   "figure": "8",
+   "counts": "Registered medical dispensaries",
+   "date": "Sep 14, 2026",
+   "source": "https://ndlegis.gov/sites/default/files/pdf/committees/69-2025/27.5189.02000presentation1045c.pdf"
+  },
+  {
+   "code": "OH",
+   "name": "Ohio",
+   "figure": "233",
+   "counts": "Dispensaries certified for both medical and adult-use sales; 46 provisional licenses not counted",
+   "date": "Dec 21, 2026",
+   "source": "https://dam.assets.ohio.gov/image/upload/com.ohio.gov/DCC/DCC%20Stats/DCC_Update_By_The_Numbers.pdf"
+  },
+  {
+   "code": "OK",
+   "name": "Oklahoma",
+   "figure": "1,194",
+   "counts": "Medical dispensary licenses",
+   "date": "Dec 1, 2026",
+   "source": "https://oklahoma.gov/omma/about/licensing-and-tax-data.html"
+  },
+  {
+   "code": "OR",
+   "name": "Oregon",
+   "figure": "754",
+   "counts": "Active recreational retailer licenses; 691 also have a medical endorsement",
+   "date": "Dec 22, 2026",
+   "source": "https://data.oregon.gov/d/q32u-cmam"
+  },
+  {
+   "code": "PA",
+   "name": "Pennsylvania",
+   "figure": "203",
+   "counts": "Medical dispensaries on the state list",
+   "date": "Dec 4, 2026",
+   "source": "https://www.pa.gov/content/dam/copapwp-pagov/en/health/documents/topics/documents/programs/medical-marijuana/Medical%20Marijuana%20Dispensaries%20in%20Pennsylvania%20with%20Product.pdf"
+  },
+  {
+   "code": "RI",
+   "name": "Rhode Island",
+   "figure": null
+  },
+  {
+   "code": "SC",
+   "name": "South Carolina",
+   "figure": "None",
+   "counts": "No state-licensed program",
+   "date": "Dec 15, 2026",
+   "source": "https://www.scstatehouse.gov/sess127_2027-2028/bills/67"
+  },
+  {
+   "code": "SD",
+   "name": "South Dakota",
+   "figure": "62",
+   "counts": "Medical dispensaries on the state list",
+   "date": "Nov 10, 2026",
+   "source": "https://doh.sd.gov/programs/medical-cannabis/medical-cannabis-establishments/establishments-list/"
+  },
+  {
+   "code": "TN",
+   "name": "Tennessee",
+   "figure": null
+  },
+  {
+   "code": "TX",
+   "name": "Texas",
+   "figure": null
+  },
+  {
+   "code": "UT",
+   "name": "Utah",
+   "figure": "16",
+   "counts": "Medical cannabis pharmacies",
+   "date": "Checked Dec 31, 2026",
+   "source": "https://medicalcannabis.utah.gov/pharmacy-locations/"
+  },
+  {
+   "code": "VT",
+   "name": "Vermont",
+   "figure": null
+  },
+  {
+   "code": "VA",
+   "name": "Virginia",
+   "figure": "26",
+   "counts": "Licensed medical dispensary locations",
+   "date": "Checked Dec 31, 2026",
+   "source": "https://cca.virginia.gov/medicalcannabis/dispensaries"
+  },
+  {
+   "code": "WA",
+   "name": "Washington",
+   "figure": "481",
+   "counts": "Active retailer licenses, including 26 social equity retailers",
+   "date": "Dec 29, 2026",
+   "source": "https://lcb.wa.gov/sites/default/files/2026-12/CannabisApplicants12292026.xlsx"
+  },
+  {
+   "code": "WV",
+   "name": "West Virginia",
+   "figure": "65",
+   "counts": "Medical dispensaries marked operational",
+   "date": "Checked Dec 31, 2026",
+   "source": "https://omc.wv.gov/dispensary"
+  },
+  {
+   "code": "WI",
+   "name": "Wisconsin",
+   "figure": null
+  },
+  {
+   "code": "WY",
+   "name": "Wyoming",
+   "figure": null
+  }
+ ]
+}
