@@ -164,7 +164,7 @@ async function api(path, opts={}){
   const r = await fetch(path, { credentials:'same-origin', headers:{'content-type':'application/json'}, ...opts });
   if (r.status === 401) { location.href = '/auth/login/?next=/dashboard/'; throw new Error('auth'); }
   if (r.status === 403) { showGate('You\'re signed in, but this account has not claimed a listing. Browse the directory to claim one.'); throw new Error('forbidden'); }
-  if (r.status === 404) { showGate(); throw new Error('no listing'); }
+  if (r.status === 404) { const b = await r.json().catch(()=>({})); showGate(b.pendingClaim ? 'We received your request for ' + b.pendingClaim + ' and are reviewing it. We will email you once it is approved.' : undefined); throw new Error('no listing'); }
   if (!r.ok) { const body = await r.json().catch(()=>({})); throw new Error(body.error || ('http '+r.status)); }
   return r.json();
 }

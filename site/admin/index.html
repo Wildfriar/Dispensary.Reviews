@@ -671,21 +671,27 @@ async function loadClaims(){
   if (!claims.length){ $('claims-list').innerHTML='<div class="empty">No pending claims.</div>'; return; }
   $('claims-list').innerHTML = '<table><thead><tr><th>Listing</th><th>User</th><th>Evidence</th><th>Submitted</th><th></th></tr></thead><tbody>' +
     claims.map(c=>`<tr>
-      <td><code>${esc(c.listingId)}</code></td>
-      <td>${esc(c.userId)}</td>
+      <td>${c.listingId?`<a href="/dispensary/${encodeURIComponent(c.listingId)}/" target="_blank" rel="noopener">${esc(c.listingName||c.listingId)}</a>`:`<b>New:</b> ${esc([c.newListing&&c.newListing.name,c.newListing&&c.newListing.address,c.newListing&&c.newListing.city,c.newListing&&c.newListing.state,c.newListing&&c.newListing.license&&('License '+c.newListing.license)].filter(Boolean).join(', '))}`}${c.tier?`<br><small>Plan asked for: <b>${esc(c.tier)}</b></small>`:''}${c.ownedByOther?'<br><small style="color:#b91c1c"><b>Someone else already owns this listing</b></small>':''}</td>
+      <td>${c.name?esc(c.name)+'<br><small>'+esc([c.role,c.phone].filter(Boolean).join(' · '))+'</small>':esc(c.userId)}</td>
       <td>${renderEvidence(c.evidenceUrl)}</td>
       <td>${esc(new Date(c.createdAt).toLocaleDateString())}</td>
       <td class="row-actions">
-        <button class="btn" data-approve="${c._id}">Approve</button>
+        <button class="btn" data-approve="${c._id}" data-tier="${esc(c.tier||'')}">Approve</button>
         <button class="btn red" data-reject="${c._id}">Reject</button>
       </td>
     </tr>`).join('') + '</tbody></table>';
-  $('claims-list').querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>decideClaim(b.dataset.approve,'verified'));
+  $('claims-list').querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>decideClaim(b.dataset.approve,'verified',b.dataset.tier));
   $('claims-list').querySelectorAll('[data-reject]').forEach(b=>b.onclick=()=>decideClaim(b.dataset.reject,'rejected'));
 }
-async function decideClaim(id, status){
+async function decideClaim(id, status, tier){
   const reason = status==='rejected' ? (prompt('Reason for rejection?')||'') : '';
-  await api('/api/admin/claims', { method:'PATCH', body: JSON.stringify({ id, status, reason }) });
+  let paid = false;
+  if (status==='verified'){
+    if (!confirm('Have you checked that this person runs the store? Approving gives them control of the listing.')) return;
+    if (tier==='select'||tier==='premium') paid = confirm('Has the '+tier+' payment arrived?\n\nOK: approve and switch on '+tier+'.\nCancel: approve on the free plan only.');
+  }
+  try { await api('/api/admin/claims', { method:'PATCH', body: JSON.stringify({ id, status, reason, paid }) }); }
+  catch(e){ alert(e.message); }
   loadClaims(); loadDashboard();
 }
 

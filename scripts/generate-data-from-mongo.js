@@ -139,16 +139,18 @@ function catsFromListing(l) {
     if (!st) continue;
     const docs = await db.collection('hemp_cbd_listings').find(
       { state: st },
-      { projection: { externalId: 1, slug: 1, name: 1, city: 1, state: 1, zip: 1, lat: 1, lon: 1, featuredImage: 1, featureTier: 1, category: 1, website: 1 } },
+      { projection: { externalId: 1, slug: 1, name: 1, city: 1, state: 1, zip: 1, lat: 1, lon: 1, featuredImage: 1, featureTier: 1, category: 1, website: 1, phone: 1, hours: 1 } },
     ).toArray();
     hemp.push(...docs);
   }
   console.log(`[gen] read ${hemp.length} hemp/cbd shops from Mongo`);
-  // Shops with a sign of selling hemp/CBD; the sitemap lists only these.
-  const { hasHempEvidence } = require('../api/_hemp.js');
-  require('fs').writeFileSync(require('path').join(__dirname, 'hemp-evidence-ids.json'), JSON.stringify(hemp.filter(hasHempEvidence).map(h => h.slug || ('hemp-' + (h.externalId || String(h._id)))).sort()));
+  // Shops search engines may index (hemp/CBD sign, or enriched); the sitemap lists only these.
+  const { isIndexableShop } = require('../api/_hemp.js');
+  require('fs').writeFileSync(require('path').join(__dirname, 'hemp-evidence-ids.json'), JSON.stringify(hemp.filter(isIndexableShop).map(h => h.slug || ('hemp-' + (h.externalId || String(h._id)))).sort()));
 
+  const have = new Set(out.map(o => o.id));
   for (const h of hemp) {
+    if (h.slug && have.has(h.slug)) continue; // claimed shop, already read from listings
     const xy = (h.lat != null && h.lon != null) ? proj([h.lon, h.lat]) : null;
     const o = {
       id: h.slug || ('hemp-' + (h.externalId || String(h._id))),
