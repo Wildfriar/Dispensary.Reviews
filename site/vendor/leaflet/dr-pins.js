@@ -10,7 +10,8 @@
   function isDistrictPin(icon) {
     var o = (icon && icon.options) || {};
     var w = o.iconSize ? (o.iconSize[0] || o.iconSize.x || 0) : 0;
-    return w >= 28;
+    // Teal marks districts and zones, whatever size (or older teal shade) a page uses.
+    return w >= 28 || /#(026873|145858|0f3b2e|1aa39b)/i.test(typeof o.html === 'string' ? o.html : '');
   }
 
   // Swap the small custom place pins for the standard pin used on listing pages.
