@@ -41,6 +41,48 @@ if (STATES.length < 50) {
   process.exit(1);
 }
 
+// Listings that go into the static HTML of each state page. Only listings the
+// page handler serves as indexable are linked (same list the sitemap uses).
+const INDEXABLE = new Set(JSON.parse(fs.readFileSync(path.join(__dirname, 'indexable-listing-ids.json'), 'utf8')));
+const hempWin = {};
+new Function('window', fs.readFileSync(path.join(ROOT, 'site', 'data-hemp.js'), 'utf8'))(hempWin);
+const byState = {};
+const bucket = c => (byState[c] = byState[c] || { licensed: [], hemp: [] });
+for (const l of DATA.listings) if (INDEXABLE.has(l.id)) bucket(l.s).licensed.push(l);
+for (const l of hempWin.__HEMP || []) if (l.id && l.c && l.s) bucket(l.s).hemp.push(l);
+
+// The verified per-state intro copy lives in the SPA; reuse it as is.
+const introSrc = SPA_HTML.match(/const STATE_INTRO=(\{[\s\S]*?\n\});/);
+if (!introSrc) {
+  console.error('[state-pages] STATE_INTRO not found in dist/index.html');
+  process.exit(1);
+}
+const STATE_INTRO = new Function('return ' + introSrc[1])();
+
+const APP_PLACEHOLDER = /<main id="app">[\s\S]*?<\/main>/;
+if (!APP_PLACEHOLDER.test(SPA_HTML)) {
+  console.error('[state-pages] <main id="app"> not found in dist/index.html');
+  process.exit(1);
+}
+const MAX_LINKS = 1000;
+
+// Take one listing per city in turn so a capped list still covers every city.
+function spread(cities, max) {
+  const out = new Map();
+  let n = 0;
+  for (let i = 0, more = true; more && n < max; i++) {
+    more = false;
+    for (const [city, list] of cities) {
+      if (i >= list.length || n >= max) continue;
+      if (!out.has(city)) out.set(city, []);
+      out.get(city).push(list[i]);
+      n++;
+      more = true;
+    }
+  }
+  return out;
+}
+
 const TYPES = [
   { slug: '',             label: '' },
   { slug: 'recreational', label: 'Recreational' },
@@ -95,6 +137,40 @@ function buildExtraHead(canonical, title, desc, state, typeLabel) {
   ].join('\n');
 }
 
+// Static body: heading, intro and links to the state's listings grouped by
+// city. The SPA replaces the contents of #app when it renders, so this is what
+// crawlers and slow connections get before data.js has loaded.
+function staticBody(state, typeSlug, typeLabel) {
+  const b = byState[state.c] || { licensed: [], hemp: [] };
+  const cat = { recreational: 'rec', medical: 'med' }[typeSlug];
+  const list = typeSlug === 'hemp' ? b.hemp : cat ? b.licensed.filter(l => l.cats.includes(cat)) : b.licensed;
+  const base = `/dispensaries/${state.c.toLowerCase()}/`;
+  const cities = new Map();
+  for (const l of [...list].sort((x, y) => (y.prem || 0) - (x.prem || 0) || x.n.localeCompare(y.n))) {
+    const c = (l.c || 'Other').trim();
+    if (!cities.has(c)) cities.set(c, []);
+    cities.get(c).push(l);
+  }
+  const sorted = [...cities].sort((x, y) => x[0].localeCompare(y[0]));
+  const shown = spread(sorted, MAX_LINKS);
+  const heading = typeSlug === 'hemp' ? `Hemp & CBD Shops in ${state.n}` : typeLabel ? `${typeLabel} Dispensaries in ${state.n}` : `${state.n} Cannabis Dispensaries`;
+  const intro = !typeSlug && STATE_INTRO[state.c];
+  const nav = TYPES.filter(t => t.slug !== typeSlug)
+    .map(t => `<a href="${base}${t.slug ? t.slug + '/' : ''}">${t.slug ? esc(t.label) : 'All dispensaries'}</a>`)
+    .concat(`<a href="/guides/${state.c.toLowerCase()}/how-to-buy/">How to buy in ${esc(state.n)}</a>`).join(' &middot; ');
+  const total = list.length;
+  const count = !total ? `We have no listings of this type in ${esc(state.n)} yet.`
+    : total > MAX_LINKS ? `Showing ${MAX_LINKS.toLocaleString('en-US')} of ${total.toLocaleString('en-US')} listings, grouped by city.`
+    : `${total.toLocaleString('en-US')} ${total === 1 ? 'listing' : 'listings'}, grouped by city.`;
+  return '<main id="app"><div class="page">'
+    + `<h1>${esc(heading)}</h1><p>${nav}</p>`
+    + (state.note ? `<p>${esc(state.note)}</p>` : '')
+    + (intro ? `<h2>${esc(intro.h)}</h2>` + intro.p.map(p => `<p>${esc(p)}</p>`).join('') : '')
+    + `<p>${count}</p>`
+    + [...shown].map(([city, ls]) => `<h3>${esc(city)}</h3><ul>` + ls.map(l => `<li><a href="/dispensary/${esc(l.id)}/">${esc(l.n)}</a></li>`).join('') + '</ul>').join('')
+    + '</div></main>';
+}
+
 function renderStatePage(state, typeSlug, typeLabel) {
   const canonical = `https://dispensary.reviews/dispensaries/${state.c.toLowerCase()}/${typeSlug ? typeSlug + '/' : ''}`;
   const title = titleFor(state, typeLabel);
@@ -122,6 +198,8 @@ function renderStatePage(state, typeSlug, typeLabel) {
   // Inject extra OG + JSON-LD just before </head>.
   const extraHead = buildExtraHead(canonical, title, desc, state, typeLabel);
   html = html.replace(/<\/head>/i, `${extraHead}\n</head>`);
+  const body = staticBody(state, typeSlug, typeLabel);
+  html = html.replace(APP_PLACEHOLDER, () => body);
 
   return html;
 }

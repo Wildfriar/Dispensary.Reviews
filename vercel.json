@@ -34,6 +34,10 @@
       "destination": "https://dispensary.reviews/$1",
       "permanent": true
     },
+    { "source": "/type/recreational", "destination": "/type/rec/", "permanent": true },
+    { "source": "/type/recreational/", "destination": "/type/rec/", "permanent": true },
+    { "source": "/type/medical", "destination": "/type/med/", "permanent": true },
+    { "source": "/type/medical/", "destination": "/type/med/", "permanent": true },
     { "source": "/laws/:state", "destination": "/dispensaries/:state/", "permanent": true },
     { "source": "/laws/:state/", "destination": "/dispensaries/:state/", "permanent": true },
     { "source": "/state/:state", "destination": "/dispensaries/:state/", "permanent": true },
