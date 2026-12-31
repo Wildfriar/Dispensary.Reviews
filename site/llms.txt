@@ -1,6 +1,6 @@
 # Dispensary.Reviews
 
-> Dispensary.Reviews is a national directory of licensed cannabis dispensaries in all 50 U.S. states and Washington, D.C. Every store is sourced from state regulator rosters (Marijuana Enforcement Division, LCB, OLCC, DCC, CRA, etc.). Listings include map location, categories (recreational, medical, hemp/CBD), and — where available — phone, hours, website, and photos. Shoppers browse free; dispensaries can claim and verify their profile.
+> Dispensary.Reviews is a national directory of licensed cannabis dispensaries in all 50 U.S. states and Washington, D.C. Listings are compiled from public business listings and licensing records; confirm a store's license with the state regulator. Listings include map location, categories (recreational, medical, hemp/CBD), and — where available — phone, hours, website, and photos. Shoppers browse free; dispensaries can claim and verify their profile.
 
 The site is owned and operated by Mystic Ventures, LLC.
 
@@ -51,7 +51,7 @@ Examples: [Colorado](https://dispensary.reviews/guides/co/how-to-buy/) ([.md](ht
 
 ## Source of truth
 
-- Store rosters: state cannabis regulator public license databases
+- Store listings: public business listings and licensing records
 - Store status, hours, and photos: dispensaries themselves (when they claim their profile)
 - Pricing and menu data: embedded from Dutchie or Jane for verified operators
 

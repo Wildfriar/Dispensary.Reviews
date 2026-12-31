@@ -635,7 +635,7 @@ ${(() => {
 <details><summary><b>Can cannabis be transported across state lines?</b></summary><p>No. Transporting cannabis across state lines is illegal under federal law.</p></details>
 </section>
 <section class="card"><div class="kicker">First-time shoppers</div><h2>How to buy cannabis in ${esc(stateName)}</h2><p>New to cannabis retail in ${esc(stateName)}? Our step-by-step guide walks through ID requirements, payment, state purchase limits and what to expect at the counter.</p><p><a class="btn primary" href="/guides/${esc(stateCode.toLowerCase())}/how-to-buy/">Read the ${esc(stateName)} how-to-buy guide \u2192</a></p></section>
-<section class="card"><div class="kicker">Editorial transparency</div><h2>About this profile</h2><p class="fine">Information compiled from public business listings, state regulator rosters and the dispensary's own materials. Hours, products and policies can change; confirm with the dispensary before visiting. See <a href="/about/">how we source listings</a> for more.</p></section>
+<section class="card"><div class="kicker">Editorial transparency</div><h2>About this profile</h2><p class="fine">Information compiled from public business listings, licensing records and the dispensary's own materials. Hours, products and policies can change; confirm with the dispensary before visiting. See <a href="/about/">how we source listings</a> for more.</p></section>
 </div>
 <aside class="side"><section class="card"><div class="kicker">Location details</div><h3 style="font:700 22px Arial,Helvetica,sans-serif;margin:0 0 6px">${esc(l.name)}</h3>
 <div class="rowfact"><span>Address</span>${esc(l.address1 || '')}${l.address1 ? '<br>' : ''}${esc(l.city)}, ${esc(stateCode)} ${esc(l.zip || '')}</div>
@@ -1067,7 +1067,7 @@ function stateFaqs(stateName, legalStatus) {
   });
   faqs.push({
     q: `How are dispensaries on Dispensary.Reviews verified?`,
-    a: `Every listing is cross-checked against state regulator records and public license databases. Addresses, license status, and operator names come from primary sources; store owners can claim and enrich their own listings.`,
+    a: `Listings are compiled from public business listings and licensing records. Confirm a store's license with the state regulator before you visit; store owners can claim and enrich their own listings.`,
   });
   return faqs;
 }
@@ -1385,7 +1385,7 @@ function howToStepsFor(stateName, legalStatus) {
   // before any URL or program name ships to a published page.
   if (legalStatus === 'rec') return [
     { name: 'Confirm you are 21 or older', text: `Adult-use cannabis sales in ${stateName} are restricted to customers 21 and over. Bring a valid government-issued photo ID; every licensed dispensary verifies age at the door before you can enter the sales floor, and again at checkout.` },
-    { name: 'Find a licensed dispensary near you', text: `Use the Dispensary.Reviews ${stateName} directory to find a state-licensed recreational dispensary in your city. Every store is cross-checked against the state cannabis regulator's active-license roster, so you never land on an unlicensed operator.` },
+    { name: 'Find a licensed dispensary near you', text: `Use the Dispensary.Reviews ${stateName} directory to find a recreational dispensary in your city, then confirm its license with the state cannabis regulator before you buy.` },
     { name: 'Check the dispensary\u2019s hours before you go', text: `Open the listing on Dispensary.Reviews to see current hours, phone number and amenities. Hours vary by city and by weekday in ${stateName}; many dispensaries close earlier on Sundays and on state holidays, so confirm before you drive.` },
     { name: 'Bring cash and expect a short checkout line', text: 'Because cannabis remains federally illegal, most dispensaries are cash-preferred and cannot process standard credit cards. Many stores keep a point-of-sale ATM in the lobby for debit withdrawals; bringing cash skips the fee and the line.' },
     { name: 'Ask a budtender for guidance', text: `${stateName} dispensary staff ("budtenders") are trained to recommend products by experience level, desired effect and format (flower, pre-rolls, vape cartridges, edibles, concentrates, topicals). First-time buyers should name their tolerance explicitly so dosing is appropriate.` },
@@ -1551,7 +1551,7 @@ function renderHowToGuideMarkdown(stateCode, res) {
     '',
     `Primary regulator for ${stateName}: ${STATE_REGULATOR[code] || ''}`.trim(),
     '',
-    'Source: Dispensary.Reviews, a national cannabis dispensary directory from Mystic Ventures, LLC. Every store is cross-checked against the state cannabis regulator on file.',
+    'Source: Dispensary.Reviews, a national cannabis dispensary directory from Mystic Ventures, LLC. Confirm a store\'s license with the state cannabis regulator.',
   ].join('\n');
   res.statusCode = 200;
   res.setHeader('content-type', 'text/markdown; charset=utf-8');
