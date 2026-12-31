@@ -379,7 +379,7 @@ const LAYOUT_STD = '<style id="dr-layout-std">' +
   // B) Full-bleed body-level bands keep their edge-to-edge background; the gutter moves
   //    to the band's inner block so its text aligns to the SAME column as everything else.
   'body>.band{max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}' +
-  'body>.band>.narrow,body>.band>.wrap{max-width:1140px!important;margin-left:auto!important;margin-right:auto!important;padding-left:24px!important;padding-right:24px!important}' +
+  'body>.band>.narrow,body>.band>.wrap,body>.band#trail-map>div{max-width:1140px!important;margin-left:auto!important;margin-right:auto!important;padding-left:24px!important;padding-right:24px!important}' +
   // C) Any wrap / narrow / sec / band nested BELOW the outermost gutter adds no further
   //    horizontal space and fills its parent — so double-nested wraps, inner reading
   //    columns and bands-inside-a-wrap never double- or triple-indent the text.
