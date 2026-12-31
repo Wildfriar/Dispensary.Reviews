@@ -60,7 +60,10 @@ module.exports = async (req, res) => {
   const d = await db();
 
   const own = await d.collection('listing_ownership').findOne({ userId: ctx.user.id });
-  if (!own) return json(res, 404, { error: 'no listing claimed' });
+  if (!own) {
+    const waiting = await d.collection('listing_claims').findOne({ userId: ctx.user.id, status: 'pending' }, { projection: { listingName: 1, listingId: 1 } });
+    return json(res, 404, { error: 'no listing claimed', pendingClaim: waiting ? (waiting.listingName || waiting.listingId || 'your new listing') : null });
+  }
 
   if (ctx.profile.role !== 'owner') {
     await d.collection('profiles').updateOne(

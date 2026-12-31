@@ -9,11 +9,11 @@
 //
 // HOW TO GO LIVE:
 //   1. Create a hosted payment page / payment link in your processor for
-//      each plan + billing cycle below (four links total).
-//        Select  monthly  $15.99 / mo
-//        Select  yearly   $150   / yr
-//        Premium monthly  $29.99 / mo
-//        Premium yearly   $250   / yr
+//      each plan + billing cycle below (two links now).
+//        Select  monthly  $79  / mo
+//        Premium monthly  $199 / mo
+//      Yearly links are used only if yearly prices are set in PLANS
+//      (site/index.html).
 //   2. In your processor's dashboard, set the success/return URL to:
 //        https://dispensary.reviews/#checkout-done
 //   3. Paste the four URLs into `links` below.
@@ -22,8 +22,8 @@
 //   5. Deploy. The in-page test-mode card form hides automatically once
 //      any URL is set; the checkout button becomes "Continue to <Provider>".
 //
-// Until any link is set, checkout stays in test mode: the form validates,
-// the handoff shows a "test mode" notice and nothing is charged.
+// Until any link is set, checkout takes no payment: it sends a request that
+// waits in the admin Claims tab for approval.
 // =========================================================================
 
 window.__PAYMENT = {

@@ -5,7 +5,7 @@
 // by the SPA, so direct URL hits (refresh, share links, Google) render the
 // same rich experience.
 const { db } = require('./_db.js');
-const { hasHempEvidence } = require('./_hemp.js');
+const { hasHempEvidence, isIndexableShop } = require('./_hemp.js');
 const { getCachedReviewsForListing } = require('./_google-reviews.js');
 
 // Native (first-party) reviews — approved only, newest first.
@@ -195,7 +195,8 @@ function isThick(l) {
   // hempBodyHtml() + an SSR'd "Related dispensaries" section — genuine unique
   // content, enough to clear thin-content indexing. We require that they at
   // least name a real city + state (so Google isn't shown a stub).
-  if (l.retailType === 'hemp_cbd' && l.city && l.state) return true;
+  // Imported smoke and vape shops stay out until they are enriched (api/_hemp.js).
+  if (l.retailType === 'hemp_cbd' && l.city && l.state) return !l.shopImport || isIndexableShop(l);
   const hasPhone = !!(l.phone || l.ph);
   const hasDesc = !!(l.description && l.description.length >= 60);
   const hasHours = !!(l.hours && Object.keys(l.hours).length >= 3);
@@ -2042,7 +2043,8 @@ module.exports = async (req, res) => {
           state: (h.state || '').toUpperCase(), address1: h.address1 || '',
           zip: h.zip || '', phone: h.phone || '', website: h.website || '',
           // The import carries the source site's own write-ups; do not republish them.
-          description: '', category: h.category || '', shopImport: true, isMedical: false, isRecreational: false,
+          description: '', category: h.category || '', shopImport: true, // Imported hours are free text; only hours added by enrichment are used.
+          hours: h.hours && h.hours.weekly === undefined ? h.hours : undefined, isMedical: false, isRecreational: false,
           retailType: 'hemp_cbd', lat: h.lat, lon: h.lon,
           featuredImage: h.featuredImage || '', rating: h.rating,
           reviewCount: h.reviewCount, mainTag: 'Hemp & CBD',

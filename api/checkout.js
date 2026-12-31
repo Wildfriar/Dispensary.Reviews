@@ -1,7 +1,8 @@
-// POST /api/checkout — records a checkout intent and returns ok.
-// Test mode: no payment is taken for any tier. After this call succeeds,
-// the client calls Better Auth's /api/auth/sign-in/magic-link to send the
-// real magic-link email that signs the submitter in.
+// POST /api/checkout — records a request to claim or upgrade a listing.
+// It never grants anything: no payment is taken here and nothing proves the
+// sender runs the store. The request goes to the admin Claims tab as a pending
+// claim; ownership and the paid tier start when an admin approves it
+// (lib/admin/claims.js). The sender gets an email to set a password.
 const crypto = require('crypto');
 const { db } = require('./_db.js');
 const rl = require('./_ratelimit.js');
@@ -15,6 +16,25 @@ function json(res, code, body) {
 }
 
 const PLANS = { free: 1, select: 1, premium: 1 };
+
+// Tells the team a request is waiting. A failed notice never fails the request.
+async function notifyAdmin(r) {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return;
+  try {
+    await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+      body: JSON.stringify({
+        from: process.env.MAGIC_LINK_FROM || 'Dispensary.Reviews <onboarding@resend.dev>',
+        to: [process.env.ADMIN_NOTIFY_EMAIL || 'hello@dispensary.reviews'],
+        subject: `Listing request: ${r.tier}`,
+        text: `Plan: ${r.tier}\nListing: ${r.listing}\nName: ${r.name}\nEmail: ${r.email}\nPhone: ${r.phone || '-'}\nRole: ${r.role || '-'}\n\nReview it: https://dispensary.reviews/admin/#/claims`,
+      }),
+      signal: AbortSignal.timeout(5000),
+    });
+  } catch (e) { console.error('[checkout] admin notice failed:', e?.message || e); }
+}
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return json(res, 405, { error: 'method not allowed' });
@@ -90,44 +110,22 @@ module.exports = async (req, res) => {
       userId = existing.id || existing._id?.toString() || null;
     }
 
-    if (listingSlug && userId) {
-      if (!listing) {
-        await d.collection('listings').updateOne(
-          { slug: listingSlug },
-          { $setOnInsert: {
-            slug: listingSlug,
-            name: listingName || listingSlug,
-            city: '', state: '', address1: '',
-            featureTier: tier === 'free' ? 'info' : tier,
-            isMedical: false, isRecreational: false,
-            source: 'checkout-claim',
-            createdAt: new Date(),
-          } },
-          { upsert: true }
-        );
-      } else if (tier !== 'free' && listing.featureTier !== tier) {
-        await d.collection('listings').updateOne({ slug: listingSlug }, { $set: { featureTier: tier } });
-      }
-      await d.collection('listing_ownership').updateOne(
-        { listingId: listingSlug },
-        { $set: { listingId: listingSlug, userId, email, claimedAt: new Date(), tier, billing } },
-        { upsert: true }
-      );
-      // Promote the user to the 'owner' role so /api/owner/listing (which is
-      // gated on profile.role) will serve their dashboard. getProfile lazily
-      // creates the row on first request, so set-on-insert covers both cases.
-      await d.collection('profiles').updateOne(
-        { userId },
-        {
-          $set: { role: 'owner', email, updatedAt: new Date() },
-          $setOnInsert: {
-            userId,
-            name: `${firstName} ${lastName}`.trim(),
-            createdAt: new Date(),
-          },
+    if (userId) {
+      const owner = listingSlug ? await d.collection('listing_ownership').findOne({ listingId: listingSlug }) : null;
+      const key = { userId, email, status: 'pending', listingId: listingSlug || null };
+      if (!listingSlug) key['newListing.name'] = intent.newListing.name;
+      await d.collection('listing_claims').updateOne(key, {
+        $set: {
+          tier, billing, listingName: intent.listingName, newListing: intent.newListing,
+          name: `${firstName} ${lastName}`.trim(), phone, role,
+          evidenceUrl: email, source: 'checkout', intentId: String(insertedId),
+          ownedByOther: !!(owner && owner.userId && owner.userId !== userId),
+          updatedAt: new Date(),
         },
-        { upsert: true }
-      );
+        $setOnInsert: { createdAt: new Date() },
+      }, { upsert: true });
+      await notifyAdmin({ tier, email, name: `${firstName} ${lastName}`, phone, role,
+        listing: intent.listingName || (intent.newListing && `${intent.newListing.name}, ${intent.newListing.city}, ${intent.newListing.state} (new)`) || listingSlug });
     }
 
     const base = process.env.BETTER_AUTH_URL || 'https://dispensary.reviews';
