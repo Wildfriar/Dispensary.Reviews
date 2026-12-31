@@ -5,6 +5,7 @@
 // by the SPA, so direct URL hits (refresh, share links, Google) render the
 // same rich experience.
 const { db } = require('./_db.js');
+const { hasHempEvidence } = require('./_hemp.js');
 const { getCachedReviewsForListing } = require('./_google-reviews.js');
 
 // Native (first-party) reviews — approved only, newest first.
@@ -223,10 +224,10 @@ function openingHoursSpec(l) {
 function headHtml(l, stateName, stateCode, descBase, canonical, ogImg, googleReviews) {
   // Longest variant that fits in 60 characters, so Google does not cut the title.
   const title = [
-    `${l.name} \u2014 ${l.city}, ${stateName} Dispensary | Dispensary.Reviews`,
-    `${l.name} \u2014 ${l.city}, ${stateCode} Dispensary | Dispensary.Reviews`,
+    `${l.name} \u2014 ${l.city}, ${stateName} ${l.retailType === 'hemp_cbd' ? (hempLabel(l) === 'Smoke & vape shop' ? 'Smoke Shop' : 'CBD Shop') : 'Dispensary'} | Dispensary.Reviews`,
+    `${l.name} \u2014 ${l.city}, ${stateCode} ${l.retailType === 'hemp_cbd' ? (hempLabel(l) === 'Smoke & vape shop' ? 'Smoke Shop' : 'CBD Shop') : 'Dispensary'} | Dispensary.Reviews`,
     `${l.name} \u2014 ${l.city}, ${stateCode} | Dispensary.Reviews`,
-    `${l.name} \u2014 ${l.city}, ${stateCode} Dispensary`,
+    `${l.name} \u2014 ${l.city}, ${stateCode} ${l.retailType === 'hemp_cbd' ? (hempLabel(l) === 'Smoke & vape shop' ? 'Smoke Shop' : 'CBD Shop') : 'Dispensary'}`,
     `${l.name} \u2014 ${l.city}, ${stateCode}`,
   ].find((t, i, a) => t.length <= 60 || i === a.length - 1);
   const desc = descBase.length > 160 ? descBase.slice(0, 157) + '\u2026' : descBase;
@@ -265,7 +266,6 @@ function headHtml(l, stateName, stateCode, descBase, canonical, ogImg, googleRev
     '@context': 'https://schema.org', '@type': ['LocalBusiness', 'Store'], '@id': canonical + '#place',
     name: l.name, url: l.website || canonical, telephone: l.phone || undefined,
     image: l.featuredImage || undefined, description: descBase,
-    priceRange: '$$',
     address: { '@type': 'PostalAddress', streetAddress: addr, addressLocality: l.city, addressRegion: stateCode, postalCode: l.zip || undefined, addressCountry: 'US' },
     geo: l.lat && l.lon ? { '@type': 'GeoCoordinates', latitude: l.lat, longitude: l.lon } : undefined,
     aggregateRating,
@@ -277,7 +277,7 @@ function headHtml(l, stateName, stateCode, descBase, canonical, ogImg, googleRev
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
-      { '@type': 'ListItem', position: 2, name: stateName, item: `${SITE}/state/${stateCode.toLowerCase()}/` },
+      { '@type': 'ListItem', position: 2, name: stateName, item: `${SITE}/dispensaries/${stateCode.toLowerCase()}/` },
       { '@type': 'ListItem', position: 3, name: l.name, item: canonical },
     ],
   };
@@ -317,9 +317,24 @@ const BASE_CSS = `
 // ----------------------------------------------------------------------
 // FREE listing template
 // ----------------------------------------------------------------------
+// isRecreational/isMedical are unset on most records; the imported mainTag
+// ("REC", "MED", "MED & REC") carries the type. With neither, stay neutral:
+// never tell a shopper which ID or card a store requires on a guess.
+// Imported shops with no sign of selling hemp or CBD are labelled for what
+// their source lists them as (see api/_hemp.js).
+const hempLabel = (l) => l.shopImport && !hasHempEvidence(l) ? 'Smoke & vape shop' : 'Hemp & CBD shop';
+function typeFlags(l) {
+  let rec = !!l.isRecreational, med = !!l.isMedical;
+  if (!rec && !med && l.retailType !== 'hemp_cbd') {
+    const t = String(l.mainTag || '').toUpperCase();
+    rec = /\bREC\b/.test(t); med = /\bMED\b/.test(t);
+  }
+  if (rec && !med && STATE_LEGAL[String(l.state || '').toUpperCase()] !== 'rec') rec = false;
+  return { rec, med };
+}
 function renderFree(l, stateName, stateCode, fullAddr) {
-  const rec = l.isRecreational, med = l.isMedical;
-  const type = rec && med ? 'Adult-use & medical dispensary' : rec ? 'Adult-use recreational dispensary' : med ? 'Medical dispensary' : 'Cannabis dispensary';
+  const { rec, med } = typeFlags(l);
+  const type = rec && med ? 'Adult-use & medical dispensary' : rec ? 'Adult-use recreational dispensary' : med ? 'Medical dispensary' : l.retailType === 'hemp_cbd' ? hempLabel(l) : 'Cannabis dispensary';
   const stars = l.rating ? '\u2605'.repeat(Math.round(l.rating)) + '\u2606'.repeat(5 - Math.round(l.rating)) : '';
   const css = BASE_CSS + `
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start;margin-bottom:58px}
@@ -364,7 +379,7 @@ function renderFree(l, stateName, stateCode, fullAddr) {
   return `<style>${css}</style>
 ${HEADER_HTML}
 <main class="dr-wrap">
-<div class="dr-crumb"><a href="${SITE}/">Home</a> / <a href="${SITE}/state/${stateCode.toLowerCase()}/">${esc(stateName)}</a> / ${esc(l.city)} / ${esc(l.name)}</div>
+<div class="dr-crumb"><a href="${SITE}/">Home</a> / <a href="${SITE}/dispensaries/${stateCode.toLowerCase()}/">${esc(stateName)}</a> / ${esc(l.city)} / ${esc(l.name)}</div>
 <div class="grid"><article class="card listing" aria-label="Basic directory listing">
 <div class="type">Basic directory listing</div>
 <div class="identity"><div class="pinbox" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg></div><div class="name"><h1>${esc(l.name)}</h1><div class="location">${esc(l.city)}, ${esc(stateName)}</div></div></div>
@@ -378,8 +393,8 @@ ${l.rating ? `<div class="rating"><span class="stars" aria-label="${l.rating} st
 <aside class="card owner"><div class="eyebrow">For business owners</div><h2>Make your listing stand out.</h2><p>Give visitors a more complete picture of your business with an enhanced profile.</p><ul><li>Business logo and photo gallery</li><li>Expanded business information</li><li>Enhanced visibility and branding</li></ul><a class="btn primary" href="${SITE}/for-dispensaries/?claim=${encodeURIComponent(l.slug)}">Claim Your Listing</a><a class="btn secondary" href="${SITE}/for-dispensaries/">Request a listing correction</a></aside>
 </div>
 <section class="nearby" id="nearby-section" hidden><div><div class="nhead"><h2>Other nearby dispensaries</h2><a class="seeall" href="${SITE}/explore/${stateCode.toLowerCase()}/">See All</a></div><div class="ngrid" id="nearby-grid"></div></div><div id="nearby-map"></div></section>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+<script src="/vendor/leaflet/leaflet.js" defer></script>
 <script>
 (function(){
   var LAT=${Number(l.lat) || 'null'}, LON=${Number(l.lon) || 'null'}, STATE=${JSON.stringify(stateCode)}, SELF=${JSON.stringify(l.slug)};
@@ -404,9 +419,9 @@ ${l.rating ? `<div class="rating"><span class="stars" aria-label="${l.rating} st
     var tryMap=function(){
       if(typeof L==='undefined'){ return setTimeout(tryMap,80); }
       // Default marker icons ship with Leaflet but reference images via a
-      // relative path; point them at unpkg so pins render instead of broken
+      // relative path; point them at our own copy so pins render instead of broken
       // "Marker" alt-text boxes.
-      try{L.Icon.Default.prototype.options.imagePath='https://unpkg.com/leaflet@1.9.4/dist/images/';}catch(e){}
+      try{L.Icon.Default.prototype.options.imagePath='/vendor/leaflet/images/';}catch(e){}
       var map=L.map('nearby-map',{scrollWheelZoom:false}).setView([LAT,LON],12);
       // OpenStreetMap tiles — no API key required. (CARTO's free basemap
       // started returning an "API KEY REQUIRED" watermark.)
@@ -432,8 +447,8 @@ ${footerHtml(stateName, stateCode)}`;
 // SELECT listing template
 // ----------------------------------------------------------------------
 function renderSelect(l, stateName, stateCode, fullAddr) {
-  const rec = l.isRecreational, med = l.isMedical;
-  const typeLine = rec && med ? 'Adult-use &amp; medical dispensary \u00b7 21+' : rec ? 'Adult-use recreational dispensary \u00b7 21+' : 'Medical dispensary \u00b7 medical card required';
+  const { rec, med } = typeFlags(l);
+  const typeLine = rec && med ? 'Adult-use &amp; medical dispensary \u00b7 21+' : rec ? 'Adult-use recreational dispensary \u00b7 21+' : med ? 'Medical dispensary \u00b7 medical card required' : l.retailType === 'hemp_cbd' ? esc(hempLabel(l)) : 'Cannabis dispensary';
   const stars = l.rating ? '\u2605'.repeat(Math.round(l.rating)) + '\u2606'.repeat(5 - Math.round(l.rating)) : '';
   const initials = initialsOf(l.name);
   const logo = safeUrl(l.logo);
@@ -496,7 +511,7 @@ body{background:#fafaf8}
   return `<style>${css}</style>
 ${HEADER_HTML}
 <main class="dr-wrap">
-<div class="dr-crumb"><a href="${SITE}/">Home</a> / <a href="${SITE}/state/${stateCode.toLowerCase()}/">${esc(stateName)}</a> / ${esc(l.city)} / ${esc(l.name)}</div>
+<div class="dr-crumb"><a href="${SITE}/">Home</a> / <a href="${SITE}/dispensaries/${stateCode.toLowerCase()}/">${esc(stateName)}</a> / ${esc(l.city)} / ${esc(l.name)}</div>
 <div class="grid"><div class="main">
 <article class="card listing"><div class="select-badge">\u2726 SELECT LISTING</div>
 <div class="identity"><div class="storelogo">${logo ? `<img src="${esc(logo)}" alt="${esc(l.name)} logo">` : `<span class="initials" aria-hidden="true">${esc(initials)}</span>`}</div><div class="name"><h1>${esc(l.name)}</h1><div class="location">${esc(l.city)}, ${esc(stateName)}</div>${l.rating ? `<div class="rating"><span class="stars" aria-label="${l.rating} stars">${stars}</span><b>${Number(l.rating).toFixed(1)}</b><span class="reviews">(${l.reviewCount || 0} review${l.reviewCount === 1 ? '' : 's'})</span></div>` : ''}</div></div>
@@ -527,7 +542,7 @@ ${footerHtml(stateName, stateCode)}`;
 // PREMIUM listing template (also used for verified-pro)
 // ----------------------------------------------------------------------
 function renderPremium(l, stateName, stateCode, fullAddr) {
-  const rec = l.isRecreational, med = l.isMedical;
+  const { rec, med } = typeFlags(l);
   const stars = l.rating ? '\u2605'.repeat(Math.round(l.rating)) + '\u2606'.repeat(5 - Math.round(l.rating)) : '';
   const heroImg = safeUrl(l.featuredImage);
   const logo = safeUrl(l.logo);
@@ -599,7 +614,7 @@ h3{font-size:17px;line-height:1.3;margin:0 0 7px}p{margin:0 0 12px}
   return `<style>${css}</style>
 ${HEADER_HTML}
 <main class="dr-wrap">
-<div class="dr-crumb"><a href="${SITE}/">Home</a> / <a href="${SITE}/state/${stateCode.toLowerCase()}/">${esc(stateName)}</a> / ${esc(l.city)} / ${esc(l.name)}</div>
+<div class="dr-crumb"><a href="${SITE}/">Home</a> / <a href="${SITE}/dispensaries/${stateCode.toLowerCase()}/">${esc(stateName)}</a> / ${esc(l.city)} / ${esc(l.name)}</div>
 <section class="hero"><div class="hero-media">${heroImg ? `<img src="${esc(heroImg)}" alt="${esc(l.name)} storefront" loading="eager">` : ''}</div><div class="hero-content"><span class="premium">\u2605 Premium</span><div class="identity">${logo ? `<img class="logo" src="${esc(logo)}" alt="${esc(l.name)} logo">` : ''}<h1>${esc(l.name)}</h1></div><p>${esc(l.city)}, ${esc(stateName)}</p>${l.rating ? `<div class="ratingline"><span class="stars">${stars}</span><b>${Number(l.rating).toFixed(1)}</b><a href="#reviews">${l.reviewCount || 0} review${l.reviewCount === 1 ? '' : 's'}</a></div>` : ''}<div class="meta">${chips.map(c => `<span>${esc(c)}</span>`).join('')}</div></div></section>
 <div class="actionbar"><div><strong>${esc(fullAddr)}</strong></div><div><a class="btn primary" href="#visit">Location &amp; hours</a>${l.phone ? `<a class="btn" href="${telHref(l.phone)}">Call ${esc(fmtPhone(l.phone))}</a>` : ''}<a class="btn" href="${dir}" target="_blank" rel="noopener">Directions</a></div></div>
 <nav class="subnav">${nav.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}<a href="#faq">FAQs</a></nav>
@@ -630,8 +645,8 @@ ${(() => {
 })()}
 <section class="card" id="visit"><div class="kicker">Geography &amp; visitor information</div><h2>${esc(l.city)} location</h2><p>${esc(fullAddr)}. <a href="${dir}" target="_blank" rel="noopener">Get directions \u2192</a></p><iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${mapQ}&amp;t=&amp;z=12&amp;output=embed" title="Map of ${esc(l.name)}"></iframe></section>
 <section class="card" id="faq"><div class="kicker">Know before you go</div><h2>Frequently asked questions</h2>
-<details open><summary><b>What type of dispensary is this?</b></summary><p>${esc(l.name)} is a ${rec && med ? 'adult-use and medical' : rec ? 'adult-use recreational' : med ? 'medical' : 'licensed cannabis'} dispensary in ${esc(l.city)}, ${esc(stateName)}.</p></details>
-<details><summary><b>What identification is required?</b></summary><p>${rec ? 'Visitors must be 21 or older and present a valid, unexpired government-issued photo ID.' : 'Purchases require a valid medical cannabis card plus a government-issued photo ID.'}</p></details>
+<details open><summary><b>What type of dispensary is this?</b></summary><p>${esc(l.name)} is a ${rec && med ? 'adult-use and medical' : rec ? 'adult-use recreational' : med ? 'medical' : l.retailType === 'hemp_cbd' ? 'hemp and CBD' : 'cannabis'} ${l.retailType === 'hemp_cbd' ? 'shop' : 'dispensary'} in ${esc(l.city)}, ${esc(stateName)}.</p></details>
+<details><summary><b>What identification is required?</b></summary><p>${rec ? 'Visitors must be 21 or older and present a valid, unexpired government-issued photo ID.' : med ? 'Purchases require a valid medical cannabis card plus a government-issued photo ID.' : 'Bring a valid, unexpired government-issued photo ID. Contact the store to confirm its age and medical card requirements before you visit.'}</p></details>
 <details><summary><b>Can cannabis be transported across state lines?</b></summary><p>No. Transporting cannabis across state lines is illegal under federal law.</p></details>
 </section>
 <section class="card"><div class="kicker">First-time shoppers</div><h2>How to buy cannabis in ${esc(stateName)}</h2><p>New to cannabis retail in ${esc(stateName)}? Our step-by-step guide walks through ID requirements, payment, state purchase limits and what to expect at the counter.</p><p><a class="btn primary" href="/guides/${esc(stateCode.toLowerCase())}/how-to-buy/">Read the ${esc(stateName)} how-to-buy guide \u2192</a></p></section>
@@ -641,7 +656,7 @@ ${(() => {
 <div class="rowfact"><span>Address</span>${esc(l.address1 || '')}${l.address1 ? '<br>' : ''}${esc(l.city)}, ${esc(stateCode)} ${esc(l.zip || '')}</div>
 ${l.phone ? `<div class="rowfact"><span>Business phone</span><a href="${telHref(l.phone)}">${esc(fmtPhone(l.phone))}</a></div>` : ''}
 ${web ? `<div class="rowfact"><span>Website</span><a href="${esc(web)}" target="_blank" rel="noopener nofollow">${esc(hostOf(web))}</a></div>` : ''}
-<div class="rowfact"><span>Type</span>${rec && med ? 'Adult-use &amp; medical' : rec ? 'Adult-use recreational' : med ? 'Medical' : 'Cannabis'}</div>
+<div class="rowfact"><span>Type</span>${rec && med ? 'Adult-use &amp; medical' : rec ? 'Adult-use recreational' : med ? 'Medical' : l.retailType === 'hemp_cbd' ? esc(hempLabel(l)) : 'Cannabis'}</div>
 ${(rows || l.hours) ? `<div class="rowfact"><span>Published hours</span>${rows ? `<div class="hours">${rows.map(r => `<span>${esc(r.label)}</span><b>${esc(r.val)}</b>`).join('')}</div>` : `<p>${esc(l.hours)}</p>`}</div>` : ''}
 ${pay.length ? `<div class="rowfact"><span>Payment</span>${pay.map(esc).join(', ')}</div>` : ''}
 <p class="fine">Holiday hours and business policies may differ.</p></section>
@@ -660,10 +675,8 @@ function cardHtml(r, stateCode) {
   const city = r.city || '';
   const st = (r.state || stateCode || '').toUpperCase();
   const tag = r.retailType === 'hemp_cbd'
-    ? 'Hemp & CBD'
-    : (r.isRecreational && r.isMedical ? 'Adult-use & medical'
-       : r.isRecreational ? 'Adult-use'
-       : r.isMedical ? 'Medical' : 'Dispensary');
+    ? hempLabel(r)
+    : (({ rec, med }) => rec && med ? 'Adult-use & medical' : rec ? 'Adult-use' : med ? 'Medical' : 'Dispensary')(typeFlags(r));
   return `<a class="relcard" href="/dispensary/${encodeURIComponent(r.slug)}/"><div class="rb"><div class="rn">${esc(r.name)}</div><div class="rm">${esc([city, st].filter(Boolean).join(', '))}</div><div class="rt">${esc(tag)}</div></div></a>`;
 }
 
@@ -702,34 +715,23 @@ ${crossCat.length ? `<h2>${crossLabel}</h2><div class="rel-grid">${crossCat.map(
 // ----------------------------------------------------------------------
 const HEMP_STATE_NOTES = {
   // High-level per-state hemp/CBD regulatory posture. Keep factual.
-  default: 'is federally legal under the 2018 Farm Bill when derived from hemp containing less than 0.3% delta-9 THC.',
-  TX: 'is legal for retail sale under Texas Agriculture Code Chapter 122, provided the product contains less than 0.3% delta-9 THC on a dry-weight basis.',
+  default: 'is sold under federal hemp law and any rules the state adds. State rules differ, so check with the state hemp program.',
   CA: 'is sold through a wide network of specialty retailers and wellness shops in California, separate from the state\u2019s licensed adult-use cannabis market.',
   NY: 'is regulated by the New York Cannabis Control Board for cannabinoid hemp products, which must be third-party lab tested.',
   FL: 'is regulated by the Florida Department of Agriculture and Consumer Services, with testing requirements for cannabinoid content and contaminants.',
   CO: 'is sold alongside Colorado\u2019s mature adult-use cannabis market; hemp-derived CBD is available in wellness shops and pharmacies statewide.',
   OR: 'is widely available at specialty retailers across Oregon, where the state has a long-standing hemp cultivation program.',
   WA: 'is regulated by the Washington State Department of Agriculture\u2019s industrial hemp program and sold at specialty retailers statewide.',
-  AL: 'is legal under Alabama\u2019s hemp program for products containing less than 0.3% delta-9 THC.',
-  GA: 'is regulated under Georgia\u2019s Hemp Farming Act for products derived from hemp with less than 0.3% delta-9 THC.',
   NC: 'is sold at specialty retailers across North Carolina, which operates one of the Southeast\u2019s most active hemp cultivation industries.',
-  TN: 'is legal in Tennessee under the state\u2019s Commercial Hemp Program for products containing less than 0.3% delta-9 THC.',
   SC: 'is available at specialty retailers under South Carolina\u2019s Hemp Farming Act.',
   KY: 'is produced and sold across Kentucky, a leading state in U.S. hemp cultivation under the state\u2019s hemp licensing program.',
-  IN: 'is legal in Indiana for products containing less than 0.3% delta-9 THC, with specialty retailers statewide.',
   OH: 'is regulated under Ohio\u2019s hemp program; smokable hemp flower and cannabinoid products are sold at specialty retailers.',
   PA: 'is available at specialty retailers across Pennsylvania under the state\u2019s hemp program.',
   ID: 'has evolving regulations in Idaho; only hemp-derived CBD products containing 0% THC are legal for retail sale.',
-  WI: 'is legal in Wisconsin for products containing less than 0.3% delta-9 THC, sold at specialty retailers statewide.',
   IA: 'is regulated under Iowa\u2019s hemp program; retailers must register with the state to sell consumable hemp products.',
-  NE: 'is legal in Nebraska for products containing less than 0.3% delta-9 THC, sold at specialty retailers statewide.',
-  KS: 'is legal in Kansas for hemp-derived CBD products containing less than 0.3% delta-9 THC.',
-  WY: 'is legal in Wyoming for products derived from hemp with less than 0.3% delta-9 THC.',
   UT: 'is regulated by the Utah Department of Agriculture and Food; retailers of hemp-derived cannabinoid products must register with the state.',
   AZ: 'is widely available at specialty retailers across Arizona under the state\u2019s hemp program.',
   NV: 'is sold at specialty retailers across Nevada alongside the state\u2019s adult-use cannabis market.',
-  AK: 'is legal under Alaska\u2019s industrial hemp program for products derived from hemp with less than 0.3% delta-9 THC.',
-  HI: 'is legal in Hawaii under the state\u2019s hemp program for products containing less than 0.3% delta-9 THC.',
 };
 
 function hempBodyHtml(l, stateName, stateCode) {
@@ -739,6 +741,11 @@ function hempBodyHtml(l, stateName, stateCode) {
   const hasPhone = !!l.phone;
   const hasWeb = !!l.website;
   const name = esc(l.name);
+  if (l.shopImport && !hasHempEvidence(l)) return `
+<section class="hemp-ext" aria-labelledby="hemp-about-heading" style="max-width:1240px;margin:0 auto;padding:30px 26px 8px">
+<h2 id="hemp-about-heading">About ${name}</h2>
+<p>${name} is listed as a smoke and vape shop in ${esc(city)}, ${esc(stateName)}. We have not confirmed whether it sells hemp or CBD products, and it is not listed as a licensed cannabis dispensary. Contact the shop to ask what it carries.</p>
+</section>`;
   return `
 <style>
 .hemp-ext{max-width:1240px;margin:0 auto;padding:30px 26px 8px}
@@ -755,15 +762,15 @@ function hempBodyHtml(l, stateName, stateCode) {
 <p>${name} is a hemp and CBD retailer located in ${esc(city)}, ${esc(stateName)}. Hemp-derived CBD ${stateNote} Retailers like ${name} typically stock a selection of cannabidiol products including tinctures, topicals, edibles, and sometimes smokable hemp flower, all sourced from industrial hemp rather than from state-licensed cannabis dispensaries.</p>
 
 <h2>Hemp and CBD in ${esc(stateName)}</h2>
-<p>The 2018 Farm Bill removed hemp \u2014 defined as cannabis containing less than 0.3% delta-9 THC on a dry-weight basis \u2014 from the federal Controlled Substances Act, opening a legal path for cannabinoid products such as CBD oil, CBG, and full-spectrum hemp extracts. In ${esc(stateName)}, these products ${stateNote.replace(/^is /, 'are ').replace(/^has /, 'have ')} Shoppers should distinguish hemp-derived CBD, sold at retailers like this one, from state-regulated marijuana products, which in states that permit them are only available at separately-licensed dispensaries.</p>
+<p>The 2018 Farm Bill removed hemp from the federal Controlled Substances Act, opening a legal path for products such as CBD oil. Federal law has since narrowed that definition: since December 11, 2026, the 0.3% dry-weight limit counts total THC, including THCA, and a finished hemp cannabinoid product may hold no more than 0.4 milligrams of total THC per container. In ${esc(stateName)}, these products ${stateNote.replace(/^is /, 'are ').replace(/^has /, 'have ')} Shoppers should distinguish hemp-derived CBD, sold at retailers like this one, from state-regulated marijuana products, which in states that permit them are only available at separately-licensed dispensaries.</p>
 
 <h2>What to look for when buying CBD</h2>
 <p>Not all CBD products are created equal. Before purchasing from any hemp retailer, consider these quality signals:</p>
 <ul>
 <li><strong>Certificate of Analysis (COA).</strong> A reputable retailer or brand will have a third-party lab report available for each product batch, listing cannabinoid content (CBD, CBG, delta-9 THC) and screening for heavy metals, pesticides, and residual solvents.</li>
-<li><strong>Source of the hemp.</strong> U.S.-grown hemp from licensed farms is held to federal 0.3% THC limits and state-level agricultural standards. Products should state where the hemp was cultivated.</li>
+<li><strong>Source of the hemp.</strong> U.S.-grown hemp from licensed farms is held to the federal 0.3% total THC limit and state-level agricultural standards. Products should state where the hemp was cultivated.</li>
 <li><strong>Extraction method.</strong> CO<sub>2</sub> extraction and ethanol extraction are the two most common clean methods. Products that don\u2019t state their extraction method are harder to vet.</li>
-<li><strong>Spectrum.</strong> Full-spectrum products contain the full range of hemp cannabinoids (including up to 0.3% delta-9 THC); broad-spectrum removes THC; isolate contains only CBD. Each produces a different effect profile.</li>
+<li><strong>Spectrum.</strong> Full-spectrum products contain the full range of hemp cannabinoids (including trace THC, within the federal limit); broad-spectrum removes THC; isolate contains only CBD. Each produces a different effect profile.</li>
 <li><strong>Strength labeling.</strong> Look for total milligrams of CBD per container and per serving, not just marketing claims.</li>
 </ul>
 <div class="callout"><strong>Note:</strong> Hemp-derived CBD is not evaluated by the U.S. Food and Drug Administration for the diagnosis, treatment, or prevention of any medical condition. Consult a licensed healthcare provider before using CBD, especially if you take other medications.</div>
@@ -944,7 +951,7 @@ ${r.body ? `<p class="nr-body">${esc(r.body)}</p>` : ''}
 
   return `${css}<section class="nr-section" aria-labelledby="nr-heading">
 <h2 id="nr-heading">Visitor reviews</h2>
-<p class="nr-sub">First-hand accounts from people who have shopped at ${esc(l.name)}.</p>
+<p class="nr-sub">Reviews submitted by visitors on Dispensary.Reviews. Ratings elsewhere on this page come from other sources.</p>
 ${aggregate}
 <button class="nr-write" id="nr-open" type="button">Write a review</button>
 <div class="nr-list">${list}</div>
@@ -954,7 +961,7 @@ ${aggregate}
 // ------- dispatch -------
 function page(l, stateName, stateCode, sameArea = [], crossCat = [], googleReviews = null, nativeReviews = null) {
   const addr = [l.address1, l.address2].filter(Boolean).join(', ');
-  const fullAddr = `${addr}, ${l.city}, ${stateCode} ${l.zip || ''}`.trim();
+  const fullAddr = [addr, l.city, `${stateCode} ${l.zip || ''}`.trim()].filter(Boolean).join(', ');
   const canonical = `${SITE}/dispensary/${encodeURIComponent(l.slug)}/`;
   const safeImg = (() => {
     if (!l.featuredImage) return null;
@@ -962,10 +969,11 @@ function page(l, stateName, stateCode, sameArea = [], crossCat = [], googleRevie
     catch { return null; }
   })();
   const ogImg = safeImg || `${SITE}/img/s7.jpg`;
-  const typesLabel = [l.isRecreational && 'recreational', l.isMedical && 'medical'].filter(Boolean).join(' / ') || 'cannabis';
+  const typesLabel = [typeFlags(l).rec && 'recreational', typeFlags(l).med && 'medical'].filter(Boolean).join(' / ') || 'cannabis';
+  // Only promise what every tier of the page shows.
   const descBase = l.description || (l.retailType === 'hemp_cbd'
-    ? `${l.name} is a hemp and CBD shop in ${l.city}, ${stateName}. View address, phone, and hours.`
-    : `${l.name} is a licensed ${typesLabel} cannabis dispensary in ${l.city}, ${stateName}. View address, phone, hours, and products.`);
+    ? `${l.name} is a ${hempLabel(l) === 'Hemp & CBD shop' ? 'hemp and CBD shop' : 'smoke and vape shop'} at ${fullAddr}. See its location and nearby shops.`
+    : `${l.name} is a ${typesLabel} dispensary at ${fullAddr}. See its location and nearby dispensaries.`);
   const head = headHtml(l, stateName, stateCode, descBase, canonical, ogImg, googleReviews);
 
   const tier = String(l.featureTier || '').toLowerCase();
@@ -1137,10 +1145,10 @@ function statePageHtml(stateCode, stateName, legalStatus, listings, typeFilter) 
       { name: 'Consult with staff and buy within your card\u2019s limits', text: 'Medical dispensary staff (often pharmacists or certified cannabis counselors) will discuss dosage and product format. Purchase caps are set by your state and tracked by the dispensary\u2019s system.' },
     ];
     return [
-      { name: 'Understand what hemp retailers in your state sell', text: `${stateName} does not permit adult-use or medical marijuana sales. Only federally-legal hemp-derived products (CBD, CBG, delta-8 where allowed) are sold, with no more than 0.3% THC.` },
+      { name: 'Understand what hemp retailers in your state sell', text: `${stateName} does not permit adult-use or medical marijuana sales. Only federally-legal hemp-derived products (CBD, CBG, delta-8 where allowed) are sold, within the federal limits of 0.3% total THC and 0.4 milligrams of total THC per container.` },
       { name: 'Find a hemp or CBD retailer on this page', text: 'Browse the retailer map and list above. Hemp retailers do not require a card and generally do not have age restrictions beyond standard tobacco-adjacent rules (18+ or 21+ depending on product).' },
       { name: 'Ask for a Certificate of Analysis', text: 'Reputable hemp retailers keep third-party lab Certificates of Analysis (COAs) on file for each product batch, showing cannabinoid content and screening for contaminants. Ask to see one before buying.' },
-      { name: 'Buy within hemp\u2019s federal limits', text: 'Products legally sold under federal hemp law must contain less than 0.3% delta-9 THC on a dry-weight basis. Anything stronger would require a state cannabis license, which is not available in this state.' },
+      { name: 'Buy within hemp\u2019s federal limits', text: 'Products legally sold under federal hemp law must stay within 0.3% total THC by dry weight and, for finished products, 0.4 milligrams of total THC per container. Anything stronger would require a state cannabis license, which is not available in this state.' },
     ];
   })();
   const howToLd = {
@@ -1165,8 +1173,9 @@ function statePageHtml(stateCode, stateName, legalStatus, listings, typeFilter) 
   // SPA-rendered /explore/<state>/<type>/ view. Same classes, same structure.
   const typeLabel = (l) => {
     const t = [];
-    if (l.isRecreational) t.push('Recreational');
-    if (l.isMedical) t.push('Medical');
+    const f = typeFlags(l);
+    if (f.rec) t.push('Recreational');
+    if (f.med) t.push('Medical');
     if (!t.length) t.push('Dispensary');
     return t.join(' · ');
   };
@@ -1191,7 +1200,7 @@ function statePageHtml(stateCode, stateName, legalStatus, listings, typeFilter) 
     return stockImg(l);
   };
   const cardsHtml = listings.slice(0, 60).map(l => {
-    const img = `<img src="${esc(safeImg(l))}" alt="${esc(l.name)} storefront" loading="lazy" onerror="this.onerror=null;this.src='${esc(stockImg(l))}'">`;
+    const img = `<img src="${esc(safeImg(l))}" alt="${esc(l.name)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(stockImg(l))}'">`;
     const tierBadge = l.featureTier === 'premium' ? '<svg class="chk" width="14" height="14" viewBox="0 0 24 24" fill="#026873"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>' : '';
     return `<a class="rcard" href="/dispensary/${encodeURIComponent(l.slug)}/" data-id="${esc(l.slug)}"><div class="im">${img}</div><div class="nm"><h3>${esc(l.name)}</h3>${tierBadge}</div><div class="meta"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 11-8 11s-8-5-8-11a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>${esc([l.city, l.state].filter(Boolean).join(', '))}</div><div class="meta"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h18v12H3zM2 9l3-6h14l3 6"/></svg>${esc(typeLabel(l))}</div></a>`;
   }).join('');
@@ -1225,7 +1234,7 @@ ${_CHROME.GTM_HEAD}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/css/chrome.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
 <script type="application/ld+json">${JSON.stringify(breadcrumbLd)}</script>
 <script type="application/ld+json">${JSON.stringify(itemListLd)}</script>
 <script type="application/ld+json">${JSON.stringify(faqLd)}</script>
@@ -1306,13 +1315,13 @@ ${faqsHtml}
 <div class="mapc" id="sp-map" aria-label="Map of ${esc(stateName)} dispensaries"></div>
 </div>
 ${footerHtml()}
-${mapCoords.length ? `<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+${mapCoords.length ? `<script src="/vendor/leaflet/leaflet.js" defer></script>
 <script>
 (function(){
   var DATA=${mapData};
   var tryMap=function(){
     if(typeof L==='undefined'){ return setTimeout(tryMap,80); }
-    try{L.Icon.Default.prototype.options.imagePath='https://unpkg.com/leaflet@1.9.4/dist/images/';}catch(e){}
+    try{L.Icon.Default.prototype.options.imagePath='/vendor/leaflet/images/';}catch(e){}
     var m=document.getElementById('sp-map'); if(!m) return;
     var map=L.map(m,{scrollWheelZoom:false});
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'\u00a9 OpenStreetMap contributors',maxZoom:19}).addTo(map);
@@ -1400,10 +1409,10 @@ function howToStepsFor(stateName, legalStatus) {
     { name: 'Consult with staff and buy within your card\u2019s limits', text: `${stateName} medical dispensary staff — often pharmacists or certified cannabis counselors — discuss dosage and product format. Purchase caps for medical cardholders are set by the state and tracked by the dispensary's point-of-sale system.` },
   ];
   return [
-    { name: 'Understand what hemp retailers in your state sell', text: `${stateName} does not currently permit adult-use or medical marijuana sales. Only federally-legal hemp-derived products are sold — no more than 0.3% delta-9 THC on a dry-weight basis, per the 2018 Farm Bill.` },
+    { name: 'Understand what hemp retailers in your state sell', text: `${stateName} does not currently permit adult-use or medical marijuana sales. Only federally legal hemp products may be sold: within 0.3% total THC by dry weight and, for finished products, 0.4 milligrams of total THC per container.` },
     { name: 'Find a hemp or CBD retailer near you', text: `Use the Dispensary.Reviews ${stateName} retailer directory to find a nearby shop. Hemp retailers in ${stateName} do not require a cannabis card; standard tobacco-adjacent age rules apply (18+ or 21+ depending on product type).` },
     { name: 'Ask for a Certificate of Analysis', text: `Reputable ${stateName} hemp retailers keep third-party lab Certificates of Analysis (COAs) on file for every product batch, showing cannabinoid content and screening for pesticides, heavy metals and residual solvents. Ask to see the COA before buying.` },
-    { name: 'Buy within hemp\u2019s federal limits', text: `Hemp products legally sold in ${stateName} must contain less than 0.3% delta-9 THC on a dry-weight basis. Anything stronger would require a state cannabis license, which ${stateName} does not currently issue for adult-use retail.` },
+    { name: 'Buy within hemp\u2019s federal limits', text: `Hemp products legally sold in ${stateName} must stay within 0.3% total THC by dry weight and, for finished products, 0.4 milligrams of total THC per container. Anything stronger would require a state cannabis license, which ${stateName} does not currently issue for adult-use retail.` },
   ];
 }
 
@@ -1423,7 +1432,7 @@ function howToFaqsFor(stateName, legalStatus) {
   ];
   return [
     { q: `Is recreational marijuana legal in ${stateName}?`, a: `No. ${stateName} does not currently license adult-use or medical marijuana retail. Only federally-legal hemp-derived products (CBD, CBG, delta-8 where state law allows) are sold.` },
-    { q: `How do I know a hemp product is legal in ${stateName}?`, a: `Legal hemp products contain less than 0.3% delta-9 THC on a dry-weight basis and carry a Certificate of Analysis from a third-party lab. Ask the retailer for the COA before purchase.` },
+    { q: `How do I know a hemp product is legal in ${stateName}?`, a: `Under federal law since December 11, 2026, hemp products must stay within 0.3% total THC by dry weight and, for finished products, 0.4 milligrams of total THC per container. Good products also carry a Certificate of Analysis from a third-party lab. Ask the retailer for the COA before purchase.` },
     { q: `Can I buy delta-8 THC in ${stateName}?`, a: `State rules on delta-8 THC vary and change frequently. Confirm with the retailer whether a given product is currently legal in ${stateName}; the Certificate of Analysis should document the cannabinoid profile.` },
     { q: `Is hemp or CBD safe for pets?`, a: `Some hemp retailers stock pet-formulated CBD. These products should carry their own Certificate of Analysis and be dosed per a veterinarian's guidance — not scaled down from a human dose.` },
   ];
@@ -2032,7 +2041,8 @@ module.exports = async (req, res) => {
           _id: h._id, slug: h.slug || slug, name: h.name, city: h.city || '',
           state: (h.state || '').toUpperCase(), address1: h.address1 || '',
           zip: h.zip || '', phone: h.phone || '', website: h.website || '',
-          description: h.description || '', isMedical: false, isRecreational: false,
+          // The import carries the source site's own write-ups; do not republish them.
+          description: '', category: h.category || '', shopImport: true, isMedical: false, isRecreational: false,
           retailType: 'hemp_cbd', lat: h.lat, lon: h.lon,
           featuredImage: h.featuredImage || '', rating: h.rating,
           reviewCount: h.reviewCount, mainTag: 'Hemp & CBD',
@@ -2076,12 +2086,14 @@ module.exports = async (req, res) => {
     const crossCol = merged.retailType === 'hemp_cbd' ? 'listings' : 'hemp_cbd_listings';
     const sameRaw = await d.collection(sameCol).find(
       { state: stateCode, slug: { $ne: merged.slug } },
-      { projection: { slug: 1, name: 1, city: 1, state: 1, lat: 1, lon: 1, isRecreational: 1, isMedical: 1, retailType: 1, mainTag: 1, featureTier: 1 }, limit: 200 },
+      { projection: { slug: 1, name: 1, city: 1, state: 1, lat: 1, lon: 1, isRecreational: 1, isMedical: 1, retailType: 1, mainTag: 1, category: 1, featureTier: 1 }, limit: 200 },
     ).toArray();
     const crossRaw = await d.collection(crossCol).find(
       { state: stateCode },
-      { projection: { slug: 1, name: 1, city: 1, state: 1, lat: 1, lon: 1, isRecreational: 1, isMedical: 1, retailType: 1, mainTag: 1, featureTier: 1 }, limit: 100 },
+      { projection: { slug: 1, name: 1, city: 1, state: 1, lat: 1, lon: 1, isRecreational: 1, isMedical: 1, retailType: 1, mainTag: 1, category: 1, featureTier: 1 }, limit: 100 },
     ).toArray();
+    // Everything in this collection came from the smoke and vape shop lists.
+    for (const r of crossCol === 'hemp_cbd_listings' ? crossRaw : sameRaw) { r.retailType = 'hemp_cbd'; r.shopImport = true; }
     const byDist = (list) => {
       if (merged.lat != null && merged.lon != null) {
         list.forEach(x => {

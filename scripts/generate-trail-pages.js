@@ -187,7 +187,7 @@ h1{font:800 clamp(34px,4.6vw,52px)/1.1 Inter;margin:0 0 12px;color:var(--ink);le
 ${stopCards}
 </div>
 <div class="cta">
-Want a different route? <a href="${SITE}/state/${trail.state.toLowerCase()}/">Browse all ${esc(trail.city)} dispensaries</a> or <a href="${SITE}/#quiz">take the Dispensary Match Quiz</a>.
+Want a different route? <a href="${SITE}/dispensaries/${trail.state.toLowerCase()}/">Browse all ${esc(trail.city)} dispensaries</a> or <a href="${SITE}/#quiz">take the Dispensary Match Quiz</a>.
 </div>
 </main>
 <footer class="foot">

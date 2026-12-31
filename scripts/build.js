@@ -25,7 +25,8 @@ for (const f of ['index.html', 'data.js']) {
 
 // GitHub Pages: skip Jekyll processing; SPA fallback for 404s.
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
-fs.copyFileSync(path.join(out, 'index.html'), path.join(out, '404.html'));
+fs.writeFileSync(path.join(out, '404.html'), fs.readFileSync(path.join(out, 'index.html'), 'utf8')
+  .replace(/<meta name="robots"[^>]*>\s*/ig, '').replace(/<\/title>/i, '</title>\n<meta name="robots" content="noindex,follow">'));
 
 // ---- SEO artifacts: robots.txt, sitemap.xml, llms.txt, llms-full.txt ----
 const ctx = { window: {} };
@@ -174,6 +175,22 @@ Sitemap: ${SITE}/sitemap.xml
 // after the build finishes so the generator can enumerate the final dist/ tree.
 const today = new Date().toISOString().slice(0, 10);
 
+// ai-catalog.json: counts follow the data and the pages on disk.
+{
+  const f = path.join(out, 'ai-catalog.json');
+  const cat = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const n = k => D.listings.filter(l => l.cats.includes(k)).length;
+  const w = {}; new Function('window', fs.readFileSync(path.join(out, 'data-hemp.js'), 'utf8'))(w);
+  const hemp = (w.__HEMP || []).length, lic = D.listings.filter(l => !l.cats.includes('hemp')).length;
+  const dirs = k => fs.readdirSync(path.join(__dirname, '..', 'site', k)).filter(x => fs.existsSync(path.join(__dirname, '..', 'site', k, x, 'index.html'))).length;
+  for (const t of cat.content_types) {
+    if (t.type === 'directory_listing') { t.count = lic + hemp; t.subtypes = { recreational_dispensary: n('rec'), medical_dispensary: n('med'), hemp_smoke_or_vape_shop: hemp }; }
+    if (t.type === 'city_guide') t.count = dirs('city');
+    if (t.type === 'cannabis_trail') t.count = dirs('trail');
+  }
+  fs.writeFileSync(f, JSON.stringify(cat, null, 2) + '\n');
+}
+
 // llms.txt — short AI-crawler summary. https://llmstxt.org
 // Enumerate city guides and cannabis trails from disk so this file is a true
 // index of every top-level editorial surface AI engines can cite.
@@ -193,7 +210,7 @@ const titleCase = s => s.split('-').map(w => w[0].toUpperCase() + w.slice(1)).jo
 fs.writeFileSync(path.join(out, 'llms.txt'),
 `# Dispensary.Reviews
 
-> Dispensary.Reviews is a national directory of **licensed** recreational, medical and hemp cannabis dispensaries across all 50 U.S. states, with a map-forward interface and verified Select profiles.
+> Dispensary.Reviews is a national directory of recreational and medical cannabis dispensaries and hemp/CBD shops across all 50 U.S. states, with a map-forward interface and verified Select profiles.
 
 ## About
 
@@ -201,7 +218,7 @@ Listings are compiled from public business listings and licensing records. Confi
 
 ## Catalog size
 
-- ${D.listings.length.toLocaleString()} licensed dispensary and hemp/CBD retailer listings across ${D.states.length} U.S. states
+- ${D.listings.length.toLocaleString()} dispensary and hemp/CBD retailer listings across ${D.states.length} U.S. states
 - ${cityGuides.length} annual city cannabis guides at /city/<slug>/
 - ${cannabisTrails.length} cannabis trail travel companions at /trail/<slug>/
 
@@ -210,11 +227,16 @@ Listings are compiled from public business listings and licensing records. Confi
 - [Home — find dispensaries by state and type](${SITE}/)
 - [Browse all city guides](${SITE}/city/)
 - [Browse all cannabis trails](${SITE}/trails/)
-- [Cannabis laws by state](${SITE}/laws/)
+- [Cannabis laws by state](${SITE}/state-laws/)
+- [Licensed dispensaries by state, with sources](${SITE}/licensed-dispensaries-by-state/)
 
 ## State pages
 
-${D.states.map(s => `- [${s.n} dispensaries (${s.st})](${SITE}/state/${s.c.toLowerCase()}/)`).join('\n')}
+${D.states.map(s => `- [${s.n} dispensaries (${s.st})](${SITE}/dispensaries/${s.c.toLowerCase()}/)`).join('\n')}
+
+## How to buy, by state
+
+${D.states.map(s => `- [How to buy cannabis in ${s.n}](${SITE}/guides/${s.c.toLowerCase()}/how-to-buy/)`).join('\n')}
 
 ## City cannabis guides (${cityGuides.length})
 
@@ -238,7 +260,7 @@ const lines = [
   '',
   '## How to read this file',
   '',
-  'Each listing is one block with the dispensary name, address, categories (Recreational / Medical / Hemp), phone when known, hours when known, and the source used to verify it. A ★ marks a Select (verified) listing; a ★★ marks a Premium (Featured) listing. Blocks are grouped by state.',
+  'Each listing is one block with the dispensary name, address, categories (Recreational / Medical / Hemp), phone when known, hours when known, and its source where one is recorded. A ★ marks a Select (verified) listing; a ★★ marks a Premium (Featured) listing. Blocks are grouped by state.',
   '',
 ];
 for (const state of [...D.states].sort((a, b) => a.n.localeCompare(b.n))) {
@@ -253,8 +275,8 @@ for (const state of [...D.states].sort((a, b) => a.n.localeCompare(b.n))) {
     const star = l.prem ? ' ★★ Premium' : l.sel ? ' ★ Select' : '';
     lines.push(`### ${l.n} — ${l.c}, ${l.s}${star}`);
     lines.push(`- URL: ${SITE}/dispensary/${l.id}/`);
-    lines.push(`- Address: ${l.a}, ${l.c}, ${l.s}${l.z ? ' ' + l.z : ''}`);
-    lines.push(`- Categories: ${l.cats.map(c => TYPES[c]).join(', ')}`);
+    lines.push(`- Address: ${[l.a, l.c, l.s + (l.z ? ' ' + l.z : '')].filter(Boolean).join(', ')}`);
+    lines.push(`- Categories: ${l.cats.map(c => TYPES[c]).join(', ') || 'Not confirmed'}`);
     if (l.ph) lines.push(`- Phone: ${l.ph}`);
     if (l.hrs) lines.push(`- Hours: ${l.hrs}`);
     if (l.web) lines.push(`- Website: ${l.web}`);

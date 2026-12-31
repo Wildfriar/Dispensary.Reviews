@@ -12,39 +12,17 @@ const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 
 const TYPES = { rec: 'Recreational', med: 'Medical', hemp: 'Hemp & CBD' };
 
-// A handful of stock Unsplash photos used as rotating storefront placeholders.
-// All are hot-linkable, royalty-free under the Unsplash License, and not
-// specific to any real dispensary. The gallery index is derived from the
-// listing id so the same shop always gets the same photo.
-const PHOTO_IDS = [
-  'photo-1603909223429-69bb7101f420',
-  'photo-1536819114556-1e10f967fb61',
-  'photo-1589140915708-dd3c76263a4d',
-  'photo-1584473457493-17c4c24290c5',
-  'photo-1603909223358-9a06a5c75c53',
-  'photo-1598662779094-110c2bad80b5',
-  'photo-1603386329225-868f9b1ee6c9',
-  'photo-1616690002677-eaf66165e7e9',
-  'photo-1587049352846-4a222e784d38',
-  'photo-1605600659908-0ef719419d41',
-  'photo-1585751119414-ef2636f8aede',
-  'photo-1599373553348-c16a65282b7e',
-];
+// Our own stock photos, used as neutral card art; not pictures of the store.
+// The CSP allows no outside photo host. The same listing always gets the same photo.
 function photoFor(id) {
   let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return `https://images.unsplash.com/${PHOTO_IDS[h % PHOTO_IDS.length]}?w=600&h=430&fit=crop`;
+  return `/img/s${1 + h % 10}.jpg`;
 }
 
 function heroImage(stateCode) {
-  // Use neutral regional skyline/landscape photos (Unsplash).
-  const byState = {
-    MA: 'https://images.unsplash.com/photo-1501979376754-f88b8e1e3c81?w=1200&h=630&fit=crop',
-    NJ: 'https://images.unsplash.com/photo-1582550739613-88c23f23c3bb?w=1200&h=630&fit=crop',
-    CO: 'https://images.unsplash.com/photo-1571974599782-87624638275e?w=1200&h=630&fit=crop',
-    NY: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=1200&h=630&fit=crop',
-    CA: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=1200&h=630&fit=crop',
-  };
-  return byState[stateCode] || 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=630&fit=crop';
+  const region = { MA: 'new-england', NJ: 'mid-atlantic', OR: 'pacific-northwest', WA: 'pacific-northwest',
+    AK: 'alaska-hawaii', SD: 'great-plains', NE: 'great-plains' }[stateCode] || 'rocky-mountains';
+  return `/img/regions/${region}.jpg`;
 }
 
 // ------------ TEMPLATE ------------
@@ -79,7 +57,12 @@ function render(city, listings, stateMeta) {
     hood: '', // populated client-side by address keyword matching
   })));
 
-  const canonical = `https://dispensary.reviews/city/${slug(stateMeta.n)}/${city.slug}/`;
+  // These cities also have a full guide at /city/<slug>/, which is the page that
+  // should rank, so the short page names it as canonical.
+  const FULL_GUIDE = { 'AK/anchorage': 1, 'MA/boston': 1, 'NJ/atlantic-city': 1, 'OR/portland': 1, 'WA/seattle': 1 };
+  const canonical = FULL_GUIDE[city.state + '/' + city.slug]
+    ? `https://dispensary.reviews/city/${city.slug}/`
+    : `https://dispensary.reviews/city/${slug(stateMeta.n)}/${city.slug}/`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -94,13 +77,12 @@ function render(city, listings, stateMeta) {
 <meta property="og:type" content="article">
 <meta property="og:title" content="${esc(city.city)} Dispensary Guide 2027 — ${esc(stateMeta.n)}">
 <meta property="og:description" content="${esc(city.tagline || city.intro.slice(0, 160))}">
-<meta property="og:image" content="${heroImage(city.state)}">
+<meta property="og:image" content="https://dispensary.reviews${heroImage(city.state)}">
 <meta property="og:url" content="${canonical}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23026873'/%3E%3Cpath d='M16 7l2.4 4.9 5.4.8-3.9 3.8.9 5.4L16 19.4l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z' fill='%23FFBE0B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/city/_shared/city.css">
 <script type="application/ld+json">
@@ -112,9 +94,9 @@ ${JSON.stringify({
   datePublished: '2026-12-03',
   dateModified: '2026-12-03',
   author: { '@type': 'Organization', name: 'Dispensary.Reviews' },
-  publisher: { '@type': 'Organization', name: 'Dispensary.Reviews', logo: { '@type': 'ImageObject', url: 'https://dispensary.reviews/img/u_owner.jpg' } },
+  publisher: { '@type': 'Organization', name: 'Dispensary.Reviews', logo: { '@type': 'ImageObject', url: 'https://dispensary.reviews/img/logo.svg' } },
   mainEntityOfPage: canonical,
-  image: heroImage(city.state),
+  image: 'https://dispensary.reviews' + heroImage(city.state),
   about: { '@type': 'City', name: city.city, containedInPlace: { '@type': 'State', name: stateMeta.n } },
 })}
 </script>
@@ -124,7 +106,7 @@ ${JSON.stringify({
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://dispensary.reviews/' },
-    { '@type': 'ListItem', position: 2, name: stateMeta.n, item: `https://dispensary.reviews/state/${city.state.toLowerCase()}/` },
+    { '@type': 'ListItem', position: 2, name: stateMeta.n, item: `https://dispensary.reviews/dispensaries/${city.state.toLowerCase()}/` },
     { '@type': 'ListItem', position: 3, name: city.city, item: canonical },
   ],
 })}
@@ -141,7 +123,7 @@ ${JSON.stringify({
    <div class="nv"><a href="/#explore">Explore</a></div>
    <div class="nv"><a href="/#state-laws">Laws</a></div>
    <div class="nv"><a href="/#faqs">FAQs</a></div>
-   <div class="nv"><a href="/#for-dispensaries">For Dispensaries</a></div>
+   <div class="nv"><a href="/for-dispensaries/">For Dispensaries</a></div>
    <div class="nv"><a href="/#about">About</a></div>
    <div class="nv"><a href="/#quiz">Quiz</a></div>
   </nav>
@@ -300,7 +282,7 @@ ${(city.neighborhoods && city.neighborhoods.length) ? `
    </div>
   </div>
   <div class="art">
-   <img src="${heroImage(city.state)}" alt="${esc(city.city)} skyline" loading="lazy">
+   <img src="${heroImage(city.state)}" alt="" loading="lazy">
   </div>
  </div>
 </section>
@@ -382,7 +364,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 img{display:block;max-width:100%}
 .wrap{max-width:1440px;margin:0 auto;padding:0 clamp(16px,1.75vw,28px)}
-.container{max-width:1160px;margin:0 auto;padding:0 clamp(16px,1.75vw,28px)}
+.container{max-width:1160px;margin:0 auto;padding-left:clamp(16px,1.75vw,28px);padding-right:clamp(16px,1.75vw,28px)}
 
 header.top{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1)}
 .hbar{height:82px;display:flex;align-items:center;gap:20px}
@@ -431,7 +413,7 @@ nav.main{display:flex;align-items:center;gap:2px;margin-left:10px}
 .stat .l{font:500 13px/1.4 var(--inter);color:var(--gray7);margin:8px 0 0}
 .stat .d{font:500 11px/1.4 var(--inter);color:#9aa3a3;margin:4px 0 0}
 
-.sec{padding:38px 0}
+.sec{padding-top:38px;padding-bottom:38px}
 .sec .kick{font:600 12px var(--inter);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
 .sec h2{font:700 clamp(28px,3.3vw,42px)/1.15 var(--inter);color:var(--ink);margin:0 0 10px;letter-spacing:-.01em}
 .sec .lede{font:400 17px/1.55 var(--inter);color:var(--gray7);max-width:720px;margin:0 0 28px}

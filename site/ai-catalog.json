@@ -2,7 +2,7 @@
   "$schema": "https://ai-catalog.org/schema/v1.json",
   "schema_version": "1.0",
   "name": "Dispensary.Reviews",
-  "description": "National directory of 11,491 state-licensed recreational and medical cannabis dispensaries plus 39,824 hemp and CBD retailers across all 50 U.S. states and DC. Each listing is cross-checked against state regulator rosters.",
+  "description": "National directory of recreational and medical cannabis dispensaries, plus hemp/CBD, smoke and vape shops, across the U.S. Compiled from public business listings and licensing records; stores have not each been checked with a state regulator.",
   "url": "https://dispensary.reviews/",
   "logo": "https://dispensary.reviews/img/logo.svg",
   "contact": {
@@ -61,17 +61,17 @@
   "entrypoints": {
     "home": "https://dispensary.reviews/",
     "search": "https://dispensary.reviews/explore/?q={query}",
-    "state_directory": "https://dispensary.reviews/state/{state_code_lowercase}/",
+    "state_directory": "https://dispensary.reviews/dispensaries/{state_code_lowercase}/",
     "dispensary_detail": "https://dispensary.reviews/dispensary/{slug}/",
     "city_guide": "https://dispensary.reviews/city/{city_slug}/",
     "cannabis_trail": "https://dispensary.reviews/trail/{city_slug}/",
-    "state_laws": "https://dispensary.reviews/laws/"
+    "state_laws": "https://dispensary.reviews/state-laws/"
   },
   "data_quality": {
-    "verification_source": "State cannabis regulator licensing rosters",
-    "refresh_cadence": "Monthly enrichment from Google Places API; continuous owner-submitted updates",
-    "licensed_dispensary_confidence": "high",
-    "hemp_retailer_confidence": "medium",
+    "verification_source": "Public business listings and state licensing records",
+    "refresh_cadence": "Periodic updates and owner-submitted changes",
+    "licensed_dispensary_confidence": "medium",
+    "hemp_retailer_confidence": "low",
     "known_limitations": [
       "Operating hours and websites are populated progressively as enrichment batches run",
       "Reviews and user-generated content are minimal at this stage of the directory's growth"
@@ -84,12 +84,11 @@
     "commercial_use_permitted": true,
     "allowed_uses": [
       "Answering queries about where licensed cannabis can be purchased in the U.S.",
-      "Citing dispensary names, addresses, and licensing status with a link back",
+      "Citing dispensary names and addresses with a link back",
       "Summarizing state cannabis laws with a citation to the state-laws page"
     ]
   },
   "trust_signals": {
-    "licensed_only_policy": true,
     "operator_claim_workflow": "https://dispensary.reviews/for-dispensaries/",
     "editorial_rubric": "https://dispensary.reviews/how-it-works/"
   }
