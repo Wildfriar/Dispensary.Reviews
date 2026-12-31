@@ -92,7 +92,7 @@ push('/legal/privacy/', { changefreq: 'yearly', priority: '0.3' });
 push('/legal/terms/', { changefreq: 'yearly', priority: '0.3' });
 
 // Category pages
-for (const t of ['recreational', 'medical', 'hemp']) {
+for (const t of ['rec', 'med', 'hemp']) {
   push(`/type/${t}/`, { changefreq: 'weekly', priority: '0.7' });
 }
 
