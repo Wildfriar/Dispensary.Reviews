@@ -413,6 +413,21 @@ const LAYOUT_STD = '<style id="dr-layout-std">' +
   //    color blocks never show a white page stripe between them (covers Denver History+
   //    Deep Dive, billings band->band-gold, the nested new-haven trail bands).
   '.band:has(+.band),.band:has(+.band-gold),.band-gold:has(+.band),.band-gold:has(+.band-gold){margin-bottom:0!important}' +
+  // G) Phones: nothing may be wider than the screen. Walking-distance strips drop their 164px
+  //    side margins, long URLs wrap, and wide bar charts scroll inside their own box.
+  '@media(max-width:700px){.itin>div:not(.row),.itin .hop,.itin .row+div{margin-left:0!important;margin-right:0!important}.itin,.itin .row{grid-template-columns:minmax(0,1fr)!important}.card p,.card a,.card h3,.card b,p>a,p>b,li>a,dd{overflow-wrap:anywhere}table *{overflow-wrap:normal!important}.card{min-width:0}p,li{overflow-wrap:break-word}.chart{overflow-x:auto}.chart:has(.bar-l) .bars{min-width:660px}}' +
+  '</style>';
+// Older Guides use the .chart markup but never got its CSS, so the sales chart showed as bare text.
+const CHART_STD = '<style id="dr-chart-std">' +
+  '.chart{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px 24px;margin:14px 0 0}' +
+  '.chart .row{display:grid;grid-template-columns:86px 1fr 90px;align-items:center;gap:14px;padding:6px 0}' +
+  '.chart .row .yr{font:700 13px Inter;color:#333121}' +
+  '.chart .row .bar{background:#eef6f7;border-radius:6px;height:16px;overflow:hidden}' +
+  '.chart .row .bar span{display:block;height:100%;background:#81b2b2;border-radius:6px}' +
+  '.chart .row.lt .bar span{background:#026873}' +
+  '.chart .row .amt{text-align:right;font:700 13.5px Inter;color:#026873}' +
+  '.chart-note{font-size:12.5px;color:#374151;margin:12px 0 0}' +
+  '@media(max-width:700px){.chart .row{grid-template-columns:72px 1fr 64px;gap:10px}}' +
   '</style>';
 let spaced = 0;
 (function standardize(dir) {
@@ -424,7 +439,8 @@ let spaced = 0;
       if (!/^(city|trail)\//.test(rel)) continue;
       const html = fs.readFileSync(p, 'utf8');
       if (html.includes('id="dr-layout-std"') || !html.includes('</head>')) continue;
-      fs.writeFileSync(p, html.replace('</head>', LAYOUT_STD + '</head>'));
+      const bareChart = html.includes('class="chart"') && !/\.chart[ ,{]/.test(html);
+      fs.writeFileSync(p, html.replace('</head>', LAYOUT_STD + (bareChart ? CHART_STD : '') + '</head>'));
       spaced++;
     }
   }
