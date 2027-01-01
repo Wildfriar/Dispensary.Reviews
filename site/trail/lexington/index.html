@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lexington Cannabis Trail | Dispensary.Reviews</title>
+<link rel="canonical" href="https://dispensary.reviews/trail/lexington/">
+<meta name="description" content="A civic-cultural walking companion to Lexington, Kentucky — Keeneland Race Course (1936, NHL 1986), Kentucky Horse Park (1978), Henry Clay's Ashland Estate (NHL 1960), the Mary Todd Lincoln House (1803-06), Transylvania University (founded 1780, oldest west of the Alleghenies), the Lexington Opera House (1886), and the Fayette County horse-farm greenbelt. Twelve stops, eight itineraries, fifty pages of context.">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="dns-prefetch" href="https://unpkg.com">
+<link rel="preconnect" href="https://a.basemaps.cartocdn.com" crossorigin>
+<link rel="dns-prefetch" href="https://basemaps.cartocdn.com">
+<link rel="preload" as="style" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onload="this.rel='stylesheet';this.onload=null">
+<noscript><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></noscript>
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"TouristTrip",
+  "name":"Lexington Cannabis Trail 2026",
+  "description":"Civic-cultural trail of Lexington, Kentucky — Keeneland, Kentucky Horse Park, Ashland, Mary Todd Lincoln House, Transylvania, Gratz Park, the horse-farm greenbelt.",
+  "touristType":"Cultural visitor",
+  "itinerary":[{"@type":"City","name":"Lexington","containedInPlace":{"@type":"State","name":"Kentucky"}}]
+}
+</script>
+<style>@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/Inter-Latin.woff2') format('woff2-variations'),url('/fonts/Inter-Latin.woff2') format('woff2')}
+:root{
+  --teal:#145858;--teal-dk:#0d3e3e;--teal-lt:#2a7a7a;
+  --gold:#b89245;--gold-lt:#d4a85c;--gold-dk:#8c6d33;
+  --navy:#1a2f4a;--stone:#e8e4d7;--cream:#f7f3e8;
+  --ink:#1a1a1a;--ink-sub:#5a5a5a;--border:#d4cfbf;
+  --sand:#f2ebd9;--terra:#c2694a;--derby:#7b1e3f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);line-height:1.6;background:var(--cream)}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 24px}
+.pill-sm{display:inline-block;background:var(--stone);color:var(--teal-dk);padding:3px 10px;border-radius:30px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+.band .pill-sm{background:rgba(255,255,255,.18);color:#fff}
+h1{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:30px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px;color:var(--teal-dk)}
+.band h2{color:#fff}
+h3{font-size:18px;font-weight:600;margin-bottom:8px;color:var(--teal-dk)}
+.band h3{color:#fff}
+p{margin-bottom:14px;color:var(--ink-sub)}
+.band p{color:rgba(255,255,255,.88)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.card{background:#fff;padding:22px;border-radius:10px;border:1px solid var(--border);box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.band{background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dk) 100%);color:#fff;padding:60px 0}
+.band.gold{background:linear-gradient(135deg,var(--gold) 0%,var(--gold-dk) 100%)}
+.band.navy{background:linear-gradient(135deg,var(--navy) 0%,#0e1c2e 100%)}
+.band.derby{background:linear-gradient(135deg,var(--derby) 0%,#4e0f27 100%)}
+.btn{display:inline-block;background:var(--teal);color:#fff;padding:12px 24px;border-radius:30px;text-decoration:none;font-weight:600;font-size:14px;transition:background .2s}
+.btn:hover{background:var(--teal-dk)}
+.btn.gold{background:var(--gold);color:#2b2010}
+.hero{background:linear-gradient(135deg,var(--sand) 0%,var(--stone) 100%);padding:60px 0;border-bottom:1px solid var(--border)}
+.hero h1{color:var(--teal-dk);margin-bottom:16px}
+.hero p.lede{font-size:18px;color:var(--ink);margin-bottom:24px;max-width:600px}
+.meta{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-sub);margin-top:16px}
+.meta span::before{content:"· ";color:var(--border)}
+.meta span:first-child::before{content:""}
+.hero-map{background:#fff;border-radius:10px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.toc{background:#fff;padding:24px;border-radius:10px;border:1px solid var(--border);margin:20px 0}
+.toc ol{padding-left:24px;line-height:2;column-count:2;column-gap:40px;font-size:14px}
+.toc a{color:var(--teal-dk);text-decoration:none}
+.stop{background:#fff;border-left:5px solid var(--gold);padding:24px;border-radius:0 10px 10px 0;margin-bottom:24px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.stop h3{color:var(--gold-dk)}
+.timeline{border-left:3px solid var(--gold);padding-left:24px;margin-top:20px}
+.timeline-item{margin-bottom:20px;position:relative}
+.timeline-item::before{content:"";width:12px;height:12px;background:var(--gold);border-radius:50%;position:absolute;left:-30px;top:6px}
+.timeline-item h4{color:var(--teal-dk);font-size:15px;margin-bottom:4px}
+.timeline-item p{font-size:14px;margin-bottom:0}
+.companion{background:linear-gradient(135deg,var(--navy) 0%,#0e1c2e 100%);color:#fff;padding:50px 0;margin-top:40px}
+.companion .wrap{display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:center}
+.companion h2{color:#fff}
+.companion p{color:rgba(255,255,255,.85)}
+.refs{background:#fff;padding:30px;border-radius:10px;border:1px solid var(--border)}
+.refs ol{padding-left:24px;font-size:13px;line-height:1.8;column-count:2;column-gap:30px}
+.refs a{color:var(--teal-dk);text-decoration:none;word-break:break-word}
+footer{background:var(--teal-dk);color:#fff;padding:30px 0;text-align:center;font-size:13px}
+footer a{color:var(--gold-lt);text-decoration:none}
+#lxtmap{height:420px;border-radius:10px;border:1px solid var(--border)}
+.findbtn{display:inline-block;background:var(--gold);color:#2b2010;padding:10px 20px;border-radius:30px;text-decoration:none;font-weight:600;font-size:13px;border:none;cursor:pointer;margin-top:12px}
+.faq details{background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin-bottom:10px}
+.faq summary{font-weight:600;cursor:pointer;color:var(--teal-dk)}
+.faq p{margin-top:10px;margin-bottom:0}
+.district{background:var(--cream);border-left:4px solid var(--teal);padding:20px;border-radius:0 8px 8px 0;margin-bottom:16px}
+.district h3{color:var(--teal-dk)}
+@media(max-width:768px){.row,.companion .wrap{grid-template-columns:1fr}.row-3{grid-template-columns:1fr}.toc ol,.refs ol{column-count:1}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dispensary.reviews/"},{"@type":"ListItem","position":2,"name":"Cannabis Trail","item":"https://dispensary.reviews/trail/"},{"@type":"ListItem","position":3,"name":"Lexington Cannabis Trail","item":"https://dispensary.reviews/trail/lexington/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"Lexington Cannabis Trail","description":"A cultural cannabis walking trail through Lexington — horse heritage, Henry Clay, Mary Todd Lincoln, Transylvania, Gratz Park, the Fayette County greenbelt.","containedInPlace":{"@type":"City","name":"Lexington"},"isPartOf":{"@type":"WebSite","name":"Dispensary.Reviews","url":"https://dispensary.reviews/"}}</script>
+<meta property="og:image" content="https://dispensary.reviews/img/og/lexington-trail.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://dispensary.reviews/trail/lexington/">
+<link rel="preload" href="/fonts/Inter-Latin.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+
+<section class="hero">
+<div class="wrap">
+<div class="row">
+<div>
+<span class="pill-sm">Cannabis Trail · Lexington, Kentucky</span>
+<h1>The Lexington Cannabis Trail</h1>
+<p class="lede">A civic-cultural walking companion to the Horse Capital of the World — Keeneland Race Course where thoroughbred racing has run since October 1936, the Kentucky Horse Park that opened in 1978 on 1,224 acres of Fayette County bluegrass, Henry Clay's Ashland Estate (1811-1813) where the "Great Compromiser" lived until his death in 1852, the Mary Todd Lincoln House on West Main Street (home 1832-1839), Transylvania University (founded 1780, oldest university west of the Allegheny Mountains), Gratz Park's early-nineteenth-century square, and the horse-farm greenbelt that still defines Fayette County's rural edges.</p>
+<div style="margin-top:8px"><a class="btn" href="lexington-cannabis-trail-2026.pdf">Download the Trail PDF →</a> <a class="btn gold" href="/city/lexington/">Open the Guide →</a></div>
+<div class="meta">
+<span>Updated December 2026</span>
+<span>12 stops · 28 sections · 50 pages</span>
+<span>Civic + heritage walking companion</span>
+</div>
+</div>
+<div class="hero-map">
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+<rect width="400" height="300" fill="#f2ebd9"/>
+<path d="M60,240 Q120,220 180,230 Q260,245 340,225" fill="none" stroke="#2a7a7a" stroke-width="3" opacity=".5"/>
+<text x="20" y="40" font-size="11" fill="#0d3e3e" font-weight="700">Fayette County · Bluegrass</text>
+<circle cx="80" cy="120" r="7" fill="#b89245"/><text x="92" y="123" font-size="10" fill="#1a1a1a">Keeneland</text>
+<circle cx="150" cy="60" r="7" fill="#b89245"/><text x="160" y="62" font-size="10" fill="#1a1a1a">Kentucky Horse Park</text>
+<circle cx="230" cy="170" r="6" fill="#b89245"/><text x="240" y="172" font-size="10" fill="#1a1a1a">Ashland</text>
+<circle cx="200" cy="200" r="6" fill="#b89245"/><text x="130" y="213" font-size="10" fill="#1a1a1a">Mary Todd Lincoln</text>
+<circle cx="210" cy="190" r="5" fill="#b89245"/><text x="220" y="190" font-size="9" fill="#1a1a1a">Transylvania</text>
+<circle cx="205" cy="195" r="5" fill="#b89245"/><text x="215" y="203" font-size="9" fill="#1a1a1a">Gratz Park</text>
+<circle cx="190" cy="210" r="5" fill="#b89245"/><text x="130" y="223" font-size="9" fill="#1a1a1a">Opera House</text>
+<circle cx="220" cy="220" r="5" fill="#b89245"/><text x="230" y="222" font-size="9" fill="#1a1a1a">UK / Rupp</text>
+<circle cx="250" cy="175" r="4" fill="#145858"/><text x="260" y="175" font-size="9" fill="#0d3e3e">Chevy Chase</text>
+<circle cx="260" cy="150" r="4" fill="#145858"/><text x="270" y="150" font-size="9" fill="#0d3e3e">Ashland Park</text>
+<circle cx="110" cy="240" r="4" fill="#145858"/><text x="60" y="255" font-size="9" fill="#0d3e3e">Shaker Village (SW)</text>
+<circle cx="130" cy="100" r="4" fill="#145858"/><text x="140" y="100" font-size="9" fill="#0d3e3e">Headley-Whitney</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="pill-sm">Welcome</span>
+<h2>Welcome to the Lexington Trail</h2>
+<p>Lexington is Kentucky's second-largest city and the seat of Fayette County — the two having been consolidated into the Lexington-Fayette Urban County Government in 1974, one of the earliest such consolidations in the United States. The city proper holds roughly 322,500 residents per the Census's July 2025 estimate; the Lexington-Fayette Metropolitan Statistical Area counts closer to 517,000 across Fayette, Bourbon, Clark, Jessamine, Scott, and Woodford counties. The civic identity of the city rests on three pillars: the thoroughbred horse industry, which turns the gentle limestone-pastured countryside north and west of town into the world's densest concentration of horse farms; higher education, anchored by the University of Kentucky (founded 1865) and Transylvania University (founded 1780, oldest university west of the Alleghenies); and the deep Southern civic heritage of a city that calls itself the Athens of the West, settled in June 1775 by frontiersmen who named the place for the April 19, 1775 battle at Lexington, Massachusetts.</p>
+<p>This Trail is the civic-cultural companion to the <a href="/city/lexington/">Lexington Medical Cannabis Guide</a>. The Guide handles the retail medical cannabis layer — SB 47 of 2023, 915 KAR 1:020's eleven dispensary regions with Lexington in Region 1 (Bluegrass), the Fayette consolidated urban-county government six-dispensary license allotment, the patient-registration mechanics under the Office of Medical Cannabis in Frankfort. The Trail handles the civic grain — the horse-breeding heritage anchored at Keeneland and the Kentucky Horse Park, Henry Clay's Ashland and the long shadow of the Great Compromiser over nineteenth-century American politics, Mary Todd's 1832-1839 girlhood in the house on West Main Street, Transylvania's founding generation of Kentucky lawyers and physicians, Gratz Park's early-nineteenth-century urban square, the bluegrass and bourbon-adjacent food culture that runs through the city's independent restaurants, and the horse-farm greenbelt that still defines what Fayette County looks like at its rural edges. Walk the Guide for the dispensary. Walk the Trail for the city.</p>
+<div class="toc">
+<h3>Contents</h3>
+<ol>
+<li><a href="#timeline">Lexington timeline, 1775–2026</a></li>
+<li><a href="#geo">The Bluegrass and the greenbelt</a></li>
+<li><a href="#stops">Twelve stops: map context</a></li>
+<li><a href="#map">Interactive Leaflet map</a></li>
+<li><a href="#itin">Eight itineraries</a></li>
+<li><a href="#first">First-time context</a></li>
+<li><a href="#detail">Trail stops in detail</a></li>
+<li><a href="#bridges">Connecting bridges</a></li>
+<li><a href="#flavor">Local flavor</a></li>
+<li><a href="#legal">Legal framework</a></li>
+<li><a href="#plan">Visitor planning</a></li>
+<li><a href="#short">If you only have an hour</a></li>
+<li><a href="#deep">Twelve more readings</a></li>
+<li><a href="#districts">District map</a></li>
+<li><a href="#practical">Practicalities</a></li>
+<li><a href="#faq">Trail FAQ</a></li>
+<li><a href="#refs">References</a></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band" id="timeline">
+<div class="wrap">
+<span class="pill-sm">Chapter 1 · Timeline</span>
+<h2>Lexington in fourteen civic events, 1775 to 2026</h2>
+<div class="timeline">
+<div class="timeline-item"><h4>June 1775 — the first camp</h4><p>Hunters led by William McConnell camp at a spring near today's downtown and name the site for the news they have just received of the April 19, 1775 battle at Lexington, Massachusetts. The camp is abandoned and then resettled in 1779 as the Native frontier settlement patterns shift.</p></div>
+<div class="timeline-item"><h4>1780 — Transylvania Seminary chartered</h4><p>The Virginia General Assembly (Kentucky is still part of Virginia at this point) charters Transylvania Seminary. The institution becomes Transylvania University in 1799 and is the oldest university west of the Allegheny Mountains. In the early nineteenth century it educates a generation of Kentucky lawyers, physicians, and statesmen, including Jefferson Davis and Stephen F. Austin.</p></div>
+<div class="timeline-item"><h4>1806 — the Mary Todd Lincoln House built</h4><p>The Georgian brick house at 578 West Main Street is built in 1803-1806, originally as the Sign of the Green Tree Inn. Robert Smith Todd and his family move in in 1832, and his daughter Mary (born 1818) lives there until her 1839 move to her sister's Springfield, Illinois home where she meets Abraham Lincoln.</p></div>
+<div class="timeline-item"><h4>1811-1813 — Henry Clay builds Ashland</h4><p>Henry Clay, already a senator, speaker of the House, and nationally known orator by his early thirties, builds a Federal-style brick mansion on 600 acres at the eastern edge of Lexington. He calls it Ashland for the ash trees on the grounds. He lives there until his death on June 29, 1852; the current house is a near-exact 1856-1857 rebuild by Clay's son on the original footprint, designed by Thomas Lewinski.</p></div>
+<div class="timeline-item"><h4>1821 — Hopemont built</h4><p>The Hopemont, better known as the Hunt-Morgan House, is built at 201 North Mill Street by John Wesley Hunt — reputedly the first millionaire west of the Alleghenies. Later residents include the Confederate general John Hunt Morgan and the Nobel-laureate geneticist Thomas Hunt Morgan. The house anchors Gratz Park on its northeast corner.</p></div>
+<div class="timeline-item"><h4>1849 — the Lexington Cemetery</h4><p>The Lexington Cemetery at 833 West Main Street is chartered in 1848 and opens in 1849 as the city's rural-cemetery-movement burial ground. Henry Clay is reinterred here in 1864 beneath a 120-foot limestone column, the tallest cemetery monument in the state. The cemetery also holds the graves of John C. Breckinridge (vice president under Buchanan and Confederate general) and the 1849 cholera victims' mass memorial.</p></div>
+<div class="timeline-item"><h4>October 15, 1936 — Keeneland Race Course opens</h4><p>Keeneland Association hosts its first race meet on October 15, 1936, on 147 acres along Versailles Road that Jack Keene had intended for his own private track and that the Association purchases in 1935. The spring and fall meets become the pre-eminent North American thoroughbred race meets outside Churchill Downs and Saratoga. Keeneland is the world's largest thoroughbred auction house by annual sales dollar volume.</p></div>
+<div class="timeline-item"><h4>1965 — Lexington-Fayette consolidation adopted</h4><p>Lexington and Fayette County voters approve a charter merger that takes effect January 1, 1974 as the Lexington-Fayette Urban County Government — the second city-county consolidation in Kentucky (after 2003's Louisville-Jefferson merger, which is actually later) and one of the earliest in the United States. The merger shapes the greenbelt policy that still limits urban sprawl into surrounding horse-farm counties.</p></div>
+<div class="timeline-item"><h4>1976 — Rupp Arena opens</h4><p>Rupp Arena, the 20,500-seat basketball arena named for Adolph Rupp (University of Kentucky men's basketball coach 1930-1972, four NCAA titles), opens at 430 West Vine Street as part of the downtown Lexington Center convention complex. It becomes the primary home for the Kentucky Wildcats men's basketball program and one of the largest arenas in NCAA Division I used primarily for college basketball.</p></div>
+<div class="timeline-item"><h4>September 1978 — Kentucky Horse Park opens</h4><p>The Kentucky Horse Park, a state park dedicated specifically to the horse and the horse industry, opens on 1,224 acres along Iron Works Pike. It houses the International Museum of the Horse (a Smithsonian Affiliate) and the American Saddlebred Museum. The World Equestrian Games of 2010 are held at the Park — the first time the Games are held outside Europe.</p></div>
+<div class="timeline-item"><h4>1986 — Keeneland designated National Historic Landmark</h4><p>The Keeneland Race Course grandstand, paddock, and clubhouse are designated a National Historic Landmark by the Secretary of the Interior for their architectural integrity and their role in the modern American thoroughbred industry. Keeneland is one of the youngest properties ever to receive NHL designation — it was only fifty years old at the time.</p></div>
+<div class="timeline-item"><h4>November 15, 2022 — Executive Order 2022-798 signed</h4><p>Governor Andy Beshear signs an executive order creating a limited-access pathway for Kentuckians with specified medical conditions to possess cannabis obtained in states where it is legally available. The order takes effect January 1, 2023 and is the first formal recognition by the Commonwealth of medical-cannabis use, pending full legislative action.</p></div>
+<div class="timeline-item"><h4>March 31, 2023 — Gov. Beshear signs SB 47</h4><p>Kentucky's first comprehensive medical cannabis bill, Senate Bill 47 of the 2023 regular session, is signed by Governor Beshear. The law codifies Kentucky's medical cannabis program at KRS Chapter 218B and sets a program effective date of January 1, 2025, with the Office of Medical Cannabis seated in the Cabinet for Health and Family Services' Department for Public Health.</p></div>
+<div class="timeline-item"><h4>January 1, 2025 — program effective; Lexington in Region 1 (Bluegrass)</h4><p>The Kentucky medical cannabis program takes effect. Under 915 KAR 1:020 the Commonwealth is divided into eleven dispensary regions; Region 1 (Bluegrass), which includes Fayette together with Anderson, Bourbon, Boyle, Clark, Franklin, Garrard, Harrison, Jessamine, Madison, Mercer, Scott, and Woodford counties, is allotted six dispensary licenses by virtue of Fayette's consolidated urban-county government — the same six-license count that Louisville's Region 2 (Kentuckiana) receives for the same consolidated-government reason. By late 2026 Lexington sees its first operating dispensary; the Trail reads as civic cultural companion to that opening slow retail layer.</p></div>
+</div>
+</div>
+</section>
+
+<section id="geo">
+<div class="wrap">
+<span class="pill-sm">Chapter 2 · Geography</span>
+<h2>The Bluegrass and the greenbelt</h2>
+<p>Lexington sits at the geographic center of the Inner Bluegrass region of central Kentucky — a limestone-underlain plateau roughly 60 miles wide whose shallow, phosphate-rich soils produce the pasture that grows the strong-boned, long-legged thoroughbred foals that have made the region the world capital of the horse industry. The limestone aquifer beneath the Bluegrass is the same aquifer that feeds the bourbon distilleries sixty miles south in Loretto, Bardstown, and Frankfort — a water-chemistry story that ties the two signature Kentucky industries together more intimately than most visitors realize. From the Trail's point of view this means: the horse farms west and north of the city are not a background against which Keeneland and the Horse Park sit, they are the civic subject and the race course is the public window onto it. Driving the loop out Old Frankfort Pike past Headley-Whitney, up Van Meter Road past Spendthrift Farm, and back in on Paris Pike — the four-lane with its stone walls restored in the 1990s state scenic-highway project — is the single most essential civic act a Trail visitor can do in Fayette County.</p>
+<p>The urban-county's 1974 consolidated government is the second civic fact. From the merger onward Lexington operated a formal Urban Service Area boundary, inside which full city services are provided and outside which rural and agricultural uses dominate. The boundary is informally called the greenbelt, and it is why Fayette County still looks rural on its edges when you drive out — it is not that Lexington failed to grow, it is that the Urban County Government decided in 1980 and in multiple amendments since that growth would be directed inward. The Trail visitor benefits from this: Keeneland on Versailles Road, the Horse Park on Iron Works Pike, Shaker Village in nearby Mercer County, and the horse farms along Paris Pike and Van Meter Road are all within thirty minutes of downtown and are all still fundamentally agricultural landscapes rather than suburban strip.</p>
+<p>The city was named for the April 19, 1775 battle at Lexington, Massachusetts — frontiersman William McConnell's hunting party, camped near a spring at what is today the corner of Main Street and McConnell Springs Road, heard the news of the battle in June 1775 and gave the site its name on the spot. The camp was abandoned when Shawnee resistance intensified later that year; the site was permanently resettled in 1779. The city's formal incorporation came by Virginia General Assembly act in 1782, when Kentucky was still part of the Commonwealth of Virginia; statehood arrived in 1792 and Lexington served as the de facto commercial capital of early Kentucky until Louisville's river geography overtook it in the 1830s steamboat era. The civic grain of Lexington is older than Kentucky itself, and it reads at street level as a city that still thinks of itself as a founding town rather than as a secondary market.</p>
+</div>
+</section>
+
+<section class="band gold" id="stops">
+<div class="wrap">
+<span class="pill-sm">Chapter 3 · Twelve Stops</span>
+<h2>The twelve stops of the Lexington Trail</h2>
+<div class="row-3" style="margin-top:20px">
+<div><strong>1. Keeneland Race Course</strong><br>4201 Versailles Rd · NHL 1986</div>
+<div><strong>2. Kentucky Horse Park</strong><br>4089 Iron Works Pkwy · opened 1978</div>
+<div><strong>3. Henry Clay's Ashland Estate</strong><br>120 Sycamore Rd · NHL Dec 19, 1960</div>
+<div><strong>4. Mary Todd Lincoln House</strong><br>578 W Main St · home 1832-1839</div>
+<div><strong>5. Transylvania University</strong><br>300 N Broadway · chartered 1780</div>
+<div><strong>6. Gratz Park Historic District</strong><br>N Mill &amp; N Market · NRHP 1979</div>
+<div><strong>7. Hunt-Morgan House (Hopemont)</strong><br>201 N Mill St · built 1821</div>
+<div><strong>8. Lexington Opera House</strong><br>401 W Short St · 1886</div>
+<div><strong>9. Lexington Cemetery</strong><br>833 W Main St · Henry Clay monument</div>
+<div><strong>10. Rupp Arena / Lexington Center</strong><br>430 W Vine St · opened 1976</div>
+<div><strong>11. Headley-Whitney Museum</strong><br>4435 Old Frankfort Pike · 1968</div>
+<div><strong>12. Shaker Village of Pleasant Hill</strong><br>3501 Lexington Rd, Harrodsburg · NHL 1961</div>
+</div>
+</div>
+</section>
+
+<section id="map">
+<div class="wrap">
+<span class="pill-sm">Chapter 4 · Map</span>
+<h2>Interactive map of the Lexington Trail</h2>
+<p>Twelve pins at verified civic sites across Fayette County and one at Shaker Village in neighboring Mercer County. Gold pins mark Trail stops; teal pins mark district centers. The "Find my nearest" button recenters on your geolocation and names the closest Trail stop.</p>
+<div id="lxtmap" style="margin-top:20px"></div>
+<button class="findbtn" onclick="findNearest()">📍 Find my nearest Trail stop</button>
+<script>
+(function(){var _el=document.getElementById('lxtmap');if(!_el)return;var _done=false;function _init(){if(_done)return;if(typeof L==='undefined'){window.addEventListener('load',_init);return;}_done=true;
+var lxtmap=L.map('lxtmap').setView([38.0406,-84.5037],11);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'\u0026copy; \u003ca href="https://openstreetmap.org/copyright"\u003eOpenStreetMap\u003c/a\u003e'}).addTo(lxtmap);
+var stops=[
+{n:'1. Keeneland Race Course',lat:38.0400,lng:-84.6050,c:'#b89245'},
+{n:'2. Kentucky Horse Park',lat:38.1200,lng:-84.5050,c:'#b89245'},
+{n:"3. Henry Clay's Ashland Estate",lat:38.0320,lng:-84.4830,c:'#b89245'},
+{n:'4. Mary Todd Lincoln House',lat:38.0477,lng:-84.5000,c:'#b89245'},
+{n:'5. Transylvania University',lat:38.0537,lng:-84.4940,c:'#b89245'},
+{n:'6. Gratz Park Historic District',lat:38.0525,lng:-84.4953,c:'#b89245'},
+{n:'7. Hunt-Morgan House (Hopemont)',lat:38.0529,lng:-84.4952,c:'#b89245'},
+{n:'8. Lexington Opera House',lat:38.0489,lng:-84.5009,c:'#b89245'},
+{n:'9. Lexington Cemetery',lat:38.0505,lng:-84.5192,c:'#b89245'},
+{n:'10. Rupp Arena / Lexington Center',lat:38.0434,lng:-84.5017,c:'#b89245'},
+{n:'11. Headley-Whitney Museum',lat:38.0700,lng:-84.6000,c:'#b89245'},
+{n:'12. Shaker Village of Pleasant Hill',lat:37.8080,lng:-84.7470,c:'#b89245'},
+{n:'Downtown Lexington',lat:38.0477,lng:-84.5000,c:'#145858'},
+{n:'Chevy Chase district',lat:38.0320,lng:-84.4830,c:'#145858'},
+{n:'Ashland Park district',lat:38.0280,lng:-84.4850,c:'#145858'},
+{n:'UK Campus',lat:38.0320,lng:-84.5050,c:'#145858'},
+{n:'Keeneland corridor (Versailles Rd)',lat:38.0400,lng:-84.5700,c:'#145858'}
+];
+stops.forEach(function(s){L.circleMarker([s.lat,s.lng],{radius:8,fillColor:s.c,color:'#fff',weight:2,fillOpacity:.95}).addTo(lxtmap).bindPopup('<b>'+s.n+'</b>')});
+window.findNearest=function(){if(!navigator.geolocation){alert('Geolocation is not available in this browser.');return}navigator.geolocation.getCurrentPosition(function(pos){var ulat=pos.coords.latitude,ulng=pos.coords.longitude;var best=null,bestD=1e9;stops.forEach(function(s){if(s.c!=='#b89245')return;var d=Math.sqrt(Math.pow(s.lat-ulat,2)+Math.pow(s.lng-ulng,2));if(d<bestD){bestD=d;best=s}});if(best){lxtmap.setView([best.lat,best.lng],14);L.popup().setLatLng([best.lat,best.lng]).setContent('<b>Nearest Trail stop:</b><br>'+best.n).openOn(lxtmap)}},function(){alert('Unable to retrieve your location.')})}
+}_init();})();
+</script>
+</div>
+</section>
+
+<section class="band" id="itin">
+<div class="wrap">
+<span class="pill-sm">Chapter 5 · Eight Itineraries</span>
+<h2>Eight ways to walk the Lexington Trail</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Itinerary 1 · Keeneland Race Day</h3><p style="color:#5a5a5a">Spring (April) or fall (October) race meet. Gates at 11:00 AM, first post 1:05 PM, last race ~5:30 PM. Mandatory: the walking ring under the sycamores, the paddock before each race, the Bluegrass Stakes (Saturday of Blue Grass Stakes Day) if the dates align. Dress code: business-casual at minimum in the paddock. Parking: free on the backside lots, $10 preferred on Versailles Road.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Itinerary 2 · The Horse Park Day</h3><p style="color:#5a5a5a">Kentucky Horse Park, Iron Works Pike. International Museum of the Horse (Smithsonian Affiliate), the American Saddlebred Museum, Hall of Champions' retired thoroughbred stallions, Parade of Breeds in the show ring at 2:00 PM. Late addition: if the dates fall between April and October, add the Breeds Barn tour. Allow four hours minimum.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Itinerary 3 · Henry Clay's Lexington</h3><p style="color:#5a5a5a">Ashland Estate (120 Sycamore Rd), with the house tour and the twenty-acre grounds. Then the Lexington Cemetery (833 W Main) for Clay's 120-foot column monument. Then Transylvania University, where Clay taught law 1805-1807. Half a day, built around a 10:30 AM Ashland tour and a 2:00 PM Cemetery visit.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Itinerary 4 · Mary Todd's Lexington</h3><p style="color:#5a5a5a">The Mary Todd Lincoln House (578 W Main), first First Lady's childhood home to be preserved and opened to the public (1977). Then Transylvania University's Old Morrison Hall, where her father and grandfather held civic office. Then Gratz Park's southern edge, which was the fashionable residential quarter during her 1832-1839 girlhood in Lexington.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Itinerary 5 · Transylvania &amp; the Founding Colleges</h3><p style="color:#5a5a5a">Transylvania University's Old Morrison Hall (1833, NHL 1965, Gideon Shryock Greek Revival). The university's small-college quad. The founding-era Transylvania Medical Hall site. Then a short walk across North Broadway to the University of Kentucky's Memorial Hall (1929) and the surrounding campus. Two campuses, two centuries, one civic ecology.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Itinerary 6 · Bourbon-adjacent day trip</h3><p style="color:#5a5a5a">Woodford Reserve Distillery in Versailles (20 minutes west), Buffalo Trace in Frankfort (30 minutes west-northwest), and Four Roses at Lawrenceburg (35 minutes west) are all within a day's drive. Lexington itself has the small-batch Barrel House Distillery at 1200 Manchester Street in Distillery District. One distillery plus Keeneland plus dinner at a Short Street restaurant is a Trail-sized day.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Itinerary 7 · Rupp Arena &amp; UK Basketball</h3><p style="color:#5a5a5a">If the dates include a Kentucky men's basketball home game at Rupp Arena (420 W Vine), the day is anchored there. Tip-off 7:00 PM or 9:00 PM. Pre-game: the UK Basketball Museum at Central Bank Center, the Wildcat Alley walk from Lexington Center to the arena. Game tickets are competitive but broadly available on resale. Post-game: late dinner on Short Street or Jefferson Street.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Itinerary 8 · Horse farm country drive</h3><p style="color:#5a5a5a">The Paris Pike-Van Meter Road-Old Frankfort Pike loop, 55 miles total, driving at 35-40 mph past the stone-walled frontages of Spendthrift Farm, Gainesway Farm, Three Chimneys, Claiborne Farm (nearby Bourbon County), and the smaller boarding and training operations. Visitors may NOT enter the farms without appointments, but the public roads offer the pasture, the barns, and the thoroughbreds at their fences. A single-afternoon loop; skip on muddy days.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band navy" id="deepdive">
+<div class="wrap">
+<span class="pill-sm">Chapter 5B · Deep Dive</span>
+<h2>Six deep readings of the Lexington landscape</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card" style="color:#1a1a1a"><h3 style="color:#1a2f4a">The limestone pasture</h3><p style="color:#5a5a5a">The Inner Bluegrass region is underlain by Ordovician-age limestone, phosphate-rich and shallow, which produces the calcium-and-phosphorus pasture that grows long-boned foals. The same limestone chemistry feeds the Kentucky bourbon industry — cold limestone-filtered water is the one essential natural ingredient in Kentucky bourbon's thermal and flavor profile. Visitors who understand that the horse farms and the bourbon distilleries are the two downstream industries of a single limestone aquifer have the deepest reading of central Kentucky civic economy.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#1a2f4a">The frontier medical school</h3><p style="color:#5a5a5a">Transylvania University's Medical Department operated from 1799 to 1859 and was for a period in the 1820s the second-largest medical school in the United States by enrollment (after the University of Pennsylvania). Its faculty included Daniel Drake, Benjamin Winslow Dudley, and Charles Caldwell; its graduates included future physicians across the antebellum South and Midwest. The school declined through the 1850s as regional competition grew and never reopened after the Civil War. Its surviving anatomical collection at Transylvania's Old Morrison Hall is a rare mid-nineteenth-century frontier medical archive.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#1a2f4a">The hemp industry's long shadow</h3><p style="color:#5a5a5a">Kentucky was the largest hemp-producing state in the United States from approximately 1840 to 1860, and Lexington was the hemp-manufacturing capital — rope, bagging, and cordage for the cotton industry. John Wesley Hunt's Hopemont fortune was in hemp manufacturing. The 1937 Marihuana Tax Act and the post-WWII decline of industrial hemp ended the state's hemp economy, but the 2018 Farm Bill's hemp provisions and Kentucky's 2014 Industrial Hemp Pilot Program have rebuilt a small hemp sector. The historical hemp-industry warehouses on West Main Street are mostly gone, but the economic shadow runs through Lexington's nineteenth-century commercial geography.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#1a2f4a">The 1849 cholera epidemic</h3><p style="color:#5a5a5a">The summer of 1849 brought cholera to Lexington from downstream Ohio River commerce; the city buried approximately 500 residents in three months. The epidemic prompted the chartering of the Lexington Cemetery (1848, opened 1849) as the first rural-cemetery-movement burial ground in Kentucky and the end of in-town churchyard burial. The 1849 cholera memorial at the Lexington Cemetery is a mass-grave stone marker; the epidemic also appears in the civic record at the Hunt-Morgan House (which lost family members) and at Transylvania (which closed for the summer).</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#1a2f4a">The streetcar suburbs</h3><p style="color:#5a5a5a">Lexington's streetcar network ran from 1882 to 1938, with electric cars introduced in 1890. The lines along Richmond Road, East High Street, and South Limestone shaped the development of Ashland Park, Chevy Chase, and the Aylesford Place neighborhoods. The streetcar era's residential architecture — Colonial Revival, Tudor Revival, Dutch Colonial, Craftsman bungalow — still defines these neighborhoods. The 1938 abandonment of the lines returned the city to automobile dominance, and the postwar suburban rings extend outward from the old streetcar perimeter in classic American sprawl patterns.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#1a2f4a">The Isaac Murphy genealogy</h3><p style="color:#5a5a5a">Isaac Burns Murphy (1861-1896) was a Lexington-born Black jockey who won three Kentucky Derbies (1884, 1890, 1891), four American Derbies at Washington Park, and compiled a 44% career win rate — still the highest ever in American thoroughbred racing. He was the first jockey inducted into the National Museum of Racing Hall of Fame (1955). Murphy is buried at the African Cemetery No. 2, East Seventh Street, where a historical marker and a 2019 memorial grove recognize him. The Isaac Murphy Memorial Art Garden at the corner of Third and Midland was dedicated in 2013. The Murphy genealogy is the most important Black-jockey civic story in American racing.</p></div>
+</div>
+</div>
+</section>
+
+<section id="atglance">
+<div class="wrap">
+<span class="pill-sm">Chapter 5C · At a Glance</span>
+<h2>Lexington at a glance</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Population</h3><p><strong>322,500</strong> (city, 2025 estimate)<br><strong>517,000</strong> (MSA, 2025 estimate)<br>Second-largest city in Kentucky after Louisville.</p></div>
+<div class="card"><h3>Elevation</h3><p><strong>983 ft</strong> (299 m) above sea level<br>Bluegrass plateau; the highest point in Fayette County is near 1,050 ft.</p></div>
+<div class="card"><h3>Area</h3><p><strong>285 square miles</strong> (Fayette County)<br><strong>~85 square miles</strong> Urban Service Area<br>The rest is rural horse-farm greenbelt.</p></div>
+<div class="card"><h3>Founded</h3><p><strong>June 1775</strong> (camp named)<br><strong>1779</strong> (resettled)<br><strong>1782</strong> (Virginia incorporation)<br>Oldest permanent city in Kentucky.</p></div>
+<div class="card"><h3>Government</h3><p><strong>Lexington-Fayette Urban County Government</strong><br>Consolidated January 1, 1974<br>Mayor-council form; 15-member Urban County Council.</p></div>
+<div class="card"><h3>Cannabis region</h3><p><strong>Region 1 Bluegrass</strong> (of 11)<br>Fayette + 12 surrounding counties<br><strong>6 dispensary licenses</strong> (consolidated urban-county government; same count as Louisville's Region 2 Kentuckiana)<br>Medical only.</p></div>
+</div>
+</div>
+</section>
+
+<section id="first">
+<div class="wrap">
+<span class="pill-sm">Chapter 6 · First-Time Context</span>
+<h2>First-time context: what the Lexington Trail is</h2>
+<p>A visitor who has heard of Keeneland and the Kentucky Derby and the horse industry will often arrive in Lexington expecting a city built around the race course. That is not quite right. The civic grain of Lexington rests on three earlier foundations — Transylvania University's 1780 charter, Henry Clay's 1811-1852 tenure at Ashland, and the limestone-pastured horse-farm landscape that goes back to the earliest nineteenth-century Kentucky thoroughbred breeding (Lexington the horse, who the Lexington racecourse was later renamed for, was foaled at The Meadows in Fayette County in 1850 and became the dominant American sire of the mid-nineteenth century). Keeneland is the twentieth-century public window onto that horse-farm landscape; the Horse Park is a state park dedicated specifically to it. But the city itself predates them both by nearly a century and a half.</p>
+<p>The second thing to understand is that Lexington is small. Fayette County fits inside 285 square miles, of which the Urban Service Area occupies roughly 85 square miles. Downtown runs about ten blocks square — the Transylvania campus, Gratz Park, the central business district, Rupp Arena, and the Mary Todd Lincoln House are all within a fifteen-minute walk of each other. The Keeneland-Shaker Village-Horse Park perimeter loop is a day's drive in a car and essentially unwalkable. The Trail therefore has a downtown-walking layer (stops 3-10 and the district walks in Chapter 7) and a day-trip-driving layer (stops 1, 2, 11, 12).</p>
+<p>The third thing is that the city is still fundamentally a Southern city in a Border State. Lexington voted with the Union in 1860 (the 1860 presidential vote went to John Bell, Constitutional Union, with Lincoln receiving almost no support in Kentucky at all) and Henry Clay's compromise tradition still shadows the civic culture. The post-Civil War era saw Lexington build the massive John Hunt Morgan equestrian statue on the old courthouse lawn (removed in 2017, now at the Lexington Cemetery) and the Confederate memorial on the Court House grounds; the removals of the 2010s and the renaming of the former Cheapside slave market park to Henry A. Tandy Centennial Park (for the Black master mason who built the courthouse) are part of the city's ongoing civic reckoning with its antebellum and Civil War past. The Trail visitor who reads the city carefully will see this reckoning at Gratz Park, at Cheapside (now the Fifth Third Pavilion), at the Isaac Murphy Memorial Art Garden on North Third Street, and at the memorials around the courthouse square.</p>
+</div>
+</section>
+
+<section class="band derby" id="detail">
+<div class="wrap">
+<span class="pill-sm">Chapter 7 · Trail Stops in Detail</span>
+<h2>Twelve stops, read closely</h2>
+<div class="stop" style="color:#1a1a1a"><h3>1 · Keeneland Race Course — 4201 Versailles Road</h3><p style="color:#5a5a5a">The Keeneland Association was formed in 1935 from the remains of the privately owned Keene family trotting track; the first thoroughbred meet opened on October 15, 1936. The limestone grandstand, paddock, and clubhouse are the work of architect Robert McMeekin in a restrained Federal Revival vocabulary — gray limestone trimmed with white, the paddock arranged around a central oval of sycamores and bluegrass. The track itself is a one-and-one-sixteenth-mile dirt oval with a seven-furlong turf course inside. Spring meet runs three weeks in April, fall meet three weeks in October. The track is also the world's largest thoroughbred auction house by annual sales dollar volume — the September Yearling Sale alone handles over $350 million in a typical year. The clubhouse's library, housed in the second-floor Keene room, holds one of the most comprehensive thoroughbred-industry archives in private hands. National Historic Landmark designation came in 1986.</p></div>
+<div class="stop" style="color:#1a1a1a"><h3>2 · Kentucky Horse Park — 4089 Iron Works Pike</h3><p style="color:#5a5a5a">The only state park in the United States dedicated specifically to a single animal, the Kentucky Horse Park opened in September 1978 on 1,224 acres of former Walnut Hall Stud bluegrass pasture. The International Museum of the Horse, a Smithsonian Affiliate, holds the most comprehensive collection of horse-related artifacts in the Americas — from Scythian burial-mound tack through the American Quarter Horse industry. The American Saddlebred Museum is a separate institution on the grounds. The Hall of Champions holds retired thoroughbred stallions (and a retired Standardbred and a retired Quarter Horse) in a daily 10:30 AM and 2:00 PM demonstration. The Park hosted the 2010 World Equestrian Games — the first time the Games were held outside Europe. The Rolex Kentucky Three-Day Event (now the Land Rover Three-Day Event) runs the last weekend of April, one of the two or three most important three-day events in the world.</p></div>
+<div class="stop" style="color:#1a1a1a"><h3>3 · Henry Clay's Ashland Estate — 120 Sycamore Road</h3><p style="color:#5a5a5a">Henry Clay bought the original 600-acre farm on the eastern edge of Lexington in 1804 and began building a Federal-style brick house on the property in 1811. He added rooms and wings over the next four decades and lived at Ashland continuously (when not in Washington as Speaker of the House, as Secretary of State, or as senator) until his death on June 29, 1852. The current house is a near-exact 1856-1857 rebuild by Clay's son James B. Clay on the original footprint, designed by Thomas Lewinski. Clay's library, formal dining room, and the ice-house survive from the original. The twenty-acre remnant of the estate holds a rose garden, a formal boxwood parterre, and a stable complex. NHL designation came December 19, 1960.</p></div>
+<div class="stop" style="color:#1a1a1a"><h3>4 · Mary Todd Lincoln House — 578 West Main Street</h3><p style="color:#5a5a5a">The two-and-a-half-story Georgian brick house was built in 1803-1806 as the Sign of the Green Tree Inn. Robert Smith Todd bought it in 1832 and moved his family in; his daughter Mary (born December 13, 1818) lived there from age fourteen until her 1839 move to her older sister Elizabeth's Springfield, Illinois home. In Springfield she met Abraham Lincoln; they married in 1842. Mary Todd Lincoln made several extended visits back to Lexington as First Lady, including one in which she stayed at this house in 1864. The house opened as a public museum in June 1977 — the first First Lady's residence to be preserved and interpreted as a public museum. Fourteen rooms are open; the upper-floor family bedroom and the formal parlor are the strongest.</p></div>
+<div class="stop" style="color:#1a1a1a"><h3>5 · Transylvania University — 300 North Broadway</h3><p style="color:#5a5a5a">Chartered in 1780 by the Virginia General Assembly (Kentucky was still part of Virginia) as Transylvania Seminary; expanded and renamed Transylvania University in 1799. Henry Clay taught law here 1805-1807. Jefferson Davis (future Confederate president) and Stephen F. Austin (future founder of Anglo-American Texas) are among its antebellum alumni. The medical school was for a time the second-largest in the United States after the University of Pennsylvania's. Old Morrison Hall (1833, NHL May 15, 1965) is Gideon Shryock's limestone Greek Revival portico anchoring the small central quad. The university today is a liberal-arts college of about 1,000 undergraduates; the campus itself is open and walkable.</p></div>
+<div class="stop" style="color:#1a1a1a"><h3>6 · Gratz Park Historic District — North Mill &amp; North Market Streets</h3><p style="color:#5a5a5a">The urban square bounded by North Mill, North Market, Second, and Third Streets is the oldest residential square in Lexington — laid out around 1800 on land donated by Benjamin Gratz, a Philadelphia-born Jewish merchant who was an active Transylvania trustee. The park's north side holds the Hopemont (Hunt-Morgan House, 1821, open for tours), the Carnegie Center for Literacy and Learning (1905, originally the Lexington Public Library), and the Bodley-Bullock House (1814). The south side holds early-nineteenth-century Federal-style townhouses still in private residential use. The park itself is small and shaded; the walk from Transylvania's Old Morrison Hall across to the Mary Todd Lincoln House runs through it. NRHP listing came March 29, 1979.</p></div>
+<div class="stop" style="color:#1a1a1a"><h3>7 · Hunt-Morgan House (Hopemont) — 201 North Mill Street</h3><p style="color:#5a5a5a">Built in 1821 by John Wesley Hunt, who was reputed to be the first millionaire west of the Alleghenies — his fortune came from hemp manufacturing and merchant banking. Later residents included Hunt's grandson John Hunt Morgan, the Confederate cavalry general whose July 1863 Great Raid into Ohio was one of the deepest Confederate penetrations of Northern territory. The twentieth-century Nobel-laureate geneticist Thomas Hunt Morgan (fruit-fly genetics, 1933 Nobel in Physiology or Medicine) is a great-grandson of John Wesley Hunt and spent childhood at Hopemont. The house is operated as a historic-house museum by the Blue Grass Trust for Historic Preservation and anchors Gratz Park on its northeast corner.</p></div>
+<div class="stop" style="color:#1a1a1a"><h3>8 · Lexington Opera House — 401 West Short Street</h3><p style="color:#5a5a5a">The present Lexington Opera House opened in 1886, the third opera house built on the site (two predecessors burned, in 1873 and 1885). The late-Victorian Second Empire limestone exterior houses a small-to-mid-size proscenium theater used today by the Lexington Opera, the Lexington Philharmonic, Broadway Live at the Opera House touring productions, and smaller civic events. The historic-preservation restoration of 1974-1976 saved the building from demolition; it had been nearly derelict through the 1960s. NRHP listing came July 25, 1973.</p></div>
+<div class="stop" style="color:#1a1a1a"><h3>9 · Lexington Cemetery — 833 West Main Street</h3><p style="color:#5a5a5a">Lexington's rural-cemetery-movement burial ground opened in 1849 on 170 acres at the western edge of downtown. The 120-foot limestone column over Henry Clay's grave (Clay died at the National Hotel in Washington, June 29, 1852; his body was brought back to Lexington for burial and reinterred under the finished monument on July 9, 1864) is the tallest cemetery monument in Kentucky. Other notable burials include John C. Breckinridge (14th U.S. vice president under Buchanan, later Confederate secretary of war; died Lexington May 17, 1875), Senator Thomas Metcalfe, and the 1849 cholera victims' memorial. The cemetery is still an active burial ground; the arboretum grounds are open for walking during daylight hours.</p></div>
+<div class="stop" style="color:#1a1a1a"><h3>10 · Rupp Arena / Lexington Center — 430 West Vine Street</h3><p style="color:#5a5a5a">The 20,500-seat Rupp Arena opened in 1976 as the principal home of the University of Kentucky men's basketball team — the winningest program in Division I history. It was named for Adolph Rupp, UK head coach 1930-1972, four NCAA championships. Rupp is also attached to the Lexington Convention Center (originally Lexington Center), a downtown convention complex that includes the UK Basketball Museum at the connected Central Bank Center. The arena fills on game nights; the Convention Center handles the Breeders' Cup Festival, the Southern Women's Show, and regional trade shows year-round. The Center is also the connection point for the downtown Lex Loop pedestrian path.</p></div>
+<div class="stop" style="color:#1a1a1a"><h3>11 · Headley-Whitney Museum — 4435 Old Frankfort Pike</h3><p style="color:#5a5a5a">Founded in 1968 by George Headley, a decorative-arts designer who had worked for Elizabeth Arden and for Cartier New York, the Headley-Whitney Museum sits on 10 acres of former Headley Farm bluegrass seven miles west of downtown. The core collection is Headley's own — jeweled bibelots (small decorative objects), Chinese porcelain, miniature rooms, and the Jewel Room's collection of Headley-designed necklaces, brooches, and pendants. The Shell Grotto (a half-barrel vaulted room entirely encrusted in shells and corals, 1968-1972) is the strongest single room. The Dollhouse is a two-story-high miniature of a fictional Georgian townhouse. The grounds include a sculpture meadow and a formal rose parterre.</p></div>
+<div class="stop" style="color:#1a1a1a"><h3>12 · Shaker Village of Pleasant Hill — 3501 Lexington Road, Harrodsburg</h3><p style="color:#5a5a5a">Twenty-five miles southwest of Lexington, in Mercer County, Shaker Village of Pleasant Hill preserves the 1805-1910 Shaker religious community whose civic experiment anchored central Kentucky religious culture through the nineteenth century. Thirty-four original structures survive on 3,000 acres, including the 1824 Meeting House, the 1824 Centre Family Dwelling, and the 1839 Trustees' Office. NHL designation came June 23, 1961 (one of the earliest NHL designations in Kentucky). The site is a living-history museum and operates a working farm, an inn with original Shaker beds, and a dining room with Shaker-tradition cooking. The Dixie Belle riverboat below the property offers short Kentucky River cruises in season.</p></div>
+</div>
+</section>
+
+<section class="band" id="keeneland-deep">
+<div class="wrap">
+<span class="pill-sm">Chapter 7B · Keeneland in Depth</span>
+<h2>Keeneland Race Course: the architecture, the history, the industry</h2>
+<p>The Keeneland site was originally the 147-acre Keene Place farm, owned by Jack Keene, a flamboyant Lexington trainer and gentleman farmer who had intended to build his own private racing and training facility on the land in the late 1920s and early 1930s. The 1929 stock market crash and the subsequent Depression ended Keene's financing. In 1935 a group of Lexington horsemen led by Hal Price Headley formed the Keeneland Association as a non-profit corporation, bought the Keene property, and hired architect Robert McMeekin to complete the limestone grandstand, clubhouse, and paddock. The first thoroughbred race meet opened on October 15, 1936, with eight races and an attendance of about 8,000. The Keeneland Association has operated the facility continuously since, with a corporate structure as an unusual non-profit — all earnings beyond operating expenses are returned to the Kentucky horse industry through purse supplementation, equine research grants, and facility reinvestment.</p>
+<p>The architectural restraint of the facility — gray limestone with white trim, sycamore-shaded paddock, no electronic signage until the 1980s — was Hal Price Headley's explicit design philosophy, drawing on English racecourse precedent (Ascot, Goodwood, Newmarket) rather than the American spectacle tradition of Churchill Downs and Saratoga. The clubhouse's second-floor Keene Room houses the racing library — one of the largest thoroughbred-industry archives in private hands, with runs of the Racing Calendar going back to the 1770s, the Bloodhorse magazine's complete archive, and the Stud Book from its first American volume. The grandstand's limestone walls and Federal Revival detailing were all local work — Kentucky limestone quarried in Fayette and Clark counties, cut by local masons. The paddock's sycamore trees are the original plantings from 1936 and have been preserved through successive renovations.</p>
+<p>The twentieth-century history of Keeneland runs through several distinct eras. The founding era (1936-1945) established the race meet and the auction business; wartime restrictions actually boosted the auction business as horsemen sold stock to generate cash. The expansion era (1945-1970) built the auction complex south of the track and established the September Yearling Sale as the premier yearling sale in the world. The modernization era (1970-2000) added the training track, the backstretch dormitories, and the covered grandstand bleachers. The Breeders' Cup era (2015-present) established Keeneland as a regular rotating host of the sport's year-end championship — first held at Keeneland in 2015, then 2020, 2022, and 2026. Each Breeders' Cup brings a temporary expansion to the facility (grandstand additions, media and hospitality tents) that is dismantled after the event.</p>
+<p>Keeneland's role in the thoroughbred auction market is harder to see from the grandstand but is the deeper economic story. The September Yearling Sale alone handles over $350 million in horse sales in a typical year; the November Breeding Stock Sale handles broodmares and stallion shares; the January and April sales cover horses of all ages. Keeneland's auction catalog standards — the pedigree page format, the X-ray repository, the racing-and-sales conditions — are the industry standard worldwide. For the Trail visitor interested in the industry, the September Yearling Sale (two weeks in September) offers public access to the auction pavilion; the sale ring, the parade ring, and the barn walks are all open to visitors during the sale.</p>
+</div>
+</section>
+
+<section id="bridges">
+<div class="wrap">
+<span class="pill-sm">Chapter 8 · Connecting Bridges</span>
+<h2>Walking and driving distances between the stops</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Downtown Walking Loop</h3><p>Mary Todd Lincoln House → Transylvania University → Gratz Park → Hunt-Morgan House → Lexington Opera House → Rupp Arena → Lexington Cemetery is a 2.4-mile walking loop, two and a half hours at a civic pace with stops.</p></div>
+<div class="card"><h3>Ashland Spur</h3><p>Ashland Estate is a 2.0-mile drive or a 10-mile bike ride from downtown (the Legacy Trail does not reach it, but the Richmond Road bike lanes do). The grounds are open free of charge during daylight; the house tour requires a ticket.</p></div>
+<div class="card"><h3>Keeneland Approach</h3><p>Keeneland Race Course is 5.5 miles west of downtown on Versailles Road (US-60). Fifteen minutes by car; thirty minutes on the LexTran 7 Versailles Road bus during race-meet operating hours. Lyft and Uber are reliable to and from the track; on race days the queue after the last race can run thirty minutes.</p></div>
+<div class="card"><h3>Horse Park Approach</h3><p>Kentucky Horse Park is 9.5 miles north of downtown on Iron Works Pike, off I-75 exit 120. Twenty minutes by car. No regular transit service; drive, carpool, or rideshare. Entry parking is free; admission to the Park is per-person.</p></div>
+<div class="card"><h3>Headley-Whitney Drive</h3><p>Headley-Whitney Museum is 7.2 miles west of downtown on Old Frankfort Pike. Fifteen minutes by car. The drive out passes two horse farms on the right and one on the left — slow down between miles 4 and 6 to see the stone walls, the paddocks, and the grazing thoroughbreds in the fence lines.</p></div>
+<div class="card"><h3>Shaker Village Day Trip</h3><p>Shaker Village of Pleasant Hill is 25 miles southwest of downtown on US-68. Thirty-five minutes by car. The approach past Wilmore and across the Kentucky River palisades is one of the most scenic short drives in central Kentucky. Allow four hours minimum at the Village.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band derby" id="horsefarms">
+<div class="wrap">
+<span class="pill-sm">Chapter 8B · Horse Farms</span>
+<h2>The Fayette County horse farms: named reading</h2>
+<p>Fayette County is the densest concentration of thoroughbred farms in the world. The following farms are visible from public roads (all are off-limits for entry without appointments; the public roads are drive-by only). For the Trail visitor doing the Paris Pike-Van Meter-Old Frankfort Pike loop, these are the named frontages in sequence.</p>
+<div class="row-3" style="margin-top:20px">
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Spendthrift Farm</h3><p style="color:#5a5a5a">884 Ironworks Pike · founded 1937 by Leslie Combs II; home to Nashua, Raise a Native, and Majestic Prince. Currently (2026) operated as a commercial stallion station; stands roughly 20 stallions including the 2023 Kentucky Derby winner. The stone-walled frontage on Ironworks Pike is one of the signature farm frontages in the Bluegrass.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Gainesway Farm</h3><p style="color:#5a5a5a">3750 Paris Pike · founded 1962 by John R. Gaines; the inventor of the Breeders' Cup concept (announced 1982). Currently owned by the Antony Beck family; stands commercial stallions including Tapit's descendants. The Paris Pike frontage runs for over a mile with its distinctive black-painted board fencing.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Three Chimneys Farm</h3><p style="color:#5a5a5a">1981 Old Frankfort Pike · founded 1972 by Robert N. Clay; home to Seattle Slew (1977 Triple Crown winner), Dynaformer, and Smarty Jones. Known for its Kentucky Horse Park-level visitor welcome culture — tours by advance appointment are among the easier to arrange of any major farm.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Jonabell Farm (Darley)</h3><p style="color:#5a5a5a">3333 Bowman Mill Rd · founded by John A. Bell III in 1954; acquired 2001 by Darley America (the Maktoum family's American thoroughbred operation). Stands commercial stallions; Street Sense (2007 Kentucky Derby winner) stood here. The Bowman Mill frontage and the inner-road farm are both easily seen from public road.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Claiborne Farm</h3><p style="color:#5a5a5a">703 Winchester Rd, Paris (Bourbon County, 18 miles northeast) · founded 1910 by Arthur Boyd Hancock Sr. The most storied thoroughbred breeding operation in the United States; home to Secretariat (1973 Triple Crown winner, stood at stud 1973-1989, buried on the property), Bold Ruler, Buckpasser, and the modern stallions Blame and War Front. The farm offers daily guided tours by advance reservation; Secretariat's grave in the training-barn paddock is the most-visited site on the farm.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Lane's End Farm</h3><p style="color:#5a5a5a">1500 Midway Rd, Versailles (Woodford County, 12 miles west) · founded 1979 by William S. Farish III. Stands A.P. Indy (now deceased, buried on the property) and Union Rags; one of the premier commercial stallion stations in the world. The farm's gatehouse and limestone-walled frontage on Midway Road are the visible exterior.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Payson Stud</h3><p style="color:#5a5a5a">4541 Old Frankfort Pike · founded 1951; a mid-size commercial breeding operation; home to several successful broodmares and younger stallions. The Old Frankfort Pike frontage is one of the prettiest on the loop, with a stone entry gate and a long lime allee leading to the farm office.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Mill Ridge Farm</h3><p style="color:#5a5a5a">2800 Bowman Mill Rd · founded 1962 by Alice Headley Chandler (Hal Price Headley's daughter). Mid-size breeding and consignment operation; the farm was Diomed's final home (the 1780 English Derby winner, imported to Virginia in 1798, died at age 31 in 1808 — the oldest farm connection in the sequence).</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Hagyard Equine Medical</h3><p style="color:#5a5a5a">4250 Iron Works Pkwy · the oldest veterinary practice in the United States (founded 1876), specialized in thoroughbred medicine. Not a farm but adjacent to the Horse Park on Iron Works Pike; a civic-infrastructure institution of the industry. Not open for tours but the complex is visible from the road.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="flavor">
+<div class="wrap">
+<span class="pill-sm">Chapter 9 · Local Flavor</span>
+<h2>Food, music, civic culture</h2>
+<div class="row-3" style="margin-top:20px">
+<div><h3>Hot Brown</h3><p>Open-faced turkey sandwich with Mornay sauce and bacon, invented at Louisville's Brown Hotel in 1926 but universally available at Lexington hotel restaurants and the better country clubs. The best in Lexington is debated but the Brown's own recipe is the standard; look for a Mornay that holds under the broiler without breaking.</p></div>
+<div><h3>Beaten biscuits</h3><p>A thin, dense, unleavened biscuit historically made by beating the dough with a mallet for half an hour — Kentucky's mint-julep companion. The traditional form has nearly disappeared from retail baking; the version served at country-ham meals at Boone Tavern (Berea) and at a few Lexington country clubs is close to the original.</p></div>
+<div><h3>Burgoo</h3><p>Hunter's stew of meats (traditionally venison, squirrel, and whatever the hunter brought), corn, lima beans, potatoes, and tomatoes, cooked for hours in a cast-iron kettle. The dish is central to Keeneland race-day culture (the Keeneland Track Kitchen serves a tamed version) and to the Berea College Country Supper tradition. Modern burgoo often substitutes beef and chicken.</p></div>
+<div><h3>Bourbon balls</h3><p>Chocolate truffles infused with bourbon — invented at Rebecca Ruth Candies in Frankfort in 1938 by Ruth Hanly Booe. The Lexington-area candy stores (Rebecca Ruth itself in Frankfort, Old Kentucky Chocolates on East High Street in Lexington, and the Keeneland gift shop) all carry versions.</p></div>
+<div><h3>Country ham</h3><p>Dry-cured salted pork hams, smoked over hickory, aged nine to fourteen months. The Kentucky country ham industry is centered in Trigg and Christian counties but Lexington restaurants and grocers carry Benton's (Tennessee), Harper's (Clinton, Kentucky), and Broadbent's (Cadiz, Kentucky). Served thin-sliced with red-eye gravy and biscuits for breakfast.</p></div>
+<div><h3>Bluegrass music</h3><p>The bluegrass music genre takes its name from Bill Monroe's 1939 Bluegrass Boys band, who took their name from the Kentucky Bluegrass region around Lexington. The International Bluegrass Music Museum (Owensboro, 100 miles west) is the deep archive; the Lexington area's active bluegrass venues include Willie's Locally Known in southeast Lexington and the regular Thursday-night pickin' sessions at the Lexington Public Library's Central branch.</p></div>
+</div>
+</div>
+</section>
+
+<section id="districts">
+<div class="wrap">
+<span class="pill-sm">Chapter 10 · Districts</span>
+<h2>Four districts: the geography of neighborhoods</h2>
+<div class="district">
+<h3>Downtown Lexington</h3>
+<p>The compact core bounded roughly by Oliver Lewis Way, Vine Street, Midland Avenue, and Fourth Street. Holds Rupp Arena, the Transylvania campus, Gratz Park, the Mary Todd Lincoln House, the Lexington Opera House, and the Court House square (now Henry A. Tandy Centennial Park). Downtown's residential character is thin (the city's residential density is in the near-downtown neighborhoods, not in the central business district itself), but the walkable civic density is high. The LexPark downtown parking app covers all metered spaces.</p>
+</div>
+<div class="district">
+<h3>Chevy Chase / Ashland Park</h3>
+<p>The streetcar-era neighborhoods along High Street and Richmond Road, developed roughly 1900-1940 as Lexington's first fashionable suburban districts. Ashland Park proper, immediately east of downtown and south of Richmond Road, was platted by Henry Clay's heirs in the 1890s subdivisions of the Ashland estate (hence the name) and holds some of the city's grandest Colonial Revival and Tudor Revival houses. Chevy Chase, a few blocks southeast, carries the Chevy Chase Village commercial strip at High Street and Ashland Avenue — a walking-scale cluster of independent restaurants, bakeries, and a bookstore.</p>
+</div>
+<div class="district">
+<h3>UK Campus and the South Limestone corridor</h3>
+<p>The University of Kentucky's main campus runs from the William T. Young Library north to Memorial Hall and the Patterson Office Tower. The South Limestone corridor just west of the campus holds the dense bar-and-restaurant strip for undergraduate and graduate students; game nights at Rupp Arena spill west into this corridor. The campus itself is open and walkable; the Singletary Center for the Arts hosts the Lexington Philharmonic.</p>
+</div>
+<div class="district">
+<h3>Keeneland corridor and the horse-farm west side</h3>
+<p>Versailles Road (US-60) west from New Circle Road out past Keeneland to the Woodford County line is the horse-farm-country approach. Keeneland anchors it at mile 5.5; the Thoroughbred Center (a public training facility with daily morning workouts) is at mile 6.0 on the north side of the road. Beyond Keeneland the stone-walled frontages of major farms begin — Jonabell on the right (merged with Darley), Payson Stud, Three Chimneys further on. The corridor is the Trail's gateway to the Bluegrass horse-farm landscape.</p>
+</div>
+</div>
+</section>
+
+<section class="band navy" id="legal">
+<div class="wrap">
+<span class="pill-sm">Chapter 11 · Legal Framework</span>
+<h2>The cannabis-legal framework the Trail walks within</h2>
+<p>Kentucky operates a medical-cannabis-only program under Senate Bill 47 of the 2023 regular session, signed by Governor Andy Beshear on March 31, 2023. The law is codified at KRS Chapter 218B; implementing regulations are at 915 KAR 1:010 through 915 KAR 1:080. The Office of Medical Cannabis sits in the Cabinet for Health and Family Services, Department for Public Health. The program became operationally effective on January 1, 2025. Executive Order 2022-798 (signed November 15, 2022, effective January 1, 2023) is the governor's order that created a limited-possession pathway for Kentuckians with specified conditions to possess cannabis obtained in states where it is legally available, pending the full legislative program.</p>
+<p>The Commonwealth is divided into eleven dispensary regions under 915 KAR 1:020; Lexington and Fayette County sit in Region 1 (Bluegrass), which covers Fayette together with Anderson, Bourbon, Boyle, Clark, Franklin, Garrard, Harrison, Jessamine, Madison, Mercer, Scott, and Woodford counties. Region 1 is allotted six dispensary licenses by virtue of Fayette's consolidated urban-county government — the same six-license count that Louisville's Region 2 (Kentuckiana) receives for its consolidated-government status, and double the four-license count available in each of the other nine regions. The program recognizes six qualifying conditions as of 2026 including chronic pain, cancer, PTSD, multiple sclerosis, nausea, and refractory epilepsy. Kentucky's program is strictly medical: no adult-use (recreational) retail; no home grow; no reciprocity for out-of-state medical cards.</p>
+<p>The Trail visitor should understand: possession of cannabis without a Kentucky medical cannabis card is still a Class B misdemeanor under KRS 218A.1422, punishable by up to 45 days in jail and a $250 fine. Public consumption is prohibited everywhere in Lexington — on the sidewalks, in Gratz Park, at Keeneland (track property is explicitly prohibited), at the Horse Park, on University of Kentucky and Transylvania University campuses (federal funding limits), and at any of the Trail stops. The Trail is a civic cultural walk; the retail layer is handled by the <a style="color:#d4a85c" href="/city/lexington/">Lexington Medical Cannabis Guide</a>.</p>
+</div>
+</section>
+
+<section id="reckoning">
+<div class="wrap">
+<span class="pill-sm">Chapter 11B · Civic Reckoning</span>
+<h2>The 2010s civic reckoning and the renamed park</h2>
+<p>The historic courthouse square at the intersection of Main and Limestone Streets — the site of the original Fayette County Courthouse (1788) and all subsequent courthouses on the same lot — is one of the most charged civic spaces in Lexington. Through the nineteenth century the square held both the courthouse itself and the Cheapside slave market, where enslaved Black Kentuckians were bought and sold at auction from the 1830s through the Civil War. The scale of the market was significant: Lexington was the largest slave-trading center in Kentucky for most of the antebellum period, and the Cheapside market exported enslaved people south to the cotton frontier along with the hemp and bourbon that were the state's other major exports. The fact of Cheapside's location at the city's civic center — adjacent to the courthouse, the hotels, and the commercial district — made the daily reality of slavery visible to every white resident and visitor to Lexington.</p>
+<p>After the Civil War the square held two Confederate memorials that stood for over a century. The John Hunt Morgan equestrian statue (installed 1911, dedicated October 18, 1911) honored the Confederate cavalry general whose 1863 Great Raid into Ohio had been one of the deepest Confederate penetrations of Northern territory, and whose 1864 Battle of Cynthiana defeat had left him buried at the Lexington Cemetery. The John C. Breckinridge statue (installed 1887) honored the fourteenth U.S. vice president (under James Buchanan) who had served as Confederate secretary of war after 1864. Both statues stood on the former Cheapside slave-market ground — a civic-geography juxtaposition that historians and local activists noted from the 1960s onward.</p>
+<p>The reckoning came in phases. In 2003 the Fifth Third Pavilion plaza opened on part of the old Cheapside site with a Lexington Public Art commission interpreting the slave-market history. In October 2017, following the August 2017 Charlottesville events, the Lexington-Fayette Urban County Council voted unanimously to remove both the Morgan and Breckinridge statues from the courthouse square. The statues were relocated to the Lexington Cemetery in late 2017, where they stand now with interpretive panels explaining their 1911 and 1887 installation context. In 2018 the courthouse-square plaza itself was renamed Henry A. Tandy Centennial Park, for Henry A. Tandy (1849-1913) — the Black master mason who oversaw construction of the current Fayette County Courthouse (1898-1900) and of the first Lexington First National Bank building. The renaming was unanimous; the dedication ceremony in September 2018 included Tandy's descendants.</p>
+<p>The Isaac Murphy Memorial Art Garden at Third and Midland Streets is the other major 2010s civic reckoning site. Dedicated in 2013 and expanded with a 2019 memorial grove, the garden honors Isaac Burns Murphy (1861-1896), the Lexington-born Black jockey who won three Kentucky Derbies (1884, 1890, 1891) and compiled the highest career win rate in American racing history. Murphy had been buried at the historically Black African Cemetery No. 2 after his 1896 death at age 35; his remains were reinterred at Man o' War Memorial Park in 1977 adjacent to the horse Man o' War's grave. The 2013 and 2019 commemorations at the Isaac Murphy Memorial Art Garden are part of the broader recovery of Black horsemanship's foundational role in American thoroughbred racing — a story that includes jockeys James Winkfield, Alonzo Clayton, and Jimmy Lee, trainers Ed Brown and Dudley Allen, and hundreds of less-famous Black grooms, exercise riders, and hot walkers. The Trail visitor interested in this history should also visit the Kentucky Center for African American Heritage in the former Woolridge Place Carriage House on Shropshire Avenue — the collection traces Black Lexington civic history from the 1790s through the civil rights era.</p>
+</div>
+</section>
+
+<section id="plan">
+<div class="wrap">
+<span class="pill-sm">Chapter 12 · Visitor Planning</span>
+<h2>Visitor planning: when to come, how to move</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Keeneland race meets</h3><p>Spring meet runs three weeks in April (opening day typically first Friday in April). Fall meet runs three weeks in October (opening day typically first Friday in October). Breeders' Cup is at Keeneland in rotating years — 2015, 2020, 2022, and the next scheduled is 2026. If the Trail visit aligns with a race meet, add two days to the itinerary.</p></div>
+<div class="card"><h3>UK basketball season</h3><p>October through March. Home games at Rupp Arena; regular-season tickets average $75 for upper bowl, $200+ for lower bowl, resale market is active. SEC Tournament and NCAA Tournament games can cost multiples of face value. Non-game-night visits to the UK Basketball Museum are a reasonable alternative.</p></div>
+<div class="card"><h3>Horse Park season</h3><p>Open year-round; demonstration schedule is thin November through March and dense April through October. Rolex/Land Rover Three-Day Event the last weekend of April is the signature event. High Hope Steeplechase in May and the Breyerfest in July are smaller but worth planning around if the dates align.</p></div>
+<div class="card"><h3>Weather</h3><p>Lexington sits at the Upper South-Midwest transition. Summers are humid and warm, with July highs averaging 86°F. Winters are mild to cold, with January lows averaging 24°F and occasional snow. The civic trail reads best April through October; December through February requires overcoat planning.</p></div>
+<div class="card"><h3>Transit</h3><p>LexTran operates downtown buses with fares at $1.00. Blue Grass Airport (LEX) sits 7 miles west of downtown off Man o' War Boulevard — compact, with daily direct service to ten domestic hubs. Lyft and Uber are reliable in the urban service area; service thins quickly outside it. Rental cars are the default for the Keeneland-Horse Park-Shaker Village day trips.</p></div>
+<div class="card"><h3>Lodging</h3><p>Downtown: the Gratz Park Inn (120 W Second St) is in-district Trail lodging; the 21c Museum Hotel Lexington on Short Street is the art-forward option. Chevy Chase has B&amp;Bs. The Griffin Gate Marriott Resort and the Hyatt Regency on W Vine are the business-traveler defaults. Shaker Village has an on-site inn with 34 rooms in 13 restored buildings.</p></div>
+</div>
+</div>
+</section>
+
+<section id="short">
+<div class="wrap">
+<span class="pill-sm">Chapter 13 · Shortest Trail</span>
+<h2>If you only have an hour</h2>
+<p>If a visitor has one single hour in Lexington, the Trail collapses to a two-stop walk: Transylvania University's Old Morrison Hall and Gratz Park. Park at a downtown meter (LexPark app covers the street spaces), walk north on North Broadway from Short Street to Third Street, enter Transylvania through the small-gate between Haupt Plaza and the Transylvania quad, see Old Morrison's limestone portico (Gideon Shryock, 1833), walk south through the quad and out the small gate at Third Street, cross North Broadway at Third, walk east one block on Third Street to Gratz Park, and read the Hunt-Morgan House (Hopemont, 1821) and the Bodley-Bullock House (1814) across the park. That walk takes forty-five minutes and covers the Trail's two densest civic sites: an 1833 university hall and an 1800-era urban square. Add fifteen minutes at the Carnegie Center for Literacy and Learning on the park's north edge (a 1905 Carnegie library building, repurposed as a literary arts center) and the hour closes with the full civic genealogy of early-nineteenth-century Lexington.</p>
+<p>If the hour is instead on the west side of town and must be spent in a car, the collapse is different: drive out Versailles Road to Keeneland (5.5 miles, 15 minutes), park free in the Kentucky Room lot during non-race-day hours, walk the empty paddock under the sycamores, enter the clubhouse at the main gate, and walk the grandstand apron to the track rail. On race days the clubhouse is ticketed; on non-race days the grounds are open and the track is empty except for morning training. The sycamore paddock and the empty track together read as the most concentrated single hour the Trail offers for the horse-industry civic story.</p>
+</div>
+</section>
+
+<section class="band gold" id="bluegrass">
+<div class="wrap">
+<span class="pill-sm">Chapter 13B · Bluegrass Music</span>
+<h2>Bluegrass music and the Lexington civic sound</h2>
+<p>Bluegrass music takes its name from Bill Monroe's 1939 Bluegrass Boys band; Monroe took the band name from the Kentucky Bluegrass region around Lexington. The music's roots are in the Appalachian old-time string-band tradition of eastern Kentucky, Virginia, North Carolina, and Tennessee — a tradition that reached Lexington by way of Appalachian migration into the Bluegrass region from the 1850s onward. The specific musical form — high-lonesome vocal harmonies over mandolin, fiddle, banjo, guitar, and upright bass, with instrumental breaks in a jazz-influenced improvisational structure — crystallized in Monroe's Grand Ole Opry performances of 1945 with Earl Scruggs on three-finger banjo and Lester Flatt on guitar. The genre is named for the region but its performance center was long in Nashville; Kentucky's own bluegrass heritage runs deeper but quieter.</p>
+<p>Lexington's civic bluegrass infrastructure includes the Kentucky Humanities bluegrass oral-history archive at the University of Kentucky's Special Collections; the regular Thursday-night pickin' sessions at the Lexington Public Library's central branch (unamplified acoustic jams open to all comers, June through September); the Kentucky Union Festival in late August; and the monthly Bluegrass Barn concerts at the Lyric Theatre on East Third Street. The International Bluegrass Music Museum, the deep archive of the genre, is at Owensboro (100 miles west of Lexington) on the Ohio River — a reasonable day trip from Lexington for a bluegrass-focused Trail visitor. The Trail visitor may also want to know that Jerry Garcia, Bill Keith, and David Grisman all spent time in Lexington in the 1960s learning the Kentucky old-time and bluegrass styles from local players; the bluegrass-newgrass fusion of the 1970s that later became commercially successful through David Grisman's dawg music, the New Grass Revival (founded in Louisville 1971), and the Nashville-centered mainstream had significant Lexington roots.</p>
+<p>The civic connection between bluegrass music and the Lexington Trail is more than nominal. The horse farms were historically the largest private rural employers in Fayette County; farm workers, grooms, and barn hands produced and consumed the local music; and the barn parties and farm-boss weddings of the late nineteenth and early twentieth centuries were the venues at which Appalachian musical forms met the urban dance-band traditions of Lexington. The modern bluegrass industry's Lexington footprint is small but authentic — a few acoustic venues, a few annual festivals, and a strong local amateur community. The Trail visitor who wants a one-evening dose should look for a Thursday jam session in season or a scheduled show at Willie's Locally Known (805 N Broadway) or Al's Bar (601 N Limestone).</p>
+</div>
+</section>
+
+<section class="band" id="deep">
+<div class="wrap">
+<span class="pill-sm">Chapter 14 · Twelve More Readings</span>
+<h2>Twelve additional Lexington sites for deeper readings</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card" style="color:#1a1a1a"><h3 style="color:#0d3e3e">The Thoroughbred Center</h3><p style="color:#5a5a5a">3380 Paris Pike · public training facility with daily morning workouts (6:30-10:00 AM, year-round). The track breakfast is served in the viewing-deck grill room. Single best place in the region to see thoroughbreds working at speed without a crowd.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#0d3e3e">Isaac Murphy Memorial Art Garden</h3><p style="color:#5a5a5a">3rd &amp; Midland · a quarter-acre art garden honoring Isaac Burns Murphy (1861-1896), Lexington-born Hall of Fame jockey who won the Kentucky Derby three times (1884, 1890, 1891) and had a 44% career win rate — still the highest in thoroughbred racing history.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#0d3e3e">University of Kentucky Memorial Hall</h3><p style="color:#5a5a5a">450 Patterson Office Dr · opened 1929 as a memorial to the 2,756 Kentucky military dead of World War I; the lobby holds the names, the murals (by Ann Rice O'Hanlon, 1934) have been contextualized and reinterpreted in the 2010s.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#0d3e3e">Lexington Legends ballpark</h3><p style="color:#5a5a5a">207 Legends Ln · Atlantic League independent baseball (formerly Class A affiliate of Astros 2001-2020). April-September home-game schedule; family-scale ballpark on North Broadway, 3 miles from downtown.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#0d3e3e">The Lexington Public Library</h3><p style="color:#5a5a5a">140 E Main St · the central branch (1991, Robert A.M. Stern) is a civic reading room with strong Kentucky-history collections. The rooftop reading garden looks south across the courthouse square.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#0d3e3e">Waveland State Historic Site</h3><p style="color:#5a5a5a">225 Waveland Museum Ln · 1847 Greek Revival farmhouse, Joseph Bryan family, 10 miles south of downtown; the house tour emphasizes mid-nineteenth-century rural gentry life. Waveland is on the National Register and operates seasonally.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#0d3e3e">Aviation Museum of Kentucky</h3><p style="color:#5a5a5a">4029 Airport Rd · at Blue Grass Airport; small but engaging general-aviation museum with Kentucky-connected aircraft and the state's aviation history.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#0d3e3e">The Red Mile harness track</h3><p style="color:#5a5a5a">1200 Red Mile Rd · the oldest active Standardbred (harness) racing track in Kentucky. Originally 1875. Live meets late September-October; off-track betting and historical-horse-racing machines year-round.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#0d3e3e">McConnell Springs Park</h3><p style="color:#5a5a5a">416 Rebmann Ln · the spring where William McConnell's 1775 hunting party camped and named Lexington; a small nature park with a limestone sinkhole, a boardwalk to the original spring, and the city's founding-site historical marker.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#0d3e3e">Henry A. Tandy Centennial Park</h3><p style="color:#5a5a5a">Former courthouse square, Main &amp; Limestone · the former Cheapside slave-market park, renamed in 2018 for Henry A. Tandy (1849-1913), the Black master mason who oversaw construction of the Fayette County Courthouse and the first Lexington First National Bank building.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#0d3e3e">Distillery District</h3><p style="color:#5a5a5a">800-1400 Manchester St · revitalized former Pepper Distillery grounds; now a cluster of independent restaurants (Middle Fork Kitchen Bar, Enoteca), a brewery (Ethereal), the Barrel House Distillery, and the Town Branch Trail pedestrian path.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#0d3e3e">Legacy Trail</h3><p style="color:#5a5a5a">12-mile paved pedestrian-and-bike trail from downtown Isaac Murphy Memorial Garden north to the Kentucky Horse Park. Opened 2010; the only Trail-scale pedestrian connector between downtown and the horse-country north side.</p></div>
+</div>
+</div>
+</section>
+
+<section id="practical">
+<div class="wrap">
+<span class="pill-sm">Chapter 15 · Practicalities</span>
+<h2>Trail practicalities</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>What to carry</h3><p>Sun protection April-October (the paddock walkways at Keeneland and the demonstration arenas at the Horse Park are open and shade-poor). Rain layer March-June and October-November (bluegrass-season rain is sudden). Water bottle at the Horse Park; Keeneland sells water and bourbon on the grounds.</p></div>
+<div class="card"><h3>Keeneland dress code</h3><p>Business-casual at minimum in the paddock and the walking ring during race days. Jackets are not required for men but smart. Sundresses and skirts are the common women's race-day form in spring; cocktail dresses creep in on Blue Grass Stakes Day. Hats are a tradition rather than a requirement.</p></div>
+<div class="card"><h3>Horse Park rhythm</h3><p>Allow four hours minimum if the day includes Hall of Champions, Parade of Breeds, and the International Museum of the Horse. Allow six hours if the American Saddlebred Museum is included. Weekends draw full families; weekdays are quieter.</p></div>
+<div class="card"><h3>Ashland tour times</h3><p>Ashland tours run hourly from 10:00 AM to 4:00 PM, Tuesday through Saturday. Last tour at 4:00 PM. The grounds are open free of charge during daylight; tours of the house require a $15 ticket (as of 2026). Group tours by advance arrangement.</p></div>
+<div class="card"><h3>Mary Todd Lincoln House schedule</h3><p>Tours hourly 10:00 AM-3:00 PM Monday-Saturday, March 1 through November 30. Closed December through February. $12 adult; $6 ages 6-12. Group tours by advance arrangement.</p></div>
+<div class="card"><h3>Transylvania and UK accessibility</h3><p>Both campuses are open to the public during daylight. The Transylvania visitor's parking is on Upper Street behind Haupt Plaza; UK's visitor's parking is in Patterson Office Tower lot or the W.T. Young Library lot. Both campuses offer walking-tour guides at their respective admissions offices.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band derby" id="outofstate">
+<div class="wrap">
+<span class="pill-sm">Chapter 15B · Out-of-State Visitors</span>
+<h2>Out-of-state visitor notes: what is different in Kentucky</h2>
+<p>Lexington draws visitors from across the eastern United States — the city is within a day's drive of Chicago, Nashville, Atlanta, Washington, Pittsburgh, St. Louis, Indianapolis, Cincinnati, Columbus, Charlotte, and Knoxville. Blue Grass Airport (LEX) handles direct daily service to Atlanta, Chicago, Charlotte, Detroit, Dallas-Fort Worth, Houston, Minneapolis, New York (LGA and EWR), and Washington DC (DCA). For many visitors, Lexington is a one-time or occasional trip for Keeneland race meets, Horse Park destination events, or University of Kentucky basketball games. This chapter covers the civic differences a first-time visitor should know.</p>
+<div class="row-3" style="margin-top:20px">
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Cannabis: medical only</h3><p style="color:#5a5a5a">Kentucky operates a medical-cannabis-only program under SB 47 of 2023. No adult-use retail; no reciprocity for out-of-state medical cards. Visitors from Illinois, Michigan, Missouri, Ohio, Virginia, Maryland, DC, or other adult-use or reciprocity-friendly states cannot legally purchase or possess cannabis in Kentucky without a Kentucky medical card. Possession without a card remains a Class B misdemeanor under KRS 218A.1422.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Alcohol: liquor by the drink</h3><p style="color:#5a5a5a">Fayette County permits liquor by the drink; the city is wet. Package sales (bourbon, wine, beer) are permitted at licensed retailers; Sunday sales are permitted after 1:00 PM. The surrounding counties vary: some are wet, some are moist (liquor at restaurants only), a few are still dry. Visitors driving out of the county may need to plan beverage purchases accordingly.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Keeneland dress code</h3><p style="color:#5a5a5a">Business-casual at minimum in the paddock and the clubhouse during race days. Sundresses and light jackets are the common form. Jeans and athletic wear are not allowed in the clubhouse during race meets. This is more formal than most American racecourses — visitors from New York (Belmont, Saratoga), California (Del Mar), or Florida (Gulfstream) will find Keeneland distinctly more formal.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Southern-style dining</h3><p style="color:#5a5a5a">Country ham for breakfast; hot brown, burgoo, or fried chicken for lunch; bourbon-based cocktails at any hour. The civic food vocabulary reaches north to the Ohio River and south through the bluegrass to the Tennessee line. Visitors from Northeast and West Coast food cultures will find the Lexington food scene smaller and more Southern-traditional than the Louisville or Nashville scenes.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Interstate driving</h3><p style="color:#5a5a5a">Lexington sits at the junction of I-64 (east-west) and I-75 (north-south). From Louisville: 75 miles west on I-64, 75 minutes. From Cincinnati: 85 miles north on I-75, 90 minutes. From Nashville: 215 miles south, 3.5 hours via I-75 south and I-40 east. From Washington DC: 500 miles east, 7-8 hours via I-64 east. The rural Kentucky Blue Grass Parkway offers scenic alternatives to the interstates south and west.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Keeneland race-meet lodging</h3><p style="color:#5a5a5a">Hotel inventory in Lexington is limited (~5,000 rooms across all brands). During the April and October race meets and during Breeders' Cup years, rooms book out 6-12 months in advance. Early booking is essential. Short-term rental (Airbnb) inventory supplements but is also heavily booked. Visitors arriving late should plan for Georgetown, Richmond, or Frankfort as overflow lodging markets.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="faq">
+<div class="wrap">
+<span class="pill-sm">Chapter 16 · Trail FAQ</span>
+<h2>Trail FAQ: what visitors ask most often</h2>
+<div class="faq" style="margin-top:20px">
+<details><summary>Can I buy cannabis in Lexington?</summary><p>Yes — but only with a Kentucky medical cannabis card. Kentucky operates a medical-only program under SB 47 of 2023; adult-use is not legal. Lexington sits in Region 1 (Bluegrass), which is allotted six dispensary licenses under the consolidated urban-county government provision. For dispensary locations, card application, and purchase mechanics, see the <a href="/city/lexington/">Lexington Medical Cannabis Guide</a>.</p></details>
+<details><summary>Can I visit Keeneland on a non-race day?</summary><p>Yes. The Keeneland grounds are open to the public year-round for self-guided walking around the paddock, the clubhouse apron, and the training barns (observing posted boundaries). Guided tours of the facility run several days a week; check keeneland.com for the current schedule.</p></details>
+<details><summary>Is the Kentucky Horse Park worth it if I'm not a horse person?</summary><p>Yes — the International Museum of the Horse is a Smithsonian Affiliate with horse-and-civilization exhibits going back to the Scythian burial mounds; the Breeds Barn tour is accessible to any visitor; and the grounds themselves are beautifully kept as a bluegrass park. Allow three hours minimum.</p></details>
+<details><summary>How far is Shaker Village from downtown Lexington?</summary><p>25 miles southwest, in Mercer County near Harrodsburg. Thirty-five minutes by car via US-68. No regular transit.</p></details>
+<details><summary>Is Ashland inside the city or in the country?</summary><p>Ashland is inside the Lexington-Fayette urban service area, 2 miles east of downtown on Richmond Road. The twenty-acre grounds are a remnant of the original 600-acre farm; the city grew around it in the late nineteenth and twentieth centuries.</p></details>
+<details><summary>Where is Henry Clay actually buried?</summary><p>At the Lexington Cemetery, 833 West Main Street, under a 120-foot limestone column — NOT at Ashland. Clay died at the National Hotel in Washington on June 29, 1852; his body was brought back to Lexington and reinterred under the monument on July 9, 1864.</p></details>
+<details><summary>Is Transylvania University open to visitors?</summary><p>Yes. The campus is open to the public during daylight hours. The visitor center at Haupt Plaza offers self-guided walking-tour maps. Old Morrison Hall is visible from the quad but entry is limited to class hours.</p></details>
+<details><summary>Can I visit the private horse farms?</summary><p>No, not without appointments. Spendthrift, Gainesway, Three Chimneys, and the other major stud farms offer scheduled tours by advance reservation only. The public roads (Paris Pike, Van Meter Road, Old Frankfort Pike) are drive-by routes with the farms and thoroughbreds visible from public right-of-way.</p></details>
+</div>
+</div>
+</section>
+
+<section id="refs">
+<div class="wrap">
+<span class="pill-sm">Chapter 17 · References</span>
+<h2>References and further reading</h2>
+<div class="refs">
+<ol>
+<li><a href="https://ohpr.ky.gov/">Kentucky Office of Medical Cannabis — ohpr.ky.gov</a></li>
+<li><a href="https://apps.legislature.ky.gov/">Kentucky Legislature SB 47 2023 — apps.legislature.ky.gov</a></li>
+<li><a href="https://www.chfs.ky.gov/">Kentucky Cabinet for Health and Family Services — chfs.ky.gov</a></li>
+<li><a href="https://www.keeneland.com/">Keeneland Race Course — keeneland.com</a></li>
+<li><a href="https://kyhorsepark.com/">Kentucky Horse Park — kyhorsepark.com</a></li>
+<li><a href="https://henryclay.org/">Ashland · The Henry Clay Estate — henryclay.org</a></li>
+<li><a href="https://mtlhouse.org/">Mary Todd Lincoln House — mtlhouse.org</a></li>
+<li><a href="https://www.transy.edu/">Transylvania University — transy.edu</a></li>
+<li><a href="https://bluegrasstrust.org/hopemont/">Hunt-Morgan House (Blue Grass Trust) — bluegrasstrust.org</a></li>
+<li><a href="https://www.lexingtonoperahouse.com/">Lexington Opera House — lexingtonoperahouse.com</a></li>
+<li><a href="https://www.lexcem.org/">Lexington Cemetery — lexcem.org</a></li>
+<li><a href="https://www.rupparena.com/">Rupp Arena — rupparena.com</a></li>
+<li><a href="https://www.headley-whitney.org/">Headley-Whitney Museum — headley-whitney.org</a></li>
+<li><a href="https://shakervillageky.org/">Shaker Village of Pleasant Hill — shakervillageky.org</a></li>
+<li><a href="https://www.lexingtonky.gov/">Lexington-Fayette Urban County Government — lexingtonky.gov</a></li>
+<li><a href="https://www.visitlex.com/">VisitLEX (convention &amp; visitors bureau) — visitlex.com</a></li>
+<li><a href="https://www.uky.edu/">University of Kentucky — uky.edu</a></li>
+<li><a href="https://nrhp.focus.nps.gov/">National Register of Historic Places — nrhp.focus.nps.gov</a></li>
+<li><a href="https://www.nps.gov/subjects/nationalhistoriclandmarks/">National Historic Landmarks Program (NPS) — nps.gov</a></li>
+<li><a href="https://www.census.gov/">U.S. Census Bureau — census.gov</a></li>
+<li><a href="https://apps.legislature.ky.gov/law/kar/titles/915/">915 KAR Title 915 (Office of Medical Cannabis regulations) — legislature.ky.gov</a></li>
+<li><a href="https://www.herald-leader.com/">Lexington Herald-Leader — herald-leader.com</a></li>
+<li><a href="https://www.wkyt.com/">WKYT — Lexington local news — wkyt.com</a></li>
+<li><a href="https://nationalbluegrassmuseum.org/">International Bluegrass Music Museum — nationalbluegrassmuseum.org</a></li>
+<li><a href="https://www.blueprintforhealth.ky.gov/">Kentucky Blueprint for Health — ky.gov</a></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band gold" id="dining">
+<div class="wrap">
+<span class="pill-sm">Chapter 17B · Dining</span>
+<h2>Where to eat on the Trail</h2>
+<p>Lexington's dining scene is smaller and more Southern-traditional than Louisville's or Nashville's, but its independent restaurant density per capita is strong for a city of 322,500. The food vocabulary is Kentucky Border-South: country ham for breakfast, hot brown or fried chicken for lunch, burgoo at Keeneland race days, bourbon-forward cocktails at any hour. The visitor doing the Trail will encounter the scene in four clusters — downtown, Chevy Chase, Distillery District, and the Horse Park corridor. The following are civic-anchor restaurants for each cluster.</p>
+<div class="row-3" style="margin-top:20px">
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Dudley's on Short</h3><p style="color:#5a5a5a">259 W Short St · downtown; opened 1981 in the historic Dudley Hall building; American bistro with a Southern inflection. Reliable white-tablecloth dinner spot for Trail-day dinners after Transylvania walks or Rupp Arena games. Reservations recommended on weekends.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Carson's Food &amp; Drink</h3><p style="color:#5a5a5a">362 E Main St · downtown; opened 2012; new-American with Kentucky ingredients. Strong bourbon list; mid-range entree pricing. One of the reliable downtown dinners for Trail visitors not looking for either quick-casual or fine dining.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Doodles Breakfast &amp; Lunch</h3><p style="color:#5a5a5a">262 N Limestone · downtown; opened 2009; strong Southern breakfast — country ham, biscuits, redeye gravy, grits with proper preparation. Lunch counter runs simple sandwiches and plate lunches. Cash-only on Sundays; daily 6:00 AM-2:00 PM.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Middle Fork Kitchen Bar</h3><p style="color:#5a5a5a">1224 Manchester St · Distillery District; opened 2015 in the revitalized former Pepper Distillery warehouse strip. Farm-to-table with named local sources; strong cocktail program. One of the signature new-generation Lexington restaurants.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Chevy Chase Inn</h3><p style="color:#5a5a5a">862 E High St · Chevy Chase; opened 1934; the oldest continuously operating bar in Lexington. Burgers, beer, and bluegrass civic atmosphere. Lunch and dinner; closes at midnight. One of the civic-landmark drinking spots the Trail visitor should see.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Village Idiot</h3><p style="color:#5a5a5a">307 W Short St · downtown; opened 2012 by Lee Ann Maroney; new-American small plates in a converted historic building. Open seven nights a week; reservations recommended Thursday-Saturday.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">The Village Café / Alfalfa</h3><p style="color:#5a5a5a">141 E Main St (café) &amp; 557 S Limestone (Alfalfa) · downtown and UK-adjacent; Alfalfa opened 1973 and is Lexington's longest-running independent vegetarian-friendly restaurant. Honest cooking, moderate prices, strong brunch; a Trail standard.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">The Thoroughbred Center breakfast</h3><p style="color:#5a5a5a">3380 Paris Pike · at the Thoroughbred Center training facility; 6:30-9:30 AM year-round weekday; open to the public. Country breakfast while watching thoroughbreds work on the training track below. The most civic-bluegrass breakfast available to any visitor.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Windy Corner Market</h3><p style="color:#5a5a5a">4595 Bryan Station Rd · rural northeastern Fayette County; a country-store market with hot plates, sandwiches, and the best burgoo in the county during race-meet weekends. Lunch spot for horse-farm country drives; limited evening hours.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Holly Hill Inn</h3><p style="color:#5a5a5a">426 N Winter St, Midway (Woodford County, 12 miles west) · one of the signature central Kentucky farm-to-table restaurants, Chef Ouita Michel's original. Dinner only; reservations required; closed Monday-Tuesday. Day-trip-dinner-worthy for visitors on Keeneland race days.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">Barrel House Distillery</h3><p style="color:#5a5a5a">1200 Manchester St · Distillery District; opened 2014; small craft distillery with tour and tasting room. Pair with Ethereal Brewing (also on Manchester) for a single-afternoon Distillery District crawl.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#8c6d33">OBC Kitchen</h3><p style="color:#5a5a5a">3373 Tates Creek Rd · south Lexington; opened 2013; strong bourbon list (one of the deepest commercial bourbon selections in the state); gastropub-style menu. Reservations essential on weekends and race-meet days.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="pretrip">
+<div class="wrap">
+<span class="pill-sm">Chapter 18 · Pre-Trip Checklist</span>
+<h2>Pre-trip checklist: what to do before you come to Lexington</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card" style="color:#1a1a1a"><h3 style="color:#0d3e3e">Book Keeneland race-day tickets early</h3><p style="color:#5a5a5a">Spring (April) and fall (October) race-meet tickets go on sale in February and August respectively. Weekend tickets book first; Blue Grass Stakes Day (second Saturday of spring meet) and Fall Stars Saturday (first Saturday of fall meet) are the highest-demand days. Clubhouse seating runs out two to four weeks before meet day; grandstand general admission is usually available at the gate but sells out on Blue Grass Stakes Day. If the dates align with Breeders' Cup (next scheduled 2026), book twelve months out.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#0d3e3e">Reserve Ashland tour slots</h3><p style="color:#5a5a5a">Ashland house tours run hourly 10:00 AM-4:00 PM Tuesday-Saturday. Weekend tours sell out one to two weeks ahead during race-meet weekends. Reserve online at henryclay.org. The grounds are open free during daylight regardless of tour booking.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#0d3e3e">Plan the Horse Park day</h3><p style="color:#5a5a5a">Four hours minimum; six hours if the Saddlebred Museum is included. Mornings are less crowded; the 2:00 PM Parade of Breeds is the signature show. Weekday visits are quieter than weekend visits year-round. Pre-check daily schedule at kyhorsepark.com for current day's demonstrations.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#0d3e3e">Download LexPark</h3><p style="color:#5a5a5a">Downtown Lexington metered parking is managed via the LexPark app. The app covers all metered street spaces and the downtown parking garages; paying at the meter in cash is still permitted but slower. Visitors who will be downtown for more than two hours should download LexPark before arrival.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#0d3e3e">Check UK home-game schedule</h3><p style="color:#5a5a5a">If the trip dates could include a Rupp Arena home game night, check the University of Kentucky men's basketball schedule at ukathletics.com. Home-game nights spill restaurant demand across downtown and Chevy Chase and can make last-minute dinner reservations challenging in the eight-block radius of Rupp Arena.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#0d3e3e">Pack for weather variance</h3><p style="color:#5a5a5a">Spring (March-May) brings rain showers daily and temperature ranges of 45-75°F. Summer (June-August) is hot and humid, 65-90°F. Fall (September-November) is mild and golden, 40-75°F. Winter (December-February) is cold and occasional snow, 25-50°F. Layer for spring and fall; rain jacket essential April-June.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#0d3e3e">Reserve rental car</h3><p style="color:#5a5a5a">The Keeneland-Horse Park-Shaker Village day trips require a vehicle. Blue Grass Airport (LEX) has the major rental brands on site; downtown rental locations are limited. Reserve at least two weeks ahead during race-meet weekends when airport pickup inventory tightens.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#0d3e3e">Review Keeneland dress code</h3><p style="color:#5a5a5a">Business-casual at minimum in the paddock and clubhouse. Jeans, athletic wear, and casual beachwear are not permitted in the clubhouse. Sundresses, skirts, slacks with button-down or polo shirts, blazers, and jackets are all appropriate. Hats are traditional (Kentucky Oaks and Blue Grass Stakes especially) but not required.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#0d3e3e">If using medical cannabis: carry Kentucky card</h3><p style="color:#5a5a5a">Visitors who are Kentucky medical-cannabis patients should carry their card and a valid ID. Kentucky does NOT reciprocate out-of-state medical cannabis cards; visitors from Michigan, Illinois, Missouri, Ohio, or other reciprocity-friendly states cannot legally purchase or possess cannabis in Kentucky under their home-state cards. Possession without a Kentucky card remains a Class B misdemeanor.</p></div>
+</div>
+</div>
+</section>
+
+<section id="health">
+<div class="wrap">
+<span class="pill-sm">Chapter 19 · Health &amp; Safety</span>
+<h2>Health, safety, and civic etiquette notes</h2>
+<div class="row-3" style="margin-top:20px">
+<div class="card"><h3>Hydration and heat</h3><p>Summer temperatures (June-August) run 85-95°F with humidity above 70%. The Keeneland paddock walkways, the Horse Park demonstration arenas, and the horse-farm country-drive routes all have limited shade. Carry water; consider early morning or late afternoon for outdoor walking in July and August.</p></div>
+<div class="card"><h3>Pollen and allergies</h3><p>Central Kentucky's spring pollen season (late March through May) is among the heavier in the eastern United States — oak, pine, cedar, and bluegrass pollen peaks. Visitors with seasonal allergies should pack antihistamines; the horse-farm country-drive routes pass through heavy bluegrass pastures.</p></div>
+<div class="card"><h3>Keeneland crowds and alcohol</h3><p>Race-day crowds range from 10,000-30,000+ (Blue Grass Stakes Day can touch 40,000). Alcohol sales are heavy; the walking distances between grandstand, clubhouse, paddock, and parking lots are significant. Pace alcohol intake; plan for Lyft/Uber rather than driving if alcohol consumption is part of the day.</p></div>
+<div class="card"><h3>Horse-farm road safety</h3><p>Paris Pike, Van Meter Road, Old Frankfort Pike, and the other horse-country roads are two-lane rural highways with stone-wall frontages and limited shoulders. Drive the posted limits (35-45 mph most stretches); farm equipment, horse trailers, and bicycles share these roads. Dusk and dawn are the highest-risk times for deer.</p></div>
+<div class="card"><h3>Sun protection</h3><p>The limestone countryside is high-reflective and the open-paddock design of Keeneland and the Horse Park means visitors spend hours in direct sun during spring and fall. SPF 30+ sunscreen; sunglasses; hat especially recommended at Keeneland and the Horse Park.</p></div>
+<div class="card"><h3>Public consumption of cannabis</h3><p>Public cannabis consumption is prohibited everywhere in Lexington. Lexington-Fayette Urban County Government ordinances prohibit smoking in city parks (including Gratz Park), on sidewalks downtown, at Keeneland (track property is explicitly prohibited), at the Horse Park, and on university campuses. Even patients with valid Kentucky medical cards may consume only in private residences (not short-term rentals that prohibit it, not hotel rooms).</p></div>
+<div class="card"><h3>University gameday crowds</h3><p>Rupp Arena men's basketball games draw 20,000+. The adjacent restaurant and bar demand spikes before and after games; traffic around the Lexington Center and Vine Street slows significantly for two hours before tip-off and one hour after the final buzzer.</p></div>
+<div class="card"><h3>Civic etiquette at Keeneland</h3><p>No loud conversation in the paddock during the pre-race parade (traditional). No photography of horses or jockeys inside the walking ring. Standing to applaud at the winning post after a race. Clubhouse hats off during the National Anthem. These are small civic traditions; following them signals that the visitor knows where they are.</p></div>
+<div class="card"><h3>Horse-industry work etiquette</h3><p>Visitors to horse farms should remember that these are working agricultural operations with a 24/7 schedule. Early-morning training work (6:30-10:00 AM) is the active period; visitors should be respectful of the barn's rhythm, not approach horses or barn workers without permission, and never offer food or treats to horses without the trainer's explicit approval.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band derby" id="calendar">
+<div class="wrap">
+<span class="pill-sm">Chapter 20 · Civic Calendar</span>
+<h2>The Lexington civic year: when to come</h2>
+<p>The Lexington civic year is shaped by two race meets, one UK basketball season, and a dozen smaller festivals, galas, and sporting events. The following is the rough calendar a Trail visitor can time trips against. Specific dates shift year to year; verify at visitlex.com.</p>
+<div class="row-3" style="margin-top:20px">
+<div class="card" style="color:#1a1a1a"><h3 style="color:#4e0f27">January</h3><p style="color:#5a5a5a">Winter basketball season at Rupp Arena; Keeneland January Horses of All Ages sale (first two weeks). Snowstorms possible. Horse-farm country drives on bright cold days are among the most beautiful of the year.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#4e0f27">February</h3><p style="color:#5a5a5a">Peak UK basketball season; home games 2-3 per week. Cold weather continues; indoor Trail days (museums, Lincoln House, library).</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#4e0f27">March</h3><p style="color:#5a5a5a">UK basketball SEC Tournament and NCAA Tournament. Spring weather begins. Keeneland works horses on the training track daily 6:30-10:00 AM; non-race-meet grounds open.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#4e0f27">April</h3><p style="color:#5a5a5a">Keeneland Spring Meet (3 weeks starting first Friday of April). Blue Grass Stakes Day second Saturday. Rolex/Land Rover Three-Day Event at Kentucky Horse Park last weekend. Keeneland April Two-Year-Olds Sale.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#4e0f27">May</h3><p style="color:#5a5a5a">High Hope Steeplechase at the Kentucky Horse Park; Mayfest arts festival at Gratz Park (Mother's Day weekend); Kentucky Derby watch parties across the city on the first Saturday. Mild weather, peak greenery.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#4e0f27">June</h3><p style="color:#5a5a5a">Festival of the Bluegrass (early June); Mary Todd Lincoln House opens for the season (now through November). School-year ends; family visitors begin.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#4e0f27">July</h3><p style="color:#5a5a5a">Breyerfest at Kentucky Horse Park (mid-month); Fourth of July fireworks at Rupp Arena plaza; Woodland Art Fair preparations. Hot humid weather; limited outdoor walking midday.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#4e0f27">August</h3><p style="color:#5a5a5a">Woodland Art Fair (third weekend, 200+ artists, Woodland Park, Lexington's largest art festival). UK football preseason; University of Kentucky undergraduates return. Hot, humid.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#4e0f27">September</h3><p style="color:#5a5a5a">Keeneland September Yearling Sale (2 weeks, $350M+ in annual horse sales); Burl Ives tribute at the Kentucky Theatre; weather begins to cool. Key month for horse-industry Trail visits.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#4e0f27">October</h3><p style="color:#5a5a5a">Keeneland Fall Meet (3 weeks starting first Friday); Fall Stars Saturday first Saturday; Spotlight Lexington arts and food festival. Peak visitor month; peak fall color second and third weeks.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#4e0f27">November</h3><p style="color:#5a5a5a">Keeneland November Breeding Stock Sale (broodmares, stallion shares; largest breeding-stock sale in the world). Thanksgiving weekend brings UK basketball home games; Mary Todd Lincoln House closes end of month.</p></div>
+<div class="card" style="color:#1a1a1a"><h3 style="color:#4e0f27">December</h3><p style="color:#5a5a5a">Festival of Lights at Kentucky Horse Park (drive-through lights display evenings all month). Christmas shopping on Short Street and in Chevy Chase. UK basketball home games; cold weather; early sunset.</p></div>
+</div>
+</div>
+</section>
+
+<section class="companion">
+<div class="wrap">
+<div>
+<h2>The Guide: Lexington's Medical Cannabis retail story</h2>
+<p>The Trail walks Lexington for the civic grain — Keeneland, Ashland, Mary Todd Lincoln, Transylvania, Gratz Park. The Guide walks Lexington for the medical cannabis layer — SB 47 of 2023, Region 1 (Bluegrass)'s six-dispensary license cap, the Office of Medical Cannabis registration mechanics, the patient card application, and the retail opening schedule as it unfolds from January 1, 2025 forward. Read the two together as a single civic pair.</p>
+</div>
+<div>
+<a class="btn gold" href="/city/lexington/">Open the Lexington Guide →</a>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<p>Lexington Cannabis Trail · Dispensary.Reviews · a civic cultural companion to the Horse Capital of the World</p>
+<p><a href="/">Home</a> · <a href="/trail/">All Trails</a> · <a href="/city/">All Guides</a> · <a href="/city/lexington/">Lexington Guide</a></p>
+</div>
+</footer>
+
+</body>
+</html>
